@@ -115,9 +115,9 @@ class SM2 {
     let ef = ef0, reps = reps0, days = int0;
 
     if (q === 1) {
-      // Again: reset reps to 0, re-queue in session, next review in 1 day
+      // Again: reset reps to 0, re-queue in session, keep due immediately if user leaves before retrying
       reps = 0;
-      days = 1;
+      days = 0;
       ef = Math.max(1.3, ef0 - 0.2);
     } else if (q === 2) {
       // Hard: keep in learning (reps >= 1), shorter interval than Good
@@ -221,19 +221,123 @@ async function syncSettingsToFirestore() {
   }
 }
 
-async function syncUserFromFirestore() {
+const DELETE_SENTINEL = Symbol('delete');
+const pendingCloud = new Map(); // cardKey -> cardProg | DELETE_SENTINEL
+let cloudWriteChain = Promise.resolve();
+let cloudChainUid = null;
+
+function enqueueCloudWrite(uid, task) {
+  if (cloudChainUid !== uid) {
+    cloudChainUid = uid;
+    cloudWriteChain = Promise.resolve();
+  }
+  const next = cloudWriteChain.then(() => {
+    if (!currentUser || currentUser.uid !== uid) return;
+    return task();
+  }, () => {
+    if (!currentUser || currentUser.uid !== uid) return;
+    return task();
+  });
+  cloudWriteChain = next.catch(() => {});
+  return next;
+}
+
+function pickNewerCard(a, b) {
+  if (!a) return b;
+  if (!b) return a;
+  const ta = Number(a.reviewedAt) || 0;
+  const tb = Number(b.reviewedAt) || 0;
+  if (ta !== tb) return ta > tb ? a : b;
+  const ra = (Number(a.repetitions) || 0) + (Number(a.lapses) || 0);
+  const rb = (Number(b.repetitions) || 0) + (Number(b.lapses) || 0);
+  if (ra !== rb) return ra > rb ? a : b;
+  return (Number(a.nextReview) || 0) >= (Number(b.nextReview) || 0) ? a : b;
+}
+
+async function writePendingCard(uid, cardKey, val) {
   const ref = userDocRef();
-  if (!ref && !(currentUser && window.CBSNet && CBSNet.fsGet)) return;
+  if (!ref && !(currentUser && window.CBSNet && CBSNet.fsSetMerge)) return;
+  if (val === DELETE_SENTINEL) {
+    let deleted = false;
+    if (ref && firebase.firestore && firebase.firestore.FieldPath && !(window.CBSNet && CBSNet.transport && CBSNet.transport.fs && CBSNet.transport.fs !== 'sdk')) {
+      try {
+        await withTimeout(ref.update(
+          new firebase.firestore.FieldPath('progress', cardKey),
+          firebase.firestore.FieldValue.delete(),
+          'settings',
+          settings
+        ), 5000);
+        deleted = true;
+      } catch (sdkErr) {
+        if (!(window.CBSNet && CBSNet.fsSetMerge)) throw sdkErr;
+      }
+    }
+    if (!deleted && window.CBSNet && CBSNet.fsSetMerge) {
+      await CBSNet.fsSetMerge('users', uid, { progress: userProgress, settings }, { ms: 8000, mergeMaps: ['settings'] });
+    }
+  } else {
+    const body = { progress: { [cardKey]: val }, settings };
+    if (window.CBSNet && CBSNet.fsSetMerge) await CBSNet.fsSetMerge('users', uid, body, { ms: 8000, mergeMaps: ['progress', 'settings'] });
+    else await withTimeout(ref.set(body, { merge: true }), 8000);
+  }
+}
+
+async function flushPendingCloud() {
+  const uid = currentUser && currentUser.uid;
+  if (!uid || !pendingCloud.size) return;
+  return enqueueCloudWrite(uid, async () => {
+    let lastErr = null;
+    for (const [k, v] of [...pendingCloud.entries()]) {
+      if (!currentUser || currentUser.uid !== uid) return;
+      try {
+        await writePendingCard(uid, k, v);
+        if (pendingCloud.get(k) === v) pendingCloud.delete(k);
+      } catch (e) {
+        lastErr = e;
+      }
+    }
+    if (!currentUser || currentUser.uid !== uid) return;
+    if (pendingCloud.size === 0) {
+      if (window.CBSNet && CBSNet.clearSaveFailure) CBSNet.clearSaveFailure('Flashcards');
+    } else if (lastErr && window.CBSNet && CBSNet.reportSaveFailure) {
+      CBSNet.reportSaveFailure({ area: 'Flashcards', detail: (lastErr && lastErr.message) || lastErr, retry: flushPendingCloud });
+    }
+  });
+}
+
+async function syncUserFromFirestore() {
+  const reqUid = currentUser && currentUser.uid;
+  const ref = userDocRef();
+  if (!reqUid || (!ref && !(window.CBSNet && CBSNet.fsGet))) return;
+  let anonProg = {};
+  let hadAnon = false;
+  try {
+    const rawAnon = JSON.parse(localStorage.getItem('cbs.flashcards.anon') || 'null');
+    if (rawAnon && rawAnon.progress && Object.keys(rawAnon.progress).length) {
+      anonProg = rawAnon.progress;
+      hadAnon = true;
+    }
+  } catch (e) {}
   try {
     const snap = (window.CBSNet && CBSNet.fsGet)
-      ? await CBSNet.fsGet('users', currentUser.uid, 8000)
+      ? await CBSNet.fsGet('users', reqUid, 8000)
       : await withTimeout(ref.get(), 8000);
+    if (!currentUser || currentUser.uid !== reqUid) return;
     const data = snap && snap.exists ? snap.data() : null;
     if (data) {
       userYear = data.year || null;
-      // Merge any local anonymous progress if user just signed in and cloud has none for that key
       const cloudProg = data.progress || {};
-      userProgress = Object.assign({}, userProgress, cloudProg);
+      const localBase = Object.assign({}, userProgress);
+      Object.entries(anonProg).forEach(([k, v]) => { localBase[k] = pickNewerCard(localBase[k], v); });
+      const merged = Object.assign({}, cloudProg);
+      const toPush = {};
+      Object.entries(localBase).forEach(([k, lv]) => {
+        const cv = cloudProg[k];
+        const win = pickNewerCard(lv, cv);
+        merged[k] = win;
+        if (win === lv && (!cv || JSON.stringify(lv) !== JSON.stringify(cv))) toPush[k] = lv;
+      });
+      userProgress = merged;
       if (data.settings) {
         const localEnabled = (settings && settings.enabledDecks) || {};
         const cloudEnabled = (data.settings && data.settings.enabledDecks) || {};
@@ -245,9 +349,18 @@ async function syncUserFromFirestore() {
         if (window.CBSMode) CBSMode.syncFromDoc(data);
       }
       rollDayIfNeeded();
-      try { if (currentUser) localStorage.setItem('cbs.questing.uid', JSON.stringify(currentUser.uid)); } catch (e) {}
-      if (window.CBSCourse && currentUser) CBSCourse.update(currentUser.uid, data.course || null);
+      try { localStorage.setItem('cbs.questing.uid', JSON.stringify(reqUid)); } catch (e) {}
+      if (window.CBSCourse) CBSCourse.update(reqUid, data.course || null);
+      if (Object.keys(toPush).length) {
+        Object.entries(toPush).forEach(([k, v]) => pendingCloud.set(k, v));
+        await flushPendingCloud();
+        if (!currentUser || currentUser.uid !== reqUid) return;
+      }
+      if (hadAnon && pendingCloud.size === 0) {
+        try { localStorage.removeItem('cbs.flashcards.anon'); } catch (e) {}
+      }
     } else {
+      Object.entries(anonProg).forEach(([k, v]) => { userProgress[k] = pickNewerCard(userProgress[k], v); });
       rollDayIfNeeded();
       const initBody = {
         email: currentUser.email,
@@ -256,13 +369,16 @@ async function syncUserFromFirestore() {
         progress: userProgress,
         settings
       };
-      if (window.CBSNet && CBSNet.fsSetMerge) await CBSNet.fsSetMerge('users', currentUser.uid, initBody, { ms: 8000 });
+      if (window.CBSNet && CBSNet.fsSetMerge) await CBSNet.fsSetMerge('users', reqUid, initBody, { ms: 8000 });
       else await withTimeout(ref.set(initBody, { merge: true }), 8000);
+      if (!currentUser || currentUser.uid !== reqUid) return;
+      if (hadAnon) { try { localStorage.removeItem('cbs.flashcards.anon'); } catch (e) {} }
     }
-    if (window.CBSNet && CBSNet.clearSaveFailure) CBSNet.clearSaveFailure('Flashcards');
+    if (pendingCloud.size === 0 && window.CBSNet && CBSNet.clearSaveFailure) CBSNet.clearSaveFailure('Flashcards');
     saveLocal();
     await loadTaughtTopics();
   } catch (e) {
+    if (!currentUser || currentUser.uid !== reqUid) return;
     console.warn('[FC] Firestore load failed, using browser copy:', e.message || e);
     showSyncBanner('offline');
     if (window.CBSNet && CBSNet.reportSaveFailure) {
@@ -273,19 +389,23 @@ async function syncUserFromFirestore() {
 
 async function saveCardToFirestore(cardKey, cardProg) {
   saveLocal();
+  const uid = currentUser && currentUser.uid;
   const ref = userDocRef();
-  if (!ref && !(currentUser && window.CBSNet && CBSNet.fsSetMerge)) return;
-  const body = { progress: { [cardKey]: cardProg }, settings };
-  try {
-    if (window.CBSNet && CBSNet.fsSetMerge) await CBSNet.fsSetMerge('users', currentUser.uid, body, { ms: 8000, mergeMaps: ['progress', 'settings'] });
-    else await withTimeout(ref.set(body, { merge: true }), 8000);
-    if (window.CBSNet && CBSNet.clearSaveFailure) CBSNet.clearSaveFailure('Flashcards');
-  } catch (e) {
-    console.warn('[FC] Could not sync card to cloud (saved in browser):', e.message || e);
-    if (window.CBSNet && CBSNet.reportSaveFailure) {
-      CBSNet.reportSaveFailure({ area: 'Flashcards', detail: (e && e.message) || e, retry: () => saveCardToFirestore(cardKey, cardProg) });
+  if (!uid || (!ref && !(window.CBSNet && CBSNet.fsSetMerge))) return;
+  pendingCloud.set(cardKey, cardProg);
+  return enqueueCloudWrite(uid, async () => {
+    if (pendingCloud.get(cardKey) !== cardProg) return;
+    try {
+      await writePendingCard(uid, cardKey, cardProg);
+      if (pendingCloud.get(cardKey) === cardProg) pendingCloud.delete(cardKey);
+      if (pendingCloud.size === 0 && window.CBSNet && CBSNet.clearSaveFailure) CBSNet.clearSaveFailure('Flashcards');
+    } catch (e) {
+      console.warn('[FC] Could not sync card to cloud (saved in browser):', e.message || e);
+      if (currentUser && currentUser.uid === uid && window.CBSNet && CBSNet.reportSaveFailure) {
+        CBSNet.reportSaveFailure({ area: 'Flashcards', detail: (e && e.message) || e, retry: flushPendingCloud });
+      }
     }
-  }
+  });
 }
 
 function updateTaughtBar() {
@@ -312,21 +432,24 @@ function updateTaughtBar() {
 }
 
 async function loadTaughtTopics() {
+  const reqUid = currentUser && currentUser.uid;
+  const reqYear = userYear;
   taughtSubs = null;
-  if (!currentUser || !userYear || !window.CBSSchool) {
+  if (!reqUid || !reqYear || !window.CBSSchool) {
     updateTaughtBar();
     return;
   }
   let val = null;
   if (rt) {
     try {
-      val = await CBSSchool.rtGet(rt, 'school/taught/Y' + userYear, 6000);
+      val = await CBSSchool.rtGet(rt, 'school/taught/Y' + reqYear, 6000);
     } catch (e) {}
   }
+  if (!currentUser || currentUser.uid !== reqUid) return;
   if (!val) {
     const cached = CBSSchool.cached && CBSSchool.cached();
-    if (cached && cached.taught && cached.taught['Y' + userYear]) {
-      val = cached.taught['Y' + userYear];
+    if (cached && cached.taught && cached.taught['Y' + reqYear]) {
+      val = cached.taught['Y' + reqYear];
     }
   }
   const keys = val ? Object.keys(val).filter(k => val[k]) : [];
@@ -1207,6 +1330,13 @@ window.rateCard = async function (quality) {
     const wasDue = !oldProgress || oldProgress.nextReview <= Date.now() || wasRequeuedDue;
     const prevQeCard = (typeof QE !== 'undefined' && QE.prog && QE.prog.cards && QE.prog.cards[cardKey]) ? Object.assign({}, QE.prog.cards[cardKey]) : null;
     const prevQeWeak = (typeof QE !== 'undefined' && QE.prog && QE.prog.weak && card.spec && card.spec in QE.prog.weak) ? QE.prog.weak[card.spec] : undefined;
+    const prevQeState = (typeof QE !== 'undefined' && QE.prog && QE.game) ? {
+      xp: QE.prog.xp,
+      coins: QE.game.coins,
+      pool: QE.game.pool ? Object.assign({}, QE.game.pool) : null,
+      dayKey: QE.TODAY,
+      cdToday: (QE.game.cd && QE.game.cd[QE.TODAY]) ? JSON.parse(JSON.stringify(QE.game.cd[QE.TODAY])) : null
+    } : null;
 
     // Save undo snapshot before mutating
     lastUndo = {
@@ -1221,12 +1351,14 @@ window.rateCard = async function (quality) {
       wasAlreadySeen: alreadyRatedThisSession,
       wasRequeuedDue,
       prevQeCard,
-      prevQeWeak
+      prevQeWeak,
+      prevQeState
     };
     document.getElementById('undoBtn').hidden = false;
 
     const base = oldProgress || { easiness: 2.5, repetitions: 0, interval: 0, nextReview: Date.now() };
     const newProgress = SM2.calculate(quality, base.repetitions, base.easiness, base.interval);
+    newProgress.reviewedAt = Date.now();
     if (quality === 1) newProgress.lapses = (base.lapses || 0) + 1;
     else if (base.lapses) newProgress.lapses = base.lapses;
     userProgress[cardKey] = newProgress;
@@ -1312,50 +1444,41 @@ window.undoLast = async function () {
       if (u.prevQeWeak !== undefined) QE.prog.weak[u.card.spec] = u.prevQeWeak;
       else delete QE.prog.weak[u.card.spec];
     }
+    if (u.prevQeState && QE.game) {
+      QE.prog.xp = u.prevQeState.xp;
+      QE.game.coins = u.prevQeState.coins;
+      if (u.prevQeState.pool) QE.game.pool = u.prevQeState.pool;
+      if (QE.game.cd) {
+        if (u.prevQeState.cdToday) QE.game.cd[u.prevQeState.dayKey] = u.prevQeState.cdToday;
+        else delete QE.game.cd[u.prevQeState.dayKey];
+      }
+    }
     if (typeof QE.save === 'function') QE.save();
   }
 
   saveLocal();
-  const ref = userDocRef();
-  if (ref || (currentUser && window.CBSNet && CBSNet.fsSetMerge)) {
-    const persistUndo = async () => {
-      try {
-        if (u.oldProgress) {
-          const body = { progress: { [u.cardKey]: u.oldProgress }, settings };
-          if (window.CBSNet && CBSNet.fsSetMerge) await CBSNet.fsSetMerge('users', currentUser.uid, body, { ms: 8000, mergeMaps: ['progress', 'settings'] });
-          else await withTimeout(ref.set(body, { merge: true }), 8000);
-        } else {
-          let deleted = false;
-          if (ref && firebase.firestore && firebase.firestore.FieldPath && !(window.CBSNet && CBSNet.transport && CBSNet.transport.fs && CBSNet.transport.fs !== 'sdk')) {
-            try {
-              /* FieldPath avoids splitting cardKeys that contain spec-point dots (e.g. keywords_B2.11_...) */
-              await withTimeout(ref.update(
-                new firebase.firestore.FieldPath('progress', u.cardKey),
-                firebase.firestore.FieldValue.delete(),
-                'settings',
-                settings
-              ), 5000);
-              deleted = true;
-            } catch (sdkErr) {
-              if (!(window.CBSNet && CBSNet.fsSetMerge)) throw sdkErr;
-            }
-          }
-          if (!deleted && window.CBSNet && CBSNet.fsSetMerge) {
-            await CBSNet.fsSetMerge('users', currentUser.uid, { progress: userProgress, settings }, { ms: 8000, mergeMaps: ['settings'] });
-          }
-        }
-        if (window.CBSNet && CBSNet.clearSaveFailure) CBSNet.clearSaveFailure('Flashcards');
-      } catch (e) {
-        console.warn('[FC] Undo sync failed:', e.message || e);
-        if (window.CBSNet && CBSNet.reportSaveFailure) {
-          CBSNet.reportSaveFailure({ area: 'Flashcards', detail: (e && e.message) || e, retry: persistUndo });
-        }
-      }
-    };
-    await persistUndo();
-  }
   gain('↩ Undid last rating');
   showNextCard();
+
+  const uid = currentUser && currentUser.uid;
+  const ref = userDocRef();
+  if (uid && (ref || (window.CBSNet && CBSNet.fsSetMerge))) {
+    const val = u.oldProgress ? u.oldProgress : DELETE_SENTINEL;
+    pendingCloud.set(u.cardKey, val);
+    enqueueCloudWrite(uid, async () => {
+      if (pendingCloud.get(u.cardKey) !== val) return;
+      try {
+        await writePendingCard(uid, u.cardKey, val);
+        if (pendingCloud.get(u.cardKey) === val) pendingCloud.delete(u.cardKey);
+        if (pendingCloud.size === 0 && window.CBSNet && CBSNet.clearSaveFailure) CBSNet.clearSaveFailure('Flashcards');
+      } catch (e) {
+        console.warn('[FC] Undo sync failed:', e.message || e);
+        if (currentUser && currentUser.uid === uid && window.CBSNet && CBSNet.reportSaveFailure) {
+          CBSNet.reportSaveFailure({ area: 'Flashcards', detail: (e && e.message) || e, retry: flushPendingCloud });
+        }
+      }
+    });
+  }
 };
 
 window.backToDecks = function () {
@@ -1414,15 +1537,26 @@ window.resetProgress = async function () {
   if (!confirm('⚠️ Reset ALL flashcard progress? This cannot be undone.')) return;
   if (!confirm('Really delete all your flashcard progress? Last chance.')) return;
   userProgress = {};
+  pendingCloud.clear();
   settings.newCardsToday = {};
   settings.lastStudyDate = new Date().toDateString();
   saveLocal();
+  const uid = currentUser && currentUser.uid;
   const ref = userDocRef();
-  if (ref || (currentUser && window.CBSNet && CBSNet.fsSetMerge)) {
-    const persistReset = async () => {
+  if (uid && (ref || (window.CBSNet && CBSNet.fsSetMerge))) {
+    const persistReset = () => enqueueCloudWrite(uid, async () => {
       try {
-        if (window.CBSNet && CBSNet.fsSetMerge) await CBSNet.fsSetMerge('users', currentUser.uid, { progress: {}, settings }, { ms: 8000, mergeMaps: ['settings'] });
-        else await withTimeout(ref.set({ progress: {}, settings }, { merge: true }), 8000);
+        if (window.CBSNet && CBSNet.fsSetMerge) {
+          await CBSNet.fsSetMerge('users', uid, { progress: {}, settings }, { ms: 8000, mergeMaps: ['settings'] });
+        } else {
+          try {
+            await withTimeout(ref.update({ progress: {}, settings }), 8000);
+          } catch (ue) {
+            if (ue && (ue.code === 'not-found' || /No document to update/i.test(ue.message || ''))) {
+              await withTimeout(ref.set({ progress: {}, settings }), 8000);
+            } else throw ue;
+          }
+        }
         if (window.CBSNet && CBSNet.clearSaveFailure) CBSNet.clearSaveFailure('Flashcards');
       } catch (e) {
         console.warn('[flashcards] progress reset failed', e);
@@ -1430,7 +1564,7 @@ window.resetProgress = async function () {
           CBSNet.reportSaveFailure({ area: 'Flashcards', detail: (e && e.message) || e, retry: persistReset });
         }
       }
-    };
+    });
     await persistReset();
   }
   closeSettings();
@@ -1538,6 +1672,11 @@ window.submitCardReport = async function () {
   const comment = document.getElementById('reportComment').value.trim();
   const status = document.getElementById('reportStatus');
   const btn = document.getElementById('reportSendBtn');
+  if (!currentUser) {
+    status.style.color = '#b91c1c';
+    status.textContent = 'Sign in with Google first to report a card.';
+    return;
+  }
   const cardKey = `${currentCard.deck}_${currentCard.id}`;
   btn.disabled = true;
   try {
@@ -1571,6 +1710,7 @@ document.addEventListener('keydown', e => {
     document.querySelectorAll('.img-zoom').forEach(z => z.remove());
     return;
   }
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
   if (anyModalOpen()) return;
   const studyActive = document.querySelector('.study-screen.active');
   if (!studyActive || !currentCard) return;
@@ -1606,12 +1746,12 @@ document.addEventListener('keydown', e => {
     return;
   }
 
-  let authFired = false, activeUid = null;
+  let authFired = false, activeUid = null, urlLaunchedBeforeAuth = false;
   setTimeout(() => {
     if (!authFired) showSyncBanner('offline');
   }, 5000);
   setTimeout(() => {
-    if (!authFired) handleUrlParams();
+    if (!authFired) { urlLaunchedBeforeAuth = true; handleUrlParams(); }
   }, 9000);
 
   const resetStudySession = () => {
@@ -1624,23 +1764,32 @@ document.addEventListener('keydown', e => {
   auth.onAuthStateChanged(async user => {
     const nextUid = user ? user.uid : null;
     const switched = authFired && nextUid !== activeUid;
+    const relaunchUrl = urlLaunchedBeforeAuth && !authFired && !!user;
     authFired = true;
     activeUid = nextUid;
     currentUser = user || null;
-    if (switched) resetStudySession();
+    if (switched || relaunchUrl) {
+      pendingCloud.clear();
+      resetStudySession();
+      if (relaunchUrl) { urlHandled = false; urlLaunchedBeforeAuth = false; }
+    }
     if (user) {
       showSyncBanner('signed-in');
       loadLocal();
       await syncUserFromFirestore();
+      if (!currentUser || currentUser.uid !== nextUid) return;
       const pill = document.getElementById('saPill');
       if (pill) pill.hidden = !(window.CBSCourse && CBSCourse.sa);
       importOldReviews();
       renderAllDeckUI();
       handleUrlParams();
     } else {
+      pendingCloud.clear();
       resetStudySession();
       userYear = null;
       taughtSubs = null;
+      const pill = document.getElementById('saPill');
+      if (pill) pill.hidden = true;
       updateTaughtBar();
       showSyncBanner('signed-out');
       loadLocal();
@@ -1695,9 +1844,11 @@ function renderFamilyQuiz() {
 function printFamilyQuiz() {
   if (!_familyList.length) return;
   const w = window.open('', '_blank', 'width=820,height=900');
-  if (!w) return;
-  const baseHref = location.href.replace(/[#?].*/, '');
-  const rows = _familyList.map((c, i) => `<tr><td style="width:28px;font-weight:700">${i + 1}</td><td style="width:46%"><b>${(DECK_META[c.deck] || {}).name || ''} ${c.spec || ''}</b><br>${c.front}</td><td>${c.back}</td></tr>`).join('');
-  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><base href="${baseHref}"><title>Family Quiz Strip — Cakebread Science</title><style>body{font-family:Barlow,Arial,sans-serif;color:#111;margin:14mm;font-size:11pt}h1{font-size:18pt;margin:0 0 4px}p{font-size:10pt;color:#444;margin:0 0 10px}table{width:100%;border-collapse:collapse}td,th{border:1px solid #888;padding:6px 8px;vertical-align:top;text-align:left}th{background:#eee}img{max-height:70px}@media print{body{margin:8mm}}</style></head><body><h1>Cakebread Science — 5-Minute Family Quiz</h1><p>Read the question aloud; fold or cover the Answer column and check whether they include the <b>bold key words</b>.</p><table><thead><tr><th>#</th><th>Question</th><th>Answer (check bold words)</th></tr></thead><tbody>${rows}</tbody></table><script>window.onload=function(){window.print();}<\/script></body></html>`);
+  if (!w) { gain('Pop-up blocked — allow pop-ups for this site to print the Family Quiz strip'); return; }
+  const cleanUrl = location.href.replace(/[#?].*/, '');
+  const baseHref = cleanUrl.endsWith('/') ? cleanUrl : (cleanUrl.endsWith('/index.html') ? cleanUrl.slice(0, -10) : cleanUrl + '/');
+  const rows = _familyList.map((c, i) => `<tr><td style="width:28px;font-weight:700">${i + 1}</td><td style="width:46%"><b>${esc((DECK_META[c.deck] || {}).name || '')} ${esc(c.spec || '')}</b><br>${c.front}</td><td>${c.back}</td></tr>`).join('');
+  const extraCss = '.fc-eq{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px;margin:4px 0;font-weight:700}.fc-eq-card{text-align:left}.fc-frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;line-height:1.15}.fc-frac .fc-num{border-bottom:1.5px solid #111;padding:0 4px 1px}.fc-frac .fc-den{padding:1px 4px 0}.fc-points{margin:4px 0 0 16px;padding:0}.fc-points li{margin:2px 0}.fc-ind-row{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0}.fc-ind{border:1px solid #888;padding:1px 5px;border-radius:3px;font-size:9.5pt}.fc-kw-term{font-weight:800}.fc-kw-def{margin-top:2px}';
+  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><base href="${esc(baseHref)}"><title>Family Quiz Strip — Cakebread Science</title><style>body{font-family:Barlow,Arial,sans-serif;color:#111;margin:14mm;font-size:11pt}h1{font-size:18pt;margin:0 0 4px}p{font-size:10pt;color:#444;margin:0 0 10px}table{width:100%;border-collapse:collapse}td,th{border:1px solid #888;padding:6px 8px;vertical-align:top;text-align:left}th{background:#eee}img{max-width:100%;height:auto;max-height:70px}${extraCss}@media print{body{margin:8mm}}</style></head><body><h1>Cakebread Science — 5-Minute Family Quiz</h1><p>Read the question aloud; fold or cover the Answer column and check whether they include the <b>bold key words</b>.</p><table><thead><tr><th>#</th><th>Question</th><th>Answer (check bold words)</th></tr></thead><tbody>${rows}</tbody></table><script>window.onload=function(){window.print();}<\/script></body></html>`);
   w.document.close();
 }

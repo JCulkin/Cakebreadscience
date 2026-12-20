@@ -33,6 +33,7 @@
 
 /* gear tab: slot bar + grid + detail */
 .slots{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+@media(max-width:480px){.slots{grid-template-columns:repeat(3,1fr)}}
 .slot.lk{opacity:.5}.slot.lk .lock{display:block;font-size:11px;color:#b45309}
 .locked{padding:14px;border:2px dashed var(--line);text-align:center;font-size:15px}
 .slot{border:2px solid var(--line);background:var(--soft);border-radius:10px;padding:4px 2px;text-align:center;font-size:12px;font-weight:700;line-height:1.1}

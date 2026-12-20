@@ -196,9 +196,9 @@ button { font-family: inherit; color: inherit; }
 /* Embedded iframe mode (e.g. lesson lab-embed) */
 body.embedded .home-btn,
 body.embedded .spec-pill { display: none !important; }
-body.embedded { height: 100vh; overflow: hidden; }
+body.embedded { height: 100vh; overflow-y: auto; }
 body.embedded .topbar { padding: 6px 14px; }
-body.embedded .main { padding: 8px 14px 12px; overflow: hidden; }
+body.embedded .main { padding: 8px 14px 12px; overflow-y: auto; }
 body.embedded .col { gap: 10px; }
 body.embedded .card { padding: 10px 13px; }
 body.embedded .stage-box { min-height: 170px; height: 185px; }
@@ -343,6 +343,7 @@ body.embedded .obs-list { max-height: 250px; }
 .stage-box {
   position: relative;
   width: 100%;
+  height: 260px;
   min-height: 255px;
   border-radius: 13px;
   border: 1px solid var(--line);
@@ -747,7 +748,7 @@ body.embedded .obs-list { max-height: 250px; }
   .tips-btn { padding: 5px 10px; font-size: 12.5px; }
   .main { padding: 10px 10px 24px; }
   .card { padding: 12px 12px; border-radius: 14px; }
-  .stage-box { min-height: 225px; }
+  .stage-box { height: 225px; min-height: 225px; }
   .ion-grid.cat-grid { grid-template-columns: repeat(4, 1fr); gap: 5px; }
   .ion-grid.an-grid  { grid-template-columns: repeat(5, 1fr); gap: 5px; }
   .ion-btn { padding: 6px 2px; }
@@ -948,9 +949,10 @@ body.embedded .obs-list { max-height: 250px; }
           'orange-red': 'Orange-red flame confirms Ca²⁺ (calcium).',
           'blue-green': 'Blue-green flame confirms Cu²⁺ (copper(II)).'
         };
+        const darkText = C.flame === 'yellow';
         return {
           title: 'Flame test',
-          html: `Flame burns <span class="flame-tag" style="background:${C.flameHex}">${C.flame}</span>`,
+          html: `Flame burns <span class="flame-tag" style="background:${C.flameHex}${darkText ? ';color:#111;text-shadow:none' : ''}">${C.flame}</span>`,
           tip: tips[C.flame],
           caption: `Flame test · ${C.flame}`,
           visual: { kind: 'flame', col: C.flameHex, inner: C.flameInner, hasColour: true }
@@ -1050,6 +1052,7 @@ body.embedded .obs-list { max-height: 250px; }
   let navMode = 'both'; // career | cation | anion | both
   let puzzleMode = 'both';
   let careerRank = 0, careerCleared = 0;
+  let promoTimer = null;
   let tipsOn = false;
 
   let mystery = null;
@@ -1094,6 +1097,8 @@ body.embedded .obs-list { max-height: 250px; }
   }
 
   function setNavMode(m) {
+    if (promoTimer) { clearTimeout(promoTimer); promoTimer = null; }
+    $('promo-overlay').classList.remove('show');
     navMode = m;
     if (m === 'career') {
       careerRank = 0;
@@ -1112,6 +1117,7 @@ body.embedded .obs-list { max-height: 250px; }
   }
 
   function startCase() {
+    if (promoTimer) { clearTimeout(promoTimer); promoTimer = null; }
     if (navMode === 'career') puzzleMode = activeRank().kind || 'both';
     mystery = pickMystery();
     usedTests.clear();
@@ -1140,7 +1146,7 @@ body.embedded .obs-list { max-height: 250px; }
       curVisual = entry.res.visual;
       animAge = 0;
       $('stage-cap').textContent = entry.res.caption;
-      syncAllUI();
+      syncAllUI(false);
       return;
     }
     if (resolved) return;
@@ -1151,7 +1157,7 @@ body.embedded .obs-list { max-height: 250px; }
     curVisual = res.visual;
     animAge = 0;
     $('stage-cap').textContent = res.caption;
-    syncAllUI();
+    syncAllUI(true);
   }
 
   function syncCareerBar() {
@@ -1167,7 +1173,7 @@ body.embedded .obs-list { max-height: 250px; }
     $('c-lbl').textContent = r.target ? `${careerCleared} / ${r.target}` : '∞';
   }
 
-  function syncAllUI() {
+  function syncAllUI(scrollObs) {
     syncCareerBar();
     $('sc-solved').textContent = solvedCount;
     $('sc-tests').textContent = testCount;
@@ -1214,7 +1220,7 @@ body.embedded .obs-list { max-height: 250px; }
         b.onclick = () => triggerTest(key);
         ol.appendChild(b);
       });
-      ol.scrollTop = ol.scrollHeight;
+      if (scrollObs) ol.scrollTop = ol.scrollHeight;
     }
 
     // Verdict ion selectors
@@ -1298,7 +1304,8 @@ body.embedded .obs-list { max-height: 250px; }
         careerCleared++;
         const r = activeRank();
         if (r.kind !== null && careerCleared >= r.target) {
-          setTimeout(showPromotion, 450);
+          if (promoTimer) clearTimeout(promoTimer);
+          promoTimer = setTimeout(() => { promoTimer = null; showPromotion(); }, 450);
         }
       }
       syncAllUI();
@@ -1318,6 +1325,7 @@ body.embedded .obs-list { max-height: 250px; }
   }
 
   function showPromotion() {
+    if (navMode !== 'career') return;
     careerRank++;
     careerCleared = 0;
     const r = activeRank();
@@ -1655,9 +1663,17 @@ body.embedded .obs-list { max-height: 250px; }
       ctx.stroke();
 
       ctx.fillStyle = v.positive ? '#93c5fd' : '#fca5a5';
-      ctx.font = '800 12px Barlow, sans-serif';
-      ctx.textAlign = 'left';
-      ctx.fillText(v.positive ? 'Damp litmus → BLUE' : 'Damp litmus stays red', lx + lw + 10, ly + lh * 0.55);
+      const narrow = rw < 380;
+      ctx.font = narrow ? '800 11px Barlow, sans-serif' : '800 12px Barlow, sans-serif';
+      const lbl = v.positive ? (narrow ? 'Litmus → BLUE' : 'Damp litmus → BLUE') : (narrow ? 'Litmus stays red' : 'Damp litmus stays red');
+      const tx = lx + lw + 8;
+      if (tx + ctx.measureText(lbl).width > rw - 8) {
+        ctx.textAlign = 'right';
+        ctx.fillText(lbl, rw - 8, ly + lh * 0.55);
+      } else {
+        ctx.textAlign = 'left';
+        ctx.fillText(lbl, tx, ly + lh * 0.55);
+      }
 
     } else if (v.kind === 'carbonate') {
       // Two tubes connected by glass delivery tube: Left = sample + HCl, Right = Limewater!

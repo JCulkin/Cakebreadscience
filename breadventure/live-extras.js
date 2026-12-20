@@ -500,9 +500,15 @@ window.BL_LIVE = (() => {
           <button type="button" class="btn gold" id="digBtn">${cfg.goIcon} ${cfg.goVerb} ${cfg.stageWord} ${D.floor + 1} (${D.floor === NF - 1 ? `3 Qs · ${cfg.finalLabel}` : `2 Qs · ${MULT[D.floor]}×`}${digBonus})</button>
           ${seamEv && seamEv.type === 'pocket' && !seamUsed ? `<button type="button" class="btn alt" id="pocketBtn" style="background:#9333ea;color:#fff">🎲 Pry Glowing Side-Pocket?</button>` : ''}
           ${seamEv && seamEv.type === 'kit' && !seamUsed ? `<button type="button" class="btn alt" id="kitBtn" style="background:#2563eb;color:#fff">🧰 Grab Kit (+1 ❤️/🛡️)</button>` : ''}
-          ${D.bag > 0 ? `<button type="button" class="btn alt" id="bankBtn" style="background:#16a34a;color:#fff">${cfg.bankLbl} (Bank ${D.bag}c Safely)</button>` : ''}
+          ${D.bag > 0
+            ? `<button type="button" class="btn alt" id="bankBtn" style="background:#16a34a;color:#fff">${cfg.bankLbl} (Bank ${D.bag}c Safely)</button>`
+            : `<button type="button" class="btn alt" id="leaveBtn">🚪 Leave</button>`}
         </div>`;
       document.getElementById('digBtn').onclick = () => { seamBanner = ''; D.stepInDepth = 0; digNextQ(); };
+      if (document.getElementById('leaveBtn')) document.getElementById('leaveBtn').onclick = () => {
+        if (typeof ctx.close === 'function') ctx.close();
+        else { const x = document.getElementById('dunCloseBtn') || document.querySelector('#modal .x, #modal .close'); if (x) x.click(); }
+      };
       if (document.getElementById('pocketBtn')) document.getElementById('pocketBtn').onclick = () => {
         seamUsed = true;
         if (Math.random() < 0.60) {

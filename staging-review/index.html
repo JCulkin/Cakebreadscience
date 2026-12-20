@@ -286,7 +286,7 @@ body.sg-viewing #sgModal{display:flex}
     ? (CAT.standalone || []).filter(x => x.status === 'staging' || x.status === 'retire-candidate').length
     : 0;
   const catPendingWidgets = CAT
-    ? (CAT.lessonWidgets || []).filter(x => x.status && x.status !== 'live' && x.status !== 'strong' && x.status !== 'checked').length
+    ? [...(CAT.lessonWidgets || []), ...(CAT.inlineDeckInteractives || [])].filter(x => x.status && x.status !== 'live' && x.status !== 'strong' && x.status !== 'checked').length
     : 0;
   const catPendingCount = catPendingStandalone + catPendingWidgets;
 
@@ -432,16 +432,20 @@ body.sg-viewing #sgModal{display:flex}
     return lines.join('\n');
   }
   async function copyPrReport() {
-    const st = prStats();
-    const anyChecked = Object.keys(prMarks).length;
-    if (!anyChecked) { showToast('Mark at least one worksheet or booklet Good or Bad first.'); return; }
+    let good = 0, bad = 0;
+    SHEETS.forEach(s => {
+      const m = prMarkOf(s);
+      if (m && m.status === 'good') good++;
+      else if (m && m.status === 'bad') bad++;
+    });
+    if (!good && !bad) { showToast('Mark at least one worksheet or booklet Good or Bad first.'); return; }
     const text = buildPrReport();
     try { await navigator.clipboard.writeText(text); } catch (e) {
       const ta = document.createElement('textarea');
       ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
       document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
     }
-    showToast(`✓ Copied printable review notes (${st.bad} to fix, ${st.good} good) — paste straight into chat!`);
+    showToast(`✓ Copied printable review notes (${bad} to fix, ${good} good) — paste straight into chat!`);
   }
 
   document.getElementById('cnt-decks').textContent = String(decksToReview.length);
@@ -933,6 +937,7 @@ body.sg-viewing #sgModal{display:flex}
         if (activeFilter !== 'good' && cardEl) {
           cardEl.classList.add('dismissing');
           setTimeout(() => {
+            if (activeTab !== 'printables') { updatePrTabCount(); return; }
             cardEl.remove();
             if (!document.querySelector('#content .card')) renderPrintables();
             else renderPrFiltersAndToolbar();
@@ -943,7 +948,8 @@ body.sg-viewing #sgModal{display:flex}
         showToast('Marked ✓ Good and dismissed.', () => {
           if (prev) prMarks[k] = prev; else delete prMarks[k];
           savePrMarks();
-          renderPrintables();
+          updatePrTabCount();
+          if (activeTab === 'printables') renderPrintables();
         });
       } else if (act === 'bad') {
         const existingNote = (prev && prev.note) || '';
@@ -991,6 +997,7 @@ body.sg-viewing #sgModal{display:flex}
       if (activeFilter !== 'good' && cardEl) {
         cardEl.classList.add('dismissing');
         setTimeout(() => {
+          if (activeTab !== 'flashcards') { updateFcTabCount(); return; }
           cardEl.remove();
           if (!document.querySelector('#content .fc-card')) renderFlashcards();
           else renderFcFiltersAndToolbar();
@@ -1001,7 +1008,8 @@ body.sg-viewing #sgModal{display:flex}
       showToast('Marked ✓ Good and dismissed.', () => {
         if (prev) fcMarks[k] = prev; else delete fcMarks[k];
         saveFcMarks();
-        renderFlashcards();
+        updateFcTabCount();
+        if (activeTab === 'flashcards') renderFlashcards();
       });
     } else if (act === 'bad') {
       const existingNote = (prev && prev.note) || '';
@@ -1066,17 +1074,26 @@ body.sg-viewing #sgModal{display:flex}
 
   function applySaToFrame(ifr, sa) {
     if (!ifr) return;
-    const run = () => {
+    const applyNow = () => {
+      const want = typeof sa === 'boolean' ? sa : sgSaOn;
       try {
         const doc = ifr.contentDocument, win = ifr.contentWindow;
         if (!doc || !doc.body) return;
-        if (win && win.CBSCourse) win.CBSCourse.sa = sa;
-        doc.body.classList.toggle('hide-da', sa);
-        doc.dispatchEvent(new CustomEvent('cbs-course-applied', { detail: { sa } }));
+        if (win && win.CBSCourse) win.CBSCourse.sa = want;
+        doc.body.classList.toggle('hide-da', want);
+        doc.dispatchEvent(new CustomEvent('cbs-course-applied', { detail: { sa: want } }));
       } catch (err) {}
     };
-    run();
-    ifr.addEventListener('load', run);
+    applyNow();
+    ifr.onload = () => {
+      try {
+        const doc = ifr.contentDocument, win = ifr.contentWindow;
+        if (!doc || !doc.body) return;
+        if (win && win.CBSCourse) win.CBSCourse.sa = sgSaOn;
+        doc.body.classList.toggle('hide-da', sgSaOn);
+        doc.dispatchEvent(new CustomEvent('cbs-course-applied', { detail: { sa: sgSaOn } }));
+      } catch (err) {}
+    };
   }
 
   function buildQueueForLessons(lessons) {

@@ -22,18 +22,18 @@
     },
     {
       "id": "breadventure-showcase",
-      "title": "Breadventure Land (Single Unified Showcase)",
+      "title": "Breadventure Land (Modular Showcase Hub)",
       "color": "#7b1fa2",
-      "summary": "The one unified Breadventure Land showcase: working interactive 60×38 Continent + Surface + Underworld maps right at the top, followed by the full linked Act 1 → Act 3 plot & playthrough guide, the complete approved gallery (bosses, monsters, NPCs, guildhalls, classes, dungeons, items, steeds, familiars, charms, misconceptions & sprites), and pending items yet to be approved at the bottom.",
+      "summary": "The 6-wing Modular Showcase Hub (Hub & Decisions, Quests & Tree, Maps & World, Story & Comics, Bestiary & NPCs, Wearables & Mechanics) with live interactive maps, Quest Tree, and the bottom Decisions Bar for keeping, tweaking or cutting pending items.",
       "previewUrl": "/admin/showcase.html",
       "needsSignOffCount": 1,
-      "needsSignOffNote": "Working 60×38 map, full linked plot, approved gallery & final unapproved picks at the bottom"
+      "needsSignOffNote": "6 modular wings + interactive maps + Decisions Bar"
     },
     {
       "id": "exam-bank-showcase",
       "title": "Exam Bank",
       "color": "#8c0013",
-      "summary": "All original Edexcel-style exam questions & mark schemes rendered in both Revision Notes and 16:9 Class Slides views, filterable by subject, topic and Separate/Double Award.",
+      "summary": "All original Edexcel-style exam questions & mark schemes rendered in both Revision Notes and 16:9 Class Slides views, filterable by subject, topic and Double/Single Award.",
       "previewUrl": "/lessons/assets/exam-bank/preview.html",
       "needsSignOffCount": 1,
       "needsSignOffNote": "Pilot exam bank topics (B1, B2a–2f, C1a/1f/1g, P8)"

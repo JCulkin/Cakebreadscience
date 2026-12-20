@@ -85,7 +85,7 @@ function authBar() {
 
 function groups() {
   const g = {};
-  Object.entries(data).forEach(([key, r]) => { (g[r.qid] = g[r.qid] || []).push({ key, ...r }); });
+  Object.entries(data || {}).forEach(([key, r]) => { if (!r || !r.qid) return; (g[r.qid] = g[r.qid] || []).push({ key, ...r }); });
   return Object.entries(g).map(([qid, reps]) => ({ qid, reps: reps.sort((a, b) => b.t - a.t), open: reps.filter(r => !r.resolved).length }))
     .sort((a, b) => b.open - a.open || b.reps[0].t - a.reps[0].t);
 }
@@ -115,7 +115,7 @@ function draw() {
     </div></div>`).join('');
   out.querySelectorAll('[data-fix]').forEach(b => b.onclick = async () => {
     const qid = b.dataset.fix, upd = {};
-    Object.entries(data).forEach(([k, r]) => { if (r.qid === qid && !r.resolved) upd[k + '/resolved'] = true; });
+    Object.entries(data || {}).forEach(([k, r]) => { if (r && r.qid === qid && !r.resolved) upd[k + '/resolved'] = true; });
     try {
       if (window.CBSNet && CBSNet.rtUpdate) await CBSNet.rtUpdate('specQuizReports', upd, 10000);
       else await firebase.database().ref('specQuizReports').update(upd);
@@ -139,8 +139,10 @@ function copyForClaude() {
 }
 
 try {
-  firebase.initializeApp(window.firebaseConfig);
+  if (!firebase.apps.length) firebase.initializeApp(window.firebaseConfig);
+  let rtRef = null, rtCb = null;
   firebase.auth().onAuthStateChanged(u => {
+    if (rtRef && rtCb) { rtRef.off('value', rtCb); rtRef = null; rtCb = null; }
     user = u; authBar(); data = {};
     const ok = !!(u && (window.ADMIN_EMAILS || []).includes(u.email));
     if ($('adminNav')) $('adminNav').hidden = !ok;
@@ -151,7 +153,9 @@ try {
         .catch(e => { $('out').innerHTML = `<p class="note">Could not read reports (${esc(e.message)}).</p>`; });
     }
     if (firebase.database) {
-      firebase.database().ref('specQuizReports').on('value', s => { data = s.val() || {}; draw(); },
+      rtRef = firebase.database().ref('specQuizReports');
+      rtCb = s => { data = s.val() || {}; draw(); };
+      rtRef.on('value', rtCb,
         e => { if (!Object.keys(data).length) $('out').innerHTML = `<p class="note">Could not read reports (${esc(e.message)}). The Realtime Database rules need to allow admins to read <code>specQuizReports</code>.</p>`; });
     }
   });

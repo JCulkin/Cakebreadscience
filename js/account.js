@@ -106,7 +106,7 @@
       box.innerHTML = `${simBtn}${admin ? '<a class="adm" href="/admin/" title="Admin console">⚙️ Admin</a><a class="tq" href="/quiz/quiz.html?team" title="Team quiz for the board">👥 Team quiz</a>' : ''}${location.pathname.startsWith('/today') ? '' : '<a class="day" href="/today/">Student Home</a>'}${hlp}<span class="who"><small>Signed in</small>${first(u).replace(/[<>&"]/g, '')}</span><button type="button" class="out">Sign out</button>`;
       box.querySelector('.out').onclick = () => {
         if (window.CBSNet && CBSNet.clearSession) CBSNet.clearSession();
-        else { try { ['cbs.adventurer.nick', 'cbs.adventurer.base', 'cbs.adventurer.eq', 'cbs.plain', 'cbs.course', 'cbs.year.cache', 'cbs.questing.uid', 'cbs.tour.v1', 'cbs.games.ok'].forEach(k => localStorage.removeItem(k)); } catch (e) {} }
+        else { try { ['cbs.adventurer.nick', 'cbs.adventurer.base', 'cbs.adventurer.eq', 'cbs.adventurer.state', 'cbs.plain', 'cbs.course', 'cbs.year.cache', 'cbs.questing.uid', 'cbs.tour.v1', 'cbs.games.ok', 'cbs.games.ok2', 'specquiz.reportQueue'].forEach(k => localStorage.removeItem(k)); } catch (e) {} }
         auth.signOut();
       };
       wireSim();

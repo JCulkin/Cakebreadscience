@@ -107,10 +107,25 @@ async function deleteBlockedAccount(uid) {
   if (item.hasDoc) return deleteStudent(uid, $('sDelMsg'));
   if (!confirm(`Remove blocked record for ${item.name}${item.email ? ` (${item.email})` : ''}?\n\nTheir Google login stays in Firebase Authentication; if they try to sign in again they will appear as a new pending request.`)) return;
   try {
-    await RT.ref('gameAccess/' + uid).remove();
+    const rtDel = [
+      RT.ref('gameAccess/' + uid).remove(),
+      RT.ref('specQuizBoard/' + uid).remove().catch(() => {}),
+      RT.ref('bland/state/' + uid).remove().catch(() => {}),
+      RT.ref('bland/pub/' + uid).remove().catch(() => {}),
+      RT.ref('bland/exp/' + uid).remove().catch(() => {}),
+      RT.ref('school/pastPaperChecks/' + uid).remove().catch(() => {}),
+      DB.collection('specProgress').doc(uid).delete().catch(() => {}),
+      ...Object.keys(D.games || {}).filter(b => D.games[b] && D.games[b][uid]).map(b => RT.ref(`gameScores/${b}/${uid}`).remove().catch(() => {}))
+    ];
+    await Promise.all(rtDel);
     delete GM.access[uid];
+    if (D.board) delete D.board[uid];
+    Object.keys(D.games || {}).forEach(b => { if (D.games[b]) delete D.games[b][uid]; });
+    if (typeof BL !== 'undefined') { if (BL.states) delete BL.states[uid]; if (BL.pubs) delete BL.pubs[uid]; }
+    if (typeof BL_EXP_DATA !== 'undefined') delete BL_EXP_DATA[uid];
     refreshStudentLists();
-    drawBlockedCard(); drawOverview(); drawGames();
+    drawBlockedCard(); drawOverview(); drawBoards(); drawGames();
+    if (typeof BL !== 'undefined' && BL.world) drawBland();
     if ($('sDelMsg')) { $('sDelMsg').className = 'msg ok'; $('sDelMsg').textContent = `Removed blocked record for ${item.name}.`; }
   } catch (e) {
     if ($('sDelMsg')) { $('sDelMsg').className = 'msg err'; $('sDelMsg').textContent = 'Could not remove: ' + (e.code || e.message); }
@@ -249,7 +264,7 @@ async function drawChar(s) {
       <tr><td>Moves</td><td>${BL.movesOf(st)}${st.bonus ? ` <span class="small muted">(${st.bonus} extra from you)</span>` : ''}</td></tr>
       <tr><td>Tonight</td><td>${camp ? `⛺ camped at <b>${esc(camp.name)}</b> with ${st.camp.n} attack${st.camp.n > 1 ? 's' : ''}` : '<span class="muted">not camped</span>'}${on.length ? ' · ' + on.join(', ') : ''}</td></tr>
       ${brews.length ? `<tr><td>Brews held</td><td>${brews.join(' · ')}</td></tr>` : ''}
-      ${st.under || (st.depth || {})[BL.MINE] ? `<tr><td>The mine</td><td>${st.under ? 'dug through: can reach the Underworld' : `deepest floor ${(st.depth || {})[BL.MINE]}`}</td></tr>` : ''}
+      ${st.under || (st.depth || {})[BL.MINE] ? `<tr><td>The mine</td><td>${st.under ? 'dug through: can reach the Underworld' : `deepest floor ${esc((st.depth || {})[BL.MINE])}`}</td></tr>` : ''}
       ${st.pending ? `<tr><td>Waiting</td><td>🎁 ${st.pending.coins || 0} coins${pendItems.length ? ' + ' + pendItems.map(i => esc((ADV_BY[i] || { name: i }).name)).join(', ') : ''} (collected next time they open the map)</td></tr>` : ''}
       ${inboxList.length ? `<tr><td>Unread</td><td class="small">${inboxList.map(esc).join('<br>')}</td></tr>` : ''}
       ${pub ? `<tr><td>Last map visit</td><td>${ago(pub.t)} · stats then: 💪 ${pub.str} ❤ ${pub.hp} ✨ ${pub.mag}, level ${pub.lvl}</td></tr>` : ''}</table>
@@ -298,14 +313,14 @@ function openStudent(uid) {
       ${s.prog ? `<button class="btn alt sm" id="hid">${s.hide ? 'Show on leaderboards' : 'Hide from leaderboards'}</button>` : ''}</div><div class="msg" id="dMsg"></div></div>
     <div class="card" id="dChar"><h3 style="margin-top:0">Their character</h3><p class="muted small">Loading…</p></div>
     ${P ? `<div class="kpis" style="margin-top:4px"><div class="kpi"><div class="big">${s.level}</div><small>level · ${s.xp} XP</small></div><div class="kpi"><div class="big">${s.pts}</div><small>spec points secured ${sciChips(s.per)}</small></div>
-      <div class="kpi"><div class="big">${s.secQ}</div><small>questions secured</small></div><div class="kpi"><div class="big">${s.answered}</div><small>answers given · ${P.correct || 0} right</small></div>
-      <div class="kpi"><div class="big">${P.missions || 0}</div><small>missions in total</small></div><div class="kpi"><div class="big">${s.coins}</div><small>coins · ${s.bag} items found</small></div></div>
+      <div class="kpi"><div class="big">${s.secQ}</div><small>questions secured</small></div><div class="kpi"><div class="big">${s.answered}</div><small>answers given · ${Number(P.correct) || 0} right</small></div>
+      <div class="kpi"><div class="big">${Number(P.missions) || 0}</div><small>missions in total</small></div><div class="kpi"><div class="big">${s.coins}</div><small>coins · ${s.bag} items found</small></div></div>
       <div class="card"><h3 style="margin-top:0">Last 14 days</h3>${stripHtml(s.d14)}<p class="small muted" style="margin-top:4px">Green = mission, blue = flashcards. Last 7 days: ${s.m7} missions, ${s.c7} cards.</p></div>
       <div class="card"><h3 style="margin-top:0">Topics</h3><div class="legend"><span style="--c:var(--s)">Secured</span><span style="--c:var(--r)">Rusty</span><span style="--c:var(--l)">Learning</span></div><table>${topicBars(s.a)}</table></div>
       ${s.weak.length ? `<div class="card"><h3 style="margin-top:0">Flashcards they found hard</h3><p>${s.weak.map(k => `<span class="tag">${esc(k)}</span>`).join(' ')}</p></div>` : ''}
-      ${missed.length ? `<div class="card"><h3 style="margin-top:0">Questions they get wrong most</h3><table>${missed.map(([id, x]) => { const q = QBYID[id]; return `<tr><td class="small"><b>${esc(id)}</b> ${q ? esc(strip(q.q || '(calculation)')).slice(0, 140) : ''}</td><td class="n small">${(x.r || 0)}/${x.n} right</td></tr>`; }).join('')}</table></div>` : ''}`
+      ${missed.length ? `<div class="card"><h3 style="margin-top:0">Questions they get wrong most</h3><table>${missed.map(([id, x]) => { const q = QBYID[id]; return `<tr><td class="small"><b>${esc(id)}</b> ${q ? esc(strip(q.q || '(calculation)')).slice(0, 140) : ''}</td><td class="n small">${Number(x.r) || 0}/${Number(x.n) || 0} right</td></tr>`; }).join('')}</table></div>` : ''}`
     : '<p class="muted" style="margin:12px 0">Hasn\'t played Breadventure Land yet.</p>'}
-    <div class="card"><h3 style="margin-top:0">Other tools</h3><p>Flashcards studied (all time): <b>${s.fc}</b><br>Revision notes read: ${(() => { const nr = s.notesRead || []; if (!nr.length) return '<span class="muted">none</span>'; const fmtK = k => { const m = String(k).match(/^(biology|chemistry|physics)[/_]([0-9]+[a-z]?)$/i); return m ? m[1][0].toUpperCase() + m[1].slice(1).toLowerCase() + ' ' + m[2] : k; }; return `<b>${nr.length}</b> (${nr.map(([k, ts]) => `<span title="Marked read ${new Date(ts).toLocaleDateString('en-GB')}">${esc(fmtK(k))}</span>`).join(', ')})`; })()}<br>Spec tracker, rated confident: Biology ${s.trk[0] ?? '–'}% · Chemistry ${s.trk[1] ?? '–'}% · Physics ${s.trk[2] ?? '–'}%<br>Physics long answers: ${(() => { const p = s.raw.longAnswersSummary && s.raw.longAnswersSummary.physics; const lnk = `<a href="/interactive/physics-long-answer/learned.html?uid=${encodeURIComponent(s.uid)}" target="_blank">Learning bank →</a>`; return p ? `<b>${p.attempted || 0}</b> attempted · <b>${p.firstMarks || 0}/${p.possibleMarks || 0}</b> first-answer marks · <b>${p.learnedPoints || 0}</b> points learned · ${lnk}` : `none · ${lnk}`; })()}</p></div>
+    <div class="card"><h3 style="margin-top:0">Other tools</h3><p>Flashcards studied (all time): <b>${s.fc}</b><br>Revision notes read: ${(() => { const nr = s.notesRead || []; if (!nr.length) return '<span class="muted">none</span>'; const fmtK = k => { const m = String(k).match(/^(biology|chemistry|physics)[/_]([0-9]+[a-z]?)$/i); return m ? m[1][0].toUpperCase() + m[1].slice(1).toLowerCase() + ' ' + m[2] : k; }; return `<b>${nr.length}</b> (${nr.map(([k, ts]) => `<span title="Marked read ${new Date(ts).toLocaleDateString('en-GB')}">${esc(fmtK(k))}</span>`).join(', ')})`; })()}<br>Spec tracker, rated confident: Biology ${s.trk[0] ?? '–'}% · Chemistry ${s.trk[1] ?? '–'}% · Physics ${s.trk[2] ?? '–'}%<br>Physics long answers: ${(() => { const p = s.raw.longAnswersSummary && s.raw.longAnswersSummary.physics; const lnk = `<a href="/interactive/physics-long-answer/learned.html?uid=${encodeURIComponent(s.uid)}" target="_blank">Learning bank →</a>`; return p ? `<b>${Number(p.attempted) || 0}</b> attempted · <b>${Number(p.firstMarks) || 0}/${Number(p.possibleMarks) || 0}</b> first-answer marks · <b>${Number(p.learnedPoints) || 0}</b> points learned · ${lnk}` : `none · ${lnk}`; })()}</p></div>
     ${dangerCard}`;
   $('dim').classList.add('on'); $('drawer').classList.add('on'); $('drawer').scrollTop = 0;
   if (typeof wireStudentPastPapers === 'function') wireStudentPastPapers(s);

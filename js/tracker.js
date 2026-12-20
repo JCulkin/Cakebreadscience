@@ -79,7 +79,7 @@
   async function saveRemote(migrated) {
     if (!uid || !Object.keys(pending).length) return;
     const saveUid = uid;
-    const uk = 'cbs.tracker.unsynced.' + saveUid;
+    const uk = 'cbs.tracker.conf.unsynced.' + saveUid;
     const body = { conf: pending, confAt: Date.now() }; if (migrated) body.confMigrated = true;
     const sent = pending; pending = {};
     const uns = Object.assign(readLocal(uk), sent);

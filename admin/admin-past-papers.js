@@ -13,7 +13,7 @@ async function loadPastPapers() {
     PP_ADM.err = (e && (e.code || e.message)) || String(e);
     PP_ADM.loaded = true;
   }
-  if (typeof drawTeach === 'function' && TCH.data) drawTeach();
+  if (typeof drawTeach === 'function' && (TCH.data || TCH.y === 'pastpapers')) drawTeach();
   if (typeof renderOverviewPastPapers === 'function') renderOverviewPastPapers();
   if (typeof openUid !== 'undefined' && openUid && $('drawer') && $('drawer').classList.contains('on')) openStudent(openUid);
 }
@@ -105,8 +105,8 @@ function studentPastPapersCard(s) {
   return `<div class="card" id="dPastPapers" style="margin-top:12px;border-color:#005e22">
     <h3 style="margin-top:0">📄 Year 11 Past Papers (${ov.confirmed}/${ov.target} confirmed${ov.claimed ? ` · ${ov.claimed} waiting` : ''})</h3>
     ${barBlock(ov, '#111')}
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px">${PP.SCIS.map(sc => barBlock(st.by[sc.k], sc.col)).join('')}</div>
-    ${active.length ? `<table>${rows}</table>` : '<p class="small muted">No past papers assigned yet.</p>'}
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:8px">${PP.SCIS.map(sc => barBlock(st.by[sc.k], sc.col)).join('')}</div>
+    ${active.length ? `<div class="wrapx"><table>${rows}</table></div>` : '<p class="small muted">No past papers assigned yet.</p>'}
   </div>`;
 }
 
@@ -118,7 +118,7 @@ function wireStudentPastPapers(s) {
     try {
       await ppSetConfirmed(s.uid, b.dataset.dppConf, b.dataset.on === '1');
       renderOverviewPastPapers();
-      if (TCH.data) drawTeach();
+      if (TCH.data || TCH.y === 'pastpapers') drawTeach();
       openStudent(s.uid);
     } catch (e) { b.disabled = false; alert('Could not save: ' + (e.code || e.message)); }
   });
@@ -127,7 +127,7 @@ function wireStudentPastPapers(s) {
     try {
       await ppReturnClaim(s.uid, b.dataset.dppRet);
       renderOverviewPastPapers();
-      if (TCH.data) drawTeach();
+      if (TCH.data || TCH.y === 'pastpapers') drawTeach();
       openStudent(s.uid);
     } catch (e) { b.disabled = false; alert('Could not return: ' + (e.code || e.message)); }
   });

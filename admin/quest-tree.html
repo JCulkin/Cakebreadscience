@@ -70,7 +70,7 @@ main{max-width:1360px;margin:0 auto;padding:18px 18px 48px}
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-firebase.initializeApp(window.firebaseConfig);
+if (!firebase.apps.length) firebase.initializeApp(window.firebaseConfig);
 const auth = firebase.auth();
 let DB = null, RT = null;
 
@@ -80,7 +80,7 @@ async function loadLive() {
     const [us, bl, acc] = await Promise.all([
       window.CBSNet && CBSNet.fsList ? CBSNet.fsList('users', 15000) : DB.collection('users').get(),
       window.CBSNet && CBSNet.rtGet ? CBSNet.rtGet('bland', 15000) : RT.ref('bland').once('value').then(s => s.val()),
-      (window.CBSNet && CBSNet.rtGet ? CBSNet.rtGet('gameAccess', 10000) : RT.ref('gameAccess').once('value').then(s => s.val())).catch(() => ({}))
+      window.CBSNet && CBSNet.rtGet ? CBSNet.rtGet('gameAccess', 12000) : RT.ref('gameAccess').once('value').then(s => s.val())
     ]);
     const states = (bl && bl.state) || {}, pubs = (bl && bl.pub) || {}, exps = (bl && bl.exp) || {}, access = acc || {};
     const admins = window.ADMIN_EMAILS || [];
@@ -109,7 +109,8 @@ async function loadLive() {
 
     // Include any RTDB map player not yet present in Firestore users
     Object.keys(states).forEach(uid => {
-      if (seenUids.has(uid) || isBlockedUid(uid) || (pubs[uid] && pubs[uid].admin)) return;
+      const a = access[uid];
+      if (seenUids.has(uid) || isBlockedUid(uid) || (a && (a.status === 'pending' || admins.includes(a.email))) || (pubs[uid] && pubs[uid].admin)) return;
       students.push({
         uid,
         name: (pubs[uid] && pubs[uid].name) || uid,

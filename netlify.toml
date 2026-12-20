@@ -128,7 +128,31 @@
   force = true
 
 [[redirects]]
+  from = "https://cakebreadscience.com/admin/showcase"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "https://cakebreadscience.com/admin/showcase/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
   from = "https://cakebreadscience.com/admin/showcase.html"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "https://www.cakebreadscience.com/admin/showcase"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "https://www.cakebreadscience.com/admin/showcase/*"
   to = "/404.html"
   status = 404
   force = true
@@ -140,7 +164,19 @@
   force = true
 
 [[redirects]]
+  from = "https://cakebreadscience.com/lessons/assets/exam-bank/preview"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
   from = "https://cakebreadscience.com/lessons/assets/exam-bank/preview.html"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "https://www.cakebreadscience.com/lessons/assets/exam-bank/preview"
   to = "/404.html"
   status = 404
   force = true
@@ -224,7 +260,19 @@
   force = true
 
 [[redirects]]
+  from = "https://cakebreadscience.com/how-to-use/science-of-learning"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
   from = "https://cakebreadscience.com/how-to-use/science-of-learning.html"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "https://www.cakebreadscience.com/how-to-use/science-of-learning"
   to = "/404.html"
   status = 404
   force = true
@@ -237,7 +285,19 @@
 
 # Block the staging-only lesson comparer on the live production domain
 [[redirects]]
+  from = "https://cakebreadscience.com/lessons/diff"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
   from = "https://cakebreadscience.com/lessons/diff/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "https://www.cakebreadscience.com/lessons/diff"
   to = "/404.html"
   status = 404
   force = true
@@ -249,7 +309,19 @@
   force = true
 
 [[redirects]]
+  from = "https://cakebreadscience.com/interactive/lessons/diff"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
   from = "https://cakebreadscience.com/interactive/lessons/diff/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "https://www.cakebreadscience.com/interactive/lessons/diff"
   to = "/404.html"
   status = 404
   force = true
@@ -294,7 +366,19 @@
 
 # Block the staging-only worksheet comparer on the live production domain
 [[redirects]]
+  from = "https://cakebreadscience.com/printables/worksheets/diff"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
   from = "https://cakebreadscience.com/printables/worksheets/diff/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "https://www.cakebreadscience.com/printables/worksheets/diff"
   to = "/404.html"
   status = 404
   force = true
@@ -306,7 +390,19 @@
   force = true
 
 [[redirects]]
+  from = "https://cakebreadscience.com/worksheets/diff"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
   from = "https://cakebreadscience.com/worksheets/diff/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "https://www.cakebreadscience.com/worksheets/diff"
   to = "/404.html"
   status = 404
   force = true
@@ -405,6 +501,12 @@
   for = "/js/*"
   [headers.values]
     Cache-Control = "public, max-age=3600"
+
+# Always revalidate the games gate script so key/policy changes roll out without stale-cache redirect loops
+[[headers]]
+  for = "/js/game-gate.js"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
 
 [[headers]]
   for = "/css/*"

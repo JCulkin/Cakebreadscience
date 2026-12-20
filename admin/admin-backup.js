@@ -1,6 +1,6 @@
 /* Cakebread Science — Admin Backup/Restore & Games/Account Approvals */
 /* ---------- Backup (Firestore + Realtime Database, v3) ---------- */
-const RTDB_NODES = ['school', 'bland', 'gameAccess', 'gameScores', 'specQuizBoard', 'specQuizReports', 'musicBook'];
+const RTDB_NODES = ['school', 'bland', 'gameAccess', 'gameLog', 'gameScores', 'specQuizBoard', 'specQuizReports', 'musicBook'];
 $('exp').onclick = async () => {
   $('exp').disabled = true; $('impBtn').disabled = true; $('bMsg').className = 'msg'; $('bMsg').textContent = 'Exporting Firestore and Realtime Database…';
   try {
@@ -17,6 +17,7 @@ $('exp').onclick = async () => {
     RTDB_NODES.forEach((k, i) => { if (rtVals[i].ok) { if (rtVals[i].v != null) out.rtdb[k] = rtVals[i].v; } else failed.push(k); });
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 1)], { type: 'application/json' }));
     a.download = `cakebread-backup-${TODAY}.json`; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 60000);
     const rtList = Object.keys(out.rtdb);
     $('bMsg').className = failed.length ? 'msg err' : 'msg ok';
     $('bMsg').textContent = `Downloaded ${Object.keys(out.users).length} students, ${Object.keys(out.specProgress).length} trackers, and ${rtList.length} Realtime Database nodes (${rtList.join(', ') || 'none'}).` + (failed.length ? ` Could not read: ${failed.join(', ')}.` : '');
@@ -27,20 +28,23 @@ $('impBtn').onclick = () => $('imp').click();
 $('imp').onchange = e => { const f = e.target.files[0]; if (!f) return; const rd = new FileReader();
   rd.onload = async () => {
     try {
-      const b = JSON.parse(rd.result); if (!b.users && !b.rtdb) throw new Error('nothing recognisable in this backup file');
+      const b = JSON.parse(rd.result); if (!b || typeof b !== 'object' || (!b.users && !b.rtdb && !b.specProgress)) throw new Error('nothing recognisable in this backup file');
       const uCount = Object.keys(b.users || {}).length, spCount = Object.keys(b.specProgress || {}).length;
       const rtKeys = Object.keys(b.rtdb || {}).filter(k => RTDB_NODES.includes(k));
+      if (uCount + spCount + rtKeys.length === 0) throw new Error('backup file contains no student, tracker or database data');
       const parts = []; if (uCount) parts.push(`${uCount} students`); if (spCount) parts.push(`${spCount} trackers`); if (rtKeys.length) parts.push(`Realtime Database (${rtKeys.join(', ')})`);
       if (!confirm(`Restore the backup from ${b.exportedAt ? new Date(b.exportedAt).toLocaleString('en-GB') : 'an unknown date'}?\n\nWill overwrite: ${parts.join(' + ')}.\nThis cannot be undone.`)) return;
       $('exp').disabled = true; $('impBtn').disabled = true;
       $('bMsg').className = 'msg'; $('bMsg').textContent = 'Restoring…';
-      for (const [uid, d] of Object.entries(b.users || {})) await DB.collection('users').doc(uid).set(d);
-      for (const [uid, d] of Object.entries(b.specProgress || {})) await DB.collection('specProgress').doc(uid).set(d);
+      const fsFail = [];
+      for (const [uid, d] of Object.entries(b.users || {})) { try { await DB.collection('users').doc(uid).set(d); } catch (err) { fsFail.push('users/' + uid + ': ' + (err.code || err.message)); } }
+      for (const [uid, d] of Object.entries(b.specProgress || {})) { try { await DB.collection('specProgress').doc(uid).set(d); } catch (err) { fsFail.push('specProgress/' + uid + ': ' + (err.code || err.message)); } }
       const rtFail = [];
       for (const k of rtKeys) { try { await RT.ref(k).set(b.rtdb[k]); } catch (err) { rtFail.push(k + ': ' + (err.code || err.message)); } }
-      $('bMsg').className = rtFail.length ? 'msg err' : 'msg ok';
-      $('bMsg').textContent = rtFail.length ? `Firestore restored, but some Realtime Database nodes failed: ${rtFail.join('; ')}` : `Restored ${parts.join(' + ')}.`;
-      load();
+      const allFail = [...fsFail, ...rtFail];
+      $('bMsg').className = allFail.length ? 'msg err' : 'msg ok';
+      $('bMsg').textContent = allFail.length ? `Partial restore — some items failed (${allFail.length}): ${allFail.slice(0, 5).join('; ')}` : `Restored ${parts.join(' + ')}.`;
+      await load();
     } catch (err) { $('bMsg').className = 'msg err'; $('bMsg').textContent = 'Restore failed: ' + err.message; }
     finally { $('exp').disabled = false; $('impBtn').disabled = false; e.target.value = ''; }
   };
@@ -56,8 +60,16 @@ const mins = r => Math.max(0, Math.round(((r.last || r.t) - r.t) / 60000));
 async function loadGames() {
   $('p-games').innerHTML = '<div class="empty">Loading games…</div>';
   try {
-    const [a, l] = await Promise.all([RT.ref('gameAccess').once('value'), RT.ref('gameLog').orderByChild('t').limitToLast(3000).once('value')]);
-    GM.access = a.val() || {}; GM.log = []; l.forEach(c => { const v = c.val(); if (v && v.t) GM.log.push(v); }); GM.log.reverse(); GM.ok = true; GM.loaded = true;
+    const getAcc = window.CBSNet && CBSNet.rtGet ? CBSNet.rtGet('gameAccess', 15000) : CBSUI.within(RT.ref('gameAccess').once('value'), 15000, 'gameAccess timeout').then(s => s.val());
+    const getLog = CBSUI.within(RT.ref('gameLog').orderByChild('t').limitToLast(3000).once('value'), 15000, 'gameLog timeout')
+      .then(l => { const out = []; l.forEach(c => { const v = c.val(); if (v && v.t) out.push(v); }); return out.reverse(); })
+      .catch(async () => {
+        if (!(window.CBSNet && CBSNet.rtGet)) throw new Error('gameLog timeout');
+        const raw = await CBSNet.rtGet('gameLog', 15000);
+        return Object.values(raw || {}).filter(v => v && v.t).sort((a, b) => b.t - a.t).slice(0, 3000);
+      });
+    const [aVal, logArr] = await Promise.all([getAcc, getLog]);
+    GM.access = aVal || {}; GM.log = logArr; GM.ok = true; GM.loaded = true;
     if (typeof refreshStudentLists === 'function') refreshStudentLists();
   } catch (e) { GM.ok = false; GM.loaded = true; GM.err = e.code || e.message; }
   drawOverview(); drawStudents(); drawMap(); drawQuestions(); drawBoards();
@@ -92,31 +104,41 @@ async function setGameAccess(uid, gamesStatus, extra) {
 function renderOverviewApprovals(ovMsg) {
   const oldNote = $('gPendNote'); if (oldNote) oldNote.remove();
   if (!GM.loaded || !GM.ok) return;
-  const sitePend = Object.entries(GM.access).filter(([, v]) => v && v.status === 'pending').sort((a, b) => (a[1].t || 0) - (b[1].t || 0));
-  const blkUids = (D && D.blockedUids) || new Set();
-  const gamePend = Object.entries(GM.access).filter(([u, v]) => v && v.games === 'pending' && v.status !== 'blocked' && v.status !== 'pending' && !blkUids.has(u));
+  const sitePend = Object.entries(GM.access).filter(([, v]) => v && v.status === 'pending' && !isAdminEmail(v.email)).sort((a, b) => (a[1].t || 0) - (b[1].t || 0));
+  const hidUids = (D && D.hiddenUids) || new Set();
+  const gamePend = Object.entries(GM.access).filter(([u, v]) => v && v.games === 'pending' && v.status !== 'blocked' && v.status !== 'pending' && !hidUids.has(u) && !isAdminEmail(v.email));
   if (!sitePend.length && !gamePend.length && !ovMsg) return;
   const rows = sitePend.map(([u, v]) => `<tr><td><b>${esc(v.name || v.email || u)}</b>${v.email ? `<div class="small muted">${esc(v.email)}</div>` : ''}</td><td class="small muted">asked ${ago(v.t)}</td><td style="text-align:right;white-space:nowrap"><button class="btn sm" data-ov-ga="${esc(u)}" data-s="approved">Approve</button> <button class="btn sm warn" data-ov-ga="${esc(u)}" data-s="blocked">Block</button></td></tr>`).join('');
-  $('p-overview').insertAdjacentHTML('afterbegin', `<div class="card" id="gPendNote" style="border-color:#ca8a04;background:#fffbe6"><h2>🔐 Accounts waiting for approval (${sitePend.length})</h2>${ovMsg ? `<div class="msg ok" style="margin-bottom:8px">${esc(ovMsg)}</div>` : ''}${sitePend.length ? `<p class="small muted">New Google accounts need your approval before they can open lessons, worksheets, flashcards or Questing. Blocking removes them everywhere (kept only in Blocked accounts at the bottom of Students).</p>${sitePend.length > 1 ? '<div class="acts"><button class="btn sm" id="ovGAll">Approve all waiting</button></div>' : ''}<table>${rows}</table>` : ''}${gamePend.length ? `<p class="small" style="margin-top:8px">🎮 <b>${gamePend.length}</b> approved student${gamePend.length === 1 ? '' : 's'} asking to play Elevenstudents games · <button class="btn alt sm" data-go="games">Review on Games tab →</button></p>` : ''}</div>`);
+  const heading = sitePend.length ? `🔐 Accounts waiting for approval (${sitePend.length})` : gamePend.length ? `🎮 Games approval waiting (${gamePend.length})` : '🔐 Account approvals';
+  $('p-overview').insertAdjacentHTML('afterbegin', `<div class="card" id="gPendNote" style="border-color:#ca8a04;background:#fffbe6"><h2>${heading}</h2>${ovMsg ? `<div class="msg ok" style="margin-bottom:8px">${esc(ovMsg)}</div>` : ''}${sitePend.length ? `<p class="small muted">New Google accounts need your approval before they can open lessons, worksheets, flashcards or Questing. Blocking removes them everywhere (kept only in Blocked accounts at the bottom of Students).</p>${sitePend.length > 1 ? '<div class="acts"><button class="btn sm" id="ovGAll">Approve all waiting</button></div>' : ''}<table>${rows}</table>` : ''}${gamePend.length ? `<p class="small" style="margin-top:8px">🎮 <b>${gamePend.length}</b> approved student${gamePend.length === 1 ? '' : 's'} asking to play Elevenstudents games · <button class="btn alt sm" data-go="games">Review on Games tab →</button></p>` : ''}</div>`);
   const card = $('gPendNote');
   card.querySelectorAll('[data-ov-ga]').forEach(b => b.onclick = async () => {
+    b.disabled = true;
     try { await setAccess(b.dataset.ovGa, b.dataset.s); renderOverviewApprovals(b.dataset.s === 'approved' ? 'Account approved.' : 'Account blocked (moved to Students → Blocked accounts).'); }
-    catch (e) { renderOverviewApprovals('Could not save: ' + (e.code || e.message)); }
+    catch (e) { b.disabled = false; renderOverviewApprovals('Could not save: ' + (e.code || e.message)); }
   });
   if ($('ovGAll')) $('ovGAll').onclick = async () => {
-    try { for (const [u] of sitePend) await setAccess(u, 'approved'); renderOverviewApprovals('Approved everyone who was waiting.'); }
-    catch (e) { renderOverviewApprovals('Could not save: ' + (e.code || e.message)); }
+    const btn = $('ovGAll'); btn.disabled = true;
+    try {
+      const now = Date.now();
+      for (const [u, cur] of sitePend) {
+        const v = Object.assign({ name: cur.name || '', email: cur.email || '', t: cur.t || now }, cur, { status: 'approved', by: ME.email, at: now });
+        await RT.ref('gameAccess/' + u).set(v); GM.access[u] = v;
+      }
+      redrawAllAdmin();
+      renderOverviewApprovals('Approved everyone who was waiting.');
+    } catch (e) { btn.disabled = false; renderOverviewApprovals('Could not save: ' + (e.code || e.message)); }
   };
 }
 function drawGames(msg) {
   const el = $('p-games');
   if (!GM.loaded) return;
-  const blkUids = (D && D.blockedUids) || new Set();
-  const realStudents = (D ? D.students : []).filter(s => !isAdminEmail(s.email) && !blkUids.has(s.uid));
+  const hidUids = (D && D.hiddenUids) || new Set();
+  const realStudents = (D ? D.students : []).filter(s => !isAdminEmail(s.email) && !hidUids.has(s.uid));
   const byUidStu = new Map(realStudents.map(s => [s.uid, s]));
   // Only show approved/real students on the Games tab — never blocked or unapproved strangers
   const gamePend = Object.entries(GM.access)
-    .filter(([u, v]) => v && v.games === 'pending' && v.status !== 'blocked' && v.status !== 'pending' && !blkUids.has(u) && !isAdminEmail(v.email || (byUidStu.get(u) || {}).email))
+    .filter(([u, v]) => v && v.games === 'pending' && v.status !== 'blocked' && v.status !== 'pending' && !hidUids.has(u) && !isAdminEmail(v.email || (byUidStu.get(u) || {}).email))
     .sort((a, b) => (a[1].gamesAt || a[1].t || 0) - (b[1].gamesAt || b[1].t || 0));
   if ($('gTab')) $('gTab').textContent = gamePend.length ? `Games (${gamePend.length})` : 'Games';
   renderOverviewApprovals();
@@ -125,7 +147,7 @@ function drawGames(msg) {
   if (!GM.ok) { el.innerHTML = `<div class="card"><h2>Games access isn't switched on yet</h2><p class="muted">Couldn't read <code>gameAccess</code> / <code>gameLog</code> (${esc(GM.err)}). Publish the Realtime Database rules first.</p></div>`; return; }
 
   const since = Date.now() - 7 * DAY;
-  const cleanLog = GM.log.filter(r => !blkUids.has(r.uid));
+  const cleanLog = GM.log.filter(r => !hidUids.has(r.uid));
   const byUid = {}; cleanLog.forEach(r => { const b = byUid[r.uid] = byUid[r.uid] || { n: 0, n7: 0, m7: 0, last: 0 }; b.n++; b.last = Math.max(b.last, r.t); if (r.t >= since) { b.n7++; b.m7 += mins(r); } });
   const nm = (uid, v) => esc((byUidStu.get(uid) || {}).name || (v && (v.name || v.email)) || uid);
   const em = (uid, v) => { const e = (byUidStu.get(uid) || {}).email || (v && v.email) || ''; return e ? `<div class="small muted">${esc(e)}</div>` : ''; };
@@ -139,7 +161,7 @@ function drawGames(msg) {
   });
   // Also include site-approved accounts in GM.access that haven't created a Firestore doc yet
   Object.entries(GM.access).forEach(([u, v]) => {
-    if (!v || v.status !== 'approved' || byUidStu.has(u) || blkUids.has(u) || isAdminEmail(v.email)) return;
+    if (!v || v.status !== 'approved' || byUidStu.has(u) || hidUids.has(u) || isAdminEmail(v.email)) return;
     const gst = v.games === 'approved' ? 'approved' : v.games === 'blocked' ? 'blocked' : v.games === 'pending' ? 'pending' : 'none';
     stuList.push({ uid: u, name: v.name || v.email || u, email: v.email || '', year: 0, gst, lastPlay: (byUid[u] || {}).last || 0 });
   });
@@ -178,7 +200,18 @@ function drawGames(msg) {
     try { await setGameAccess(uid, st, stu ? { name: stu.name, email: stu.email } : {}); drawGames(st === 'approved' ? 'Allowed games.' : 'Blocked games.'); } catch (e) { fail(e); }
   });
   if ($('gAll')) $('gAll').onclick = async () => {
-    try { for (const [u, v] of gamePend) await setGameAccess(u, 'approved', { name: v.name || '', email: v.email || '' }); drawGames('Allowed games for everyone waiting.'); } catch (e) { fail(e); }
+    const btn = $('gAll'); btn.disabled = true;
+    try {
+      const now = Date.now();
+      for (const [u, cur] of gamePend) {
+        const upd = { games: 'approved', gamesBy: ME.email, gamesAt: now };
+        if (cur.name) upd.name = cur.name;
+        if (cur.email) upd.email = cur.email;
+        await RT.ref('gameAccess/' + u).update(upd);
+        GM.access[u] = Object.assign({}, cur, upd);
+      }
+      drawGames('Allowed games for everyone waiting.');
+    } catch (e) { btn.disabled = false; fail(e); }
   };
   if ($('gStuFilt')) $('gStuFilt').onchange = e => { GM.filt.stu = e.target.value; drawGames(); };
   $('gWho').onchange = e => { GM.filt.who = e.target.value; drawGames(); };

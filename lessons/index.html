@@ -35,11 +35,12 @@ body.cbs-approved .lock-chip{display:none}
 </head>
 <body class="subj-chemistry">
 <script src="/js/auth-gate.js"></script>
+<script src="/js/course.js"></script>
 <script src="/js/notes-read.js"></script>
 <script>if(!/^(www\.)?cakebreadscience\.com$/i.test(location.hostname)){var s=document.createElement('script');s.src='/lessons/diff/banner.js';s.defer=true;document.head.appendChild(s);}</script>
 <div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
 <header class="lhead">
-  <div class="kick">IGCSE Science (Double Award) · revision notes &amp; class slides</div>
+  <div class="kick" data-course-sa="IGCSE Science (Single Award) · revision notes &amp; class slides">IGCSE Science (Double Award) · revision notes &amp; class slides</div>
   <h1>Cakebread <span>Lessons</span></h1>
   <div class="tabs" id="tabs"><button data-s="biology">Biology</button><button data-s="chemistry">Chemistry</button><button data-s="physics">Physics</button></div>
 </header>
@@ -56,7 +57,8 @@ body.cbs-approved .lock-chip{display:none}
   catch(e){ document.getElementById('list').innerHTML = '<p>Could not load the lesson list.</p>'; return; }
   const want = (location.hash.slice(1) || localStorage.getItem('cbs.lessons.subj') || 'chemistry');
   const subj = data.subjects.find(x => x.id === want) || data.subjects[0], base = `/lessons/${subj.id}/`;
-  document.body.className = 'subj-' + subj.id;
+  document.body.classList.remove('subj-biology', 'subj-chemistry', 'subj-physics');
+  document.body.classList.add('subj-' + subj.id);
   document.querySelectorAll('#tabs [data-s]').forEach(b => { b.classList.toggle('on', b.dataset.s === subj.id); b.onclick = () => { try{localStorage.setItem('cbs.lessons.subj', b.dataset.s);}catch(e){} location.hash = b.dataset.s; location.reload(); }; });
   const isLive = /^(www\.)?cakebreadscience\.com$/i.test(location.hostname);
   const html = subj.sections.map(sec => `<div class="sec"><h2>${sec.code} · ${sec.name}</h2>` + sec.topics.map(t => {

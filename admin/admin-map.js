@@ -52,8 +52,8 @@ function drawQuestions() {
 
 /* ---------- Leaderboards (Breadventure Land board lives on Breadventure tab; Game leaderboards live on Games tab) ---------- */
 function drawBoards() {
-  const blk = (D && D.blockedUids) || new Set();
-  const rows = Object.entries(D.board).filter(([uid]) => !blk.has(uid)).map(([uid, x]) => Object.assign({ uid }, x)).sort((a, b) => (b.xp || 0) - (a.xp || 0));
+  const hid = (D && D.hiddenUids) || new Set();
+  const rows = Object.entries(D.board).filter(([uid]) => !hid.has(uid)).map(([uid, x]) => Object.assign({ uid }, x)).sort((a, b) => (b.xp || 0) - (a.xp || 0));
   rows.forEach(r => { r.l7 = QE.boardLast7(r); });
   const leg = [['B', 'Biology', 'Syringe of Plot Armour'], ['C', 'Chemistry', "The Philosopher's Pebble"], ['P', 'Physics', 'Definitely-Not-Uranium Dodgeball']].map(([k, s, item]) => {
     const best = rows.filter(r => !r.hide && r.l7[k]).sort((a, b) => b.l7[k] - a.l7[k])[0]; return `<tr><td>${s}</td><td class="small muted">${item}</td><td>${best ? `<b>${esc(best.name)}</b> (${best.l7[k]} right)` : '<span class="muted">nobody yet</span>'}</td></tr>`; }).join('');
@@ -70,7 +70,7 @@ function drawBoards() {
     <div class="card"><div class="toolbar"><select id="gb">${boards.map(b => `<option value="${esc(b)}"${b === prevBoard ? ' selected' : ''}>${esc(b)}</option>`).join('')}</select></div><div id="gbt"></div></div>
     <div class="msg" id="lbMsg"></div>`;
   const drawG = () => { const b = $('gb') && $('gb').value; if (!b) { $('gbt').innerHTML = '<p class="muted">No scores yet.</p>'; return; }
-    const r = Object.entries(D.games[b] || {}).filter(([uid]) => !blk.has(uid)).map(([uid, x]) => Object.assign({ uid }, x)).sort((a, c) => (c.score || 0) - (a.score || 0));
+    const r = Object.entries(D.games[b] || {}).filter(([uid]) => !hid.has(uid)).map(([uid, x]) => Object.assign({ uid }, x)).sort((a, c) => (c.score || 0) - (a.score || 0));
     $('gbt').innerHTML = `<table><thead><tr><th>#</th><th>Name</th><th class="n">Score</th><th>When</th><th></th></tr></thead><tbody>${r.map((x, i) => `<tr><td>${i + 1}</td><td>${esc(x.name)}</td><td class="n">${x.score}${x.extra ? ` <span class="small muted">${esc(x.extra)}</span>` : ''}</td><td class="small">${ago(x.t)}</td><td><button class="btn alt sm" data-del="gameScores/${esc(b)}/${esc(x.uid)}">Delete</button></td></tr>`).join('')}</tbody></table>`; };
   if ($('gb')) $('gb').onchange = drawG; drawG();
 }
@@ -89,11 +89,9 @@ async function loadBland() {
   const el = $('p-bland');
   try {
     BL.init(RT, ME);
-    const [, expSnap] = await Promise.all([
-      BL.load(),
-      RT.ref('bland/exp').once('value').catch(() => null)
-    ]);
-    BL_EXP_DATA = (expSnap && expSnap.val()) || {};
+    const getExp = window.CBSNet && CBSNet.rtGet ? CBSNet.rtGet('bland/exp', 12000).catch(() => null) : CBSUI.within(RT.ref('bland/exp').once('value'), 12000, 'bland/exp timeout').then(s => s.val()).catch(() => null);
+    const [, expVal] = await Promise.all([BL.load(), getExp]);
+    BL_EXP_DATA = expVal || {};
     drawBland();
   } catch (e) { el.innerHTML = `<div class="card" style="border-color:var(--bad)">Couldn't read Breadventure Land (${esc(e.code || e.message)}). Check the Realtime Database rules include the <code>bland</code> block.</div>`; }
 }
@@ -103,9 +101,10 @@ const placeName = k => { const P = BL.PLACES[k]; if (P) return P.name; const [c,
    gets them waiting (the state holds only bonus + inbox until they join). The student sees a toast next time they open the map. */
 function grantRows() {
   const admins = window.ADMIN_EMAILS || [];
-  const blk = (D && D.blockedUids) || new Set();
-  const list = (D ? D.students : []).filter(s => !admins.includes(s.email) && !blk.has(s.uid)).map(s => ({ s, st: BL.states[s.uid] || null }));
-  Object.keys(BL.states).forEach(u => { if (!blk.has(u) && !list.some(x => x.s.uid === u)) list.push({ s: { uid: u, name: (BL.pubs[u] || {}).name || u, year: 0 }, st: BL.states[u] }); });
+  const hid = (D && D.hiddenUids) || new Set();
+  const adminUids = new Set((D ? D.allStudents : []).filter(s => admins.includes(s.email)).map(s => s.uid));
+  const list = (D ? D.students : []).filter(s => !admins.includes(s.email) && !hid.has(s.uid)).map(s => ({ s, st: BL.states[s.uid] || null }));
+  Object.keys(BL.states).forEach(u => { if (!hid.has(u) && !adminUids.has(u) && !(BL.pubs[u] && BL.pubs[u].admin) && !list.some(x => x.s.uid === u)) list.push({ s: { uid: u, name: (BL.pubs[u] || {}).name || u, year: 0 }, st: BL.states[u] }); });
   return list.sort((a, b) => (!!(b.st && b.st.at) - !!(a.st && a.st.at)) || (a.s.year || 99) - (b.s.year || 99) || a.s.name.localeCompare(b.s.name));
 }
 function grantCard() {
@@ -180,10 +179,10 @@ function progressWire(el, fail) {
     const ticked = [...row.querySelectorAll('[data-pk]')].filter(x => x.checked).map(x => x.dataset.pk);
     const underEl = row.querySelector('[data-punder]');
     const under = underEl ? !!underEl.checked : undefined;
-    try { const ch = await save(u, ticked, under); drawBland(`${esc((BL.pubs[u] || {}).name || 'Student')}: saved (Chapter ${ch}${under ? ', Underworld open' : ''}).`); } catch (e) { fail(e); } });
+    try { const ch = await save(u, ticked, under); drawBland(`${(BL.pubs[u] || {}).name || 'Student'}: saved (Chapter ${ch}${under ? ', Underworld open' : ''}).`); } catch (e) { fail(e); } });
   el.querySelectorAll('[data-preset]').forEach(b => b.onclick = async () => { const u = b.dataset.preset;
     if (!confirm('Send this student back to Chapter 1? Every boss comes back for them (coins and items they already have stay).')) return;
-    try { await save(u, []); drawBland(`${esc((BL.pubs[u] || {}).name || 'Student')} is back in chapter 1.`); } catch (e) { fail(e); } });
+    try { await save(u, []); drawBland(`${(BL.pubs[u] || {}).name || 'Student'} is back in chapter 1.`); } catch (e) { fail(e); } });
 }
 const ADMIN_ROAMERS = [
   { ic: '💪', name: 'Flex Lactic', what: 'Arm-wrestle challenger' },
@@ -307,10 +306,10 @@ function drawBland(msg) {
   const el = $('p-bland'), w = BL.world;
   if (!w) { el.innerHTML = '<div class="card"><h2>Breadventure Land</h2><p class="muted">Nobody has opened it yet. The world is created the first time a signed-in student opens the map.</p></div>'; return; }
   const due = w.day < BL.TODAY;
-  const blk = (D && D.blockedUids) || new Set();
-  const players = Object.entries(BL.states).filter(([u, st]) => st && st.at && !blk.has(u)).map(([u, st]) => ({ u, st, p: BL.pubs[u] || {}, s: D && D.students.find(x => x.uid === u) }));
+  const hid = (D && D.hiddenUids) || new Set();
+  const players = Object.entries(BL.states).filter(([u, st]) => st && st.at && !hid.has(u)).map(([u, st]) => ({ u, st, p: BL.pubs[u] || {}, s: D && D.students.find(x => x.uid === u) }));
   const bosses = Object.entries(BL.PLACES).filter(([, P]) => P.type === 'boss');
-  el.innerHTML = `${msg ? `<div class="msg ok" style="margin-bottom:10px">${msg}</div>` : ''}
+  el.innerHTML = `${msg ? `<div class="msg ok" style="margin-bottom:10px">${esc(msg)}</div>` : ''}
     <div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#fffaf0">
       <div><b>🌳 Quest Progress Tree &amp; Floating Side Quests</b><div class="small muted">Visual map of every main quest by prerequisite + floating side-quest bubbles — click any node or bubble to see which students completed it.</div></div>
       <a class="btn" href="/admin/quest-tree.html">Open Quest Tree →</a>
@@ -357,7 +356,7 @@ function drawBland(msg) {
       });
       if (s && s.game) { s.game.bag = curBag; s.game.lastLoot = itemId; s.game.updatedAt = now; s.bag = curBag.length; }
       await RT.ref(`bland/state/${u}/inbox`).transaction(a => (Array.isArray(a) ? a : []).concat(`🎁 Restored missing boss item: ${it ? it.name : itemId} (check your Wardrobe!).`).slice(-5)).catch(() => {});
-      drawBland(`Sent ${esc(it ? it.name : itemId)} to ${esc((BL.pubs[u] || {}).name || (s && s.name) || 'student')}.`);
+      drawBland(`Sent ${it ? it.name : itemId} to ${(BL.pubs[u] || {}).name || (s && s.name) || 'student'}.`);
     } catch (e) { fail(e); b.disabled = false; }
   });
   progressWire(el, fail);

@@ -332,7 +332,7 @@ const QE = (() => {
   function scrubSharedSession() {
     if (window.CBSNet && typeof CBSNet.clearSession === 'function') CBSNet.clearSession();
     try {
-      ['cbs.adventurer.state', 'cbs.adventurer.admin', 'cbs.bland.activeTab', 'cbs.questbar.min'].forEach(k => localStorage.removeItem(k));
+      ['cbs.adventurer.state', 'cbs.adventurer.admin', 'cbs.adventurer.base', 'cbs.adventurer.eq', 'cbs.adventurer.nick', 'cbs.bland.activeTab', 'cbs.questbar.min', 'cbs.plain', 'cbs.free.missions', 'cbs.course'].forEach(k => localStorage.removeItem(k));
       Object.keys(localStorage).filter(k => k.startsWith('cbs.bv.exp.')).forEach(k => localStorage.removeItem(k));
     } catch (e) {}
     try {

@@ -108,7 +108,7 @@ const byPt = {};  // 'C1.40' -> { url, n, title, lesson }
   (subj.sections || []).forEach(sec => (sec.topics || []).forEach(t => {
     if (!t.status) return;
     const vers = (t.versions || []).slice().sort();
-    const useChecked = t.status === 'checked' && vers.length;
+    const useChecked = vers.length > 0;
     const relDeck = useChecked
       ? `lessons/${subj.id}/${t.code}/v${vers[vers.length - 1]}/${t.split ? 'deck.html' : 'index.html'}`
       : `lessons/${subj.id}/${t.code}/draft/${t.split ? 'deck.html' : 'index.html'}`;

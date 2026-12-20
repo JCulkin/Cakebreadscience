@@ -14,12 +14,13 @@ const TEAM_NAMES = ['Red', 'Blue', 'Green', 'Gold', 'Purple', 'Teal'];
 /* nuclide notation: <span class="nuc"><sup>A</sup><sub>Z</sub>X</span> → stacked numbers */
 const nuc = h => String(h || '').replace(/<span class="nuc"><sup>(.*?)<\/sup><sub>(.*?)<\/sub>/g, '<span class="nuc"><span class="ns"><i>$1</i><i>$2</i></span>');
 
-/* Physics 'Units' sub-topics are not shown (user's choice, 7 Nov): unit questions live inside the sub-topics that use them. */
-SPEC.forEach(s => s.topics.forEach(t => { t.subs = t.subs.filter(sb => sb.name !== 'Units'); }));
+/* Physics 'Units' sub-topics are not shown (user's choice, 7 Nov): unit questions live inside the sub-topics that use them.
+   Skip non-destructively instead of mutating SPEC in place. */
+const visibleSubs = t => t.subs.filter(sb => sb.name !== 'Units');
 
 /* ---------- index the spec ---------- */
 const POINTS = {};          // key → {key, id, text, subject, topic, sub, ...}
-SPEC.forEach(s => s.topics.forEach(t => t.subs.forEach(sb => sb.points.forEach(p => {
+SPEC.forEach(s => s.topics.forEach(t => visibleSubs(t).forEach(sb => sb.points.forEach(p => {
   const key = s.name[0] + p.id;
   POINTS[key] = { ...p, key, subject: s.name, topic: t, sub: sb };
 }))));
@@ -31,7 +32,7 @@ QUESTIONS.forEach((q, i) => {
   (QBY[q.s] = QBY[q.s] || []).push(q);
 });
 const qCount = keys => keys.reduce((n, k) => n + (QBY[k] ? QBY[k].length : 0), 0);
-SPEC.forEach(s => s.topics.forEach(t => t.subs.forEach(sb => sb.points.forEach(p => { p.key = s.name[0] + p.id; }))));
+SPEC.forEach(s => s.topics.forEach(t => visibleSubs(t).forEach(sb => sb.points.forEach(p => { p.key = s.name[0] + p.id; }))));
 const keysOfSub = sb => sb.points.map(p => p.key);
 
 /* ---------- selection ---------- */
@@ -42,8 +43,8 @@ const saveSel = () => store.set('sel', [...SEL]);
 const saveOpen = () => store.set('open', [...OPEN]);
 
 function nodeKeys(kind, obj) {
-  if (kind === 'subj') return obj.topics.flatMap(t => t.subs.flatMap(keysOfSub));
-  if (kind === 'topic') return obj.subs.flatMap(keysOfSub);
+  if (kind === 'subj') return obj.topics.flatMap(t => visibleSubs(t).flatMap(keysOfSub));
+  if (kind === 'topic') return visibleSubs(obj).flatMap(keysOfSub);
   return keysOfSub(obj);
 }
 
@@ -54,7 +55,7 @@ function drawTree() {
     const sid = 's' + si;
     const topics = s.topics.map((t, ti) => {
       const tid = sid + 't' + ti;
-      const subs = t.subs.map((sb, bi) => {
+      const subs = visibleSubs(t).map((sb, bi) => {
         const bid = tid + 'b' + bi;
         let lastH = null;
         const pts = sb.points.map(p => {
@@ -273,12 +274,20 @@ function pushReport(rep) {
   } catch (e) { return Promise.reject(e); }
 }
 function queueReport(rep) { const q = store.get('reportQueue') || []; q.push(rep); store.set('reportQueue', q.slice(-30)); }
-function flushReports() {
+function flushReports(uid) {
+  const curUid = uid || (typeof firebase !== 'undefined' && firebase.apps && firebase.apps.length && firebase.auth && firebase.auth().currentUser && firebase.auth().currentUser.uid) || '';
+  if (!curUid) return;
   const q = store.get('reportQueue') || []; if (!q.length) return;
-  store.set('reportQueue', []);
-  q.forEach(rep => pushReport(rep).catch(() => queueReport(rep)));
+  const mine = q.filter(r => r && r.uid === curUid);
+  const rest = q.filter(r => r && r.uid && r.uid !== curUid);
+  store.set('reportQueue', rest);
+  mine.forEach(rep => pushReport(rep).catch(() => queueReport(rep)));
 }
-setTimeout(flushReports, 4000);
+try {
+  if (typeof firebase !== 'undefined' && firebase.apps && firebase.apps.length && firebase.auth) {
+    firebase.auth().onAuthStateChanged(u => { if (u) flushReports(u.uid); });
+  }
+} catch (e) {}
 function reportUI(box, q, opts, getPicked) {
   const link = box.querySelector('.replink'), panel = box.querySelector('.repbox');
   if (REPORTED.has(q.id)) { link.textContent = '⚑ Reported, thank you'; link.disabled = true; }
@@ -295,6 +304,8 @@ function reportUI(box, q, opts, getPicked) {
     panel.querySelector('.repcancel').onclick = () => panel.classList.add('hidden');
     panel.querySelector('.repsend').onclick = () => {
       if (!reason) return;
+      const u = (typeof firebase !== 'undefined' && firebase.apps && firebase.apps.length && firebase.auth && firebase.auth().currentUser) || null;
+      if (!u) { panel.querySelector('.repmsg').textContent = 'Sign in with Google first to report a question.'; return; }
       if (REPORTED.size >= 10) { panel.querySelector('.repmsg').textContent = 'That’s the limit for this visit. Thank you!'; return; }
       const rep = reportPayload(q, opts, getPicked(), reason, panel.querySelector('textarea').value);
       REPORTED.add(q.id);
@@ -336,7 +347,17 @@ function renderQ(q, box, onAnswer) {
 
 document.addEventListener('keydown', e => {
   if (e.ctrlKey || e.metaKey || e.altKey || e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
-  if (e.key === 'Enter') { const nx = $('nx'); if (nx && !$('play').classList.contains('hidden')) { e.preventDefault(); nx.click(); } return; }
+  if (e.target.closest && e.target.closest('.repbox')) return;
+  if (document.querySelector('.dqbig')) return;
+  if (e.key === 'Enter') {
+    const nx = $('nx');
+    if (nx && !$('play').classList.contains('hidden')) {
+      const ae = document.activeElement;
+      if (ae && ae !== nx && /^(BUTTON|A)$/.test(ae.tagName)) return;
+      e.preventDefault(); nx.click();
+    }
+    return;
+  }
   if (!KEYS) return;
   const i = KEYS.keys.indexOf(e.key.toUpperCase());
   if (i >= 0) KEYS.pick(i);
@@ -432,23 +453,25 @@ $('teamBtn').onclick = () => {
   const draw = () => {
     const total = selectedPool(s.lv, s.calc, s.diag).length;
     if (!total && !(s.calc && s.diag && s.lv.length === 3)) { s.calc = s.diag = true; s.lv = [1, 2, 3]; return draw(); }
+    if (total >= 2 && s.n > total) s.n = total;
     const perChoices = [2, 3, 5, 8, 10].filter(p => p * s.n <= total);
     if (!perChoices.length) perChoices.push(Math.max(1, Math.floor(total / s.n)));
     if (!perChoices.includes(s.per)) s.per = perChoices.reduce((a, b) => Math.abs(b - 3) < Math.abs(a - 3) ? b : a);
+    const tooFew = total < 2;
     box.innerHTML = `<a class="back" href="#" id="tsBack">← Choose content</a><h1>Team game</h1>
       <p class="lede">For the board. Teams take turns; tap the answer the team chooses (or press A–D / T–F). A wrong answer can be stolen by another team for half points.</p>
       <p class="scope">${esc(scopeText())}</p>
       <div class="card" style="margin-top:14px"><div class="in setup">
-        <h3>1. How many teams?</h3><div class="chips">${[2, 3, 4, 5, 6].map(n => `<button class="chip ${s.n === n ? 'on' : ''}" data-n="${n}">${n}</button>`).join('')}</div>
+        <h3>1. How many teams?</h3><div class="chips">${[2, 3, 4, 5, 6].map(n => `<button class="chip ${s.n === n ? 'on' : ''}" data-n="${n}" ${n > total ? 'disabled title="Not enough questions ticked for this many teams"' : ''}>${n}</button>`).join('')}</div>
         <div class="teamnames">${Array.from({ length: s.n }, (_, i) => `<label style="--c:${TEAM_COLS[i]}"><i></i><input value="${esc(s.names[i] || TEAM_NAMES[i])}" data-i="${i}" maxlength="18" aria-label="Team ${i + 1} name"></label>`).join('')}</div>
         <h3>2. Questions per team</h3><div class="chips">${perChoices.map(n => `<button class="chip ${s.per === n ? 'on' : ''}" data-p="${n}">${n}</button>`).join('')}</div>
-        <p class="small" style="margin-top:6px">${s.n * s.per} questions in total (${total} available in the content you ticked).</p>
+        <p class="small" style="margin-top:6px">${tooFew ? `Only ${total} question available — tick at least 2 questions for a team game.` : `${s.n * s.per} questions in total (${total} available in the content you ticked).`}</p>
         <h3>3. Timer (optional)</h3><div class="chips">${[0, 20, 30, 45, 60].map(n => `<button class="chip ${s.timer === n ? 'on' : ''}" data-t="${n}">${n ? n + ' s' : 'Off'}</button>`).join('')}</div>
         <label class="toggle"><input type="checkbox" id="steal" ${s.steal ? 'checked' : ''}> Steals: a wrong answer passes to a random other team for half points (not on true-or-false questions)</label>
         ${lvChips(s).replace('Level 3 ★: several steps or a trap.', 'Level 3 ★: several steps or a trap. Points: 100, 150 and 200 (half for a steal).')}
         <label class="toggle"><input type="checkbox" id="calcOn" ${s.calc ? 'checked' : ''}> Include calculation questions (off by default: they need working out, which is slow on the board)</label>
         <label class="toggle"><input type="checkbox" id="diagOn" ${s.diag ? 'checked' : ''}> Include diagram and graph questions</label>
-        <div style="margin-top:18px"><button class="btn big green" id="tsGo">Start: ${s.n * s.per} questions →</button></div>
+        <div style="margin-top:18px"><button class="btn big green" id="tsGo" ${tooFew ? 'disabled' : ''}>${tooFew ? 'Tick at least 2 questions first' : `Start: ${s.n * s.per} questions →`}</button></div>
       </div></div>`;
     box.querySelector('#tsBack').onclick = ev => { ev.preventDefault(); menu(); };
     box.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { s.n = +b.dataset.n; draw(); });
@@ -541,7 +564,7 @@ drawTree();
 
 /* ---------- Brain Warm-Up (?warmup=1) & Admin Reteach Quiz (?subs=...&n=5&auto=1) ---------- */
 const SUB_KEYS_MAP = {};
-SPEC.forEach(s => s.topics.forEach(t => t.subs.forEach(sb => {
+SPEC.forEach(s => s.topics.forEach(t => visibleSubs(t).forEach(sb => {
   const sk = s.name[0] + t.n + sb.l;
   SUB_KEYS_MAP[sk.toUpperCase()] = keysOfSub(sb);
 })));
@@ -556,10 +579,11 @@ function waitAuthReady(ms = 2500) {
   return new Promise(resolve => {
     if (!window.firebase || !firebase.apps || !firebase.apps.length || !firebase.auth) return resolve();
     if (firebase.auth().currentUser) return resolve();
-    let done = false;
-    const finish = () => { if (!done) { done = true; clearTimeout(t); try { unsub(); } catch (e) {} resolve(); } };
+    let done = false, unsub = null;
+    const finish = () => { if (!done) { done = true; clearTimeout(t); if (unsub) { try { unsub(); } catch (e) {} unsub = null; } resolve(); } };
     const t = setTimeout(finish, ms);
-    const unsub = firebase.auth().onAuthStateChanged(() => finish());
+    unsub = firebase.auth().onAuthStateChanged(() => finish());
+    if (done && unsub) { try { unsub(); } catch (e) {} unsub = null; }
   });
 }
 
@@ -598,8 +622,8 @@ function warmupPool(ksKey, excludeCode, taughtData) {
   const def = KS_DEF[ksKey];
   const ex = String(excludeCode || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
   const [yA, yB] = def.years;
-  const setA = new Set(Object.keys((taughtData && taughtData[yA]) || {}).map(k => k.toUpperCase()));
-  const setB = new Set(Object.keys((taughtData && taughtData[yB]) || {}).map(k => k.toUpperCase()));
+  const setA = new Set(Object.entries((taughtData && taughtData[yA]) || {}).filter(([, v]) => !!v).map(([k]) => k.toUpperCase()));
+  const setB = new Set(Object.entries((taughtData && taughtData[yB]) || {}).filter(([, v]) => !!v).map(([k]) => k.toUpperCase()));
   const sharedAll = [...setA].filter(k => setB.has(k));
   const shared = sharedAll.filter(sk => !ex || !sk.startsWith(ex));
   const pts = [...new Set(shared.flatMap(sk => SUB_KEYS_MAP[sk] || []))].filter(k => QBY[k]);

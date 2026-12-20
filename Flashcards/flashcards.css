@@ -703,6 +703,13 @@ body {
   background: #fff;
 }
 .flashcard.flipped img { cursor: zoom-in; }
+#familyCards img {
+  max-width: 100%;
+  height: auto;
+  max-height: 240px;
+  display: block;
+  margin: 8px auto;
+}
 
 /* Equation / fraction & idea-unit helpers for card markup */
 .fc-eq {

@@ -95,32 +95,71 @@
         try { el.innerHTML = L.ionicSVG(el.dataset.ionic, el.dataset.view || "after", { lw: 1, uid: "b" + i }); }
         catch (e) { console.error("ionicSVG error", el.dataset.ionic, e); }
       });
-      if (L.comps && L.comps["nacl-lattice"]) {
-        (root || document).querySelectorAll(".nacl").forEach(el => {
-          try { L.comps["nacl-lattice"](el); } catch (e) { console.error("nacl-lattice error", e); }
-        });
+      const naclEls = (root || document).querySelectorAll(".nacl");
+      if (naclEls.length) {
+        if (L.comps && L.comps["nacl-lattice"]) {
+          naclEls.forEach(el => {
+            try { L.comps["nacl-lattice"](el); } catch (e) { console.error("nacl-lattice error", e); }
+          });
+        } else {
+          naclEls.forEach(el => { el.innerHTML = naclLatticeSVG(); });
+        }
+      }
+    } else {
+      (root || document).querySelectorAll(".nacl").forEach(el => { el.innerHTML = naclLatticeSVG(); });
+    }
+  }
+  function naclLatticeSVG() {
+    // Crisp monochrome-safe isometric 3x3x2 NaCl giant ionic lattice (fallback after chem.js retired its interactive widget)
+    const nodes = [], edges = [];
+    const proj = (x, y, z) => [66 + x * 48 + z * 24, 34 + y * 44 - z * 16];
+    for (let z = 1; z >= 0; z--) {
+      for (let y = 0; y < 3; y++) {
+        for (let x = 0; x < 3; x++) {
+          const [px, py] = proj(x, y, z);
+          const isNa = (x + y + z) % 2 === 0;
+          nodes.push({ x, y, z, px, py, isNa });
+          if (x < 2) { const [nx, ny] = proj(x + 1, y, z); edges.push([px, py, nx, ny, z]); }
+          if (y < 2) { const [nx, ny] = proj(x, y + 1, z); edges.push([px, py, nx, ny, z]); }
+          if (z === 1) { const [nx, ny] = proj(x, y, 0); edges.push([px, py, nx, ny, 1]); }
+        }
       }
     }
+    const lineSvg = edges.map(([x1, y1, x2, y2, z]) =>
+      `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${z ? '#9ca3af' : '#374151'}" stroke-width="${z ? 1.2 : 1.7}"${z ? ' stroke-dasharray="3 2"' : ''}/>`
+    ).join('');
+    const ionSvg = nodes.map(n =>
+      n.isNa
+        ? `<circle cx="${n.px}" cy="${n.py}" r="11" fill="#ffffff" stroke="#111" stroke-width="1.8"/><text x="${n.px}" y="${n.py + 3.5}" font-size="9.5" font-weight="700" text-anchor="middle" fill="#111">Na⁺</text>`
+        : `<circle cx="${n.px}" cy="${n.py}" r="14" fill="#d1fae5" stroke="#065f46" stroke-width="1.8"/><text x="${n.px}" y="${n.py + 3.5}" font-size="10" font-weight="700" text-anchor="middle" fill="#065f46">Cl⁻</text>`
+    ).join('');
+    return `<svg viewBox="0 0 260 164" width="100%" style="max-height:44mm;display:block;margin:0 auto" font-family="Segoe UI, Arial, sans-serif" role="img" aria-label="Giant ionic lattice of alternating Na+ and Cl- ions">${lineSvg}${ionSvg}<text x="130" y="156" font-size="10" text-anchor="middle" fill="#374151">Giant ionic lattice: alternating Na⁺ and Cl⁻ ions</text></svg>`;
   }
   // Force diagrams: <div class="fd" data-f='[["r",10,"10 N"],["l",4,"4 N"]]' data-obj="box|car|ball"></div>
   // dir r/l/u/d, size sets arrow length (relative), label text.
   function forces(root) {
     (root || document).querySelectorAll(".fd[data-f]").forEach((el, n) => {
-      const F = JSON.parse(el.dataset.f), max = Math.max(1, ...F.map(f => f[1]));
+      let F;
+      try { F = JSON.parse(el.dataset.f); } catch (e) { console.error("forces JSON error", e, el.dataset.f); return; }
+      if (!Array.isArray(F) || !F.length) return;
+      const max = Math.max(1, ...F.map(f => Number(f[1]) || 0));
       const cx = 150, cy = 70, hw = 34, hh = 24;
       let s = `<defs><marker id="fa${n}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7a4a00"/></marker></defs>`;
       const obj = el.dataset.obj || "box";
+      const effHw = obj === "car" ? 46 : obj === "ball" ? 24 : hw;
+      const effHh = obj === "car" ? 20 : hh;
       if (obj === "car") s += `<path d="M${cx-46} ${cy+14}h92v-16l-16-4-14-14h-34l-16 14-12 4z" fill="#fef0cc" stroke="#111" stroke-width="2"/><circle cx="${cx-26}" cy="${cy+16}" r="9" fill="#333"/><circle cx="${cx+26}" cy="${cy+16}" r="9" fill="#333"/>`;
       else if (obj === "ball") s += `<circle cx="${cx}" cy="${cy}" r="24" fill="#fef0cc" stroke="#111" stroke-width="2"/>`;
       else s += `<rect x="${cx-hw}" y="${cy-hh}" width="${2*hw}" height="${2*hh}" rx="3" fill="#fef0cc" stroke="#111" stroke-width="2"/>`;
       if (el.dataset.label) s += `<text x="${cx}" y="${cy + 5}" font-size="13" text-anchor="middle" fill="#7a4a00">${el.dataset.label}</text>`;
       F.forEach(([d, size, lab]) => {
-        const L = 15 + 80 * size / max;
+        const L = 15 + 80 * (Number(size) || 0) / max;
         let x1, y1, x2, y2, tx, ty, ta = "middle";
-        if (d === "r") { x1 = cx + hw; y1 = cy; x2 = x1 + L; y2 = cy; tx = (x1 + x2) / 2; ty = cy - 8; }
-        if (d === "l") { x1 = cx - hw; y1 = cy; x2 = x1 - L; y2 = cy; tx = (x1 + x2) / 2; ty = cy - 8; }
-        if (d === "u") { x1 = cx; y1 = cy - hh; x2 = cx; y2 = y1 - L * .45; tx = cx + 8; ty = (y1 + y2) / 2 + 4; ta = "start"; }
-        if (d === "d") { x1 = cx; y1 = cy + hh; x2 = cx; y2 = y1 + L * .45; tx = cx + 8; ty = (y1 + y2) / 2 + 4; ta = "start"; }
+        if (d === "r") { x1 = cx + effHw; y1 = cy; x2 = x1 + L; y2 = cy; tx = (x1 + x2) / 2; ty = cy - 8; }
+        else if (d === "l") { x1 = cx - effHw; y1 = cy; x2 = x1 - L; y2 = cy; tx = (x1 + x2) / 2; ty = cy - 8; }
+        else if (d === "u") { x1 = cx; y1 = cy - effHh; x2 = cx; y2 = y1 - L * .45; tx = cx + 8; ty = (y1 + y2) / 2 + 4; ta = "start"; }
+        else if (d === "d") { x1 = cx; y1 = cy + effHh; x2 = cx; y2 = y1 + L * .45; tx = cx + 8; ty = (y1 + y2) / 2 + 4; ta = "start"; }
+        else return;
         s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#7a4a00" stroke-width="4" marker-end="url(#fa${n})"/>`;
         s += `<text x="${tx}" y="${ty}" font-size="14" font-weight="bold" text-anchor="${ta}">${lab}</text>`;
       });
@@ -142,9 +181,11 @@
     const mm = 96 / 25.4;
     (root || document).querySelectorAll(".page").forEach(pg => {
       const f = pg.querySelector(".lines.fill");
-      if (!f) return;
+      if (!f || f.dataset.filled) return;
       const foot = pg.querySelector(".foot");
       const kids = [...pg.children].filter(k => k !== foot);
+      if (!kids.length) return;
+      f.dataset.filled = 1;
       const bottom = Math.max(...kids.map(k => k.getBoundingClientRect().bottom));
       const limit = foot ? foot.getBoundingClientRect().top : pg.getBoundingClientRect().bottom - 7 * mm;
       const extra = Math.floor((limit - bottom - 2 * mm) / (7 * mm));

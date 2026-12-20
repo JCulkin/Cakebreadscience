@@ -1009,8 +1009,8 @@ const DG = (() => {
     cols.forEach((c, j) => { const sx = x0 + j * cw + cw / 2, w = salt(c).split(' '); g += cell(x0 + j * cw, y0, cw, hh, HEAD) + T(sx, y0 + 18, w.slice(0, -1).join(' '), { size: 11, w: 700 }) + T(sx, y0 + 33, w[w.length - 1], { size: 10 }); });
     rows.forEach((m, i) => { const y = y0 + hh + i * rh; g += cell(10, y, lw, rh, HEAD) + T(10 + lw / 2, y + 20, m, { size: 12, w: 700 });
       cols.forEach((c, j) => { const v = m === c ? '—' : order.indexOf(m) < order.indexOf(c) ? '✓' : '✗'; g += cell(x0 + j * cw, y, cw, rh, v === '—' ? '#f3f4f6' : '#fff') + T(x0 + j * cw + cw / 2, y + 21, v, { size: 16, w: 700, fill: v === '✓' ? '#16a34a' : v === '✗' ? '#dc2626' : '#888' }); }); });
-    const H = y0 + hh + k * rh, Wd = Math.max(x0 + k * cw + 10, 380);
-    const svg = wrap(Wd, H + 24, g + T(10, H + 17, '✓ = reaction (the metal displaces the other metal)    ✗ = no reaction', { size: 10, a: 'start' }));
+    const H = y0 + hh + k * rh, Wd = Math.max(x0 + k * cw + 10, 415);
+    const svg = wrap(Wd, H + 24, g + T(10, H + 17, '✓ = reaction (the metal displaces the other metal)    ✗ = no reaction', { size: 9.5, a: 'start' }));
     const ord = order.join(', '), q = r.int(0, 2), last = order[k - 1];
     const perms = []; const perm = (a, p = []) => { if (!a.length) { perms.push(p.join(', ')); return; } a.forEach((x, i) => perm(a.filter((_, j) => j !== i), [...p, x])); }; perm(order);
     const near = [order.slice().reverse().join(', '), ...perms.filter(p => p !== ord)];
@@ -2082,7 +2082,7 @@ const DG = (() => {
         { mat: 'Glass', rank: 4 }
       ], r);
       const ids = ['P', 'Q', 'R', 'S'];
-      let g = T(220, 20, 'Equal-sized rods heated equally at one end (wax + pin at far end)', { size: 12.5, w: 700 });
+      let g = T(220, 20, 'Equal-sized rods heated equally at one end (wax + pin at far end)', { size: 11, w: 700 });
       // Flame on left
       g += `<path d="M52 175Q38 140 52 110Q66 140 52 175Z" fill="#fb923c" stroke="${INK}" stroke-width="1.5"/>` + T(52, 192, 'Bunsen flame', { size: 10, w: 700 });
       rods.forEach((rd, i) => {
@@ -2153,7 +2153,7 @@ const DG = (() => {
     }
     // Bar magnet & solenoid connected to sensitive centre-zero meter (P6.15)
     const pole = r.pick(['N', 'S']), other = pole === 'N' ? 'S' : 'N';
-    let g = T(220, 20, 'Bar magnet pushed into a coil connected to a centre-zero meter', { size: 13, w: 700 });
+    let g = T(220, 20, 'Bar magnet pushed into a coil connected to a centre-zero meter', { size: 11.5, w: 700 });
     // Magnet on left
     g += `<rect x="36" y="84" width="52" height="34" fill="#f4f4f5" stroke="${INK}" stroke-width="2"/>` + T(62, 106, other, { size: 15, w: 700 });
     g += `<rect x="88" y="84" width="52" height="34" fill="#d4d4d8" stroke="${INK}" stroke-width="2"/>` + T(114, 106, pole, { size: 15, w: 700 });
@@ -2213,7 +2213,7 @@ const DG = (() => {
     const W = 430, H = 210;
     if (r.hard) {
       // 45-90-45 glass prism (critical angle 42°)
-      let g = T(215, 20, 'Light ray entering a 45°–90°–45° glass prism (critical angle = 42°)', { size: 12.5, w: 700 });
+      let g = T(215, 20, 'Light ray entering a 45°–90°–45° glass prism (critical angle = 42°)', { size: 11, w: 700 });
       g += `<polygon points="135,52 295,212 135,212" transform="translate(0,-22)" fill="#e0f2fe" stroke="${INK}" stroke-width="2"/>`;
       // Incident horizontal ray hitting hypotenuse at (215, 110)
       g += rayLine([55, 110], [215, 110]);
@@ -2319,7 +2319,7 @@ const DG = (() => {
     }
     // Straight wire moved in 4 directions P, Q, R, S between N and S poles
     const W = 430, H = 205;
-    let g = T(215, 20, 'Straight wire moved in different directions between magnetic poles', { size: 12.5, w: 700 });
+    let g = T(215, 20, 'Straight wire moved in different directions between magnetic poles', { size: 11, w: 700 });
     g += `<rect x="38" y="64" width="66" height="90" fill="#d4d4d8" stroke="${INK}" stroke-width="2"/>` + T(71, 115, 'N', { size: 20, w: 700 });
     g += `<rect x="326" y="64" width="66" height="90" fill="#f4f4f5" stroke="${INK}" stroke-width="2"/>` + T(359, 115, 'S', { size: 20, w: 700 });
     [80, 109, 138].forEach(y => { g += `<line x1="108" y1="${y}" x2="320" y2="${y}" stroke="#888" stroke-dasharray="4 3"/>`; });

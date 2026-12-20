@@ -240,7 +240,7 @@ table.st th{background:var(--soft)}
 <script src="adventurer-items.js?v=20261219"></script>
 <script src="adventurer-pixel.js?v=20261219"></script>
 <script src="bland.js?v=20261219"></script>
-<script src="exp-sprites.js?v=20261216i"></script>
+<script src="exp-sprites.js?v=20261219"></script>
 <script src="exp-world.js?v=20261219"></script>
 <script src="exp-systems.js?v=20261219"></script>
 <script src="exp-dungeons.js?v=20261219"></script>
@@ -2660,7 +2660,10 @@ QE.onChange(() => { if (shared && !walking && !QE.busy) renderHud(); start(false
     const existingBar = document.getElementById('expLaunchBanner');
     if (!canOpen) {
       if (existingBar) existingBar.remove();
-      if (mounted && wrap) { wrap.hidden = true; setLiveVisible(true); mounted = false; }
+      if (mounted && wrap) {
+        if (wrap._expCleanup) { wrap._expCleanup(); wrap._expCleanup = null; }
+        wrap.hidden = true; setLiveVisible(true); mounted = false;
+      }
       return;
     }
     if (canOpen && liveWrap && !existingBar) {

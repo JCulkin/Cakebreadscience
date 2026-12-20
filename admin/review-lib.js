@@ -75,8 +75,16 @@
     APPROVED = { q: (ap && ap.q) || {}, w: (ap && ap.w) || {}, k: (ap && ap.k) || {}, fc: (ap && ap.fc) || {} };
     return { q: q || {}, w: w || {}, k: k || {}, l: l || {}, fc: fc || {} };
   }
-  async function save(rt, kind, id, rec) { await rt.ref(`school/review/${kind}/${key(id)}`).set(rec); }
-  async function clear(rt, kind, id) { await rt.ref(`school/review/${kind}/${key(id)}`).remove(); }
+  async function save(rt, kind, id, rec) {
+    const path = `school/review/${kind}/${key(id)}`;
+    if (window.CBSNet && CBSNet.rtSet) { await CBSNet.rtSet(path, rec, 12000); return; }
+    await (window.CBSUI && CBSUI.within ? CBSUI.within(rt.ref(path).set(rec), 12000, 'Save timeout') : rt.ref(path).set(rec));
+  }
+  async function clear(rt, kind, id) {
+    const path = `school/review/${kind}/${key(id)}`;
+    if (window.CBSNet && CBSNet.rtSet) { await CBSNet.rtSet(path, null, 12000); return; }
+    await (window.CBSUI && CBSUI.within ? CBSUI.within(rt.ref(path).remove(), 12000, 'Clear timeout') : rt.ref(path).remove());
+  }
 
   /* Lightweight list without fetching every worksheet HTML (1 request, used by /admin/ Overview) */
   async function sheetsList() {

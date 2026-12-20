@@ -52,7 +52,11 @@ function whoLine(u) { return `<div class="who">Signed in as ${esc((u.displayName
 function bindOut() { const b = document.getElementById('out'); if (b) b.onclick = () => { if (window.CBSNet && CBSNet.clearSession) CBSNet.clearSession(); firebase.auth().signOut(); }; }
 function signIn() { firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e => { if (e && e.code !== 'auth/popup-closed-by-user' && e.code !== 'auth/cancelled-popup-request') alert('Sign-in did not work: ' + (e.message || e)); }); }
 function go(u) {
-  try { localStorage.setItem(KEY, JSON.stringify({ uid: u.uid, t: Date.now() })); } catch (e) {}
+  try {
+    const tok = JSON.stringify({ uid: u.uid, t: Date.now() });
+    localStorage.setItem(KEY, tok);
+    localStorage.setItem('cbs.games.ok', tok); // keep legacy key in sync for cached game-gate.js during rollouts
+  } catch (e) {}
   if (next) { location.replace(next); return; }
   show(face('happy') + `<h1>You're in!</h1><p>Your account is approved to play student games.</p>` + links + whoLine(u)); bindOut();
 }
@@ -94,8 +98,8 @@ else {
       try {
         if (isExistingSiteUser) {
           const upd = { games: 'pending', gamesAt: now };
-          if (!cur.name && u.displayName) upd.name = String(u.displayName).slice(0, 80);
-          if (!cur.email && u.email) upd.email = String(u.email).slice(0, 120);
+          if ((cur.name == null || cur.name === '') && u.displayName) upd.name = String(u.displayName).slice(0, 80);
+          if ((cur.email == null || cur.email === '') && u.email) upd.email = String(u.email).slice(0, 120);
           if (window.CBSNet && CBSNet.rtUpdate) await CBSNet.rtUpdate('gameAccess/' + u.uid, upd, 8000);
           else await ref.update(upd);
           if (!cancelled) handleVal(Object.assign({}, cur, upd));

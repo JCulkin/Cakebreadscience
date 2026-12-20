@@ -109,7 +109,7 @@
     const kwGroups = list.map(x => ({ x, kw: keyWords(x.pts, seen, allTxt, course) })).filter(k => k.kw.length);
     const label = course === 'SA' ? 'Single Award' : 'Double Award';
     const dd = daysTo(g.date), T = g.title || 'Study guide';
-    const allPts = list.flatMap(x => x.pts), hasCardsAll = cardCount(allPts) > 0;
+    const allPts = list.flatMap(x => x.pts), hasCardsAll = cardCount(allPts, course) > 0;
     const head = `<header class="sg-head"><div class="sg-hl"><h1>${esc(T)}</h1>
       ${g.date ? `<p class="sg-date">📅 ${esc(fmtDate(g.date))}${mode === 'online' && dd !== null ? (dd > 1 ? ` · in ${dd} days` : dd === 1 ? ' · tomorrow' : dd === 0 ? ' · today' : '') : ''}</p>` : ''}</div>
       <div class="sg-course">${label}</div></header>
@@ -117,7 +117,7 @@
         <a class="sg-btn" href="${reviseUrl('plain', keys, T)}">📝 Revise</a>${plain ? '' : `<a class="sg-btn q" href="${reviseUrl('quest', keys, T)}">⚔️ Revise in Breadventure Land</a>`}${hasCardsAll ? `<a class="sg-btn f" href="${flashcardsUrl(keys, T)}">🃏 Flashcards</a>` : ''}</div>` : ''}`;
     let lastTopic = '';
     const body = list.map(x => {
-      const sb = x.sb, code = sb.topic + sb.l, subToks = tokens([x]), subCards = cardCount(x.pts) > 0, subLessons = mode === 'online' ? lessonsFor(x.pts) : [], subBooklets = mode === 'online' && course !== 'SA' ? bookletsFor(x.pts) : [];
+      const sb = x.sb, code = sb.topic + sb.l, subToks = tokens([x]), subCards = cardCount(x.pts, course) > 0, subLessons = mode === 'online' ? lessonsFor(x.pts) : [], subBooklets = mode === 'online' && course !== 'SA' ? bookletsFor(x.pts) : [];
       const th = sb.L + sb.topic !== lastTopic ? `<h2 class="sg-topic" style="--c:${COL[sb.L]}">${SUBJ[sb.L]} ${sb.topic} · ${esc(sb.topicName)}</h2>` : '';
       lastTopic = sb.L + sb.topic;
       return th + `<section class="sg-sub" style="--c:${COL[sb.L]}">
@@ -222,7 +222,7 @@
   };
   function todoRowsHtml(mine) {
     const plain = !!(window.CBSMode && CBSMode.isPlain());
-    return mine.map(g => { const d = daysTo(g.date), ch = chosen(g), k = tokens(ch), pr = progress(g), hasCards = cardCount(ch.flatMap(x => x.pts)) > 0;
+    return mine.map(g => { const d = daysTo(g.date), ch = chosen(g), k = tokens(ch), pr = progress(g), hasCards = cardCount(ch.flatMap(x => x.pts), g.course) > 0;
       const when = g.date ? `${fmtShort(g.date)}${d > 1 ? ` · ${d}d` : d === 1 ? ' · tomorrow' : d === 0 ? ' · today' : ''}` : '';
       const bar = pr ? `<div class="sg-prog"><div class="sg-bar" title="${pr.sec} secured, ${pr.started} started, ${pr.n - pr.sec - pr.started} not started"><i class="s" style="width:${pr.sec / pr.n * 100}%"></i><i class="l" style="width:${pr.started / pr.n * 100}%"></i></div>
         <span class="small muted"><b>${pr.sec}/${pr.n}</b> secured${pr.sec === pr.n ? ' ✓' : ''}</span></div>` : '';

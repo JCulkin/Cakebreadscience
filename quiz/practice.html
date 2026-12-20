@@ -180,20 +180,31 @@ const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { c
 const PLAIN = 'cbs.plain';
 let SUBS = [], SCI = 'B', OPEN = new Set(), PS = null;
 const HW_ID = new URLSearchParams(location.search).get('hw') || '';
-const HW = { id: HW_ID, a: null, spaced: null, loaded: false };
+const HW = { id: HW_ID, a: null, spaced: null, loading: false, spacedUid: null };
 async function loadHw() {
-  if (!HW.id || HW.loaded || (!window.CBSNet && (!window.firebase || !firebase.database))) return;
-  HW.loaded = true;
-  const rt = (window.firebase && firebase.database) ? firebase.database() : null;
-  HW.a = await CBSSchool.loadOne(rt, HW.id);
-  if (HW.a && CBSSchool.isSpaced(HW.a) && QE.user && (window.CBSNet || firebase.firestore)) {
-    try {
-      const snap = window.CBSNet ? await CBSNet.fsGet('users', QE.user.uid, 6000) : await firebase.firestore().collection('users').doc(QE.user.uid).get();
-      const doc = (snap && snap.exists ? snap.data() : null) || {};
-      HW.spaced = CBSSchool.spacedOf(doc, HW.a);
-    } catch (e) {}
+  if (!HW.id || HW.loading || (!window.CBSNet && (!window.firebase || !firebase.database))) return;
+  const needA = !HW.a;
+  const needSpaced = !!(HW.a && CBSSchool.isSpaced(HW.a) && QE.user && HW.spacedUid !== QE.user.uid);
+  if (!needA && !needSpaced) return;
+  HW.loading = true;
+  try {
+    const rt = (window.firebase && firebase.database) ? firebase.database() : null;
+    if (!HW.a) HW.a = await CBSSchool.loadOne(rt, HW.id);
+    if (HW.a && CBSSchool.isSpaced(HW.a) && QE.user && HW.spacedUid !== QE.user.uid && (window.CBSNet || firebase.firestore)) {
+      const uid = QE.user.uid;
+      try {
+        const snap = window.CBSNet ? await CBSNet.fsGet('users', uid, 6000) : await firebase.firestore().collection('users').doc(uid).get();
+        const doc = (snap && snap.exists ? snap.data() : null) || {};
+        if (QE.user && QE.user.uid === uid) {
+          HW.spaced = CBSSchool.spacedOf(doc, HW.a);
+          HW.spacedUid = uid;
+        }
+      } catch (e) {}
+    }
+    renderHwBar();
+  } finally {
+    HW.loading = false;
   }
-  renderHwBar();
 }
 function renderHwBar() {
   const el = $('hwBar'); if (!el) return;
@@ -335,6 +346,7 @@ $('repBtn').onclick = () => {
   box.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { reason = QE.REPORT_REASONS[+b.dataset.r]; box.querySelectorAll('[data-r]').forEach(x => x.classList.toggle('on', x === b)); $('repSend').disabled = false; });
   $('repSend').onclick = () => {
     if (!reason) return;
+    if (!QE.user) { $('repMsg').textContent = 'Sign in with Google first to report a question.'; return; }
     if (REPORTED.size >= 10) { $('repMsg').textContent = 'That is the limit for this visit. Thank you!'; return; }
     $('repSend').disabled = true;
     const opts = PS.opts || [];
@@ -414,7 +426,7 @@ async function finish() {
   };
   const goAgain = () => {
     if (window.CBSAuth && !CBSAuth.checkMissionGate()) return;
-    if (G) startGuide(G.keys, Math.min(G.n, hwRes && hwRes.target ? Math.max(5, hwRes.target - hwRes.got) : G.n), G.title);
+    if (G) startGuide(G.keys, Math.min(G.n, hwRes && hwRes.target && !hwRes.done ? Math.max(5, hwRes.target - hwRes.got) : G.n), G.title);
     else start(PS.sub.key, PS.point);
   };
   if ($('again')) $('again').onclick = goAgain;
@@ -434,7 +446,7 @@ function boot() {
     else if (sb) start(sb.key, pt && sb.keys.has(pt) ? pt : undefined);
     else { const p = QE.picks()[0]; if (p) SCI = p.sub.key[0]; drawPick(); } }
 }
-boot(); QE.onChange(() => { boot(); if (HW.id && !HW.a) loadHw(); });
+boot(); QE.onChange(() => { boot(); if (HW.id && (!HW.a || (QE.user && CBSSchool.isSpaced(HW.a) && HW.spacedUid !== QE.user.uid))) loadHw(); });
 if (HW.id) loadHw();
 /* Set by your teacher (17 Nov 2026): the student's unfinished set work for their year, at the top of the picker (js/school.js) */
 let SCH = null;

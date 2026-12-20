@@ -41,7 +41,9 @@ function bootAdmin() {
     document.querySelectorAll('.panel').forEach(p => p.style.visibility = isAdmin ? '' : 'hidden');
     if (!u) { $('gateMsg').textContent = 'Sign in with your admin Google account.'; $('gateBtn').innerHTML = '<button class="btn" id="si">Sign in with Google</button>'; $('si').onclick = () => auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()); return; }
     if (!isAdmin) { $('gateMsg').textContent = 'This account is not an admin.'; $('gateBtn').innerHTML = ''; return; }
-    DB = firebase.firestore(); RT = firebase.database(); load();
+    DB = window.CBSNet ? CBSNet.fsDb() : firebase.firestore();
+    RT = window.CBSNet ? CBSNet.rtDb() : firebase.database();
+    load();
   });
 
 }
@@ -61,15 +63,19 @@ document.addEventListener('click', e => {
 
 /* ---------- load everything ---------- */
 async function load() {
-  BUILD = null;
+  BUILD = null; BUILD_PROM = null;
   $('p-overview').innerHTML = '<div class="empty">Loading everyone\'s data…</div>';
   const safe = p => p.catch(e => { console.warn(e); return null; });
+  const fsAll = col => window.CBSNet && CBSNet.fsList ? CBSNet.fsList(col, 20000) : CBSUI.within(DB.collection(col).get(), 20000, col + ' timeout');
+  const rtAll = path => (window.CBSNet && CBSNet.rtGet
+    ? CBSNet.rtGet(path, 15000).then(v => ({ ok: true, v: v || {} }))
+    : CBSUI.within(RT.ref(path).once('value'), 15000, path + ' timeout').then(s => ({ ok: true, v: s.val() || {} })));
   const [us, sp, board, reps, games, accSnap] = await Promise.all([
-    safe(DB.collection('users').get()), safe(DB.collection('specProgress').get()),
-    safe(RT.ref('specQuizBoard').once('value')), safe(RT.ref('specQuizReports').once('value')), safe(RT.ref('gameScores').once('value')),
-    safe(RT.ref('gameAccess').once('value'))]);
-  if (accSnap && typeof GM !== 'undefined') GM.access = accSnap.val() || {};
-  if (!us) { $('p-overview').innerHTML = '<div class="empty">Could not read the users. Check the Firestore rules allow admins to read <code>users</code>.</div>'; return; }
+    safe(fsAll('users')), safe(fsAll('specProgress')),
+    safe(rtAll('specQuizBoard')), safe(rtAll('specQuizReports')), safe(rtAll('gameScores')),
+    safe(rtAll('gameAccess'))]);
+  if (accSnap && typeof GM !== 'undefined') GM.access = accSnap.v || {};
+  if (!us) { $('p-overview').innerHTML = '<div class="empty">Could not read the users. Check your connection or Firestore rules for <code>users</code>.</div>'; return; }
   const specMap = {}; if (sp) sp.forEach(d => specMap[d.id] = d.data());
   const days7 = lastDays(7), days14 = lastDays(14);
   const students = [];
@@ -95,22 +101,22 @@ async function load() {
       name: u.displayName || u.email || doc.id, email: u.email || '', year: [8, 9, 10, 11].includes(yr) ? yr : 0, course: u.course === 'SA' ? 'SA' : '',
       nick: game.nick && !QE.checkName(game.nick) ? game.nick : '', badNick: game.nick && game.nick !== '-' && QE.checkName(game.nick) ? game.nick : '',
       last: times.length ? Math.max(...times) : 0,
-      xp: prog ? prog.xp || 0 : 0, pts: st.securedP, secQ: st.securedQ, per: st.per,
-      level: prog ? levelOf(prog.xp || 0, st.securedP, u.course) : 0,
-      answered: prog ? Object.values(prog.q || {}).reduce((n, x) => n + (x.n || 0), 0) : 0,
-      att: prog ? Object.values(prog.q || {}).filter(x => x && x.n).length : 0,   // different questions attempted (18 Nov)
-      right: prog ? prog.correct || 0 : 0, missions: prog ? prog.missions || 0 : 0,
-      l7: QE.last7(prog || {}), get wk() { return this.l7.t; },
-      m7: days7.reduce((n, d) => n + day(d).m, 0), c7: days7.reduce((n, d) => n + day(d).c, 0),
+      xp: Number(prog && prog.xp) || 0, pts: Number(st.securedP) || 0, secQ: Number(st.securedQ) || 0, per: st.per,
+      level: prog ? levelOf(Number(prog.xp) || 0, Number(st.securedP) || 0, u.course) : 0,
+      answered: prog ? Object.values(prog.q || {}).reduce((n, x) => n + (Number(x && x.n) || 0), 0) : 0,
+      att: prog ? Object.values(prog.q || {}).filter(x => x && Number(x.n) > 0).length : 0,   // different questions attempted (18 Nov)
+      right: Number(prog && prog.correct) || 0, missions: Number(prog && prog.missions) || 0,
+      l7: QE.last7(prog || {}), get wk() { return Number(this.l7 && this.l7.t) || 0; },
+      m7: days7.reduce((n, d) => n + (Number(day(d).m) || 0), 0), c7: days7.reduce((n, d) => n + (Number(day(d).c) || 0), 0),
       d14: days14.map(d => Object.assign({ d }, day(d))), fc, trk, hide: !!(prog && prog.hide),
       used: !!(prog && Object.keys(prog.q || {}).length) || fc > 0 || trk.some(x => x != null) || !!(u.longAnswers) || notesRead.length > 0 || hasPP || hasWork,
-      weak: prog ? Object.keys(prog.weak || {}) : [], coins: game.coins || 0, bag: (game.bag || []).length,
+      weak: prog ? Object.keys(prog.weak || {}) : [], coins: Number(game.coins) || 0, bag: (game.bag || []).length,
       pending: game.nickPending && !QE.checkName(game.nickPending) ? game.nickPending : '', pendingAt: game.nickAt || 0,
       hwAssigned: 0, hwOpen: [], hwCount: 0, hwOverdue: 0, hw: 0,
     });
   });
   students.sort((a, b) => b.last - a.last);
-  D = { allStudents: students, students: [], blockedAccounts: [], blockedUids: new Set(), board: (board && board.val()) || {}, reps: (reps && reps.val()) || {}, games: (games && games.val()) || {}, at: Date.now(), rtOk: !!board };
+  D = { allStudents: students, students: [], blockedAccounts: [], blockedUids: new Set(), hiddenUids: new Set(), board: (board && board.v) || {}, reps: (reps && reps.v) || {}, games: (games && games.v) || {}, at: Date.now(), rtOk: !!board };
   refreshStudentLists();
   drawOverview(); drawStudents(); drawMap(); drawQuestions(); drawBoards(); loadBland(); loadGames(); loadTeach(); if (typeof loadPastPapers === 'function') loadPastPapers();
   const h = location.hash.slice(1); if (h && $('p-' + h)) show(h);
@@ -144,15 +150,20 @@ function refreshStudentLists() {
   blocked.sort((a, b) => (b.at || 0) - (a.at || 0) || a.name.localeCompare(b.name));
   D.blockedAccounts = blocked;
   D.blockedUids = blockedUids;
-  D.students = D.allStudents.filter(s => !blockedUids.has(s.uid) && !pendingUnapprovedUids.has(s.uid));
+  D.hiddenUids = new Set([...blockedUids, ...pendingUnapprovedUids]);
+  D.students = D.allStudents.filter(s => !D.hiddenUids.has(s.uid));
 }
 
 /* ---------- Overview ---------- */
-function openReports() { return Object.values(D.reps).filter(r => r && !r.resolved).length; }
+function openReports() {
+  const hid = (D && D.hiddenUids) || new Set();
+  return Object.values(D.reps).filter(r => r && !r.resolved && !(r.uid && hid.has(r.uid))).length;
+}
 function questionStats() {
   const o = {};
-  D.students.forEach(s => { if (!s.prog) return; for (const [id, x] of Object.entries(s.prog.q || {})) { if (!x.n) continue; const q = o[id] = o[id] || { id, n: 0, r: 0, who: 0 }; q.n += x.n; q.r += x.r || 0; q.who++; } });
-  const rep = {}; Object.values(D.reps).forEach(r => { if (r && !r.resolved) rep[r.qid] = (rep[r.qid] || 0) + 1; });
+  const hid = (D && D.hiddenUids) || new Set();
+  D.students.forEach(s => { if (!s.prog) return; for (const [id, x] of Object.entries(s.prog.q || {})) { if (!x.n) continue; const q = o[id] = o[id] || { id, n: 0, r: 0, who: 0 }; q.n += Number(x.n) || 0; q.r += Number(x.r) || 0; q.who++; } });
+  const rep = {}; Object.values(D.reps).forEach(r => { if (r && !r.resolved && !(r.uid && hid.has(r.uid))) rep[r.qid] = (rep[r.qid] || 0) + 1; });
   return Object.values(o).map(q => Object.assign(q, { pct: q.n ? q.r / q.n : 0, rep: rep[q.id] || 0 }));
 }
 function drawOverview() {
@@ -193,7 +204,7 @@ function drawOverview() {
    lessons = /lessons/lessons.json (checked / under review), worksheets = the links on /printables/worksheets/science.html
    and /printables/worksheets/maths.html (what students can see; mark schemes not counted), spec coverage = /js/spec-index.js,
    maths sections = the headings on /specifications/maths.html. ---------- */
-let BUILD = null;
+let BUILD = null, BUILD_PROM = null;
 async function loadBuild() {
   const get = (u, how) => fetch(u, { cache: 'no-store' }).then(r => r.ok ? r[how]() : null).catch(() => null);
   const [lj, sci, ma, mt] = await Promise.all([get('/lessons/lessons.json', 'json'), get('/printables/worksheets/science.html', 'text'),
@@ -203,7 +214,10 @@ async function loadBuild() {
 }
 function drawBuild() {
   const box = $('buildCard'); if (!box) return;
-  if (!BUILD) { loadBuild().then(b => { BUILD = b; drawBuild(); }); return; }
+  if (!BUILD) {
+    if (!BUILD_PROM) BUILD_PROM = loadBuild().then(b => { BUILD = b; BUILD_PROM = null; drawBuild(); }).catch(() => { BUILD_PROM = null; });
+    return;
+  }
   const IX = (typeof SPEC_INDEX !== 'undefined' && SPEC_INDEX) || { pts: {}, res: [] };
   const SUB = { biology: 'Biology', chemistry: 'Chemistry', physics: 'Physics' }, LETTER = { biology: 'B', chemistry: 'C', physics: 'P' };
   const subsOf = id => { const sp = SPEC.find(x => x.name === SUB[id]); return sp ? sp.topics.flatMap(t => t.subs.filter(sb => sb.name !== 'Units').map(sb => LETTER[id] + t.n + sb.l)) : []; };

@@ -7,14 +7,14 @@
     "musicBook": { ".read": true, ".write": true, ".validate": "newData.hasChildren()" },
     "battle": { ".read": true, ".write": true },
     "battleLobby": { ".read": true, ".write": true },
-    "battleLobby1": { ".read": true, ".write": true },
-    "battleLobby2": { ".read": true, ".write": true },
-    "battleLobby3": { ".read": true, ".write": true },
+    "battleLobby1": { ".read": true, ".write": false },
+    "battleLobby2": { ".read": true, ".write": false },
+    "battleLobby3": { ".read": true, ".write": false },
     "solarSystemHighScores": { ".read": true, ".write": true },
-    "baconPanHighScores": { ".read": true, ".write": true },
+    "baconPanHighScores": { ".read": true, ".write": false },
     "desertTaxiHighScores": { ".read": true, ".write": true },
     "koiFishHighScores": { ".read": true, ".write": true },
-    "neonCarHighScores": { ".read": true, ".write": true },
+    "neonCarHighScores": { ".read": true, ".write": false },
     "pongHighScores": { ".read": true, ".write": true },
     "jumpyHighScores": { ".read": true, ".write": true },
     "snakeHighScores": { ".read": true, ".write": true },
@@ -153,7 +153,13 @@
       ".write": "auth != null && (auth.token.email === 'culkincakebread@gmail.com' || auth.token.email === 'stem@elevenschool.com')",
       "$uid": {
         ".read": "auth != null && auth.uid === $uid",
-        ".write": "auth != null && ((auth.token.email === 'culkincakebread@gmail.com' || auth.token.email === 'stem@elevenschool.com') || (auth.uid === $uid && newData.child('status').val() === 'pending' && (!data.exists() || data.child('status').val() === 'pending') && (!newData.child('games').exists() || newData.child('games').val() === 'pending')))",
+        ".write": "auth != null && ((auth.token.email === 'culkincakebread@gmail.com' || auth.token.email === 'stem@elevenschool.com') || (auth.uid === $uid && newData.child('status').val() === 'pending' && (!data.exists() || data.child('status').val() === 'pending') && data.child('games').val() !== 'blocked' && (!newData.child('games').exists() || newData.child('games').val() === 'pending')))",
+        "status": {
+          ".write": "auth != null && auth.uid === $uid && newData.val() === 'pending' && (!data.exists() || data.val() === 'pending')"
+        },
+        "t": {
+          ".write": "auth != null && auth.uid === $uid && newData.isNumber() && !data.exists() && data.parent().child('status').val() !== 'blocked'"
+        },
         "games": {
           ".write": "auth != null && auth.uid === $uid && newData.val() === 'pending' && (!data.exists() || data.val() === 'pending') && data.parent().child('status').val() !== 'blocked'"
         },
@@ -161,10 +167,10 @@
           ".write": "auth != null && auth.uid === $uid && newData.isNumber() && (!data.parent().child('games').exists() || data.parent().child('games').val() === 'pending') && data.parent().child('status').val() !== 'blocked'"
         },
         "name": {
-          ".write": "auth != null && auth.uid === $uid && !data.exists() && newData.isString() && newData.val().length <= 80 && data.parent().child('status').val() !== 'blocked'"
+          ".write": "auth != null && auth.uid === $uid && (!data.exists() || data.val() === '') && newData.isString() && newData.val().length <= 80 && data.parent().child('status').val() !== 'blocked'"
         },
         "email": {
-          ".write": "auth != null && auth.uid === $uid && !data.exists() && newData.isString() && newData.val().length <= 120 && data.parent().child('status').val() !== 'blocked'"
+          ".write": "auth != null && auth.uid === $uid && (!data.exists() || data.val() === '') && newData.isString() && newData.val().length <= 120 && data.parent().child('status').val() !== 'blocked'"
         }
       }
     },

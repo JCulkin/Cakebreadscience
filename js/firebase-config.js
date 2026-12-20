@@ -575,7 +575,8 @@ window.firebaseConfig = {
     };
     const sdkWrite = async (tMs) => {
       const ref = db.collection(col).doc(docId);
-      const needsReplace = mergeMaps.size > 0 && Object.keys(obj || {}).some(k => {
+      const hasNested = Object.keys(nestedMerges).length > 0;
+      const needsReplace = (mergeMaps.size > 0 || hasNested) && Object.keys(obj || {}).some(k => {
         const v = obj[k];
         return v && typeof v === 'object' && !Array.isArray(v) && !mergeMaps.has(k) && !nestedMerges[k];
       });
@@ -583,7 +584,14 @@ window.firebaseConfig = {
         const args = [];
         Object.keys(obj || {}).forEach(k => {
           const v = obj[k]; if (v === undefined) return;
-          if (mergeMaps.has(k) && v && typeof v === 'object' && !Array.isArray(v)) {
+          if (nestedMerges[k] && v && typeof v === 'object' && !Array.isArray(v)) {
+            Object.keys(v).forEach(sub => {
+              const sv = v[sub]; if (sv === undefined) return;
+              if (nestedMerges[k].has(sub) && sv && typeof sv === 'object' && !Array.isArray(sv)) {
+                Object.keys(sv).forEach(leaf => { if (sv[leaf] !== undefined) args.push(new firebase.firestore.FieldPath(k, sub, leaf), sv[leaf]); });
+              } else args.push(new firebase.firestore.FieldPath(k, sub), sv);
+            });
+          } else if (mergeMaps.has(k) && v && typeof v === 'object' && !Array.isArray(v)) {
             Object.keys(v).forEach(sub => { if (v[sub] !== undefined) args.push(new firebase.firestore.FieldPath(k, sub), v[sub]); });
           } else args.push(new firebase.firestore.FieldPath(k), v);
         });
@@ -788,11 +796,31 @@ window.firebaseConfig = {
     renderSaveFailUI();
   }
 
-  const USER_LS_KEYS = ['cbs.adventurer.nick', 'cbs.adventurer.base', 'cbs.adventurer.eq', 'cbs.plain', 'cbs.course', 'cbs.year.cache', 'cbs.questing.uid', 'cbs.tour.v1', 'cbs.games.ok', 'cbs.games.ok2'];
-  const USER_SS_KEYS = ['cbs.dir', 'cbs.auth.ok', 'cbs.course.reloaded'];
+  const USER_LS_KEYS = [
+    'cbs.adventurer.nick', 'cbs.adventurer.base', 'cbs.adventurer.eq', 'cbs.adventurer.state', 'cbs.adventurer.admin',
+    'cbs.bland.activeTab', 'cbs.questbar.min', 'cbs.free.missions',
+    'cbs.plain', 'cbs.course', 'cbs.year.cache', 'cbs.questing.uid', 'cbs.tour.v1',
+    'cbs.games.ok', 'cbs.games.ok2',
+    'specquiz.sel', 'specquiz.open', 'specquiz.solocfg', 'specquiz.teamcfg', 'specquiz.reportQueue'
+  ];
+  const USER_LS_PREFIXES = ['cbs.bv.exp.'];
+  const USER_SS_KEYS = ['cbs.dir', 'cbs.auth.ok', 'cbs.course.reloaded', 'cbs.questing.toast', 'cbs.adv.legendChk', 'cbs.questing.reloaded', 'cbs:pendingScore'];
+  const USER_SS_PREFIXES = ['cbs.work.', 'cbs.guide.seen.'];
   function clearSession() {
-    try { USER_LS_KEYS.forEach(k => localStorage.removeItem(k)); } catch (e) {}
-    try { USER_SS_KEYS.forEach(k => sessionStorage.removeItem(k)); } catch (e) {}
+    try {
+      USER_LS_KEYS.forEach(k => localStorage.removeItem(k));
+      for (let i = localStorage.length - 1; i >= 0; i--) {
+        const k = localStorage.key(i);
+        if (k && USER_LS_PREFIXES.some(p => k.startsWith(p))) localStorage.removeItem(k);
+      }
+    } catch (e) {}
+    try {
+      USER_SS_KEYS.forEach(k => sessionStorage.removeItem(k));
+      for (let i = sessionStorage.length - 1; i >= 0; i--) {
+        const k = sessionStorage.key(i);
+        if (k && USER_SS_PREFIXES.some(p => k.startsWith(p))) sessionStorage.removeItem(k);
+      }
+    } catch (e) {}
     clearSaveFailure();
   }
   function hasExistingActivity(doc) {
@@ -815,7 +843,7 @@ window.firebaseConfig = {
     try {
       if (!(window.firebase && firebase.apps && firebase.apps.length && firebase.auth)) return false;
       firebase.auth().onAuthStateChanged(u => {
-        if (!u && lastAuthUid) clearSaveFailure();
+        if (!u && lastAuthUid) clearSession();
         lastAuthUid = u ? u.uid : null;
       });
       return true;

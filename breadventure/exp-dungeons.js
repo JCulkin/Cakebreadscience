@@ -210,9 +210,11 @@ const BL_DUN = (() => {
 
   function getShopStock(id, dateObj, wxOverride) {
     const sh = SHOPS[id]; if (!sh) return { open: false, items: [], upcoming: [] };
-    const d = dateObj || new Date();
-    const dow = d.getDay();
-    const dayKey = d.toISOString().slice(0, 10);
+    const dayKey = dateObj
+      ? dateObj.toISOString().slice(0, 10)
+      : ((window.CBSNet && typeof CBSNet.today === 'function') ? CBSNet.today() : new Date().toISOString().slice(0, 10));
+    const d = dateObj || new Date(dayKey + 'T12:00:00Z');
+    const dow = d.getUTCDay();
     const wx = wxOverride || ((typeof BL_EXP !== 'undefined' && BL_EXP.dailyWeather) ? BL_EXP.dailyWeather().id : 'rain');
     const isWeekend = dow === 0 || dow === 5 || dow === 6;
     if (sh.weekendOnly && !isWeekend) {
@@ -596,6 +598,11 @@ const BL_DUN = (() => {
         return bankEarly(`Climbed out via ${eng.ropeName} with your unbanked loot intact!`);
       }
       if (nx === room.exit.x && ny === room.exit.y) {
+        if (room.guard && !room.guard.calm) {
+          room.tone = 'danger';
+          room.msg = `⚔️ Calm ${eng.guardName} first before passing through ${eng.exitName}!`;
+          draw(); return;
+        }
         if (room.key && !room.key.got) {
           room.tone = 'danger';
           room.msg = `🔒 ${eng.exitName} is locked — grab the 🗝️ ${eng.keyName} first!`;

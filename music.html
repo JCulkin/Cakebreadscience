@@ -1072,7 +1072,7 @@ body.fit-mode .companion-mobile{display:none!important}
 }
 .chord-pop-name{
   font-family:'JetBrains Mono',monospace;font-weight:800;font-size:19px;
-  color:#ffffff;line-height:1.1;white-space:nowrap;
+  color:var(--ink);line-height:1.1;white-space:nowrap;
 }
 .chord-pop-ctl{display:inline-flex;align-items:center;gap:5px;flex-shrink:0}
 .chord-pop-sw{
@@ -1109,6 +1109,9 @@ body.fit-mode .companion-mobile{display:none!important}
 .chord-pop-badge{
   font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:999px;
   background:rgba(56,189,248,.16);color:#7dd3fc;border:1px solid rgba(56,189,248,.35);
+}
+body.light-mode .chord-pop-badge{
+  background:rgba(2,132,199,.12);color:#0369a1;border-color:rgba(2,132,199,.32);
 }
 
 /* =====================================================================
@@ -5856,9 +5859,7 @@ const ChordEngine = (() => {
     "4|sus4": ["022200"],
     "4|6": ["022120"],
     "4|m6": ["022020"],
-    "4|9": ["020102", "x76777"],
     "4|m9": ["022002", "020002"],
-    "4|7sus4": ["020200"],
     "5|sus2": ["xx3011", "133011"],
     "5|sus4": ["133311", "xx3311"],
     "5|m6": ["xx3131", "133131"],
@@ -6455,7 +6456,8 @@ const ChordPopover = (() => {
           voicingIdx = 0;
           refreshSideCardsOnly();
           if (anchorEl && !document.body.contains(anchorEl)) {
-            anchorEl = document.querySelector(`#sheet-lines .ch-tok[data-ch="${CSS.escape(curTok)}"]`);
+            const sel = `.ch-tok[data-ch="${CSS.escape(curTok)}"]`;
+            anchorEl = document.querySelector(`#sheet-lines ${sel}`) || document.querySelector(`#companion-desktop ${sel}`) || document.querySelector(`#companion-mobile ${sel}`);
             if (anchorEl) anchorEl.classList.add("pop-active");
           }
           render();
@@ -6509,6 +6511,7 @@ const ChordPopover = (() => {
       const tokEl = e.target.closest(".ch-tok[data-ch]");
       if (!tokEl) return;
       e.stopPropagation();
+      document.querySelectorAll(".menu-pop.open").forEach(p => { p.classList.remove("open"); p.style.transform = ""; });
       if (pinned && anchorEl === tokEl) {
         close();
         return;
@@ -6535,6 +6538,7 @@ const ChordPopover = (() => {
   }, { passive: true });
 
   window.addEventListener("resize", () => {
+    document.querySelectorAll(".menu-pop.open").forEach(p => { p.classList.remove("open"); p.style.transform = ""; });
     if (!pop.classList.contains("hidden") && anchorEl) positionNear(anchorEl);
   });
 
