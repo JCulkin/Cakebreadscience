@@ -406,7 +406,13 @@
             {
               "code": "3a",
               "title": "Energetics",
-              "spec": "3.1–3.8"
+              "spec": "3.1–3.8",
+              "reviewRound": 1,
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-20",
+              "versions": []
             },
             {
               "code": "3b",

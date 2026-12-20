@@ -1,0 +1,142 @@
+{
+  "topic": "chemistry/3a",
+  "source": "Chemistry 3a - Energetics.pptx",
+  "total": 19,
+  "origTotal": 19,
+  "slideRange": "1-19",
+  "slides": [
+    {
+      "num": 1,
+      "origNum": 1,
+      "img": "/lessons/diff/pptx/chemistry-3a/slide-01.webp",
+      "title": "Energetics",
+      "text": "Energetics Chemistry 3a"
+    },
+    {
+      "num": 2,
+      "origNum": 2,
+      "img": "/lessons/diff/pptx/chemistry-3a/slide-02.webp",
+      "title": "3 Physical chemistry",
+      "text": "2 3 Physical chemistry"
+    },
+    {
+      "num": 3,
+      "origNum": 3,
+      "img": "/lessons/diff/pptx/chemistry-3a/slide-03.webp",
+      "title": "3",
+      "text": "3"
+    },
+    {
+      "num": 4,
+      "origNum": 4,
+      "img": "/lessons/diff/pptx/chemistry-3a/slide-04.webp",
+      "title": "Exothermic and Endothermic Reactions",
+      "text": "Exothermic and Endothermic Reactions Endothermic reactions takes in heat from the surroundings. Temperature decrease E.g. evaporation, melting, photosynthesis, thermal decomposition Exothermic reactions give out heat to the surroundings. Temperature increases E.g. freezing, condensation, neutralisation, combustion, respiration 4"
+    },
+    {
+      "num": 5,
+      "origNum": 5,
+      "img": "/lessons/diff/pptx/chemistry-3a/slide-05.webp",
+      "title": "5",
+      "text": "5"
+    },
+    {
+      "num": 6,
+      "origNum": 6,
+      "img": "/lessons/diff/pptx/chemistry-3a/slide-06.webp",
+      "title": "6",
+      "text": "6 During exothermic reactions , energy is given out as heat. A neutralisation reaction between an acid and a base is an example of an exothermic reaction."
+    },
+    {
+      "num": 7,
+      "origNum": 7,
+      "img": "/lessons/diff/pptx/chemistry-3a/slide-07.webp",
+      "title": "PPTX Slide 7",
+      "text": ""
+    },
+    {
+      "num": 8,
+      "origNum": 8,
+      "img": "/lessons/diff/pptx/chemistry-3a/slide-08.webp",
+      "title": "Energy is given out in combustion. Where does it come from? The same atoms are there at th",
+      "text": "Energy is given out in combustion. Where does it come from? The same atoms are there at the end of a reaction as at the beginning. They are just arranged differently. The energy release must be to do with the way the atoms are arranged , not which atoms are present . Burning methane (natural gas): Burning carbon (coal): carbon oxygen carbon dioxide + methane oxygen carbon dioxide water + + ENERGY + ENERGY +"
+    },
+    {
+      "num": 9,
+      "origNum": 9,
+      "img": "/lessons/diff/pptx/chemistry-3a/slide-09.webp",
+      "title": "9H Putting it together",
+      "text": "9H Putting it together We can show the energy changes during a combustion reaction on a graph. So, why must you light a fuel to make it burn? as reaction goes on … Energy of atoms energy in more energy out"
+    },
+    {
+      "num": 10,
+      "origNum": 10,
+      "img": "/lessons/diff/pptx/chemistry-3a/slide-10.webp",
+      "title": "Energy you put in (heating) breaks the bonds joining the atoms.",
+      "text": "Energy you put in (heating) breaks the bonds joining the atoms. The separated atoms then form the products and energy is given out . More energy is given out than was added. Otherwise fuels would be useless."
+    },
+    {
+      "num": 11,
+      "origNum": 11,
+      "img": "/lessons/diff/pptx/chemistry-3a/slide-11.webp",
+      "title": "Enthalpy",
+      "text": "Enthalpy Enthalpy change ( Δ H ): the amount of (thermal) energy transferred into a system during a reaction ( measured in kJ/mol) Endothermic reactions have a positive enthalpy value Δ H > 0 Exothermic reactions have a negative enthalpy value, since they take heat away Δ H < 0 11"
+    },
+    {
+      "num": 12,
+      "origNum": 12,
+      "img": "/lessons/diff/pptx/chemistry-3a/slide-12.webp",
+      "title": "Calorimetry",
+      "text": "Calorimetry Calorimetry is measuring the amount of heat released or absorbed during a reaction or process Used to measure enthalpy change when 2 solutions are mixed together, e.g. neutralisation reactions A calorimeter is an insulated device used to accurately measure heat change. Insulation minimizes heat exchange with surroundings Stirrer ensures uniform temperature distribution Thermometer measures temperature change THERMOMETER COTTON WOOL"
+    },
+    {
+      "num": 13,
+      "origNum": 13,
+      "img": "/lessons/diff/pptx/chemistry-3a/slide-13.webp",
+      "title": "Calorimetry practical",
+      "text": "Calorimetry practical Heat separate beakers of 0.1 mol/dm 3 hydrochloric acid ( HCl ) and sodium hydroxide ( NaOH ) to 25°C. E .g. using a water bath . Combine HCl and NaOH to a polystyrene cup . Add a lid and surround with cotton wool to minimise heat loss to the environment. Measure increase in temperature using thermometer . Measure the temperature every 20 seconds and record the highest temperature. 13 THERMOMETER COTTON WOOL POLYSTYRENE CUP WITH SOLUTION OF HCl AND NaOH"
+    },
+    {
+      "num": 14,
+      "origNum": 14,
+      "img": "/lessons/diff/pptx/chemistry-3a/slide-14.webp",
+      "title": "Calorimetry and Combustion",
+      "text": "Calorimetry and Combustion Calorimetry is also used to measure enthalpy change when a fuel is burnt in oxygen ( O 2 ) This is the ‘enthalpy of combustion’ This involves the use of a metal container, referred to as a bomb calorimeter . Calorimetry video . THERMOMETER IGNITION WIRES STIRRER FUEL COPPER CONTAINER"
+    },
+    {
+      "num": 15,
+      "origNum": 15,
+      "img": "/lessons/diff/pptx/chemistry-3a/slide-15.webp",
+      "title": "Calorimetry and Combustion",
+      "text": "Calorimetry and Combustion Add a known mass of fuel to the metal container Usually made of copper (very conductive) Submerge metal container in larger container . Fill this container with a known volume of water . Ignite fuel and measure increase in temperature of the surrounding water Stop once the temperature has risen by about 20°C. Reweigh the fuel to see how much mass was lost. This can be used to calculate the enthalpy change . 15 THERMOMETER IGNITION WIRES STIRRER FUEL COPPER CONTAINER"
+    },
+    {
+      "num": 16,
+      "origNum": 16,
+      "img": "/lessons/diff/pptx/chemistry-3a/slide-16.webp",
+      "title": "Calculating Enthalpy Change",
+      "text": "The amount of energy transferred during a combustion reaction can be calculated using the following equation: Water has a specific heat capacity of 4.2 J/g/°C . This means it takes 4.2 joules of energy to raise 1 gram of water by 1°C. Remember - 1 gram of water is equivalent to 1 ml . Calculating Enthalpy Change 16 Q = heat energy transferred ( joules) m = mass of water heated ( grams) c = specific heat capacity of water ( J/g/°C ). Δ T = temperature change ( °C)"
+    },
+    {
+      "num": 17,
+      "origNum": 17,
+      "img": "/lessons/diff/pptx/chemistry-3a/slide-17.webp",
+      "title": "17",
+      "text": "17 Calculate the heat energy change per gram of fuel 24.8 grams of butane is used to heat 250 ml of water from 25°C to 90°C . 1. Calculate the temperature change (Δ T ) of the water 90 - 25 = 65°C 2. Use the equation: Q = m × c × Δ T 250 × 4.2 × 65 = 68,250 J 3. Calculate the heat energy per gram 68,250 ÷ 24.8 = 2752 J/g ."
+    },
+    {
+      "num": 18,
+      "origNum": 18,
+      "img": "/lessons/diff/pptx/chemistry-3a/slide-18.webp",
+      "title": "Molar Enthalpy Change",
+      "text": "Molar Enthalpy Change Molar enthalpy change: heat energy change in a reaction per mole Calculate the heat energy change from the reaction ( Q ) previous example was 68,250 J Calculate how many moles of fuel were present The M r of butane (C 4 H 10 ) is 58 . Moles = mass ÷ M r (24.8 ÷ 58 = 0.43 moles ). Calculate the amount of energy transferred by 1 mole of fuel As reaction is exothermic , there is negative enthalpy value. 68,250 ÷ 0.43 = -158,721 J/mol or -158.7 kJ/mol . 18"
+    },
+    {
+      "num": 19,
+      "origNum": 19,
+      "img": "/lessons/diff/pptx/chemistry-3a/slide-19.webp",
+      "title": "19",
+      "text": "19 As the combustion of butane is an exothermic reaction , the molar enthalpy change will have a negative value"
+    }
+  ]
+}
