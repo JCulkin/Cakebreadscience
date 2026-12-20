@@ -1,0 +1,233 @@
+{
+  "topic": "physics/5c",
+  "source": "5 - Solids, liquids and gases.pptx",
+  "total": 32,
+  "origTotal": 106,
+  "slideRange": "75-106",
+  "slides": [
+    {
+      "num": 1,
+      "origNum": 75,
+      "img": "/lessons/diff/pptx/physics-5c/slide-01.webp",
+      "title": "11.1 – Gas temperature & pressure",
+      "text": "11.1 – Gas temperature & pressure What happened?"
+    },
+    {
+      "num": 2,
+      "origNum": 76,
+      "img": "/lessons/diff/pptx/physics-5c/slide-02.webp",
+      "title": "Temperature",
+      "text": "Temperature Celsius based his scale on water’s boiling and freezing points. But really, at 0°C the particles are still vibrating a little bit:"
+    },
+    {
+      "num": 3,
+      "origNum": 77,
+      "img": "/lessons/diff/pptx/physics-5c/slide-03.webp",
+      "title": "Temperature",
+      "text": "Temperature Kelvin understood that temperature was about the vibration of atoms, so he made a new scale where 0 K truly means no movement. No need for negative numbers! -273°C = 0 K Add 273 to convert Celsius to Kelvin."
+    },
+    {
+      "num": 4,
+      "origNum": 78,
+      "img": "/lessons/diff/pptx/physics-5c/slide-04.webp",
+      "title": "10 th August – record temperature in Valencia… in Kelvin??",
+      "text": "10 th August – record temperature in Valencia… in Kelvin?? 44.7 °C 317.7 K"
+    },
+    {
+      "num": 5,
+      "origNum": 79,
+      "img": "/lessons/diff/pptx/physics-5c/slide-05.webp",
+      "title": "Finding Absolute Zero",
+      "text": "Finding Absolute Zero Measure the temperature and pressure of an object as it is being cooled down. Plot these on a graph. Plot a straight line graph and extend it until it reaches the X-axis. This should be when there is no pressure, so no kinetic energy and no temperature"
+    },
+    {
+      "num": 6,
+      "origNum": 80,
+      "img": "/lessons/diff/pptx/physics-5c/slide-06.webp",
+      "title": "273 K",
+      "text": "273 K 100 °C 293 K 268 K -100 °C"
+    },
+    {
+      "num": 7,
+      "origNum": 81,
+      "img": "/lessons/diff/pptx/physics-5c/slide-07.webp",
+      "title": "Kelvin temperature",
+      "text": "Kelvin temperature Kelvin temperature of a substance is proportional to the average kinetic energy of all its molecules"
+    },
+    {
+      "num": 8,
+      "origNum": 82,
+      "img": "/lessons/diff/pptx/physics-5c/slide-08.webp",
+      "title": "PPTX Slide 82",
+      "text": ""
+    },
+    {
+      "num": 9,
+      "origNum": 83,
+      "img": "/lessons/diff/pptx/physics-5c/slide-09.webp",
+      "title": "Pressure",
+      "text": "Pressure Billions of gas atoms moving around hit each other, us and the walls every second Each atom exerts a tiny force – the effect of all of them together is pressure."
+    },
+    {
+      "num": 10,
+      "origNum": 84,
+      "img": "/lessons/diff/pptx/physics-5c/slide-10.webp",
+      "title": "Pressure & Temperature",
+      "text": "Pressure & Temperature As temperature increases… Pressure increases The atoms’ average speed increases The force each atom exerts on the wall of the container increases Rate of collisions increases low pressure high pressure"
+    },
+    {
+      "num": 11,
+      "origNum": 85,
+      "img": "/lessons/diff/pptx/physics-5c/slide-11.webp",
+      "title": "Pressure & Temperature",
+      "text": "For any closed system with a fixed number of molecules, P/T = constant This means if the temperature increases from T 1 to T 2 , we know the pressure must increase from P 1 to P 2 according to this formula: Pressure & Temperature"
+    },
+    {
+      "num": 12,
+      "origNum": 86,
+      "img": "/lessons/diff/pptx/physics-5c/slide-12.webp",
+      "title": "Finding Absolute Zero",
+      "text": "Finding Absolute Zero Measure the temperature and pressure of an object as it is being cooled down as cool as possible in a laboratory. Plot these on a graph. Plot a straight line graph and extend it until it reaches the X-axis. This should be when there is no pressure, so no kinetic energy and no temperature"
+    },
+    {
+      "num": 13,
+      "origNum": 87,
+      "img": "/lessons/diff/pptx/physics-5c/slide-13.webp",
+      "title": "If a gas with a pressure of 6 atmospheres is cooled from 500 K to 250 K, then what is its ",
+      "text": "If a gas with a pressure of 6 atmospheres is cooled from 500 K to 250 K, then what is its final pressure in atmospheres? 3 atmospheres (300,000 Pa) If a gas with a pressure or 10 Pascals at 300K is reduced to 5 pascals of pressure, what will be the temperature of the new gas? 150 K A 20-liter cylinder contains 6 atmospheres of gas at 27 C. What would the pressure of the gas be if the gas was heated to 77 C? 7Atmospheres (700,000 kPa) Find the temperature in Celsius needed to change 10.0 liters of a gas that has a pressure of 97.0 kPa at 25 C to a standard pressure of 100.0 kPa. 34 C 1 atmosphe"
+    },
+    {
+      "num": 14,
+      "origNum": 88,
+      "img": "/lessons/diff/pptx/physics-5c/slide-14.webp",
+      "title": "1 a) The bottle from the oven will be difficult to squeeze due to high pressure.",
+      "text": "1 a) The bottle from the oven will be difficult to squeeze due to high pressure. b) The hotter a gas, the faster its particles move. They hit the sides of the container harder, causing greater pressure. 2) The pressure inside will increase, increasing chance of leak or explosion. 3 Particles do not move or vibrate at all Measure temperature and pressure, extend line-of-best fit on graph"
+    },
+    {
+      "num": 15,
+      "origNum": 89,
+      "img": "/lessons/diff/pptx/physics-5c/slide-15.webp",
+      "title": "5 B . you need to think in terms of kelvin. Student B’s temperatures in kelvin are 303 and",
+      "text": "5 B . you need to think in terms of kelvin. Student B’s temperatures in kelvin are 303 and 333, clearly not double. b) Use kelvin. 6 When the can is heated, the temperature of the gas increases. Enclosed and away from the heat, the can cools down. As the gas temperature cools down its pressure decreases. The higher pressure of the outside air crushes the can inwards."
+    },
+    {
+      "num": 16,
+      "origNum": 90,
+      "img": "/lessons/diff/pptx/physics-5c/slide-16.webp",
+      "title": "PPTX Slide 90",
+      "text": ""
+    },
+    {
+      "num": 17,
+      "origNum": 91,
+      "img": "/lessons/diff/pptx/physics-5c/slide-17.webp",
+      "title": "PPTX Slide 91",
+      "text": ""
+    },
+    {
+      "num": 18,
+      "origNum": 92,
+      "img": "/lessons/diff/pptx/physics-5c/slide-18.webp",
+      "title": "11.2 – Gas pressure & volume",
+      "text": "11.2 – Gas pressure & volume Describe what’s happening in terms of particles."
+    },
+    {
+      "num": 19,
+      "origNum": 93,
+      "img": "/lessons/diff/pptx/physics-5c/slide-19.webp",
+      "title": "Pressure",
+      "text": "Pressure"
+    },
+    {
+      "num": 20,
+      "origNum": 94,
+      "img": "/lessons/diff/pptx/physics-5c/slide-20.webp",
+      "title": "Volume",
+      "text": "Volume 2D shapes have area …measured in cm 2 or m 2 3D shapes also have volume …measured in cm 3 or m 3 Essential maths Essential maths"
+    },
+    {
+      "num": 21,
+      "origNum": 95,
+      "img": "/lessons/diff/pptx/physics-5c/slide-21.webp",
+      "title": "Cross-sectional area",
+      "text": "Cross-sectional area The cross section of a 3D shape is the flat surface you make by slicing through it It’s usually just the surface area of the bottom of the object Since it’s an area it’s measured in… cm 2 or m 2 Essential maths Essential maths"
+    },
+    {
+      "num": 22,
+      "origNum": 96,
+      "img": "/lessons/diff/pptx/physics-5c/slide-22.webp",
+      "title": "Can you think of any other high pressure gas cannisters ? Explain why gases in a container",
+      "text": "Can you think of any other high pressure gas cannisters ? Explain why gases in a container exert pressure on the walls of their container ."
+    },
+    {
+      "num": 23,
+      "origNum": 97,
+      "img": "/lessons/diff/pptx/physics-5c/slide-23.webp",
+      "title": "Under Pressure",
+      "text": "Under Pressure What could we do to the box to increase the pressure of the particles on the walls of the container?"
+    },
+    {
+      "num": 24,
+      "origNum": 98,
+      "img": "/lessons/diff/pptx/physics-5c/slide-24.webp",
+      "title": "Pressure & Volume",
+      "text": "Pressure & Volume Gases can be compressed (unlike solids and liquids), increasing their density. Compressing gases gives the particles more kinetic energy! What effect does this have on pressure?"
+    },
+    {
+      "num": 25,
+      "origNum": 99,
+      "img": "/lessons/diff/pptx/physics-5c/slide-25.webp",
+      "title": "Pressure & Volume (Boyle’s LAW)",
+      "text": "Pressure & Volume (Boyle’s LAW) P x V is constant - (given a constant temperature) As one goes up, the other goes down. Pressure measured in pascals (Pa) Volume measured in metres cubed (m 3 ) 1623-1662"
+    },
+    {
+      "num": 26,
+      "origNum": 100,
+      "img": "/lessons/diff/pptx/physics-5c/slide-26.webp",
+      "title": "A sealed syringe contains 10 -5 m 3 of air at 10 5 Pa The plunger is pushed until the volu",
+      "text": "A sealed syringe contains 10 -5 m 3 of air at 10 5 Pa The plunger is pushed until the volume of trapped air is 4 x 10 -6 m 3 If there is no change in temperature what is the new pressure of the gas?"
+    },
+    {
+      "num": 27,
+      "origNum": 101,
+      "img": "/lessons/diff/pptx/physics-5c/slide-27.webp",
+      "title": "Pressure, temperature & volume",
+      "text": "Pressure, temperature & volume Increasing the pressure of a gas does work on it: energy is transferred to it… The speed of the individual particles increases, and so the gas heats up After a while it cools again, particles slow down. DEMONSTRATION"
+    },
+    {
+      "num": 28,
+      "origNum": 102,
+      "img": "/lessons/diff/pptx/physics-5c/slide-28.webp",
+      "title": "PPTX Slide 102",
+      "text": ""
+    },
+    {
+      "num": 29,
+      "origNum": 103,
+      "img": "/lessons/diff/pptx/physics-5c/slide-29.webp",
+      "title": "PPTX Slide 103",
+      "text": ""
+    },
+    {
+      "num": 30,
+      "origNum": 104,
+      "img": "/lessons/diff/pptx/physics-5c/slide-30.webp",
+      "title": "Quick quiz: Pressure quiz for fast revision of KS3 science (educationquizzes.com) Units in",
+      "text": "Quick quiz: Pressure quiz for fast revision of KS3 science (educationquizzes.com) Units in physics (8 points) Metres (m) Seconds (s) Newtons (N) Pascals (Pa) Kilograms (kg) Degrees Celsius (°C) Watts (W) Joules (J) More units Hertz (Hz) Coulombs (C) Amps (A) Volts (V) Ohms ( Ω ) Teslas (T)"
+    },
+    {
+      "num": 31,
+      "origNum": 105,
+      "img": "/lessons/diff/pptx/physics-5c/slide-31.webp",
+      "title": "Explain what´s happening The cakes are hot out of the oven…",
+      "text": "Explain what´s happening The cakes are hot out of the oven…"
+    },
+    {
+      "num": 32,
+      "origNum": 106,
+      "img": "/lessons/diff/pptx/physics-5c/slide-32.webp",
+      "title": "LEARNING PIT STOP.......",
+      "text": "LEARNING PIT STOP....... Exam Style Question A sealed container filled with helium gas is used to fill balloons at a party . It is taken from an air conditioned room (20 degrees ) outside to fill the balloon (35 degrees ). Use your ideas about pressure to explain what will happen to the forces acting on the walls of the container. (5 marks ) Increase in temperature Increase in velocity of particles . Increase in the force applied per collision . Increase in frequency of collisions with wall of container Increase in force on the walls of container Increase in pressure inside the container"
+    }
+  ]
+}

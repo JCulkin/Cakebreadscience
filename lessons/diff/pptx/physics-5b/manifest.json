@@ -1,0 +1,499 @@
+{
+  "topic": "physics/5b",
+  "source": "5 - Solids, liquids and gases.pptx",
+  "total": 70,
+  "origTotal": 106,
+  "slideRange": "5-74",
+  "slides": [
+    {
+      "num": 1,
+      "origNum": 5,
+      "img": "/lessons/diff/pptx/physics-5b/slide-01.webp",
+      "title": "Topic 10: Density and pressure click to go to the lesson",
+      "text": "Topic 10: Density and pressure click to go to the lesson Topic 11: Ideal gas molecules"
+    },
+    {
+      "num": 2,
+      "origNum": 6,
+      "img": "/lessons/diff/pptx/physics-5b/slide-02.webp",
+      "title": "10.1 Density",
+      "text": "10.1 Density Ice is a solid. Shouldn’t ice sink? TODO Density practical with identical volume, labelled known density rectangular objects"
+    },
+    {
+      "num": 3,
+      "origNum": 7,
+      "img": "/lessons/diff/pptx/physics-5b/slide-03.webp",
+      "title": "Volume",
+      "text": "Volume 2D shapes have area …measured in cm 2 or m 2 3D shapes also have volume …measured in cm 3 or m 3 Essential maths Essential maths"
+    },
+    {
+      "num": 4,
+      "origNum": 8,
+      "img": "/lessons/diff/pptx/physics-5b/slide-04.webp",
+      "title": "Conversion",
+      "text": "Conversion Length Conversion: Convert 25 cm to mm Convert 5.6 m to cm Convert 3.2 m to mm Area Conversion: Convert 120 cm² to m² Convert 4.5 m² to cm² Convert 3500 mm² to m² Volume Conversion Convert 500 cm³ to m³ Convert 0.8 m³ to cm³ Convert 75000 mm³ to m³ THINK: should I get a bigger or smaller number?"
+    },
+    {
+      "num": 5,
+      "origNum": 9,
+      "img": "/lessons/diff/pptx/physics-5b/slide-05.webp",
+      "title": "Cross-sectional area",
+      "text": "Cross-sectional area The cross section of a 3D shape is the flat surface you make by slicing through it It’s usually just the surface area of the bottom of the object Since it’s an area it’s measured in… cm 2 or m 2 Essential maths Essential maths"
+    },
+    {
+      "num": 6,
+      "origNum": 10,
+      "img": "/lessons/diff/pptx/physics-5b/slide-06.webp",
+      "title": "Feathers vs lead",
+      "text": "Feathers vs lead What weighs more: 1kg of feathers or 1kg of lead ? In what way ARE they different?"
+    },
+    {
+      "num": 7,
+      "origNum": 11,
+      "img": "/lessons/diff/pptx/physics-5b/slide-07.webp",
+      "title": "Density",
+      "text": "Density The closer together the atoms are, the more dense a material is E.g. the metal is so dense it sinks."
+    },
+    {
+      "num": 8,
+      "origNum": 12,
+      "img": "/lessons/diff/pptx/physics-5b/slide-08.webp",
+      "title": "SS only – density and upthrust",
+      "text": "SS only – density and upthrust"
+    },
+    {
+      "num": 9,
+      "origNum": 13,
+      "img": "/lessons/diff/pptx/physics-5b/slide-09.webp",
+      "title": "Measuring density – regular objects",
+      "text": "Measuring density – regular objects Easy to measure dimensions with ruler Use measurements to calculate volume Use scales to measure mass"
+    },
+    {
+      "num": 10,
+      "origNum": 14,
+      "img": "/lessons/diff/pptx/physics-5b/slide-10.webp",
+      "title": "V = w x l x h",
+      "text": "V = w x l x h V = π x r 2 x h"
+    },
+    {
+      "num": 11,
+      "origNum": 15,
+      "img": "/lessons/diff/pptx/physics-5b/slide-11.webp",
+      "title": "PPTX Slide 15",
+      "text": ""
+    },
+    {
+      "num": 12,
+      "origNum": 16,
+      "img": "/lessons/diff/pptx/physics-5b/slide-12.webp",
+      "title": "Measuring density – irregular objects",
+      "text": "Measuring density – irregular objects 287 – 212 BC For irregular objects (like crowns), we use displacement cans to measure volume. An object will displace exactly its volume of water, which is easy to measure in in a measuring cylinder. Difficult to measure volume otherwise Then density can be calculated from"
+    },
+    {
+      "num": 13,
+      "origNum": 17,
+      "img": "/lessons/diff/pptx/physics-5b/slide-13.webp",
+      "title": "PPTX Slide 17",
+      "text": ""
+    },
+    {
+      "num": 14,
+      "origNum": 18,
+      "img": "/lessons/diff/pptx/physics-5b/slide-14.webp",
+      "title": "Measuring volume – displacement can",
+      "text": "Measuring volume – displacement can"
+    },
+    {
+      "num": 15,
+      "origNum": 19,
+      "img": "/lessons/diff/pptx/physics-5b/slide-15.webp",
+      "title": "Ice and water",
+      "text": "Ice and water Water is odd because its liquid form is actually more dense than its solid form Ice (less dense) therefore floats on liquid waster (more dense)"
+    },
+    {
+      "num": 16,
+      "origNum": 20,
+      "img": "/lessons/diff/pptx/physics-5b/slide-16.webp",
+      "title": "PPTX Slide 20",
+      "text": ""
+    },
+    {
+      "num": 17,
+      "origNum": 21,
+      "img": "/lessons/diff/pptx/physics-5b/slide-17.webp",
+      "title": "Density practical",
+      "text": "Density practical Measure the density of 3 regular and 3 irregular objects Measure today in GRAMS and CM 3"
+    },
+    {
+      "num": 18,
+      "origNum": 22,
+      "img": "/lessons/diff/pptx/physics-5b/slide-18.webp",
+      "title": "Some densities",
+      "text": "Some densities"
+    },
+    {
+      "num": 19,
+      "origNum": 23,
+      "img": "/lessons/diff/pptx/physics-5b/slide-19.webp",
+      "title": "Calculate the density of a metal block of volume 0.20 m 3 and mass 600 kg. Calculate the m",
+      "text": "Calculate the density of a metal block of volume 0.20 m 3 and mass 600 kg. Calculate the mass of a block of wood of volume 0.050 m 3 and density 600 kg/m 3 . Calculate the volume of a liquid of mass 45 kg and density 900 kg/m 3 . When a small stone is immersed into the water inside a measuring cylinder the level increases from 20.0 to 27.5 ml. Calculate the density of the stone in g/cm 3 if its mass is 60g. Calculate the density in g/cm 3 and kg/m 3 of a metal cylinder of radius 2cm, height 3cm and mass 400g. Calculate the mass of a teaspoon full (1 cm 3 ) of a neutron star. Density of a neutr"
+    },
+    {
+      "num": 20,
+      "origNum": 24,
+      "img": "/lessons/diff/pptx/physics-5b/slide-20.webp",
+      "title": "Question 1",
+      "text": "Question 1 Calculate the density of a metal block of volume 0.20 m 3 and mass 600 kg. density = mass volume = 600 kg / 0.20 m 3 density of the metal = 3000 kg / m 3"
+    },
+    {
+      "num": 21,
+      "origNum": 25,
+      "img": "/lessons/diff/pptx/physics-5b/slide-21.webp",
+      "title": "Question 2",
+      "text": "Question 2 Calculate the mass of a block of wood of volume 0.050 m 3 and density 600 kg/m 3 . ρ = m / V becomes: m = ρ x V = 600 kg/m 3 x 0.050 m 3 mass of wood = 30 kg"
+    },
+    {
+      "num": 22,
+      "origNum": 26,
+      "img": "/lessons/diff/pptx/physics-5b/slide-22.webp",
+      "title": "Question 3",
+      "text": "Question 3 Calculate the volume of a liquid of mass 45 kg and density 900 kg/m 3 . ρ = m / V becomes: V = m / ρ = 45 kg ÷ 900 kg/m 3 volume of liquid = 0.05 m 3"
+    },
+    {
+      "num": 23,
+      "origNum": 27,
+      "img": "/lessons/diff/pptx/physics-5b/slide-23.webp",
+      "title": "Question 4",
+      "text": "Question 4 When a small stone is immersed into the water inside a measuring cylinder the level increases from 20.0 to 27.5 ml. Calculate the density of the stone in g/cm 3 if its mass is 60g. Volume of stone = (27.5 – 20.0) ml = 7.5 cm 3 ρ = m / V = 60g / 7.5cm 3 density of the stone = 8.0 g/cm 3"
+    },
+    {
+      "num": 24,
+      "origNum": 28,
+      "img": "/lessons/diff/pptx/physics-5b/slide-24.webp",
+      "title": "Question 5",
+      "text": "Question 5 Calculate the density in g/cm 3 and kg/m 3 of a metal cylinder of radius 2cm, height 3cm and mass 400g. Volume of a cylinder = π x r 2 x h = π x (2cm) 2 x 3cm = 3.142 x 4 x 3 = 37.7 cm 3 ρ = m / V = 400 g / 37.7 cm 3 metal density = 10.6 g/cm 3 = 10 600 kg/m 3"
+    },
+    {
+      "num": 25,
+      "origNum": 29,
+      "img": "/lessons/diff/pptx/physics-5b/slide-25.webp",
+      "title": "Question 6",
+      "text": "Question 6 Calculate the mass of a teaspoon full (1 cm 3 ) of a neutron star. Density of a neutron star = 1.0 x 10 17 kg/m 3 . 1.0 cm 3 = 0.000 0001 m 3 ρ = m / V becomes: m = ρ x V = 1.0 x 10 17 kg/m 3 x 0.000 0001 m 3 mass = 1.0 x 10 11 kg Note: 1 tonne = 1000 kg = 1.0 x 10 3 kg Therefore mass = one hundred million tonnes!"
+    },
+    {
+      "num": 26,
+      "origNum": 30,
+      "img": "/lessons/diff/pptx/physics-5b/slide-26.webp",
+      "title": "PPTX Slide 30",
+      "text": ""
+    },
+    {
+      "num": 27,
+      "origNum": 31,
+      "img": "/lessons/diff/pptx/physics-5b/slide-27.webp",
+      "title": "10.2 Pressure",
+      "text": "10.2 Pressure TODO update pressure slides with more stuff from AQA"
+    },
+    {
+      "num": 28,
+      "origNum": 32,
+      "img": "/lessons/diff/pptx/physics-5b/slide-28.webp",
+      "title": "PPTX Slide 32",
+      "text": ""
+    },
+    {
+      "num": 29,
+      "origNum": 33,
+      "img": "/lessons/diff/pptx/physics-5b/slide-29.webp",
+      "title": "Pressure on solids",
+      "text": "Pressure is how spread out a force is: the amount of force exerted per area Measured in pascals (Pa) or Newtons per square meter (N/m 2 ) Pressure on solids High heels exert force on a small area.. So is more likely to break the glass."
+    },
+    {
+      "num": 30,
+      "origNum": 34,
+      "img": "/lessons/diff/pptx/physics-5b/slide-30.webp",
+      "title": "Surface area - contact",
+      "text": "Surface area - contact The metal block is the same in both images. The force (weight) is the same. The pressure is higher on the right, because the area of contact between the wood and the sand is smaller. Metal block on wood on sand"
+    },
+    {
+      "num": 31,
+      "origNum": 35,
+      "img": "/lessons/diff/pptx/physics-5b/slide-31.webp",
+      "title": "PPTX Slide 35",
+      "text": ""
+    },
+    {
+      "num": 32,
+      "origNum": 36,
+      "img": "/lessons/diff/pptx/physics-5b/slide-32.webp",
+      "title": "What’s that in kPA ? (kilopascals)",
+      "text": "What’s that in kPA ? (kilopascals)"
+    },
+    {
+      "num": 33,
+      "origNum": 37,
+      "img": "/lessons/diff/pptx/physics-5b/slide-33.webp",
+      "title": "Why large tyres or tracks?",
+      "text": "Why large tyres or tracks? For large vehicles the area of contact with the ground is maximised . This causes the pressure to be minimised as: pressure = vehicle weight ÷ area Lower pressure means that the vehicle does not sink into the ground."
+    },
+    {
+      "num": 34,
+      "origNum": 38,
+      "img": "/lessons/diff/pptx/physics-5b/slide-34.webp",
+      "title": "Put these in order: most to least pressure",
+      "text": "Put these in order: most to least pressure Person wearing shoes Person wearing stiletto heels Horse Elephant Tank MOST pressure least pressure Person wearing stiletto heels Elephant Horse Tank Person wearing shoes"
+    },
+    {
+      "num": 35,
+      "origNum": 39,
+      "img": "/lessons/diff/pptx/physics-5b/slide-35.webp",
+      "title": "PPTX Slide 39",
+      "text": ""
+    },
+    {
+      "num": 36,
+      "origNum": 40,
+      "img": "/lessons/diff/pptx/physics-5b/slide-36.webp",
+      "title": "Pressure examples",
+      "text": "Pressure examples"
+    },
+    {
+      "num": 37,
+      "origNum": 41,
+      "img": "/lessons/diff/pptx/physics-5b/slide-37.webp",
+      "title": "Question 1",
+      "text": "Question 1 Calculate the pressure exerted by a force of 200N when applied over an area of 4m 2 . p = F / A = 200N / 4m 2 pressure = 50 Pa"
+    },
+    {
+      "num": 38,
+      "origNum": 42,
+      "img": "/lessons/diff/pptx/physics-5b/slide-38.webp",
+      "title": "Question 2",
+      "text": "Question 2 Calculate the force exerted by a gas of pressure 150 000 Pa on an object of surface area 3m 2 . p = F / A becomes: F = p x A = 150 000 Pa x 3 m 2 force = 450 000 N"
+    },
+    {
+      "num": 39,
+      "origNum": 43,
+      "img": "/lessons/diff/pptx/physics-5b/slide-39.webp",
+      "title": "Question 3",
+      "text": "Question 3 Calculate the area that will experience a force of 6000N from a liquid exerting a pressure of 300kPa. p = F / A becomes: A = F / p = 6000 N ÷ 300 kPa = 6000 N ÷ 300 000 Pa area = 0.02 m 2"
+    },
+    {
+      "num": 40,
+      "origNum": 44,
+      "img": "/lessons/diff/pptx/physics-5b/slide-40.webp",
+      "title": "4 Anna's hand has a surface area of 0.06 m² . She pushes a circular button of surface area",
+      "text": "4 Anna's hand has a surface area of 0.06 m² . She pushes a circular button of surface area 0.0018 m² with a force of 7 N. Calculate the pressure Anna exerts on the button. (2) The force exerted by Anna is acting over the area of contact ; thus, 0.0018 m² should be used since it’s smaller . p = F ÷ A p = 7 N ÷ 0.0018 m² = 3890 Pa (3 s. f.) 3890 Pa"
+    },
+    {
+      "num": 41,
+      "origNum": 45,
+      "img": "/lessons/diff/pptx/physics-5b/slide-41.webp",
+      "title": "5 Explain why a sharper knife is better at cutting than a blunt knife. (2) A sharper knife",
+      "text": "5 Explain why a sharper knife is better at cutting than a blunt knife. (2) A sharper knife has a lower surface area which results in a higher exerted pressure [for a given force]"
+    },
+    {
+      "num": 42,
+      "origNum": 46,
+      "img": "/lessons/diff/pptx/physics-5b/slide-42.webp",
+      "title": "6 A wooden block with a base area of 0.08 m² and a weight of 70 N is placed on the same gr",
+      "text": "6 A wooden block with a base area of 0.08 m² and a weight of 70 N is placed on the same ground as an aluminium block with a base area of 0.23 m² and a weight of 200 N. Find which block exerts a greater pressure on the ground below them. (3) for the wooden block: pressure = 70 N ÷ 0.08 m² = 875 Pa for the aluminium block: pressure = 200 N ÷ 0.23 m² = 870 Pa Therefore, the wooden block exerts a greater pressure on the ground even though it’s lighter"
+    },
+    {
+      "num": 43,
+      "origNum": 47,
+      "img": "/lessons/diff/pptx/physics-5b/slide-43.webp",
+      "title": "Maximum and minimum pressure",
+      "text": "Maximum and minimum pressure The metal block, shown opposite, has a weight of 900 000N. Calculate the maximum and minimum pressures it can exert when placed on one of its surfaces. Maximum pressure occurs when the block is placed on its smallest area surface (2m x 3m) p = F / A = 900 000N / 6m 2 Maximum pressure = 150 000 Pa Minimum pressure occurs when the block is placed on its largest area surface (3m x 5m) p = F / A = 900 000N / 15m 2 Minimum pressure = 60 000 Pa 2m 5m 3m"
+    },
+    {
+      "num": 44,
+      "origNum": 48,
+      "img": "/lessons/diff/pptx/physics-5b/slide-44.webp",
+      "title": "Practical: foot-pressure",
+      "text": "Practical: foot-pressure Draw around your foot on some square paper. Count/estimate the number of 1cm 2 squares Convert to m 2 , and multiply by two to find your entire foot-area Use a newton-scale to find your weight Use the pressure P = F/A to find IN YOUR BOOK – show working Total cm 2 of one foot: _______ Total cm 2 of two feet: _______ Total area in m 2 : _______ Weight: _______ Pressure: _______"
+    },
+    {
+      "num": 45,
+      "origNum": 49,
+      "img": "/lessons/diff/pptx/physics-5b/slide-45.webp",
+      "title": "PPTX Slide 49",
+      "text": ""
+    },
+    {
+      "num": 46,
+      "origNum": 50,
+      "img": "/lessons/diff/pptx/physics-5b/slide-46.webp",
+      "title": "1.",
+      "text": "1. 2."
+    },
+    {
+      "num": 47,
+      "origNum": 51,
+      "img": "/lessons/diff/pptx/physics-5b/slide-47.webp",
+      "title": "PPTX Slide 51",
+      "text": ""
+    },
+    {
+      "num": 48,
+      "origNum": 52,
+      "img": "/lessons/diff/pptx/physics-5b/slide-48.webp",
+      "title": "PPTX Slide 52",
+      "text": ""
+    },
+    {
+      "num": 49,
+      "origNum": 53,
+      "img": "/lessons/diff/pptx/physics-5b/slide-49.webp",
+      "title": "PPTX Slide 53",
+      "text": ""
+    },
+    {
+      "num": 50,
+      "origNum": 54,
+      "img": "/lessons/diff/pptx/physics-5b/slide-50.webp",
+      "title": "10.3 Pressure in fluids",
+      "text": "10.3 Pressure in fluids What happens when the nozzles are open? And why?"
+    },
+    {
+      "num": 51,
+      "origNum": 55,
+      "img": "/lessons/diff/pptx/physics-5b/slide-51.webp",
+      "title": "PPTX Slide 55",
+      "text": ""
+    },
+    {
+      "num": 52,
+      "origNum": 56,
+      "img": "/lessons/diff/pptx/physics-5b/slide-52.webp",
+      "title": "Pressure in fluids",
+      "text": "Pressure in a fluid is due to the weight of the column above pushing down The more particles there are above, the greater weight of the column, and so the greater the pressure This is why the pressure at the top of mountains is less Pressure in fluids"
+    },
+    {
+      "num": 53,
+      "origNum": 57,
+      "img": "/lessons/diff/pptx/physics-5b/slide-53.webp",
+      "title": "Pressure in fluids",
+      "text": "Pressure in fluids A fluid is a substance with no fixed shape that yields to external forces – liquid or gas In fluids pressure is caused by particles colliding with all objects and walls. Pressure only depends on depth – it is the same along ANY horizontal line"
+    },
+    {
+      "num": 54,
+      "origNum": 58,
+      "img": "/lessons/diff/pptx/physics-5b/slide-54.webp",
+      "title": "Pressure in fluids - depth",
+      "text": "Pressure in fluids - depth The pressure in a fluid increases with height (or depth) as the column is above has a greater weight pushing down In air, you can barely tell the pressure is greater at your feet, but in water it’s obvious"
+    },
+    {
+      "num": 55,
+      "origNum": 59,
+      "img": "/lessons/diff/pptx/physics-5b/slide-55.webp",
+      "title": "Pressure in fluids – density",
+      "text": "Pressure in fluids – density The greater the density of a fluid, the greater the weight of the column, the greater the pressure Average density air - 1.2 kg/m 3 Average density fresh water - 1,000 kg/m 3 Average density salt water - 1,025 kg/m 3 So saltwater has the greatest pressure, air the least."
+    },
+    {
+      "num": 56,
+      "origNum": 60,
+      "img": "/lessons/diff/pptx/physics-5b/slide-56.webp",
+      "title": "Pressure acts at right angles",
+      "text": "Pressure acts at right angles Pressure acts at right angles to surfaces… …although each particle hits the surface at different directions …the overall pressure is at right angles"
+    },
+    {
+      "num": 57,
+      "origNum": 61,
+      "img": "/lessons/diff/pptx/physics-5b/slide-57.webp",
+      "title": "PPTX Slide 61",
+      "text": ""
+    },
+    {
+      "num": 58,
+      "origNum": 62,
+      "img": "/lessons/diff/pptx/physics-5b/slide-58.webp",
+      "title": "PPTX Slide 62",
+      "text": ""
+    },
+    {
+      "num": 59,
+      "origNum": 63,
+      "img": "/lessons/diff/pptx/physics-5b/slide-59.webp",
+      "title": "PPTX Slide 63",
+      "text": ""
+    },
+    {
+      "num": 60,
+      "origNum": 64,
+      "img": "/lessons/diff/pptx/physics-5b/slide-60.webp",
+      "title": "PPTX Slide 64",
+      "text": ""
+    },
+    {
+      "num": 61,
+      "origNum": 65,
+      "img": "/lessons/diff/pptx/physics-5b/slide-61.webp",
+      "title": "PPTX Slide 65",
+      "text": ""
+    },
+    {
+      "num": 62,
+      "origNum": 66,
+      "img": "/lessons/diff/pptx/physics-5b/slide-62.webp",
+      "title": "PPTX Slide 66",
+      "text": ""
+    },
+    {
+      "num": 63,
+      "origNum": 67,
+      "img": "/lessons/diff/pptx/physics-5b/slide-63.webp",
+      "title": "More on pressure",
+      "text": "More on pressure"
+    },
+    {
+      "num": 64,
+      "origNum": 68,
+      "img": "/lessons/diff/pptx/physics-5b/slide-64.webp",
+      "title": "Pressure in fluids - weight",
+      "text": "What’s the volume of this tank? Water’s density is 1000 kg /m 3 . The tank is filled with water. Calculate its mass. Calculate the weight of the water. Calculate the pressure on the bottom of the tank. Pressure in fluids - weight 0.98 m 3 980 kg 9800 N Area = 1.4 x 1 = 1.4 m 2 Pressure = 9800 / 1.4 = 7000 Pa"
+    },
+    {
+      "num": 65,
+      "origNum": 69,
+      "img": "/lessons/diff/pptx/physics-5b/slide-65.webp",
+      "title": "Atmospheric pressure",
+      "text": "Atmospheric pressure The pressure of the atmopshere acts on all objects , including the surface of water . This increases the pressure in the water and must be added to the calculated fluid pressure . If the density of water = 1000 kg/m 3 , what is the pressure due to the fluid at the bottom of the tank ? P = 1000 x 10 x 2.5 = 25,000 Pa If the atmospheric pressure is 101 kPa, what is the total pressure at the top of the water and at the bottom? Top: 101,000 Pa Bottom: 25,000 + 101,000 = 126,000 Pa"
+    },
+    {
+      "num": 66,
+      "origNum": 70,
+      "img": "/lessons/diff/pptx/physics-5b/slide-66.webp",
+      "title": "Pressure in tubes",
+      "text": "Pressure in tubes Recall that: pressure only depends on depth – it is the same along ANY horizontal line The pressure in the water in the tuve on the left and the right is the same along the red line"
+    },
+    {
+      "num": 67,
+      "origNum": 71,
+      "img": "/lessons/diff/pptx/physics-5b/slide-67.webp",
+      "title": "Pressure in tubes",
+      "text": "Pressure in tubes We can use this to find the unknown pressure of a gas. If density of water = 1000 kg/m 3 and the difference in height is 2m, what is the unknown gas pressure? LEFT RIGHT Atmospheric pressure = Pressure in fluid + pressure of gas 101 kPa = h ρ g + pressure of gas 101,000 Pa = 2 x 1000 x 10 + pressure of gas pressure of gas = 81,000 Pa"
+    },
+    {
+      "num": 68,
+      "origNum": 72,
+      "img": "/lessons/diff/pptx/physics-5b/slide-68.webp",
+      "title": "Hydraulic lifts",
+      "text": "Hydraulic lifts Hydraulic lifts turn a small force (F 1 here) into a big force (F 2 here) They are used to lift heavy things with a small force The pressure on both pistons is the same , but since the surface area is much greater on the second piston, the force is much greater."
+    },
+    {
+      "num": 69,
+      "origNum": 73,
+      "img": "/lessons/diff/pptx/physics-5b/slide-69.webp",
+      "title": "PPTX Slide 73",
+      "text": ""
+    },
+    {
+      "num": 70,
+      "origNum": 74,
+      "img": "/lessons/diff/pptx/physics-5b/slide-70.webp",
+      "title": "PPTX Slide 74",
+      "text": ""
+    }
+  ]
+}

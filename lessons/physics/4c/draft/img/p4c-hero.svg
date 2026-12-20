@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090f1d"/>
+      <stop offset="60%" stop-color="#11223a"/>
+      <stop offset="100%" stop-color="#0c2638"/>
+    </linearGradient>
+    <radialGradient id="g1" cx="76%" cy="52%" r="38%">
+      <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.45"/>
+      <stop offset="55%" stop-color="#f59e0b" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#090f1d" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <rect width="1600" height="900" fill="url(#g1)"/>
+  <!-- Rollercoaster kinetic-potential energy parabolic curve -->
+  <path d="M580,210 C720,210 780,690 980,690 C1180,690 1210,330 1390,330 C1490,330 1550,480 1600,540" fill="none" stroke="#38bdf8" stroke-width="14" stroke-linecap="round"/>
+  <path d="M580,210 C720,210 780,690 980,690 C1180,690 1210,330 1390,330 C1490,330 1550,480 1600,540" fill="none" stroke="#e0f2fe" stroke-width="4" stroke-dasharray="18 14" opacity="0.8"/>
+  <!-- Glowing energy orbs along trajectory -->
+  <circle cx="670" cy="245" r="24" fill="#f59e0b" opacity="0.92"/>
+  <circle cx="980" cy="690" r="32" fill="#22c55e" opacity="0.95"/>
+  <circle cx="980" cy="690" r="54" fill="none" stroke="#22c55e" stroke-width="3" opacity="0.45"/>
+  <circle cx="1390" cy="330" r="26" fill="#38bdf8" opacity="0.95"/>
+  <!-- Force vector arrows -->
+  <g stroke="#fbbf24" stroke-width="5" stroke-linecap="round" opacity="0.75">
+    <line x1="1030" y1="690" x2="1155" y2="690"/>
+    <polygon points="1155,678 1180,690 1155,702" fill="#fbbf24"/>
+  </g>
+</svg>

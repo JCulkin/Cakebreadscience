@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Energy and voltage in circuits · IGCSE Physics 2c</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/lessons/tags.css">
+<link rel="stylesheet" href="/lessons/assets/lesson.css">
+<link rel="stylesheet" href="/lessons/assets/exam-bank.css">
+<style>
+.eq-hero{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;background:#fff;border:3px solid #0284c7;border-radius:18px;padding:18px 28px;box-shadow:0 6px 18px rgba(0,0,0,.07);font:900 44px/1.1 'Barlow',Arial,sans-serif;color:#111}
+.iv3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;flex:1;align-content:center}
+.ivc{background:#fff;border-top:7px solid var(--ic,#0284c7);border-radius:16px;padding:14px 16px;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.06);display:flex;flex-direction:column;align-items:center;gap:8px}
+.ivc h3{margin:0;font:900 30px/1.05 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;color:var(--ic,#0284c7)}
+.ivc p{margin:0;font:600 28px/1.2 'Barlow',Arial,sans-serif;color:#222}
+.dual2{display:grid;grid-template-columns:1fr 1fr;gap:22px;flex:1;align-items:stretch}
+.dcard{background:#fff;border-top:7px solid var(--dc,#0284c7);border-radius:16px;padding:18px 22px;display:flex;flex-direction:column;gap:10px;box-shadow:0 5px 14px rgba(0,0,0,.06)}
+.dcard h3{margin:0;font:900 34px/1.08 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;color:var(--dc,#0284c7)}
+.dcard p,.dcard ul{margin:0;font:600 28px/1.28 'Barlow',Arial,sans-serif;color:#222}
+.dcard ul{padding-left:24px;display:flex;flex-direction:column;gap:6px}
+</style>
+</head>
+<body class="subj-physics" data-status="draft" data-updated="2026-12-20" data-topic="physics/2c" data-deck-ui="v2">
+<div class="stripes" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+
+<header class="lhead">
+  <div class="lhead-in">
+    <a class="lbrand" href="/lessons/"><img src="/favicon.png" alt="" width="28" height="28">Cakebread Science · Lessons</a>
+    <nav class="lcrumb" aria-label="Breadcrumb"><a href="/lessons/">Lessons</a> › <a href="/lessons/#physics">Physics</a> › <strong>2c · Energy &amp; voltage in circuits</strong></nav>
+    <div class="lhead-tools">
+      <a class="btn-pres" href="index.html" style="background:#fff;color:#111;border:2px solid #d6d3c9;box-shadow:none">📖 Revision Notes</a>
+      <button class="btn-pres" id="launchPresent" type="button">▶ Present</button>
+    </div>
+  </div>
+</header>
+
+<main class="launcher-wrap">
+  <div class="launcher-card">
+    <span class="l-kicker">Physics · Topic 2c · Class Slides</span>
+    <h1>Energy and voltage in circuits</h1>
+    <p class="l-lead">Charge and current (Q = It), voltage and energy (E = QV), Ohm's law (V = IR), I–V characteristic graphs, LDRs and thermistors, and series vs parallel circuits.</p>
+    <div class="l-meta">
+      <span><strong>12</strong> teaching slides + auto quiz</span>
+      <span><strong>Single &amp; Double Award</strong> (DA-only clearly tagged)</span>
+      <span><strong>Keyboard:</strong> Space / → next · ← back · O overview</span>
+    </div>
+    <div class="l-actions">
+      <button class="btn-pres" id="launchPresent2" type="button" onclick="document.getElementById('launchPresent').click()">▶ Launch full-screen deck</button>
+      <button class="btn-pres" id="launchOverview" type="button" style="background:#fff;color:#111;border:2px solid #d6d3c9;box-shadow:none">▦ Slide overview</button>
+    </div>
+  </div>
+</main>
+
+<!-- AUTO-QUIZ SOURCE -->
+<div id="qsrc" hidden>
+  <div class="q" data-q="What is electric current in a solid metallic wire?" data-a="The rate of flow of charge — a flow of negatively charged electrons" data-w="A flow of positively charged protons|A flow of neutral atoms|The voltage stored inside the battery"></div>
+  <div class="q" data-da="1" data-q="A current of 3.0 A flows for 20 seconds. How much electric charge passes a point?" data-a="60 C" data-w="0.15 C|23 C|6.7 C"></div>
+  <div class="q" data-q="A 12 V battery drives a current of 2.0 A through a resistor. What is the resistance?" data-a="6.0 Ω" data-w="24 Ω|0.17 Ω|10 Ω"></div>
+  <div class="q" data-q="Why does the I–V graph of a filament lamp curve flatter at higher voltages?" data-a="The filament gets hotter so its resistance increases" data-w="The filament gets colder so its resistance drops|The battery runs out of charge|A filament lamp only conducts in one direction"></div>
+  <div class="q" data-da="1" data-q="What happens to the resistance of an LDR when light intensity INCREASES?" data-a="Its resistance decreases" data-w="Its resistance increases|Its resistance stays exactly constant|It melts like a fuse"></div>
+  <div class="q" data-da="1" data-q="Why are household ceiling lights wired in parallel rather than in series?" data-a="Every lamp gets full mains voltage, has its own switch, and stays lit if another bulb blows" data-w="Parallel circuits use less wire than series circuits|Current is zero in a parallel circuit|Voltage is shared equally between all bulbs in parallel"></div>
+  <div class="q" data-da="1" data-q="How much energy is transferred when 5.0 C of charge passes through a 12 V lamp?" data-a="60 J (E = Q × V)" data-w="2.4 J|17 J|0.42 J"></div>
+</div>
+
+<!-- DECK SOURCE -->
+<div id="deck-src" hidden>
+
+  <!-- S1: TITLE -->
+  <section class="ps tslide" data-nomatch>
+    <img class="tbg" src="img/p2c-hero.webp" alt="Glowing warm tungsten filament bulbs and copper circuit coils on a dark physics bench">
+    <div class="tbox" style="max-width:780px">
+      <div class="tkick">IGCSE Physics · Topic 2c</div>
+      <h1>Electric<br><span class="em">Circuits</span></h1>
+    </div>
+  </section>
+
+  <!-- S2: CHARGE, CURRENT & ELECTRONS -->
+  <section class="ps" data-nomatch>
+    <h2>Charge &amp; <span class="em">electric current</span></h2>
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:22px">
+      <div class="eq-hero">
+        <span style="color:#7c3aed">Q</span>
+        <span>=</span>
+        <span style="color:#dc2626">I</span>
+        <span>×</span>
+        <span style="color:#d97706">t</span>
+        <span style="font-size:28px;color:#555">(Coulombs = Amps × seconds · DA)</span>
+      </div>
+      <div class="pt-stack" style="gap:16px">
+        <div class="pt-item" style="--pc:#dc2626">
+          <div class="pt-b"><b style="color:var(--pc)">Current (I)</b> is the <b>rate of flow of charge</b> — in solid metals, it is a flow of <b>negatively charged electrons</b>!</div>
+        </div>
+        <div class="pt-item" style="--pc:#15803d" data-s="1">
+          <div class="pt-b"><b>Lamps &amp; LEDs</b> glow to indicate the presence of a current in a circuit (ammeters are connected in <b>series</b>).</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S3: VOLTAGE & ENERGY (DA ONLY) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2>Voltage &amp; <span class="em">energy transferred</span></h2>
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:22px">
+      <div class="eq-hero">
+        <span style="color:#7c3aed">E</span>
+        <span>=</span>
+        <span style="color:#0284c7">Q</span>
+        <span>×</span>
+        <span style="color:#15803d">V</span>
+        <span style="font-size:28px;color:#555">(Joules = Coulombs × Volts)</span>
+      </div>
+      <div class="pt-stack" style="gap:16px">
+        <div class="pt-item" style="--pc:#15803d">
+          <div class="pt-b"><b style="color:var(--pc)">Voltage (V)</b> is the <b>energy transferred per unit charge</b> passed: <b>1 volt = 1 joule per coulomb (1 J/C)</b>!</div>
+        </div>
+        <div class="pt-item" style="--pc:#0284c7" data-s="1">
+          <div class="pt-b">Voltmeters are always connected in <b>parallel</b> across the component being measured.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S4: OHM'S LAW V = I × R -->
+  <section class="ps" data-nomatch>
+    <h2>Resistance: <span class="em">V = I × R</span></h2>
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:22px">
+      <div class="eq-hero">
+        <span style="color:#15803d">V</span>
+        <span>=</span>
+        <span style="color:#dc2626">I</span>
+        <span>×</span>
+        <span style="color:#0284c7">R</span>
+        <span style="font-size:28px;color:#555">(Volts = Amps × Ohms Ω)</span>
+      </div>
+      <div class="pt-stack" style="gap:16px">
+        <div class="pt-item" style="--pc:#0284c7">
+          <div class="pt-b"><b>Resistance (R)</b> opposes the flow of current — <b>increasing resistance reduces current</b> (at constant voltage)!</div>
+        </div>
+        <div class="pt-item" style="--pc:#d97706" data-s="1">
+          <div class="pt-b"><b>Worked example:</b> A <b>12 V</b> supply pushes <b>0.5 A</b> through a lamp → R = V ÷ I = 12 ÷ 0.5 = <b>24 Ω</b>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S5: I-V CHARACTERISTIC GRAPHS -->
+  <section class="ps" data-nomatch>
+    <h2><span class="em">I–V</span> characteristic graphs</h2>
+    <div class="iv3">
+      <div class="ivc" style="--ic:#0284c7">
+        <h3>Fixed resistor / wire</h3>
+        <svg viewBox="0 0 200 150" width="100%" height="140" aria-label="Straight line through origin I-V graph for ohmic fixed resistor">
+          <line x1="15" y1="75" x2="185" y2="75" stroke="#94a3b8" stroke-width="2.5"/>
+          <line x1="100" y1="12" x2="100" y2="138" stroke="#94a3b8" stroke-width="2.5"/>
+          <line x1="30" y1="128" x2="170" y2="22" stroke="#0284c7" stroke-width="5"/>
+          <text x="182" y="66" font-family="Barlow,Arial,sans-serif" font-size="18" font-weight="800" fill="#555" text-anchor="end">V</text>
+          <text x="110" y="24" font-family="Barlow,Arial,sans-serif" font-size="18" font-weight="800" fill="#555">I</text>
+        </svg>
+        <p><b>Straight line</b> through (0,0) → <b>constant R</b> (at constant T).</p>
+      </div>
+      <div class="ivc" style="--ic:#d97706" data-s="1">
+        <h3>Filament lamp</h3>
+        <svg viewBox="0 0 200 150" width="100%" height="140" aria-label="S-shaped curving I-V graph for filament lamp">
+          <line x1="15" y1="75" x2="185" y2="75" stroke="#94a3b8" stroke-width="2.5"/>
+          <line x1="100" y1="12" x2="100" y2="138" stroke="#94a3b8" stroke-width="2.5"/>
+          <path d="M22,112 Q78,110 100,75 Q122,40 178,38" fill="none" stroke="#d97706" stroke-width="5"/>
+          <text x="182" y="66" font-family="Barlow,Arial,sans-serif" font-size="18" font-weight="800" fill="#555" text-anchor="end">V</text>
+          <text x="110" y="24" font-family="Barlow,Arial,sans-serif" font-size="18" font-weight="800" fill="#555">I</text>
+        </svg>
+        <p>Curves <b>flatter</b> — hotter filament → <b>R increases</b>!</p>
+      </div>
+      <div class="ivc" style="--ic:#dc2626" data-s="2">
+        <h3>Diode (DA)</h3>
+        <svg viewBox="0 0 200 150" width="100%" height="140" aria-label="Diode I-V graph with zero current in reverse and steep rise in forward direction">
+          <line x1="15" y1="105" x2="185" y2="105" stroke="#94a3b8" stroke-width="2.5"/>
+          <line x1="100" y1="12" x2="100" y2="138" stroke="#94a3b8" stroke-width="2.5"/>
+          <path d="M22,105 L122,105 Q138,104 152,20" fill="none" stroke="#dc2626" stroke-width="5"/>
+          <text x="182" y="96" font-family="Barlow,Arial,sans-serif" font-size="18" font-weight="800" fill="#555" text-anchor="end">V</text>
+          <text x="110" y="24" font-family="Barlow,Arial,sans-serif" font-size="18" font-weight="800" fill="#555">I</text>
+        </svg>
+        <p>Conducts in <b>ONE direction only</b> (huge R in reverse).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- S6: LDRS & THERMISTORS (DA ONLY) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2>Sensors: <span class="em">LDRs &amp; thermistors</span></h2>
+    <div class="dual2">
+      <div class="dcard" style="--dc:#d97706">
+        <h3>LDR (Light-Dependent)</h3>
+        <svg viewBox="0 0 320 120" width="100%" height="115" aria-label="LDR graph showing resistance decreasing sharply as light intensity increases">
+          <line x1="36" y1="100" x2="300" y2="100" stroke="#64748b" stroke-width="3"/>
+          <line x1="36" y1="12" x2="36" y2="100" stroke="#64748b" stroke-width="3"/>
+          <path d="M46,18 Q90,82 292,92" fill="none" stroke="#d97706" stroke-width="5"/>
+          <text x="175" y="118" font-family="Barlow,Arial,sans-serif" font-size="18" font-weight="800" fill="#555" text-anchor="middle">Light intensity →</text>
+          <text x="20" y="58" font-family="Barlow,Arial,sans-serif" font-size="18" font-weight="800" fill="#555" text-anchor="middle">R</text>
+        </svg>
+        <p><b>Brighter light → R drops!</b> (In dark, R is huge — used in automatic street lights!)</p>
+      </div>
+      <div class="dcard" style="--dc:#dc2626" data-s="1">
+        <h3>Thermistor (Temperature)</h3>
+        <svg viewBox="0 0 320 120" width="100%" height="115" aria-label="Thermistor graph showing resistance decreasing sharply as temperature increases">
+          <line x1="36" y1="100" x2="300" y2="100" stroke="#64748b" stroke-width="3"/>
+          <line x1="36" y1="12" x2="36" y2="100" stroke="#64748b" stroke-width="3"/>
+          <path d="M46,18 Q90,82 292,92" fill="none" stroke="#dc2626" stroke-width="5"/>
+          <text x="175" y="118" font-family="Barlow,Arial,sans-serif" font-size="18" font-weight="800" fill="#555" text-anchor="middle">Temperature →</text>
+          <text x="20" y="58" font-family="Barlow,Arial,sans-serif" font-size="18" font-weight="800" fill="#555" text-anchor="middle">R</text>
+        </svg>
+        <p><b>Higher temperature → R drops!</b> (Used in thermostats, ovens &amp; fire alarms!)</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- S7: SERIES CIRCUITS -->
+  <section class="ps" data-nomatch>
+    <h2><span class="em">Series</span> circuits</h2>
+    <div class="pt-stack" style="flex:1;justify-content:center;gap:22px">
+      <div class="pt-item" style="--pc:#dc2626">
+        <div class="pt-b"><b style="color:var(--pc)">Current is the SAME everywhere:</b> <b>I<sub>1</sub> = I<sub>2</sub> = I<sub>total</sub></b> (only ONE single loop!).</div>
+      </div>
+      <div class="pt-item" style="--pc:#15803d" data-s="1">
+        <div class="pt-b"><b style="color:var(--pc)">Voltage is SHARED:</b> <b>V<sub>total</sub> = V<sub>1</sub> + V<sub>2</sub></b> (bigger resistor gets bigger share of voltage).</div>
+      </div>
+      <div class="pt-item" style="--pc:#0284c7" data-s="2">
+        <div class="pt-b"><b style="color:var(--pc)">Resistance ADDS UP:</b> <b>R<sub>total</sub> = R<sub>1</sub> + R<sub>2</sub></b> → adding more components increases R, so current decreases!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S8: PARALLEL CIRCUITS & JUNCTIONS (DA ONLY) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2><span class="em">Parallel</span> circuits &amp; lighting</h2>
+    <div class="pt-stack" style="flex:1;justify-content:center;gap:22px">
+      <div class="pt-item" style="--pc:#15803d">
+        <div class="pt-b"><b style="color:var(--pc)">Voltage is the SAME across every branch:</b> <b>V<sub>1</sub> = V<sub>2</sub> = V<sub>supply</sub></b>!</div>
+      </div>
+      <div class="pt-item" style="--pc:#dc2626" data-s="1">
+        <div class="pt-b"><b style="color:var(--pc)">Current is CONSERVED at junctions:</b> <b>I<sub>total</sub> = I<sub>1</sub> + I<sub>2</sub></b> (total current entering a junction = total leaving!).</div>
+      </div>
+      <div class="pt-item" style="--pc:#0284c7" data-s="2">
+        <div class="pt-b"><b style="color:var(--pc)">Why domestic lighting is parallel:</b> every lamp gets full 230 V, has an independent switch, and if one bulb blows the others stay on!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S9: WORKED SERIES CALCULATION -->
+  <section class="ps" data-nomatch>
+    <h2>Worked example: <span class="em">series circuit</span></h2>
+    <div class="pt-stack" style="flex:1;justify-content:center;gap:20px">
+      <div class="pt-item" style="--pc:#0284c7">
+        <div class="pt-b">A <b>12 V</b> battery is connected in series with a <b>4 Ω</b> resistor and a <b>2 Ω</b> resistor.</div>
+      </div>
+      <div class="pt-item" style="--pc:#15803d" data-s="1">
+        <div class="pt-b"><b>Step 1 — Total resistance:</b> R<sub>total</sub> = 4 + 2 = <b>6 Ω</b></div>
+      </div>
+      <div class="pt-item" style="--pc:#dc2626" data-s="2">
+        <div class="pt-b"><b>Step 2 — Current:</b> I = V ÷ R = 12 ÷ 6 = <b>2.0 A</b> (same through both resistors!)</div>
+      </div>
+      <div class="pt-item" style="--pc:#7c3aed" data-s="3">
+        <div class="pt-b"><b>Step 3 — Individual voltages:</b> V<sub>4Ω</sub> = 2 × 4 = <b>8 V</b> · V<sub>2Ω</sub> = 2 × 2 = <b>4 V</b> · Check: 8 + 4 = <b>12 V ✓</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S10: HINGE CHECK — FILAMENT LAMP -->
+  <section class="ps" data-nomatch>
+    <i class="sico qc"></i>
+    <h2>Check: <span class="em">filament lamp I–V graph</span></h2>
+    <div class="mid" style="font-size:32px;margin-bottom:8px">As voltage across a metal filament lamp increases, its I–V graph bends flatter. Why?</div>
+    <div class="opts">
+      <div class="opt"><b>A</b> The filament cools down so its resistance increases</div>
+      <div class="opt correct"><b>B</b> The filament gets hotter, metal ions vibrate more, and resistance increases</div>
+      <div class="opt"><b>C</b> Electrons stop carrying negative charge at high voltage</div>
+      <div class="opt"><b>D</b> The resistance of a filament lamp drops to zero when bright</div>
+    </div>
+    <div class="rule-strip" data-s="1">✓ Hotter wire = lattice ions vibrate more vigorously → more collisions with electrons → <b>resistance increases</b>!</div>
+  </section>
+
+  <!-- S11: EXAM QUESTION -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2>Exam Q: <span class="em">circuits &amp; sensors</span></h2>
+    <div class="pt-stack" style="flex:1;justify-content:center;gap:22px">
+      <div class="pt-item" style="--pc:#0284c7">
+        <div class="pt-b"><b>(a)</b> A <b>10 Ω</b> resistor and a <b>15 Ω</b> resistor are connected in series to a <b>5.0 V</b> cell. Calculate the current in the circuit. <b>[3 marks]</b></div>
+      </div>
+      <div class="pt-item" style="--pc:#dc2626">
+        <div class="pt-b"><b>(b)</b> The 15 Ω resistor is replaced with a <b>thermistor</b> and warmed gently. State and explain what happens to the ammeter reading. <b>[2 marks]</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S12: MARK SCHEME -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2>Mark scheme: <span class="em">circuits</span></h2>
+    <div class="pt-stack" style="flex:1;justify-content:center;gap:22px">
+      <div class="pt-item" style="--pc:#0284c7">
+        <div class="pt-b"><b>(a)</b> R<sub>total</sub> = 10 + 15 = <b>25 Ω</b> (1) · I = V ÷ R = 5.0 ÷ 25 (1) = <b>0.20 A</b> (1).</div>
+      </div>
+      <div class="pt-item" style="--pc:#dc2626" data-s="1">
+        <div class="pt-b"><b>(b)</b> As temperature increases, the thermistor's <b>resistance decreases</b> (1) → total resistance falls, so the <b>current (ammeter reading) increases</b> (1).</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script src="/lessons/assets/lesson.js"></script>
+</body>
+</html>

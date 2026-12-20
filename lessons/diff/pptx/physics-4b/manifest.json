@@ -1,0 +1,632 @@
+{
+  "topic": "physics/4b",
+  "source": "8 - Energy transfers.pptx",
+  "total": 89,
+  "origTotal": 89,
+  "slideRange": "1-89",
+  "slides": [
+    {
+      "num": 1,
+      "origNum": 1,
+      "img": "/lessons/diff/pptx/physics-4b/slide-01.webp",
+      "title": "Unit 4",
+      "text": "Unit 4 Energy resources and energy transfers"
+    },
+    {
+      "num": 2,
+      "origNum": 2,
+      "img": "/lessons/diff/pptx/physics-4b/slide-02.webp",
+      "title": "PPTX Slide 2",
+      "text": ""
+    },
+    {
+      "num": 3,
+      "origNum": 3,
+      "img": "/lessons/diff/pptx/physics-4b/slide-03.webp",
+      "title": "Green slides – IGCSE knowledge",
+      "text": "Green slides – IGCSE knowledge Blue slides – examples and practice Red slides – beyond IGCSE, not required learning Supporting explanations to aid understanding Examinable information – related to the specification. Focus on these points"
+    },
+    {
+      "num": 4,
+      "origNum": 4,
+      "img": "/lessons/diff/pptx/physics-4b/slide-04.webp",
+      "title": "Topic 8",
+      "text": "Topic 8 Energy transfers"
+    },
+    {
+      "num": 5,
+      "origNum": 5,
+      "img": "/lessons/diff/pptx/physics-4b/slide-05.webp",
+      "title": "Topic 8 Contents – click to go to the lesson",
+      "text": "Topic 8 Contents – click to go to the lesson"
+    },
+    {
+      "num": 6,
+      "origNum": 6,
+      "img": "/lessons/diff/pptx/physics-4b/slide-06.webp",
+      "title": "8.1 Changes in energy stores",
+      "text": "8.1 Changes in energy stores What do you see?"
+    },
+    {
+      "num": 7,
+      "origNum": 7,
+      "img": "/lessons/diff/pptx/physics-4b/slide-07.webp",
+      "title": "What do they all have in common?",
+      "text": "What do they all have in common? They’re moving! Kinetic energy"
+    },
+    {
+      "num": 8,
+      "origNum": 8,
+      "img": "/lessons/diff/pptx/physics-4b/slide-08.webp",
+      "title": "What do they all have in common?",
+      "text": "What do they all have in common? They’re hot! Thermal energy"
+    },
+    {
+      "num": 9,
+      "origNum": 9,
+      "img": "/lessons/diff/pptx/physics-4b/slide-09.webp",
+      "title": "What do they all have in common?",
+      "text": "What do they all have in common? They’re high! Gravitational energy"
+    },
+    {
+      "num": 10,
+      "origNum": 10,
+      "img": "/lessons/diff/pptx/physics-4b/slide-10.webp",
+      "title": "What do they all have in common?",
+      "text": "What do they all have in common? They’re stretched! Elastic energy"
+    },
+    {
+      "num": 11,
+      "origNum": 11,
+      "img": "/lessons/diff/pptx/physics-4b/slide-11.webp",
+      "title": "What do they all have in common?",
+      "text": "What do they all have in common? Energy is stored between bonds We usually burn them to release it! Chemical energy"
+    },
+    {
+      "num": 12,
+      "origNum": 12,
+      "img": "/lessons/diff/pptx/physics-4b/slide-12.webp",
+      "title": "The final tricky one",
+      "text": "The final tricky one Energy is stored WITHIN all atoms Nuclear energy"
+    },
+    {
+      "num": 13,
+      "origNum": 13,
+      "img": "/lessons/diff/pptx/physics-4b/slide-13.webp",
+      "title": "Energy stores and transfers",
+      "text": "Energy stores and transfers Energy stores Kinetic energy Gravitational potential energy Thermal energy Chemical energy Elastic energy Nuclear energy Electrostatic Magnetic Energy transfers Heating Electricity Mechanical / Forces Radiation (light or sound) Energy store Transfer type Energy store IF IN DOUBT"
+    },
+    {
+      "num": 14,
+      "origNum": 14,
+      "img": "/lessons/diff/pptx/physics-4b/slide-14.webp",
+      "title": "Cars burn fuel to move.",
+      "text": "Cars burn fuel to move. Chemical energy Kinetic energy Jumping out of a plane… Gravitational energy Kinetic energy Heating/forces Forces"
+    },
+    {
+      "num": 15,
+      "origNum": 15,
+      "img": "/lessons/diff/pptx/physics-4b/slide-15.webp",
+      "title": "kinetic energy",
+      "text": "kinetic energy Elastic energy Burning wood and coal Chemical energy thermal energy We move springs to stretch them Forces heating"
+    },
+    {
+      "num": 16,
+      "origNum": 16,
+      "img": "/lessons/diff/pptx/physics-4b/slide-16.webp",
+      "title": "Draw energy store-and-transfer diagrams:",
+      "text": "Draw energy store-and-transfer diagrams:"
+    },
+    {
+      "num": 17,
+      "origNum": 17,
+      "img": "/lessons/diff/pptx/physics-4b/slide-17.webp",
+      "title": "Name the stores and transfers in the image",
+      "text": "Name the stores and transfers in the image"
+    },
+    {
+      "num": 18,
+      "origNum": 18,
+      "img": "/lessons/diff/pptx/physics-4b/slide-18.webp",
+      "title": "kinetic / chemical",
+      "text": "kinetic / chemical chemical Exam"
+    },
+    {
+      "num": 19,
+      "origNum": 19,
+      "img": "/lessons/diff/pptx/physics-4b/slide-19.webp",
+      "title": "20",
+      "text": "20 It is dissipated It is transferred to the environment/surroundings/motor/air It is changed/transferred to thermal energy 180/200 = 0.9 0.9 Exam"
+    },
+    {
+      "num": 20,
+      "origNum": 20,
+      "img": "/lessons/diff/pptx/physics-4b/slide-20.webp",
+      "title": "(a) GPE is transferred by the force of gravity into KE (b) Chemical energy is transferred ",
+      "text": "(a) GPE is transferred by the force of gravity into KE (b) Chemical energy is transferred by electricity into thermal energy (a) KE is transferred mechanically into GPE (b) KE is transferred by the force of friction into thermal energy Chemical energy is transferred by radiation/light into thermal energy"
+    },
+    {
+      "num": 21,
+      "origNum": 21,
+      "img": "/lessons/diff/pptx/physics-4b/slide-21.webp",
+      "title": "PPTX Slide 21",
+      "text": ""
+    },
+    {
+      "num": 22,
+      "origNum": 22,
+      "img": "/lessons/diff/pptx/physics-4b/slide-22.webp",
+      "title": "8.2 Conservation of energy",
+      "text": "8.2 Conservation of energy What energy transfers happen on rollercoasters?"
+    },
+    {
+      "num": 23,
+      "origNum": 23,
+      "img": "/lessons/diff/pptx/physics-4b/slide-23.webp",
+      "title": "Conservation of energy",
+      "text": "Conservation of energy Energy is always conserved in closed systems Total energy at start = total energy at end Energy is measured in Joules (J) 1706-1749"
+    },
+    {
+      "num": 24,
+      "origNum": 24,
+      "img": "/lessons/diff/pptx/physics-4b/slide-24.webp",
+      "title": "Conservation of energy – example 1",
+      "text": "Conservation of energy – example 1"
+    },
+    {
+      "num": 25,
+      "origNum": 25,
+      "img": "/lessons/diff/pptx/physics-4b/slide-25.webp",
+      "title": "Conservation of energy – example 2",
+      "text": "Conservation of energy – example 2"
+    },
+    {
+      "num": 26,
+      "origNum": 26,
+      "img": "/lessons/diff/pptx/physics-4b/slide-26.webp",
+      "title": "Conservation of energy – example 3",
+      "text": "Conservation of energy – example 3"
+    },
+    {
+      "num": 27,
+      "origNum": 27,
+      "img": "/lessons/diff/pptx/physics-4b/slide-27.webp",
+      "title": "Conservation of energy – example 4",
+      "text": "Conservation of energy – example 4"
+    },
+    {
+      "num": 28,
+      "origNum": 28,
+      "img": "/lessons/diff/pptx/physics-4b/slide-28.webp",
+      "title": "A car brakes sharply. Where does all the energy from the engine eventually end up?",
+      "text": "A car brakes sharply. Where does all the energy from the engine eventually end up?"
+    },
+    {
+      "num": 29,
+      "origNum": 29,
+      "img": "/lessons/diff/pptx/physics-4b/slide-29.webp",
+      "title": "Wasted energy",
+      "text": "Wasted energy Useful energy – energy we want, e.g. thermal energy from a heater, or kinetic energy in an engine Wasted energy – energy we don’t want, e.g. thermal energy from a lightbulb or in car tyres"
+    },
+    {
+      "num": 30,
+      "origNum": 30,
+      "img": "/lessons/diff/pptx/physics-4b/slide-30.webp",
+      "title": "Wasted energy is dissipated",
+      "text": "Wasted energy is dissipated Wasted energy is dissipated – this means it spreads out into the environment and cannot be returned. It still exists, but cannot be used E.g. friction spreads thermal energy into the environment"
+    },
+    {
+      "num": 31,
+      "origNum": 31,
+      "img": "/lessons/diff/pptx/physics-4b/slide-31.webp",
+      "title": "Energy efficiency",
+      "text": "Energy efficiency E.g. useful energy = 90J total energy = 100J efficiency = 90/100 = 0.9 or 90%"
+    },
+    {
+      "num": 32,
+      "origNum": 32,
+      "img": "/lessons/diff/pptx/physics-4b/slide-32.webp",
+      "title": "EFFICIENCY",
+      "text": "EFFICIENCY How efficient is his food in giving him energy to train? Q: An athlete gains 4000J of energy from his food. He uses 1000J to train. How much is wasted?"
+    },
+    {
+      "num": 33,
+      "origNum": 33,
+      "img": "/lessons/diff/pptx/physics-4b/slide-33.webp",
+      "title": "PPTX Slide 33",
+      "text": ""
+    },
+    {
+      "num": 34,
+      "origNum": 34,
+      "img": "/lessons/diff/pptx/physics-4b/slide-34.webp",
+      "title": "PPTX Slide 34",
+      "text": ""
+    },
+    {
+      "num": 35,
+      "origNum": 35,
+      "img": "/lessons/diff/pptx/physics-4b/slide-35.webp",
+      "title": "Energy Transfers",
+      "text": "Energy Transfers What energy transfer provides energy to a light bulb? What are the output energies of a light bulb? Which output is useful and which is wasted?"
+    },
+    {
+      "num": 36,
+      "origNum": 36,
+      "img": "/lessons/diff/pptx/physics-4b/slide-36.webp",
+      "title": "Energy Transfers",
+      "text": "Energy Transfers If 100J of energy is put in how much of that energy do you think is useful? How would you calculate the efficiency of a bulb?"
+    },
+    {
+      "num": 37,
+      "origNum": 37,
+      "img": "/lessons/diff/pptx/physics-4b/slide-37.webp",
+      "title": "Sankey diagrams",
+      "text": "Sankey diagrams Sankey diagrams show energy transfers, often splitting up useful and wasted energy Example: draw the diagram below for a lightbulb and calculate its efficiency. Efficiency = useful = 5 = 0.4 or 40% total 12"
+    },
+    {
+      "num": 38,
+      "origNum": 38,
+      "img": "/lessons/diff/pptx/physics-4b/slide-38.webp",
+      "title": "PPTX Slide 38",
+      "text": ""
+    },
+    {
+      "num": 39,
+      "origNum": 39,
+      "img": "/lessons/diff/pptx/physics-4b/slide-39.webp",
+      "title": "PPTX Slide 39",
+      "text": ""
+    },
+    {
+      "num": 40,
+      "origNum": 40,
+      "img": "/lessons/diff/pptx/physics-4b/slide-40.webp",
+      "title": "Improving efficiency",
+      "text": "Improving efficiency Energy is often wasted through heating, causing temperature rise. To improve efficiency: Use materials with lower thermal conductivity Lubricate materials to reduce friction Use thicker/double walls"
+    },
+    {
+      "num": 41,
+      "origNum": 41,
+      "img": "/lessons/diff/pptx/physics-4b/slide-41.webp",
+      "title": "Closed systems",
+      "text": "Closed systems Closed systems are isolated from their surroundings No energy can transfer in or out of it E.g. thermal flasks with vacuums are almost closed systems"
+    },
+    {
+      "num": 42,
+      "origNum": 42,
+      "img": "/lessons/diff/pptx/physics-4b/slide-42.webp",
+      "title": "PPTX Slide 42",
+      "text": ""
+    },
+    {
+      "num": 43,
+      "origNum": 43,
+      "img": "/lessons/diff/pptx/physics-4b/slide-43.webp",
+      "title": "PPTX Slide 43",
+      "text": ""
+    },
+    {
+      "num": 44,
+      "origNum": 44,
+      "img": "/lessons/diff/pptx/physics-4b/slide-44.webp",
+      "title": "PPTX Slide 44",
+      "text": ""
+    },
+    {
+      "num": 45,
+      "origNum": 45,
+      "img": "/lessons/diff/pptx/physics-4b/slide-45.webp",
+      "title": "PPTX Slide 45",
+      "text": ""
+    },
+    {
+      "num": 46,
+      "origNum": 46,
+      "img": "/lessons/diff/pptx/physics-4b/slide-46.webp",
+      "title": "0.8",
+      "text": "0.8 0.25 0.4 0.85 1080 4750 225 500 400 0.05 0.45 180 J P3b.3"
+    },
+    {
+      "num": 47,
+      "origNum": 47,
+      "img": "/lessons/diff/pptx/physics-4b/slide-47.webp",
+      "title": "PPTX Slide 47",
+      "text": ""
+    },
+    {
+      "num": 48,
+      "origNum": 48,
+      "img": "/lessons/diff/pptx/physics-4b/slide-48.webp",
+      "title": "Use your two hands to touch the metal and wooden part of your chair at the same time: Whic",
+      "text": "Use your two hands to touch the metal and wooden part of your chair at the same time: Which one feels colder? Why do you think this is?"
+    },
+    {
+      "num": 49,
+      "origNum": 49,
+      "img": "/lessons/diff/pptx/physics-4b/slide-49.webp",
+      "title": "8.3 Energy transfer by conduction & convection",
+      "text": "8.3 Energy transfer by conduction & convection What do you see?"
+    },
+    {
+      "num": 50,
+      "origNum": 50,
+      "img": "/lessons/diff/pptx/physics-4b/slide-50.webp",
+      "title": "Click for heat simulation",
+      "text": "Click for heat simulation The hotter an object, the faster its particles move/vibrate Thermal energy (heat) is transferred from hotter objects to colder objects Heat"
+    },
+    {
+      "num": 51,
+      "origNum": 51,
+      "img": "/lessons/diff/pptx/physics-4b/slide-51.webp",
+      "title": "PPTX Slide 51",
+      "text": ""
+    },
+    {
+      "num": 52,
+      "origNum": 52,
+      "img": "/lessons/diff/pptx/physics-4b/slide-52.webp",
+      "title": "PPTX Slide 52",
+      "text": ""
+    },
+    {
+      "num": 53,
+      "origNum": 53,
+      "img": "/lessons/diff/pptx/physics-4b/slide-53.webp",
+      "title": "Does it feel hot in space?",
+      "text": "Does it feel hot in space?"
+    },
+    {
+      "num": 54,
+      "origNum": 54,
+      "img": "/lessons/diff/pptx/physics-4b/slide-54.webp",
+      "title": "Energy transfer - heating",
+      "text": "Energy transfer - heating Conduction Particles are fixed in position (solids) but vibrate. Energy transferred through vibrations. E.g. metal rod in a fire. Convection Particles move around . Hot liquids/gases moves upwards, cold liquids/gases fall. E.g. air in oven or water boiling Radiation No particles needed . Radiation like visible light or infrared transmits energy. E.g. sunlight on Earth."
+    },
+    {
+      "num": 55,
+      "origNum": 55,
+      "img": "/lessons/diff/pptx/physics-4b/slide-55.webp",
+      "title": "Convection",
+      "text": "Convection When a fluid (gas or liquid) is heated, it expands, becoming less dense. As the heated part of the fluid becomes less dense, it rises The warm fluid displaces the cooler fluid above, which then sinks towards the bottom. This creates a convection current, with warm fluid rising and cool fluid sinking."
+    },
+    {
+      "num": 56,
+      "origNum": 56,
+      "img": "/lessons/diff/pptx/physics-4b/slide-56.webp",
+      "title": "Thermal conductivity",
+      "text": "Thermal conductivity How fast a material transfers energy by conduction Conductors transfer energy fast – e.g. cooking Insulators transfer energy slowly e.g. buildings"
+    },
+    {
+      "num": 57,
+      "origNum": 57,
+      "img": "/lessons/diff/pptx/physics-4b/slide-57.webp",
+      "title": "Thermal conductivity",
+      "text": "Thermal conductivity Silver Iron Lead Glass Water Brick Foam Wood Air Most Least Air Brick Foam Iron Glass Lead Silver Water Wood"
+    },
+    {
+      "num": 58,
+      "origNum": 58,
+      "img": "/lessons/diff/pptx/physics-4b/slide-58.webp",
+      "title": "Sound conductivity",
+      "text": "Sound conductivity Silver Iron Lead Glass Water Brick Foam Wood Air Most Least"
+    },
+    {
+      "num": 59,
+      "origNum": 59,
+      "img": "/lessons/diff/pptx/physics-4b/slide-59.webp",
+      "title": "Improving houses’ heat transfer",
+      "text": "Decrease thermal conductivity: Insulation Double glazed windows (has trapped air) Thicker bricks Reflects radiation back inside house: Metal foil behind radiator. Improving houses’ heat transfer"
+    },
+    {
+      "num": 60,
+      "origNum": 60,
+      "img": "/lessons/diff/pptx/physics-4b/slide-60.webp",
+      "title": "Adding layers of low thermal conductivity",
+      "text": "Adding layers of low thermal conductivity"
+    },
+    {
+      "num": 61,
+      "origNum": 61,
+      "img": "/lessons/diff/pptx/physics-4b/slide-61.webp",
+      "title": "Convection",
+      "text": "Convection When gases (or liquids) area heated, they expand This leads to a decreasing density Less dense substances rise & more dense substance sink This leads to convection currents NOTE : particles themselves do not get hot or expand. Particles have fixed sizes. They just move about faster or slower!"
+    },
+    {
+      "num": 62,
+      "origNum": 62,
+      "img": "/lessons/diff/pptx/physics-4b/slide-62.webp",
+      "title": "PPTX Slide 62",
+      "text": ""
+    },
+    {
+      "num": 63,
+      "origNum": 63,
+      "img": "/lessons/diff/pptx/physics-4b/slide-63.webp",
+      "title": "PPTX Slide 63",
+      "text": ""
+    },
+    {
+      "num": 64,
+      "origNum": 64,
+      "img": "/lessons/diff/pptx/physics-4b/slide-64.webp",
+      "title": "Cooling beakers experiment",
+      "text": "Cooling beakers experiment The greater the thermal conductivity, the faster heat is gained or lost If heat is gained lost quickly, temperature should fall quickly"
+    },
+    {
+      "num": 65,
+      "origNum": 65,
+      "img": "/lessons/diff/pptx/physics-4b/slide-65.webp",
+      "title": "PPTX Slide 65",
+      "text": ""
+    },
+    {
+      "num": 66,
+      "origNum": 66,
+      "img": "/lessons/diff/pptx/physics-4b/slide-66.webp",
+      "title": "8.4 – Energy transfer by radiation",
+      "text": "8.4 – Energy transfer by radiation What do you notice in each image?"
+    },
+    {
+      "num": 67,
+      "origNum": 67,
+      "img": "/lessons/diff/pptx/physics-4b/slide-67.webp",
+      "title": "PPTX Slide 67",
+      "text": ""
+    },
+    {
+      "num": 68,
+      "origNum": 68,
+      "img": "/lessons/diff/pptx/physics-4b/slide-68.webp",
+      "title": "1. How was infrared radiation discovered? 2. What is infrared radiation?",
+      "text": "1. How was infrared radiation discovered? 2. What is infrared radiation? William Herschel video"
+    },
+    {
+      "num": 69,
+      "origNum": 69,
+      "img": "/lessons/diff/pptx/physics-4b/slide-69.webp",
+      "title": "PPTX Slide 69",
+      "text": ""
+    },
+    {
+      "num": 70,
+      "origNum": 70,
+      "img": "/lessons/diff/pptx/physics-4b/slide-70.webp",
+      "title": "Temperature dependence",
+      "text": "Temperature dependence Nearly all objects emit infra-red waves As temperature of object increases Higher energy, shorter wavelength EM waves are emitted The intensity of all emitted waves increases ( brighter ) PHET simulation"
+    },
+    {
+      "num": 71,
+      "origNum": 71,
+      "img": "/lessons/diff/pptx/physics-4b/slide-71.webp",
+      "title": "PPTX Slide 71",
+      "text": ""
+    },
+    {
+      "num": 72,
+      "origNum": 72,
+      "img": "/lessons/diff/pptx/physics-4b/slide-72.webp",
+      "title": "PPTX Slide 72",
+      "text": ""
+    },
+    {
+      "num": 73,
+      "origNum": 73,
+      "img": "/lessons/diff/pptx/physics-4b/slide-73.webp",
+      "title": "Electromagnetic waves (EM waves)",
+      "text": "Electromagnetic waves (EM waves) Visible light and infrared are electromagnetic waves There are 7 types in all – the smaller the wave the higher the energy."
+    },
+    {
+      "num": 74,
+      "origNum": 74,
+      "img": "/lessons/diff/pptx/physics-4b/slide-74.webp",
+      "title": "Temperature dependence",
+      "text": "Temperature dependence"
+    },
+    {
+      "num": 75,
+      "origNum": 75,
+      "img": "/lessons/diff/pptx/physics-4b/slide-75.webp",
+      "title": "PPTX Slide 75",
+      "text": ""
+    },
+    {
+      "num": 76,
+      "origNum": 76,
+      "img": "/lessons/diff/pptx/physics-4b/slide-76.webp",
+      "title": "Which feels hotter?",
+      "text": "Which feels hotter?"
+    },
+    {
+      "num": 77,
+      "origNum": 77,
+      "img": "/lessons/diff/pptx/physics-4b/slide-77.webp",
+      "title": "Is he dressed sensibly?",
+      "text": "Is he dressed sensibly?"
+    },
+    {
+      "num": 78,
+      "origNum": 78,
+      "img": "/lessons/diff/pptx/physics-4b/slide-78.webp",
+      "title": "Absorption and emission from surfaces",
+      "text": "Objects that emit radiation well also absorb radiation well “good emitters = good absorbers” White is bad at both. They reflect most light and emit little when hot. A theoretical object that emits and absorbs perfectly is a “ black body ” Absorption and emission from surfaces"
+    },
+    {
+      "num": 79,
+      "origNum": 79,
+      "img": "/lessons/diff/pptx/physics-4b/slide-79.webp",
+      "title": "What colour should it be?",
+      "text": "What colour should it be?"
+    },
+    {
+      "num": 80,
+      "origNum": 80,
+      "img": "/lessons/diff/pptx/physics-4b/slide-80.webp",
+      "title": "Infrared – depends on surface type",
+      "text": "Infrared – depends on surface type For objects at the same temperature Shiny surfaces emit the most, e.g. metal Dull matte surfaces emit little, e.g. chalkboard"
+    },
+    {
+      "num": 81,
+      "origNum": 81,
+      "img": "/lessons/diff/pptx/physics-4b/slide-81.webp",
+      "title": "Infrared uses",
+      "text": "Infrared uses Used to communicate between electronics Used in toasters to heat bread (metal wires heat up, releasing infrared waves)"
+    },
+    {
+      "num": 82,
+      "origNum": 82,
+      "img": "/lessons/diff/pptx/physics-4b/slide-82.webp",
+      "title": "Greenhouse gases",
+      "text": "Greenhouse gases In greenhouses, glass lets most sunlight in, but doesn’t let infra-red EM waves out, causing heat-up Similarly, ‘greenhouse’ gases in the atmosphere don’t let some EM waves out, causing heat-up"
+    },
+    {
+      "num": 83,
+      "origNum": 83,
+      "img": "/lessons/diff/pptx/physics-4b/slide-83.webp",
+      "title": "Kahoot",
+      "text": "Kahoot https://create.kahoot.it/details/8e668cbc-dc73-41c3-82bd-9b006170e738"
+    },
+    {
+      "num": 84,
+      "origNum": 84,
+      "img": "/lessons/diff/pptx/physics-4b/slide-84.webp",
+      "title": "6-mark energy question",
+      "text": "6-mark energy question A householder sticks a shiny silver coated sheet of plastic bubble wrap on the wall behind the radiator in order to save energy. Explain how this can reduce heat loss from the room by conduction, convection and radiation. [6 marks] The silver sheet reflects infrared radiation back into the radiator [1]… and reflects heat back into the room [1]. The bubble wrap has pockets of air which is a terrible conductor (or great insulator) [1]… reducing heat lost between the radiator and wall by conduction [1] Plastic is also an insulator [1]. The temperature of the air by the wall"
+    },
+    {
+      "num": 85,
+      "origNum": 85,
+      "img": "/lessons/diff/pptx/physics-4b/slide-85.webp",
+      "title": "PPTX Slide 85",
+      "text": ""
+    },
+    {
+      "num": 86,
+      "origNum": 86,
+      "img": "/lessons/diff/pptx/physics-4b/slide-86.webp",
+      "title": "PPTX Slide 86",
+      "text": ""
+    },
+    {
+      "num": 87,
+      "origNum": 87,
+      "img": "/lessons/diff/pptx/physics-4b/slide-87.webp",
+      "title": "Radiation and temperature WD",
+      "text": "Radiation and temperature WD"
+    },
+    {
+      "num": 88,
+      "origNum": 88,
+      "img": "/lessons/diff/pptx/physics-4b/slide-88.webp",
+      "title": "PPTX Slide 88",
+      "text": ""
+    },
+    {
+      "num": 89,
+      "origNum": 89,
+      "img": "/lessons/diff/pptx/physics-4b/slide-89.webp",
+      "title": "Practical Energy appliances",
+      "text": "Practical Energy appliances For each appliance: Record its power Draw an energy store & transfer diagram (may include multiple pathways) Estimate how much energy it might use per day. Anything more interesting to note? E.g. effect of volume or heating setting E.g electric piano 14W ≈ 20mins per day E = P x t = 14 x (60 x 20) = 16.8kW Chemical Sound Heating"
+    }
+  ]
+}

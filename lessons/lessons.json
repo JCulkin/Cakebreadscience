@@ -639,12 +639,24 @@
             {
               "code": "2b",
               "title": "Mains electricity",
-              "spec": "2.2–2.6"
+              "spec": "2.2–2.6",
+              "reviewRound": 1,
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-20",
+              "versions": []
             },
             {
               "code": "2c",
               "title": "Energy and voltage in circuits",
-              "spec": "2.7–2.21"
+              "spec": "2.7–2.21",
+              "reviewRound": 1,
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-20",
+              "versions": []
             }
           ]
         },
@@ -691,12 +703,24 @@
             {
               "code": "4b",
               "title": "Energy transfers",
-              "spec": "4.2–4.10"
+              "spec": "4.2–4.10",
+              "reviewRound": 1,
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-20",
+              "versions": []
             },
             {
               "code": "4c",
               "title": "Work and power",
-              "spec": "4.11–4.17"
+              "spec": "4.11–4.17",
+              "reviewRound": 1,
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-20",
+              "versions": []
             }
           ]
         },
@@ -707,12 +731,24 @@
             {
               "code": "5b",
               "title": "Density and pressure",
-              "spec": "5.3–5.7"
+              "spec": "5.3–5.7",
+              "reviewRound": 1,
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-20",
+              "versions": []
             },
             {
               "code": "5c",
               "title": "Ideal gas molecules",
-              "spec": "5.15–5.22"
+              "spec": "5.15–5.22",
+              "reviewRound": 1,
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-20",
+              "versions": []
             }
           ]
         },
