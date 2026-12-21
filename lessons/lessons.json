@@ -309,24 +309,13 @@
             },
             {
               "code": "5b",
-              "title": "Selective breeding",
-              "spec": "5.10–5.11",
+              "title": "Selective breeding & genetic modification",
+              "spec": "5.10–5.16",
               "reviewRound": 1,
               "status": "draft",
               "studentStatus": "draft",
               "split": true,
-              "draftUpdated": "2026-12-20",
-              "versions": []
-            },
-            {
-              "code": "5c",
-              "title": "Genetic modification",
-              "spec": "5.12–5.16",
-              "reviewRound": 1,
-              "status": "draft",
-              "studentStatus": "draft",
-              "split": true,
-              "draftUpdated": "2026-12-20",
+              "draftUpdated": "2026-12-21",
               "versions": []
             }
           ]
