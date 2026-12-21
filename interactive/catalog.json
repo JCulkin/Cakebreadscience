@@ -291,7 +291,7 @@
       "subject": "science",
       "url": "/interactive/presentation-roulette/",
       "spec": [],
-      "status": "staging",
+      "status": "live",
       "gate": "none",
       "leaderboard": false,
       "mobileReady": true,
