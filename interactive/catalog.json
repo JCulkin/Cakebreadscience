@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20",
+  "updated": "2026-12-21",
   "owner": "Interactives chat (/interactive/*)",
   "hub": "/interactive/",
   "course": "Pearson Edexcel International GCSE Science (Double Award / Single Award) + Maths",
@@ -284,6 +284,20 @@
       "touchReady": true,
       "issues": [],
       "summary": "Minimal-text, atom-conserving visualiser comparing Aerobic respiration in the mitochondrion (C6H12O6 + 6O2 -> 6CO2 + 6H2O, 32 ATP) vs Anaerobic respiration in the cytoplasm for Animals (2 lactic acid, 2 ATP) and Yeast (2 ethanol + 2 CO2, 2 ATP), with Atoms/Simple toggle and visual ATP yield bar."
+    },
+    {
+      "id": "presentation-roulette",
+      "title": "Presentation Roulette",
+      "subject": "science",
+      "url": "/interactive/presentation-roulette/",
+      "spec": [],
+      "status": "staging",
+      "gate": "none",
+      "leaderboard": false,
+      "mobileReady": true,
+      "touchReady": true,
+      "issues": ["Photo approval gallery pending teacher review (/interactive/presentation-roulette/gallery.html)"],
+      "summary": "Simple classroom Presentation Roulette improv game: optional random topic generator (General / Science / Room slips), auto-advancing full-bleed slides (10/15/20 s or Manual) with no-repeat pool, optional absurd SVG graph wildcards, local CC0/Public Domain WebP photo bank, and a contact-sheet photo approval gallery."
     }
   ],
   "lessonWidgets": [

@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Presentation Roulette — Photo Approval Gallery</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0b0f17;
+  --surface: #121824;
+  --surface-2: #192233;
+  --line: rgba(255, 255, 255, 0.10);
+  --line-hi: rgba(255, 255, 255, 0.24);
+  --ink: #f1f5f9;
+  --muted: #94a3b8;
+  --acc: #c8001e;
+  --acc-hi: #ff4d63;
+  --gold: #facc15;
+  --good: #22c55e;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Barlow', system-ui, sans-serif;
+  min-height: 100vh;
+}
+button { font-family: inherit; color: inherit; }
+.hidden { display: none !important; }
+
+/* Sticky top review bar */
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(11, 15, 23, 0.94);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line-hi);
+  padding: 12px 18px;
+}
+.bar-inner {
+  max-width: 1460px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.bar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.bar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.home-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--line-hi);
+  text-decoration: none;
+}
+.home-btn img { width: 18px; height: 18px; display: block; border-radius: 4px; }
+h1 {
+  margin: 0;
+  font: 900 24px/1 'Barlow Condensed', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+.counts {
+  font-size: 13.5px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+.counts .ok { color: var(--good); }
+.counts .cut { color: var(--acc-hi); }
+
+.acts {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.btn {
+  border: 1px solid var(--line-hi);
+  background: var(--surface-2);
+  color: #e2e8f0;
+  padding: 7px 13px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.btn:hover { border-color: #fff; color: #fff; }
+.btn.gold {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #0b0f17;
+}
+.btn.gold:hover { filter: brightness(1.06); }
+
+.filters {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.pill-group {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.fpill {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  text-transform: capitalize;
+}
+.fpill:hover { color: #fff; border-color: var(--line-hi); }
+.fpill.on { background: var(--acc); border-color: var(--acc); color: #fff; }
+
+/* Contact sheet grid */
+.wrap {
+  max-width: 1460px;
+  margin: 0 auto;
+  padding: 16px 18px 48px;
+}
+.tip {
+  font-size: 13.5px;
+  color: var(--muted);
+  margin: 0 0 14px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+  gap: 14px;
+}
+.card {
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: 13px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.14s, opacity 0.14s;
+}
+.card.is-cut {
+  border-color: var(--acc);
+  opacity: 0.48;
+}
+.thumb-wrap {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: #070a10;
+  cursor: zoom-in;
+  overflow: hidden;
+}
+.thumb-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.badge-id {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  font: 800 12px/1 ui-monospace, Consolas, monospace;
+  padding: 4px 7px;
+  border-radius: 6px;
+  background: rgba(6, 8, 13, 0.82);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+.badge-lic {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: rgba(20, 83, 45, 0.88);
+  color: #bbf7d0;
+}
+.cut-stamp {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(153, 27, 27, 0.45);
+  font: 900 32px/1 'Barlow Condensed', sans-serif;
+  letter-spacing: 3px;
+  color: #fff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+  pointer-events: none;
+}
+.card.is-cut .cut-stamp { display: flex; }
+
+.card-foot {
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.meta {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.cat-tag {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.title {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #cbd5e1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cut-btn {
+  flex: none;
+  border: 1.5px solid var(--line-hi);
+  background: var(--surface-2);
+  color: #e2e8f0;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.cut-btn:hover { border-color: var(--acc-hi); color: #fff; }
+.card.is-cut .cut-btn {
+  background: var(--good);
+  border-color: var(--good);
+  color: #0b0f17;
+}
+
+/* Lightbox */
+.lb {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(5, 8, 13, 0.92);
+  backdrop-filter: blur(8px);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  gap: 12px;
+}
+.lb.show { display: flex; }
+.lb-img {
+  max-width: 92vw;
+  max-height: 76vh;
+  border-radius: 12px;
+  object-fit: contain;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+}
+.lb-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.lb-meta {
+  font-size: 14px;
+  color: #cbd5e1;
+  text-align: center;
+}
+.lb-meta a { color: #93c5fd; }
+
+.toast {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 120;
+  background: #111827;
+  color: #fff;
+  border: 2px solid var(--gold);
+  border-radius: 10px;
+  padding: 10px 15px;
+  font-size: 13.5px;
+  font-weight: 700;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+@media (max-width: 600px) {
+  .bar { padding: 10px 12px; }
+  .wrap { padding: 12px 10px 40px; }
+  .grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .card-foot { padding: 6px 7px; }
+}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="bar-inner">
+    <div class="bar-row">
+      <div class="bar-left">
+        <a class="home-btn" href="/" title="Cakebread Science Home" aria-label="Cakebread Science Home"><img src="/favicon.png" alt="Home"></a>
+        <h1>Photo Approval Gallery</h1>
+        <span class="counts" id="counts">Loading…</span>
+      </div>
+      <div class="acts">
+        <a class="btn" href="index.html">← Play Roulette</a>
+        <button type="button" class="btn gold" id="btn-copy">📋 Copy rejected IDs</button>
+        <button type="button" class="btn" id="btn-reset">Reset cuts</button>
+      </div>
+    </div>
+    <div class="filters">
+      <div class="pill-group" id="cat-pills"></div>
+      <div class="pill-group" id="st-pills">
+        <button type="button" class="fpill on" data-st="all">All</button>
+        <button type="button" class="fpill" data-st="kept">Kept</button>
+        <button type="button" class="fpill" data-st="cut">Cut</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="tip">All photos below are <b>CC0 / Public Domain</b> and default to <b>Kept</b>. Click <b>✗ Cut</b> on any duds, then hit <b>📋 Copy rejected IDs</b> and paste into chat so I can delete them cleanly. Click any photo to zoom (keys: <b>← / →</b> browse, <b>X</b> cut/keep, <b>Esc</b> close).</p>
+  <div class="grid" id="grid"></div>
+</main>
+
+<div class="lb" id="lb">
+  <img class="lb-img" id="lb-img" alt="Zoomed preview">
+  <div class="lb-meta" id="lb-meta"></div>
+  <div class="lb-bar">
+    <button type="button" class="btn" id="lb-prev">← Prev</button>
+    <button type="button" class="btn gold" id="lb-toggle">✗ Cut (X)</button>
+    <button type="button" class="btn" id="lb-next">Next →</button>
+    <button type="button" class="btn" id="lb-close">Close (Esc)</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  const $ = id => document.getElementById(id);
+  const KEY = 'cbs.prGallery.cut.v1';
+  let photos = [];
+  let cutSet = new Set();
+  let curCat = 'all';
+  let curSt = 'all';
+  let filtered = [];
+  let lbIdx = -1;
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY) || '[]');
+    if (Array.isArray(saved)) cutSet = new Set(saved);
+  } catch (_) {}
+
+  function saveCuts() {
+    try { localStorage.setItem(KEY, JSON.stringify([...cutSet])); } catch (_) {}
+  }
+
+  function showToast(msg) {
+    let t = $('toast');
+    if (t) t.remove();
+    t = document.createElement('div');
+    t.id = 'toast';
+    t.className = 'toast';
+    t.textContent = msg;
+    document.body.appendChild(t);
+    setTimeout(() => { if (t.isConnected) t.remove(); }, 2800);
+  }
+
+  function toggleCut(id) {
+    if (cutSet.has(id)) cutSet.delete(id);
+    else cutSet.add(id);
+    saveCuts();
+    render();
+    if (lbIdx >= 0) renderLightbox();
+  }
+
+  function renderCounts() {
+    const total = photos.length;
+    const cuts = photos.filter(p => cutSet.has(p.id)).length;
+    $('counts').innerHTML = `<span class="ok">${total - cuts} kept</span> · <span class="cut">${cuts} cut</span> (${total} total)`;
+  }
+
+  function renderCatPills() {
+    const cats = ['all', ...new Set(photos.map(p => p.cat))];
+    const box = $('cat-pills');
+    box.innerHTML = '';
+    cats.forEach(c => {
+      const n = c === 'all' ? photos.length : photos.filter(p => p.cat === c).length;
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'fpill' + (c === curCat ? ' on' : '');
+      b.textContent = `${c} (${n})`;
+      b.onclick = () => { curCat = c; render(); };
+      box.appendChild(b);
+    });
+  }
+
+  function render() {
+    renderCounts();
+    renderCatPills();
+    document.querySelectorAll('#st-pills .fpill').forEach(b => b.classList.toggle('on', b.dataset.st === curSt));
+
+    filtered = photos.filter(p => {
+      if (curCat !== 'all' && p.cat !== curCat) return false;
+      const isCut = cutSet.has(p.id);
+      if (curSt === 'kept' && isCut) return false;
+      if (curSt === 'cut' && !isCut) return false;
+      return true;
+    });
+
+    const g = $('grid');
+    g.innerHTML = '';
+    if (!filtered.length) {
+      g.innerHTML = '<div style="grid-column:1/-1;padding:32px;text-align:center;color:var(--muted)">No photos in this filter.</div>';
+      return;
+    }
+    filtered.forEach((p, idx) => {
+      const isCut = cutSet.has(p.id);
+      const card = document.createElement('article');
+      card.className = 'card' + (isCut ? ' is-cut' : '');
+      card.innerHTML = `
+        <div class="thumb-wrap">
+          <img loading="lazy" decoding="async" src="${p.file}" alt="${p.title.replace(/"/g, '&quot;')}">
+          <span class="badge-id">${p.id}</span>
+          <span class="badge-lic">${p.license}</span>
+          <div class="cut-stamp">CUT</div>
+        </div>
+        <div class="card-foot">
+          <div class="meta">
+            <span class="cat-tag">${p.cat}</span>
+            <span class="title" title="${p.title.replace(/"/g, '&quot;')}">${p.title}</span>
+          </div>
+          <button type="button" class="cut-btn">${isCut ? '↩ Keep' : '✗ Cut'}</button>
+        </div>
+      `;
+      card.querySelector('.thumb-wrap').onclick = () => { lbIdx = idx; $('lb').classList.add('show'); renderLightbox(); };
+      card.querySelector('.cut-btn').onclick = () => toggleCut(p.id);
+      g.appendChild(card);
+    });
+  }
+
+  function renderLightbox() {
+    if (lbIdx < 0 || lbIdx >= filtered.length) { $('lb').classList.remove('show'); lbIdx = -1; return; }
+    const p = filtered[lbIdx];
+    const isCut = cutSet.has(p.id);
+    $('lb-img').src = p.file;
+    $('lb-meta').innerHTML = `<b>${p.id}</b> · ${p.cat} · ${p.title} (${p.w}×${p.h}, <b>${p.license}</b> · <a href="${p.url}" target="_blank" rel="noopener">source ↗</a>)`;
+    $('lb-toggle').textContent = isCut ? '↩ Keep (X)' : '✗ Cut (X)';
+    $('lb-toggle').style.background = isCut ? 'var(--good)' : 'var(--gold)';
+    $('lb-toggle').style.borderColor = isCut ? 'var(--good)' : 'var(--gold)';
+  }
+
+  $('lb-prev').onclick = () => { if (lbIdx > 0) { lbIdx--; renderLightbox(); } };
+  $('lb-next').onclick = () => { if (lbIdx < filtered.length - 1) { lbIdx++; renderLightbox(); } };
+  $('lb-toggle').onclick = () => { if (lbIdx >= 0 && filtered[lbIdx]) toggleCut(filtered[lbIdx].id); };
+  $('lb-close').onclick = () => { $('lb').classList.remove('show'); lbIdx = -1; };
+  $('lb').addEventListener('click', e => { if (e.target === $('lb')) { $('lb').classList.remove('show'); lbIdx = -1; } });
+
+  document.addEventListener('keydown', e => {
+    if (lbIdx < 0) return;
+    if (e.key === 'Escape') { $('lb').classList.remove('show'); lbIdx = -1; }
+    else if (e.key === 'ArrowLeft' && lbIdx > 0) { lbIdx--; renderLightbox(); }
+    else if (e.key === 'ArrowRight' && lbIdx < filtered.length - 1) { lbIdx++; renderLightbox(); }
+    else if (e.key === 'x' || e.key === 'X') { if (filtered[lbIdx]) toggleCut(filtered[lbIdx].id); }
+  });
+
+  document.querySelectorAll('#st-pills .fpill').forEach(b => {
+    b.onclick = () => { curSt = b.dataset.st; render(); };
+  });
+
+  $('btn-copy').onclick = () => {
+    const cuts = photos.filter(p => cutSet.has(p.id));
+    const text = cuts.length
+      ? `Presentation Roulette — Cut these ${cuts.length} photos (keep the other ${photos.length - cuts.length}):\n` +
+        cuts.map(p => `- ${p.id} (${p.cat}: ${p.title})`).join('\n')
+      : `Presentation Roulette — Approved ALL ${photos.length} photos (0 cuts)!`;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).catch(() => {});
+    }
+    showToast(cuts.length ? `Copied ${cuts.length} rejected IDs — paste into chat!` : `Copied: all ${photos.length} photos approved!`);
+  };
+
+  $('btn-reset').onclick = () => {
+    if (!cutSet.size) return;
+    if (!confirm('Clear all cut marks?')) return;
+    cutSet.clear();
+    saveCuts();
+    render();
+  };
+
+  fetch('photos.json')
+    .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(data => {
+      photos = data.photos || [];
+      render();
+    })
+    .catch(err => {
+      $('grid').innerHTML = `<div style="grid-column:1/-1;padding:32px;color:#f87171">Failed to load photos.json: ${err.message}</div>`;
+    });
+})();
+</script>
+</body>
+</html>

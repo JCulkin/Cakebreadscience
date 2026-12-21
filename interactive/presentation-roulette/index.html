@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Presentation Roulette — Cakebread Science</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0b0f17;
+  --surface: #121824;
+  --surface-2: #192233;
+  --surface-3: #243046;
+  --line: rgba(255, 255, 255, 0.10);
+  --line-hi: rgba(255, 255, 255, 0.22);
+  --ink: #f1f5f9;
+  --muted: #94a3b8;
+  --dim: #64748b;
+  --acc: #c8001e;
+  --acc-hi: #ff4d63;
+  --gold: #facc15;
+  --good: #22c55e;
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Barlow', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+body {
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(ellipse 70% 50% at 20% 10%, rgba(200, 0, 30, 0.12), transparent 65%),
+    radial-gradient(ellipse 60% 50% at 85% 90%, rgba(250, 204, 21, 0.08), transparent 65%),
+    var(--bg);
+}
+button { font-family: inherit; color: inherit; }
+.hidden { display: none !important; }
+
+/* ── Top HUD Bar (Setup) ── */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 18px;
+  background: rgba(11, 15, 23, 0.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.home-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: var(--surface-2);
+  border: 1px solid var(--line-hi);
+  text-decoration: none;
+  flex: none;
+  transition: border-color 0.14s, background 0.14s;
+}
+.home-btn:hover { border-color: #fff; background: var(--surface-3); }
+.home-btn img { width: 20px; height: 20px; display: block; border-radius: 4px; }
+.pr-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: linear-gradient(145deg, var(--acc-hi), var(--acc));
+  color: #fff;
+  font: 900 17px/1 'Barlow Condensed', sans-serif;
+  letter-spacing: 0.4px;
+  box-shadow: 0 2px 10px rgba(200, 0, 30, 0.35);
+}
+.brand h1 {
+  margin: 0;
+  font: 900 24px/1 'Barlow Condensed', sans-serif;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+.top-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.nav-pill {
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line-hi);
+  background: var(--surface-2);
+  transition: color 0.14s, border-color 0.14s;
+  white-space: nowrap;
+}
+.nav-pill:hover { color: #fff; border-color: #fff; }
+
+/* ── Setup Screen ── */
+.setup-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 16px 32px;
+}
+.setup-card {
+  width: 100%;
+  max-width: 740px;
+  background: linear-gradient(180deg, rgba(25, 34, 51, 0.72), rgba(18, 24, 36, 0.96));
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 24px 26px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+}
+
+.kicker {
+  font: 800 12px/1 'Barlow Condensed', sans-serif;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Topic generator box */
+.topic-panel {
+  background: rgba(11, 15, 23, 0.62);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.topic-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.seg {
+  display: inline-flex;
+  padding: 2.5px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  gap: 2px;
+}
+.seg button {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.seg button.on { background: var(--surface-3); color: #fff; }
+.seg button.on.gold { background: var(--gold); color: #0b0f17; }
+
+.topic-stage {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 58px;
+}
+.topic-text {
+  font: 900 clamp(24px, 3.8vw, 34px)/1.12 'Barlow Condensed', sans-serif;
+  letter-spacing: 0.3px;
+  color: #fff;
+  flex: 1;
+}
+.topic-text.muted {
+  color: var(--dim);
+  font-family: 'Barlow', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+}
+.spin-btn {
+  flex: none;
+  border: 1.5px solid var(--gold);
+  background: rgba(250, 204, 21, 0.14);
+  color: #fde68a;
+  padding: 9px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.14s, transform 0.1s;
+  white-space: nowrap;
+}
+.spin-btn:hover { background: rgba(250, 204, 21, 0.25); }
+.spin-btn:active { transform: scale(0.97); }
+
+/* Settings grid */
+.opts-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.opt-box {
+  background: rgba(11, 15, 23, 0.45);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.pill-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.opt-pill {
+  flex: 1 1 auto;
+  border: 1.5px solid var(--line);
+  background: var(--surface-2);
+  color: var(--muted);
+  border-radius: 9px;
+  padding: 7px 10px;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  text-align: center;
+  transition: border-color 0.14s, background 0.14s, color 0.14s;
+}
+.opt-pill:hover { border-color: var(--line-hi); color: #fff; }
+.opt-pill.on {
+  background: rgba(200, 0, 30, 0.24);
+  border-color: var(--acc-hi);
+  color: #fff;
+}
+
+.toggles-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 2px 2px;
+}
+.chk {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #cbd5e1;
+  cursor: pointer;
+  user-select: none;
+}
+.chk input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--acc-hi);
+  cursor: pointer;
+}
+.pool-info {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+.tiny-link {
+  border: none;
+  background: transparent;
+  color: var(--gold);
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  padding: 2px 4px;
+  text-decoration: underline;
+}
+
+.start-btn {
+  width: 100%;
+  border: none;
+  background: linear-gradient(135deg, var(--acc-hi), var(--acc));
+  color: #fff;
+  padding: 15px 22px;
+  border-radius: 13px;
+  font: 900 24px/1 'Barlow Condensed', sans-serif;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(200, 0, 30, 0.42);
+  transition: transform 0.12s, filter 0.14s;
+}
+.start-btn:hover { filter: brightness(1.08); }
+.start-btn:active { transform: translateY(1px); }
+.start-btn:disabled { opacity: 0.45; cursor: wait; }
+
+.keys-hint {
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--dim);
+  font-weight: 600;
+}
+.keys-hint kbd {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--surface-2);
+  border: 1px solid var(--line-hi);
+  color: #cbd5e1;
+  font: 700 11.5px/1.3 'Barlow', sans-serif;
+  margin: 0 2px;
+}
+
+/* ══════════════════════════════════════════════
+   LIVE PRESENTATION STAGE (Full-bleed 16:9)
+   ══════════════════════════════════════════════ */
+.stage-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: #06080d;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  user-select: none;
+}
+
+.slide-canvas {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Blurred ambient fill behind crisp uncropped photo */
+.bg-blur {
+  position: absolute;
+  inset: -40px;
+  background-size: cover;
+  background-position: center;
+  filter: blur(32px) brightness(0.35) saturate(1.2);
+  transform: scale(1.08);
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+.slide-photo {
+  position: relative;
+  z-index: 2;
+  max-width: 96%;
+  max-height: 92%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
+  animation: slideIn 0.28s ease-out;
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: scale(0.975); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* Wildcard absurd chart slide */
+.wildcard-wrap {
+  position: relative;
+  z-index: 2;
+  width: min(92vw, 1140px);
+  height: min(82vh, 660px);
+  background: linear-gradient(155deg, #121824 0%, #0b0f17 100%);
+  border: 2px solid rgba(255, 255, 255, 0.14);
+  border-radius: 22px;
+  padding: 28px 34px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.6);
+  animation: slideIn 0.28s ease-out;
+}
+.wildcard-wrap svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Floating top HUD over live slide */
+.live-hud {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  right: 16px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  pointer-events: none;
+}
+.live-topic {
+  pointer-events: auto;
+  max-width: 60%;
+  padding: 7px 15px;
+  border-radius: 999px;
+  background: rgba(6, 8, 13, 0.72);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  font: 800 clamp(15px, 2vw, 22px)/1.1 'Barlow Condensed', sans-serif;
+  letter-spacing: 0.4px;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.live-controls {
+  pointer-events: auto;
+  margin-left: auto;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  border-radius: 999px;
+  background: rgba(6, 8, 13, 0.72);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+.live-counter {
+  font: 800 15px/1 'Barlow', sans-serif;
+  font-variant-numeric: tabular-nums;
+  padding: 0 8px;
+  color: #e2e8f0;
+  white-space: nowrap;
+}
+.hud-ico {
+  border: none;
+  background: rgba(255, 255, 255, 0.08);
+  color: #f1f5f9;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.14s;
+}
+.hud-ico:hover { background: rgba(255, 255, 255, 0.22); }
+.hud-ico.paused { background: var(--gold); color: #0b0f17; }
+
+/* Bottom countdown bar */
+.timer-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.12);
+  z-index: 12;
+}
+.timer-fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, var(--acc-hi), var(--gold));
+  transform-origin: left center;
+  will-change: transform;
+}
+.timer-fill.warn {
+  background: var(--gold);
+}
+.timer-secs {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  z-index: 12;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(6, 8, 13, 0.72);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font: 900 18px/1 'Barlow Condensed', sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+}
+
+/* Wrap-up Finale */
+.wrapup-screen {
+  position: relative;
+  z-index: 4;
+  text-align: center;
+  padding: 32px 24px;
+  max-width: 680px;
+  animation: slideIn 0.3s ease-out;
+}
+.wrapup-kick {
+  font: 800 16px/1 'Barlow Condensed', sans-serif;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.wrapup-title {
+  margin: 10px 0 12px;
+  font: 900 clamp(62px, 11vw, 118px)/0.95 'Barlow Condensed', sans-serif;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: 0 10px 40px rgba(200, 0, 30, 0.45);
+}
+.wrapup-topic {
+  font: 700 22px/1.2 'Barlow', sans-serif;
+  color: #cbd5e1;
+  margin-bottom: 18px;
+}
+.wrapup-fb {
+  font-size: 15px;
+  color: var(--muted);
+  margin-bottom: 28px;
+}
+.wrapup-btns {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.wrapup-btns .start-btn {
+  width: auto;
+  padding: 14px 28px;
+}
+.ghost-lg {
+  border: 1.5px solid var(--line-hi);
+  background: var(--surface-2);
+  color: #fff;
+  padding: 14px 22px;
+  border-radius: 13px;
+  font: 800 17px/1 'Barlow', sans-serif;
+  cursor: pointer;
+}
+.ghost-lg:hover { border-color: #fff; background: var(--surface-3); }
+
+@media (max-width: 640px) {
+  .topbar { padding: 8px 12px; }
+  .pr-badge { display: none; }
+  .brand h1 { font-size: 20px; }
+  .setup-wrap { padding: 12px 10px 24px; align-items: flex-start; }
+  .setup-card { padding: 16px 14px 18px; gap: 16px; border-radius: 16px; }
+  .topic-stage { flex-direction: column; align-items: stretch; gap: 10px; }
+  .spin-btn { width: 100%; text-align: center; }
+  .opts-grid { grid-template-columns: 1fr; gap: 10px; }
+  .live-topic { max-width: 40%; font-size: 14px; padding: 5px 10px; }
+  .live-counter { font-size: 13.5px; padding: 0 4px; }
+  .hud-ico { width: 28px; height: 28px; font-size: 13px; }
+  .wildcard-wrap { padding: 14px; height: min(74vh, 460px); }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <a class="home-btn" href="/" title="Cakebread Science Home" aria-label="Cakebread Science Home"><img src="/favicon.png" alt="Home"></a>
+    <span class="pr-badge">PR</span>
+    <h1>Presentation Roulette</h1>
+  </div>
+  <div class="top-links">
+    <a class="nav-pill" href="gallery.html">Photo Gallery ↗</a>
+  </div>
+</header>
+
+<main class="setup-wrap" id="setup-view">
+  <div class="setup-card">
+
+    <div class="topic-panel">
+      <div class="topic-top">
+        <span class="kicker">Topic (optional)</span>
+        <div class="seg" role="group" aria-label="Topic source">
+          <button type="button" class="on gold" data-tmode="general">General</button>
+          <button type="button" data-tmode="science">Science</button>
+          <button type="button" data-tmode="off">Use room slips</button>
+        </div>
+      </div>
+      <div class="topic-stage">
+        <div class="topic-text" id="topic-text">Loading topic…</div>
+        <button type="button" class="spin-btn" id="btn-spin">↻ Spin topic</button>
+      </div>
+    </div>
+
+    <div class="opts-grid">
+      <div class="opt-box">
+        <span class="kicker">Slides per round</span>
+        <div class="pill-row" id="slide-pills">
+          <button type="button" class="opt-pill" data-n="6">6</button>
+          <button type="button" class="opt-pill" data-n="8">8</button>
+          <button type="button" class="opt-pill on" data-n="12">12</button>
+          <button type="button" class="opt-pill" data-n="15">15</button>
+        </div>
+      </div>
+      <div class="opt-box">
+        <span class="kicker">Time per slide</span>
+        <div class="pill-row" id="time-pills">
+          <button type="button" class="opt-pill" data-sec="10">10 s</button>
+          <button type="button" class="opt-pill on" data-sec="15">15 s</button>
+          <button type="button" class="opt-pill" data-sec="20">20 s</button>
+          <button type="button" class="opt-pill" data-sec="0">Manual</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toggles-row">
+      <label class="chk"><input type="checkbox" id="chk-norepeat" checked> Don't repeat photos</label>
+      <label class="chk"><input type="checkbox" id="chk-wild" checked> Include graph wildcards</label>
+      <span class="pool-info" id="pool-info">Loading photos…</span>
+    </div>
+
+    <button type="button" class="start-btn" id="btn-start" disabled>▶ Start Presentation</button>
+
+    <div class="keys-hint">
+      During talk: <kbd>Space</kbd> pause · <kbd>→</kbd> next · <kbd>←</kbd> back · <kbd>F</kbd> fullscreen · <kbd>Esc</kbd> exit
+    </div>
+
+  </div>
+</main>
+
+<!-- ═══════════════ LIVE FULL-BLEED STAGE ═══════════════ -->
+<div class="stage-screen hidden" id="live-view" aria-live="polite">
+  <div class="live-hud">
+    <div class="live-topic" id="live-topic"></div>
+    <div class="live-controls">
+      <span class="live-counter" id="live-counter">1 / 12</span>
+      <button type="button" class="hud-ico" id="btn-prev" title="Previous (←)">‹</button>
+      <button type="button" class="hud-ico" id="btn-pause" title="Pause / Resume (Space)">❚❚</button>
+      <button type="button" class="hud-ico" id="btn-next" title="Next (→)">›</button>
+      <button type="button" class="hud-ico" id="btn-fs" title="Fullscreen (F)">⛶</button>
+      <button type="button" class="hud-ico" id="btn-exit" title="End round (Esc)">✕</button>
+    </div>
+  </div>
+
+  <div class="slide-canvas" id="slide-canvas">
+    <div class="bg-blur" id="bg-blur"></div>
+    <img class="slide-photo hidden" id="slide-img" alt="Presentation Roulette slide">
+    <div class="wildcard-wrap hidden" id="slide-wild"></div>
+    <div class="wrapup-screen hidden" id="wrapup-box">
+      <div class="wrapup-kick">Time's up</div>
+      <div class="wrapup-title">WRAP UP!</div>
+      <div class="wrapup-topic" id="wrapup-topic"></div>
+      <div class="wrapup-fb">Quick feedback: 1 thing they nailed · 1 thing to try next time.</div>
+      <div class="wrapup-btns">
+        <button type="button" class="start-btn" id="btn-next-speaker">▶ Next speaker</button>
+        <button type="button" class="ghost-lg" id="btn-back-setup">← Setup</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="timer-secs hidden" id="timer-secs">15 s</div>
+  <div class="timer-track hidden" id="timer-track"><div class="timer-fill" id="timer-fill"></div></div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  const $ = id => document.getElementById(id);
+
+  /* ── Curated Classroom-Safe Topic Pools ── */
+  const TOPICS_GENERAL = [
+    'Cooking', 'The best sandwich in history', 'School lunches', 'Why pigeons secretly run the city',
+    'How to survive a zombie apocalypse', 'My morning routine', 'Why cats are plotting against us',
+    'The perfect holiday', 'Why homework should be banned', 'How to become a millionaire by Friday',
+    'Life without the internet', 'Dogs vs cats: the final verdict', 'The art of procrastination',
+    'My secret life as a spy', 'How to win an argument', 'Why socks disappear in the wash',
+    'What aliens think of Earth', 'The future of transport', 'Why Mondays exist',
+    'How to survive a desert island', 'The greatest sport ever invented', 'Why sleep is overrated',
+    'Fashion mistakes of the century', 'Inside the mind of a seagull', 'How to train a dragon',
+    'The mystery of the lost TV remote', 'Why tea fixes everything', 'How to look busy',
+    'The ultimate theme park ride', 'Why dinosaurs would make terrible pets', 'Space tourism',
+    'How to be a superhero on a budget', 'The secret world of supermarkets', 'Why weather forecasts lie',
+    'The history of the potato', 'How to survive a family road trip', 'Why penguins wear tuxedos',
+    'The best invention of all time', 'How to impress a robot', 'Why queues make us angry',
+    'A day in the life of a goldfish', 'How to pack a suitcase badly', 'The rise of the rubber duck',
+    'Why alarm clocks are evil', 'How to build a treehouse', 'The truth about Mondays',
+    'Why pizza should be a food group', 'How to talk to squirrels', 'The Olympics of everyday chores',
+    'Why umbrellas always turn inside out', 'My plan to colonise Mars', 'The secret life of school chairs',
+    'How to make the world’s worst cake', 'Why rollercoasters are good for you', 'Time travel rules'
+  ];
+
+  const TOPICS_SCIENCE = [
+    'Why gravity is overrated', 'A day in the life of a mitochondrion', 'Why friction ruins everything',
+    'How to survive inside a black hole', 'Why noble gases refuse to socialise', 'The secret life of bacteria',
+    'Why the Periodic Table needs a reshuffle', 'How plants plot world domination', 'Inside a volcano',
+    'Why osmosis sounds like a superhero', 'How to explain electricity to a medieval knight',
+    'Why carbon is the main character', 'Life as a red blood cell', 'The dramatic life of a star',
+    'Why enzymes are so picky', 'How magnets actually work (maybe)', 'Why sound hates outer space',
+    'Surviving absolute zero', 'The true hero of the food web', 'Why atoms are mostly empty space',
+    'If humans could photosynthesise', 'Why Group 1 metals have anger issues', 'Life on Europa',
+    'How to beat entropy', 'Why inertia wins every time'
+  ];
+
+  /* ── 8 Hilarious Unlabelled SVG Graph Wildcards ── */
+  const WILDCARDS = [
+    {
+      name: 'Hockey-stick spike',
+      svg: `<svg viewBox="0 0 900 520" font-family="Barlow,sans-serif">
+        <text x="450" y="54" text-anchor="middle" fill="#facc15" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="42" letter-spacing="1">KEY DATA</text>
+        <g stroke="rgba(255,255,255,0.12)" stroke-width="2">
+          <line x1="120" y1="120" x2="820" y2="120"/><line x1="120" y1="220" x2="820" y2="220"/>
+          <line x1="120" y1="320" x2="820" y2="320"/><line x1="120" y1="420" x2="820" y2="420"/>
+        </g>
+        <path d="M120 100 V440 H830" fill="none" stroke="#f1f5f9" stroke-width="5" stroke-linecap="round"/>
+        <path d="M135 415 L260 408 L390 412 L515 400 L610 385 L680 310 L755 110" fill="none" stroke="#ff4d63" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="755" cy="110" r="18" fill="none" stroke="#facc15" stroke-width="5"/>
+        <text x="755" y="76" text-anchor="middle" fill="#ff4d63" font-weight="900" font-size="28">↑ +940%</text>
+        <text x="475" y="486" text-anchor="middle" fill="#94a3b8" font-weight="700" font-size="24">TIME →</text>
+      </svg>`
+    },
+    {
+      name: 'Absurd pie chart',
+      svg: `<svg viewBox="0 0 900 520" font-family="Barlow,sans-serif">
+        <text x="450" y="54" text-anchor="middle" fill="#f1f5f9" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="42" letter-spacing="1">THE BREAKDOWN</text>
+        <circle cx="370" cy="290" r="175" fill="#1d4ed8" stroke="#0b0f17" stroke-width="5"/>
+        <path d="M370 290 L370 115 A175 175 0 0 1 432 126 Z" fill="#facc15" stroke="#0b0f17" stroke-width="4"/>
+        <path d="M370 290 L432 126 A175 175 0 0 1 458 139 Z" fill="#ff4d63" stroke="#0b0f17" stroke-width="4"/>
+        <g font-size="28" font-weight="800">
+          <rect x="610" y="195" width="32" height="32" rx="6" fill="#1d4ed8"/><text x="658" y="220" fill="#e2e8f0">92%</text>
+          <rect x="610" y="260" width="32" height="32" rx="6" fill="#facc15"/><text x="658" y="285" fill="#facc15">6%</text>
+          <rect x="610" y="325" width="32" height="32" rx="6" fill="#ff4d63"/><text x="658" y="350" fill="#ff4d63">2%</text>
+        </g>
+      </svg>`
+    },
+    {
+      name: 'Mystery Venn diagram',
+      svg: `<svg viewBox="0 0 900 520" font-family="Barlow,sans-serif">
+        <text x="450" y="52" text-anchor="middle" fill="#f1f5f9" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="42" letter-spacing="1">WHERE IT ALL MEETS</text>
+        <circle cx="370" cy="240" r="135" fill="#38bdf8" fill-opacity="0.30" stroke="#38bdf8" stroke-width="4.5"/>
+        <circle cx="530" cy="240" r="135" fill="#facc15" fill-opacity="0.28" stroke="#facc15" stroke-width="4.5"/>
+        <circle cx="450" cy="360" r="135" fill="#ff4d63" fill-opacity="0.30" stroke="#ff4d63" stroke-width="4.5"/>
+        <text x="450" y="294" text-anchor="middle" fill="#fff" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="56">★</text>
+      </svg>`
+    },
+    {
+      name: 'Catastrophic crash graph',
+      svg: `<svg viewBox="0 0 900 520" font-family="Barlow,sans-serif">
+        <text x="450" y="54" text-anchor="middle" fill="#ff4d63" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="42" letter-spacing="1">WHAT HAPPENED ON TUESDAY</text>
+        <path d="M110 100 V440 H830" fill="none" stroke="#f1f5f9" stroke-width="5" stroke-linecap="round"/>
+        <path d="M130 340 L250 260 L370 165 L470 120 L535 422 L660 406 L790 365" fill="none" stroke="#38bdf8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="535" cy="422" r="14" fill="#ff4d63"/>
+        <line x1="535" y1="110" x2="535" y2="440" stroke="#ff4d63" stroke-width="3" stroke-dasharray="10 8"/>
+        <text x="535" y="96" text-anchor="middle" fill="#ff4d63" font-weight="800" font-size="24">THE INCIDENT</text>
+      </svg>`
+    },
+    {
+      name: 'Towering bar chart',
+      svg: `<svg viewBox="0 0 900 520" font-family="Barlow,sans-serif">
+        <text x="450" y="54" text-anchor="middle" fill="#f1f5f9" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="42" letter-spacing="1">BY THE NUMBERS</text>
+        <path d="M130 430 H790" fill="none" stroke="#f1f5f9" stroke-width="5" stroke-linecap="round"/>
+        <rect x="200" y="388" width="110" height="42" rx="8" fill="#64748b"/>
+        <rect x="395" y="310" width="110" height="120" rx="8" fill="#38bdf8"/>
+        <rect x="590" y="102" width="110" height="328" rx="8" fill="#facc15"/>
+        <text x="255" y="472" text-anchor="middle" fill="#94a3b8" font-weight="800" font-size="26">A</text>
+        <text x="450" y="472" text-anchor="middle" fill="#38bdf8" font-weight="800" font-size="26">B</text>
+        <text x="645" y="472" text-anchor="middle" fill="#facc15" font-weight="900" font-size="28">C !!</text>
+      </svg>`
+    },
+    {
+      name: 'Three-step flowchart',
+      svg: `<svg viewBox="0 0 900 520" font-family="Barlow,sans-serif">
+        <text x="450" y="64" text-anchor="middle" fill="#f1f5f9" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="44" letter-spacing="1">THE 3-STEP PLAN</text>
+        <rect x="60" y="205" width="210" height="130" rx="18" fill="#192233" stroke="#38bdf8" stroke-width="5"/>
+        <text x="165" y="282" text-anchor="middle" fill="#fff" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="40">STEP 1</text>
+        <path d="M284 270 H332" stroke="#94a3b8" stroke-width="6" stroke-linecap="round"/>
+        <polygon points="346,270 326,257 326,283" fill="#94a3b8"/>
+        <rect x="352" y="205" width="196" height="130" rx="18" fill="#192233" stroke="#facc15" stroke-width="5" stroke-dasharray="12 8"/>
+        <text x="450" y="286" text-anchor="middle" fill="#facc15" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="56">???</text>
+        <path d="M562 270 H610" stroke="#94a3b8" stroke-width="6" stroke-linecap="round"/>
+        <polygon points="624,270 604,257 604,283" fill="#94a3b8"/>
+        <rect x="630" y="205" width="210" height="130" rx="18" fill="#14532d" stroke="#22c55e" stroke-width="5"/>
+        <text x="735" y="282" text-anchor="middle" fill="#fff" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="40">SUCCESS!</text>
+      </svg>`
+    }
+  ];
+
+  /* ── State ── */
+  let allPhotos = [];
+  let usedIds = new Set();
+  let topicMode = 'general'; // general | science | off
+  let curTopic = '';
+  let slideCount = 12;
+  let secPerSlide = 15;
+
+  let deck = []; // [{ kind: 'photo', photo } | { kind: 'wild', wild }]
+  let slideIdx = 0;
+  let inLive = false;
+  let paused = false;
+  let slideLeftMs = 0;
+  let lastTick = null;
+
+  function pickRandom(arr, prev) {
+    if (!arr.length) return '';
+    if (arr.length === 1) return arr[0];
+    let pick;
+    do { pick = arr[Math.floor(Math.random() * arr.length)]; } while (pick === prev);
+    return pick;
+  }
+
+  function spinTopic() {
+    if (topicMode === 'off') {
+      curTopic = '';
+      $('topic-text').textContent = 'Students pick topic in person (no topic shown on slides)';
+      $('topic-text').classList.add('muted');
+      $('btn-spin').classList.add('hidden');
+      return;
+    }
+    const pool = topicMode === 'science' ? TOPICS_SCIENCE : TOPICS_GENERAL;
+    curTopic = pickRandom(pool, curTopic);
+    $('topic-text').textContent = curTopic;
+    $('topic-text').classList.remove('muted');
+    $('btn-spin').classList.remove('hidden');
+  }
+
+  function updatePoolInfo() {
+    if (!allPhotos.length) {
+      $('pool-info').textContent = 'No photos loaded';
+      return;
+    }
+    const left = allPhotos.length - usedIds.size;
+    $('pool-info').innerHTML =
+      `${left} / ${allPhotos.length} fresh` +
+      (usedIds.size ? ` <button type="button" class="tiny-link" id="btn-reset-pool">Reset</button>` : '');
+    const r = $('btn-reset-pool');
+    if (r) r.onclick = () => { usedIds.clear(); updatePoolInfo(); };
+  }
+
+  function shuffle(a) {
+    const b = a.slice();
+    for (let i = b.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [b[i], b[j]] = [b[j], b[i]];
+    }
+    return b;
+  }
+
+  function buildDeck() {
+    const noRepeat = $('chk-norepeat').checked;
+    const useWild = $('chk-wild').checked;
+    const wildCount = useWild ? (slideCount >= 10 ? 2 : 1) : 0;
+    const photoNeed = Math.max(1, slideCount - wildCount);
+
+    let avail = noRepeat ? allPhotos.filter(p => !usedIds.has(p.id)) : allPhotos.slice();
+    if (avail.length < photoNeed) {
+      usedIds.clear();
+      avail = allPhotos.slice();
+    }
+    const pickedPhotos = shuffle(avail).slice(0, photoNeed);
+    if (noRepeat) pickedPhotos.forEach(p => usedIds.add(p.id));
+    updatePoolInfo();
+
+    const items = pickedPhotos.map(p => ({ kind: 'photo', photo: p }));
+    if (wildCount > 0) {
+      const wPicks = shuffle(WILDCARDS).slice(0, wildCount);
+      wPicks.forEach(w => {
+        // Insert wildcards strictly after Slide 1 so Slide 1 is always a punchy photo!
+        const pos = 1 + Math.floor(Math.random() * Math.max(1, items.length - 1));
+        items.splice(pos, 0, { kind: 'wild', wild: w });
+      });
+    }
+    return items;
+  }
+
+  function preloadAhead(idx) {
+    for (let k = idx; k <= Math.min(deck.length - 1, idx + 2); k++) {
+      if (deck[k] && deck[k].kind === 'photo') {
+        const im = new Image();
+        im.src = deck[k].photo.file;
+      }
+    }
+  }
+
+  function showSlide(idx) {
+    slideIdx = idx;
+    const isWrap = idx >= deck.length;
+    $('wrapup-box').classList.toggle('hidden', !isWrap);
+    $('slide-img').classList.toggle('hidden', true);
+    $('slide-wild').classList.toggle('hidden', true);
+
+    if (isWrap) {
+      $('bg-blur').style.backgroundImage = 'none';
+      $('live-counter').textContent = 'Done';
+      $('timer-track').classList.add('hidden');
+      $('timer-secs').classList.add('hidden');
+      $('wrapup-topic').textContent = curTopic ? `Topic: “${curTopic}”` : '';
+      return;
+    }
+
+    const item = deck[idx];
+    $('live-counter').textContent = `${idx + 1} / ${deck.length}`;
+    if (item.kind === 'photo') {
+      const img = $('slide-img');
+      img.src = item.photo.file;
+      img.alt = item.photo.title || 'Presentation Roulette slide';
+      img.classList.remove('hidden');
+      $('bg-blur').style.backgroundImage = `url("${item.photo.file}")`;
+    } else {
+      $('bg-blur').style.backgroundImage = 'none';
+      const w = $('slide-wild');
+      w.innerHTML = item.wild.svg;
+      w.classList.remove('hidden');
+    }
+
+    preloadAhead(idx + 1);
+
+    const timed = secPerSlide > 0;
+    $('timer-track').classList.toggle('hidden', !timed);
+    $('timer-secs').classList.toggle('hidden', !timed);
+    if (timed) {
+      slideLeftMs = secPerSlide * 1000;
+      renderTimer();
+    }
+  }
+
+  function renderTimer() {
+    if (secPerSlide <= 0) return;
+    const total = secPerSlide * 1000;
+    const frac = Math.max(0, Math.min(1, slideLeftMs / total));
+    const fill = $('timer-fill');
+    fill.style.transform = `scaleX(${frac.toFixed(4)})`;
+    fill.classList.toggle('warn', slideLeftMs <= 3500);
+    const secs = Math.ceil(slideLeftMs / 1000);
+    $('timer-secs').textContent = paused ? `${secs} s · PAUSED` : `${secs} s`;
+  }
+
+  function startPresentation() {
+    if (!allPhotos.length) return;
+    deck = buildDeck();
+    inLive = true;
+    paused = false;
+    $('btn-pause').textContent = '❚❚';
+    $('btn-pause').classList.remove('paused');
+
+    const lt = $('live-topic');
+    if (curTopic) {
+      lt.textContent = curTopic;
+      lt.classList.remove('hidden');
+    } else {
+      lt.classList.add('hidden');
+    }
+
+    $('live-view').classList.remove('hidden');
+    showSlide(0);
+  }
+
+  function exitPresentation() {
+    inLive = false;
+    paused = false;
+    $('live-view').classList.add('hidden');
+    if (document.fullscreenElement) {
+      document.exitFullscreen().catch(() => {});
+    }
+  }
+
+  function togglePause() {
+    if (!inLive || slideIdx >= deck.length) return;
+    paused = !paused;
+    $('btn-pause').textContent = paused ? '▶' : '❚❚';
+    $('btn-pause').classList.toggle('paused', paused);
+    renderTimer();
+  }
+
+  function toggleFullscreen() {
+    const el = $('live-view');
+    if (!document.fullscreenElement) {
+      if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
+    } else {
+      document.exitFullscreen().catch(() => {});
+    }
+  }
+
+  /* ── Events ── */
+  document.querySelectorAll('[data-tmode]').forEach(b => {
+    b.onclick = () => {
+      topicMode = b.dataset.tmode;
+      document.querySelectorAll('[data-tmode]').forEach(x => x.classList.toggle('on', x === b));
+      spinTopic();
+    };
+  });
+  $('btn-spin').onclick = spinTopic;
+
+  document.querySelectorAll('#slide-pills .opt-pill').forEach(b => {
+    b.onclick = () => {
+      slideCount = +b.dataset.n;
+      document.querySelectorAll('#slide-pills .opt-pill').forEach(x => x.classList.toggle('on', x === b));
+    };
+  });
+  document.querySelectorAll('#time-pills .opt-pill').forEach(b => {
+    b.onclick = () => {
+      secPerSlide = +b.dataset.sec;
+      document.querySelectorAll('#time-pills .opt-pill').forEach(x => x.classList.toggle('on', x === b));
+    };
+  });
+
+  $('btn-start').onclick = startPresentation;
+  $('btn-exit').onclick = exitPresentation;
+  $('btn-back-setup').onclick = exitPresentation;
+  $('btn-pause').onclick = togglePause;
+  $('btn-fs').onclick = toggleFullscreen;
+  $('btn-prev').onclick = () => { if (inLive && slideIdx > 0) showSlide(slideIdx - 1); };
+  $('btn-next').onclick = () => { if (inLive && slideIdx < deck.length) showSlide(slideIdx + 1); };
+  $('btn-next-speaker').onclick = () => {
+    if (topicMode !== 'off') spinTopic();
+    startPresentation();
+  };
+
+  // Tap/click main slide area to advance cleanly in Manual mode (or anywhere outside controls)
+  $('slide-canvas').addEventListener('click', e => {
+    if (!inLive || slideIdx >= deck.length) return;
+    if (e.target.closest('button')) return;
+    if (secPerSlide === 0) showSlide(slideIdx + 1);
+  });
+
+  document.addEventListener('keydown', e => {
+    if (!inLive) return;
+    if (e.key === 'Escape') { exitPresentation(); }
+    else if (e.key === ' ' || e.code === 'Space') { e.preventDefault(); togglePause(); }
+    else if (e.key === 'ArrowRight') { if (slideIdx < deck.length) showSlide(slideIdx + 1); }
+    else if (e.key === 'ArrowLeft')  { if (slideIdx > 0) showSlide(slideIdx - 1); }
+    else if (e.key === 'f' || e.key === 'F') { toggleFullscreen(); }
+  });
+
+  /* ── Animation / Timer Loop ── */
+  function tick(now) {
+    requestAnimationFrame(tick);
+    const dtMs = lastTick === null ? 0 : Math.max(0, Math.min(now - lastTick, 200));
+    lastTick = now;
+    if (!inLive || paused || secPerSlide <= 0 || slideIdx >= deck.length) return;
+    slideLeftMs -= dtMs;
+    if (slideLeftMs <= 0) {
+      showSlide(slideIdx + 1);
+    } else {
+      renderTimer();
+    }
+  }
+
+  /* ── Boot ── */
+  spinTopic();
+  fetch('photos.json')
+    .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(data => {
+      allPhotos = data.photos || [];
+      updatePoolInfo();
+      $('btn-start').disabled = allPhotos.length === 0;
+    })
+    .catch(err => {
+      $('pool-info').textContent = 'Could not load photos.json (' + err.message + ')';
+    });
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
