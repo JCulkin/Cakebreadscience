@@ -122,12 +122,34 @@ button { font-family: inherit; color: inherit; }
   font: 900 clamp(28px, 4.6vw, 44px)/1.1 'Barlow Condensed', sans-serif;
   color: var(--ink);
   letter-spacing: 0.3px;
+  cursor: text;
+  padding: 4px 12px;
+  border-radius: 10px;
+  border: 2px solid transparent;
+  transition: background 0.12s, border-color 0.12s;
+}
+.topic-text:not(.muted):hover {
+  background: var(--bg);
+  border-color: var(--line);
 }
 .topic-text.muted {
   font-family: 'Barlow', sans-serif;
   font-size: clamp(18px, 2.5vw, 22px);
   font-weight: 700;
   color: var(--muted);
+  cursor: default;
+}
+.topic-input {
+  width: 100%;
+  font: 900 clamp(28px, 4.6vw, 44px)/1.1 'Barlow Condensed', sans-serif;
+  color: var(--ink);
+  letter-spacing: 0.3px;
+  text-align: center;
+  background: #fff;
+  border: 2.5px solid var(--acc);
+  border-radius: 10px;
+  padding: 4px 12px;
+  outline: none;
 }
 .topic-btns {
   display: flex;
@@ -449,6 +471,44 @@ button { font-family: inherit; color: inherit; }
   font-variant-numeric: tabular-nums;
 }
 
+/* TED-style Title Slide Opener */
+.title-slide {
+  position: relative;
+  z-index: 4;
+  text-align: center;
+  background: #fff;
+  border: 4px solid var(--ink);
+  border-radius: 26px;
+  padding: clamp(32px, 5vh, 62px) clamp(24px, 5vw, 60px);
+  max-width: 980px;
+  width: 100%;
+  box-shadow: 10px 10px 0 var(--ink);
+  animation: slideIn 0.28s ease-out;
+  cursor: pointer;
+}
+.title-kicker {
+  display: inline-block;
+  padding: 6px 18px;
+  border-radius: 999px;
+  background: var(--acc);
+  color: #fff;
+  font: 900 18px/1 'Barlow Condensed', sans-serif;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.title-big {
+  margin: 0 0 22px;
+  font: 900 clamp(46px, 7.6vw, 96px)/1.02 'Barlow Condensed', sans-serif;
+  color: var(--ink);
+  letter-spacing: 0.4px;
+  word-wrap: break-word;
+}
+.title-cue {
+  font: 700 clamp(14px, 1.8vw, 18px)/1.3 'Barlow', sans-serif;
+  color: var(--muted);
+}
+
 /* Wrap-up Finale */
 .wrapup-screen {
   position: relative;
@@ -531,7 +591,8 @@ button { font-family: inherit; color: inherit; }
     <h1 class="hero-title">Presentation Roulette</h1>
 
     <div class="topic-card">
-      <div class="topic-text" id="topic-text">Loading…</div>
+      <div class="topic-text" id="topic-text" title="Click to type your own topic">Loading…</div>
+      <input type="text" class="topic-input hidden" id="topic-input" maxlength="100" aria-label="Custom topic">
       <div class="topic-btns">
         <button type="button" class="btn-soft" id="btn-spin">↻ Spin topic</button>
         <button type="button" class="btn-soft quiet" id="btn-hide-topic">Hide topic</button>
@@ -566,6 +627,7 @@ button { font-family: inherit; color: inherit; }
         </div>
       </div>
       <div class="toggles-row">
+        <label class="chk"><input type="checkbox" id="chk-title" checked> Title slide</label>
         <label class="chk"><input type="checkbox" id="chk-sci"> Science topics</label>
         <label class="chk"><input type="checkbox" id="chk-wild" checked> Graph wildcards</label>
         <label class="chk"><input type="checkbox" id="chk-norepeat" checked> No repeats</label>
@@ -581,9 +643,9 @@ button { font-family: inherit; color: inherit; }
     <div class="live-topic" id="live-topic"></div>
     <div class="live-controls">
       <span class="live-counter" id="live-counter">1 / 12</span>
-      <button type="button" class="hud-ico" id="btn-prev" title="Previous (←)">‹</button>
+      <button type="button" class="hud-ico" id="btn-prev" title="Previous (← / PageUp)">‹</button>
       <button type="button" class="hud-ico" id="btn-pause" title="Pause / Resume (Space)">❚❚</button>
-      <button type="button" class="hud-ico" id="btn-next" title="Next (→)">›</button>
+      <button type="button" class="hud-ico" id="btn-next" title="Next (→ / PageDown / Enter)">›</button>
       <button type="button" class="hud-ico" id="btn-fs" title="Fullscreen (F)">⛶</button>
       <button type="button" class="hud-ico" id="btn-exit" title="End round (Esc)">✕</button>
     </div>
@@ -591,6 +653,11 @@ button { font-family: inherit; color: inherit; }
 
   <div class="slide-canvas" id="slide-canvas">
     <div class="bg-blur" id="bg-blur"></div>
+    <div class="title-slide hidden" id="title-slide">
+      <div class="title-kicker">Today’s Talk</div>
+      <h2 class="title-big" id="title-slide-text"></h2>
+      <div class="title-cue" id="title-slide-cue">Click or press → / PageDown to begin</div>
+    </div>
     <img class="slide-photo hidden" id="slide-img" alt="Presentation Roulette slide">
     <div class="wildcard-wrap hidden" id="slide-wild"></div>
     <div class="wrapup-screen hidden" id="wrapup-box">
@@ -969,6 +1036,7 @@ button { font-family: inherit; color: inherit; }
   let inLive = false;
   let paused = false;
   let slideLeftMs = 0;
+  let slideTotalMs = 15000;
   let lastTick = null;
 
   function loadHistory() {
@@ -1019,11 +1087,35 @@ button { font-family: inherit; color: inherit; }
     return pick;
   }
 
+  function finishTopicEdit(commit) {
+    const inp = $('topic-input');
+    if (inp.classList.contains('hidden')) return;
+    if (commit) {
+      const val = inp.value.trim();
+      if (val) curTopic = val;
+    }
+    inp.classList.add('hidden');
+    $('topic-text').textContent = curTopic;
+    $('topic-text').classList.remove('hidden');
+  }
+
+  function startTopicEdit() {
+    if (hideTopic) return;
+    const inp = $('topic-input');
+    inp.value = curTopic;
+    $('topic-text').classList.add('hidden');
+    inp.classList.remove('hidden');
+    inp.focus();
+    inp.select();
+  }
+
   function spinTopic() {
+    finishTopicEdit(false);
     if (hideTopic) {
       curTopic = '';
       $('topic-text').textContent = 'No topic on screen (decide in person)';
       $('topic-text').classList.add('muted');
+      $('topic-text').removeAttribute('title');
       $('btn-spin').classList.add('hidden');
       $('btn-hide-topic').textContent = 'Show random topic';
       return;
@@ -1031,6 +1123,7 @@ button { font-family: inherit; color: inherit; }
     curTopic = pickTopicNoRepeat($('chk-sci').checked);
     $('topic-text').textContent = curTopic;
     $('topic-text').classList.remove('muted');
+    $('topic-text').title = 'Click to type your own topic';
     $('btn-spin').classList.remove('hidden');
     $('btn-hide-topic').textContent = 'Hide topic';
   }
@@ -1182,6 +1275,9 @@ button { font-family: inherit; color: inherit; }
         items.splice(p2, 0, { kind: 'wild', wild: wPicks[1] });
       }
     }
+    if ($('chk-title').checked && curTopic) {
+      items.unshift({ kind: 'title', topic: curTopic });
+    }
     return items;
   }
 
@@ -1198,12 +1294,16 @@ button { font-family: inherit; color: inherit; }
     slideIdx = idx;
     const isWrap = idx >= deck.length;
     $('wrapup-box').classList.toggle('hidden', !isWrap);
+    $('title-slide').classList.toggle('hidden', true);
     $('slide-img').classList.toggle('hidden', true);
     $('slide-wild').classList.toggle('hidden', true);
+
+    const lt = $('live-topic');
 
     if (isWrap) {
       $('bg-blur').style.backgroundImage = 'none';
       $('live-counter').textContent = 'Done';
+      lt.classList.toggle('hidden', !curTopic);
       $('timer-track').classList.add('hidden');
       $('timer-secs').classList.add('hidden');
       $('wrapup-topic').textContent = curTopic ? `Topic: “${curTopic}”` : '';
@@ -1211,18 +1311,34 @@ button { font-family: inherit; color: inherit; }
     }
 
     const item = deck[idx];
-    $('live-counter').textContent = `${idx + 1} / ${deck.length}`;
-    if (item.kind === 'photo') {
-      const img = $('slide-img');
-      img.src = item.photo.file;
-      img.alt = item.photo.title || 'Presentation Roulette slide';
-      img.classList.remove('hidden');
-      $('bg-blur').style.backgroundImage = `url("${item.photo.file}")`;
-    } else {
+    const hasTitle = deck.length > 0 && deck[0].kind === 'title';
+    const contentTotal = hasTitle ? deck.length - 1 : deck.length;
+
+    if (item.kind === 'title') {
       $('bg-blur').style.backgroundImage = 'none';
-      const w = $('slide-wild');
-      w.innerHTML = item.wild.svg;
-      w.classList.remove('hidden');
+      $('live-counter').textContent = 'Intro';
+      lt.classList.add('hidden');
+      $('title-slide-text').textContent = item.topic;
+      $('title-slide-cue').textContent = secPerSlide > 0
+        ? 'Starting in 5 s — click or press → / PageDown to jump straight in'
+        : 'Click or press → / PageDown when ready';
+      $('title-slide').classList.remove('hidden');
+    } else {
+      const num = hasTitle ? idx : idx + 1;
+      $('live-counter').textContent = `${num} / ${contentTotal}`;
+      lt.classList.toggle('hidden', !curTopic);
+      if (item.kind === 'photo') {
+        const img = $('slide-img');
+        img.src = item.photo.file;
+        img.alt = item.photo.title || 'Presentation Roulette slide';
+        img.classList.remove('hidden');
+        $('bg-blur').style.backgroundImage = `url("${item.photo.file}")`;
+      } else {
+        $('bg-blur').style.backgroundImage = 'none';
+        const w = $('slide-wild');
+        w.innerHTML = item.wild.svg;
+        w.classList.remove('hidden');
+      }
     }
 
     preloadAhead(idx + 1);
@@ -1231,15 +1347,15 @@ button { font-family: inherit; color: inherit; }
     $('timer-track').classList.toggle('hidden', !timed);
     $('timer-secs').classList.toggle('hidden', !timed);
     if (timed) {
-      slideLeftMs = secPerSlide * 1000;
+      slideTotalMs = (item.kind === 'title' ? 5 : secPerSlide) * 1000;
+      slideLeftMs = slideTotalMs;
       renderTimer();
     }
   }
 
   function renderTimer() {
     if (secPerSlide <= 0) return;
-    const total = secPerSlide * 1000;
-    const frac = Math.max(0, Math.min(1, slideLeftMs / total));
+    const frac = Math.max(0, Math.min(1, slideLeftMs / slideTotalMs));
     const fill = $('timer-fill');
     fill.style.transform = `scaleX(${frac.toFixed(4)})`;
     fill.classList.toggle('warn', slideLeftMs <= 3500);
@@ -1248,7 +1364,11 @@ button { font-family: inherit; color: inherit; }
   }
 
   function startPresentation() {
+    finishTopicEdit(true);
     if (!allPhotos.length) return;
+    if (document.activeElement && typeof document.activeElement.blur === 'function') {
+      document.activeElement.blur();
+    }
     deck = buildDeck();
     inLive = true;
     paused = false;
@@ -1294,6 +1414,13 @@ button { font-family: inherit; color: inherit; }
   }
 
   /* Events */
+  $('topic-text').onclick = startTopicEdit;
+  $('topic-input').addEventListener('keydown', e => {
+    if (e.key === 'Enter') { e.preventDefault(); finishTopicEdit(true); }
+    else if (e.key === 'Escape') { e.preventDefault(); finishTopicEdit(false); }
+  });
+  $('topic-input').addEventListener('blur', () => finishTopicEdit(true));
+
   $('btn-spin').onclick = spinTopic;
   $('btn-hide-topic').onclick = () => { hideTopic = !hideTopic; spinTopic(); };
   $('chk-sci').onchange = () => { if (!hideTopic) spinTopic(); };
@@ -1319,7 +1446,7 @@ button { font-family: inherit; color: inherit; }
     };
   });
 
-  $('btn-start').onclick = startPresentation;
+  $('btn-start').onclick = () => { if (!inLive) startPresentation(); };
   $('btn-exit').onclick = exitPresentation;
   $('btn-back-setup').onclick = exitPresentation;
   $('btn-pause').onclick = togglePause;
@@ -1334,16 +1461,31 @@ button { font-family: inherit; color: inherit; }
   $('slide-canvas').addEventListener('click', e => {
     if (!inLive || slideIdx >= deck.length) return;
     if (e.target.closest('button')) return;
-    if (secPerSlide === 0) showSlide(slideIdx + 1);
+    const isTitle = deck[slideIdx] && deck[slideIdx].kind === 'title';
+    if (secPerSlide === 0 || isTitle) showSlide(slideIdx + 1);
   });
 
   document.addEventListener('keydown', e => {
     if (!inLive) return;
-    if (e.key === 'Escape') { exitPresentation(); }
-    else if (e.key === ' ' || e.code === 'Space') { e.preventDefault(); togglePause(); }
-    else if (e.key === 'ArrowRight') { if (slideIdx < deck.length) showSlide(slideIdx + 1); }
-    else if (e.key === 'ArrowLeft')  { if (slideIdx > 0) showSlide(slideIdx - 1); }
-    else if (e.key === 'f' || e.key === 'F') { toggleFullscreen(); }
+    if (e.key === 'Escape') { e.preventDefault(); exitPresentation(); }
+    else if (e.key === ' ' || e.code === 'Space' || e.key === 'p' || e.key === 'P') {
+      if (slideIdx < deck.length) { e.preventDefault(); togglePause(); }
+    }
+    else if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+      e.preventDefault();
+      if (slideIdx < deck.length) showSlide(slideIdx + 1);
+    }
+    else if (e.key === 'Enter') {
+      if (slideIdx < deck.length && !document.activeElement?.closest('#wrapup-box')) {
+        e.preventDefault();
+        showSlide(slideIdx + 1);
+      }
+    }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault();
+      if (slideIdx > 0) showSlide(slideIdx - 1);
+    }
+    else if (e.key === 'f' || e.key === 'F') { e.preventDefault(); toggleFullscreen(); }
   });
 
   function tick(now) {
