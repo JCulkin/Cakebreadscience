@@ -1,9 +1,9 @@
 {
   "topic": "chemistry/4c",
   "source": "Chemistry 4cd - Alkanes and alkenes.pptx",
-  "total": 9,
+  "total": 15,
   "origTotal": 15,
-  "slideRange": "1-9",
+  "slideRange": "1-15",
   "slides": [
     {
       "num": 1,
@@ -67,6 +67,48 @@
       "img": "/lessons/diff/pptx/chemistry-4c/slide-09.webp",
       "title": "Alkanes and Halogens",
       "text": "Alkanes and Halogens Alkanes react with halogens to form haloalkanes . Formed in substitution reactions . UV light is required. E.g. methane (CH 4 ) reacts with bromine (Br 2 ) to form the halokane bromomethane and hydrogen bromide (HBr). CH 4 (g) + Br 2 (l) → CH 3 Br (g) + HBr (g) 9"
+    },
+    {
+      "num": 10,
+      "origNum": 10,
+      "img": "/lessons/diff/pptx/chemistry-4c/slide-10.webp",
+      "title": "Alkenes",
+      "text": "Alkenes Another group of hydrocarbons are called the alkenes . The general formula is C n H 2n . Alkenes are unsaturated compounds: they have at least one carbon-carbon double bond (C=C) This is the functional group of the alkenes. 10 Ethene (C 2 H 4 ) is smallest alkene. Note the presence of a carbon to carbon double bond ."
+    },
+    {
+      "num": 11,
+      "origNum": 11,
+      "img": "/lessons/diff/pptx/chemistry-4c/slide-11.webp",
+      "title": "Alkenes",
+      "text": "Alkenes 11"
+    },
+    {
+      "num": 12,
+      "origNum": 12,
+      "img": "/lessons/diff/pptx/chemistry-4c/slide-12.webp",
+      "title": "12",
+      "text": "12 The structural formulae of the first 3 alkenes. ETHENE PROPENE BUT-1-ENE BUT-2-ENE"
+    },
+    {
+      "num": 13,
+      "origNum": 13,
+      "img": "/lessons/diff/pptx/chemistry-4c/slide-13.webp",
+      "title": "Alkenes and Halogens",
+      "text": "Alkenes and Halogens Halogens react with alkenes to form dihaloalkanes . Formed in addition reactions The C=C double bond is broken T wo halogens are added to adjacent carbon atoms E.g. reaction of ethene (C 2 H 4 ) with bromine ( Br 2 ) to form dibromoethane ( C 2 H 4 Br 2 ): 13"
+    },
+    {
+      "num": 14,
+      "origNum": 14,
+      "img": "/lessons/diff/pptx/chemistry-4c/slide-14.webp",
+      "title": "14",
+      "text": "14 Bromine water is an orange liquid containing diatomic bromine (Br 2 ) dissolved in water"
+    },
+    {
+      "num": 15,
+      "origNum": 15,
+      "img": "/lessons/diff/pptx/chemistry-4c/slide-15.webp",
+      "title": "Tests for Alkenes",
+      "text": "Tests for Alkenes Bromine water is used to test if a substance is an alkene or an alkane When added to an alkene , the alkene double bond is broken Two bromine atoms are added to form a dihaloalkane . This causes the bromine water to decolourise , leaving a colourless solution. There are no double bonds to break in an alkane When bromine water is added to an alkane, the solution remains orange. 15 Br 2 ADDED TO ALKENE Br 2 ADDED TO ALKANE"
     }
   ]
 }

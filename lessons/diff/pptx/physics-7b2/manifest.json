@@ -1,0 +1,485 @@
+{
+  "topic": "physics/7b2",
+  "source": "7 - Radioactivity and particles.pptx",
+  "total": 68,
+  "origTotal": 184,
+  "slideRange": "67-134",
+  "slides": [
+    {
+      "num": 1,
+      "origNum": 67,
+      "img": "/lessons/diff/pptx/physics-7b2/slide-001.webp",
+      "title": "15.5 Half-Life",
+      "text": "15.5 Half-Life"
+    },
+    {
+      "num": 2,
+      "origNum": 68,
+      "img": "/lessons/diff/pptx/physics-7b2/slide-002.webp",
+      "title": "Half-life",
+      "text": "The time it takes the number of radioactive nuclei in a sample to decrease by 50%. The time it takes the count rate measured from a radioactive sample to decrease by 50%. You should learn both definitions! Half-life"
+    },
+    {
+      "num": 3,
+      "origNum": 69,
+      "img": "/lessons/diff/pptx/physics-7b2/slide-003.webp",
+      "title": "Half-life",
+      "text": "Half-life Iodine-131 undergoes beta decay to become stable xenon-131. The half-life of Iodine-131 is approximately 8.04 days"
+    },
+    {
+      "num": 4,
+      "origNum": 70,
+      "img": "/lessons/diff/pptx/physics-7b2/slide-004.webp",
+      "title": "The time it takes the number of radioactive nuclei in a sample to decrease by 50%.",
+      "text": "The time it takes the number of radioactive nuclei in a sample to decrease by 50%. The time it takes the count rate measured from a radioactive sample to decrease by 50%."
+    },
+    {
+      "num": 5,
+      "origNum": 71,
+      "img": "/lessons/diff/pptx/physics-7b2/slide-005.webp",
+      "title": "Half-life practice",
+      "text": "Half-life practice The half-life of francium-223 is 22 minutes. A sample contains 10 million unstable nuclei. How many are left after 44 minutes? After 22 minutes (1 half-life) there are 5 million unstable nuclei left. After 44 minutes (2 half-lives) there are 2.5 million left. Time Unstable nuclei 0 10 000 000 22 min 5 000 000 44 min 2 500 000 + 22 + 22 halve halve"
+    },
+    {
+      "num": 6,
+      "origNum": 72,
+      "img": "/lessons/diff/pptx/physics-7b2/slide-006.webp",
+      "title": "Half-life practice",
+      "text": "Half-life practice The half-life of radium-226 is 1600 years. A sample originally contains 240 000 unstable nuclei. How many are left after 6400 years? 1600 years = 1 half-life = 120 000 unstable nuclei left 3200 years = another half-life = 60 000 unstable nuclei left 4800 years = another half-life = 30 000 unstable nuclei left 6400 years = another half-life = 15 000 unstable nuclei left Time Unstable nuclei 0 240 000 1600 y 120 000 + 1600 halve 3200 y 60 000 + 1600 halve 4800 y 30 000 + 1600 halve 6400 y 15 000 + 1600 halve"
+    },
+    {
+      "num": 7,
+      "origNum": 73,
+      "img": "/lessons/diff/pptx/physics-7b2/slide-007.webp",
+      "title": "Half-life",
+      "text": "At the start, all 80 nuclei in this sample are unstable. After 1 half-life, half of them have decayed, so there are 40 unstable nuclei left. After another half-life, half of the remaining unstable nuclei have decayed, leaving 20. After 3 half-lives, there are only 10 unstable nuclei left. After 4 half-lives there are only 5 unstable nuclei left. Half-life simulation"
+    },
+    {
+      "num": 8,
+      "origNum": 74,
+      "img": "/lessons/diff/pptx/physics-7b2/slide-008.webp",
+      "title": "Half-life",
+      "text": "We can see how the number of unstable nuclei left changes by plotting a graph. one half-life one half-life one half-life one half-life Half-life simulation"
+    },
+    {
+      "num": 9,
+      "origNum": 75,
+      "img": "/lessons/diff/pptx/physics-7b2/slide-009.webp",
+      "title": "Half-life",
+      "text": "As the number of unstable nuclei gets smaller, the activity of the source also gets less. The activity of a source changes in the same way as the number of stable nuclei left. Half-life"
+    },
+    {
+      "num": 10,
+      "origNum": 76,
+      "img": "/lessons/diff/pptx/physics-7b2/slide-010.webp",
+      "title": "You can find the half-life from graphs",
+      "text": "You can find the half-life from graphs"
+    },
+    {
+      "num": 11,
+      "origNum": 77,
+      "img": "/lessons/diff/pptx/physics-7b2/slide-011.webp",
+      "title": "Sheet 1 - Half-life question pack",
+      "text": "Sheet 1 - Half-life question pack"
+    },
+    {
+      "num": 12,
+      "origNum": 78,
+      "img": "/lessons/diff/pptx/physics-7b2/slide-012.webp",
+      "title": "Sheet 1 - Half-life question pack",
+      "text": "Sheet 1 - Half-life question pack"
+    },
+    {
+      "num": 13,
+      "origNum": 79,
+      "img": "/lessons/diff/pptx/physics-7b2/slide-013.webp",
+      "title": "Sheet 2 – Easier",
+      "text": "Sheet 2 – Easier"
+    },
+    {
+      "num": 14,
+      "origNum": 80,
+      "img": "/lessons/diff/pptx/physics-7b2/slide-014.webp",
+      "title": "Sheet 2 – Easier",
+      "text": "Sheet 2 – Easier"
+    },
+    {
+      "num": 15,
+      "origNum": 81,
+      "img": "/lessons/diff/pptx/physics-7b2/slide-015.webp",
+      "title": "Sheet 3 - medium",
+      "text": "Sheet 3 - medium - 2,500"
+    },
+    {
+      "num": 16,
+      "origNum": 82,
+      "img": "/lessons/diff/pptx/physics-7b2/slide-016.webp",
+      "title": "Sheet 3 - medium",
+      "text": "Sheet 3 - medium"
+    },
+    {
+      "num": 17,
+      "origNum": 83,
+      "img": "/lessons/diff/pptx/physics-7b2/slide-017.webp",
+      "title": "Sheet 3 - harder",
+      "text": "Sheet 3 - harder"
+    },
+    {
+      "num": 18,
+      "origNum": 84,
+      "img": "/lessons/diff/pptx/physics-7b2/slide-018.webp",
+      "title": "Sheet 3 - harder",
+      "text": "Sheet 3 - harder"
+    },
+    {
+      "num": 19,
+      "origNum": 85,
+      "img": "/lessons/diff/pptx/physics-7b2/slide-019.webp",
+      "title": "Carbon dating",
+      "text": "Carbon dating Certain amount of carbon-14 isotope in air and all living things Once dead, unstable carbon-14 decays How much carbon-14 in a thing that once lived determines its age"
+    },
+    {
+      "num": 20,
+      "origNum": 86,
+      "img": "/lessons/diff/pptx/physics-7b2/slide-020.webp",
+      "title": "PPTX Slide 86",
+      "text": ""
+    },
+    {
+      "num": 21,
+      "origNum": 87,
+      "img": "/lessons/diff/pptx/physics-7b2/slide-021.webp",
+      "title": "Half-life dice practical",
+      "text": "Half-life dice practical The dice represent radioactive atoms Each dice roll represents a unit of time, e.g. a year In this time some of the atoms will decay. The shorter the half-life, the more atoms decay. Steps Roll all 50 dice Remove any dice with black facing up (DECAYED) Record data and repeat until all dice have decayed = Example data and graph"
+    },
+    {
+      "num": 22,
+      "origNum": 88,
+      "img": "/lessons/diff/pptx/physics-7b2/slide-022.webp",
+      "title": "PPTX Slide 88",
+      "text": ""
+    },
+    {
+      "num": 23,
+      "origNum": 89,
+      "img": "/lessons/diff/pptx/physics-7b2/slide-023.webp",
+      "title": "Half-life dice practical",
+      "text": "Half-life dice practical = Example data and graph Answer the questions. Hint for Q.2: use your graph to calculate the half-life in three different places and take an average. simulation"
+    },
+    {
+      "num": 24,
+      "origNum": 90,
+      "img": "/lessons/diff/pptx/physics-7b2/slide-024.webp",
+      "title": "11B November 2022 Results",
+      "text": "11B November 2022 Results"
+    },
+    {
+      "num": 25,
+      "origNum": 91,
+      "img": "/lessons/diff/pptx/physics-7b2/slide-025.webp",
+      "title": "PPTX Slide 91",
+      "text": ""
+    },
+    {
+      "num": 26,
+      "origNum": 92,
+      "img": "/lessons/diff/pptx/physics-7b2/slide-026.webp",
+      "title": "PPTX Slide 92",
+      "text": ""
+    },
+    {
+      "num": 27,
+      "origNum": 93,
+      "img": "/lessons/diff/pptx/physics-7b2/slide-027.webp",
+      "title": "PPTX Slide 93",
+      "text": ""
+    },
+    {
+      "num": 28,
+      "origNum": 94,
+      "img": "/lessons/diff/pptx/physics-7b2/slide-028.webp",
+      "title": "PPTX Slide 94",
+      "text": ""
+    },
+    {
+      "num": 29,
+      "origNum": 95,
+      "img": "/lessons/diff/pptx/physics-7b2/slide-029.webp",
+      "title": "PPTX Slide 95",
+      "text": ""
+    },
+    {
+      "num": 30,
+      "origNum": 96,
+      "img": "/lessons/diff/pptx/physics-7b2/slide-030.webp",
+      "title": "15.6 Radiation uses",
+      "text": "15.6 Radiation uses"
+    },
+    {
+      "num": 31,
+      "origNum": 97,
+      "img": "/lessons/diff/pptx/physics-7b2/slide-031.webp",
+      "title": "Contamination vs irradiation",
+      "text": "Contamination vs irradiation Irradiated food has been exposed to radiation, but isn’t radioactive itself at all Contaminated food actually contains radioactive atoms Contamination is worse as a person will continue to be exposed to radiation Common misconception : radioactive atoms doesn’t just spread and cause surrounding matter to become radioactive!"
+    },
+    {
+      "num": 32,
+      "origNum": 98,
+      "img": "/lessons/diff/pptx/physics-7b2/slide-032.webp",
+      "title": "Contamination is BAD",
+      "text": "Contamination is BAD"
+    },
+    {
+      "num": 33,
+      "origNum": 99,
+      "img": "/lessons/diff/pptx/physics-7b2/slide-033.webp",
+      "title": "Reminders – alpha, beta and gamma",
+      "text": "Reminders – alpha, beta and gamma Which is most ionising? Which can only be stopped by concrete? Which penetrates paper but not metal?"
+    },
+    {
+      "num": 34,
+      "origNum": 100,
+      "img": "/lessons/diff/pptx/physics-7b2/slide-034.webp",
+      "title": "Radioactivity uses – sterilisation",
+      "text": "Gamma -source used to irradiate and so sterilise food and surgical equipment Radiation destroys bacteria and microorganisms (by ionising) Radioactivity uses – sterilisation"
+    },
+    {
+      "num": 35,
+      "origNum": 101,
+      "img": "/lessons/diff/pptx/physics-7b2/slide-035.webp",
+      "title": "PPTX Slide 101",
+      "text": ""
+    },
+    {
+      "num": 36,
+      "origNum": 102,
+      "img": "/lessons/diff/pptx/physics-7b2/slide-036.webp",
+      "title": "Radioactivity uses – measuring/gauging thickness",
+      "text": "Radioactivity uses – measuring/gauging thickness To measure thickness of thin metal … radioactive beta -source and detector placed on either side Material blocks/absorbs amount dependent on thickness."
+    },
+    {
+      "num": 37,
+      "origNum": 103,
+      "img": "/lessons/diff/pptx/physics-7b2/slide-037.webp",
+      "title": "PPTX Slide 103",
+      "text": ""
+    },
+    {
+      "num": 38,
+      "origNum": 104,
+      "img": "/lessons/diff/pptx/physics-7b2/slide-038.webp",
+      "title": "Radioactivity uses – measuring/gauging thickness",
+      "text": "Radioactivity uses – measuring/gauging thickness Example in your book… Gamma rays used to detect amount of material stored in a big unit Amount of gamma detected depends on amount of coal that absorbed it"
+    },
+    {
+      "num": 39,
+      "origNum": 105,
+      "img": "/lessons/diff/pptx/physics-7b2/slide-039.webp",
+      "title": "Radioactivity uses – smoke alarms",
+      "text": "Radioactivity uses – smoke alarms Alpha -source ionises air in circuit gap, causing current Smoke stops this, breaks circuit Alarm sounds if circuit broken"
+    },
+    {
+      "num": 40,
+      "origNum": 106,
+      "img": "/lessons/diff/pptx/physics-7b2/slide-040.webp",
+      "title": "11",
+      "text": "11 Last Qs from SLG Pressure difference Displacement can question test"
+    },
+    {
+      "num": 41,
+      "origNum": 107,
+      "img": "/lessons/diff/pptx/physics-7b2/slide-041.webp",
+      "title": "Radioactivity uses – tracers",
+      "text": "Radioactivity uses – tracers Contaminated water pumped into pipes Detectors used to find leaks – higher levels of radiation Same idea used in medicine for the body"
+    },
+    {
+      "num": 42,
+      "origNum": 108,
+      "img": "/lessons/diff/pptx/physics-7b2/slide-042.webp",
+      "title": "Contamination vs irradiation - practice (6.32)",
+      "text": "Contamination vs irradiation - practice (6.32)"
+    },
+    {
+      "num": 43,
+      "origNum": 109,
+      "img": "/lessons/diff/pptx/physics-7b2/slide-043.webp",
+      "title": "PPTX Slide 109",
+      "text": ""
+    },
+    {
+      "num": 44,
+      "origNum": 110,
+      "img": "/lessons/diff/pptx/physics-7b2/slide-044.webp",
+      "title": "PPTX Slide 110",
+      "text": ""
+    },
+    {
+      "num": 45,
+      "origNum": 111,
+      "img": "/lessons/diff/pptx/physics-7b2/slide-045.webp",
+      "title": "PPTX Slide 111",
+      "text": ""
+    },
+    {
+      "num": 46,
+      "origNum": 112,
+      "img": "/lessons/diff/pptx/physics-7b2/slide-046.webp",
+      "title": "PPTX Slide 112",
+      "text": ""
+    },
+    {
+      "num": 47,
+      "origNum": 113,
+      "img": "/lessons/diff/pptx/physics-7b2/slide-047.webp",
+      "title": "PPTX Slide 113",
+      "text": ""
+    },
+    {
+      "num": 48,
+      "origNum": 114,
+      "img": "/lessons/diff/pptx/physics-7b2/slide-048.webp",
+      "title": "Precautions",
+      "text": "Precautions Shielding - led Limit dose, esp. doctors and people working with radiation Once radiation badge turns black (like photographic plate), dosage limit reached. Other protective equipment, e.g. tongs"
+    },
+    {
+      "num": 49,
+      "origNum": 115,
+      "img": "/lessons/diff/pptx/physics-7b2/slide-049.webp",
+      "title": "PPTX Slide 115",
+      "text": ""
+    },
+    {
+      "num": 50,
+      "origNum": 116,
+      "img": "/lessons/diff/pptx/physics-7b2/slide-050.webp",
+      "title": "11B",
+      "text": "11B"
+    },
+    {
+      "num": 51,
+      "origNum": 117,
+      "img": "/lessons/diff/pptx/physics-7b2/slide-051.webp",
+      "title": "Penetration, ionisation and the body",
+      "text": "Penetration, ionisation and the body The danger of radioactive materials depends on what they emit and where they are: External sources Alpha all stopped by skin - not so dangerous Gamma penetrates through skin to internal organs – very dangerous Internal sources (e.g. swallowed) All alpha emissions absorbed by internal organs so very very dangerous Gamma less dangerous as will leave body"
+    },
+    {
+      "num": 52,
+      "origNum": 118,
+      "img": "/lessons/diff/pptx/physics-7b2/slide-052.webp",
+      "title": "Dangers - burns and mutation",
+      "text": "Dangers - burns and mutation Low doses – damage to skin and burns High doses – damage to DNA in cells, possibly leading to mutations and/or cancerous tumours"
+    },
+    {
+      "num": 53,
+      "origNum": 119,
+      "img": "/lessons/diff/pptx/physics-7b2/slide-053.webp",
+      "title": "Carbon dating",
+      "text": "Carbon dating Certain amount of carbon-14 isotope in air and all living things Once dead, unstable carbon-14 decays How much carbon-14 in a thing that once lived determines its age"
+    },
+    {
+      "num": 54,
+      "origNum": 120,
+      "img": "/lessons/diff/pptx/physics-7b2/slide-054.webp",
+      "title": "PPTX Slide 120",
+      "text": ""
+    },
+    {
+      "num": 55,
+      "origNum": 121,
+      "img": "/lessons/diff/pptx/physics-7b2/slide-055.webp",
+      "title": "15.7 Nuclear radiation in medicine",
+      "text": "15.7 Nuclear radiation in medicine"
+    },
+    {
+      "num": 56,
+      "origNum": 122,
+      "img": "/lessons/diff/pptx/physics-7b2/slide-056.webp",
+      "title": "Tumours",
+      "text": "Tumours Tumours are lumps of our cells multiplying out of control We detect and destroy them using radioactivity"
+    },
+    {
+      "num": 57,
+      "origNum": 123,
+      "img": "/lessons/diff/pptx/physics-7b2/slide-057.webp",
+      "title": "Detection – medical tracers",
+      "text": "Detection – medical tracers Radioactive tracer material injected, swallowed or inhaled Usually gamma sources Equipment (PET scanner) detects radiation to find where in the blood/body the radioactive material goes."
+    },
+    {
+      "num": 58,
+      "origNum": 124,
+      "img": "/lessons/diff/pptx/physics-7b2/slide-058.webp",
+      "title": "Detection – medical tracers",
+      "text": "Gamma source used as is most penetrating – limits absorption Material with a short half-life used as radioactive material quickly decays, limiting time body is exposed to radioactivity As it decays quickly it must be produced nearby and used quickly, before it decays Detection – medical tracers"
+    },
+    {
+      "num": 59,
+      "origNum": 125,
+      "img": "/lessons/diff/pptx/physics-7b2/slide-059.webp",
+      "title": "PPTX Slide 125",
+      "text": ""
+    },
+    {
+      "num": 60,
+      "origNum": 126,
+      "img": "/lessons/diff/pptx/physics-7b2/slide-060.webp",
+      "title": "PPTX Slide 126",
+      "text": ""
+    },
+    {
+      "num": 61,
+      "origNum": 127,
+      "img": "/lessons/diff/pptx/physics-7b2/slide-061.webp",
+      "title": "Gamma camera",
+      "text": "Gamma camera Same idea as X-ray machine: Gamma rays are fired from one side of object… And are detected on the other side to form images. Compared to X-ray machines: Pros : more sensitive and easier machines to move around Con : expensive"
+    },
+    {
+      "num": 62,
+      "origNum": 128,
+      "img": "/lessons/diff/pptx/physics-7b2/slide-062.webp",
+      "title": "PET scanners",
+      "text": "PET scanners Beta-plus source is injected Beta-plus source decays, emitting positrons that collide with nearby free electrons Electron and positron destroy each other, producing a gamma photon. PET : positron emission tomography"
+    },
+    {
+      "num": 63,
+      "origNum": 129,
+      "img": "/lessons/diff/pptx/physics-7b2/slide-063.webp",
+      "title": "Treating cancerous tumours",
+      "text": "Intense beams of gamma rays fired on tumours Beams fired from different directions to limit damage to nearby healthy cells Treating cancerous tumours Radiotherapy - using radiation Chemotherapy - using drugs BEYOND GCSE"
+    },
+    {
+      "num": 64,
+      "origNum": 130,
+      "img": "/lessons/diff/pptx/physics-7b2/slide-064.webp",
+      "title": "Treatment– internal vs. external",
+      "text": "Tumours can be treated in one of two ways Source is external , e.g. a machine or source emits radiation at tumour Source is internal , placed on or near tumour Treatment– internal vs. external"
+    },
+    {
+      "num": 65,
+      "origNum": 131,
+      "img": "/lessons/diff/pptx/physics-7b2/slide-065.webp",
+      "title": "PPTX Slide 131",
+      "text": ""
+    },
+    {
+      "num": 66,
+      "origNum": 132,
+      "img": "/lessons/diff/pptx/physics-7b2/slide-066.webp",
+      "title": "1",
+      "text": "1 2 3 4 5 6 7"
+    },
+    {
+      "num": 67,
+      "origNum": 133,
+      "img": "/lessons/diff/pptx/physics-7b2/slide-067.webp",
+      "title": "PPTX Slide 133",
+      "text": ""
+    },
+    {
+      "num": 68,
+      "origNum": 134,
+      "img": "/lessons/diff/pptx/physics-7b2/slide-068.webp",
+      "title": "PPTX Slide 134",
+      "text": ""
+    }
+  ]
+}

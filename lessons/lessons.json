@@ -259,24 +259,13 @@
             },
             {
               "code": "4b",
-              "title": "Feeding relationships",
-              "spec": "4.6–4.9",
+              "title": "Feeding relationships & the carbon cycle",
+              "spec": "4.6–4.10",
               "reviewRound": 1,
               "status": "draft",
               "studentStatus": "draft",
               "split": true,
-              "draftUpdated": "2026-12-20",
-              "versions": []
-            },
-            {
-              "code": "4c",
-              "title": "Cycles within ecosystems",
-              "spec": "4.10",
-              "reviewRound": 1,
-              "status": "draft",
-              "studentStatus": "draft",
-              "split": true,
-              "draftUpdated": "2026-12-20",
+              "draftUpdated": "2026-12-21",
               "versions": []
             },
             {
@@ -561,29 +550,18 @@
               "status": "draft",
               "studentStatus": "draft",
               "split": true,
-              "draftUpdated": "2026-12-20",
+              "draftUpdated": "2026-12-21",
               "versions": []
             },
             {
               "code": "4c",
-              "title": "Alkanes",
-              "spec": "4.19–4.22",
+              "title": "Alkanes & alkenes",
+              "spec": "4.19–4.28",
               "reviewRound": 1,
               "status": "draft",
               "studentStatus": "draft",
               "split": true,
-              "draftUpdated": "2026-12-20",
-              "versions": []
-            },
-            {
-              "code": "4d",
-              "title": "Alkenes",
-              "spec": "4.23–4.28",
-              "reviewRound": 1,
-              "status": "draft",
-              "studentStatus": "draft",
-              "split": true,
-              "draftUpdated": "2026-12-20",
+              "draftUpdated": "2026-12-21",
               "versions": []
             },
             {
@@ -827,9 +805,20 @@
           "name": "Radioactivity and particles",
           "topics": [
             {
-              "code": "7b",
-              "title": "Radioactivity",
-              "spec": "7.2–7.16",
+              "code": "7b1",
+              "title": "Atoms, radiation & nuclear decay",
+              "spec": "7.2–7.10",
+              "reviewRound": 1,
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-21",
+              "versions": []
+            },
+            {
+              "code": "7b2",
+              "title": "Half-life, uses & hazards",
+              "spec": "7.11–7.16",
               "reviewRound": 1,
               "status": "draft",
               "studentStatus": "draft",

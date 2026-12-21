@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Physics 7b2 · Half-life, uses &amp; hazards · Class Slides · Cakebread Science</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/lessons/assets/lesson.css">
+<link rel="stylesheet" href="/lessons/tags.css">
+<link rel="stylesheet" href="/lessons/assets/exam-bank.css">
+<style>
+.ps .hl-lab{display:flex;gap:38px;align-items:center;justify-content:center;flex:1;min-height:0}
+.ps .hl-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;padding:18px;background:#fff;border:3px solid #cbd5e1;border-radius:18px;box-shadow:0 6px 18px rgba(0,0,0,.06)}
+.ps .hl-dot{width:38px;height:38px;border-radius:50%;background:#15803d;transition:background .35s,transform .35s}
+.ps .hl-dot.dec{background:#cbd5e1;transform:scale(.76)}
+.ps .hl-btn{font:900 30px/1 'Barlow',Arial,sans-serif;padding:14px 26px;border-radius:12px;border:3px solid #1565c0;background:#1565c0;color:#fff;cursor:pointer}
+.ps .hl-btn.sec{background:#fff;color:#334155;border-color:#94a3b8}
+</style>
+</head>
+<body class="subj-physics" data-status="draft" data-updated="2026-12-21" data-topic="physics/7b2" data-deck-ui="v2">
+<div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
+<header class="lhead">
+  <div class="kick">IGCSE Physics · 7 Radioactivity and particles · Class Slides</div>
+  <h1>7b2 <span>Half-life, uses &amp; hazards</span></h1>
+  <div class="navrow"><a href="/lessons/">← All lessons</a><a href="index.html">📖 Revision Notes</a></div>
+</header>
+<div class="stripes"><i style="height:3px;background:var(--acc)"></i><i style="height:8px;background:var(--paper)"></i><i style="height:2px;background:#111"></i></div>
+
+<main class="launcher-wrap">
+  <div class="launcher">
+    <h2>Class Slides</h2>
+    <p>Activity in becquerels (Bq), half-life definition and decay curves, halving calculations with background subtraction, industrial and medical uses (smoke alarms, thickness gauges, sterilisation, tracers, radiotherapy), irradiation vs contamination, hazards, and safe disposal (Edexcel IGCSE specification 7.11–7.16). Click <b>Start presentation</b> below, or press <b>F</b> once presenting for full screen.</p>
+    <div class="l-acts">
+      <button type="button" class="l-btn main" id="launchPresent">▶ Start presentation</button>
+      <button type="button" class="l-btn" id="launchOverview">▦ All slides</button>
+      <a class="l-btn" href="index.html">📖 Open Revision Notes</a>
+    </div>
+    <div class="l-meta">Shortcuts while presenting: <b>→ / Space / Click</b> next reveal · <b>Shift+→</b> next slide (all revealed) · <b>G</b> slide overview · <b>B</b> blank screen · <b>F</b> full screen · <b>Esc</b> exit.</div>
+  </div>
+</main>
+
+<div id="qsrc">
+<div class="q" data-type="mc" data-a="1" data-why="Half-life is the average time taken for half of the undecayed nuclei (or activity) to halve — it never reaches zero in two half-lives!"><p>What is the correct definition of <b>half-life</b>?</p><ol><li>Half the time taken for a sample to completely disappear</li><li>The average time for the activity or number of undecayed nuclei to halve</li><li>The time taken for one atom to decay</li><li>Half the mass number of a radioactive isotope</li></ol></div>
+<div class="q" data-type="mc" data-a="2" data-da="1" data-why="18 hours ÷ 6 hours = 3 half-lives: 800 → 400 → 200 → 100 Bq."><p>A source has initial activity <b>800 Bq</b> and a half-life of <b>6 hours</b>. What is its activity after <b>18 hours</b>?</p><ol><li>400 Bq</li><li>200 Bq</li><li>100 Bq</li><li>0 Bq</li></ol></div>
+<div class="q" data-type="mc" data-a="1" data-why="Beta is partially absorbed by thin foil/paper so count rate varies smoothly with thickness — alpha is stopped completely and gamma passes straight through."><p>Why is a <b>beta (β⁻)</b> emitter used in an automatic paper or aluminium foil thickness gauge?</p><ol><li>Beta is stopped completely by thin paper</li><li>Beta is partially absorbed so count rate changes sensitively with thickness</li><li>Beta is completely unaffected by foil thickness</li><li>Beta turns paper radioactive</li></ol></div>
+<div class="q" data-type="mc" data-a="0" data-why="Gamma escapes the body to reach an external camera with low ionisation, and a short half-life (e.g. 6 h) minimises long-term patient dose."><p>Which combination is safest for an injected <b>medical tracer</b> detected by an external gamma camera?</p><ol><li>Gamma emitter · short half-life (~6 hours)</li><li>Alpha emitter · short half-life (~6 hours)</li><li>Gamma emitter · very long half-life (50 years)</li><li>Alpha emitter · very long half-life (50 years)</li></ol></div>
+<div class="q" data-type="mc" data-a="3" data-why="Irradiation exposes an object to external radiation and does NOT make it radioactive; contamination puts radioactive atoms ON or INSIDE the object."><p>What is the key difference between <b>irradiation</b> and <b>contamination</b>?</p><ol><li>Irradiation makes objects permanently radioactive</li><li>Contamination only happens with gamma rays</li><li>They mean the exact same thing</li><li>Irradiation exposes an object externally without making it radioactive; contamination places radioactive atoms onto or inside it</li></ol></div>
+</div>
+
+<div id="deck-src">
+  <!-- S1: TITLE -->
+  <section class="ps tslide" style="background:#0a0b0e" data-nomatch>
+    <img class="tbg" src="img/p7b2-hero.webp" alt="Glowing amber hourglass beside emerald radioactive mineral specimen on dark basalt" style="object-position:center;object-fit:cover">
+    <div class="tbox" style="left:56px;right:auto;max-width:620px">
+      <div class="tkick">IGCSE Physics · Topic 7b2</div>
+      <h1 style="font-size:86px">Half-Life,<br><span class="em">Uses &amp; Hazards</span></h1>
+    </div>
+  </section>
+
+  <!-- S2: ACTIVITY & BECQUERELS (DA) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2><span class="em">Activity</span> &amp; becquerels (Bq)</h2>
+    <div class="pt-stack" style="flex:1;justify-content:center;gap:24px">
+      <div class="pt-item" style="--pc:#1565c0">
+        <div class="pt-b"><b>Activity</b> = the number of unstable nuclei decaying <b>every second</b>.</div>
+      </div>
+      <div class="pt-item" style="--pc:#15803d" data-s="1">
+        <div class="pt-b">Measured in <b>becquerels (Bq)</b>: &nbsp;<b>1 Bq = 1 decay per second</b>!</div>
+      </div>
+      <div class="pt-item" style="--pc:#dc2626" data-s="2">
+        <div class="pt-b">As unstable nuclei decay into stable ones, fewer remain — so <b>activity decreases over time</b>.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S3: WHAT IS HALF-LIFE? -->
+  <section class="ps" data-nomatch>
+    <h2>What is <span class="em">half-life</span>?</h2>
+    <div class="pt-stack" style="flex:1;justify-content:center;gap:22px">
+      <div class="pt-item" style="--pc:#1565c0">
+        <div class="pt-b"><b>Definition:</b> the average time taken for the number of <b>undecayed nuclei</b> (or <b>activity / count rate</b>) to <b>halve</b>.</div>
+      </div>
+      <div class="pt-item" style="--pc:#d97706" data-s="1">
+        <div class="pt-b">Every isotope has its own fixed half-life — from <b>milliseconds</b> (polonium-212) to <b>4.5 billion years</b> (uranium-238)!</div>
+      </div>
+      <div class="trap-box" data-s="2"><div><b>⚠ EXAMINER TRAP:</b> Half-life is NOT “half the time to reach zero” — after 2 half-lives, <b>25% (¼)</b> still remains!</div></div>
+    </div>
+  </section>
+
+  <!-- S4: HALVING STEP BY STEP -->
+  <section class="ps" data-nomatch>
+    <h2>Halving <span class="em">step by step</span></h2>
+    <div style="flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:18px">
+      <svg viewBox="0 0 1440 310" style="width:100%;height:auto;display:block" role="img" aria-label="Sample dropping from 80 to 40 to 20 to 10 to 5 nuclei across four half-lives" font-family="Barlow,Arial,sans-serif">
+        <defs><marker id="hlA" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1565c0"/></marker></defs>
+        <rect x="30" y="34" width="200" height="220" rx="16" fill="#15803d"/>
+        <text x="130" y="135" text-anchor="middle" font-size="46" font-weight="900" fill="#fff">80</text>
+        <text x="130" y="178" text-anchor="middle" font-size="26" font-weight="700" fill="#dcfce7">100% (t = 0)</text>
+
+        <line x1="238" y1="144" x2="310" y2="144" stroke="#1565c0" stroke-width="7" marker-end="url(#hlA)"/>
+        <text x="274" y="122" text-anchor="middle" font-size="25" font-weight="900" fill="#1565c0">÷ 2</text>
+
+        <rect x="322" y="144" width="200" height="110" rx="16" fill="#0284c7"/>
+        <text x="422" y="196" text-anchor="middle" font-size="42" font-weight="900" fill="#fff">40</text>
+        <text x="422" y="232" text-anchor="middle" font-size="25" font-weight="700" fill="#e0f2fe">50% (1 t½)</text>
+
+        <line x1="530" y1="198" x2="602" y2="198" stroke="#1565c0" stroke-width="7" marker-end="url(#hlA)"/>
+        <text x="566" y="176" text-anchor="middle" font-size="25" font-weight="900" fill="#1565c0">÷ 2</text>
+
+        <rect x="614" y="190" width="200" height="64" rx="14" fill="#d97706"/>
+        <text x="714" y="232" text-anchor="middle" font-size="34" font-weight="900" fill="#fff">20 (25%)</text>
+        <text x="714" y="286" text-anchor="middle" font-size="26" font-weight="800" fill="#b45309">2 half-lives</text>
+
+        <line x1="822" y1="222" x2="894" y2="222" stroke="#1565c0" stroke-width="7" marker-end="url(#hlA)"/>
+        <text x="858" y="200" text-anchor="middle" font-size="25" font-weight="900" fill="#1565c0">÷ 2</text>
+
+        <rect x="906" y="212" width="200" height="42" rx="12" fill="#dc2626"/>
+        <text x="1006" y="242" text-anchor="middle" font-size="28" font-weight="900" fill="#fff">10 (12.5%)</text>
+        <text x="1006" y="286" text-anchor="middle" font-size="26" font-weight="800" fill="#dc2626">3 half-lives</text>
+
+        <line x1="1114" y1="232" x2="1186" y2="232" stroke="#1565c0" stroke-width="7" marker-end="url(#hlA)"/>
+        <text x="1150" y="210" text-anchor="middle" font-size="25" font-weight="900" fill="#1565c0">÷ 2</text>
+
+        <rect x="1198" y="224" width="200" height="30" rx="10" fill="#7c3aed"/>
+        <text x="1298" y="212" text-anchor="middle" font-size="28" font-weight="900" fill="#7c3aed">5 (6.25%)</text>
+        <text x="1298" y="286" text-anchor="middle" font-size="26" font-weight="800" fill="#7c3aed">4 half-lives</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- S5: READING HALF-LIFE FROM A DECAY GRAPH (DA) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2>Reading <span class="em">half-life</span> from a graph</h2>
+    <div style="flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:12px">
+      <svg viewBox="0 0 1440 430" style="width:100%;height:auto;display:block" role="img" aria-label="Exponential decay curve from 800 Bq at t=0 to 400 Bq at t=2h, 200 Bq at t=4h, and 100 Bq at t=6h proving half-life equals 2 hours" font-family="Barlow,Arial,sans-serif">
+        <!-- Axes -->
+        <line x1="160" y1="360" x2="1320" y2="360" stroke="#111" stroke-width="5"/>
+        <line x1="160" y1="360" x2="160" y2="34" stroke="#111" stroke-width="5"/>
+        <text x="740" y="418" text-anchor="middle" font-size="30" font-weight="900" fill="#111">Time / hours</text>
+        <text x="58" y="200" text-anchor="middle" font-size="30" font-weight="900" fill="#111" transform="rotate(-90 58 200)">Activity / Bq</text>
+        <!-- Y ticks: 800=60, 400=210, 200=285, 100=322 -->
+        <g font-size="27" font-weight="800" fill="#334155" text-anchor="end">
+          <text x="142" y="70">800</text><text x="142" y="220">400</text><text x="142" y="294">200</text><text x="142" y="334">100</text><text x="142" y="368">0</text>
+        </g>
+        <!-- X ticks: 0=160, 2=480, 4=800, 6=1120 -->
+        <g font-size="27" font-weight="800" fill="#334155" text-anchor="middle">
+          <text x="160" y="392">0</text><text x="480" y="392">2</text><text x="800" y="392">4</text><text x="1120" y="392">6</text>
+        </g>
+        <!-- Dotted read-offs -->
+        <g stroke="#dc2626" stroke-width="4" stroke-dasharray="10 8">
+          <line x1="160" y1="210" x2="480" y2="210"/><line x1="480" y1="210" x2="480" y2="360"/>
+          <line x1="160" y1="285" x2="800" y2="285"/><line x1="800" y1="285" x2="800" y2="360"/>
+        </g>
+        <!-- Curve -->
+        <path d="M160 60 C275 135 385 182 480 210 C595 244 705 269 800 285 C920 305 1030 315 1120 322 L1280 336" fill="none" stroke="#1565c0" stroke-width="8" stroke-linecap="round"/>
+        <circle cx="160" cy="60" r="10" fill="#1565c0"/><circle cx="480" cy="210" r="10" fill="#dc2626"/><circle cx="800" cy="285" r="10" fill="#dc2626"/><circle cx="1120" cy="322" r="10" fill="#1565c0"/>
+        <!-- Callout -->
+        <rect x="640" y="64" width="600" height="122" rx="16" fill="#fef2f2" stroke="#dc2626" stroke-width="4"/>
+        <text x="940" y="114" text-anchor="middle" font-size="32" font-weight="900" fill="#dc2626">800 → 400 takes 2 hours</text>
+        <text x="940" y="158" text-anchor="middle" font-size="31" font-weight="800" fill="#111">400 → 200 ALSO takes 2 hours → t½ = 2 h!</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- S6: INTERACTIVE RANDOM HALF-LIFE SIMULATOR -->
+  <section class="ps" data-nomatch>
+    <h2>Try it: <span class="em">64 unstable nuclei</span></h2>
+    <div class="hl-lab">
+      <div class="hl-grid" id="hlGrid"></div>
+      <div style="max-width:560px;display:flex;flex-direction:column;gap:20px;align-items:flex-start">
+        <div id="hlStat" style="font:900 44px/1.1 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;color:#15803d">64 / 64 undecayed (0 half-lives)</div>
+        <div style="font:700 31px/1.3 'Barlow',Arial,sans-serif;color:#334155">Each click advances <b>1 half-life</b>: half of the remaining green nuclei decay at random into grey stable nuclei!</div>
+        <div style="display:flex;gap:14px" class="nonav">
+          <button type="button" class="hl-btn" id="hlStep">+1 Half-life →</button>
+          <button type="button" class="hl-btn sec" id="hlReset">Reset</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S7: WORKED MODEL — HALVING CHAINS (DA) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2>Worked model: <span class="em">halving chains</span></h2>
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:20px">
+      <div class="calc-q">Francium-223 has a half-life of <b>22 minutes</b>. A sample starts with <b>10,000,000</b> unstable nuclei. How many remain after <b>66 minutes</b>?</div>
+      <div class="calc-steps">
+        <div class="calc-step" data-s="1"><span class="calc-lbl" style="--sc:#1565c0">1. Count half-lives</span><span>66 min ÷ 22 min = <b>3 half-lives</b></span></div>
+        <div class="calc-step" data-s="2"><span class="calc-lbl" style="--sc:#d97706">2. Halve 3 times</span><span>10,000,000 → 5,000,000 (1) → 2,500,000 (2) → <b>1,250,000 (3)</b></span></div>
+        <div class="calc-final" data-s="2"><b>1,250,000</b> unstable nuclei remain</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S8: THE BACKGROUND SUBTRACTION TRAP (DA) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2>Trap: <span class="em">subtract background</span></h2>
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:20px">
+      <div class="calc-q">Background count rate = <b>30 cpm</b>. A detector reads <b>670 cpm</b> at start, and <b>110 cpm</b> after <b>18 hours</b>. Find the half-life!</div>
+      <div class="calc-steps">
+        <div class="calc-step" data-s="1"><span class="calc-lbl" style="--sc:#dc2626">1. Subtract 30 cpm</span><span>Start: 670 − 30 = <b>640 cpm</b> &nbsp;|&nbsp; End: 110 − 30 = <b>80 cpm</b></span></div>
+        <div class="calc-step" data-s="2"><span class="calc-lbl" style="--sc:#1565c0">2. Halve until 80</span><span>640 → 320 (1) → 160 (2) → 80 (<b>3 half-lives</b>)</span></div>
+        <div class="calc-final" data-s="3">Half-life = 18 h ÷ 3 = <b>6 hours</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S9: WHITEBOARD CALCULATION DRILL (DA) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <i class="sico wb"></i>
+    <h2><span class="em">Half-life</span> drill</h2>
+    <div class="calc-drill">
+      <div class="calc-drill-row" style="--pc:#1565c0">
+        <div class="calc-drill-q"><b>1. Direct:</b> Activity = <b>400 Bq</b>, half-life = <b>4 days</b>. Find activity after <b>12 days</b>.</div>
+        <div class="calc-drill-a" data-s="1">3 half-lives: 400 → 200 → 100 → <b>50 Bq</b></div>
+      </div>
+      <div class="calc-drill-row" style="--pc:#d97706">
+        <div class="calc-drill-q"><b>2. Find t½:</b> Sample drops from <b>240,000</b> to <b>30,000</b> nuclei in <b>4,800 years</b>. Find half-life.</div>
+        <div class="calc-drill-a" data-s="2">3 half-lives → 4800 ÷ 3 = <b>1,600 years</b></div>
+      </div>
+      <div class="calc-drill-row" style="--pc:#dc2626">
+        <div class="calc-drill-q"><b>3. Background trap:</b> Background = <b>20 cpm</b>; reading = <b>180 cpm</b>; t½ = <b>10 min</b>. Reading after <b>20 min</b>?</div>
+        <div class="calc-drill-a" data-s="3">160 → 80 → 40 cpm, then +20 background = <b>60 cpm</b>!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S10: BEYOND IGCSE — CARBON DATING -->
+  <section class="ps" data-nomatch>
+    <i class="stag beyond"></i>
+    <h2><span class="em">Carbon-14</span> dating</h2>
+    <div class="pt-stack" style="flex:1;justify-content:center;gap:24px">
+      <div class="pt-item" style="--pc:#15803d"><div class="pt-b">Living plants &amp; animals constantly take in tiny amounts of radioactive <b>carbon-14</b> from air &amp; food.</div></div>
+      <div class="pt-item" style="--pc:#d97706" data-s="1"><div class="pt-b">Once an organism <b>dies</b>, intake stops — its carbon-14 decays with a half-life of <b>5,730 years</b>!</div></div>
+      <div class="pt-item" style="--pc:#1565c0" data-s="2"><div class="pt-b">Measuring the fraction of carbon-14 left tells archaeologists the exact age of ancient wood or bones!</div></div>
+    </div>
+  </section>
+
+  <!-- S11: QUICK CHECK 1 — HALF-LIFE HINGE -->
+  <section class="ps" data-nomatch>
+    <i class="sico qc"></i>
+    <h2>Check: <span class="em">understanding half-life</span></h2>
+    <div class="mid" style="font-size:32px;margin-bottom:8px">A sample has a half-life of 10 minutes and starts at 1,000 Bq. What is its activity after <b>20 minutes</b>?</div>
+    <div class="opts hinge" style="grid-template-columns:1fr;gap:10px;font-size:31px">
+      <div class="opt"><b>A</b> <span>0 Bq — because two halves make a whole</span></div>
+      <div class="opt"><b>B</b> <span>500 Bq — it only halves once</span></div>
+      <div class="opt correct" data-s="1"><b>C</b> <span>250 Bq — it halves from 1,000 → 500 → 250 Bq</span></div>
+      <div class="opt"><b>D</b> <span>100 Bq — it loses 90% every 10 minutes</span></div>
+    </div>
+    <div class="rule-strip" data-s="1">✓ Every single half-life divides the <b>remaining</b> amount by 2 — never subtracts a fixed chunk!</div>
+  </section>
+
+  <!-- S12: USE 1 — SMOKE ALARMS (PHOTO-LED) -->
+  <section class="ps" data-nomatch>
+    <h2>Use 1: <span class="em">smoke alarms (alpha)</span></h2>
+    <div style="display:flex;gap:36px;align-items:center;flex:1;min-height:0">
+      <div style="flex:1.12">
+        <img src="img/p7b2-smoke.webp" alt="Open domestic smoke alarm showing metallic ionisation chamber with rising smoke" style="width:100%;max-height:510px;object-fit:cover;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.16)">
+      </div>
+      <div class="pt-stack" style="flex:0.88;gap:20px">
+        <div class="pt-item" style="--pc:#dc2626"><div class="pt-b"><b>Alpha (α) source</b> (americium-241) strongly ionises air inside the chamber → small electric current flows.</div></div>
+        <div class="pt-item" style="--pc:#d97706" data-s="1"><div class="pt-b"><b>Smoke enters</b> and absorbs the α particles → current drops → <b>alarm sounds!</b></div></div>
+        <div class="pt-item" style="--pc:#15803d" data-s="2"><div class="pt-b"><b>Why α &amp; long t½?</b> Safe outside casing (stopped by plastic/air) and lasts for decades!</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S13: USE 2 — THICKNESS GAUGING (BETA) -->
+  <section class="ps" data-nomatch>
+    <h2>Use 2: <span class="em">thickness gauging (beta)</span></h2>
+    <div style="flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:18px">
+      <svg viewBox="0 0 1440 280" style="width:100%;height:auto;display:block" role="img" aria-label="Beta source above rolling aluminium foil with GM detector underneath feeding back to pressure rollers" font-family="Barlow,Arial,sans-serif">
+        <defs><marker id="tgA" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1565c0"/></marker></defs>
+        <!-- Rollers -->
+        <circle cx="320" cy="80" r="46" fill="#64748b" stroke="#1e293b" stroke-width="5"/>
+        <circle cx="320" cy="195" r="46" fill="#64748b" stroke="#1e293b" stroke-width="5"/>
+        <text x="320" y="272" text-anchor="middle" font-size="28" font-weight="900" fill="#334155">Rollers</text>
+        <!-- Foil sheet -->
+        <rect x="120" y="130" width="960" height="16" fill="#cbd5e1" stroke="#475569" stroke-width="3"/>
+        <text x="1115" y="148" font-size="28" font-weight="900" fill="#334155">Thin foil / paper</text>
+        <!-- Beta source & detector -->
+        <rect x="650" y="22" width="180" height="54" rx="12" fill="#1565c0"/>
+        <text x="740" y="59" text-anchor="middle" font-size="28" font-weight="900" fill="#fff">β⁻ Source</text>
+        <line x1="740" y1="80" x2="740" y2="188" stroke="#1565c0" stroke-width="7" stroke-dasharray="10 6" marker-end="url(#tgA)"/>
+        <rect x="650" y="198" width="180" height="54" rx="12" fill="#15803d"/>
+        <text x="740" y="235" text-anchor="middle" font-size="28" font-weight="900" fill="#fff">GM Detector</text>
+        <!-- Feedback arrow -->
+        <path d="M645 225 L440 225 L440 165" fill="none" stroke="#dc2626" stroke-width="6" stroke-dasharray="10 6"/>
+        <text x="530" y="266" text-anchor="middle" font-size="26" font-weight="900" fill="#dc2626">Computer adjusts rollers</text>
+      </svg>
+      <div class="rule-strip" data-s="1"><b>Why β⁻ + long half-life?</b> Foil too thick → count drops → rollers squeeze tighter! (α blocked completely; γ goes straight through!)</div>
+    </div>
+  </section>
+
+  <!-- S14: USE 3 — STERILISATION & PIPE TRACERS (GAMMA) -->
+  <section class="ps" data-nomatch>
+    <h2>Use 3: <span class="em">sterilisation &amp; tracers (gamma)</span></h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:34px;flex:1;align-items:center">
+      <div class="pt-item" style="--pc:#7c3aed">
+        <div class="pt-h">Sterilising food &amp; syringes</div>
+        <div class="pt-b">High-energy <b>gamma (γ)</b> penetrates sealed plastic packets to kill bacteria without melting plastic or cooking food — and does <b>NOT</b> make them radioactive!</div>
+      </div>
+      <div class="pt-item" style="--pc:#1565c0" data-s="1">
+        <div class="pt-h">Underground pipe leaks</div>
+        <div class="pt-b">A <b>short-half-life γ tracer</b> is added to water — γ escapes up through soil to reveal the exact leak without digging up the whole street!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S15: USE 4 — NUCLEAR MEDICINE (PHOTO-LED) -->
+  <section class="ps" data-nomatch>
+    <h2>Use 4: <span class="em">nuclear medicine</span></h2>
+    <div style="display:flex;gap:36px;align-items:center;flex:1;min-height:0">
+      <div style="flex:1.1">
+        <img src="img/p7b2-scanner.webp" alt="Modern hospital nuclear medicine gamma camera scanner inside bright clinical room" style="width:100%;max-height:510px;object-fit:cover;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.16)">
+      </div>
+      <div class="pt-stack" style="flex:0.9;gap:22px">
+        <div class="pt-item" style="--pc:#1565c0"><div class="pt-b"><b>Medical tracers:</b> inject a <b>γ source</b> with a <b>short half-life (~6 h)</b> — passes out to the gamma camera, weakly ionising, fades quickly!</div></div>
+        <div class="pt-item" style="--pc:#dc2626" data-s="1"><div class="pt-b"><b>Radiotherapy:</b> intense <b>γ beams</b> fired from multiple angles destroy cancer tumours while minimising dose to healthy cells.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S16: IRRADIATION VS CONTAMINATION -->
+  <section class="ps" data-nomatch>
+    <h2><span class="em">Irradiation</span> vs <span class="em">contamination</span></h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:34px;flex:1;align-items:center">
+      <div class="pt-item" style="--pc:#1565c0">
+        <div class="pt-h">Irradiation (external beam)</div>
+        <ul>
+          <li>— Object is exposed to radiation from an <b>outside source</b></li>
+          <li>— Does <b>NOT</b> make the object radioactive</li>
+          <li>— Stops immediately when source is removed or shielded</li>
+        </ul>
+      </div>
+      <div class="pt-item" style="--pc:#dc2626" data-s="1">
+        <div class="pt-h">Contamination (atoms on/in you!)</div>
+        <ul>
+          <li>— Unwanted <b>radioactive atoms</b> get ON skin or INSIDE body</li>
+          <li>— Object/person <b>continues to be irradiated</b> until removed or decayed</li>
+          <li>— Much harder to stop — especially deadly with α!</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- S17: HAZARDS & SAFETY PRECAUTIONS -->
+  <section class="ps" data-nomatch>
+    <h2><span class="em">Hazards</span> &amp; staying safe</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:34px;flex:1;align-items:center">
+      <div class="pt-item" style="--pc:#dc2626">
+        <div class="pt-h">Biological hazards</div>
+        <ul>
+          <li>— <b>Ionisation damages cell DNA</b> → mutations &amp; <b>cancer</b></li>
+          <li>— High doses kill living cells (radiation burns / sickness)</li>
+          <li>— <b>Outside:</b> γ &amp; β most hazardous · <b>Inside:</b> α is deadliest!</li>
+        </ul>
+      </div>
+      <div class="pt-item" style="--pc:#15803d" data-s="1">
+        <div class="pt-h">Safety &amp; waste disposal</div>
+        <ul>
+          <li>— <b>Lead shielding</b>, long tongs, short exposure time, <b>film badges</b></li>
+          <li>— High-level waste stays active for <b>thousands of years</b></li>
+          <li>— Sealed in glass/steel canisters &amp; buried in <b>stable deep rock</b></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- S18: TRUE OR FALSE -->
+  <section class="ps" data-nomatch>
+    <h2>True or false: <span class="em">half-life &amp; safety</span></h2>
+    <div class="tfmid">
+      <div data-comp="tf">
+        <div class="tfi" data-a="f" data-why="Irradiation does NOT put radioactive atoms into the syringes — they are completely safe to touch!">Surgical syringes sterilised by gamma rays become radioactive.</div>
+        <div class="tfi" data-a="t" data-why="Inside the body, alpha cannot escape and dumps all its strongly ionising energy into organs.">Alpha contamination inside the body is more dangerous than gamma.</div>
+        <div class="tfi" data-a="f" data-why="After 2 half-lives, 25% (¼) of the original nuclei remain — activity approaches zero gradually.">After two half-lives, a radioactive sample has completely decayed to zero.</div>
+        <div class="tfi" data-a="t" data-why="Gamma escapes the body to reach the camera, and a short half-life minimises prolonged patient exposure.">Medical tracers should emit gamma rays and have a short half-life.</div>
+        <div class="tfi" data-a="t" data-why="Beta is partially absorbed by thin foil so small thickness changes alter the count rate.">Beta sources are used to monitor aluminium foil thickness in factories.</div>
+        <div class="tfi" data-a="t" data-why="Always subtract background count rate BEFORE halving, then add it back if asked for detector reading.">You must subtract background count rate before doing half-life calculations.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S19: QUICK CHECK 2 — IRRADIATION VS CONTAMINATION -->
+  <section class="ps" data-nomatch>
+    <i class="sico qc"></i>
+    <h2>Check: <span class="em">sterilised syringes</span></h2>
+    <div class="mid" style="font-size:32px;margin-bottom:8px">Plastic syringes are sterilised by passing past a sealed cobalt-60 gamma source. Why are they safe for nurses to touch straight away?</div>
+    <div class="opts hinge" style="grid-template-columns:1fr;gap:10px;font-size:31px">
+      <div class="opt"><b>A</b> <span>Cobalt-60 has a half-life of 2 seconds so all contamination fades</span></div>
+      <div class="opt correct" data-s="1"><b>B</b> <span>They were only irradiated externally — no radioactive atoms contaminated them</span></div>
+      <div class="opt"><b>C</b> <span>Plastic blocks 100% of gamma rays so nothing reached the syringes</span></div>
+      <div class="opt"><b>D</b> <span>Gamma rays are not ionising so they cannot harm humans</span></div>
+    </div>
+    <div class="rule-strip" data-s="1">✓ <b>Irradiation ≠ contamination:</b> passing through a γ beam kills bacteria without leaving radioactive atoms behind!</div>
+  </section>
+
+  <!-- S20–S25: LIVE SYNTHETIC EXAM BANK (P7b-04, P7b-05, P7b-06) -->
+  <section class="ps" data-nomatch>
+    <h2>Exam Q1: <span class="em">half-life calculation</span></h2>
+    <div data-comp="examq" data-id="P7b-04" data-view="question" data-nohd="1"></div>
+  </section>
+  <section class="ps" data-nomatch>
+    <h2>Mark scheme: <span class="em">half-life</span></h2>
+    <div data-comp="examq" data-id="P7b-04" data-view="answer" data-nohd="1"></div>
+  </section>
+  <section class="ps" data-nomatch>
+    <h2>Exam Q2: <span class="em">choosing isotopes</span></h2>
+    <div data-comp="examq" data-id="P7b-05" data-view="question" data-nohd="1"></div>
+  </section>
+  <section class="ps" data-nomatch>
+    <h2>Mark scheme: <span class="em">choosing isotopes</span></h2>
+    <div data-comp="examq" data-id="P7b-05" data-view="answer" data-nohd="1"></div>
+  </section>
+  <section class="ps" data-nomatch>
+    <h2>Exam Q3: <span class="em">hazards &amp; waste</span></h2>
+    <div data-comp="examq" data-id="P7b-06" data-view="question" data-nohd="1"></div>
+  </section>
+  <section class="ps" data-nomatch>
+    <h2>Mark scheme: <span class="em">hazards &amp; waste</span></h2>
+    <div data-comp="examq" data-id="P7b-06" data-view="answer" data-nohd="1"></div>
+  </section>
+</div>
+
+<script src="/js/diagrams.js"></script>
+<script src="/js/diagq.js"></script>
+<script src="/lessons/assets/phys.js"></script>
+<script src="/lessons/assets/exam-bank.js"></script>
+<script src="/lessons/assets/lesson.js"></script>
+<script>
+(function(){
+  function initGrid(root) {
+    const g = root.querySelector('#hlGrid');
+    if (!g || g.dataset.ready) return;
+    g.dataset.ready = '1';
+    for (let i = 0; i < 64; i++) {
+      const d = document.createElement('div');
+      d.className = 'hl-dot';
+      g.appendChild(d);
+    }
+    root.dataset.hlSteps = '0';
+  }
+  function updateStat(root) {
+    const alive = root.querySelectorAll('.hl-dot:not(.dec)').length;
+    const steps = +root.dataset.hlSteps || 0;
+    const el = root.querySelector('#hlStat');
+    if (el) el.textContent = alive + ' / 64 undecayed (' + steps + (steps === 1 ? ' half-life)' : ' half-lives)');
+  }
+  setTimeout(() => document.querySelectorAll('.hl-lab').forEach(initGrid), 250);
+  document.addEventListener('click', e => {
+    const step = e.target.closest && e.target.closest('#hlStep');
+    if (step) {
+      e.stopPropagation();
+      const root = step.closest('.hl-lab');
+      initGrid(root);
+      const alive = [...root.querySelectorAll('.hl-dot:not(.dec)')];
+      if (!alive.length) return;
+      // Shuffle & decay exactly half (rounded up when 1 left)
+      for (let i = alive.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [alive[i], alive[j]] = [alive[j], alive[i]];
+      }
+      const nDec = Math.max(1, Math.floor(alive.length / 2));
+      alive.slice(0, nDec).forEach(d => d.classList.add('dec'));
+      root.dataset.hlSteps = (+root.dataset.hlSteps || 0) + 1;
+      updateStat(root);
+      return;
+    }
+    const rst = e.target.closest && e.target.closest('#hlReset');
+    if (rst) {
+      e.stopPropagation();
+      const root = rst.closest('.hl-lab');
+      initGrid(root);
+      root.querySelectorAll('.hl-dot').forEach(d => d.classList.remove('dec'));
+      root.dataset.hlSteps = '0';
+      updateStat(root);
+    }
+  });
+})();
+</script>
+</body>
+</html>
