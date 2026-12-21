@@ -727,11 +727,54 @@ button { font-family: inherit; color: inherit; }
         <rect x="630" y="205" width="210" height="130" rx="18" fill="#dcfce7" stroke="#15803d" stroke-width="5"/>
         <text x="735" y="282" text-anchor="middle" fill="#14532d" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="42">SUCCESS!</text>
       </svg>`
+    },
+    {
+      name: '2x2 alignment matrix',
+      svg: `<svg viewBox="0 0 900 520" font-family="Barlow,sans-serif">
+        <text x="450" y="50" text-anchor="middle" fill="#111" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="46" letter-spacing="1">THE OFFICIAL MATRIX</text>
+        <rect x="210" y="96" width="480" height="360" rx="12" fill="#f8fafc" stroke="#111" stroke-width="4"/>
+        <line x1="450" y1="96" x2="450" y2="456" stroke="#111" stroke-width="5"/>
+        <line x1="210" y1="276" x2="690" y2="276" stroke="#111" stroke-width="5"/>
+        <text x="450" y="84" text-anchor="middle" fill="#15803d" font-weight="900" font-size="24">GOOD</text>
+        <text x="450" y="492" text-anchor="middle" fill="#c8001e" font-weight="900" font-size="24">BAD</text>
+        <text x="148" y="284" text-anchor="middle" fill="#525866" font-weight="900" font-size="24">BORING</text>
+        <text x="758" y="284" text-anchor="middle" fill="#d97706" font-weight="900" font-size="24">CHAOTIC</text>
+        <circle cx="610" cy="158" r="24" fill="#c8001e" stroke="#111" stroke-width="4"/>
+        <text x="610" y="167" text-anchor="middle" fill="#fff" font-weight="900" font-size="26">★</text>
+        <text x="610" y="210" text-anchor="middle" fill="#c8001e" font-weight="900" font-size="22">WE ARE HERE</text>
+      </svg>`
+    },
+    {
+      name: 'Alert level gauge',
+      svg: `<svg viewBox="0 0 900 520" font-family="Barlow,sans-serif">
+        <text x="450" y="56" text-anchor="middle" fill="#111" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="46" letter-spacing="1">CURRENT DANGER LEVEL</text>
+        <g stroke="#111" stroke-width="4">
+          <rect x="90" y="200" width="132" height="160" rx="12" fill="#22c55e" fill-opacity="0.28"/>
+          <rect x="238" y="200" width="132" height="160" rx="12" fill="#84cc16" fill-opacity="0.32"/>
+          <rect x="386" y="200" width="132" height="160" rx="12" fill="#facc15" fill-opacity="0.45"/>
+          <rect x="534" y="200" width="132" height="160" rx="12" fill="#f97316" fill-opacity="0.45"/>
+          <rect x="682" y="164" width="136" height="196" rx="12" fill="#c8001e"/>
+        </g>
+        <text x="156" y="294" text-anchor="middle" fill="#111" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="44">1</text>
+        <text x="304" y="294" text-anchor="middle" fill="#111" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="44">2</text>
+        <text x="452" y="294" text-anchor="middle" fill="#111" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="44">3</text>
+        <text x="600" y="294" text-anchor="middle" fill="#111" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="44">4</text>
+        <text x="750" y="276" text-anchor="middle" fill="#fff" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="56">5!</text>
+        <text x="750" y="138" text-anchor="middle" fill="#c8001e" font-weight="900" font-size="28">▼ RIGHT NOW</text>
+        <text x="450" y="420" text-anchor="middle" fill="#525866" font-weight="800" font-size="26">LOW ──────────────────────────▶ EXTREME</text>
+      </svg>`
     }
   ];
 
+  const HISTORY_KEY = 'cbs.pr.history.v2';
   let allPhotos = [];
-  let usedIds = new Set();
+  let hist = {
+    seenPhotos: [],
+    lastDeck: [],
+    seenTopicsGen: [],
+    seenTopicsSci: [],
+    seenWilds: []
+  };
   let hideTopic = false;
   let curTopic = '';
   let slideCount = 12;
@@ -744,11 +787,51 @@ button { font-family: inherit; color: inherit; }
   let slideLeftMs = 0;
   let lastTick = null;
 
-  function pickRandom(arr, prev) {
-    if (!arr.length) return '';
-    if (arr.length === 1) return arr[0];
-    let pick;
-    do { pick = arr[Math.floor(Math.random() * arr.length)]; } while (pick === prev);
+  function loadHistory() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(HISTORY_KEY) || 'null');
+      if (raw && typeof raw === 'object') {
+        if (Array.isArray(raw.seenPhotos)) hist.seenPhotos = raw.seenPhotos;
+        if (Array.isArray(raw.lastDeck)) hist.lastDeck = raw.lastDeck;
+        if (Array.isArray(raw.seenTopicsGen)) hist.seenTopicsGen = raw.seenTopicsGen;
+        if (Array.isArray(raw.seenTopicsSci)) hist.seenTopicsSci = raw.seenTopicsSci;
+        if (Array.isArray(raw.seenWilds)) hist.seenWilds = raw.seenWilds;
+      }
+    } catch (_) {}
+  }
+
+  function saveHistory() {
+    try { localStorage.setItem(HISTORY_KEY, JSON.stringify(hist)); } catch (_) {}
+  }
+
+  function resetHistory() {
+    hist = { seenPhotos: [], lastDeck: [], seenTopicsGen: [], seenTopicsSci: [], seenWilds: [] };
+    saveHistory();
+    updatePoolInfo();
+  }
+
+  function pruneHistory() {
+    const valid = new Set(allPhotos.map(p => p.id));
+    hist.seenPhotos = hist.seenPhotos.filter(id => valid.has(id));
+    hist.lastDeck = hist.lastDeck.filter(id => valid.has(id));
+    saveHistory();
+  }
+
+  function pickTopicNoRepeat(isSci) {
+    const pool = isSci ? TOPICS_SCIENCE : TOPICS_GENERAL;
+    const key = isSci ? 'seenTopicsSci' : 'seenTopicsGen';
+    let seen = hist[key] || [];
+    let avail = pool.filter(t => !seen.includes(t) && t !== curTopic);
+    if (!avail.length) {
+      const recent = new Set(seen.slice(-5).concat(curTopic ? [curTopic] : []));
+      seen = [];
+      avail = pool.filter(t => !recent.has(t));
+      if (!avail.length) avail = pool.filter(t => t !== curTopic);
+    }
+    const pick = avail[Math.floor(Math.random() * avail.length)] || pool[0];
+    seen.push(pick);
+    hist[key] = seen;
+    saveHistory();
     return pick;
   }
 
@@ -761,8 +844,7 @@ button { font-family: inherit; color: inherit; }
       $('btn-hide-topic').textContent = 'Show random topic';
       return;
     }
-    const pool = $('chk-sci').checked ? TOPICS_SCIENCE : TOPICS_GENERAL;
-    curTopic = pickRandom(pool, curTopic);
+    curTopic = pickTopicNoRepeat($('chk-sci').checked);
     $('topic-text').textContent = curTopic;
     $('topic-text').classList.remove('muted');
     $('btn-spin').classList.remove('hidden');
@@ -778,12 +860,14 @@ button { font-family: inherit; color: inherit; }
       $('pool-info').textContent = 'No photos loaded';
       return;
     }
-    const left = allPhotos.length - usedIds.size;
+    const seenCount = new Set(hist.seenPhotos).size;
+    const left = Math.max(0, allPhotos.length - seenCount);
+    const hasHist = seenCount > 0 || hist.seenTopicsGen.length > 1 || hist.seenTopicsSci.length > 1 || hist.seenWilds.length > 0;
     $('pool-info').innerHTML =
-      `${left}/${allPhotos.length} fresh` +
-      (usedIds.size ? ` <button type="button" class="tiny-link" id="btn-reset-pool">Reset</button>` : '');
+      `${left}/${allPhotos.length} unseen` +
+      (hasHist ? ` <button type="button" class="tiny-link" id="btn-reset-pool">Reset</button>` : '');
     const r = $('btn-reset-pool');
-    if (r) r.onclick = () => { usedIds.clear(); updatePoolInfo(); };
+    if (r) r.onclick = resetHistory;
   }
 
   function shuffle(a) {
@@ -795,28 +879,124 @@ button { font-family: inherit; color: inherit; }
     return b;
   }
 
+  /* Pick `need` photos spread evenly across distinct categories so every slide feels fresh */
+  function pickCategorySpread(candidates, need) {
+    if (candidates.length <= need) return shuffle(candidates);
+    const byCat = new Map();
+    candidates.forEach(p => {
+      const c = p.cat || 'other';
+      if (!byCat.has(c)) byCat.set(c, []);
+      byCat.get(c).push(p);
+    });
+    const buckets = shuffle([...byCat.values()].map(arr => shuffle(arr)));
+    const out = [];
+    while (out.length < need) {
+      let progressed = false;
+      for (let i = 0; i < buckets.length && out.length < need; i++) {
+        if (buckets[i].length) {
+          out.push(buckets[i].pop());
+          progressed = true;
+        }
+      }
+      if (!progressed) break;
+    }
+    return out;
+  }
+
+  /* Arrange slides so two photos from the same category never appear back-to-back */
+  function orderNoAdjacentCat(photos) {
+    const pool = shuffle(photos);
+    const out = [];
+    while (pool.length) {
+      const prevCat = out.length ? out[out.length - 1].cat : null;
+      let idx = pool.findIndex(p => p.cat !== prevCat);
+      if (idx === -1) idx = 0;
+      out.push(pool.splice(idx, 1)[0]);
+    }
+    return out;
+  }
+
+  function pickWildcards(count) {
+    if (count <= 0) return [];
+    let seen = (hist.seenWilds || []).slice();
+    const out = [];
+    for (let k = 0; k < count; k++) {
+      let availIdx = WILDCARDS.map((_, i) => i).filter(i => !seen.includes(i) && !out.includes(i));
+      if (!availIdx.length) {
+        const recent = new Set(seen.slice(-2).concat(out));
+        seen = [];
+        availIdx = WILDCARDS.map((_, i) => i).filter(i => !recent.has(i));
+        if (!availIdx.length) availIdx = WILDCARDS.map((_, i) => i).filter(i => !out.includes(i));
+      }
+      const pick = availIdx[Math.floor(Math.random() * availIdx.length)];
+      out.push(pick);
+      seen.push(pick);
+    }
+    hist.seenWilds = seen;
+    saveHistory();
+    return out.map(i => WILDCARDS[i]);
+  }
+
   function buildDeck() {
     const noRepeat = $('chk-norepeat').checked;
     const useWild = $('chk-wild').checked;
     const wildCount = useWild ? (slideCount >= 10 ? 2 : 1) : 0;
     const photoNeed = Math.max(1, slideCount - wildCount);
 
-    let avail = noRepeat ? allPhotos.filter(p => !usedIds.has(p.id)) : allPhotos.slice();
-    if (avail.length < photoNeed) {
-      usedIds.clear();
-      avail = allPhotos.slice();
+    let pickedPhotos = [];
+    if (!noRepeat) {
+      const excludeLast = new Set(hist.lastDeck);
+      const pool = allPhotos.filter(p => !excludeLast.has(p.id));
+      pickedPhotos = pickCategorySpread(pool.length >= photoNeed ? pool : allPhotos, photoNeed);
+    } else {
+      const seenSet = new Set(hist.seenPhotos);
+      const unseen = allPhotos.filter(p => !seenSet.has(p.id));
+
+      if (unseen.length >= photoNeed) {
+        pickedPhotos = pickCategorySpread(unseen, photoNeed);
+        pickedPhotos.forEach(p => hist.seenPhotos.push(p.id));
+      } else {
+        // Exhaust EVERY remaining unseen photo first, then pull oldest-seen (strictly excluding lastDeck!)
+        pickedPhotos = unseen.slice();
+        const pickedSet = new Set(pickedPhotos.map(p => p.id));
+        const lastSet = new Set(hist.lastDeck);
+        const rem = photoNeed - pickedPhotos.length;
+
+        const byId = new Map(allPhotos.map(p => [p.id, p]));
+        // Oldest-seen first so freshly viewed photos never pop back up on cycle wrap
+        const oldestEligible = hist.seenPhotos
+          .filter(id => !pickedSet.has(id) && !lastSet.has(id) && byId.has(id))
+          .map(id => byId.get(id));
+        const fallback = allPhotos.filter(p => !pickedSet.has(p.id) && !lastSet.has(p.id));
+        const refillSource = oldestEligible.length >= rem
+          ? oldestEligible.slice(0, Math.max(rem * 3, Math.ceil(oldestEligible.length * 0.6)))
+          : (fallback.length >= rem ? fallback : allPhotos.filter(p => !pickedSet.has(p.id)));
+
+        const extra = pickCategorySpread(refillSource, rem);
+        pickedPhotos = pickedPhotos.concat(extra);
+        // Start clean cycle with this round's photos at the front of seenPhotos
+        hist.seenPhotos = pickedPhotos.map(p => p.id);
+      }
     }
-    const pickedPhotos = shuffle(avail).slice(0, photoNeed);
-    if (noRepeat) pickedPhotos.forEach(p => usedIds.add(p.id));
+
+    hist.lastDeck = pickedPhotos.map(p => p.id);
+    saveHistory();
     updatePoolInfo();
 
-    const items = pickedPhotos.map(p => ({ kind: 'photo', photo: p }));
+    const ordered = orderNoAdjacentCat(pickedPhotos);
+    const items = ordered.map(p => ({ kind: 'photo', photo: p }));
     if (wildCount > 0) {
-      const wPicks = shuffle(WILDCARDS).slice(0, wildCount);
-      wPicks.forEach(w => {
-        const pos = 1 + Math.floor(Math.random() * Math.max(1, items.length - 1));
-        items.splice(pos, 0, { kind: 'wild', wild: w });
-      });
+      const wPicks = pickWildcards(wildCount);
+      if (wPicks.length === 1) {
+        const pos = Math.max(1, Math.min(items.length - 1, Math.floor(items.length * (0.35 + Math.random() * 0.35))));
+        items.splice(pos, 0, { kind: 'wild', wild: wPicks[0] });
+      } else {
+        // Space 2 wildcards nicely in first half & second half, never adjacent
+        const p1 = Math.max(1, Math.floor(items.length * (0.25 + Math.random() * 0.18)));
+        items.splice(p1, 0, { kind: 'wild', wild: wPicks[0] });
+        const p2 = Math.max(p1 + 3, Math.min(items.length - 1, Math.floor(items.length * (0.65 + Math.random() * 0.18))));
+        items.splice(p2, 0, { kind: 'wild', wild: wPicks[1] });
+      }
     }
     return items;
   }
@@ -995,12 +1175,14 @@ button { font-family: inherit; color: inherit; }
     }
   }
 
+  loadHistory();
   spinTopic();
   updateSummary();
   fetch('photos.json')
     .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(data => {
       allPhotos = data.photos || [];
+      pruneHistory();
       updatePoolInfo();
       $('btn-start').disabled = allPhotos.length === 0;
     })
