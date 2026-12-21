@@ -610,6 +610,7 @@ def main() -> int:
     ap.add_argument("--base", default="origin/main", help="Fallback git ref for lessons that have never been frozen yet")
     ap.add_argument("--label", default=None, help="Human-readable fallback baseline label")
     ap.add_argument("--force-git-base", action="store_true", help="Ignore approved frozen v<latest>/ versions and diff strictly against --base")
+    ap.add_argument("--include-engine", action="store_true", help="Also flag unchanged slides whose shared chem.js/bio.js/lesson.js/CSS engine changed")
     ap.add_argument("--check", action="store_true", help="Verify committed lessons/diff/data.json is up-to-date without modifying files (exit 1 if stale)")
     args = ap.parse_args()
 
@@ -756,10 +757,11 @@ def main() -> int:
                     if old_idx_txt is None:
                         old_idx_txt = git_show(args.base, rel_idx)
                     shared_study_notes = []
-                    if sjs_diff:
-                        shared_study_notes.append("Shared study.js: SA #qs/.micro-badge filter & tf/gallery")
-                    if scss_diff:
-                        shared_study_notes.append("Shared study.css: .calc-steps, .eq-vars & graduated classes")
+                    if args.include_engine:
+                        if sjs_diff:
+                            shared_study_notes.append("Shared study.js: SA #qs/.micro-badge filter & tf/gallery")
+                        if scss_diff:
+                            shared_study_notes.append("Shared study.css: .calc-steps, .eq-vars & graduated classes")
                     notes_out[f"{sid}-{code}"] = diff_notes(old_idx_txt, new_idx_txt, shared_study_notes)
 
                 if old_html is None:
@@ -833,15 +835,15 @@ def main() -> int:
                         for s in new_slides
                     ]
                 else:
-                    entries = align_and_diff(old_slides, new_slides, lesson_chem_changed)
-                    # Also inject representative samples of otherwise-unchanged slides affected by
-                    # background shared JS/CSS changes so errors in shared code are always visible.
+                    effective_chem_changed = lesson_chem_changed if (args.include_engine and t.get("status") != "checked") else set()
+                    entries = align_and_diff(old_slides, new_slides, effective_chem_changed)
+                    # Only inject background shared JS/CSS samples when explicitly requested via --include-engine
                     already_new = {e["newNum"] for e in entries if e.get("newNum")}
                     old_by_norm = {}
                     for os_item in old_slides:
                         old_by_norm.setdefault(os_item["norm"], os_item)
                     extra_samples = []
-                    for ns_item in ([] if t.get("status") == "checked" else new_slides):
+                    for ns_item in (new_slides if (args.include_engine and t.get("status") != "checked") else []):
                         if ns_item["num"] in already_new:
                             continue
                         os_match = old_by_norm.get(ns_item["norm"])

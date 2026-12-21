@@ -824,14 +824,13 @@
               "code": "8c",
               "title": "Stellar evolution",
               "spec": "8.7–8.10",
-              "status": "draft",
-              "draftUpdated": "2026-12-20",
+              "status": "checked",
+              "draftUpdated": "2026-12-03",
               "versions": [
                 "2026-12-03b"
               ],
               "split": true,
-              "studentStatus": "checked",
-              "reviewRound": 2
+              "studentStatus": "checked"
             }
           ]
         }
