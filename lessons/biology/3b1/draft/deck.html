@@ -13,36 +13,19 @@
 <link rel="stylesheet" href="/lessons/tags.css">
 <link rel="stylesheet" href="/lessons/assets/exam-bank.css">
 <style>
-.chain4{display:flex;align-items:center;justify-content:center;gap:12px}
-.cnode{background:#fff;border:3px solid var(--nc,#15803d);border-radius:16px;padding:14px 16px;text-align:center;flex:1;box-shadow:0 4px 12px rgba(0,0,0,.06)}
-.cnode b{display:block;font:900 30px/1.05 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;color:var(--nc,#15803d)}
-.cnode span{font:600 30px/1.18 'Barlow',Arial,sans-serif;color:#333}
-.carr{font:900 32px/1 'Barlow',Arial,sans-serif;color:#999}
-.vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;flex:1;align-content:center}
-.vcard{background:#fff;border-top:6px solid var(--vc,#15803d);border-radius:14px;padding:12px 16px;box-shadow:0 4px 12px rgba(0,0,0,.06);display:flex;flex-direction:column;gap:5px}
-.vcard h3{margin:0;font:900 30px/1.05 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;color:var(--vc,#15803d)}
-.vcard p{margin:0;font:600 28px/1.2 'Barlow',Arial,sans-serif;color:#222}
-.pun{border-collapse:separate;border-spacing:6px;margin:0 auto;font:800 34px/1.15 'Barlow',Arial,sans-serif}
-.pun th{background:#111;color:#fff;width:110px;height:68px;border-radius:12px;text-align:center}
-.pun td{background:#fff;border:3px solid #d6d3c9;width:110px;height:78px;border-radius:12px;text-align:center;color:#111}
-.pun td.dom{background:#dcfce7;border-color:#15803d;color:#14532d}
-.pun td.rec{background:#e0f2fe;border-color:#0284c7;color:#0c4a6e}
-.pun td.fem{background:#fce7f3;border-color:#db2777;color:#831843}
-.dual2{display:grid;grid-template-columns:1fr 1fr;gap:22px;flex:1;align-items:stretch}
-.dcard{background:#fff;border-top:7px solid var(--dc,#15803d);border-radius:16px;padding:18px 22px;display:flex;flex-direction:column;gap:10px;box-shadow:0 5px 14px rgba(0,0,0,.06)}
-.dcard h3{margin:0;font:900 34px/1.08 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;color:var(--dc,#15803d)}
-.dcard p,.dcard ul{margin:0;font:600 31px/1.28 'Barlow',Arial,sans-serif;color:#222}
-.dcard ul{padding-left:24px;display:flex;flex-direction:column;gap:6px}
-.step-pills{display:flex;flex-direction:column;gap:12px;justify-content:center;flex:1}
-.sp{display:flex;align-items:center;gap:14px;font:600 31px/1.22 'Barlow',Arial,sans-serif;color:#222}
-.sp i{flex:0 0 44px;height:44px;border-radius:50%;background:var(--sc,#15803d);color:#fff;font:900 31px/44px 'Barlow',Arial,sans-serif;text-align:center;font-style:normal}
-.dish4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.dbadge{background:#fff;border-top:6px solid var(--dc,#15803d);border-radius:12px;padding:10px 12px;text-align:center;box-shadow:0 3px 10px rgba(0,0,0,.06);font:600 28px/1.18 'Barlow',Arial,sans-serif;color:#222}
-.dbadge b{display:block;color:var(--dc,#15803d);font-weight:800}
+.ps .pun-tabs{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.ps .pun-tab{font:800 29px/1 'Barlow',Arial,sans-serif;padding:11px 22px;border-radius:12px;border:3px solid #cbd5e1;background:#fff;color:#1e293b;cursor:pointer}
+.ps .pun-tab.on{background:#111;color:#fff;border-color:#111}
+.ps .pun-wrap{display:flex;gap:40px;align-items:center;justify-content:center;width:100%}
+.ps .pun-grid{display:grid;grid-template-columns:100px 125px 125px;gap:8px}
+.ps .pun-c{height:92px;display:flex;align-items:center;justify-content:center;border-radius:14px;font:900 38px/1 'Barlow',Arial,sans-serif}
+.ps .pun-h{background:#1e293b;color:#fff}
+.ps .pun-d{background:#dcfce7;border:4px solid #15803d;color:#14532d}
+.ps .pun-r{background:#fef3c7;border:4px solid #d97706;color:#78350f}
 </style>
 </head>
 <body class="subj-biology" data-status="draft" data-updated="2026-12-21" data-topic="biology/3b1" data-deck-ui="v2">
-<div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
+<div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:#111"></i></div>
 <header class="lhead">
   <div class="kick">IGCSE Biology · 3 Reproduction and inheritance · Class Slides</div>
   <h1>3b1 <span>DNA, cell division &amp; genetic crosses</span></h1>
@@ -53,7 +36,7 @@
 <main class="launcher-wrap">
   <div class="launcher">
     <h2>Class Slides</h2>
-    <p>Chromosomes, genes, genome, alleles, monohybrid Punnett squares, family pedigrees, XX/XY sex determination, and mitosis vs meiosis. (Edexcel IGCSE specification 3.14–3.32). Click <b>Start presentation</b> below, or press <b>F</b> once presenting for full screen.</p>
+    <p>Genome, DNA, chromosomes and genes, alleles and genetic terminology, monohybrid Punnett squares, family pedigrees, XX/XY sex determination, polygenic inheritance, mitosis vs meiosis (46 diploid vs 23 haploid), and random fertilisation (Edexcel IGCSE specification 3.14–3.32). Click <b>Start presentation</b> below, or press <b>F</b> once presenting for full screen.</p>
     <div class="l-acts">
       <button type="button" class="l-btn main" id="launchPresent">▶ Start presentation</button>
       <button type="button" class="l-btn" id="launchOverview">▦ All slides</button>
@@ -64,199 +47,277 @@
 </main>
 
 <div id="qsrc">
-<div class="q" data-type="mc" data-a="0" data-da="1" data-why="Correct answer: A section of a DNA molecule that codes for a specific protein."><p>What is a gene?</p><ol><li>A section of a DNA molecule that codes for a specific protein</li><li>The entire cell membrane of an organism</li><li>A type of white blood cell</li><li>A chemical antibiotic made by bacteria</li></ol></div>
-<div class="q" data-type="mc" data-a="0" data-why="Correct answer: Different (alternative) forms of the same gene."><p>What are alleles?</p><ol><li>Different (alternative) forms of the same gene</li><li>Two identical daughter cells from mitosis</li><li>Sex chromosomes found only in plants</li><li>Environmental factors like diet and exercise</li></ol></div>
-<div class="q" data-type="mc" data-a="0" data-why="Correct answer: 25% (1 in 4)."><p>Two heterozygous parents (Bb × Bb) have a child. What is the probability the child has the recessive phenotype (bb)?</p><ol><li>25% (1 in 4)</li><li>50% (1 in 2)</li><li>75% (3 in 4)</li><li>0%</li></ol></div>
-<div class="q" data-type="mc" data-a="2" data-why="Correct answer: Female = XX · Male = XY."><p>Which sex chromosomes are found in a human female and a human male?</p><ol><li>Female = XY · Male = XX</li><li>Female = YY · Male = XX</li><li>Female = XX · Male = XY</li><li>Both male and female have XY</li></ol></div>
-<div class="q" data-type="mc" data-a="1" data-da="1" data-why="Correct answer: 4 genetically different haploid cells, each with 23 chromosomes."><p>How many cells and chromosomes are produced when a human body cell (46 chromosomes) divides by MEIOSIS?</p><ol><li>2 genetically identical diploid cells, each with 46 chromosomes</li><li>4 genetically different haploid cells, each with 23 chromosomes</li><li>4 genetically identical cells, each with 46 chromosomes</li><li>2 haploid cells, each with 23 chromosomes</li></ol></div>
+<div class="q" data-type="mc" data-a="1" data-da="1" data-why="A gene is a specific section of DNA on a chromosome that codes for a particular protein; the genome is the ENTIRE DNA of an organism."><p>What is a <b>gene</b>?</p><ol><li>The entire DNA inside an organism</li><li>A section of a DNA molecule that codes for a specific protein</li><li>A type of haploid sex cell</li><li>A dominant physical characteristic</li></ol></div>
+<div class="q" data-type="mc" data-a="2" data-why="A heterozygote (Bb) has two different alleles, and the dominant allele (B) masks the recessive allele (b) in the phenotype."><p>If brown eyes (<b>B</b>) are dominant over blue eyes (<b>b</b>), what is the phenotype of a person with genotype <b>Bb</b>?</p><ol><li>Blue eyes (homozygous)</li><li>Green eyes (blended)</li><li>Brown eyes (heterozygous)</li><li>Blue eyes (heterozygous)</li></ol></div>
+<div class="q" data-type="mc" data-a="1" data-why="Crossing Bb × Bb gives BB, Bb, Bb, bb → 1 in 4 (25%) chance of homozygous recessive bb."><p>Two heterozygous parents (<b>Bb × Bb</b>) have a child. What is the probability the child has genotype <b>bb</b>?</p><ol><li>0%</li><li>25% (¼)</li><li>50% (½)</li><li>75% (¾)</li></ol></div>
+<div class="q" data-type="mc" data-a="2" data-why="Females are XX and males are XY — every fertilisation has a 50% (1:1) chance of XX (girl) or XY (boy)."><p>What is the probability of a couple’s next baby being a boy (<b>XY</b>) if they already have three daughters?</p><ol><li>0%</li><li>25%</li><li>50% — every fertilisation is independent!</li><li>75%</li></ol></div>
+<div class="q" data-type="mc" data-a="0" data-da="1" data-why="Mitosis produces 2 genetically identical diploid cells (46 chromosomes in humans); meiosis produces 4 genetically different haploid gametes (23 chromosomes)."><p>How do <b>mitosis</b> and <b>meiosis</b> differ in humans?</p><ol><li>Mitosis makes 2 identical diploid (46) cells; meiosis makes 4 different haploid (23) gametes</li><li>Mitosis makes 4 haploid cells; meiosis makes 2 identical diploid cells</li><li>Both produce 4 genetically identical body cells</li><li>Meiosis happens only for skin repair and cloning</li></ol></div>
 </div>
 
 <div id="deck-src">
-  <section class="ps tslide" data-nomatch>
-    <img class="tbg" src="img/b3b-hero.webp" alt="3D luminous DNA double helix with glowing complementary base pairs">
-    <div class="tbox" style="max-width:740px">
+  <!-- S1: TITLE -->
+  <section class="ps tslide" style="background:#081214" data-nomatch>
+    <img class="tbg" src="img/b3b1-hero.webp" alt="Glowing emerald and gold 3D DNA double helix inside dark cellular space" style="object-position:center;object-fit:cover">
+    <div class="tbox" style="left:56px;right:auto;max-width:620px">
       <div class="tkick">IGCSE Biology · Topic 3b1</div>
-      <h1>Genetics &amp;<br><span class="em">Cell Division</span></h1>
+      <h1 style="font-size:80px">DNA, Cell Division<br><span class="em">&amp; Genetic Crosses</span></h1>
     </div>
   </section>
 
+  <!-- S2: ZOOMING INTO THE NUCLEUS -->
   <section class="ps" data-nomatch>
-    <h2>Chromosomes, <span class="em">genes &amp; genome</span></h2>
-    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:24px">
-      <div class="chain4">
-        <div class="cnode" style="--nc:#0284c7"><b>Nucleus</b><span>Control centre of cell</span></div>
-        <div class="carr">→</div>
-        <div class="cnode" style="--nc:#7c3aed"><b>Chromosomes</b><span>46 in humans (23 pairs)</span></div>
-        <div class="carr">→</div>
-        <div class="cnode" style="--nc:#15803d"><b>DNA</b><span>Long coiled polymer</span></div>
-        <div class="carr">→</div>
-        <div class="cnode" style="--nc:#dc2626"><b>Gene</b><span>Codes for 1 protein</span></div>
-      </div>
-      <div class="pt-item" style="--pc:#15803d" data-s="1">
-        <div class="pt-b"><b style="color:var(--pc)">Genome (DA):</b> the <b>entire DNA</b> of an organism · A <b>gene</b> is a section of DNA that codes for a <b>specific protein</b>!</div>
-      </div>
+    <h2>From <span class="em">cell</span> to <span class="em">gene</span></h2>
+    <div style="flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:20px">
+      <svg viewBox="0 0 1440 265" style="width:100%;height:auto;display:block" role="img" aria-label="Hierarchy from Cell to Nucleus to 46 Chromosomes to DNA double helix to one Gene coding for one protein" font-family="Barlow,Arial,sans-serif">
+        <defs><marker id="gnA" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+        <rect x="20" y="55" width="230" height="145" rx="18" fill="#e0f2fe" stroke="#0284c7" stroke-width="4"/>
+        <text x="135" y="118" text-anchor="middle" font-size="34" font-weight="900" fill="#0c4a6e">NUCLEUS</text>
+        <text x="135" y="160" text-anchor="middle" font-size="25" font-weight="700" fill="#0369a1">control centre</text>
+        <line x1="258" y1="128" x2="310" y2="128" stroke="#15803d" stroke-width="7" marker-end="url(#gnA)"/>
+
+        <rect x="320" y="55" width="290" height="145" rx="18" fill="#dcfce7" stroke="#15803d" stroke-width="4"/>
+        <text x="465" y="118" text-anchor="middle" font-size="33" font-weight="900" fill="#14532d">CHROMOSOMES</text>
+        <text x="465" y="160" text-anchor="middle" font-size="25" font-weight="700" fill="#15803d">46 in humans (23 pairs)</text>
+        <line x1="618" y1="128" x2="670" y2="128" stroke="#15803d" stroke-width="7" marker-end="url(#gnA)"/>
+
+        <rect x="680" y="55" width="270" height="145" rx="18" fill="#fef3c7" stroke="#d97706" stroke-width="4"/>
+        <text x="815" y="118" text-anchor="middle" font-size="34" font-weight="900" fill="#78350f">DNA</text>
+        <text x="815" y="160" text-anchor="middle" font-size="25" font-weight="700" fill="#b45309">long coiled polymer</text>
+        <line x1="958" y1="128" x2="1010" y2="128" stroke="#15803d" stroke-width="7" marker-end="url(#gnA)"/>
+
+        <rect x="1020" y="55" width="400" height="145" rx="18" fill="#f3e8ff" stroke="#7c3aed" stroke-width="4"/>
+        <text x="1220" y="118" text-anchor="middle" font-size="34" font-weight="900" fill="#581c87">1 GENE</text>
+        <text x="1220" y="160" text-anchor="middle" font-size="25" font-weight="700" fill="#6d28d9">section of DNA → 1 protein</text>
+      </svg>
+      <div class="rule-strip" data-s="1"><b>Genome (DA):</b> the <b>entire DNA</b> of an organism — ~20,000 genes packed into 23 chromosome pairs!</div>
     </div>
   </section>
 
+  <!-- S3: ALLELES — DIFFERENT VERSIONS OF ONE GENE (PHOTO-LED) -->
   <section class="ps" data-nomatch>
-    <h2>Key <span class="em">genetics terms</span></h2>
-    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px">
-      <div class="vgrid" style="flex:0">
-        <div class="vcard" style="--vc:#15803d"><h3>Alleles</h3><p>Alternative forms of a gene (e.g. <b>B</b> or <b>b</b>).</p></div>
-        <div class="vcard" style="--vc:#dc2626"><h3>Dominant</h3><p>Expressed even if only <b>one</b> copy is present (<b>B</b>).</p></div>
-        <div class="vcard" style="--vc:#0284c7"><h3>Recessive</h3><p>Only expressed when <b>two</b> copies are present (<b>bb</b>).</p></div>
-        <div class="vcard" style="--vc:#7c3aed" data-s="1"><h3>Homozygous</h3><p>Two <b>identical</b> alleles (<b>BB</b> or <b>bb</b>).</p></div>
-        <div class="vcard" style="--vc:#d97706" data-s="1"><h3>Heterozygous</h3><p>Two <b>different</b> alleles (<b>Bb</b>).</p></div>
-        <div class="vcard" style="--vc:#0d9488" data-s="1"><h3>Geno / Pheno</h3><p><b>Genotype</b> = alleles · <b>Phenotype</b> = visible trait.</p></div>
+    <h2><span class="em">Alleles</span>: versions of a gene</h2>
+    <div style="display:flex;gap:36px;align-items:center;flex:1;min-height:0">
+      <div style="flex:1.15">
+        <img src="img/b3b1-peas.webp" alt="Open green pea pods showing smooth green peas beside wrinkled yellow peas on natural linen" style="width:100%;max-height:505px;object-fit:cover;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.16)">
       </div>
-      <div class="rule-strip" data-s="2">Most real features (e.g. height, skin tone) are <b>polygenic</b> — controlled by many genes acting together (DA)!</div>
+      <div class="pt-stack" style="flex:0.85;gap:22px">
+        <div class="pt-item" style="--pc:#15803d"><div class="pt-b"><b>Alleles</b> are different forms of the same gene (e.g. smooth pea <b>R</b> vs wrinkled pea <b>r</b>).</div></div>
+        <div class="pt-item" style="--pc:#0284c7" data-s="1"><div class="pt-b">You inherit <b>2 alleles</b> for every gene — one on the chromosome from Mum, one from Dad!</div></div>
+        <div class="pt-item" style="--pc:#d97706" data-s="2"><div class="pt-b"><b>Polygenic (DA):</b> most real traits (height, skin tone) are controlled by <b>many genes</b>, not just one!</div></div>
+      </div>
     </div>
   </section>
 
+  <!-- S4: SIX MUST-KNOW GENETICS WORDS -->
   <section class="ps" data-nomatch>
-    <h2><span class="em">Monohybrid</span> genetic crosses</h2>
-    <div class="row" style="flex:1;align-items:center;gap:34px">
-      <div style="flex:.92;text-align:center">
-        <div style="font:800 28px/1.2 'Barlow',Arial,sans-serif;color:#333;margin-bottom:10px">Parents: <b>Bb × Bb</b> (both brown eyes)</div>
-        <table class="pun">
-          <tr><th style="background:#555">×</th><th>B</th><th>b</th></tr>
-          <tr><th>B</th><td class="dom">BB</td><td class="dom">Bb</td></tr>
-          <tr><th>b</th><td class="dom">Bb</td><td class="rec">bb</td></tr>
-        </table>
+    <h2>Six <span class="em">essential</span> genetics terms</h2>
+    <table class="cmp" style="font-size:30px;flex:1">
+      <tr><th>Term</th><th>Plain-English meaning</th><th>Example</th></tr>
+      <tr><td><b style="color:#15803d">Dominant</b></td><td>Expressed even if only <b>1 copy</b> is present</td><td><b>R</b> (smooth pea)</td></tr>
+      <tr data-s="1"><td><b style="color:#d97706">Recessive</b></td><td>Only expressed when <b>2 copies</b> are present</td><td><b>r</b> (needs <b>rr</b>)</td></tr>
+      <tr data-s="2"><td><b style="color:#0284c7">Homozygous</b></td><td>Two <b>identical</b> alleles</td><td><b>RR</b> or <b>rr</b></td></tr>
+      <tr data-s="3"><td><b style="color:#7c3aed">Heterozygous</b></td><td>Two <b>different</b> alleles</td><td><b>Rr</b></td></tr>
+      <tr data-s="4"><td><b>Genotype / Phenotype</b></td><td><b>Alleles</b> you carry &nbsp;/&nbsp; <b>Observable</b> trait</td><td><b>Rr</b> &nbsp;/&nbsp; Smooth pea</td></tr>
+    </table>
+  </section>
+
+  <!-- S5: MONOHYBRID PUNNETT SQUARE — WORKED MODEL -->
+  <section class="ps" data-nomatch>
+    <h2>Worked model: <span class="em">Punnett square</span></h2>
+    <div style="display:flex;gap:38px;align-items:center;justify-content:center;flex:1;min-height:0">
+      <div class="pun-grid">
+        <div class="pun-c" style="background:#f1f5f9;color:#475569;font-size:30px">×</div>
+        <div class="pun-c pun-h">R</div>
+        <div class="pun-c pun-h">r</div>
+        <div class="pun-c pun-h">R</div>
+        <div class="pun-c pun-d" data-s="1">RR</div>
+        <div class="pun-c pun-d" data-s="1">Rr</div>
+        <div class="pun-c pun-h">r</div>
+        <div class="pun-c pun-d" data-s="2">Rr</div>
+        <div class="pun-c pun-r" data-s="2">rr</div>
       </div>
-      <div class="pt-stack" style="flex:1.1;gap:18px">
-        <div class="pt-item" style="--pc:#15803d">
-          <div class="pt-b"><b style="color:var(--pc)">Genotypes:</b> 1 BB : 2 Bb : 1 bb</div>
-        </div>
-        <div class="pt-item" style="--pc:#0284c7" data-s="1">
-          <div class="pt-b"><b style="color:var(--pc)">Phenotypes:</b> <b>3 Brown : 1 Blue</b> → <b>75% brown, 25% blue</b> (probability = <b>0.25</b> or <b>¼</b>).</div>
-        </div>
-        <div class="pt-item" style="--pc:#d97706" data-s="2">
-          <div class="pt-b">Always label: <b>Parent genotypes → Gametes → Punnett square → Offspring phenotypes &amp; ratio</b> for full marks!</div>
-        </div>
+      <div class="pt-stack" style="flex:1;max-width:680px;gap:18px">
+        <div class="pt-item" style="--pc:#15803d"><div class="pt-b"><b>Cross:</b> Two heterozygous smooth pea plants (<b>Rr × Rr</b>).</div></div>
+        <div class="pt-item" style="--pc:#0284c7" data-s="2"><div class="pt-b"><b>Genotype ratio:</b> 1 <b>RR</b> : 2 <b>Rr</b> : 1 <b>rr</b></div></div>
+        <div class="pt-item" style="--pc:#d97706" data-s="3"><div class="pt-b"><b>Phenotype ratio:</b> <b>3 Smooth (75%) : 1 Wrinkled (25%)</b>!</div></div>
       </div>
     </div>
   </section>
 
+  <!-- S6: INTERACTIVE PUNNETT SQUARE EXPLORER -->
+  <section class="ps" data-nomatch>
+    <h2>Try it: <span class="em">Punnett square switcher</span></h2>
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:24px">
+      <div class="pun-tabs nonav" id="punTabs">
+        <button type="button" class="pun-tab on" data-k="het">Rr × Rr</button>
+        <button type="button" class="pun-tab" data-k="pure">RR × rr</button>
+        <button type="button" class="pun-tab" data-k="test">Rr × rr</button>
+        <button type="button" class="pun-tab" data-k="sex">XX × XY</button>
+      </div>
+      <div class="pun-wrap">
+        <div class="pun-grid" id="punGrid">
+          <div class="pun-c" style="background:#f1f5f9;color:#475569;font-size:30px">×</div>
+          <div class="pun-c pun-h" id="ph1">R</div><div class="pun-c pun-h" id="ph2">r</div>
+          <div class="pun-c pun-h" id="pv1">R</div><div class="pun-c pun-d" id="pc1">RR</div><div class="pun-c pun-d" id="pc2">Rr</div>
+          <div class="pun-c pun-h" id="pv2">r</div><div class="pun-c pun-d" id="pc3">Rr</div><div class="pun-c pun-r" id="pc4">rr</div>
+        </div>
+        <div style="max-width:600px;font:700 32px/1.35 'Barlow',sans-serif;color:#1e293b" id="punOut"><b>3 : 1 ratio</b> — 75% Smooth (RR, Rr, Rr) · 25% Wrinkled (rr)!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S7: LIVE INTERACTIVE — GENETICS ADVENTURE -->
+  <section class="ps" data-nomatch>
+    <h2>Interactive: <span class="em">Genetics Adventure</span></h2>
+    <div class="fig nonav" style="flex:1;min-height:0" data-comp="lab-embed" data-src="/interactive/genetics-game/" data-title="Genetics Adventure"></div>
+  </section>
+
+  <!-- S8: FAMILY PEDIGREES (DA) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <h2>Reading <span class="em">family pedigrees</span></h2>
-    <div class="row" style="flex:1;align-items:center;gap:30px">
-      <div style="flex:1.05">
-        <svg viewBox="0 0 460 250" width="100%" height="260" aria-label="Family pedigree showing two unaffected carrier parents Aa and Aa having an affected child aa">
-          <!-- Parent connection -->
-          <line x1="150" y1="68" x2="310" y2="68" stroke="#111" stroke-width="4"/>
-          <line x1="230" y1="68" x2="230" y2="128" stroke="#111" stroke-width="4"/>
-          <line x1="100" y1="128" x2="360" y2="128" stroke="#111" stroke-width="4"/>
-          <line x1="100" y1="128" x2="100" y2="164" stroke="#111" stroke-width="4"/>
-          <line x1="230" y1="128" x2="230" y2="164" stroke="#111" stroke-width="4"/>
-          <line x1="360" y1="128" x2="360" y2="164" stroke="#111" stroke-width="4"/>
-          <!-- Parents: Unaffected Male (square) + Unaffected Female (circle) -->
-          <rect x="122" y="40" width="56" height="56" rx="6" fill="#fff" stroke="#111" stroke-width="4"/>
-          <circle cx="310" cy="68" r="28" fill="#fff" stroke="#111" stroke-width="4"/>
-          <!-- Offspring: Unaffected F, Affected M (shaded), Unaffected M -->
-          <circle cx="100" cy="192" r="28" fill="#fff" stroke="#111" stroke-width="4"/>
-          <rect x="202" y="164" width="56" height="56" rx="6" fill="#dc2626" stroke="#991b1b" stroke-width="4"/>
-          <rect x="332" y="164" width="56" height="56" rx="6" fill="#fff" stroke="#111" stroke-width="4"/>
-          <!-- Labels -->
-          <g font-family="Barlow,Arial,sans-serif" font-size="24" font-weight="900" text-anchor="middle">
-            <text x="150" y="77" fill="#0284c7">Aa</text>
-            <text x="310" y="77" fill="#0284c7">Aa</text>
-            <text x="100" y="200" fill="#15803d">A?</text>
-            <text x="230" y="200" fill="#fff">aa</text>
-            <text x="360" y="200" fill="#15803d">A?</text>
-            <text x="230" y="26" fill="#555" font-size="21">□ Male · ○ Female · Shaded = affected</text>
-            <text x="230" y="244" fill="#dc2626" font-size="21">Affected child from unaffected parents → RECESSIVE!</text>
-          </g>
-        </svg>
-      </div>
-      <div class="pt-stack" style="flex:.95;gap:18px">
-        <div class="pt-item" style="--pc:#dc2626">
-          <div class="pt-b"><b style="color:var(--pc)">Golden pedigree trick:</b> If <b>two unaffected parents</b> have an <b>affected child</b>, the allele MUST be <b>recessive</b>!</div>
-        </div>
-        <div class="pt-item" style="--pc:#0284c7" data-s="1">
-          <div class="pt-b">Why? The child is <b>aa</b>, so they inherited one <b>a</b> from each parent — proving both parents are <b>heterozygous carriers (Aa)</b>!</div>
-        </div>
-      </div>
+    <div style="flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:16px">
+      <svg viewBox="0 0 1440 310" style="width:100%;height:auto;display:block" role="img" aria-label="Family pedigree showing two unaffected carrier parents having an affected child, proving the condition is recessive" font-family="Barlow,Arial,sans-serif">
+        <!-- Parents -->
+        <rect x="260" y="34" width="76" height="76" rx="8" fill="#fff" stroke="#111" stroke-width="5"/>
+        <text x="298" y="82" text-anchor="middle" font-size="30" font-weight="900" fill="#15803d">Bb</text>
+        <line x1="336" y1="72" x2="490" y2="72" stroke="#111" stroke-width="5"/>
+        <circle cx="528" cy="72" r="38" fill="#fff" stroke="#111" stroke-width="5"/>
+        <text x="528" y="82" text-anchor="middle" font-size="30" font-weight="900" fill="#15803d">Bb</text>
+        <!-- Children branch -->
+        <line x1="413" y1="72" x2="413" y2="148" stroke="#111" stroke-width="5"/>
+        <line x1="250" y1="148" x2="576" y2="148" stroke="#111" stroke-width="5"/>
+        <line x1="250" y1="148" x2="250" y2="195" stroke="#111" stroke-width="5"/>
+        <line x1="413" y1="148" x2="413" y2="195" stroke="#111" stroke-width="5"/>
+        <line x1="576" y1="148" x2="576" y2="195" stroke="#111" stroke-width="5"/>
+        <!-- 3 children -->
+        <circle cx="250" cy="233" r="38" fill="#fff" stroke="#111" stroke-width="5"/><text x="250" y="243" text-anchor="middle" font-size="28" font-weight="900" fill="#334155">B_</text>
+        <rect x="375" y="195" width="76" height="76" rx="8" fill="#dc2626" stroke="#111" stroke-width="5"/><text x="413" y="243" text-anchor="middle" font-size="30" font-weight="900" fill="#fff">bb</text>
+        <rect x="538" y="195" width="76" height="76" rx="8" fill="#fff" stroke="#111" stroke-width="5"/><text x="576" y="243" text-anchor="middle" font-size="28" font-weight="900" fill="#334155">B_</text>
+        <!-- Key + Detective Rule -->
+        <rect x="710" y="30" width="690" height="250" rx="18" fill="#fef2f2" stroke="#dc2626" stroke-width="4"/>
+        <text x="745" y="84" font-size="31" font-weight="900" fill="#111">□ = Male &nbsp; ○ = Female &nbsp; ■ = Affected</text>
+        <text x="745" y="142" font-size="32" font-weight="900" fill="#dc2626">THE #1 EXAM CLUE:</text>
+        <text x="745" y="188" font-size="29" font-weight="700" fill="#1e293b">Two UNAFFECTED parents have an</text>
+        <text x="745" y="226" font-size="29" font-weight="700" fill="#1e293b">AFFECTED child → trait MUST be</text>
+        <text x="745" y="264" font-size="30" font-weight="900" fill="#dc2626">RECESSIVE (both parents are Bb!)</text>
+      </svg>
     </div>
   </section>
 
+  <!-- S9: SEX DETERMINATION (XX vs XY) -->
   <section class="ps" data-nomatch>
-    <h2><span class="em">Sex determination</span> (XX &amp; XY)</h2>
-    <div class="row" style="flex:1;align-items:center;gap:34px">
-      <div style="flex:.92;text-align:center">
-        <div style="font:800 28px/1.2 'Barlow',Arial,sans-serif;color:#333;margin-bottom:10px">Mother (<b>XX</b>) × Father (<b>XY</b>)</div>
-        <table class="pun">
-          <tr><th style="background:#555">×</th><th style="background:#db2777">X</th><th style="background:#db2777">X</th></tr>
-          <tr><th style="background:#0284c7">X</th><td class="fem">XX</td><td class="fem">XX</td></tr>
-          <tr><th style="background:#0284c7">Y</th><td class="rec">XY</td><td class="rec">XY</td></tr>
-        </table>
+    <h2>Sex determination: <span class="em">XX vs XY</span></h2>
+    <div style="display:flex;gap:38px;align-items:center;flex:1;min-height:0">
+      <div class="pun-grid">
+        <div class="pun-c" style="background:#f1f5f9;color:#475569;font-size:30px">×</div>
+        <div class="pun-c pun-h">X</div>
+        <div class="pun-c pun-h">Y</div>
+        <div class="pun-c pun-h">X</div>
+        <div class="pun-c" style="background:#fce7f3;border:4px solid #db2777;color:#9d174d">XX</div>
+        <div class="pun-c" style="background:#dbeafe;border:4px solid #1d4ed8;color:#1e3a8a">XY</div>
+        <div class="pun-c pun-h">X</div>
+        <div class="pun-c" style="background:#fce7f3;border:4px solid #db2777;color:#9d174d">XX</div>
+        <div class="pun-c" style="background:#dbeafe;border:4px solid #1d4ed8;color:#1e3a8a">XY</div>
       </div>
-      <div class="pt-stack" style="flex:1.1;gap:18px">
-        <div class="pt-item" style="--pc:#db2777">
-          <div class="pt-b">Human sex is controlled by 1 pair of chromosomes: <b>XX = female</b> · <b>XY = male</b>.</div>
-        </div>
-        <div class="pt-item" style="--pc:#0284c7" data-s="1">
-          <div class="pt-b">Every egg carries an <b>X</b>; half of sperm carry <b>X</b> and half carry <b>Y</b> → <b>50% female : 50% male</b> chance at every fertilisation!</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="ps" data-nomatch>
-    <i class="stag da"></i>
-    <h2><span class="em">Mitosis</span> vs meiosis</h2>
-    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px">
-      <div style="text-align:center">
-        <img src="img/b3b-division.webp" alt="Mitosis producing 2 identical diploid cells on left compared with Meiosis producing 4 genetically varied haploid gametes on right" style="max-height:305px;width:auto;max-width:100%;object-fit:contain;mix-blend-mode:multiply">
-      </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px">
-        <div class="pt-item" style="--pc:#0284c7">
-          <div class="pt-b"><b style="color:#0284c7">Mitosis:</b> <b>2 identical diploid (46)</b> cells — for <b>growth, repair, cloning &amp; asexual reproduction</b>.</div>
-        </div>
-        <div class="pt-item" style="--pc:#7c3aed" data-s="1">
-          <div class="pt-b"><b style="color:#7c3aed">Meiosis:</b> <b>4 varied haploid (23)</b> gametes — plus <b>random fertilisation</b> produces genetic variation!</div>
-        </div>
+      <div class="pt-stack" style="flex:1;gap:20px">
+        <div class="pt-item" style="--pc:#db2777"><div class="pt-b"><b>Female = XX</b> (every egg carries an <b>X</b> chromosome).</div></div>
+        <div class="pt-item" style="--pc:#1d4ed8" data-s="1"><div class="pt-b"><b>Male = XY</b> (half of sperm carry <b>X</b>, half carry <b>Y</b> → Dad’s sperm decides!).</div></div>
+        <div class="pt-item" style="--pc:#15803d" data-s="2"><div class="pt-b"><b>50% female (XX) : 50% male (XY)</b> at EVERY single fertilisation!</div></div>
       </div>
     </div>
   </section>
 
+  <!-- S10: QUICK CHECK 1 — GENETIC CROSS HINGE -->
   <section class="ps" data-nomatch>
     <i class="sico qc"></i>
-    <h2>Check: <span class="em">genetic probability</span></h2>
-    <div class="mid" style="font-size:32px;margin-bottom:8px">A couple already have <b>three daughters</b>. What is the probability their fourth child will be a boy?</div>
-    <div class="opts" style="grid-template-columns:1fr;gap:14px;font-size:32px">
-      <div class="opt"><b>A</b> 100% — they are "due" a boy next</div>
-      <div class="opt"><b>B</b> 75% — three girls means more Y sperm remain</div>
-      <div class="opt correct"><b>C</b> 50% — every fertilisation is an independent 50 : 50 event</div>
-      <div class="opt"><b>D</b> 25% — because the parents are both heterozygous</div>
+    <h2>Check: <span class="em">genetic crosses</span></h2>
+    <div class="mid" style="font-size:32px;margin-bottom:8px">Cystic fibrosis is caused by a <b>recessive</b> allele (<b>f</b>). Two healthy parents have a child with cystic fibrosis. What are the parents’ genotypes?</div>
+    <div class="opts hinge" style="grid-template-columns:1fr;gap:10px;font-size:31px">
+      <div class="opt"><b>A</b> <span>FF and FF</span></div>
+      <div class="opt"><b>B</b> <span>FF and Ff</span></div>
+      <div class="opt correct" data-s="1"><b>C</b> <span>Ff and Ff (both are heterozygous carriers)</span></div>
+      <div class="opt"><b>D</b> <span>ff and ff</span></div>
     </div>
-    <div class="rule-strip" data-s="1">✓ Random fertilisation has NO memory! Every single pregnancy has a <b>50% (0.5)</b> chance of XX or XY!</div>
+    <div class="rule-strip" data-s="1">✓ The child is <b>ff</b>, so MUST get one <b>f</b> from Mum and one <b>f</b> from Dad — yet both parents are healthy (have <b>F</b>)!</div>
   </section>
 
+  <!-- S11: MITOSIS VS MEIOSIS DIAGRAM (DA) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
-    <h2>Exam Q: <span class="em">crosses &amp; division</span></h2>
-    <div class="pt-stack" style="flex:1;justify-content:center;gap:22px">
-      <div class="pt-item" style="--pc:#15803d">
-        <div class="pt-b"><b>(a)</b> State <b>two</b> differences between the cells produced by <b>mitosis</b> and <b>meiosis</b> in humans. <b>[2 marks]</b></div>
-      </div>
-      <div class="pt-item" style="--pc:#0284c7">
-        <div class="pt-b"><b>(b)</b> Two heterozygous pea plants (<b>Tt × Tt</b>, where <b>T</b> = tall, <b>t</b> = dwarf) are crossed. Draw a Punnett square and state the percentage expected to be dwarf. <b>[3 marks]</b></div>
+    <h2>Two types of <span class="em">cell division</span></h2>
+    <div style="flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:14px">
+      <img src="img/b3b-division.webp" alt="Mitosis on left making two identical diploid cells versus meiosis on right making four genetically different haploid gametes" style="max-height:435px;width:auto;max-width:100%;margin:0 auto;object-fit:contain;mix-blend-mode:multiply">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px;text-align:center;font:800 31px/1.2 'Barlow',sans-serif" data-s="1">
+        <div style="color:#15803d">MITOSIS: 2 identical diploid cells (46)</div>
+        <div style="color:#7c3aed">MEIOSIS: 4 unique haploid gametes (23)</div>
       </div>
     </div>
   </section>
 
+  <!-- S12: MITOSIS — GROWTH, REPAIR & CLONING (DA) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
-    <h2>Mark scheme: <span class="em">genetic crosses</span></h2>
+    <h2><span class="em">Mitosis</span>: making identical copies</h2>
+    <div class="pt-stack" style="flex:1;justify-content:center;gap:24px">
+      <div class="pt-item" style="--pc:#15803d"><div class="pt-b">Divides 1 <b>diploid (46)</b> cell into <b>2 genetically identical diploid (46)</b> daughter cells.</div></div>
+      <div class="pt-item" style="--pc:#0284c7" data-s="1"><div class="pt-b"><b>Where is it used?</b> <b>Growth</b> · <b>repair</b> of damaged tissue · <b>cloning</b> · <b>asexual reproduction</b>!</div></div>
+      <div class="pt-item" style="--pc:#d97706" data-s="2"><div class="pt-b">Chromosomes replicate ONCE, then split ONCE → exact genetic clones!</div></div>
+    </div>
+  </section>
+
+  <!-- S13: MEIOSIS & RANDOM FERTILISATION -->
+  <section class="ps" data-nomatch>
+    <h2><span class="em">Meiosis</span> &amp; random fertilisation</h2>
     <div class="pt-stack" style="flex:1;justify-content:center;gap:22px">
-      <div class="pt-item" style="--pc:#15803d">
-        <div class="pt-b"><b>(a)</b> Mitosis makes <b>2 genetically identical diploid (46)</b> cells (1); meiosis makes <b>4 genetically different haploid (23)</b> gametes (1).</div>
+      <div class="pt-item" style="--pc:#7c3aed"><div class="pt-b"><b>Meiosis (DA):</b> divides 1 diploid (46) cell into <b>4 genetically different haploid (23) gametes</b> (sperm/egg/pollen).</div></div>
+      <div class="pt-item" style="--pc:#15803d" data-s="1"><div class="pt-b"><b>Fertilisation:</b> haploid sperm (<b>23</b>) + haploid egg (<b>23</b>) → restored <b>diploid zygote (46)</b>!</div></div>
+      <div class="pt-item" style="--pc:#d97706" data-s="2"><div class="pt-b"><b>Genetic variation:</b> every gamete carries a unique mix of alleles + <b>random fertilisation</b> creates unique offspring!</div></div>
+    </div>
+  </section>
+
+  <!-- S14: MITOSIS VS MEIOSIS SUMMARY TABLE (DA) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2><span class="em">Mitosis</span> vs <span class="em">meiosis</span></h2>
+    <table class="cmp" style="font-size:30px;flex:1">
+      <tr><th>Feature</th><th>Mitosis</th><th>Meiosis</th></tr>
+      <tr><td><b>Cells produced</b></td><td><b>2</b> daughter cells</td><td><b>4</b> gametes</td></tr>
+      <tr data-s="1"><td><b>Chromosomes (human)</b></td><td><b>Diploid (46)</b> — full set</td><td><b>Haploid (23)</b> — half set</td></tr>
+      <tr data-s="2"><td><b>Genetically identical?</b></td><td><b>YES</b> (clones)</td><td><b>NO</b> (genetically different!)</td></tr>
+      <tr data-s="3"><td><b>Role</b></td><td>Growth, repair, cloning, asexual</td><td>Producing sex cells (gametes)</td></tr>
+    </table>
+  </section>
+
+  <!-- S15: TRUE OR FALSE -->
+  <section class="ps" data-nomatch>
+    <h2>True or false: <span class="em">genetics &amp; division</span></h2>
+    <div class="tfmid">
+      <div data-comp="tf">
+        <div class="tfi" data-a="f" data-why="A heterozygous carrier (Rr) expresses the DOMINANT phenotype — you need two recessive alleles (rr) to show a recessive trait.">Someone with genotype Rr shows the recessive phenotype.</div>
+        <div class="tfi" data-a="t" data-why="Every fertilisation is independent — 50% XX (female) and 50% XY (male) every time.">A couple with four sons still has a 50% chance their next baby is a girl.</div>
+        <div class="tfi" data-a="t" data-why="Human body cells are diploid (46); gametes made by meiosis are haploid (23).">Human sperm and egg cells contain 23 chromosomes each.</div>
+        <div class="tfi" data-a="f" data-why="Mitosis produces 2 genetically IDENTICAL diploid cells; MEIOSIS makes 4 genetically different gametes!">Mitosis produces four genetically different gametes.</div>
+        <div class="tfi" data-a="t" data-why="Most real traits like human height and eye shade are controlled by many genes (polygenic).">Most phenotypes such as human height are controlled by multiple genes.</div>
       </div>
-      <div class="pt-item" style="--pc:#0284c7" data-s="1">
-        <div class="pt-b"><b>(b)</b> Gametes T, t × T, t → offspring <b>TT, Tt, Tt, tt</b> (2) · 1 in 4 = <b>25% dwarf</b> (1).</div>
-      </div>
+    </div>
+  </section>
+
+  <!-- S16: EXAM QUESTION -->
+  <section class="ps" data-nomatch>
+    <h2>Exam Q: <span class="em">genetics &amp; cell division</span></h2>
+    <div class="pt-stack" style="flex:1;justify-content:center;gap:22px">
+      <div class="pt-item" style="--pc:#15803d"><div class="pt-b"><b>(a)</b> In mice, black fur (<b>B</b>) is dominant to white fur (<b>b</b>). Draw a genetic diagram for <b>Bb × bb</b> and state the probability of white offspring. <b>[4 marks]</b></div></div>
+      <div class="pt-item" style="--pc:#7c3aed"><div class="pt-b"><b>(b) [DA]</b> Give <b>three</b> differences between the cells produced by <b>mitosis</b> and <b>meiosis</b> in humans. <b>[3 marks]</b></div></div>
+    </div>
+  </section>
+
+  <!-- S17: MARK SCHEME -->
+  <section class="ps" data-nomatch>
+    <h2>Mark scheme: <span class="em">genetics &amp; division</span></h2>
+    <div class="pt-stack" style="flex:1;justify-content:center;gap:22px">
+      <div class="pt-item" style="--pc:#15803d"><div class="pt-b"><b>(a)</b> Gametes: <b>B, b</b> and <b>b, b</b> (1) · Offspring genotypes: <b>Bb, Bb, bb, bb</b> (1) · Phenotypes: 2 black : 2 white (1) · Probability of white = <b>50% (½ or 0.5)</b> (1).</div></div>
+      <div class="pt-item" style="--pc:#7c3aed" data-s="1"><div class="pt-b"><b>(b)</b> Mitosis makes <b>2</b> cells vs meiosis <b>4</b> (1) · Mitosis makes <b>diploid (46)</b> vs meiosis <b>haploid (23)</b> (1) · Mitosis cells are <b>genetically identical</b> vs meiosis <b>genetically different</b> (1).</div></div>
     </div>
   </section>
 </div>
@@ -266,5 +327,31 @@
 <script src="/lessons/assets/bio.js"></script>
 <script src="/lessons/assets/exam-bank.js"></script>
 <script src="/lessons/assets/lesson.js"></script>
+<script>
+(function(){
+  const C = {
+    het:  { h:['R','r'], v:['R','r'], c:['RR','Rr','Rr','rr'], t:['d','d','d','r'], o:'<b>3 : 1 ratio</b> — 75% Smooth (RR, Rr, Rr) · 25% Wrinkled (rr)!' },
+    pure: { h:['R','R'], v:['r','r'], c:['Rr','Rr','Rr','Rr'], t:['d','d','d','d'], o:'<b>100% Smooth (Rr)</b> — every single offspring is a heterozygous carrier!' },
+    test: { h:['R','r'], v:['r','r'], c:['Rr','rr','Rr','rr'], t:['d','r','d','r'], o:'<b>1 : 1 ratio</b> — 50% Smooth (Rr) · 50% Wrinkled (rr)!' },
+    sex:  { h:['X','Y'], v:['X','X'], c:['XX','XY','XX','XY'], t:['d','r','d','r'], o:'<b>50% Female (XX) : 50% Male (XY)</b> — Dad’s sperm determines sex!' }
+  };
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('#punTabs .pun-tab');
+    if (!b) return;
+    e.stopPropagation();
+    const sec = b.closest('.ps');
+    sec.querySelectorAll('.pun-tab').forEach(x => x.classList.toggle('on', x === b));
+    const it = C[b.dataset.k];
+    sec.querySelector('#ph1').textContent = it.h[0]; sec.querySelector('#ph2').textContent = it.h[1];
+    sec.querySelector('#pv1').textContent = it.v[0]; sec.querySelector('#pv2').textContent = it.v[1];
+    for (let i = 0; i < 4; i++) {
+      const cell = sec.querySelector('#pc' + (i + 1));
+      cell.textContent = it.c[i];
+      cell.className = 'pun-c ' + (it.t[i] === 'd' ? 'pun-d' : 'pun-r');
+    }
+    sec.querySelector('#punOut').innerHTML = it.o;
+  });
+})();
+</script>
 </body>
 </html>

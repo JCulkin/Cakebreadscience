@@ -12,6 +12,14 @@
 <link rel="stylesheet" href="/lessons/assets/lesson.css">
 <link rel="stylesheet" href="/lessons/tags.css">
 <link rel="stylesheet" href="/lessons/assets/exam-bank.css">
+<style>
+.ps .rx-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.ps .rx-b{font:800 29px/1 'Barlow',Arial,sans-serif;padding:13px 22px;border-radius:12px;border:3px solid #cbd5e1;background:#fff;color:#1e293b;cursor:pointer}
+.ps .rx-b.on{background:#111;color:#fff;border-color:#111}
+.ps .rx-panel{background:#fff;border:4px solid #1565c0;border-radius:18px;padding:24px 36px;width:100%;max-width:1160px;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.07)}
+.ps .rx-bar{height:38px;background:#e2e8f0;border-radius:12px;overflow:hidden;margin:16px 0}
+.ps .rx-fill{height:100%;transition:width .5s ease,background .5s ease;border-radius:12px}
+</style>
 </head>
 <body class="subj-physics" data-status="draft" data-updated="2026-12-21" data-topic="physics/7c" data-deck-ui="v2">
 <div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
@@ -25,7 +33,7 @@
 <main class="launcher-wrap">
   <div class="launcher">
     <h2>Class Slides</h2>
-    <p>Nuclear reactions as an energy source, induced fission of uranium-235, chain reactions, moderator, control rods and reactor shielding, nuclear fusion in stars, and overcoming electrostatic repulsion (Edexcel IGCSE specification 7.17–7.26). Click <b>Start presentation</b> below, or press <b>F</b> once presenting for full screen.</p>
+    <p>Nuclear fission of U-235, radioactive daughter nuclei and chain reactions, moderators, boron control rods and concrete shielding, nuclear fusion in stars, mass loss into energy, proton electrostatic repulsion, and fission vs fusion comparison (Edexcel IGCSE specification 7.17–7.26). Click <b>Start presentation</b> below, or press <b>F</b> once presenting for full screen.</p>
     <div class="l-acts">
       <button type="button" class="l-btn main" id="launchPresent">▶ Start presentation</button>
       <button type="button" class="l-btn" id="launchOverview">▦ All slides</button>
@@ -36,330 +44,337 @@
 </main>
 
 <div id="qsrc">
-<div class="q" data-type="mc" data-a="1" data-why="A U-235 nucleus absorbs a slow neutron and splits into two smaller radioactive daughter nuclei, 2 or 3 neutrons, and kinetic energy."><p>What are the products when a <b>uranium-235</b> nucleus undergoes induced fission?</p><ol><li>One helium nucleus and gamma rays only</li><li>Two radioactive daughter nuclei, 2 or 3 neutrons, and kinetic energy</li><li>Two hydrogen nuclei and carbon dioxide</li><li>One heavier uranium-238 nucleus</li></ol></div>
-<div class="q" data-type="mc" data-a="2" data-da="1" data-why="The moderator (graphite or water) slows fast neutrons so U-235 can absorb them; boron control rods absorb excess neutrons to regulate the chain reaction."><p>Inside a nuclear fission reactor, what are the roles of the <b>moderator</b> and the <b>control rods</b>?</p><ol><li>Moderator absorbs neutrons; control rods slow neutrons down</li><li>Both moderator and control rods absorb neutrons</li><li>Moderator slows neutrons down; control rods absorb excess neutrons</li><li>Moderator shields workers; control rods boil the water</li></ol></div>
-<div class="q" data-type="mc" data-a="0" data-da="1" data-why="Atomic nuclei are positively charged (protons), so they strongly repel electrostatically; extreme temperature gives enough kinetic energy to overcome repulsion and extreme pressure packs nuclei close enough to collide."><p>Why does <b>nuclear fusion</b> NOT occur at room temperature and pressure?</p><ol><li>Positively charged nuclei strongly repel each other electrostatically</li><li>Hydrogen nuclei have no neutrons so cannot collide</li><li>Electrons absorb all the thermal energy first</li><li>Gravity pulls the nuclei apart on Earth</li></ol></div>
+<div class="q" data-type="mc" data-a="1" data-why="When U-235 absorbs a slow neutron, it splits into two smaller radioactive daughter nuclei, 2–3 fast neutrons, and kinetic energy."><p>What are the products of <b>nuclear fission</b> of a uranium-235 nucleus?</p><ol><li>One helium nucleus and water</li><li>Two smaller radioactive daughter nuclei, 2–3 neutrons, and kinetic energy</li><li>Two hydrogen nuclei and carbon dioxide</li><li>Only gamma rays with no neutrons</li></ol></div>
+<div class="q" data-type="mc" data-a="2" data-da="1" data-why="The moderator (graphite or water) SLOWS DOWN fast neutrons so U-235 can absorb them; boron control rods ABSORB excess neutrons."><p>What are the roles of the <b>moderator</b> and <b>control rods</b> in a fission reactor?</p><ol><li>Moderator absorbs neutrons · control rods slow neutrons</li><li>Both heat the steam turbine directly</li><li>Moderator slows neutrons down · control rods absorb excess neutrons</li><li>Both stop gamma rays escaping the building</li></ol></div>
+<div class="q" data-type="mc" data-a="0" data-why="Stars including the Sun are powered by nuclear FUSION — joining light hydrogen nuclei into heavier helium nuclei."><p>Which nuclear process powers the Sun and other stars?</p><ol><li>Nuclear fusion</li><li>Nuclear fission of U-235</li><li>Burning coal and hydrogen</li><li>Alpha decay of radon</li></ol></div>
+<div class="q" data-type="mc" data-a="3" data-da="1" data-why="Positively charged nuclei strongly repel each other electrostatically — extreme temperatures give huge speed to overcome repulsion and high pressures pack nuclei close together."><p>Why does nuclear fusion require <b>extremely high temperatures and pressures</b>?</p><ol><li>To freeze the protons in place</li><li>To absorb stray neutrons</li><li>To split heavy uranium nuclei</li><li>To overcome electrostatic repulsion between positively charged nuclei</li></ol></div>
 </div>
 
 <div id="deck-src">
-  <!-- S1: Title Slide -->
-  <section class="ps tslide">
-    <img class="tbg" src="img/p7c-hero.webp" alt="Glowing golden-amber and cyan toroidal fusion plasma suspended in dark space" style="object-position:center;object-fit:cover">
-    <div class="tbox" style="left:56px;right:auto;max-width:560px">
+  <!-- S1: TITLE -->
+  <section class="ps tslide" style="background:#000" data-nomatch>
+    <img class="tbg" src="img/p7c-hero.webp" alt="Glowing golden-orange fusion plasma confined by blue magnetic field loops on jet black" style="object-position:center;object-fit:cover">
+    <div class="tbox" style="left:56px;right:auto;max-width:580px">
       <div class="tkick">IGCSE Physics · Topic 7c</div>
-      <h1>Fission &amp; <span class="em">fusion</span></h1>
+      <h1 style="font-size:88px">Fission<br><span class="em">&amp; Fusion</span></h1>
     </div>
   </section>
 
-  <!-- S2: Three nuclear energy processes -->
+  <!-- S2: PHOTO OPENER — INSIDE A NUCLEAR POWER STATION -->
   <section class="ps" data-nomatch>
-    <h2>Three <span class="em">nuclear</span> processes</h2>
-    <div style="font:700 32px/1.25 'Barlow',sans-serif;color:#222;margin-bottom:22px">All atomic nuclei store <b>nuclear energy</b> — releasing millions of times more energy per kg than fossil fuels, with <b>zero CO₂</b>.</div>
-    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px;flex:1;align-items:center">
-      <div class="pt-item" style="--pc:#7c3aed">
-        <div class="pt-h">1. Decay</div>
-        <ul>
-          <li>— Small change to an unstable nucleus</li>
-          <li>— Emits α, β⁻ or γ randomly</li>
-          <li>— Powers deep-space probes</li>
-        </ul>
+    <h2>How a <span class="em">nuclear power station</span> works</h2>
+    <div style="display:flex;gap:36px;align-items:center;flex:1;min-height:0">
+      <div style="flex:1.15">
+        <img src="img/p7c-plant.webp" alt="Modern coastal nuclear power station showing concrete containment dome and cooling towers at golden hour" style="width:100%;max-height:510px;object-fit:cover;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.16)">
       </div>
-      <div class="pt-item" style="--pc:#d97706" data-s="1">
-        <div class="pt-h">2. Fission</div>
-        <ul>
-          <li>— <b>Splits</b> a heavy nucleus (<b>U-235</b>)</li>
-          <li>— Used in power stations today</li>
-          <li>— Boils water → steam → turbine</li>
-        </ul>
-      </div>
-      <div class="pt-item" style="--pc:#1d4ed8" data-s="2">
-        <div class="pt-h">3. Fusion</div>
-        <ul>
-          <li>— <b>Joins</b> two light nuclei (H → He)</li>
-          <li>— Powers the <b>Sun &amp; all stars</b></li>
-          <li>— Experimental on Earth</li>
-        </ul>
+      <div class="pt-stack" style="flex:0.85;gap:22px">
+        <div class="pt-item" style="--pc:#d97706"><div class="pt-b"><b>Nuclear reactions</b> (fission, fusion &amp; decay) release millions of times more energy per kg than fossil fuels!</div></div>
+        <div class="pt-item" style="--pc:#1565c0" data-s="1"><div class="pt-b">Inside the dome, splitting <b>uranium-235</b> heats water into steam → spins turbines → electricity!</div></div>
+        <div class="pt-item" style="--pc:#15803d" data-s="2"><div class="pt-b">Those big white plumes? Just <b>steam (water vapour)</b> — ZERO CO<sub>2</sub> emitted!</div></div>
       </div>
     </div>
-    <aside class="t-note">Hook from PPTX: "What do those big grey cooling towers at a nuclear power station actually do?" — They only condense steam back to water; the nuclear reactor itself simply replaces the coal furnace to boil water!</aside>
   </section>
 
-  <!-- S3: Induced fission of U-235 -->
+  <!-- S3: NUCLEAR FISSION OF U-235 (SVG) -->
   <section class="ps" data-nomatch>
     <h2>Nuclear <span class="em">fission</span> of U-235</h2>
-    <div style="flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:14px">
-      <svg viewBox="0 0 1440 390" style="width:100%;height:auto;display:block" role="img" aria-label="Induced nuclear fission: a slow neutron hits Uranium-235 forming unstable U-236, which splits into two radioactive daughter nuclei plus 2 or 3 fast neutrons and kinetic energy" font-family="Barlow,Arial,sans-serif">
-        <defs>
-          <marker id="fnT" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0f766e"/></marker>
-          <marker id="fnK" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker>
-        </defs>
+    <div style="flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:16px">
+      <svg viewBox="0 0 1440 310" style="width:100%;height:auto;display:block" role="img" aria-label="Slow neutron hits U-235 nucleus, splitting it into two radioactive daughter nuclei, 3 fast neutrons, and kinetic energy" font-family="Barlow,Arial,sans-serif">
+        <defs><marker id="fiA" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d97706"/></marker></defs>
         <!-- Slow neutron -->
-        <circle cx="95" cy="195" r="22" fill="#0f766e" stroke="#111" stroke-width="3.5"/>
-        <text x="95" y="204" text-anchor="middle" font-size="25" font-weight="900" fill="#fff">n</text>
-        <text x="145" y="148" text-anchor="middle" font-size="27" font-weight="900" fill="#0f766e">Slow neutron</text>
-        <line x1="126" y1="195" x2="236" y2="195" stroke="#0f766e" stroke-width="7" marker-end="url(#fnT)"/>
+        <circle cx="90" cy="155" r="20" fill="#1565c0"/>
+        <text x="90" y="155" text-anchor="middle" dominant-baseline="central" font-size="24" font-weight="900" fill="#fff">n</text>
+        <text x="90" y="210" text-anchor="middle" font-size="25" font-weight="800" fill="#1565c0">slow neutron</text>
+        <line x1="120" y1="155" x2="245" y2="155" stroke="#1565c0" stroke-width="7" marker-end="url(#fiA)"/>
         <!-- U-235 -->
-        <circle cx="330" cy="195" r="78" fill="#f59e0b" stroke="#111" stroke-width="4"/>
-        <text x="330" y="207" text-anchor="middle" font-size="38" font-weight="900" fill="#111">U-235</text>
-        <text x="330" y="305" text-anchor="middle" font-size="26" font-weight="800" fill="#78350f">heavy nucleus</text>
-        <!-- Arrow to unstable -->
-        <line x1="426" y1="195" x2="508" y2="195" stroke="#475569" stroke-width="6" marker-end="url(#fnT)"/>
-        <!-- Unstable U-236 peanut -->
-        <path d="M545 195 C545 128 625 125 655 156 C685 125 765 128 765 195 C765 262 685 265 655 234 C625 265 545 262 545 195 Z" fill="#fbbf24" stroke="#dc2626" stroke-width="4.5" stroke-dasharray="10 6"/>
-        <text x="655" y="205" text-anchor="middle" font-size="30" font-weight="900" fill="#991b1b">Unstable</text>
-        <text x="655" y="305" text-anchor="middle" font-size="27" font-weight="800" fill="#dc2626">Splits apart!</text>
-        <!-- Split arrows -->
-        <line x1="786" y1="165" x2="896" y2="112" stroke="#dc2626" stroke-width="6" marker-end="url(#fnK)"/>
-        <line x1="786" y1="225" x2="896" y2="278" stroke="#dc2626" stroke-width="6" marker-end="url(#fnK)"/>
-        <!-- Two daughters -->
-        <circle cx="972" cy="96" r="58" fill="#2563eb" stroke="#111" stroke-width="4"/>
-        <text x="972" y="106" text-anchor="middle" font-size="30" font-weight="900" fill="#fff">Ba-141</text>
-        <circle cx="972" cy="296" r="54" fill="#2563eb" stroke="#111" stroke-width="4"/>
-        <text x="972" y="306" text-anchor="middle" font-size="30" font-weight="900" fill="#fff">Kr-92</text>
-        <text x="972" y="204" text-anchor="middle" font-size="25" font-weight="900" fill="#1d4ed8">2 daughter nuclei</text>
+        <circle cx="345" cy="155" r="76" fill="#d97706" stroke="#92400e" stroke-width="5"/>
+        <text x="345" y="148" text-anchor="middle" font-size="38" font-weight="900" fill="#fff">U-235</text>
+        <text x="345" y="186" text-anchor="middle" font-size="22" font-weight="700" fill="#fef3c7">nucleus</text>
+        <!-- Arrow -->
+        <line x1="445" y1="155" x2="625" y2="155" stroke="#dc2626" stroke-width="9" marker-end="url(#fiA)"/>
+        <text x="535" y="128" text-anchor="middle" font-size="28" font-weight="900" fill="#dc2626">SPLITS!</text>
+        <!-- Daughter nuclei -->
+        <circle cx="805" cy="84" r="62" fill="#dc2626" stroke="#7f1d1d" stroke-width="4"/>
+        <text x="805" y="72" text-anchor="middle" dominant-baseline="central" font-size="24" font-weight="900" fill="#fff">Daughter</text>
+        <text x="805" y="100" text-anchor="middle" dominant-baseline="central" font-size="24" font-weight="900" fill="#fee2e2">nucleus 1</text>
+        <circle cx="805" cy="226" r="62" fill="#7c3aed" stroke="#4c1d95" stroke-width="4"/>
+        <text x="805" y="214" text-anchor="middle" dominant-baseline="central" font-size="24" font-weight="900" fill="#fff">Daughter</text>
+        <text x="805" y="242" text-anchor="middle" dominant-baseline="central" font-size="24" font-weight="900" fill="#ede9fe">nucleus 2</text>
         <!-- 3 fast neutrons -->
-        <circle cx="1135" cy="140" r="19" fill="#0f766e" stroke="#111" stroke-width="3"/><line x1="1160" y1="134" x2="1215" y2="120" stroke="#0f766e" stroke-width="5" marker-end="url(#fnT)"/>
-        <circle cx="1145" cy="195" r="19" fill="#0f766e" stroke="#111" stroke-width="3"/><line x1="1170" y1="195" x2="1225" y2="195" stroke="#0f766e" stroke-width="5" marker-end="url(#fnT)"/>
-        <circle cx="1135" cy="250" r="19" fill="#0f766e" stroke="#111" stroke-width="3"/><line x1="1160" y1="256" x2="1215" y2="270" stroke="#0f766e" stroke-width="5" marker-end="url(#fnT)"/>
-        <text x="1335" y="156" text-anchor="middle" font-size="28" font-weight="900" fill="#0f766e">2 or 3 fast</text>
-        <text x="1335" y="192" text-anchor="middle" font-size="28" font-weight="900" fill="#0f766e">neutrons</text>
-        <text x="1335" y="244" text-anchor="middle" font-size="28" font-weight="900" fill="#dc2626">+ Kinetic</text>
-        <text x="1335" y="278" text-anchor="middle" font-size="28" font-weight="900" fill="#dc2626">Energy!</text>
+        <circle cx="1015" cy="80" r="18" fill="#1565c0"/><text x="1015" y="80" text-anchor="middle" dominant-baseline="central" font-size="22" font-weight="900" fill="#fff">n</text>
+        <circle cx="1055" cy="155" r="18" fill="#1565c0"/><text x="1055" y="155" text-anchor="middle" dominant-baseline="central" font-size="22" font-weight="900" fill="#fff">n</text>
+        <circle cx="1015" cy="230" r="18" fill="#1565c0"/><text x="1015" y="230" text-anchor="middle" dominant-baseline="central" font-size="22" font-weight="900" fill="#fff">n</text>
+        <!-- Energy callout -->
+        <rect x="1125" y="75" width="285" height="160" rx="18" fill="#fef3c7" stroke="#d97706" stroke-width="4"/>
+        <text x="1268" y="128" text-anchor="middle" font-size="31" font-weight="900" fill="#92400e">+ HUGE ENERGY</text>
+        <text x="1268" y="168" text-anchor="middle" font-size="26" font-weight="800" fill="#1e293b">as kinetic energy</text>
+        <text x="1268" y="202" text-anchor="middle" font-size="26" font-weight="800" fill="#1e293b">of products!</text>
       </svg>
-      <div class="rule-strip" data-s="1"><b>Exam trigger:</b> U-235 absorbs a <b>slow neutron</b> → splits into <b>2 radioactive daughter nuclei</b> + <b>2–3 neutrons</b> + energy in the <b>kinetic store</b> of the products.</div>
+      <div class="rule-strip" data-s="1">Both daughter nuclei are <b>strongly radioactive</b> — that’s why spent reactor fuel is hazardous!</div>
     </div>
   </section>
 
-  <!-- S4: Chain reaction (DA) -->
+  <!-- S4: CHAIN REACTION (DA) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <h2>The <span class="em">chain reaction</span></h2>
-    <div style="display:flex;gap:34px;align-items:center;flex:1;min-height:0">
-      <div style="flex:1.05">
-        <svg viewBox="0 0 700 470" style="width:100%;height:auto;display:block" role="img" aria-label="Branching chain reaction diagram: 1 fission releases 3 neutrons triggering 3 fissions then 9 fissions exponentially" font-family="Barlow,Arial,sans-serif">
-          <defs><marker id="chA" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0f766e"/></marker></defs>
-          <!-- Gen 1 -->
-          <circle cx="90" cy="235" r="36" fill="#f59e0b" stroke="#111" stroke-width="3.5"/>
-          <text x="90" y="244" text-anchor="middle" font-size="26" font-weight="900" fill="#111">U</text>
-          <!-- Arrows to Gen 2 -->
-          <line x1="128" y1="215" x2="245" y2="112" stroke="#0f766e" stroke-width="5" marker-end="url(#chA)"/>
-          <line x1="128" y1="235" x2="242" y2="235" stroke="#0f766e" stroke-width="5" marker-end="url(#chA)"/>
-          <line x1="128" y1="255" x2="245" y2="358" stroke="#0f766e" stroke-width="5" marker-end="url(#chA)"/>
-          <!-- Gen 2 -->
-          <circle cx="286" cy="96" r="30" fill="#f59e0b" stroke="#111" stroke-width="3.5"/><text x="286" y="105" text-anchor="middle" font-size="25" font-weight="900" fill="#111">U</text>
-          <circle cx="286" cy="235" r="30" fill="#f59e0b" stroke="#111" stroke-width="3.5"/><text x="286" y="244" text-anchor="middle" font-size="25" font-weight="900" fill="#111">U</text>
-          <circle cx="286" cy="374" r="30" fill="#f59e0b" stroke="#111" stroke-width="3.5"/><text x="286" y="383" text-anchor="middle" font-size="25" font-weight="900" fill="#111">U</text>
-          <!-- Gen 3 branches -->
-          <g stroke="#0f766e" stroke-width="4" marker-end="url(#chA)">
-            <line x1="318" y1="84" x2="454" y2="48"/><line x1="318" y1="96" x2="454" y2="96"/><line x1="318" y1="108" x2="454" y2="144"/>
-            <line x1="318" y1="223" x2="454" y2="192"/><line x1="318" y1="235" x2="454" y2="235"/><line x1="318" y1="247" x2="454" y2="278"/>
-            <line x1="318" y1="362" x2="454" y2="326"/><line x1="318" y1="374" x2="454" y2="374"/><line x1="318" y1="386" x2="454" y2="422"/>
-          </g>
-          <g fill="#fbbf24" stroke="#111" stroke-width="3">
-            <circle cx="484" cy="46" r="18"/><circle cx="484" cy="96" r="18"/><circle cx="484" cy="146" r="18"/>
-            <circle cx="484" cy="192" r="18"/><circle cx="484" cy="235" r="18"/><circle cx="484" cy="278" r="18"/>
-            <circle cx="484" cy="326" r="18"/><circle cx="484" cy="374" r="18"/><circle cx="484" cy="422" r="18"/>
-          </g>
-          <text x="595" y="218" text-anchor="middle" font-size="30" font-weight="900" fill="#dc2626">1 → 3 → 9</text>
-          <text x="595" y="258" text-anchor="middle" font-size="28" font-weight="800" fill="#991b1b">→ 27 → …</text>
-        </svg>
-      </div>
-      <div style="flex:0.95;display:flex;flex-direction:column;gap:20px">
-        <div class="pt-item" style="--pc:#dc2626">
-          <div class="pt-b"><b style="color:var(--pc)">Uncontrolled:</b> all 2–3 neutrons trigger more fissions → exponential explosion (after 30 cycles, <b>&gt; 68,000 billion</b> nuclei split!).</div>
-        </div>
-        <div class="pt-item" style="--pc:#15803d" data-s="1">
-          <div class="pt-b"><b style="color:var(--pc)">Controlled (power station):</b> absorb excess neutrons so on average <b>exactly 1 neutron</b> per fission triggers the next → steady heat output.</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- S5: Inside a nuclear fission reactor -->
-  <section class="ps" data-nomatch>
-    <h2>Inside a <span class="em">nuclear reactor</span></h2>
-    <div style="display:flex;gap:32px;align-items:center;flex:1;min-height:0">
-      <div style="flex:0.92">
-        <svg viewBox="0 0 600 470" style="width:100%;height:auto;display:block" role="img" aria-label="Cutaway of a nuclear fission reactor core showing thick concrete shielding, graphite moderator surrounding U-235 fuel rods, and movable boron control rods lowered from above" font-family="Barlow,Arial,sans-serif">
-          <!-- Concrete shield -->
-          <rect x="26" y="34" width="548" height="408" rx="22" fill="#94a3b8" stroke="#111" stroke-width="4.5"/>
-          <text x="300" y="72" text-anchor="middle" font-size="28" font-weight="900" fill="#111">Thick steel &amp; concrete shielding</text>
-          <!-- Reactor vessel + moderator -->
-          <rect x="86" y="96" width="428" height="288" rx="18" fill="#cbd5e1" stroke="#334155" stroke-width="4"/>
-          <text x="300" y="366" text-anchor="middle" font-size="27" font-weight="900" fill="#0f766e">Graphite / water moderator</text>
-          <!-- Fuel rods -->
-          <rect x="132" y="138" width="38" height="190" rx="6" fill="#f59e0b" stroke="#111" stroke-width="3"/>
-          <rect x="242" y="138" width="38" height="190" rx="6" fill="#f59e0b" stroke="#111" stroke-width="3"/>
-          <rect x="352" y="138" width="38" height="190" rx="6" fill="#f59e0b" stroke="#111" stroke-width="3"/>
-          <rect x="444" y="138" width="38" height="190" rx="6" fill="#f59e0b" stroke="#111" stroke-width="3"/>
-          <!-- Control rods -->
-          <rect x="188" y="102" width="36" height="156" rx="6" fill="#1e293b" stroke="#dc2626" stroke-width="3.5"/>
-          <rect x="298" y="102" width="36" height="156" rx="6" fill="#1e293b" stroke="#dc2626" stroke-width="3.5"/>
-          <rect x="400" y="102" width="36" height="156" rx="6" fill="#1e293b" stroke="#dc2626" stroke-width="3.5"/>
-          <!-- Labels -->
-          <text x="300" y="424" text-anchor="middle" font-size="26" font-weight="800" fill="#111">Amber = U-235 fuel · Dark = Boron control rods</text>
-        </svg>
-      </div>
-      <div style="flex:1.08;display:flex;flex-direction:column;gap:18px">
-        <div class="pt-item" style="--pc:#0f766e">
-          <div class="pt-b"><b style="color:var(--pc)">Moderator — graphite / water (DA):</b><br><b>SLOWS DOWN</b> fast neutrons by collisions so U-235 nuclei can absorb them.</div>
-        </div>
-        <div class="pt-item" style="--pc:#dc2626" data-s="1">
-          <div class="pt-b"><b style="color:var(--pc)">Control rods — boron (DA):</b><br><b>ABSORB</b> excess neutrons. Lower to slow/shut down (SCRAM); raise to increase power.</div>
-        </div>
-        <div class="pt-item" style="--pc:#475569" data-s="2">
-          <div class="pt-b"><b style="color:var(--pc)">Shielding (thick steel &amp; concrete):</b><br>Absorbs penetrating <b>gamma rays</b> &amp; escaping neutrons to protect workers.</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- S6: Quick Check — Moderator vs Control rods (DA) -->
-  <section class="ps" data-nomatch>
-    <i class="stag da"></i>
-    <i class="sico qc"></i>
-    <h2>Check: <span class="em">reactor parts</span></h2>
-    <div class="mid" style="font-size:32px;margin-bottom:8px">A nuclear reactor’s power output starts rising too fast. Which statement correctly matches the reactor parts?</div>
-    <div class="opts hinge" style="grid-template-columns:1fr;gap:12px;font-size:32px">
-      <div class="opt"><b>A</b> <span>Lower the moderator deeper to absorb excess neutrons</span></div>
-      <div class="opt"><b>B</b> <span>Raise the boron control rods to slow the neutrons down</span></div>
-      <div class="opt correct" data-s="1"><b>C</b> <span>Lower the boron control rods to absorb more neutrons (while the moderator slows them)</span></div>
-      <div class="opt"><b>D</b> <span>Remove the concrete shielding so excess heat escapes faster</span></div>
-    </div>
-    <div class="rule-strip" data-s="1">✓ Never mix them up: <b>Moderator = SLOWS</b> neutrons · <b>Control rods = ABSORB</b> neutrons!</div>
-  </section>
-
-  <!-- S7: Nuclear fusion & stars -->
-  <section class="ps" data-nomatch>
-    <h2>Nuclear <span class="em">fusion</span> &amp; stars</h2>
-    <div style="flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:16px">
-      <svg viewBox="0 0 1440 360" style="width:100%;height:auto;display:block" role="img" aria-label="Nuclear fusion: two light hydrogen nuclei (Deuterium H-2 and Tritium H-3) join to form a heavier Helium-4 nucleus plus a neutron and a large release of energy from a small loss of mass" font-family="Barlow,Arial,sans-serif">
-        <defs><marker id="fuA" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d97706"/></marker></defs>
-        <!-- H-2 -->
-        <circle cx="150" cy="110" r="46" fill="#2563eb" stroke="#111" stroke-width="4"/>
-        <text x="150" y="120" text-anchor="middle" font-size="32" font-weight="900" fill="#fff">²₁H</text>
-        <!-- H-3 -->
-        <circle cx="150" cy="252" r="50" fill="#1d4ed8" stroke="#111" stroke-width="4"/>
-        <text x="150" y="262" text-anchor="middle" font-size="32" font-weight="900" fill="#fff">³₁H</text>
-        <text x="150" y="340" text-anchor="middle" font-size="27" font-weight="800" fill="#1d4ed8">2 light hydrogen nuclei</text>
-        <!-- Converging arrows -->
-        <line x1="210" y1="125" x2="430" y2="176" stroke="#d97706" stroke-width="7" marker-end="url(#fuA)"/>
-        <line x1="212" y1="238" x2="430" y2="192" stroke="#d97706" stroke-width="7" marker-end="url(#fuA)"/>
-        <!-- Fusion burst -->
-        <circle cx="540" cy="182" r="76" fill="#fef3c7" stroke="#d97706" stroke-width="5"/>
-        <text x="540" y="194" text-anchor="middle" font-size="36" font-weight="900" fill="#b45309">FUSE</text>
-        <text x="540" y="296" text-anchor="middle" font-size="26" font-weight="800" fill="#92400e">small mass lost</text>
-        <!-- Output arrow -->
-        <line x1="636" y1="182" x2="788" y2="182" stroke="#d97706" stroke-width="8" marker-end="url(#fuA)"/>
-        <!-- He-4 -->
-        <circle cx="910" cy="182" r="68" fill="#15803d" stroke="#111" stroke-width="4"/>
-        <text x="910" y="192" text-anchor="middle" font-size="36" font-weight="900" fill="#fff">⁴₂He</text>
-        <text x="910" y="294" text-anchor="middle" font-size="27" font-weight="800" fill="#15803d">Larger helium nucleus</text>
-        <!-- Neutron + Energy -->
-        <circle cx="1095" cy="130" r="24" fill="#0f766e" stroke="#111" stroke-width="3.5"/>
-        <text x="1095" y="139" text-anchor="middle" font-size="26" font-weight="900" fill="#fff">n</text>
-        <text x="1265" y="170" text-anchor="middle" font-size="34" font-weight="900" fill="#dc2626">+ HUGE ENERGY</text>
-        <text x="1265" y="214" text-anchor="middle" font-size="27" font-weight="700" fill="#7f1d1d">(powers the Sun &amp; stars!)</text>
-      </svg>
-      <div class="pt-item" style="--pc:#d97706" data-s="1">
-        <div class="pt-b"><b>Fusion (DA)</b> creates a <b>larger nucleus</b> with a <b>small loss of mass</b> converted into energy — the energy source of the <b>Sun &amp; all stars</b>!</div>
-      </div>
-    </div>
-    <aside class="t-note">PPTX analogy: Fusing the hydrogen isotopes in 1 glass of water releases roughly as much energy as burning a whole tanker of petrol — and the main product is harmless helium!</aside>
-  </section>
-
-  <!-- S8: Why fusion is so hard on Earth (DA) -->
-  <section class="ps" data-nomatch>
-    <i class="stag da"></i>
-    <h2>Why <span class="em">fusion</span> needs extreme heat</h2>
     <div style="flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:18px">
-      <svg viewBox="0 0 1440 240" style="width:100%;height:auto;display:block" role="img" aria-label="Two positively charged protons repelling each other electrostatically; requiring extreme temperature and pressure to force them close enough to fuse" font-family="Barlow,Arial,sans-serif">
-        <defs><marker id="repR" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker></defs>
-        <line x1="470" y1="110" x2="290" y2="110" stroke="#dc2626" stroke-width="9" marker-end="url(#repR)"/>
-        <line x1="970" y1="110" x2="1150" y2="110" stroke="#dc2626" stroke-width="9" marker-end="url(#repR)"/>
-        <circle cx="545" cy="110" r="64" fill="#dc2626" stroke="#111" stroke-width="4.5"/>
-        <text x="545" y="126" text-anchor="middle" font-size="54" font-weight="900" fill="#fff">+</text>
-        <circle cx="895" cy="110" r="64" fill="#dc2626" stroke="#111" stroke-width="4.5"/>
-        <text x="895" y="126" text-anchor="middle" font-size="54" font-weight="900" fill="#fff">+</text>
-        <text x="720" y="98" text-anchor="middle" font-size="30" font-weight="900" fill="#dc2626">REPEL!</text>
-        <text x="720" y="136" text-anchor="middle" font-size="26" font-weight="800" fill="#7f1d1d">Like + charges</text>
-        <text x="720" y="218" text-anchor="middle" font-size="29" font-weight="900" fill="#111">Strong electrostatic repulsion between positively charged protons</text>
+      <svg viewBox="0 0 1440 280" style="width:100%;height:auto;display:block" role="img" aria-label="Chain reaction growing from 1 fission to 3 to 9 fissions as released neutrons strike new U-235 nuclei" font-family="Barlow,Arial,sans-serif">
+        <!-- Gen 1 -->
+        <circle cx="160" cy="140" r="34" fill="#d97706"/><text x="160" y="140" text-anchor="middle" dominant-baseline="central" font-size="26" font-weight="900" fill="#fff">1</text>
+        <!-- Arrows to Gen 2 -->
+        <g stroke="#1565c0" stroke-width="5">
+          <line x1="200" y1="128" x2="430" y2="52"/><line x1="200" y1="140" x2="430" y2="140"/><line x1="200" y1="152" x2="430" y2="228"/>
+        </g>
+        <!-- Gen 2 -->
+        <circle cx="465" cy="52" r="28" fill="#ea580c"/><circle cx="465" cy="140" r="28" fill="#ea580c"/><circle cx="465" cy="228" r="28" fill="#ea580c"/>
+        <!-- Arrows to Gen 3 -->
+        <g stroke="#1565c0" stroke-width="4">
+          <line x1="496" y1="44" x2="740" y2="24"/><line x1="496" y1="52" x2="740" y2="54"/><line x1="496" y1="60" x2="740" y2="84"/>
+          <line x1="496" y1="132" x2="740" y2="112"/><line x1="496" y1="140" x2="740" y2="142"/><line x1="496" y1="148" x2="740" y2="172"/>
+          <line x1="496" y1="220" x2="740" y2="200"/><line x1="496" y1="228" x2="740" y2="230"/><line x1="496" y1="236" x2="740" y2="260"/>
+        </g>
+        <!-- Gen 3 -->
+        <g fill="#dc2626">
+          <circle cx="765" cy="24" r="16"/><circle cx="765" cy="54" r="16"/><circle cx="765" cy="84" r="16"/>
+          <circle cx="765" cy="112" r="16"/><circle cx="765" cy="142" r="16"/><circle cx="765" cy="172" r="16"/>
+          <circle cx="765" cy="200" r="16"/><circle cx="765" cy="230" r="16"/><circle cx="765" cy="260" r="16"/>
+        </g>
+        <!-- Right explanation -->
+        <rect x="850" y="34" width="550" height="212" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="4"/>
+        <text x="885" y="92" font-size="31" font-weight="900" fill="#15803d">Controlled (reactor):</text>
+        <text x="885" y="130" font-size="27" font-weight="700" fill="#334155">Exactly 1 neutron triggers next fission</text>
+        <text x="885" y="182" font-size="31" font-weight="900" fill="#dc2626">Uncontrolled (bomb):</text>
+        <text x="885" y="220" font-size="27" font-weight="700" fill="#334155">1 → 3 → 9 → 27 → explosive growth!</text>
       </svg>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px" data-s="1">
-        <div class="pt-item" style="--pc:#dc2626">
-          <div class="pt-b"><b style="color:var(--pc)">Extreme temperature (~100 million K):</b> gives nuclei huge kinetic energy (speed) to overcome electrostatic repulsion.</div>
-        </div>
-        <div class="pt-item" style="--pc:#1d4ed8">
-          <div class="pt-b"><b style="color:var(--pc)">Extreme pressure / density:</b> packs nuclei tightly together so frequent collisions occur — held in <b>magnetic fields</b>, not solid walls!</div>
-        </div>
+    </div>
+  </section>
+
+  <!-- S5: MODERATOR VS CONTROL RODS (DA) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2><span class="em">Moderator</span> vs <span class="em">control rods</span></h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:34px;flex:1;align-items:center">
+      <div class="pt-item" style="--pc:#1565c0">
+        <div class="pt-h">Moderator (graphite / water)</div>
+        <div class="pt-b"><b>SLOWS DOWN</b> fast fission neutrons through collisions — U-235 absorbs <b>slow</b> neutrons much more easily!</div>
+      </div>
+      <div class="pt-item" style="--pc:#dc2626" data-s="1">
+        <div class="pt-h">Control rods (boron)</div>
+        <div class="pt-b"><b>ABSORB</b> excess neutrons! Lower rods → slower reaction (drop fully = emergency shutdown); raise rods → faster!</div>
+      </div>
+    </div>
+    <div class="trap-box" data-s="1"><div><b>⚠ EXAMINER TRAP:</b> NEVER swap them! <b>Moderator = SLOWS</b> · <b>Control rods = ABSORB</b>!</div></div>
+  </section>
+
+  <!-- S6: SHIELDING & SAFETY -->
+  <section class="ps" data-nomatch>
+    <h2><span class="em">Shielding</span> the reactor core</h2>
+    <div class="pt-stack" style="flex:1;justify-content:center;gap:24px">
+      <div class="pt-item" style="--pc:#475569"><div class="pt-b">The entire reactor core is enclosed inside a steel pressure vessel and <b>metres of steel-reinforced concrete</b>.</div></div>
+      <div class="pt-item" style="--pc:#7c3aed" data-s="1"><div class="pt-b"><b>Purpose:</b> absorbs highly penetrating <b>gamma rays</b> and escaping <b>neutrons</b> produced by fission.</div></div>
+      <div class="pt-item" style="--pc:#15803d" data-s="2"><div class="pt-b">Protects power-station workers and the surrounding environment from dangerous ionising radiation.</div></div>
+    </div>
+  </section>
+
+  <!-- S7: INTERACTIVE REACTOR CONTROL ROD SIMULATOR (DA) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2>Try it: <span class="em">control the reactor</span></h2>
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:24px">
+      <div class="rx-btns nonav" id="rxBtns">
+        <button type="button" class="rx-b" data-k="up">Raise rods (out)</button>
+        <button type="button" class="rx-b on" data-k="mid">Steady (critical)</button>
+        <button type="button" class="rx-b" data-k="down">Drop rods (SCRAM)</button>
+      </div>
+      <div class="rx-panel">
+        <div id="rxHead" style="font:900 42px/1.1 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;color:#15803d">STEADY POWER — 1.0 neutron per fission</div>
+        <div class="rx-bar"><div class="rx-fill" id="rxFill" style="width:55%;background:#15803d"></div></div>
+        <div id="rxMsg" style="font:700 31px/1.3 'Barlow',sans-serif;color:#334155">Boron control rods absorb just enough spare neutrons so on average <b>1 neutron per fission</b> splits the next U-235!</div>
       </div>
     </div>
   </section>
 
-  <!-- S9: Fission vs fusion & nuclear issues -->
-  <section class="ps" data-nomatch>
-    <h2>Fission vs <span class="em">fusion</span></h2>
-    <table class="cmp" style="font-size:30px;flex:1">
-      <tr><th>Feature</th><th>Nuclear fission</th><th>Nuclear fusion (DA)</th></tr>
-      <tr><td><b>What happens</b></td><td><b>Splits</b> a large heavy nucleus (U-235)</td><td><b>Joins</b> two small light nuclei (H → He)</td></tr>
-      <tr data-s="1"><td><b>Conditions</b></td><td>Slow neutron at normal reactor T</td><td><b>Extreme T &amp; pressure</b> (overcome + repulsion)</td></tr>
-      <tr data-s="2"><td><b>Waste</b></td><td><b>Long-lived radioactive</b> daughter nuclei</td><td>Mainly harmless <b>helium</b> (minimal waste)</td></tr>
-      <tr data-s="3"><td><b>Power stations?</b></td><td><b>Yes</b> — reliable, zero CO₂ today</td><td><b>Not yet</b> — hard to sustain &amp; confine plasma</td></tr>
-    </table>
-    <div class="rule-strip" data-s="3"><b>Nuclear power trade-off:</b> zero CO₂ &amp; huge energy density vs expensive shielding, decommissioning &amp; long-lived radioactive waste.</div>
-  </section>
-
-  <!-- S10: Quick Check — Fusion repulsion (DA) -->
+  <!-- S8: QUICK CHECK 1 — MODERATOR VS CONTROL RODS (DA) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <i class="sico qc"></i>
-    <h2>Check: <span class="em">nuclear fusion</span></h2>
-    <div class="mid" style="font-size:32px;margin-bottom:8px">Why does hydrogen gas in a cylinder on Earth NOT spontaneously undergo nuclear fusion?</div>
-    <div class="opts hinge" style="grid-template-columns:1fr;gap:12px;font-size:32px">
-      <div class="opt"><b>A</b> <span>Hydrogen nuclei are too heavy to split apart</span></div>
-      <div class="opt"><b>B</b> <span>There are no slow neutrons to start a chain reaction</span></div>
-      <div class="opt correct" data-s="1"><b>C</b> <span>Positively charged nuclei repel electrostatically — low T &amp; pressure cannot overcome it</span></div>
-      <div class="opt"><b>D</b> <span>Fusion only works for elements heavier than iron</span></div>
+    <h2>Check: <span class="em">reactor components</span></h2>
+    <div class="mid" style="font-size:32px;margin-bottom:8px">Which row correctly matches the <b>moderator</b> and <b>control rods</b> to their jobs?</div>
+    <div class="opts hinge" style="grid-template-columns:1fr;gap:10px;font-size:31px">
+      <div class="opt"><b>A</b> <span>Moderator absorbs neutrons · Control rods slow neutrons</span></div>
+      <div class="opt correct" data-s="1"><b>B</b> <span>Moderator slows neutrons · Control rods absorb excess neutrons</span></div>
+      <div class="opt"><b>C</b> <span>Moderator stops gamma rays · Control rods boil water</span></div>
+      <div class="opt"><b>D</b> <span>Both speed up neutrons to split uranium faster</span></div>
     </div>
-    <div class="rule-strip" data-s="1">✓ Fusion requires extreme <b>temperature</b> (high KE to overcome proton repulsion) and <b>pressure</b> (frequent collisions)!</div>
+    <div class="rule-strip" data-s="1">✓ Memory hook: <b>Mod</b>erator = <b>Mod</b>erates (slows) speed · <b>Boron control rods</b> = <b>absorb</b>!</div>
   </section>
 
-  <!-- S11: Beyond IGCSE — Origin of elements & Onkalo -->
+  <!-- S9: PART 2 DIVIDER — NUCLEAR FUSION (PHOTO-LED) -->
+  <section class="ps tslide" style="background:#000" data-nomatch>
+    <img class="tbg" src="img/p7c-sun.webp" alt="Fiery golden surface of the Sun with arching magnetic plasma loops erupting into deep black space" style="object-position:center;object-fit:cover">
+    <div class="tbox" style="left:56px;right:auto;max-width:600px">
+      <div class="tkick">IGCSE Physics · Part 2</div>
+      <h1 style="font-size:88px">Nuclear<br><span class="em">Fusion</span></h1>
+    </div>
+  </section>
+
+  <!-- S10: WHAT IS NUCLEAR FUSION? (DA) -->
   <section class="ps" data-nomatch>
-    <i class="stag beyond"></i>
-    <h2>Stardust &amp; <span class="em">nuclear waste</span></h2>
+    <i class="stag da"></i>
+    <h2>What is <span class="em">nuclear fusion</span>?</h2>
+    <div style="flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:18px">
+      <svg viewBox="0 0 1440 270" style="width:100%;height:auto;display:block" role="img" aria-label="Two light hydrogen nuclei fusing into one larger helium nucleus plus a neutron and huge energy with slight loss of mass" font-family="Barlow,Arial,sans-serif">
+        <defs><marker id="fuA" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ea580c"/></marker></defs>
+        <circle cx="145" cy="135" r="48" fill="#1565c0"/><text x="145" y="135" text-anchor="middle" dominant-baseline="central" font-size="32" font-weight="900" fill="#fff">²₁H</text>
+        <text x="260" y="145" text-anchor="middle" font-size="48" font-weight="900" fill="#111">+</text>
+        <circle cx="375" cy="135" r="48" fill="#0284c7"/><text x="375" y="135" text-anchor="middle" dominant-baseline="central" font-size="32" font-weight="900" fill="#fff">³₁H</text>
+        <text x="260" y="232" text-anchor="middle" font-size="28" font-weight="900" fill="#1565c0">Two small light nuclei</text>
+
+        <line x1="470" y1="135" x2="660" y2="135" stroke="#ea580c" stroke-width="9" marker-end="url(#fuA)"/>
+        <text x="565" y="106" text-anchor="middle" font-size="28" font-weight="900" fill="#ea580c">FUSE!</text>
+
+        <circle cx="795" cy="135" r="64" fill="#ea580c" stroke="#9a3412" stroke-width="5"/><text x="795" y="135" text-anchor="middle" dominant-baseline="central" font-size="38" font-weight="900" fill="#fff">⁴₂He</text>
+        <text x="910" y="145" text-anchor="middle" font-size="44" font-weight="900" fill="#111">+</text>
+        <circle cx="990" cy="135" r="24" fill="#475569"/><text x="990" y="135" text-anchor="middle" dominant-baseline="central" font-size="26" font-weight="900" fill="#fff">n</text>
+
+        <rect x="1065" y="65" width="340" height="145" rx="18" fill="#fef3c7" stroke="#d97706" stroke-width="4"/>
+        <text x="1235" y="118" text-anchor="middle" font-size="31" font-weight="900" fill="#92400e">+ HUGE ENERGY</text>
+        <text x="1235" y="164" text-anchor="middle" font-size="26" font-weight="800" fill="#1e293b">small loss of mass!</text>
+      </svg>
+      <div class="rule-strip" data-s="1">Two <b>small nuclei join</b> into a <b>larger nucleus</b> — a tiny loss of mass turns into massive energy!</div>
+    </div>
+  </section>
+
+  <!-- S11: WHY FUSION NEEDS EXTREME HEAT & PRESSURE (DA) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2>Why fusion is <span class="em">so hard</span> on Earth</h2>
+    <div class="pt-stack" style="flex:1;justify-content:center;gap:24px">
+      <div class="pt-item" style="--pc:#dc2626"><div class="pt-b"><b>Proton repulsion:</b> all nuclei are <b>positively charged</b>, so they experience strong <b>electrostatic repulsion</b>!</div></div>
+      <div class="pt-item" style="--pc:#ea580c" data-s="1"><div class="pt-b"><b>Extreme temperature (~100 million °C):</b> gives nuclei enough kinetic energy (speed) to overcome repulsion and fuse.</div></div>
+      <div class="pt-item" style="--pc:#1565c0" data-s="2"><div class="pt-b"><b>Extreme pressure:</b> packs nuclei tightly together so collisions happen frequently — stars have gravity; Earth needs giant magnets!</div></div>
+    </div>
+  </section>
+
+  <!-- S12: FUSION POWERS THE STARS -->
+  <section class="ps" data-nomatch>
+    <h2><span class="em">Fusion</span> powers the stars</h2>
+    <div class="pt-stack" style="flex:1;justify-content:center;gap:24px">
+      <div class="pt-item" style="--pc:#d97706"><div class="pt-b">Deep inside the core of the Sun (15 million °C &amp; immense gravity), <b>hydrogen fuses into helium</b> every second.</div></div>
+      <div class="pt-item" style="--pc:#15803d" data-s="1"><div class="pt-b">Fusing hydrogen from <b>one glass of seawater</b> releases as much energy as burning a <b>tanker of petrol</b>!</div></div>
+      <div class="pt-item" style="--pc:#7c3aed" data-s="2"><div class="pt-b"><b>Clean fuel:</b> abundant hydrogen fuel and harmless helium waste — if engineers crack magnetic confinement!</div></div>
+    </div>
+  </section>
+
+  <!-- S13: FISSION VS FUSION COMPARISON (DA) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2><span class="em">Fission</span> vs <span class="em">fusion</span></h2>
+    <table class="cmp" style="font-size:30px;flex:1">
+      <tr><th>Feature</th><th>Nuclear fission</th><th>Nuclear fusion</th></tr>
+      <tr><td><b>What happens?</b></td><td><b>Splits</b> a heavy unstable nucleus</td><td><b>Joins</b> two light nuclei</td></tr>
+      <tr data-s="1"><td><b>Fuel</b></td><td>Uranium-235 / plutonium-239</td><td>Light hydrogen isotopes</td></tr>
+      <tr data-s="2"><td><b>Conditions</b></td><td>Slow neutrons (normal reactor temp)</td><td><b>Extreme temp &amp; pressure</b></td></tr>
+      <tr data-s="3"><td><b>Where used?</b></td><td>Nuclear power stations today</td><td><b>Stars (Sun)</b> · experimental on Earth</td></tr>
+    </table>
+  </section>
+
+  <!-- S14: NUCLEAR POWER PROS & CONS -->
+  <section class="ps" data-nomatch>
+    <h2>Nuclear power: <span class="em">pros &amp; cons</span></h2>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:34px;flex:1;align-items:center">
-      <div class="pt-item" style="--pc:#1d4ed8">
-        <div class="pt-h">Where did atoms come from?</div>
+      <div class="pt-item" style="--pc:#15803d">
+        <div class="pt-h">Advantages</div>
         <ul>
-          <li>— <b>Hydrogen</b> formed in the Big Bang</li>
-          <li>— Elements up to <b>Iron (Fe-56)</b> forged by <b>fusion</b> in stars</li>
-          <li>— Heavier elements (gold, uranium) forged in <b>supernovae</b></li>
+          <li>— <b>No CO<sub>2</sub> or SO<sub>2</sub></b> during operation</li>
+          <li>— Huge energy density per kg of uranium</li>
+          <li>— Reliable, 24/7 continuous power</li>
         </ul>
       </div>
-      <div class="pt-item" style="--pc:#475569" data-s="1">
-        <div class="pt-h">Onkalo, Finland (waste vault)</div>
+      <div class="pt-item" style="--pc:#dc2626" data-s="1">
+        <div class="pt-h">Disadvantages</div>
         <ul>
-          <li>— Spent fission fuel stays hazardous for <b>tens of thousands of years</b></li>
-          <li>— Sealed in copper canisters <b>450 m deep</b> in stable bedrock</li>
-          <li>— Designed to stay safe for <b>100,000 years</b></li>
+          <li>— Produces long-lived <b>radioactive waste</b></li>
+          <li>— Expensive shielding &amp; decommissioning</li>
+          <li>— Risk of radiation release if meltdown occurs</li>
         </ul>
       </div>
     </div>
   </section>
 
-  <!-- S12–S20: Synthetic Exam Bank -->
-  <section class="ps" data-nomatch><h2>Exam Q: <span class="em">U-235 fission</span></h2><div data-comp="examq" data-id="P7c-01" data-view="question" data-nohd="1"></div></section>
-  <section class="ps" data-nomatch><h2>Mark scheme: <span class="em">fission (a)</span></h2><div data-comp="examq" data-id="P7c-01" data-part="a" data-view="answer" data-nohd="1"></div></section>
-  <section class="ps" data-nomatch><h2>Mark scheme: <span class="em">fission (b)</span></h2><div data-comp="examq" data-id="P7c-01" data-part="b" data-view="answer" data-nohd="1"></div></section>
+  <!-- S15: TRUE OR FALSE -->
+  <section class="ps" data-nomatch>
+    <h2>True or false: <span class="em">fission &amp; fusion</span></h2>
+    <div class="tfmid">
+      <div data-comp="tf">
+        <div class="tfi" data-a="f" data-why="Nuclear power stations generate heat via FISSION — zero carbon is burned, so zero CO₂ is emitted!">Nuclear fission power stations release large amounts of carbon dioxide.</div>
+        <div class="tfi" data-a="t" data-why="Boron control rods absorb excess neutrons to keep the chain reaction steady or shut it down.">Lowering boron control rods absorbs more neutrons and slows down the reactor.</div>
+        <div class="tfi" data-a="f" data-why="The Sun is powered by nuclear FUSION (joining hydrogen nuclei into helium), NOT fission!">The Sun is powered by the nuclear fission of uranium-235.</div>
+        <div class="tfi" data-a="t" data-why="A small amount of mass is lost during fusion and converted into a massive release of energy.">During nuclear fusion, a small loss of mass is converted into energy.</div>
+        <div class="tfi" data-a="t" data-why="Positive nuclei repel each other electrostatically — huge kinetic energy (heat) is needed to overcome it.">Nuclear fusion requires extreme temperatures to overcome proton repulsion.</div>
+      </div>
+    </div>
+  </section>
 
-  <section class="ps" data-nomatch><h2>Exam Q: <span class="em">fission reactor</span></h2><div data-comp="examq" data-id="P7c-02" data-view="question" data-nohd="1"></div></section>
-  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: <span class="em">reactor (a)</span></h2><div data-comp="examq" data-id="P7c-02" data-part="a" data-view="answer" data-nohd="1"></div></section>
-  <section class="ps" data-nomatch><h2>Mark scheme: <span class="em">reactor (b)</span></h2><div data-comp="examq" data-id="P7c-02" data-part="b" data-view="answer" data-nohd="1"></div></section>
+  <!-- S16: QUICK CHECK 2 — FUSION REPULSION (DA) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <i class="sico qc"></i>
+    <h2>Check: <span class="em">conditions for fusion</span></h2>
+    <div class="mid" style="font-size:32px;margin-bottom:8px">Why will two hydrogen nuclei NOT fuse together at room temperature?</div>
+    <div class="opts hinge" style="grid-template-columns:1fr;gap:10px;font-size:31px">
+      <div class="opt"><b>A</b> <span>They attract each other too strongly at low temperatures</span></div>
+      <div class="opt correct" data-s="1"><b>B</b> <span>Positive protons repel electrostatically — they lack enough kinetic energy to overcome repulsion</span></div>
+      <div class="opt"><b>C</b> <span>They need a graphite moderator to slow them down first</span></div>
+      <div class="opt"><b>D</b> <span>Hydrogen nuclei have no mass at room temperature</span></div>
+    </div>
+    <div class="rule-strip" data-s="1">✓ Always link <b>positive charge → electrostatic repulsion → extreme temperature &amp; pressure</b>!</div>
+  </section>
 
-  <section class="ps" data-nomatch><h2>Exam Q: <span class="em">fusion in stars</span></h2><div data-comp="examq" data-id="P7c-03" data-view="question" data-nohd="1"></div></section>
-  <section class="ps" data-nomatch><h2>Mark scheme: <span class="em">fusion (a)</span></h2><div data-comp="examq" data-id="P7c-03" data-part="a" data-view="answer" data-nohd="1"></div></section>
-  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: <span class="em">fusion (b)</span></h2><div data-comp="examq" data-id="P7c-03" data-part="b" data-view="answer" data-nohd="1"></div></section>
+  <!-- S17–S26: LIVE SYNTHETIC EXAM BANK (P7c-01, 02, 03, 04, 06) -->
+  <section class="ps" data-nomatch>
+    <h2>Exam Q1: <span class="em">U-235 fission</span></h2>
+    <div data-comp="examq" data-id="P7c-01" data-view="question" data-nohd="1"></div>
+  </section>
+  <section class="ps" data-nomatch>
+    <h2>Mark scheme: <span class="em">U-235 fission</span></h2>
+    <div data-comp="examq" data-id="P7c-01" data-view="answer" data-nohd="1"></div>
+  </section>
+  <section class="ps" data-nomatch>
+    <h2>Exam Q2: <span class="em">reactor control</span></h2>
+    <div data-comp="examq" data-id="P7c-02" data-view="question" data-nohd="1"></div>
+  </section>
+  <section class="ps" data-nomatch>
+    <h2>Mark scheme: <span class="em">reactor control</span></h2>
+    <div data-comp="examq" data-id="P7c-02" data-view="answer" data-nohd="1"></div>
+  </section>
+  <section class="ps" data-nomatch>
+    <h2>Exam Q3: <span class="em">fusion in stars</span></h2>
+    <div data-comp="examq" data-id="P7c-03" data-view="question" data-nohd="1"></div>
+  </section>
+  <section class="ps" data-nomatch>
+    <h2>Mark scheme: <span class="em">fusion in stars</span></h2>
+    <div data-comp="examq" data-id="P7c-03" data-view="answer" data-nohd="1"></div>
+  </section>
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2>Exam Q4: <span class="em">fission vs fusion</span></h2>
+    <div data-comp="examq" data-id="P7c-04" data-view="question" data-nohd="1"></div>
+  </section>
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2>Mark scheme: <span class="em">fission vs fusion</span></h2>
+    <div data-comp="examq" data-id="P7c-04" data-view="answer" data-nohd="1"></div>
+  </section>
+  <section class="ps" data-nomatch>
+    <h2>Exam Q5: <span class="em">evaluating nuclear</span></h2>
+    <div data-comp="examq" data-id="P7c-06" data-view="question" data-nohd="1"></div>
+  </section>
+  <section class="ps" data-nomatch>
+    <h2>Mark scheme: <span class="em">evaluating nuclear</span></h2>
+    <div data-comp="examq" data-id="P7c-06" data-view="answer" data-nohd="1"></div>
+  </section>
 </div>
 
 <script src="/js/diagrams.js"></script>
@@ -367,5 +382,27 @@
 <script src="/lessons/assets/phys.js"></script>
 <script src="/lessons/assets/exam-bank.js"></script>
 <script src="/lessons/assets/lesson.js"></script>
+<script>
+(function(){
+  const S = {
+    up:   { h:'POWER RISING — > 1 neutron per fission!', c:'#dc2626', w:'94%', m:'Control rods raised → fewer neutrons absorbed → fission rate rises rapidly (must lower rods before overheating!).' },
+    mid:  { h:'STEADY POWER — 1.0 neutron per fission',  c:'#15803d', w:'55%', m:'Boron control rods absorb just enough spare neutrons so on average <b>1 neutron per fission</b> splits the next U-235!' },
+    down: { h:'SHUTDOWN (SCRAM) — ~0 neutrons survive',  c:'#1565c0', w:'6%',  m:'Boron control rods dropped fully into the core → absorb almost all free neutrons → chain reaction stops immediately!' }
+  };
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('#rxBtns .rx-b');
+    if (!b) return;
+    e.stopPropagation();
+    const sec = b.closest('.ps');
+    sec.querySelectorAll('.rx-b').forEach(x => x.classList.toggle('on', x === b));
+    const it = S[b.dataset.k];
+    const hd = sec.querySelector('#rxHead');
+    hd.textContent = it.h; hd.style.color = it.c;
+    const f = sec.querySelector('#rxFill');
+    f.style.width = it.w; f.style.background = it.c;
+    sec.querySelector('#rxMsg').innerHTML = it.m;
+  });
+})();
+</script>
 </body>
 </html>
