@@ -1,0 +1,947 @@
+{
+  "topic": "physics/7b",
+  "source": "7 - Radioactivity and particles.pptx",
+  "total": 134,
+  "origTotal": 184,
+  "slideRange": "1-134",
+  "slides": [
+    {
+      "num": 1,
+      "origNum": 1,
+      "img": "/lessons/diff/pptx/physics-7b/slide-01.webp",
+      "title": "Unit 7",
+      "text": "Unit 7 Radioactivity and particles"
+    },
+    {
+      "num": 2,
+      "origNum": 2,
+      "img": "/lessons/diff/pptx/physics-7b/slide-02.webp",
+      "title": "Green slides – IGCSE knowledge",
+      "text": "Green slides – IGCSE knowledge Blue slides – examples and practice Red slides – beyond IGCSE, not required learning Supporting explanations to aid understanding Examinable information – related to the specification. Focus on these points"
+    },
+    {
+      "num": 3,
+      "origNum": 3,
+      "img": "/lessons/diff/pptx/physics-7b/slide-03.webp",
+      "title": "PPTX Slide 3",
+      "text": ""
+    },
+    {
+      "num": 4,
+      "origNum": 4,
+      "img": "/lessons/diff/pptx/physics-7b/slide-04.webp",
+      "title": "Topic 15: Radioactivity click to go to the lesson",
+      "text": "Topic 15: Radioactivity click to go to the lesson Topic 16: Fission and fusion"
+    },
+    {
+      "num": 5,
+      "origNum": 5,
+      "img": "/lessons/diff/pptx/physics-7b/slide-05.webp",
+      "title": "PPTX Slide 5",
+      "text": ""
+    },
+    {
+      "num": 6,
+      "origNum": 6,
+      "img": "/lessons/diff/pptx/physics-7b/slide-06.webp",
+      "title": "PPTX Slide 6",
+      "text": ""
+    },
+    {
+      "num": 7,
+      "origNum": 7,
+      "img": "/lessons/diff/pptx/physics-7b/slide-07.webp",
+      "title": "PPTX Slide 7",
+      "text": ""
+    },
+    {
+      "num": 8,
+      "origNum": 8,
+      "img": "/lessons/diff/pptx/physics-7b/slide-08.webp",
+      "title": "PPTX Slide 8",
+      "text": ""
+    },
+    {
+      "num": 9,
+      "origNum": 9,
+      "img": "/lessons/diff/pptx/physics-7b/slide-09.webp",
+      "title": "PPTX Slide 9",
+      "text": ""
+    },
+    {
+      "num": 10,
+      "origNum": 10,
+      "img": "/lessons/diff/pptx/physics-7b/slide-10.webp",
+      "title": "PPTX Slide 10",
+      "text": ""
+    },
+    {
+      "num": 11,
+      "origNum": 11,
+      "img": "/lessons/diff/pptx/physics-7b/slide-11.webp",
+      "title": "15.1 Atoms",
+      "text": "15.1 Atoms"
+    },
+    {
+      "num": 12,
+      "origNum": 12,
+      "img": "/lessons/diff/pptx/physics-7b/slide-12.webp",
+      "title": "Never trust an atom – they make up everything",
+      "text": "Never trust an atom – they make up everything Everything around us is made of atoms Atoms are the smallest building blocks They come in 118 different types (elements)"
+    },
+    {
+      "num": 13,
+      "origNum": 13,
+      "img": "/lessons/diff/pptx/physics-7b/slide-13.webp",
+      "title": "The Atom",
+      "text": "The Atom Positively charged nucleus – contains neutrons and protons Surrounded by electrons Almost all the mass is in the nucleus – electrons weigh very little NOT TO SCALE"
+    },
+    {
+      "num": 14,
+      "origNum": 14,
+      "img": "/lessons/diff/pptx/physics-7b/slide-14.webp",
+      "title": "Atoms are empty",
+      "text": "Atoms are empty BETTER, BUT STILL NOT TO SCALE"
+    },
+    {
+      "num": 15,
+      "origNum": 15,
+      "img": "/lessons/diff/pptx/physics-7b/slide-15.webp",
+      "title": "Molecules",
+      "text": "Molecules Atoms joined together make molecules ~3 millionths of a millimetre ~20 millionths of a millimetre"
+    },
+    {
+      "num": 16,
+      "origNum": 16,
+      "img": "/lessons/diff/pptx/physics-7b/slide-16.webp",
+      "title": "REMINDER - Charge",
+      "text": "REMINDER - Charge Objects can have positive or negative charge They can also be neutral – no charge"
+    },
+    {
+      "num": 17,
+      "origNum": 17,
+      "img": "/lessons/diff/pptx/physics-7b/slide-17.webp",
+      "title": "Protons, neutrons and electrons",
+      "text": "Protons, neutrons and electrons Charge and mass for sub-atomic particles are measured in “relative mass” and “relative charge” This is in comparison with a neutron!"
+    },
+    {
+      "num": 18,
+      "origNum": 18,
+      "img": "/lessons/diff/pptx/physics-7b/slide-18.webp",
+      "title": "PPTX Slide 18",
+      "text": ""
+    },
+    {
+      "num": 19,
+      "origNum": 19,
+      "img": "/lessons/diff/pptx/physics-7b/slide-19.webp",
+      "title": "Nuclear notation",
+      "text": "Nuclear notation This diagram represents the nucleus of a lithium atom. It has 3 protons and 4 neutrons. It has a total of 7 nucleons. Li 7 3 This is the symbol for lithium. The mass number (A) represents the total number of protons and neutrons. (3 + 4 = 7) The atomic number (Z) represents the number of protons."
+    },
+    {
+      "num": 20,
+      "origNum": 20,
+      "img": "/lessons/diff/pptx/physics-7b/slide-20.webp",
+      "title": "Nuclear notation - practice",
+      "text": "Nuclear notation - practice Represent these isotopes in symbols. (a) sulfur (16 protons, 16 neutrons) mass number = 16 + 16 = 32 (b) nickel (28 protons, 32 neutrons) mass number = 28 + 32 = 60 (c) potassium (19 protons, 22 neutrons) mass number = 19 + 22 = 41 (d) lead (82 protons, 125 neutrons) mass number = 82 + 125 = 207 S 32 16 Ni 60 28 K 41 19 Pb 207 82"
+    },
+    {
+      "num": 21,
+      "origNum": 21,
+      "img": "/lessons/diff/pptx/physics-7b/slide-21.webp",
+      "title": "Protons and electrons",
+      "text": "Protons and electrons Since neutral atoms have zero total charge… Number protons = number electrons So atomic number = number of electrons too"
+    },
+    {
+      "num": 22,
+      "origNum": 22,
+      "img": "/lessons/diff/pptx/physics-7b/slide-22.webp",
+      "title": "Isotopes",
+      "text": "Isotopes Each element has a fixed number of protons, e.g. carbon always has 6 protons. Different isotopes of an element have different numbers of neutrons and so different mass numbers What is the nuclear notation for the above three isotopes?"
+    },
+    {
+      "num": 23,
+      "origNum": 23,
+      "img": "/lessons/diff/pptx/physics-7b/slide-23.webp",
+      "title": "PPTX Slide 23",
+      "text": ""
+    },
+    {
+      "num": 24,
+      "origNum": 24,
+      "img": "/lessons/diff/pptx/physics-7b/slide-24.webp",
+      "title": "PPTX Slide 24",
+      "text": ""
+    },
+    {
+      "num": 25,
+      "origNum": 25,
+      "img": "/lessons/diff/pptx/physics-7b/slide-25.webp",
+      "title": "PPTX Slide 25",
+      "text": ""
+    },
+    {
+      "num": 26,
+      "origNum": 26,
+      "img": "/lessons/diff/pptx/physics-7b/slide-26.webp",
+      "title": "15.2 Changes in the nucleus",
+      "text": "15.2 Changes in the nucleus"
+    },
+    {
+      "num": 27,
+      "origNum": 27,
+      "img": "/lessons/diff/pptx/physics-7b/slide-27.webp",
+      "title": "Radiation",
+      "text": "Radiation Large nuclei or nuclei that have absorbed energy become unstable Unstable nuclei become stable by randomly emitting radiation Radiation is really just one of five energetic particles : alpha, beta, gamma and (rare and less talked about) neutron alpha beta gamma neutron"
+    },
+    {
+      "num": 28,
+      "origNum": 28,
+      "img": "/lessons/diff/pptx/physics-7b/slide-28.webp",
+      "title": "Radiation",
+      "text": "Radiation Named ⍺, β, and ɣ before scientists understood what they are: ⍺ (alpha) particles = helium nuclei (2 protons + 2 neutrons) β (beta) particles = electrons ɣ (gamma) particles = gamma-wavelength electromagnetic waves Neutrons discovered later All of these can ionise atoms – cause loss/gain of electrons This damages human cells and causes health problems."
+    },
+    {
+      "num": 29,
+      "origNum": 29,
+      "img": "/lessons/diff/pptx/physics-7b/slide-29.webp",
+      "title": "Penetration & Ionisation",
+      "text": "Penetration & Ionisation Penetration is how easily a particle passes through matter Ionisation is how strongly ionising a particle is The more easily a particle penetrates matter, the less likely it is to react with it and ionise it Penetrates strongly = ionises weakly Penetrates weakly = ionises strongly"
+    },
+    {
+      "num": 30,
+      "origNum": 30,
+      "img": "/lessons/diff/pptx/physics-7b/slide-30.webp",
+      "title": "Subatomic summary",
+      "text": "Subatomic summary"
+    },
+    {
+      "num": 31,
+      "origNum": 31,
+      "img": "/lessons/diff/pptx/physics-7b/slide-31.webp",
+      "title": "Count-rate and activity",
+      "text": "Count-rate and activity Activity : the amount of radiation emitted from the source per second Measured in Becquerel ( Bq ) – decays per second Count-rate : the amount of radiation measured by a detector Measured in Counts per second (s -1 ) Usually less than the activity of a source – decreases with distance."
+    },
+    {
+      "num": 32,
+      "origNum": 32,
+      "img": "/lessons/diff/pptx/physics-7b/slide-32.webp",
+      "title": "Gamma is an electromagnetic wave Alpha is a helium nucleus Alpha has mass Gamma is more pe",
+      "text": "Gamma is an electromagnetic wave Alpha is a helium nucleus Alpha has mass Gamma is more penetrating Gamma is weakly ionising Gamma travels faster"
+    },
+    {
+      "num": 33,
+      "origNum": 33,
+      "img": "/lessons/diff/pptx/physics-7b/slide-33.webp",
+      "title": "alpha",
+      "text": "alpha infrared gamma"
+    },
+    {
+      "num": 34,
+      "origNum": 34,
+      "img": "/lessons/diff/pptx/physics-7b/slide-34.webp",
+      "title": "Alpha particles are absorbed by air. Most will be absorbed after travelling a few cm.",
+      "text": "Alpha particles are absorbed by air. Most will be absorbed after travelling a few cm. Ditto above. Dangerous if swallowed because nearly ALL will be absorbed by body. This will ionise many atoms in cells."
+    },
+    {
+      "num": 35,
+      "origNum": 35,
+      "img": "/lessons/diff/pptx/physics-7b/slide-35.webp",
+      "title": "PPTX Slide 35",
+      "text": ""
+    },
+    {
+      "num": 36,
+      "origNum": 36,
+      "img": "/lessons/diff/pptx/physics-7b/slide-36.webp",
+      "title": "Alpha particles are highly ionising and so very poorly penetrating. They are absorbed quic",
+      "text": "Alpha particles are highly ionising and so very poorly penetrating. They are absorbed quickly in the air (within a few cm)"
+    },
+    {
+      "num": 37,
+      "origNum": 37,
+      "img": "/lessons/diff/pptx/physics-7b/slide-37.webp",
+      "title": "PPTX Slide 37",
+      "text": ""
+    },
+    {
+      "num": 38,
+      "origNum": 38,
+      "img": "/lessons/diff/pptx/physics-7b/slide-38.webp",
+      "title": "PPTX Slide 38",
+      "text": ""
+    },
+    {
+      "num": 39,
+      "origNum": 39,
+      "img": "/lessons/diff/pptx/physics-7b/slide-39.webp",
+      "title": "15.4 Background radiation",
+      "text": "15.4 Background radiation Who in this room receives the most background radiation?"
+    },
+    {
+      "num": 40,
+      "origNum": 40,
+      "img": "/lessons/diff/pptx/physics-7b/slide-40.webp",
+      "title": "Background radiation – which?",
+      "text": "Background radiation – which?"
+    },
+    {
+      "num": 41,
+      "origNum": 41,
+      "img": "/lessons/diff/pptx/physics-7b/slide-41.webp",
+      "title": "Background radiation",
+      "text": "Background radiation Background radiation is around us all the time Two types: Natural & artificial"
+    },
+    {
+      "num": 42,
+      "origNum": 42,
+      "img": "/lessons/diff/pptx/physics-7b/slide-42.webp",
+      "title": "Background radiation – cosmic rays",
+      "text": "Background radiation – cosmic rays"
+    },
+    {
+      "num": 43,
+      "origNum": 43,
+      "img": "/lessons/diff/pptx/physics-7b/slide-43.webp",
+      "title": "Background radiation – radon",
+      "text": "Background radiation – radon Uranium in rocks release radon gas Depends on rock type; some areas worse Seeps up into everything: water, houses, food"
+    },
+    {
+      "num": 44,
+      "origNum": 44,
+      "img": "/lessons/diff/pptx/physics-7b/slide-44.webp",
+      "title": "PPTX Slide 44",
+      "text": ""
+    },
+    {
+      "num": 45,
+      "origNum": 45,
+      "img": "/lessons/diff/pptx/physics-7b/slide-45.webp",
+      "title": "Dose",
+      "text": "Dose Dose or dosage: measures total amount of radiation absorbed in a given time period. Measured in Sievert ( Sv ). Too much too quickly can kill"
+    },
+    {
+      "num": 46,
+      "origNum": 46,
+      "img": "/lessons/diff/pptx/physics-7b/slide-46.webp",
+      "title": "PPTX Slide 46",
+      "text": ""
+    },
+    {
+      "num": 47,
+      "origNum": 47,
+      "img": "/lessons/diff/pptx/physics-7b/slide-47.webp",
+      "title": "1896",
+      "text": "1896"
+    },
+    {
+      "num": 48,
+      "origNum": 48,
+      "img": "/lessons/diff/pptx/physics-7b/slide-48.webp",
+      "title": "Rontgen’s wife’s hand 1896",
+      "text": "Rontgen’s wife’s hand 1896 Becquerel’s plate 1896"
+    },
+    {
+      "num": 49,
+      "origNum": 49,
+      "img": "/lessons/diff/pptx/physics-7b/slide-49.webp",
+      "title": "Detecting radiation",
+      "text": "Detecting radiation Photographic plate Radiation reacts with plate changing its colour. Whiter = more radiation. Not very precise. Used for X-rays Geiger-Muller (GM) tube Radiation reacts with gas inside tube (ionises it) Causes electric current Used with counters for precise measurement"
+    },
+    {
+      "num": 50,
+      "origNum": 50,
+      "img": "/lessons/diff/pptx/physics-7b/slide-50.webp",
+      "title": "Photographic film",
+      "text": "Photographic film Photographic film works very similarly to photographic plates It changes colour as more radiation is absorbed (usually visible light) Except it gets DARKER with more radiation So they must be reversed (in a dark room) to look correct."
+    },
+    {
+      "num": 51,
+      "origNum": 51,
+      "img": "/lessons/diff/pptx/physics-7b/slide-51.webp",
+      "title": "PPTX Slide 51",
+      "text": ""
+    },
+    {
+      "num": 52,
+      "origNum": 52,
+      "img": "/lessons/diff/pptx/physics-7b/slide-52.webp",
+      "title": "15.3 Radioactive decay",
+      "text": "15.3 Radioactive decay"
+    },
+    {
+      "num": 53,
+      "origNum": 53,
+      "img": "/lessons/diff/pptx/physics-7b/slide-53.webp",
+      "title": "Radiation",
+      "text": "Radiation Unstable nuclei become stable by randomly emitting radiation Radiation is really just one of five energetic particles : alpha, beta, gamma and (rare and less talked about) neutron alpha beta gamma neutron REMINDER from previous lesson REMINDER from previous lesson"
+    },
+    {
+      "num": 54,
+      "origNum": 54,
+      "img": "/lessons/diff/pptx/physics-7b/slide-54.webp",
+      "title": "Radioactive Decay",
+      "text": "Radioactive Decay Nuclear decay is when a nucleus changes and releases nuclear radiation. It is a random process. We can only predict approximately how many atoms will decay each second. More unstable nuclei are more likely to decay. Not changed by heat, pressure or any other conditions. Video"
+    },
+    {
+      "num": 55,
+      "origNum": 55,
+      "img": "/lessons/diff/pptx/physics-7b/slide-55.webp",
+      "title": "Radioactive material",
+      "text": "Radioactive material Radioactive material have many billions of unstable atoms E.g. uranium rocks from mines So at any given moment, MANY radioactive particles are randomly emitted as atoms become stable."
+    },
+    {
+      "num": 56,
+      "origNum": 56,
+      "img": "/lessons/diff/pptx/physics-7b/slide-56.webp",
+      "title": "Nuclear decay notation",
+      "text": "Example alpha decay in nuclear notation: Nuclear decay notation 2 rules for all decays: Atomic and mass numbers must balance on each side of a decay equation The total charge before and after must be the same E.g. here alpha decay happens to plutonium (Pu): mass number: 240 = 236 + 4 atomic number: 94 = 92 + 2"
+    },
+    {
+      "num": 57,
+      "origNum": 57,
+      "img": "/lessons/diff/pptx/physics-7b/slide-57.webp",
+      "title": "Beta ( minus) decay",
+      "text": "Beta ( minus) decay Beta ( minus) decay happens when a nucleus has too many neutrons A neutron changes into a proton and an electron is emitted Example beta decay in nuclear notation: Total charge is the same before and after. Charge before: +1 Charge after: +2-1 = +1"
+    },
+    {
+      "num": 58,
+      "origNum": 58,
+      "img": "/lessons/diff/pptx/physics-7b/slide-58.webp",
+      "title": "Beta- plus decay",
+      "text": "Beta- plus decay Beta- plus decay happens when a nucleus has too many protons A proton changes into a neutron and an anti-electron is emitted Example beta decay in nuclear notation: Total charge is the same before and after. Before: +4 After: +3+1 = +4"
+    },
+    {
+      "num": 59,
+      "origNum": 59,
+      "img": "/lessons/diff/pptx/physics-7b/slide-59.webp",
+      "title": "Gamma decay",
+      "text": "Gamma decay Atom simply has too much energy Becomes stable by releasing energy as a gamma ray Nucleus is slightly re-arranged physically, but numbers of proton and neutrons, and mass and charge stay the same."
+    },
+    {
+      "num": 60,
+      "origNum": 60,
+      "img": "/lessons/diff/pptx/physics-7b/slide-60.webp",
+      "title": "Radioactive decay - summary",
+      "text": "Radioactive decay - summary An unstable nucleus decays: releases radiation, becomes stable Alpha decay A helium nucleus is emitted: 2 protons and 2 neutrons Beta decay A neutron turns into a proton and electron: n -> p + e - Gamma decay A gamma electromagnetic wave is emitted Neutron decay A neutron is emitted Effect on nuclei"
+    },
+    {
+      "num": 61,
+      "origNum": 61,
+      "img": "/lessons/diff/pptx/physics-7b/slide-61.webp",
+      "title": "Nuclear decay - practice",
+      "text": "Nuclear decay - practice"
+    },
+    {
+      "num": 62,
+      "origNum": 62,
+      "img": "/lessons/diff/pptx/physics-7b/slide-62.webp",
+      "title": "Nuclear decay – practice 2",
+      "text": "Nuclear decay – practice 2"
+    },
+    {
+      "num": 63,
+      "origNum": 63,
+      "img": "/lessons/diff/pptx/physics-7b/slide-63.webp",
+      "title": "Nuclear decay - practice",
+      "text": "251 87 4 2 20 10 53 25 Nuclear decay - practice 1) 2)"
+    },
+    {
+      "num": 64,
+      "origNum": 64,
+      "img": "/lessons/diff/pptx/physics-7b/slide-64.webp",
+      "title": "Unstable nuclei",
+      "text": "Unstable nuclei For every element, there is a range of isotopes that are stable – there is a range of possible number of neutrons that are stable E.g. carbon tends to have 6,7 or 8 neutrons. Any more or less and it will be unstable Nuclei can also simply have too much energy and release gamma radiation to become more stable"
+    },
+    {
+      "num": 65,
+      "origNum": 65,
+      "img": "/lessons/diff/pptx/physics-7b/slide-65.webp",
+      "title": "Unstable nuclei",
+      "text": "Unstable nuclei The shaded part of the graph shows stable nuclei (the right amount of neutrons and protons) The red dots shows an unstable nuclei that will likely decay As a nucleus decays its neutron and proton numbers change and it moves toward the ‘belt of stability’"
+    },
+    {
+      "num": 66,
+      "origNum": 66,
+      "img": "/lessons/diff/pptx/physics-7b/slide-66.webp",
+      "title": "PPTX Slide 66",
+      "text": ""
+    },
+    {
+      "num": 67,
+      "origNum": 67,
+      "img": "/lessons/diff/pptx/physics-7b/slide-67.webp",
+      "title": "15.5 Half-Life",
+      "text": "15.5 Half-Life"
+    },
+    {
+      "num": 68,
+      "origNum": 68,
+      "img": "/lessons/diff/pptx/physics-7b/slide-68.webp",
+      "title": "Half-life",
+      "text": "The time it takes the number of radioactive nuclei in a sample to decrease by 50%. The time it takes the count rate measured from a radioactive sample to decrease by 50%. You should learn both definitions! Half-life"
+    },
+    {
+      "num": 69,
+      "origNum": 69,
+      "img": "/lessons/diff/pptx/physics-7b/slide-69.webp",
+      "title": "Half-life",
+      "text": "Half-life Iodine-131 undergoes beta decay to become stable xenon-131. The half-life of Iodine-131 is approximately 8.04 days"
+    },
+    {
+      "num": 70,
+      "origNum": 70,
+      "img": "/lessons/diff/pptx/physics-7b/slide-70.webp",
+      "title": "The time it takes the number of radioactive nuclei in a sample to decrease by 50%.",
+      "text": "The time it takes the number of radioactive nuclei in a sample to decrease by 50%. The time it takes the count rate measured from a radioactive sample to decrease by 50%."
+    },
+    {
+      "num": 71,
+      "origNum": 71,
+      "img": "/lessons/diff/pptx/physics-7b/slide-71.webp",
+      "title": "Half-life practice",
+      "text": "Half-life practice The half-life of francium-223 is 22 minutes. A sample contains 10 million unstable nuclei. How many are left after 44 minutes? After 22 minutes (1 half-life) there are 5 million unstable nuclei left. After 44 minutes (2 half-lives) there are 2.5 million left. Time Unstable nuclei 0 10 000 000 22 min 5 000 000 44 min 2 500 000 + 22 + 22 halve halve"
+    },
+    {
+      "num": 72,
+      "origNum": 72,
+      "img": "/lessons/diff/pptx/physics-7b/slide-72.webp",
+      "title": "Half-life practice",
+      "text": "Half-life practice The half-life of radium-226 is 1600 years. A sample originally contains 240 000 unstable nuclei. How many are left after 6400 years? 1600 years = 1 half-life = 120 000 unstable nuclei left 3200 years = another half-life = 60 000 unstable nuclei left 4800 years = another half-life = 30 000 unstable nuclei left 6400 years = another half-life = 15 000 unstable nuclei left Time Unstable nuclei 0 240 000 1600 y 120 000 + 1600 halve 3200 y 60 000 + 1600 halve 4800 y 30 000 + 1600 halve 6400 y 15 000 + 1600 halve"
+    },
+    {
+      "num": 73,
+      "origNum": 73,
+      "img": "/lessons/diff/pptx/physics-7b/slide-73.webp",
+      "title": "Half-life",
+      "text": "At the start, all 80 nuclei in this sample are unstable. After 1 half-life, half of them have decayed, so there are 40 unstable nuclei left. After another half-life, half of the remaining unstable nuclei have decayed, leaving 20. After 3 half-lives, there are only 10 unstable nuclei left. After 4 half-lives there are only 5 unstable nuclei left. Half-life simulation"
+    },
+    {
+      "num": 74,
+      "origNum": 74,
+      "img": "/lessons/diff/pptx/physics-7b/slide-74.webp",
+      "title": "Half-life",
+      "text": "We can see how the number of unstable nuclei left changes by plotting a graph. one half-life one half-life one half-life one half-life Half-life simulation"
+    },
+    {
+      "num": 75,
+      "origNum": 75,
+      "img": "/lessons/diff/pptx/physics-7b/slide-75.webp",
+      "title": "Half-life",
+      "text": "As the number of unstable nuclei gets smaller, the activity of the source also gets less. The activity of a source changes in the same way as the number of stable nuclei left. Half-life"
+    },
+    {
+      "num": 76,
+      "origNum": 76,
+      "img": "/lessons/diff/pptx/physics-7b/slide-76.webp",
+      "title": "You can find the half-life from graphs",
+      "text": "You can find the half-life from graphs"
+    },
+    {
+      "num": 77,
+      "origNum": 77,
+      "img": "/lessons/diff/pptx/physics-7b/slide-77.webp",
+      "title": "Sheet 1 - Half-life question pack",
+      "text": "Sheet 1 - Half-life question pack"
+    },
+    {
+      "num": 78,
+      "origNum": 78,
+      "img": "/lessons/diff/pptx/physics-7b/slide-78.webp",
+      "title": "Sheet 1 - Half-life question pack",
+      "text": "Sheet 1 - Half-life question pack"
+    },
+    {
+      "num": 79,
+      "origNum": 79,
+      "img": "/lessons/diff/pptx/physics-7b/slide-79.webp",
+      "title": "Sheet 2 – Easier",
+      "text": "Sheet 2 – Easier"
+    },
+    {
+      "num": 80,
+      "origNum": 80,
+      "img": "/lessons/diff/pptx/physics-7b/slide-80.webp",
+      "title": "Sheet 2 – Easier",
+      "text": "Sheet 2 – Easier"
+    },
+    {
+      "num": 81,
+      "origNum": 81,
+      "img": "/lessons/diff/pptx/physics-7b/slide-81.webp",
+      "title": "Sheet 3 - medium",
+      "text": "Sheet 3 - medium - 2,500"
+    },
+    {
+      "num": 82,
+      "origNum": 82,
+      "img": "/lessons/diff/pptx/physics-7b/slide-82.webp",
+      "title": "Sheet 3 - medium",
+      "text": "Sheet 3 - medium"
+    },
+    {
+      "num": 83,
+      "origNum": 83,
+      "img": "/lessons/diff/pptx/physics-7b/slide-83.webp",
+      "title": "Sheet 3 - harder",
+      "text": "Sheet 3 - harder"
+    },
+    {
+      "num": 84,
+      "origNum": 84,
+      "img": "/lessons/diff/pptx/physics-7b/slide-84.webp",
+      "title": "Sheet 3 - harder",
+      "text": "Sheet 3 - harder"
+    },
+    {
+      "num": 85,
+      "origNum": 85,
+      "img": "/lessons/diff/pptx/physics-7b/slide-85.webp",
+      "title": "Carbon dating",
+      "text": "Carbon dating Certain amount of carbon-14 isotope in air and all living things Once dead, unstable carbon-14 decays How much carbon-14 in a thing that once lived determines its age"
+    },
+    {
+      "num": 86,
+      "origNum": 86,
+      "img": "/lessons/diff/pptx/physics-7b/slide-86.webp",
+      "title": "PPTX Slide 86",
+      "text": ""
+    },
+    {
+      "num": 87,
+      "origNum": 87,
+      "img": "/lessons/diff/pptx/physics-7b/slide-87.webp",
+      "title": "Half-life dice practical",
+      "text": "Half-life dice practical The dice represent radioactive atoms Each dice roll represents a unit of time, e.g. a year In this time some of the atoms will decay. The shorter the half-life, the more atoms decay. Steps Roll all 50 dice Remove any dice with black facing up (DECAYED) Record data and repeat until all dice have decayed = Example data and graph"
+    },
+    {
+      "num": 88,
+      "origNum": 88,
+      "img": "/lessons/diff/pptx/physics-7b/slide-88.webp",
+      "title": "PPTX Slide 88",
+      "text": ""
+    },
+    {
+      "num": 89,
+      "origNum": 89,
+      "img": "/lessons/diff/pptx/physics-7b/slide-89.webp",
+      "title": "Half-life dice practical",
+      "text": "Half-life dice practical = Example data and graph Answer the questions. Hint for Q.2: use your graph to calculate the half-life in three different places and take an average. simulation"
+    },
+    {
+      "num": 90,
+      "origNum": 90,
+      "img": "/lessons/diff/pptx/physics-7b/slide-90.webp",
+      "title": "11B November 2022 Results",
+      "text": "11B November 2022 Results"
+    },
+    {
+      "num": 91,
+      "origNum": 91,
+      "img": "/lessons/diff/pptx/physics-7b/slide-91.webp",
+      "title": "PPTX Slide 91",
+      "text": ""
+    },
+    {
+      "num": 92,
+      "origNum": 92,
+      "img": "/lessons/diff/pptx/physics-7b/slide-92.webp",
+      "title": "PPTX Slide 92",
+      "text": ""
+    },
+    {
+      "num": 93,
+      "origNum": 93,
+      "img": "/lessons/diff/pptx/physics-7b/slide-93.webp",
+      "title": "PPTX Slide 93",
+      "text": ""
+    },
+    {
+      "num": 94,
+      "origNum": 94,
+      "img": "/lessons/diff/pptx/physics-7b/slide-94.webp",
+      "title": "PPTX Slide 94",
+      "text": ""
+    },
+    {
+      "num": 95,
+      "origNum": 95,
+      "img": "/lessons/diff/pptx/physics-7b/slide-95.webp",
+      "title": "PPTX Slide 95",
+      "text": ""
+    },
+    {
+      "num": 96,
+      "origNum": 96,
+      "img": "/lessons/diff/pptx/physics-7b/slide-96.webp",
+      "title": "15.6 Radiation uses",
+      "text": "15.6 Radiation uses"
+    },
+    {
+      "num": 97,
+      "origNum": 97,
+      "img": "/lessons/diff/pptx/physics-7b/slide-97.webp",
+      "title": "Contamination vs irradiation",
+      "text": "Contamination vs irradiation Irradiated food has been exposed to radiation, but isn’t radioactive itself at all Contaminated food actually contains radioactive atoms Contamination is worse as a person will continue to be exposed to radiation Common misconception : radioactive atoms doesn’t just spread and cause surrounding matter to become radioactive!"
+    },
+    {
+      "num": 98,
+      "origNum": 98,
+      "img": "/lessons/diff/pptx/physics-7b/slide-98.webp",
+      "title": "Contamination is BAD",
+      "text": "Contamination is BAD"
+    },
+    {
+      "num": 99,
+      "origNum": 99,
+      "img": "/lessons/diff/pptx/physics-7b/slide-99.webp",
+      "title": "Reminders – alpha, beta and gamma",
+      "text": "Reminders – alpha, beta and gamma Which is most ionising? Which can only be stopped by concrete? Which penetrates paper but not metal?"
+    },
+    {
+      "num": 100,
+      "origNum": 100,
+      "img": "/lessons/diff/pptx/physics-7b/slide-100.webp",
+      "title": "Radioactivity uses – sterilisation",
+      "text": "Gamma -source used to irradiate and so sterilise food and surgical equipment Radiation destroys bacteria and microorganisms (by ionising) Radioactivity uses – sterilisation"
+    },
+    {
+      "num": 101,
+      "origNum": 101,
+      "img": "/lessons/diff/pptx/physics-7b/slide-101.webp",
+      "title": "PPTX Slide 101",
+      "text": ""
+    },
+    {
+      "num": 102,
+      "origNum": 102,
+      "img": "/lessons/diff/pptx/physics-7b/slide-102.webp",
+      "title": "Radioactivity uses – measuring/gauging thickness",
+      "text": "Radioactivity uses – measuring/gauging thickness To measure thickness of thin metal … radioactive beta -source and detector placed on either side Material blocks/absorbs amount dependent on thickness."
+    },
+    {
+      "num": 103,
+      "origNum": 103,
+      "img": "/lessons/diff/pptx/physics-7b/slide-103.webp",
+      "title": "PPTX Slide 103",
+      "text": ""
+    },
+    {
+      "num": 104,
+      "origNum": 104,
+      "img": "/lessons/diff/pptx/physics-7b/slide-104.webp",
+      "title": "Radioactivity uses – measuring/gauging thickness",
+      "text": "Radioactivity uses – measuring/gauging thickness Example in your book… Gamma rays used to detect amount of material stored in a big unit Amount of gamma detected depends on amount of coal that absorbed it"
+    },
+    {
+      "num": 105,
+      "origNum": 105,
+      "img": "/lessons/diff/pptx/physics-7b/slide-105.webp",
+      "title": "Radioactivity uses – smoke alarms",
+      "text": "Radioactivity uses – smoke alarms Alpha -source ionises air in circuit gap, causing current Smoke stops this, breaks circuit Alarm sounds if circuit broken"
+    },
+    {
+      "num": 106,
+      "origNum": 106,
+      "img": "/lessons/diff/pptx/physics-7b/slide-106.webp",
+      "title": "11",
+      "text": "11 Last Qs from SLG Pressure difference Displacement can question test"
+    },
+    {
+      "num": 107,
+      "origNum": 107,
+      "img": "/lessons/diff/pptx/physics-7b/slide-107.webp",
+      "title": "Radioactivity uses – tracers",
+      "text": "Radioactivity uses – tracers Contaminated water pumped into pipes Detectors used to find leaks – higher levels of radiation Same idea used in medicine for the body"
+    },
+    {
+      "num": 108,
+      "origNum": 108,
+      "img": "/lessons/diff/pptx/physics-7b/slide-108.webp",
+      "title": "Contamination vs irradiation - practice (6.32)",
+      "text": "Contamination vs irradiation - practice (6.32)"
+    },
+    {
+      "num": 109,
+      "origNum": 109,
+      "img": "/lessons/diff/pptx/physics-7b/slide-109.webp",
+      "title": "PPTX Slide 109",
+      "text": ""
+    },
+    {
+      "num": 110,
+      "origNum": 110,
+      "img": "/lessons/diff/pptx/physics-7b/slide-110.webp",
+      "title": "PPTX Slide 110",
+      "text": ""
+    },
+    {
+      "num": 111,
+      "origNum": 111,
+      "img": "/lessons/diff/pptx/physics-7b/slide-111.webp",
+      "title": "PPTX Slide 111",
+      "text": ""
+    },
+    {
+      "num": 112,
+      "origNum": 112,
+      "img": "/lessons/diff/pptx/physics-7b/slide-112.webp",
+      "title": "PPTX Slide 112",
+      "text": ""
+    },
+    {
+      "num": 113,
+      "origNum": 113,
+      "img": "/lessons/diff/pptx/physics-7b/slide-113.webp",
+      "title": "PPTX Slide 113",
+      "text": ""
+    },
+    {
+      "num": 114,
+      "origNum": 114,
+      "img": "/lessons/diff/pptx/physics-7b/slide-114.webp",
+      "title": "Precautions",
+      "text": "Precautions Shielding - led Limit dose, esp. doctors and people working with radiation Once radiation badge turns black (like photographic plate), dosage limit reached. Other protective equipment, e.g. tongs"
+    },
+    {
+      "num": 115,
+      "origNum": 115,
+      "img": "/lessons/diff/pptx/physics-7b/slide-115.webp",
+      "title": "PPTX Slide 115",
+      "text": ""
+    },
+    {
+      "num": 116,
+      "origNum": 116,
+      "img": "/lessons/diff/pptx/physics-7b/slide-116.webp",
+      "title": "11B",
+      "text": "11B"
+    },
+    {
+      "num": 117,
+      "origNum": 117,
+      "img": "/lessons/diff/pptx/physics-7b/slide-117.webp",
+      "title": "Penetration, ionisation and the body",
+      "text": "Penetration, ionisation and the body The danger of radioactive materials depends on what they emit and where they are: External sources Alpha all stopped by skin - not so dangerous Gamma penetrates through skin to internal organs – very dangerous Internal sources (e.g. swallowed) All alpha emissions absorbed by internal organs so very very dangerous Gamma less dangerous as will leave body"
+    },
+    {
+      "num": 118,
+      "origNum": 118,
+      "img": "/lessons/diff/pptx/physics-7b/slide-118.webp",
+      "title": "Dangers - burns and mutation",
+      "text": "Dangers - burns and mutation Low doses – damage to skin and burns High doses – damage to DNA in cells, possibly leading to mutations and/or cancerous tumours"
+    },
+    {
+      "num": 119,
+      "origNum": 119,
+      "img": "/lessons/diff/pptx/physics-7b/slide-119.webp",
+      "title": "Carbon dating",
+      "text": "Carbon dating Certain amount of carbon-14 isotope in air and all living things Once dead, unstable carbon-14 decays How much carbon-14 in a thing that once lived determines its age"
+    },
+    {
+      "num": 120,
+      "origNum": 120,
+      "img": "/lessons/diff/pptx/physics-7b/slide-120.webp",
+      "title": "PPTX Slide 120",
+      "text": ""
+    },
+    {
+      "num": 121,
+      "origNum": 121,
+      "img": "/lessons/diff/pptx/physics-7b/slide-121.webp",
+      "title": "15.7 Nuclear radiation in medicine",
+      "text": "15.7 Nuclear radiation in medicine"
+    },
+    {
+      "num": 122,
+      "origNum": 122,
+      "img": "/lessons/diff/pptx/physics-7b/slide-122.webp",
+      "title": "Tumours",
+      "text": "Tumours Tumours are lumps of our cells multiplying out of control We detect and destroy them using radioactivity"
+    },
+    {
+      "num": 123,
+      "origNum": 123,
+      "img": "/lessons/diff/pptx/physics-7b/slide-123.webp",
+      "title": "Detection – medical tracers",
+      "text": "Detection – medical tracers Radioactive tracer material injected, swallowed or inhaled Usually gamma sources Equipment (PET scanner) detects radiation to find where in the blood/body the radioactive material goes."
+    },
+    {
+      "num": 124,
+      "origNum": 124,
+      "img": "/lessons/diff/pptx/physics-7b/slide-124.webp",
+      "title": "Detection – medical tracers",
+      "text": "Gamma source used as is most penetrating – limits absorption Material with a short half-life used as radioactive material quickly decays, limiting time body is exposed to radioactivity As it decays quickly it must be produced nearby and used quickly, before it decays Detection – medical tracers"
+    },
+    {
+      "num": 125,
+      "origNum": 125,
+      "img": "/lessons/diff/pptx/physics-7b/slide-125.webp",
+      "title": "PPTX Slide 125",
+      "text": ""
+    },
+    {
+      "num": 126,
+      "origNum": 126,
+      "img": "/lessons/diff/pptx/physics-7b/slide-126.webp",
+      "title": "PPTX Slide 126",
+      "text": ""
+    },
+    {
+      "num": 127,
+      "origNum": 127,
+      "img": "/lessons/diff/pptx/physics-7b/slide-127.webp",
+      "title": "Gamma camera",
+      "text": "Gamma camera Same idea as X-ray machine: Gamma rays are fired from one side of object… And are detected on the other side to form images. Compared to X-ray machines: Pros : more sensitive and easier machines to move around Con : expensive"
+    },
+    {
+      "num": 128,
+      "origNum": 128,
+      "img": "/lessons/diff/pptx/physics-7b/slide-128.webp",
+      "title": "PET scanners",
+      "text": "PET scanners Beta-plus source is injected Beta-plus source decays, emitting positrons that collide with nearby free electrons Electron and positron destroy each other, producing a gamma photon. PET : positron emission tomography"
+    },
+    {
+      "num": 129,
+      "origNum": 129,
+      "img": "/lessons/diff/pptx/physics-7b/slide-129.webp",
+      "title": "Treating cancerous tumours",
+      "text": "Intense beams of gamma rays fired on tumours Beams fired from different directions to limit damage to nearby healthy cells Treating cancerous tumours Radiotherapy - using radiation Chemotherapy - using drugs BEYOND GCSE"
+    },
+    {
+      "num": 130,
+      "origNum": 130,
+      "img": "/lessons/diff/pptx/physics-7b/slide-130.webp",
+      "title": "Treatment– internal vs. external",
+      "text": "Tumours can be treated in one of two ways Source is external , e.g. a machine or source emits radiation at tumour Source is internal , placed on or near tumour Treatment– internal vs. external"
+    },
+    {
+      "num": 131,
+      "origNum": 131,
+      "img": "/lessons/diff/pptx/physics-7b/slide-131.webp",
+      "title": "PPTX Slide 131",
+      "text": ""
+    },
+    {
+      "num": 132,
+      "origNum": 132,
+      "img": "/lessons/diff/pptx/physics-7b/slide-132.webp",
+      "title": "1",
+      "text": "1 2 3 4 5 6 7"
+    },
+    {
+      "num": 133,
+      "origNum": 133,
+      "img": "/lessons/diff/pptx/physics-7b/slide-133.webp",
+      "title": "PPTX Slide 133",
+      "text": ""
+    },
+    {
+      "num": 134,
+      "origNum": 134,
+      "img": "/lessons/diff/pptx/physics-7b/slide-134.webp",
+      "title": "PPTX Slide 134",
+      "text": ""
+    }
+  ]
+}

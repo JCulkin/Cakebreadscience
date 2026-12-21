@@ -840,12 +840,24 @@
             {
               "code": "7b",
               "title": "Radioactivity",
-              "spec": "7.2–7.16"
+              "spec": "7.2–7.16",
+              "reviewRound": 1,
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-21",
+              "versions": []
             },
             {
               "code": "7c",
               "title": "Fission and fusion",
-              "spec": "7.17–7.26"
+              "spec": "7.17–7.26",
+              "reviewRound": 1,
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-21",
+              "versions": []
             }
           ]
         },
