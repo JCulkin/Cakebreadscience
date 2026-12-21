@@ -362,6 +362,7 @@ h1 {
       <div class="pill-group" id="cat-pills"></div>
       <div class="pill-group" id="st-pills">
         <button type="button" class="fpill on" data-st="all">All</button>
+        <button type="button" class="fpill" data-st="new">New batch</button>
         <button type="button" class="fpill" data-st="kept">Kept</button>
         <button type="button" class="fpill" data-st="cut">Cut</button>
       </div>
@@ -455,6 +456,7 @@ h1 {
     filtered = photos.filter(p => {
       if (curCat !== 'all' && p.cat !== curCat) return false;
       const isCut = cutSet.has(p.id);
+      if (curSt === 'new' && p.batch !== 2) return false;
       if (curSt === 'kept' && isCut) return false;
       if (curSt === 'cut' && !isCut) return false;
       return true;
