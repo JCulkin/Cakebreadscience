@@ -3318,46 +3318,160 @@ function setActiveChordInst(song, inst) {
   MusicStore.setPref("chordPopupInst", clean);
 }
 
+function extractAllUkeItems(song) {
+  if (!song || typeof ChordEngine === "undefined") return [];
+  const seen = new Set();
+  const items = [];
+  const existingUke = new Map();
+  const existingMeta = new Map();
+
+  for (const box of (song.boxes || [])) {
+    if (box.kind === "ukulele") {
+      for (const it of (box.items || [])) {
+        const clean = (it.chord || "").replace(/[*?`]+$/, "").trim();
+        if (clean) existingUke.set(clean.toLowerCase(), it);
+      }
+    } else if (box.kind === "voicings" || box.kind === "piano") {
+      for (const it of (box.items || [])) {
+        const clean = (it.chord || "").replace(/[*?`]+$/, "").trim();
+        if (clean && !existingMeta.has(clean.toLowerCase())) existingMeta.set(clean.toLowerCase(), it);
+      }
+    }
+  }
+
+  const addChord = (rawTok, colHint) => {
+    const clean = (rawTok || "").replace(/[*?`]+$/, "").trim();
+    if (!clean) return;
+    const key = clean.toLowerCase();
+    if (seen.has(key)) return;
+    if (!ChordEngine.parseChordSpec(clean)) return;
+    seen.add(key);
+    const uIt = existingUke.get(key);
+    if (uIt && uIt.frets) {
+      items.push({ chord: uIt.chord, frets: uIt.frets, alt: uIt.alt, col: uIt.col || colHint || "", note: uIt.note || "" });
+      return;
+    }
+    const mIt = existingMeta.get(key);
+    const shapes = ChordEngine.lookupUkeVoicings(clean, song);
+    items.push({
+      chord: clean,
+      frets: shapes.length ? shapes[0].frets : "",
+      col: (mIt && mIt.col) || colHint || "",
+      note: ""
+    });
+  };
+
+  // Preserve explicit ukulele box ordering first if present
+  for (const box of (song.boxes || [])) {
+    if (box.kind === "ukulele") {
+      for (const it of (box.items || [])) addChord(it.chord, it.col);
+    }
+  }
+
+  // Scan all chord lines in main sheet (and any riff/lyrics boxes) in order of appearance
+  const scanLines = (lines) => {
+    for (const ln of (lines || [])) {
+      if (!ln || !ln.length || isTabLine(ln)) continue;
+      const chordRow = isChordLine(ln);
+      for (const r of ln) {
+        if (r[1] === "note") continue;
+        const isBoldCh = r[2] === 1 && !/\[/.test(r[0]) && isChordLine([r]);
+        if (!chordRow && !isBoldCh) continue;
+        const col = r[1] || "";
+        const parts = r[0].split(/(\s+|[,|–—→]|->)/);
+        let prevWord = "";
+        for (const part of parts) {
+          if (!part || /^(\s+|[,|–—→]|->)$/.test(part)) continue;
+          let core = part.replace(/^[(\[]+/, "");
+          while (core.length > 1 && /[.,:;]$/.test(core)) core = core.slice(0, -1);
+          while (core.length > 1 && core.endsWith("]") && !core.includes("[")) core = core.slice(0, -1);
+          while (core.length > 1 && core.endsWith(")") && (core.split("(").length - 1) < (core.split(")").length - 1)) core = core.slice(0, -1);
+          const cleanWord = core.toLowerCase();
+          if (CHORD_TOK_RE.test(core)) {
+            if (!(core.length === 1 && /^[A-G]$/.test(core) && /^(part|section|verse|chorus|bridge|interlude|outro|intro|ending|riff|tag|bar|ending|solo|coda|theme|figure|fig|pattern|motif|fill|turnaround|vamp|break)$/i.test(prevWord))) {
+              addChord(core, col);
+            }
+          }
+          prevWord = cleanWord;
+        }
+      }
+    }
+  };
+
+  scanLines(song.lines);
+  for (const box of (song.boxes || [])) {
+    if (box.kind === "riff" || box.kind === "lyrics") scanLines(box.lines);
+  }
+  // Include any remaining chords listed in voicings/piano boxes
+  for (const box of (song.boxes || [])) {
+    if (box.kind === "voicings" || box.kind === "piano") {
+      for (const it of (box.items || [])) addChord(it.chord, it.col);
+    }
+  }
+  return items;
+}
+
 function getVisibleSideBoxes(song) {
   const hideChords = MusicStore.state.chordMode === "none";
   const sideInst = getActiveChordInst(song);
   const boxes = song.boxes || [];
   const hasExplicitPiano = boxes.some(b => b.kind === "piano");
   const hasExplicitGuitar = boxes.some(b => b.kind === "voicings");
-  const hasExplicitUke = boxes.some(b => b.kind === "ukulele");
   const out = [];
+  let addedUkeAll = false;
+
+  const makeAllUkeBox = (baseBox) => {
+    const allItems = extractAllUkeItems(song);
+    if (!allItems.length) return null;
+    const baseTitle = baseBox && baseBox.kind === "ukulele" && baseBox.title
+      ? baseBox.title.replace(/\s*\(\d+\)\s*$/, "")
+      : "Ukulele Chords";
+    return {
+      kind: "ukulele",
+      title: `${baseTitle} (${allItems.length})`,
+      items: allItems
+    };
+  };
+
   boxes.forEach((box, origIdx) => {
-    if (box.kind === "voicings") {
-      if (hideChords) return;
-      if (sideInst === "guitar") {
-        out.push({ box, origIdx, renderAs: "guitar" });
-      } else if (sideInst === "ukulele" && !hasExplicitUke) {
-        out.push({ box, origIdx, renderAs: "ukulele-from-other" });
-      } else if (sideInst === "piano" && !hasExplicitPiano) {
-        out.push({ box, origIdx, renderAs: "piano-from-voicings" });
-      }
-    } else if (box.kind === "piano") {
-      if (hideChords) return;
-      if (sideInst === "piano") {
-        out.push({ box, origIdx, renderAs: "piano" });
-      } else if (sideInst === "ukulele" && !hasExplicitUke) {
-        out.push({ box, origIdx, renderAs: "ukulele-from-other" });
-      } else if (sideInst === "guitar" && !hasExplicitGuitar) {
-        out.push({ box, origIdx, renderAs: "guitar-from-piano" });
-      }
-    } else if (box.kind === "ukulele") {
+    if (box.kind === "voicings" || box.kind === "piano" || box.kind === "ukulele") {
       if (hideChords) return;
       if (sideInst === "ukulele") {
-        out.push({ box, origIdx, renderAs: "ukulele" });
-      } else if (sideInst === "piano" && !hasExplicitPiano) {
-        out.push({ box, origIdx, renderAs: "piano-from-voicings" });
-      } else if (sideInst === "guitar" && !hasExplicitGuitar) {
-        out.push({ box, origIdx, renderAs: "guitar-from-piano" });
+        if (!addedUkeAll) {
+          const uBox = makeAllUkeBox(box);
+          if (uBox) out.push({ box: uBox, origIdx, renderAs: "ukulele" });
+          addedUkeAll = true;
+        }
+        return;
+      }
+      if (box.kind === "voicings") {
+        if (sideInst === "guitar") {
+          out.push({ box, origIdx, renderAs: "guitar" });
+        } else if (sideInst === "piano" && !hasExplicitPiano) {
+          out.push({ box, origIdx, renderAs: "piano-from-voicings" });
+        }
+      } else if (box.kind === "piano") {
+        if (sideInst === "piano") {
+          out.push({ box, origIdx, renderAs: "piano" });
+        } else if (sideInst === "guitar" && !hasExplicitGuitar) {
+          out.push({ box, origIdx, renderAs: "guitar-from-piano" });
+        }
+      } else if (box.kind === "ukulele") {
+        if (sideInst === "piano" && !hasExplicitPiano) {
+          out.push({ box, origIdx, renderAs: "piano-from-voicings" });
+        } else if (sideInst === "guitar" && !hasExplicitGuitar) {
+          out.push({ box, origIdx, renderAs: "guitar-from-piano" });
+        }
       }
     } else {
       out.push({ box, origIdx, renderAs: box.kind });
     }
   });
+
+  if (sideInst === "ukulele" && !hideChords && !addedUkeAll) {
+    const uBox = makeAllUkeBox(null);
+    if (uBox) out.unshift({ box: uBox, origIdx: -1, renderAs: "ukulele" });
+  }
   return out;
 }
 
@@ -3578,7 +3692,7 @@ function computeSmartSideWidth(song, viewLines, availW) {
 
   const tabCharW = m.tabFs * 0.605;
   getVisibleSideBoxes(song).forEach(({ box, renderAs }) => {
-    if (renderAs === "guitar") {
+    if (renderAs === "guitar" || renderAs === "guitar-from-piano" || renderAs === "ukulele" || renderAs === "ukulele-from-other") {
       const items = box.items || [];
       const n = items.length;
       const maxPair = items.reduce((mx, it) => Math.max(mx, (it.chord || "").length + (it.frets || "").length), 10);
@@ -3692,7 +3806,7 @@ function estimateTightSideRightWidth(song, sideFs, maxSideW, availH) {
         if (txt) maxPx = Math.max(maxPx, measureProportionalPx(txt, m.lyricsFs));
       }
       needW = Math.max(needW, Math.ceil(maxPx) + 30);
-    } else if (renderAs === "guitar") {
+    } else if (renderAs === "guitar" || renderAs === "guitar-from-piano" || renderAs === "ukulele" || renderAs === "ukulele-from-other") {
       const n = (box.items || []).length;
       const chipW = isDiag ? m.diagMin : Math.max(96, Math.round(156 * m.scale));
       const rowH = isDiag ? Math.round(176 * m.scale) : Math.round(46 * m.scale);
