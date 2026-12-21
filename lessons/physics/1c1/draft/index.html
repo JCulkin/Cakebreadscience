@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Physics 1c1 · Forces, Newton&#x27;s laws &amp; weight · Revision Notes · Cakebread Science</title>
+<script>if(location.hash==='#present')location.replace('deck.html'+location.search+'#present');</script>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/lessons/assets/study.css">
+<link rel="stylesheet" href="/lessons/tags.css">
+<link rel="stylesheet" href="/lessons/assets/exam-bank.css">
+</head>
+<body class="subj-physics" data-status="draft" data-updated="2026-12-21" data-topic="physics/1c1">
+<div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
+
+<header class="shead">
+  <div class="shead-in">
+    <div class="crumb">
+      <a href="/">🏠 Home</a>
+      <span>·</span>
+      <a href="/lessons/">← All lessons</a>
+      <span>·</span>
+      <a href="deck.html">🎞 Class Slides</a>
+      <span class="status-chip">Under review</span>
+    </div>
+    <div class="kick">IGCSE Physics · 1 Forces and motion</div>
+    <h1>1c1 <span>Forces, Newton&#x27;s laws &amp; weight</span></h1>
+  </div>
+</header>
+<div class="stripes"><i style="height:3px;background:var(--acc)"></i><i style="height:8px;background:var(--paper)"></i><i style="height:2px;background:#111"></i></div>
+
+<main class="wrap">
+<details class="specbox">
+  <summary>What you need to know (Edexcel IGCSE specification 1.11–1.18)</summary>
+  <ol>
+    <li><b>1.11</b><span>describe the effects of forces between bodies such as changes in speed, shape or direction</span></li>
+    <li><b>1.12</b><span>identify different types of force such as gravitational or electrostatic</span></li>
+    <li><b>1.16</b><span>know that friction is a force that opposes motion</span></li>
+    <li><b>1.17</b><span>know and use the relationship between unbalanced force, mass and acceleration: force = mass × acceleration (<i>F</i> = <i>m</i> × <i>a</i>)</span></li>
+    <li><b>1.18</b><span>know and use the relationship between weight, mass and gravitational field strength: weight = mass × gravitational field strength (<i>W</i> = <i>m</i> × <i>g</i>)</span></li>
+  </ol>
+</details>
+
+<section class="step" id="forces-friction" data-toc="Forces &amp; friction">
+  <h2>Types of force, friction &amp; vectors <span class="spec">1.11</span><span class="spec">1.12</span><span class="spec da-only">1.13</span><span class="spec da-only">1.14</span><span class="spec da-only">1.15</span><span class="spec">1.16</span></h2>
+  <p>A <b>force</b> is a push or pull measured in <b>newtons (<span style="white-space:nowrap">N</span>)</b> that arises when two bodies interact — an unbalanced force can change an object’s <b>speed</b>, <b>direction of motion</b>, or <b>shape</b>:</p>
+
+  <div class="grid2" style="align-items:stretch">
+    <figure class="pic" data-nomatch>
+      <svg viewBox="0 0 560 340" style="width:100%;height:auto;display:block" role="img" aria-label="Free-body diagram of a block moving right along a surface: upward normal reaction at 90 degrees, downward weight, forward thrust, and backward friction opposing motion" font-family="Barlow,Arial,sans-serif">
+        <defs>
+          <marker id="nF1R" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker>
+          <marker id="nF1G" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#005e22"/></marker>
+          <marker id="nF1B" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker>
+        </defs>
+        <rect x="30" y="216" width="500" height="18" rx="4" fill="#d6d3d1" stroke="#111" stroke-width="3"/>
+        <rect x="205" y="136" width="150" height="80" rx="8" fill="#fde68a" stroke="#111" stroke-width="3.5"/>
+        <rect x="280" y="196" width="20" height="20" fill="none" stroke="#005e22" stroke-width="2.5"/>
+        <!-- Motion -->
+        <line x1="210" y1="106" x2="355" y2="106" stroke="#1d4ed8" stroke-width="4.5" stroke-dasharray="9 6" marker-end="url(#nF1B)"/>
+        <text x="282" y="90" text-anchor="middle" font-size="19" font-weight="900" fill="#1d4ed8">Motion →</text>
+        <!-- Normal reaction -->
+        <line x1="280" y1="136" x2="280" y2="32" stroke="#005e22" stroke-width="6" marker-end="url(#nF1G)"/>
+        <text x="392" y="48" text-anchor="middle" font-size="20" font-weight="900" fill="#005e22">Normal reaction (90°)</text>
+        <!-- Thrust -->
+        <line x1="355" y1="176" x2="495" y2="176" stroke="#005e22" stroke-width="6" marker-end="url(#nF1G)"/>
+        <text x="448" y="156" text-anchor="middle" font-size="20" font-weight="900" fill="#005e22">Thrust</text>
+        <!-- Friction opposing motion -->
+        <line x1="205" y1="206" x2="75" y2="206" stroke="#dc2626" stroke-width="6" marker-end="url(#nF1R)"/>
+        <text x="125" y="186" text-anchor="middle" font-size="20" font-weight="900" fill="#dc2626">Friction</text>
+        <!-- Weight -->
+        <line x1="280" y1="216" x2="280" y2="314" stroke="#dc2626" stroke-width="6" marker-end="url(#nF1R)"/>
+        <text x="348" y="302" font-size="20" font-weight="900" fill="#dc2626">Weight</text>
+      </svg>
+      <figcaption><b>Contact &amp; non-contact forces:</b> normal reaction pushes at <b>90°</b> to the surface; <b>friction</b> always acts opposite to motion.</figcaption>
+    </figure>
+
+    <figure class="pic cover">
+      <img decoding="async" loading="lazy" src="img/fc-wind-tunnel.webp" alt="Car inside a wind tunnel with smoke streamlines illustrating air resistance">
+      <figcaption><b>Air resistance (drag):</b> fluid friction caused by colliding with air molecules — increases with <b>speed</b> and frontal <b>surface area</b> (streamlining reduces drag).</figcaption>
+    </figure>
+  </div>
+
+  <ul class="pts">
+    <li><b>Non-contact forces</b> (act at a distance without touching): <b>gravitational force (weight)</b> between masses, <b>electrostatic force</b> between electric charges, and <b>magnetic force</b> between poles/magnetic metals.</li>
+    <li><b>Contact forces</b> (objects must touch): <b>normal reaction</b> (perpendicular 90° support from a surface), <b>friction</b>, <b>air resistance / water drag</b>, <b>thrust</b> (driving push from engines/tyres), <b>tension</b> (pull in a taut rope/spring), and <b>upthrust</b> (upward fluid push on a submerged or floating object).</li>
+    <li><b>Friction always opposes motion (<span class="nt">1.16</span>):</b> microscopic surface ridges rub past one another, opposing sliding motion and transferring energy mechanically from the <b>kinetic store</b> to the <b>thermal store</b> of the surfaces and surroundings.</li>
+    <li><b>Examiner wording guard:</b> always label the downward pull on an object <b>weight</b> or <b>gravitational force</b> (examiners reject writing <i>“gravity”</i> alone for a force), and never confuse forces in <b>newtons (<span style="white-space:nowrap">N</span>)</b> with energy stores such as <i>kinetic</i> or <i>thermal</i> energy in <b>joules (<span style="white-space:nowrap">J</span>)</b>.</li>
+  </ul>
+
+  <div class="da-block">
+    <span class="tag-pill da">Double Award only · 1.13, 1.14, 1.15</span>
+    <h3 style="margin-top:4px">Scalars, vectors &amp; resultant force along a line</h3>
+    <ul class="pts">
+      <li><b>Scalar quantities</b> have <b>magnitude (size) only</b>: <b>distance</b>, <b>speed</b>, <b>mass</b>, <b>time</b>, and <b>energy</b>.</li>
+      <li><b>Vector quantities</b> have <b>both magnitude and direction</b>: <b>displacement</b>, <b>velocity</b>, <b>acceleration</b>, <b>force</b>, and <b>weight</b>.</li>
+      <li><b>Resultant force along a line (<span class="nt">1.15</span>):</b> the single force that has the same effect as all forces acting on the object combined. <b>Add</b> forces acting in the <b>same direction</b> and <b>subtract</b> forces acting in <b>opposite directions</b> — always state both the size (<span style="white-space:nowrap">N</span>) and direction!</li>
+    </ul>
+
+    <figure class="pic" data-nomatch>
+      <svg viewBox="0 0 880 220" style="width:100%;height:auto;display:block" role="img" aria-label="Length-scaled free-body diagram of a car: 2700 N forward thrust right and 900 N backward drag left combine into 1800 N resultant force to the right" font-family="Barlow,Arial,sans-serif">
+        <defs>
+          <marker id="nResG" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#005e22"/></marker>
+          <marker id="nResR" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker>
+        </defs>
+        <rect x="155" y="92" width="120" height="54" rx="12" fill="#3b82f6" stroke="#111" stroke-width="3.5"/>
+        <circle cx="182" cy="148" r="12" fill="#111"/><circle cx="248" cy="148" r="12" fill="#111"/>
+        <!-- 2700 N = 180 px; 900 N = 60 px (exact 3:1 length ratio!) -->
+        <line x1="275" y1="119" x2="455" y2="119" stroke="#005e22" stroke-width="7" marker-end="url(#nResG)"/>
+        <text x="365" y="92" text-anchor="middle" font-size="21" font-weight="900" fill="#005e22">Thrust = 2700 N</text>
+        <line x1="155" y1="119" x2="95" y2="119" stroke="#dc2626" stroke-width="7" marker-end="url(#nResR)"/>
+        <text x="102" y="92" text-anchor="middle" font-size="21" font-weight="900" fill="#dc2626">Drag = 900 N</text>
+        <text x="515" y="132" text-anchor="middle" font-size="40" font-weight="900" fill="#111">=</text>
+        <!-- Resultant 1800 N = 120 px -->
+        <rect x="575" y="92" width="120" height="54" rx="12" fill="#dcfce7" stroke="#005e22" stroke-width="3.5"/>
+        <line x1="695" y1="119" x2="815" y2="119" stroke="#005e22" stroke-width="7.5" marker-end="url(#nResG)"/>
+        <text x="720" y="72" text-anchor="middle" font-size="22" font-weight="900" fill="#005e22">Resultant = 1800 N forwards</text>
+        <text x="440" y="198" text-anchor="middle" font-size="19" font-weight="800" fill="#334155">Arrow lengths drawn to scale (3 : 1 → resultant 2 units forwards)</text>
+      </svg>
+    </figure>
+
+    <div class="worked" style="margin-bottom:0">
+      <div class="callout-tag">Worked example — Resultant force along a line</div>
+      <ol>
+        <li>A hot-air balloon experiences an upward <b>upthrust of 14 500 N</b> and a downward <b>weight of 12 000 N</b>.</li>
+        <li>Forces act in opposite vertical directions, so subtract: <i>R</i> = 14 500 − 12 000 = <b>2500 N upwards</b>.</li>
+      </ol>
+      <details class="your-turn">
+        <summary>Now you try: two tugboats pull a barge east with 4000 N and 3500 N while water drag acts west with 2200 N. Find the resultant force.</summary>
+        <div class="yt-ans">Total east = 4000 + 3500 = 7500 N → subtract opposing west drag: 7500 − 2200 = <b>5300 N east</b>.</div>
+      </details>
+    </div>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 3 done</span></div>
+    <div class="mq" data-a="2" data-why="Gravitational, electrostatic and magnetic forces are non-contact forces acting across space without physical contact.">
+      <div class="mq-stem">1. Which list contains ONLY non-contact forces?</div>
+      <div class="mq-opts">
+        <button>Friction, normal reaction and tension</button>
+        <button>Weight, upthrust and air resistance</button>
+        <button>Gravitational force, electrostatic force and magnetic force</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="0" data-why="Friction always acts opposite to the direction of sliding motion and transfers kinetic energy to thermal energy.">
+      <div class="mq-stem">2. A crate slides to the left across a rough warehouse floor. In which direction does friction act on the crate?</div>
+      <div class="mq-opts">
+        <button>To the right (opposing motion)</button>
+        <button>To the left (same direction as motion)</button>
+        <button>Vertically upwards at 90° to the floor</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq da-only" data-a="1" data-why="Vectors have both magnitude and direction (velocity, force, weight); scalars have magnitude only (speed, mass, energy).">
+      <div class="mq-stem">3. Why is force classified as a vector quantity whereas mass is a scalar?</div>
+      <div class="mq-opts">
+        <button>Force is measured in kilograms whereas mass is measured in newtons</button>
+        <button>Force has both magnitude and direction, whereas mass has magnitude only</button>
+        <button>Force stays constant everywhere, whereas mass changes on different planets</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<section class="step" id="newton-fma" data-toc="F = m × a">
+  <h2>Balanced forces &amp; <span class="nt"><i>F</i> = <i>m</i> × <i>a</i></span> <span class="spec">1.17</span></h2>
+  <p>An <b>unbalanced (resultant) force</b> causes an object to <b>accelerate</b> in the direction of that force — proportional to the force and inversely proportional to the object’s mass:</p>
+
+  <div class="eq-card learn">
+    <span class="eq-tag">Learn this equation</span>
+    <div class="eq-words"><span>unbalanced force (N) = mass (kg) × acceleration (m/s²)</span></div>
+    <div class="eq-sym"><i>F</i> = <i>m</i> × <i>a</i></div>
+  </div>
+
+  <figure class="pic" data-nomatch>
+    <svg viewBox="0 0 1120 310" style="width:100%;height:auto;display:block" role="img" aria-label="Side-by-side misconception buster: BOTH a parked car at rest (v = 0 m/s) AND a car travelling at constant velocity (v = 20 m/s right, thrust 900 N equals drag 900 N) have zero resultant force R = 0 N and zero acceleration a = 0 m/s squared" font-family="Barlow,Arial,sans-serif">
+      <defs>
+        <marker id="nBfG" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#005e22"/></marker>
+        <marker id="nBfR" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker>
+        <marker id="nBfB" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker>
+      </defs>
+      <!-- Left: At Rest -->
+      <rect x="16" y="14" width="525" height="282" rx="14" fill="#f0fdf4" stroke="#15803d" stroke-width="3.5"/>
+      <text x="278" y="50" text-anchor="middle" font-size="24" font-weight="900" fill="#15803d">1. At rest (v = 0 m/s) — BALANCED</text>
+      <line x1="65" y1="196" x2="490" y2="196" stroke="#334155" stroke-width="3.5"/>
+      <rect x="208" y="146" width="140" height="44" rx="12" fill="#3b82f6" stroke="#111" stroke-width="3.5"/>
+      <circle cx="236" cy="192" r="13" fill="#111"/><circle cx="320" cy="192" r="13" fill="#111"/>
+      <line x1="278" y1="146" x2="278" y2="82" stroke="#005e22" stroke-width="6" marker-end="url(#nBfG)"/>
+      <text x="382" y="108" text-anchor="middle" font-size="19" font-weight="900" fill="#005e22">Normal = 12 kN</text>
+      <line x1="278" y1="196" x2="278" y2="260" stroke="#dc2626" stroke-width="6" marker-end="url(#nBfR)"/>
+      <text x="382" y="246" text-anchor="middle" font-size="19" font-weight="900" fill="#dc2626">Weight = 12 kN</text>
+      <text x="135" y="274" text-anchor="middle" font-size="21" font-weight="900" fill="#111">R = 0 N → a = 0</text>
+
+      <!-- Right: Steady Velocity -->
+      <rect x="579" y="14" width="525" height="282" rx="14" fill="#eff6ff" stroke="#1d4ed8" stroke-width="3.5"/>
+      <text x="841" y="50" text-anchor="middle" font-size="23" font-weight="900" fill="#1d4ed8">2. Steady velocity (20 m/s →) — BALANCED!</text>
+      <line x1="628" y1="196" x2="1055" y2="196" stroke="#334155" stroke-width="3.5"/>
+      <line x1="770" y1="104" x2="925" y2="104" stroke="#1d4ed8" stroke-width="4.5" stroke-dasharray="8 6" marker-end="url(#nBfB)"/>
+      <text x="845" y="88" text-anchor="middle" font-size="19" font-weight="900" fill="#1d4ed8">Constant 20 m/s →</text>
+      <rect x="771" y="146" width="140" height="44" rx="12" fill="#3b82f6" stroke="#111" stroke-width="3.5"/>
+      <circle cx="799" cy="192" r="13" fill="#111"/><circle cx="883" cy="192" r="13" fill="#111"/>
+      <line x1="911" y1="168" x2="1025" y2="168" stroke="#005e22" stroke-width="6.5" marker-end="url(#nBfG)"/>
+      <text x="995" y="140" text-anchor="middle" font-size="19" font-weight="900" fill="#005e22">Thrust = 900 N</text>
+      <line x1="771" y1="168" x2="657" y2="168" stroke="#dc2626" stroke-width="6.5" marker-end="url(#nBfR)"/>
+      <text x="692" y="140" text-anchor="middle" font-size="19" font-weight="900" fill="#dc2626">Drag = 900 N</text>
+      <text x="841" y="274" text-anchor="middle" font-size="21" font-weight="900" fill="#1e3a8a">Thrust = Drag → R = 0 N → a = 0 m/s²!</text>
+    </svg>
+    <figcaption><b>Crucial physics rule:</b> steady motion in a straight line requires <b>ZERO resultant force</b> — a forward resultant force causes <b>acceleration</b>, not constant speed!</figcaption>
+  </figure>
+
+  <ul class="pts">
+    <li><b>Balanced forces (<span style="white-space:nowrap"><i>R</i> = 0 N</span> → <span style="white-space:nowrap"><i>a</i> = 0 m/s²</span>):</b> a stationary object stays at rest, and an already-moving object keeps moving at <b>constant velocity</b> (same speed and straight-line direction).</li>
+    <li><b>Unbalanced forces (<span style="white-space:nowrap"><i>R</i> ≠ 0 N</span> → accelerates):</b> the object speeds up, slows down, or <b>changes direction</b> (e.g. a satellite orbiting Earth at steady speed is continuously accelerating because its direction changes).</li>
+    <li><b>Rearranged algebraically:</b> <b><i>a</i> = <i>F</i> ÷ <i>m</i></b> &nbsp;|&nbsp; <b><i>m</i> = <i>F</i> ÷ <i>a</i></b>. Convert units before substituting: <span style="white-space:nowrap"><b>g</b> → ÷ 1000 kg</span>, <span style="white-space:nowrap"><b>tonnes</b> → × 1000 kg</span>, and <span style="white-space:nowrap"><b>kN</b> → × 1000 N</span>.</li>
+  </ul>
+
+  <div class="worked">
+    <div class="callout-tag">Worked example — Unbalanced force &amp; acceleration</div>
+    <ol>
+      <li>A <b>1.5 tonne</b> delivery van has a forward engine thrust of <b>3900 N</b> while total friction and air resistance equal <b>1200 N</b>. Calculate its acceleration.</li>
+      <li>Convert mass to SI: <i>m</i> = 1.5 × 1000 = <b>1500 kg</b>. Find resultant force first: <i>F</i> = 3900 − 1200 = <b>2700 N forwards</b>.</li>
+      <li>Rearrange algebraically: <i>a</i> = <i>F</i> ÷ <i>m</i> = 2700 ÷ 1500 = <b>1.8 m/s²</b>.</li>
+    </ol>
+    <details class="your-turn">
+      <summary>Now you try: a 250 kg motorbike accelerates at 5.0 m/s² while backward drag is 350 N. Calculate (a) the resultant force and (b) the forward driving thrust.</summary>
+      <div class="yt-ans">(a) Resultant force <i>F</i> = <i>m</i> × <i>a</i> = 250 × 5.0 = <b>1250 N</b>. &nbsp;(b) Driving thrust = resultant + drag = 1250 + 350 = <b>1600 N</b>.</div>
+    </details>
+  </div>
+
+  <details class="beyond-block">
+    <summary><span class="tag-pill beyond">Beyond IGCSE</span> Galileo vs Aristotle, Newton’s 1665 lockdown &amp; inertia</summary>
+    <ul class="pts" style="margin-bottom:0;margin-top:8px">
+      <li><b>Why flying arrows don’t need a forward force:</b> Aristotle assumed moving objects must carry a continuous forward push because a shoved book stops on a table. Galileo realised the book only stops because <b>friction opposes motion</b> — without drag or friction, an arrow or spacecraft coasts at constant velocity forever with zero driving force.</li>
+      <li><b>Inertia:</b> an object’s tendency to resist any change in its state of motion. Greater <b>mass</b> means greater inertia, which is why dividing by a huge supertanker mass (<span style="white-space:nowrap">300 000 tonnes = 3.0 × 10⁸ kg</span>) gives a tiny deceleration even under millions of newtons of reverse thrust.</li>
+    </ul>
+  </details>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="1" data-why="Constant velocity in a straight line means zero acceleration (a = 0), so resultant force R = 0 N: forward thrust must equal the 650 N backward drag.">
+      <div class="mq-stem">1. A submarine cruises horizontally in a straight line at a steady 8 m/s against 650 N of water drag. What is its propeller thrust?</div>
+      <div class="mq-opts">
+        <button>More than 650 N</button>
+        <button>Exactly 650 N</button>
+        <button>0 N</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="2" data-why="Convert 800 g to 0.80 kg first: a = F ÷ m = 4.0 ÷ 0.80 = 5.0 m/s².">
+      <div class="mq-stem">2. An unbalanced resultant force of 4.0 N acts on an 800 g trolley. What is its acceleration?</div>
+      <div class="mq-opts">
+        <button>0.005 m/s²</button>
+        <button>3.2 m/s²</button>
+        <button>5.0 m/s²</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<section class="step" id="mass-weight" data-toc="Mass &amp; weight">
+  <h2>Mass, weight &amp; gravitational field strength <span class="spec">1.18</span></h2>
+  <p><b>Mass</b> is the amount of matter in an object (<span style="white-space:nowrap">kg</span>, constant everywhere), whereas <b>weight</b> is the downward gravitational pull force on that mass (<span style="white-space:nowrap">N</span>):</p>
+
+  <div class="eq-card learn">
+    <span class="eq-tag">Learn this equation</span>
+    <div class="eq-words"><span>weight (N) = mass (kg) × gravitational field strength (N/kg)</span></div>
+    <div class="eq-sym"><i>W</i> = <i>m</i> × <i>g</i></div>
+  </div>
+
+  <div class="grid2" style="align-items:stretch">
+    <table class="cmp" style="margin:0">
+      <thead>
+        <tr><th>Feature</th><th>Mass (<span class="nt"><i>m</i></span>)</th><th>Weight (<span class="nt"><i>W</i></span>)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><b>What it is</b></td><td>Amount of matter</td><td>Gravitational force on mass</td></tr>
+        <tr><td><b>Unit</b></td><td><b>kilogram (<span style="white-space:nowrap">kg</span>)</b></td><td><b>newton (<span style="white-space:nowrap">N</span>)</b></td></tr>
+        <tr><td><b>Instrument</b></td><td>Top-pan balance</td><td>Newtonmeter</td></tr>
+        <tr><td><b>Changes on Moon?</b></td><td><b>Never changes!</b></td><td><b>Changes with <i>g</i></b></td></tr>
+      </tbody>
+    </table>
+
+    <figure class="pic cover" style="margin:0">
+      <img decoding="async" loading="lazy" src="img/fc-div-moon.webp" alt="Apollo astronaut beside the Lunar Rover on the Moon">
+      <figcaption><b>Earth (<span style="white-space:nowrap"><i>g</i> = 10 N/kg</span>) vs Moon (<span style="white-space:nowrap"><i>g</i> = 1.6 N/kg</span>):</b> a <span style="white-space:nowrap">120 kg</span> suited astronaut still has mass <b>120 kg</b> on the Moon, while weight drops from <b>1200 N</b> to <b>192 N</b>.</figcaption>
+    </figure>
+  </div>
+
+  <ul class="pts">
+    <li><b>Edexcel IGCSE Earth value:</b> always use <b><span style="white-space:nowrap"><i>g</i> = 10 N/kg</span></b> on Earth (equivalent to free-fall acceleration <span style="white-space:nowrap"><b>10 m/s²</b></span> in a vacuum). An everyday <span style="white-space:nowrap">100 g</span> (<span style="white-space:nowrap">0.10 kg</span>) apple weighs 0.10 × 10 = <b>1.0 N</b> on Earth.</li>
+    <li><b>Rearranged algebraically:</b> <b><i>m</i> = <i>W</i> ÷ <i>g</i></b> &nbsp;|&nbsp; <b><i>g</i> = <i>W</i> ÷ <i>m</i></b>. Convert grams or milligrams first: <span style="white-space:nowrap"><b>g</b> → ÷ 1000 kg</span>; <span style="white-space:nowrap"><b>mg</b> → ÷ 1 000 000 kg</span>.</li>
+  </ul>
+
+  <div class="worked">
+    <div class="callout-tag">Worked example — Mass &amp; weight across planets</div>
+    <ol>
+      <li>A geological hammer has a weight of <b>2.0 N</b> on the Moon, where <span style="white-space:nowrap"><b><i>g</i> = 1.6 N/kg</b></span>. Calculate (a) its mass and (b) its weight on Earth (<span style="white-space:nowrap"><i>g</i> = 10 N/kg</span>).</li>
+      <li>(a) Rearrange for mass: <i>m</i> = <i>W</i> ÷ <i>g</i> = 2.0 ÷ 1.6 = <b>1.25 kg</b> (same mass everywhere).</li>
+      <li>(b) On Earth: <i>W</i> = <i>m</i> × <i>g</i> = 1.25 × 10 = <b>12.5 N</b>.</li>
+    </ol>
+    <details class="your-turn">
+      <summary>Now you try: a 3.0 g falcon feather is taken to Mars (g = 3.7 N/kg). State its mass in kg and calculate its weight on Mars.</summary>
+      <div class="yt-ans"><i>m</i> = 3.0 ÷ 1000 = <b>0.0030 kg</b> → <i>W</i> = 0.0030 × 3.7 = <b>0.0111 N</b> (<span style="white-space:nowrap">1.1 × 10⁻² N</span>).</div>
+    </details>
+  </div>
+
+  <details class="beyond-block">
+    <summary><span class="tag-pill beyond">Beyond IGCSE</span> Hammer &amp; feather in a vacuum and universal gravitation</summary>
+    <p style="margin-top:8px">In a vacuum (such as on the Moon), zero air resistance acts, so weight is the only force: <i>a</i> = <i>F</i> ÷ <i>m</i> = (<i>m</i> × <i>g</i>) ÷ <i>m</i> = <b><i>g</i></b>. Mass cancels out, so a heavy hammer and a light feather fall side-by-side at the exact same rate!</p>
+    <p style="margin-bottom:0"><b>Universal gravitation:</b> every mass attracts every other mass with equal and opposite forces — stronger for larger masses and weaker with the square of distance (<span style="white-space:nowrap">1 ÷ <i>r</i>²</span>).</p>
+  </details>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="1" data-why="Mass (45 kg) is the amount of matter and never changes with location; weight on Earth is W = m × g = 45 × 10 = 450 N.">
+      <div class="mq-stem">1. An instrument box has a mass of 45 kg. What is its weight on Earth (g = 10 N/kg) and its mass in deep space?</div>
+      <div class="mq-opts">
+        <button>Weight on Earth = 4.5 N; mass in space = 0 kg</button>
+        <button>Weight on Earth = 450 N; mass in space = 45 kg</button>
+        <button>Weight on Earth = 450 kg; mass in space = 450 N</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="2" data-why="Rearrange W = m × g algebraically: g = W ÷ m = 740 ÷ 200 = 3.7 N/kg.">
+      <div class="mq-stem">2. A 200 kg lander weighs 740 N on the surface of Mars. What is the gravitational field strength g on Mars?</div>
+      <div class="mq-opts">
+        <button>0.27 N/kg</button>
+        <button>10 N/kg</button>
+        <button>3.7 N/kg</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<section class="step" id="check" data-toc="Summary &amp; test">
+  <h2>Summary &amp; end-of-topic test</h2>
+  <div class="summary-box">
+    <div class="callout-tag">Topic summary — the big picture</div>
+    <ul class="pts">
+      <li><b>Forces &amp; vectors:</b> forces can change speed, direction or shape; unbalanced resultant force causes acceleration.</li>
+      <li><b>Newton’s 2nd law:</b> <b>F = m × a</b> — balanced forces (R = 0 N) mean stationary OR constant velocity!</li>
+      <li><b>Mass vs weight:</b> mass (kg) is constant everywhere; weight <b>W = m × g</b> (N, g = 10 N/kg on Earth).</li>
+    </ul>
+  </div>
+
+  <h3 class="test-head" style="margin-top:20px">End-of-topic test</h3>
+  <p style="margin-bottom:12px">Test yourself one question at a time without looking back — answer each question to unlock the next, or tap <b>Show all</b>.</p>
+  <div id="qs"></div>
+
+  <h3 style="margin-top:24px">Exam-style questions</h3>
+  <p class="cap">Write your answer to each part before opening the mark scheme, then tick every mark point you earned.</p>
+  <div data-comp="examq" data-id="P1c-01"></div>
+  <div data-comp="examq" data-id="P1c-02"></div>
+
+  <h3 style="margin-top:24px">Diagram questions</h3>
+  <p class="cap">Click an answer, then press <b>↻ Another example</b> to generate a fresh question.</p>
+  <div class="da-only" data-comp="dq" data-id="P1.15-d1" data-seed="1048573"></div>
+  <div class="da-only" data-comp="dq" data-id="P1.15-d2" data-seed="2097149"></div>
+  <div data-comp="dq" data-id="P1.16-d1" data-seed="3141593"></div>
+
+  <div class="next-hub">
+    <h3>Keep practising Physics 1c1</h3>
+    <p style="font-size:15px">Lock forces, newton&#x27;s laws &amp; weight into long-term memory with flashcards, practice questions and spaced review:</p>
+    <div class="next-links">
+      <a href="/Flashcards/?sub=P1c">🃏 Flashcards (1c) →</a>
+      <a href="/quiz/practice.html?sub=P1c">📝 Practice Questions (1c) →</a>
+      <a href="/breadventure/adventurer-mission.html?sub=P1c">⚔️ Breadventure Land (1c) →</a>
+      <a href="/interactive/physics-equations/">📐 Physics Equations Trainer →</a>
+      <a href="/interactive/physics-long-answer/">✍️ Physics 6-Markers →</a>
+      <a href="/lessons/physics/1c2/draft/">Next: 1c2 Terminal velocity, stopping &amp; springs →</a>
+      <a href="deck.html">🎞 Open Class Slides</a>
+      <a href="/lessons/#physics">📚 All Physics lessons</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<div id="qsrc">
+<div class="q" data-type="mc" data-a="1" data-why="An unbalanced force can change an object’s speed (accelerate/decelerate), direction of motion, or shape/size."><p>Which set lists the <b>three effects</b> an unbalanced force can have on an object?</p><ol><li>Change its mass, temperature or volume</li><li>Change its speed, direction of motion or shape</li><li>Change its weight, density or mass</li><li>Keep it moving at a steady velocity in a straight line</li></ol></div>
+<div class="q" data-type="mc" data-a="1" data-why="Steady speed in a straight line means zero acceleration (a = 0), so resultant force R = 0 N: forward driving force equals backward drag (700 N)."><p>A car travels at a <b>constant speed of 15 m/s</b> along a straight, level road while total friction and drag equal <b>700 N</b>. What is the forward driving force?</p><ol><li>More than 700 N</li><li>Exactly 700 N</li><li>0 N</li><li>Less than 700 N</li></ol></div>
+<div class="q" data-type="mc" data-a="2" data-why="Rearrange F = m × a algebraically: a = F ÷ m = 1800 ÷ 1200 = 1.5 m/s²."><p>An unbalanced force of <b>1800 N</b> acts on a car of mass <b>1200 kg</b>. What is its acceleration?</p><ol><li>0.67 m/s²</li><li>2 160 000 m/s²</li><li>1.5 m/s²</li><li>600 m/s²</li></ol></div>
+<div class="q" data-type="mc" data-a="1" data-why="Weight on Earth is W = m × g = 250 × 10 = 2500 N; mass (250 kg) is the amount of matter and stays identical on Mars."><p>A space probe has a mass of <b>250 kg</b>. What is its weight on Earth (<i>g</i> = 10 N/kg) and its mass on Mars (<i>g</i> = 3.7 N/kg)?</p><ol><li>Weight on Earth = 25 N; mass on Mars = 92.5 kg</li><li>Weight on Earth = 2500 N; mass on Mars = 250 kg</li><li>Weight on Earth = 2500 N; mass on Mars = 925 kg</li><li>Weight on Earth = 250 kg; mass on Mars = 2500 N</li></ol></div>
+<div class="q" data-type="mc" data-a="3" data-da="1" data-why="Speed has magnitude only (scalar), whereas velocity has both magnitude and direction (vector)."><p>Which row gives <b>one scalar</b> quantity and <b>one vector</b> quantity?</p><ol><li>Scalar: velocity | Vector: speed</li><li>Scalar: force | Vector: mass</li><li>Scalar: weight | Vector: energy</li><li>Scalar: speed | Vector: velocity</li></ol></div>
+</div>
+
+<script src="/js/diagrams.js"></script>
+<script src="/js/diagq.js"></script>
+<script src="/lessons/assets/phys.js"></script>
+<script src="/lessons/assets/exam-bank.js"></script>
+<script src="/lessons/assets/study.js"></script>
+</body>
+</html>

@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Physics 1c2 · Terminal velocity, stopping distance &amp; springs · Class Slides · Cakebread Science</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/lessons/assets/lesson.css">
+<link rel="stylesheet" href="/lessons/tags.css">
+<link rel="stylesheet" href="/lessons/assets/exam-bank.css">
+</head>
+<body class="subj-physics" data-status="draft" data-updated="2026-12-21" data-topic="physics/1c2" data-deck-ui="v2">
+<div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
+<header class="lhead">
+  <div class="kick">IGCSE Physics · 1 Forces and motion · Class Slides</div>
+  <h1>1c2 <span>Terminal velocity, stopping distance &amp; springs</span></h1>
+  <div class="navrow"><a href="/lessons/">← All lessons</a><a href="index.html">📖 Revision Notes</a></div>
+</header>
+<div class="stripes"><i style="height:3px;background:var(--acc)"></i><i style="height:8px;background:var(--paper)"></i><i style="height:2px;background:#111"></i></div>
+
+<main class="launcher-wrap">
+  <div class="launcher">
+    <h2>Class Slides</h2>
+    <p>Falling objects & terminal velocity, vehicle thinking and braking distances, Hooke's law (force–extension graphs) and elastic vs inelastic deformation. (Edexcel IGCSE specification 1.19–1.24). Click <b>Start presentation</b> below, or press <b>F</b> once presenting for full screen.</p>
+    <div class="l-acts">
+      <button type="button" class="l-btn main" id="launchPresent">▶ Start presentation</button>
+      <button type="button" class="l-btn" id="launchOverview">▦ All slides</button>
+      <a class="l-btn" href="index.html">📖 Open Revision Notes</a>
+    </div>
+    <div class="l-meta">Shortcuts while presenting: <b>→ / Space / Click</b> next reveal · <b>Shift+→</b> next slide (all revealed) · <b>G</b> slide overview · <b>B</b> blank screen · <b>F</b> full screen · <b>Esc</b> exit.</div>
+  </div>
+</main>
+
+<div id="qsrc">
+<div class="q" data-type="mc" data-a="2" data-why="Ice reduces friction between the tyres and the road, increasing braking distance, without changing driver reaction time (thinking distance)."><p>Which change increases a vehicle’s <b>braking distance</b> WITHOUT changing the driver’s <b>thinking distance</b>?</p><ol><li>The driver is tired</li><li>The car is driven at a higher speed</li><li>Ice on the road surface</li><li>The driver is distracted by a mobile phone</li></ol></div>
+<div class="q" data-type="mc" data-a="1" data-da="1" data-why="Weight stays constant; upward air resistance grows with speed until air resistance = weight, giving zero resultant force and zero acceleration."><p>Why does a falling skydiver eventually reach a constant <b>terminal velocity</b>?</p><ol><li>Earth’s gravitational pull drops to zero high in the air</li><li>Upward air resistance increases with speed until it equals downward weight, giving zero resultant force</li><li>Air resistance stays constant while weight decreases</li><li>Upward air resistance becomes permanently greater than weight</li></ol></div>
+<div class="q" data-type="mc" data-a="2" data-da="1" data-why="Hooke’s law requires a straight line through (0, 0), which a curved rubber-band graph violates — yet recovering its original length when unloaded is elastic behaviour."><p>A stretched rubber band produces a curved force–extension graph, then returns to its exact original length when unloaded. Which statement is true?</p><ol><li>It obeys Hooke’s law and is inelastic</li><li>It obeys Hooke’s law and is elastic</li><li>It does not obey Hooke’s law, but shows elastic behaviour</li><li>It does not obey Hooke’s law and shows plastic deformation</li></ol></div>
+</div>
+
+<div id="deck-src">
+  <section class="ps tslide"><img class="tbg" src="img/fc-div-skydiver.webp" alt="Skydiver falling through clouds illustrating terminal velocity and air resistance" style="object-position:center 55%;object-fit:cover"><div class="tbox" style="left:56px;right:auto;max-width:560px"><div class="tkick">IGCSE Physics · Topic 1c2</div><h1>Terminal velocity,<br><span class="em">stopping &amp; springs</span></h1></div></section>
+
+  <section class="ps tslide"><img class="tbg" src="img/fc-div-skydiver.webp" alt="Skydiver in freefall high above the desert" style="object-position:center;object-fit:cover"><div class="tbox" style="top:auto;bottom:56px;transform:none"><div class="tkick">IGCSE Physics — Part 1c.6</div><h1>Falling objects &amp; <span class="em">terminal velocity</span></h1></div></section>
+
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2>Stages of a <span class="em">skydiver’s</span> fall</h2>
+    <div class="fig" style="flex:1;min-height:0;margin-bottom:8px">
+      <svg viewBox="0 0 1440 430" style="width:100%;height:100%;display:block" role="img" aria-label="Four free-body stages of a skydiver: (1) Jump: weight only, a = 10 m/s squared, (2) Accelerating: drag grows, resultant shrinks, (3) Terminal velocity 55 m/s: drag equals weight, R = 0 N, (4) Parachute opens: drag greater than weight, upward resultant decelerates skydiver to 5 m/s" font-family="Barlow,Arial,sans-serif">
+        <defs>
+          <marker id="skW" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker>
+          <marker id="skD" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1565c0"/></marker>
+        </defs>
+        <!-- Stage 1 -->
+        <g transform="translate(20,10)">
+          <rect x="0" y="0" width="330" height="410" rx="16" fill="#fff" stroke="#d5cfc0" stroke-width="3"/>
+          <text x="165" y="42" text-anchor="middle" font-size="27" font-weight="900" fill="#111">1. Instant of jump</text>
+          <circle cx="165" cy="190" r="22" fill="#f97316" stroke="#111" stroke-width="3.5"/>
+          <line x1="165" y1="212" x2="165" y2="322" stroke="#dc2626" stroke-width="7.5" marker-end="url(#skW)"/>
+          <text x="236" y="282" font-size="24" font-weight="900" fill="#dc2626">Weight</text>
+          <text x="165" y="138" text-anchor="middle" font-size="23" font-weight="800" fill="#64748b">Drag = 0 N</text>
+          <text x="165" y="382" text-anchor="middle" font-size="25" font-weight="900" fill="#dc2626">a = 10 m/s² ↓</text>
+        </g>
+        <!-- Stage 2 -->
+        <g transform="translate(376,10)" data-s="1">
+          <rect x="0" y="0" width="330" height="410" rx="16" fill="#fff" stroke="#d5cfc0" stroke-width="3"/>
+          <text x="165" y="42" text-anchor="middle" font-size="27" font-weight="900" fill="#111">2. Speeding up</text>
+          <circle cx="165" cy="190" r="22" fill="#f97316" stroke="#111" stroke-width="3.5"/>
+          <line x1="165" y1="168" x2="165" y2="112" stroke="#1565c0" stroke-width="7" marker-end="url(#skD)"/>
+          <text x="230" y="132" font-size="24" font-weight="900" fill="#1565c0">Drag ↑</text>
+          <line x1="165" y1="212" x2="165" y2="322" stroke="#dc2626" stroke-width="7.5" marker-end="url(#skW)"/>
+          <text x="236" y="282" font-size="24" font-weight="900" fill="#dc2626">Weight</text>
+          <text x="165" y="382" text-anchor="middle" font-size="25" font-weight="900" fill="#b45309">R ↓ shrinks → a ↓</text>
+        </g>
+        <!-- Stage 3 -->
+        <g transform="translate(733,10)" data-s="2">
+          <rect x="0" y="0" width="330" height="410" rx="16" fill="#f0fdf4" stroke="#15803d" stroke-width="4"/>
+          <text x="165" y="42" text-anchor="middle" font-size="27" font-weight="900" fill="#15803d">3. Terminal (~55 m/s)</text>
+          <circle cx="165" cy="190" r="22" fill="#f97316" stroke="#111" stroke-width="3.5"/>
+          <line x1="165" y1="168" x2="165" y2="72" stroke="#1565c0" stroke-width="7.5" marker-end="url(#skD)"/>
+          <text x="232" y="120" font-size="24" font-weight="900" fill="#1565c0">Drag</text>
+          <line x1="165" y1="212" x2="165" y2="308" stroke="#dc2626" stroke-width="7.5" marker-end="url(#skW)"/>
+          <text x="236" y="276" font-size="24" font-weight="900" fill="#dc2626">Weight</text>
+          <text x="165" y="382" text-anchor="middle" font-size="25" font-weight="900" fill="#15803d">Drag = W → R = 0 N</text>
+        </g>
+        <!-- Stage 4 -->
+        <g transform="translate(1090,10)" data-s="3">
+          <rect x="0" y="0" width="330" height="410" rx="16" fill="#eff6ff" stroke="#1d4ed8" stroke-width="4"/>
+          <text x="165" y="42" text-anchor="middle" font-size="27" font-weight="900" fill="#1d4ed8">4. Chute opens!</text>
+          <path d="M115 154 A50 34 0 0 1 215 154 Z" fill="#ef4444" stroke="#111" stroke-width="3"/>
+          <line x1="122" y1="154" x2="155" y2="198" stroke="#111" stroke-width="2.5"/><line x1="208" y1="154" x2="175" y2="198" stroke="#111" stroke-width="2.5"/>
+          <circle cx="165" cy="212" r="18" fill="#f97316" stroke="#111" stroke-width="3.5"/>
+          <line x1="165" y1="194" x2="165" y2="68" stroke="#1565c0" stroke-width="8.5" marker-end="url(#skD)"/>
+          <text x="184" y="102" font-size="23" font-weight="900" fill="#1565c0">Huge drag</text>
+          <line x1="165" y1="230" x2="165" y2="318" stroke="#dc2626" stroke-width="7" marker-end="url(#skW)"/>
+          <text x="230" y="290" font-size="24" font-weight="900" fill="#dc2626">Weight</text>
+          <text x="165" y="382" text-anchor="middle" font-size="24" font-weight="900" fill="#1d4ed8">R ↑ slows to ~5 m/s</text>
+        </g>
+      </svg>
+    </div>
+    <div class="trap-box" data-s="3"><span class="c-tag">⚠ Examiner trap</span><div>Weight <b>stays constant</b> throughout, and opening the parachute <b>slows the downward fall</b> — the skydiver <b>NEVER moves upwards</b>!</div></div>
+  </section>
+
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2>Skydiver <span class="em">velocity–time</span> graph</h2>
+    <div class="fig" style="flex:1;min-height:0">
+      <svg viewBox="0 0 1440 580" style="width:100%;height:100%;display:block" role="img" aria-label="Annotated downward velocity-time curve of a skydiver: steep initial gradient 10 m/s squared curving into first terminal velocity plateau at 55 m/s, sharp drop when parachute opens, and lower terminal velocity plateau at 5 m/s until landing" font-family="Barlow,Arial,sans-serif">
+        <!-- Grid & Axes -->
+        <g stroke="#e2e8f0" stroke-width="2">
+          <line x1="130" y1="115" x2="1380" y2="115"/>
+          <line x1="130" y1="250" x2="1380" y2="250"/>
+          <line x1="130" y1="435" x2="1380" y2="435"/>
+        </g>
+        <line x1="130" y1="490" x2="1400" y2="490" stroke="#111" stroke-width="5"/>
+        <line x1="130" y1="490" x2="130" y2="40" stroke="#111" stroke-width="5"/>
+        <text x="765" y="556" text-anchor="middle" font-size="31" font-weight="900" fill="#111">Time (s)</text>
+        <text x="44" y="265" text-anchor="middle" font-size="31" font-weight="900" fill="#111" transform="rotate(-90 44 265)">Downward velocity (m/s)</text>
+        <text x="108" y="124" text-anchor="end" font-size="26" font-weight="800" fill="#334155">55</text>
+        <text x="108" y="444" text-anchor="end" font-size="26" font-weight="800" fill="#334155">5</text>
+        <text x="108" y="498" text-anchor="end" font-size="26" font-weight="800" fill="#334155">0</text>
+
+        <!-- Segment 1: W > Drag accelerating curve -->
+        <path d="M130 490 C195 215, 315 118, 490 115" fill="none" stroke="#15803d" stroke-width="8" stroke-linecap="round"/>
+        <rect x="218" y="254" width="346" height="82" rx="12" fill="#f0fdf4" stroke="#15803d" stroke-width="3.5"/>
+        <text x="391" y="289" text-anchor="middle" font-size="25" font-weight="900" fill="#15803d">1. Weight &gt; Drag</text>
+        <text x="391" y="320" text-anchor="middle" font-size="23" font-weight="800" fill="#14532d">Gradient (a) starts at 10 m/s², ↓</text>
+
+        <!-- Segment 2: Terminal velocity 1 -->
+        <g data-s="1">
+          <line x1="490" y1="115" x2="835" y2="115" stroke="#dc2626" stroke-width="8" stroke-linecap="round"/>
+          <rect x="495" y="26" width="340" height="72" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="3.5"/>
+          <text x="665" y="58" text-anchor="middle" font-size="25" font-weight="900" fill="#b91c1c">2. Terminal velocity 1</text>
+          <text x="665" y="86" text-anchor="middle" font-size="23" font-weight="800" fill="#7f1d1d">Drag = Weight (R = 0 N, a = 0)</text>
+        </g>
+
+        <!-- Segment 3: Parachute opens -->
+        <g data-s="2">
+          <path d="M835 115 C865 280, 905 430, 980 435" fill="none" stroke="#1d4ed8" stroke-width="8" stroke-linecap="round"/>
+          <circle cx="835" cy="115" r="11" fill="#1d4ed8" stroke="#fff" stroke-width="3"/>
+          <rect x="888" y="196" width="340" height="84" rx="12" fill="#eff6ff" stroke="#1d4ed8" stroke-width="3.5"/>
+          <text x="1058" y="232" text-anchor="middle" font-size="25" font-weight="900" fill="#1e3a8a">3. Parachute opens!</text>
+          <text x="1058" y="263" text-anchor="middle" font-size="23" font-weight="800" fill="#1d4ed8">Drag &gt; Weight → decelerates</text>
+        </g>
+
+        <!-- Segment 4: Lower terminal velocity & landing -->
+        <g data-s="3">
+          <path d="M980 435 L1295 435 L1330 490" fill="none" stroke="#7c3aed" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="960" y="346" width="414" height="72" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="3.5"/>
+          <text x="1167" y="378" text-anchor="middle" font-size="25" font-weight="900" fill="#5b21b6">4. Lower terminal velocity (~5 m/s)</text>
+          <text x="1167" y="406" text-anchor="middle" font-size="23" font-weight="800" fill="#6d28d9">Drag = Weight again (still falling ↓!)</text>
+        </g>
+      </svg>
+    </div>
+    <aside class="t-note">Body-posture link (from PPTX Slide 93): even without a parachute, skydivers control terminal speed by changing surface area — spread-eagle gives ~55 m/s, whereas a streamlined head-down dive cuts drag so terminal velocity rises over 85 m/s!</aside>
+  </section>
+
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i><i class="sico qc"></i>
+    <h2>Check: <span class="em">falling faster</span></h2>
+    <div class="row" style="gap:34px;align-items:center">
+      <div class="fig" style="flex:.62;height:440px">
+        <svg viewBox="0 0 460 440" style="width:100%;height:100%;display:block" role="img" aria-label="Skydiver in freefall before terminal velocity with downward speed still increasing" font-family="Barlow,Arial,sans-serif">
+          <defs>
+            <marker id="hq2V" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker>
+          </defs>
+          <rect x="24" y="20" width="412" height="400" rx="20" fill="#e0f2fe" stroke="#0284c7" stroke-width="3.5"/>
+          <!-- Air stream lines -->
+          <g stroke="#7dd3fc" stroke-width="4" stroke-linecap="round">
+            <line x1="90" y1="330" x2="90" y2="220"/><line x1="370" y1="340" x2="370" y2="230"/><line x1="135" y1="380" x2="135" y2="290"/><line x1="325" y1="375" x2="325" y2="285"/>
+          </g>
+          <!-- Skydiver -->
+          <circle cx="230" cy="175" r="24" fill="#ea580c" stroke="#111" stroke-width="3.5"/>
+          <path d="M155 155 Q195 195 230 195 Q265 195 305 155" fill="none" stroke="#111" stroke-width="10" stroke-linecap="round"/>
+          <path d="M180 235 L230 198 L280 235" fill="none" stroke="#1e3a8a" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="230" y1="255" x2="230" y2="355" stroke="#1d4ed8" stroke-width="7" stroke-dasharray="10 7" marker-end="url(#hq2V)"/>
+          <text x="230" y="396" text-anchor="middle" font-size="27" font-weight="900" fill="#1e3a8a">Speed still increasing ↓</text>
+        </svg>
+      </div>
+      <div class="col" style="flex:1.38;display:flex;flex-direction:column;gap:12px">
+        <div class="mid" style="font-size:34px">Before terminal velocity, a skydiver falls <b>faster and faster</b> through the air. What happens to her <b>acceleration</b>?</div>
+        <div class="opts hinge" style="grid-template-columns:1fr;font-size:32px;gap:10px">
+          <div class="opt"><b>A</b><span><b>Increases</b> — faster downward speed means bigger acceleration</span></div>
+          <div class="opt"><b>B</b><span><b>Stays 10 m/s²</b> — her weight <i>W = mg</i> never changes</span></div>
+          <div class="opt correct" data-s="1"><b>C</b><span><b>Decreases</b> — drag grows with speed, reducing resultant force</span></div>
+          <div class="opt"><b>D</b><span><b>Decreases</b> — Earth’s gravity weakens as she speeds up</span></div>
+        </div>
+        <div class="pt-item" data-s="1" style="--pc:#005e22">
+          <div class="pt-b" style="font-size:32px"><b>Speed ↑</b> while <b>acceleration ↓</b>: drag grows, so <span style="white-space:nowrap"><i>R</i> = <i>W</i> − Drag</span> gets smaller until <span style="white-space:nowrap"><i>a</i> = 0</span>!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ps" data-nomatch>
+    <h2>Vehicle <span class="em">stopping distance</span></h2>
+    <div class="eq-card learn" style="margin-bottom:18px">
+      <div class="eq-words"><span>stopping distance = thinking distance + braking distance</span></div>
+    </div>
+    <div class="row" style="gap:34px;align-items:center;flex:1;min-height:0">
+      <div class="col" style="flex:1.12;gap:18px">
+        <div class="fig" style="height:215px">
+          <svg viewBox="0 0 800 215" style="width:100%;height:100%;display:block" role="img" aria-label="Stopping distance split bar: hazard seen to brake pedal pressed is thinking distance at constant speed; brake pedal pressed to car stopped is braking distance under friction" font-family="Barlow,Arial,sans-serif">
+            <rect x="20" y="64" width="275" height="66" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="4"/>
+            <text x="157" y="106" text-anchor="middle" font-size="28" font-weight="900" fill="#1e3a8a">Thinking distance</text>
+            <rect x="295" y="64" width="485" height="66" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="4"/>
+            <text x="537" y="106" text-anchor="middle" font-size="28" font-weight="900" fill="#991b1b">Braking distance</text>
+            <text x="20" y="44" font-size="24" font-weight="900" fill="#111">1. Hazard seen</text>
+            <text x="295" y="44" text-anchor="middle" font-size="24" font-weight="900" fill="#1d4ed8">2. Brakes pressed</text>
+            <text x="780" y="44" text-anchor="end" font-size="24" font-weight="900" fill="#dc2626">3. Stopped (0 m/s)</text>
+            <text x="157" y="168" text-anchor="middle" font-size="23" font-weight="800" fill="#1e40af">Reaction time (constant speed)</text>
+            <text x="537" y="168" text-anchor="middle" font-size="23" font-weight="800" fill="#991b1b">Brake friction decelerates car</text>
+          </svg>
+        </div>
+        <div class="pt-item" data-s="1" style="--pc:#1d4ed8">
+          <div class="pt-b" style="font-size:32px"><b>Thinking:</b> distance travelled during the driver’s <b>reaction time</b>.<br><b>Braking:</b> distance travelled under the <b>braking force</b> until rest.</div>
+        </div>
+      </div>
+      <div class="fig" style="flex:.88">
+        <video preload="auto" src="img/fc-braking-dashcam.mp4" poster="img/fc-braking-dashcam.webp" autoplay loop muted playsinline style="width:100%;max-height:360px;object-fit:cover;border-radius:14px;display:block"></video>
+      </div>
+    </div>
+  </section>
+
+  <section class="ps" data-nomatch>
+    <h2>How <span class="em">speed</span> scales stopping distance</h2>
+    <div class="row" style="gap:38px;align-items:center">
+      <div class="fig" style="flex:1.08;height:490px">
+        <svg viewBox="0 0 760 470" style="width:100%;height:100%;display:block" role="img" aria-label="Typical stopping distances at 20 mph (6 m + 6 m = 12 m), 40 mph (12 m + 24 m = 36 m), and 60 mph (18 m + 55 m = 73 m) showing thinking doubles while braking quadruples when speed doubles" font-family="Barlow,Arial,sans-serif">
+          <!-- Legend -->
+          <rect x="130" y="18" width="28" height="24" rx="5" fill="#3b82f6" stroke="#111" stroke-width="2.5"/>
+          <text x="168" y="39" font-size="25" font-weight="800" fill="#1e3a8a">Thinking (m)</text>
+          <rect x="370" y="18" width="28" height="24" rx="5" fill="#ef4444" stroke="#111" stroke-width="2.5"/>
+          <text x="408" y="39" font-size="25" font-weight="800" fill="#991b1b">Braking (m)</text>
+
+          <!-- 20 mph: 6 + 6 = 12 m (scale 7.2 px/m) -->
+          <text x="115" y="128" text-anchor="end" font-size="28" font-weight="900" fill="#111">20 mph</text>
+          <rect x="130" y="92" width="44" height="54" fill="#3b82f6" stroke="#111" stroke-width="3"/>
+          <rect x="174" y="92" width="44" height="54" fill="#ef4444" stroke="#111" stroke-width="3"/>
+          <text x="234" y="128" font-size="26" font-weight="900" fill="#111">6 m + 6 m = 12 m</text>
+
+          <!-- 40 mph (2x speed): 12 + 24 = 36 m -->
+          <text x="115" y="252" text-anchor="end" font-size="28" font-weight="900" fill="#111">40 mph</text>
+          <rect x="130" y="216" width="88" height="54" fill="#3b82f6" stroke="#111" stroke-width="3"/>
+          <text x="174" y="252" text-anchor="middle" font-size="24" font-weight="900" fill="#fff">12</text>
+          <rect x="218" y="216" width="175" height="54" fill="#ef4444" stroke="#111" stroke-width="3"/>
+          <text x="305" y="252" text-anchor="middle" font-size="24" font-weight="900" fill="#fff">24 m (×4!)</text>
+          <text x="408" y="252" font-size="26" font-weight="900" fill="#111">= 36 m</text>
+
+          <!-- 60 mph (3x speed): 18 + 55 = 73 m -->
+          <text x="115" y="376" text-anchor="end" font-size="28" font-weight="900" fill="#111">60 mph</text>
+          <rect x="130" y="340" width="131" height="54" fill="#3b82f6" stroke="#111" stroke-width="3"/>
+          <text x="195" y="376" text-anchor="middle" font-size="24" font-weight="900" fill="#fff">18 m</text>
+          <rect x="261" y="340" width="400" height="54" fill="#ef4444" stroke="#111" stroke-width="3"/>
+          <text x="461" y="376" text-anchor="middle" font-size="24" font-weight="900" fill="#fff">55 m (×9!)</text>
+          <text x="674" y="376" font-size="26" font-weight="900" fill="#111">= 73 m</text>
+        </svg>
+      </div>
+      <div class="col pt-stack" style="flex:.92;gap:24px">
+        <div class="pt-item" style="--pc:#1d4ed8">
+          <div class="pt-b"><b style="color:var(--pc,var(--acc))">Thinking scales linearly (<span class="nt">∝ <i>v</i></span>)</b>: Since <i>d = v × t</i>, <b>doubling speed doubles thinking distance</b> (<span style="white-space:nowrap">6 m → 12 m</span>)</div>
+        </div>
+        <div class="pt-item" data-s="1" style="--pc:#dc2626">
+          <div class="pt-b"><b style="color:var(--pc,var(--acc))">Braking scales with speed squared (<span class="nt">∝ <i>v</i>²</span>)</b>: <b>Doubling speed quadruples (×4) braking distance</b> (<span style="white-space:nowrap">6 m → 24 m</span>) because 4× kinetic energy must be transferred by the brakes!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ps" data-nomatch>
+    <h2>Thinking vs <span class="em">braking</span> factors</h2>
+    <table class="cmp" style="font-size:32px;width:100%">
+      <thead>
+        <tr>
+          <th style="width:50%">Thinking distance ONLY (driver reaction time)</th>
+          <th style="width:50%">Braking distance ONLY (road &amp; vehicle friction)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>Tiredness</b>, fatigue or illness</td>
+          <td><b>Wet, icy, snowy or oily road</b> (lower grip/friction)</td>
+        </tr>
+        <tr>
+          <td><b>Alcohol</b>, drugs or medication</td>
+          <td><b>Worn tyres</b> (shallow tread) or <b>worn brakes</b></td>
+        </tr>
+        <tr>
+          <td><b>Distractions</b> (mobile phone, passengers)</td>
+          <td><b>Greater vehicle mass</b> (heavy load / passengers)</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="two" style="gap:30px;margin-top:22px;align-items:stretch">
+      <div class="pt-item" data-s="1" style="--pc:#6a1b9a">
+        <div class="pt-h">Higher vehicle speed</div>
+        <div class="pt-b">Increases <b>BOTH</b> thinking distance <b>and</b> braking distance!</div>
+      </div>
+      <div class="trap-box" data-s="2"><span class="c-tag">⚠ Examiner trap</span><div><b>Ice/rain NEVER changes thinking distance</b>, and <b>alcohol NEVER changes braking distance</b>!</div></div>
+    </div>
+  </section>
+
+  <section class="ps" data-nomatch>
+    <i class="stag beyond"></i>
+    <h2>Measuring <span class="em">reaction time</span></h2>
+    <div class="row" style="gap:36px;align-items:center">
+      <div class="col pt-stack" style="flex:1.08;gap:22px">
+        <div class="pt-item" style="--pc:#c62828">
+          <div class="pt-b"><b style="color:var(--pc,var(--acc))">Why not a handheld stopwatch?</b> Human reaction time is only <b>0.2–0.3 s</b> — pressing a stopwatch adds your own reaction delay!</div>
+        </div>
+        <div class="pt-item" data-s="1" style="--pc:#1565c0">
+          <div class="pt-b"><b style="color:var(--pc,var(--acc))">1. Ruler-drop test</b>: Partner drops a ruler from <span style="white-space:nowrap">0 cm</span> between your thumb &amp; finger without warning; drop distance <i>x</i> (<span style="white-space:nowrap">m</span>) gives time via <b><i>t</i> = √(2<i>x</i> ÷ 10)</b></div>
+        </div>
+        <div class="pt-item" data-s="2" style="--pc:#005e22">
+          <div class="pt-b"><b style="color:var(--pc,var(--acc))">2. Electronic circuit / computer</b>: Microcontroller or light-gate timer records reaction time directly to <b>millisecond</b> precision</div>
+        </div>
+      </div>
+      <div class="fig" style="flex:.92">
+        <img src="img/fc-reaction-circuit.webp" alt="Electronic Arduino reaction-time measurement circuit with LED and push-button" style="width:100%;max-height:470px;object-fit:cover;border-radius:14px">
+      </div>
+    </div>
+  </section>
+
+  <section class="ps tslide"><img class="tbg" src="img/fc-div-elastic.webp" alt="Geometric tension strings pattern" style="object-position:center;object-fit:cover"><div class="tbox" style="top:auto;bottom:56px;transform:none"><div class="tkick">IGCSE Physics — Part 1c.8</div><h1>Hooke’s law &amp; <span class="em">elasticity</span></h1></div></section>
+
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2>Elastic vs <span class="em">inelastic</span> behaviour</h2>
+    <div class="row" style="gap:36px;align-items:center">
+      <div class="col pt-stack" style="flex:1.05;gap:24px">
+        <div class="pt-item" style="--pc:#111">
+          <div class="pt-b"><b style="color:var(--pc,var(--acc))">At least two forces to deform</b>: Stretching, squashing or bending a stationary object needs <b>two opposing forces</b> (one force alone just accelerates it!)</div>
+        </div>
+        <div class="pt-item" data-s="1" style="--pc:#005e22">
+          <div class="pt-b"><b style="color:var(--pc,var(--acc))">Elastic behaviour</b>: Material <b>recovers its original shape and length</b> when the deforming forces are removed</div>
+        </div>
+        <div class="pt-item" data-s="2" style="--pc:#c62828">
+          <div class="pt-b"><b style="color:var(--pc,var(--acc))">Inelastic (plastic) deformation</b>: Stretched past its <b>elastic limit</b>, the material stays <b>permanently deformed</b> when unloaded</div>
+        </div>
+      </div>
+      <div class="col" style="flex:.95;display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center">
+        <figure style="margin:0;text-align:center"><img src="img/fc-rubber-bands.webp" alt="Elastic rubber bands that return to original shape" style="width:100%;height:300px;object-fit:contain"><figcaption style="padding-top:8px;font:800 30px/1.15 'Barlow',sans-serif;color:#005e22">Elastic (recovers)</figcaption></figure>
+        <figure style="margin:0;text-align:center" data-s="2"><img src="img/fc-crushed-can.webp" alt="Crushed aluminium drinks can showing permanent plastic deformation" style="width:100%;height:300px;object-fit:contain"><figcaption style="padding-top:8px;font:800 30px/1.15 'Barlow',sans-serif;color:#c62828">Plastic (permanent)</figcaption></figure>
+      </div>
+    </div>
+    <aside class="t-note">Historical rivalry (PPTX Slide 114): Robert Hooke (1635–1703) coined the biological word <i>cell</i> in <i>Micrographia</i>, improved microscopes and telescopes, and discovered the spring law in 1660 — his bitter priority feud with Isaac Newton lasted until Hooke's death!</aside>
+  </section>
+
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2>Extension &amp; <span class="em">Hooke’s law</span></h2>
+    <div class="row" style="gap:34px;align-items:center">
+      <div class="fig" style="flex:1.05;height:520px">
+        <svg viewBox="0 0 700 500" style="width:100%;height:100%;display:block" role="img" aria-label="Left: unstretched spring length l0 versus loaded length l showing extension e = l minus l0. Right: force-extension graph straight through origin (0,0) obeying Hooke's law up to limit of proportionality P, then curving" font-family="Barlow,Arial,sans-serif">
+          <!-- Spring extension diagram -->
+          <rect x="20" y="28" width="230" height="14" rx="4" fill="#475569"/>
+          <!-- Unstretched l0 -->
+          <polyline points="75,42 57,58 93,74 57,90 93,106 57,122 93,138 75,154 75,180" fill="none" stroke="#334155" stroke-width="5" stroke-linejoin="round"/>
+          <line x1="34" y1="42" x2="34" y2="180" stroke="#1d4ed8" stroke-width="3.5"/>
+          <text x="22" y="118" text-anchor="end" font-size="26" font-weight="900" fill="#1d4ed8">l₀</text>
+          <!-- Stretched l -->
+          <polyline points="180,42 162,70 198,98 162,126 198,154 162,182 198,210 180,238 180,275" fill="none" stroke="#005e22" stroke-width="5" stroke-linejoin="round"/>
+          <rect x="156" y="275" width="48" height="36" rx="5" fill="#eab308" stroke="#111" stroke-width="3"/>
+          <line x1="65" y1="180" x2="235" y2="180" stroke="#dc2626" stroke-width="3" stroke-dasharray="7 5"/>
+          <line x1="226" y1="180" x2="226" y2="275" stroke="#dc2626" stroke-width="5"/>
+          <text x="242" y="236" font-size="27" font-weight="900" fill="#dc2626">e</text>
+          <text x="135" y="366" text-anchor="middle" font-size="25" font-weight="900" fill="#dc2626">e = l − l₀</text>
+          <text x="135" y="398" text-anchor="middle" font-size="21" font-weight="800" fill="#334155">(subtract original length!)</text>
+
+          <!-- Force-extension graph -->
+          <g transform="translate(295,20)">
+            <line x1="60" y1="410" x2="385" y2="410" stroke="#111" stroke-width="4"/>
+            <line x1="60" y1="410" x2="60" y2="30" stroke="#111" stroke-width="4"/>
+            <path d="M60 410 L235 155 Q295 85 375 72" fill="none" stroke="#005e22" stroke-width="6.5" stroke-linecap="round"/>
+            <circle cx="235" cy="155" r="9" fill="#dc2626" stroke="#fff" stroke-width="2.5"/>
+            <text x="230" y="130" text-anchor="end" font-size="26" font-weight="900" fill="#dc2626">Limit P</text>
+            <text x="115" y="255" font-size="24" font-weight="900" fill="#005e22" transform="rotate(-55 115 255)">Hooke’s law</text>
+            <text x="225" y="458" text-anchor="middle" font-size="26" font-weight="900" fill="#111">Extension e (cm)</text>
+            <text x="22" y="220" text-anchor="middle" font-size="26" font-weight="900" fill="#111" transform="rotate(-90 22 220)">Force F (N)</text>
+            <text x="44" y="436" text-anchor="middle" font-size="23" font-weight="800" fill="#334155">0</text>
+          </g>
+        </svg>
+      </div>
+      <div class="col pt-stack" style="flex:.95;gap:22px">
+        <div class="pt-item" style="--pc:#dc2626">
+          <div class="pt-b"><b style="color:var(--pc,var(--acc))">Extension trap!</b> <b>Extension = stretched length − original length</b> (never plot total loaded length by mistake!)</div>
+        </div>
+        <div class="pt-item" data-s="1" style="--pc:#005e22">
+          <div class="pt-b"><b style="color:var(--pc,var(--acc))">Hooke’s law (initial linear region)</b>: Extension is <b>directly proportional</b> to force: a <b>straight line through <span class="nt">(0, 0)</span></b> — doubling force doubles extension</div>
+        </div>
+        <div class="pt-item" data-s="2" style="--pc:#1565c0">
+          <div class="pt-b"><b style="color:var(--pc,var(--acc))">Limit of proportionality (<i>P</i>)</b>: Point where the graph stops being straight and Hooke’s law is <b>no longer obeyed</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2>Practical: <span class="em">extension curves</span></h2>
+    <div class="row" style="gap:34px;align-items:center">
+      <div class="col pt-stack" style="flex:1.06;gap:18px">
+        <div class="pt-item" style="--pc:#1565c0">
+          <div class="pt-b"><b style="color:var(--pc,var(--acc))">Variables &amp; apparatus</b>: <b>Independent:</b> load <span style="white-space:nowrap"><i>F</i> = <i>m</i> × <i>g</i></span> (<span style="white-space:nowrap">100 g = 1.0 N</span> steps).<br><b>Dependent:</b> extension <span style="white-space:nowrap"><i>e</i> = <i>l</i> − <i>l</i>₀</span> on a clamped <b>mm ruler</b></div>
+        </div>
+        <div class="pt-item" data-s="1" style="--pc:#a85d00">
+          <div class="pt-b"><b style="color:var(--pc,var(--acc))">Accuracy &amp; safety guards</b>: Read horizontal pointer at <b>eye level</b> (set square avoids <b>parallax error</b>); <b>G-clamp</b> stand to bench; wear <b>goggles</b>!</div>
+        </div>
+        <div class="pt-item" data-s="2" style="--pc:#005e22">
+          <div class="pt-b"><b style="color:var(--pc,var(--acc))">Comparing the 3 materials</b>: <b>Spring &amp; metal wire:</b> initial straight line (Hooke’s law) then curves.<br><b>Rubber band:</b> S-shaped curve throughout (<b>no</b> Hooke’s law, yet <b>elastic</b>!)</div>
+        </div>
+      </div>
+      <div class="fig" style="flex:.94;height:510px">
+        <svg viewBox="0 0 620 500" style="width:100%;height:100%;display:block" role="img" aria-label="Force-extension graph comparing metal wire (steep initial straight line then plastic bend), helical spring (moderate straight line through origin up to limit P), and rubber band (non-linear S-shaped curve)" font-family="Barlow,Arial,sans-serif">
+          <line x1="82" y1="430" x2="585" y2="430" stroke="#111" stroke-width="4.5"/>
+          <line x1="82" y1="430" x2="82" y2="34" stroke="#111" stroke-width="4.5"/>
+          <!-- Metal wire: very steep linear then bends -->
+          <path d="M82 430 L175 110 Q205 68 285 60" fill="none" stroke="#1d4ed8" stroke-width="6.5" stroke-linecap="round"/>
+          <text x="275" y="44" font-size="25" font-weight="900" fill="#1d4ed8">Metal wire (stiffest)</text>
+          <!-- Helical spring: linear through origin then bends -->
+          <path d="M82 430 L345 160 Q415 108 515 98" fill="none" stroke="#005e22" stroke-width="6.5" stroke-linecap="round"/>
+          <circle cx="345" cy="160" r="8" fill="#005e22"/>
+          <text x="385" y="92" text-anchor="middle" font-size="25" font-weight="900" fill="#005e22">Helical spring</text>
+          <!-- Rubber band: S-curve -->
+          <path d="M82 430 C165 395, 395 365, 485 245 Q535 170 562 95" fill="none" stroke="#dc2626" stroke-width="6.5" stroke-dasharray="13 8" stroke-linecap="round"/>
+          <text x="455" y="355" text-anchor="middle" font-size="25" font-weight="900" fill="#dc2626">Rubber band</text>
+          <text x="455" y="385" text-anchor="middle" font-size="22" font-weight="800" fill="#991b1b">(non-linear, elastic)</text>
+
+          <text x="335" y="482" text-anchor="middle" font-size="28" font-weight="900" fill="#111">Extension e (mm)</text>
+          <text x="32" y="232" text-anchor="middle" font-size="28" font-weight="900" fill="#111" transform="rotate(-90 32 232)">Applied force F (N)</text>
+          <text x="64" y="458" text-anchor="middle" font-size="24" font-weight="800" fill="#334155">0</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="ps" data-nomatch>
+    <i class="stag beyond"></i>
+    <h2>Spring constant: <span class="em"><span class="nt"><i>F</i> = <i>k</i> × <i>e</i></span></span></h2>
+    <div class="row" style="gap:36px;align-items:center">
+      <div class="col" style="flex:1.12;gap:18px">
+        <div class="eq-card learn">
+          <div class="eq-words"><span>force (N) = spring constant (N/m) × extension (m)</span></div>
+          <div class="eq-sym"><i>F</i> = <i>k</i> × <i>e</i></div>
+        </div>
+        <div class="pt-item" data-s="1" style="--pc:#005e22">
+          <div class="pt-h">Stiffness = gradient of <span class="nt"><i>F</i>–<i>e</i></span> graph</div>
+          <div class="pt-b"><b><i>k</i> = <i>F</i> ÷ <i>e</i></b> measures stiffness: a stiffer spring needs more newtons per metre, giving a <b>steeper</b> straight-line gradient (when <i>F</i> is on the vertical axis)</div>
+        </div>
+      </div>
+      <div class="fig" style="flex:.88">
+        <img src="img/fc-springs-hooke.webp" alt="Three helical springs showing unstretched zero mark, load F giving extension x, and load 2F giving extension 2x" style="width:100%;max-height:480px;object-fit:contain">
+      </div>
+    </div>
+  </section>
+
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i><i class="sico qc"></i>
+    <h2>Check: <span class="em">rubber band curve</span></h2>
+    <div class="row" style="gap:34px;align-items:center">
+      <div class="fig" style="flex:.64;height:440px">
+        <svg viewBox="0 0 460 420" style="width:100%;height:100%;display:block" role="img" aria-label="Force-extension graph showing S-shaped curve Y starting at origin (0,0) for a stretched rubber band" font-family="Barlow,Arial,sans-serif">
+          <line x1="68" y1="355" x2="425" y2="355" stroke="#111" stroke-width="4.5"/>
+          <line x1="68" y1="355" x2="68" y2="35" stroke="#111" stroke-width="4.5"/>
+          <path d="M68 355 C140 325, 310 300, 375 190 Q405 130 416 65" fill="none" stroke="#dc2626" stroke-width="7" stroke-linecap="round"/>
+          <text x="295" y="165" text-anchor="middle" font-size="28" font-weight="900" fill="#dc2626">Rubber band Y</text>
+          <text x="250" y="404" text-anchor="middle" font-size="26" font-weight="900" fill="#111">Extension</text>
+          <text x="26" y="195" text-anchor="middle" font-size="26" font-weight="900" fill="#111" transform="rotate(-90 26 195)">Force</text>
+          <text x="50" y="382" text-anchor="middle" font-size="23" font-weight="800" fill="#334155">0</text>
+        </svg>
+      </div>
+      <div class="col" style="flex:1.36;display:flex;flex-direction:column;gap:12px">
+        <div class="mid" style="font-size:34px">Stretching a <b>rubber band</b> gives curve <b>Y</b>, and it returns to its exact original length when unloaded. Which is true?</div>
+        <div class="opts hinge" style="grid-template-columns:1fr;font-size:32px;gap:10px">
+          <div class="opt"><b>A</b><span><b>Obeys Hooke’s law AND is elastic</b> — returns to original length</span></div>
+          <div class="opt"><b>B</b><span><b>Does NOT obey Hooke’s law AND is inelastic</b> — graph is curved</span></div>
+          <div class="opt"><b>C</b><span><b>Obeys Hooke’s law, NOT elastic</b> — passes through (0, 0)</span></div>
+          <div class="opt correct" data-s="1"><b>D</b><span><b>Does NOT obey Hooke’s law, BUT is elastic</b> — curved, yet recovers</span></div>
+        </div>
+        <div class="pt-item" data-s="1" style="--pc:#005e22">
+          <div class="pt-b" style="font-size:32px"><b>Hooke’s law = straight line through (0, 0)</b>; <b>Elastic = returns to original length</b> when unloaded!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ps" data-nomatch><h2>Diagram question 4</h2><div data-comp="dq" data-id="P1.19-d1" data-seed="4194301"></div></section>
+
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Diagram question 5</h2><div data-comp="dq" data-id="P1.23-d1" data-seed="5242883"></div></section>
+
+  <section class="ps" data-nomatch><h2>Exam question: stopping distance</h2><div data-comp="examq" data-id="P1c-03" data-view="question" data-nohd="1"></div></section>
+
+  <section class="ps" data-nomatch><h2>Mark scheme: stopping distance (a)</h2><div data-comp="examq" data-id="P1c-03" data-part="a" data-view="answer" data-nohd="1"></div></section>
+
+  <section class="ps" data-nomatch><h2>Mark scheme: stopping distance (b)</h2><div data-comp="examq" data-id="P1c-03" data-part="b" data-view="answer" data-nohd="1"></div></section>
+
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Exam question: skydiver</h2><div data-comp="examq" data-id="P1c-04" data-view="question" data-nohd="1" data-img="img/fc-div-skydiver.webp"></div></section>
+
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: skydiver (a)</h2><div data-comp="examq" data-id="P1c-04" data-part="a" data-view="answer" data-nohd="1" data-img="img/fc-div-skydiver.webp"></div></section>
+
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: skydiver (b)</h2><div data-comp="examq" data-id="P1c-04" data-part="b" data-view="answer" data-nohd="1" data-img="img/fc-div-skydiver.webp"></div></section>
+
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Exam question: Hooke’s law</h2><div data-comp="examq" data-id="P1c-05" data-view="question" data-nohd="1"></div></section>
+
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: Hooke’s law (a)</h2><div data-comp="examq" data-id="P1c-05" data-part="a" data-view="answer" data-nohd="1"></div></section>
+
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: Hooke’s law (b)</h2><div data-comp="examq" data-id="P1c-05" data-part="b" data-view="answer" data-nohd="1"></div></section>
+
+  <section class="ps" data-nomatch><h2>Exam question: elasticity</h2><div data-comp="examq" data-id="P1c-06" data-view="question" data-nohd="1" data-img="img/fc-rubber-bands.webp"></div></section>
+
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: elasticity (a)</h2><div data-comp="examq" data-id="P1c-06" data-part="a" data-view="answer" data-nohd="1" data-img="img/fc-rubber-bands.webp"></div></section>
+
+  <section class="ps" data-nomatch><h2>Mark scheme: elasticity (b)</h2><div data-comp="examq" data-id="P1c-06" data-part="b" data-view="answer" data-nohd="1" data-img="img/fc-rubber-bands.webp"></div></section>
+  <section class="ps" data-auto="quiz"></section>
+</div>
+
+<script src="/js/diagrams.js"></script>
+<script src="/js/diagq.js"></script>
+<script src="/lessons/assets/phys.js"></script>
+<script src="/lessons/assets/exam-bank.js"></script>
+<script src="/lessons/assets/lesson.js"></script>
+</body>
+</html>

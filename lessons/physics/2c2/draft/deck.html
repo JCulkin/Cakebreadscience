@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Physics 2c2 · Series &amp; parallel circuits · Class Slides · Cakebread Science</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/lessons/assets/lesson.css">
+<link rel="stylesheet" href="/lessons/tags.css">
+<link rel="stylesheet" href="/lessons/assets/exam-bank.css">
+<style>
+.eq-hero{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;background:#fff;border:3px solid #0284c7;border-radius:18px;padding:18px 28px;box-shadow:0 6px 18px rgba(0,0,0,.07);font:900 44px/1.1 'Barlow',Arial,sans-serif;color:#111}
+.iv3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;flex:1;align-content:center}
+.ivc{background:#fff;border-top:7px solid var(--ic,#0284c7);border-radius:16px;padding:14px 16px;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.06);display:flex;flex-direction:column;align-items:center;gap:8px}
+.ivc h3{margin:0;font:900 30px/1.05 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;color:var(--ic,#0284c7)}
+.ivc p{margin:0;font:600 28px/1.2 'Barlow',Arial,sans-serif;color:#222}
+.dual2{display:grid;grid-template-columns:1fr 1fr;gap:22px;flex:1;align-items:stretch}
+.dcard{background:#fff;border-top:7px solid var(--dc,#0284c7);border-radius:16px;padding:18px 22px;display:flex;flex-direction:column;gap:10px;box-shadow:0 5px 14px rgba(0,0,0,.06)}
+.dcard h3{margin:0;font:900 34px/1.08 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;color:var(--dc,#0284c7)}
+.dcard p,.dcard ul{margin:0;font:600 31px/1.28 'Barlow',Arial,sans-serif;color:#222}
+.dcard ul{padding-left:24px;display:flex;flex-direction:column;gap:6px}
+</style>
+</head>
+<body class="subj-physics" data-status="draft" data-updated="2026-12-21" data-topic="physics/2c2" data-deck-ui="v2">
+<div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
+<header class="lhead">
+  <div class="kick">IGCSE Physics · 2 Electricity · Class Slides</div>
+  <h1>2c2 <span>Series &amp; parallel circuits</span></h1>
+  <div class="navrow"><a href="/lessons/">← All lessons</a><a href="index.html">📖 Revision Notes</a></div>
+</header>
+<div class="stripes"><i style="height:3px;background:var(--acc)"></i><i style="height:8px;background:var(--paper)"></i><i style="height:2px;background:#111"></i></div>
+
+<main class="launcher-wrap">
+  <div class="launcher">
+    <h2>Class Slides</h2>
+    <p>Series circuit rules (same current, shared voltage, R_total = R₁ + R₂), parallel circuit rules (same voltage, current conserved at junctions) and domestic lighting. (Edexcel IGCSE specification 2.7–2.8, 2.17–2.20). Click <b>Start presentation</b> below, or press <b>F</b> once presenting for full screen.</p>
+    <div class="l-acts">
+      <button type="button" class="l-btn main" id="launchPresent">▶ Start presentation</button>
+      <button type="button" class="l-btn" id="launchOverview">▦ All slides</button>
+      <a class="l-btn" href="index.html">📖 Open Revision Notes</a>
+    </div>
+    <div class="l-meta">Shortcuts while presenting: <b>→ / Space / Click</b> next reveal · <b>Shift+→</b> next slide (all revealed) · <b>G</b> slide overview · <b>B</b> blank screen · <b>F</b> full screen · <b>Esc</b> exit.</div>
+  </div>
+</main>
+
+<div id="qsrc">
+<div class="q" data-type="mc" data-a="0" data-da="1" data-why="Correct answer: Every lamp gets full mains voltage, has its own switch, and stays lit if another bulb blows."><p>Why are household ceiling lights wired in parallel rather than in series?</p><ol><li>Every lamp gets full mains voltage, has its own switch, and stays lit if another bulb blows</li><li>Parallel circuits use less wire than series circuits</li><li>Current is zero in a parallel circuit</li><li>Voltage is shared equally between all bulbs in parallel</li></ol></div>
+<div class="q" data-type="mc" data-a="3" data-why="Correct answer: 6.0 Ω."><p>A 12 V battery drives a current of 2.0 A through a resistor. What is the resistance?</p><ol><li>24 Ω</li><li>0.17 Ω</li><li>10 Ω</li><li>6.0 Ω</li></ol></div>
+<div class="q" data-type="mc" data-a="1" data-why="Current is the same everywhere in a single series loop: R_tot = 4 + 6 = 10 Ω, so I = 20 ÷ 10 = 2.0 A."><p>A 4 Ω and a 6 Ω resistor are connected in series to a 20 V supply. What is the current?</p><ol><li>5.0 A</li><li>2.0 A</li><li>0.5 A</li><li>200 A</li></ol></div>
+<div class="q" data-type="mc" data-a="2" data-da="1" data-why="Current is conserved at every junction: I_total = I_1 + I_2 = 1.5 + 2.5 = 4.0 A."><p>Two parallel branches carry currents of 1.5 A and 2.5 A. What is the total current leaving the battery?</p><ol><li>1.0 A</li><li>2.0 A</li><li>4.0 A</li><li>3.75 A</li></ol></div>
+</div>
+
+<div id="deck-src">
+  <section class="ps tslide" data-nomatch>
+    <img class="tbg" src="img/p2c2-hero.webp" alt="Four glowing amber Edison filament bulbs wired in parallel along copper rails">
+    <div class="tbox" style="max-width:780px">
+      <div class="tkick">IGCSE Physics · Topic 2c2</div>
+      <h1>Series &amp;<br><span class="em">Parallel Circuits</span></h1>
+    </div>
+  </section>
+
+  <section class="ps" data-nomatch>
+    <h2><span class="em">Series</span> circuits</h2>
+    <div class="pt-stack" style="flex:1;justify-content:center;gap:22px">
+      <div class="pt-item" style="--pc:#dc2626">
+        <div class="pt-b"><b style="color:var(--pc)">Current is the SAME everywhere:</b> <b>I<sub>1</sub> = I<sub>2</sub> = I<sub>total</sub></b> (only ONE single loop!).</div>
+      </div>
+      <div class="pt-item" style="--pc:#15803d" data-s="1">
+        <div class="pt-b"><b style="color:var(--pc)">Voltage is SHARED:</b> <b>V<sub>total</sub> = V<sub>1</sub> + V<sub>2</sub></b> (bigger resistor gets bigger share of voltage).</div>
+      </div>
+      <div class="pt-item" style="--pc:#0284c7" data-s="2">
+        <div class="pt-b"><b style="color:var(--pc)">Resistance ADDS UP:</b> <b>R<sub>total</sub> = R<sub>1</sub> + R<sub>2</sub></b> → adding more components increases R, so current decreases!</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2><span class="em">Parallel</span> circuits &amp; lighting</h2>
+    <div class="pt-stack" style="flex:1;justify-content:center;gap:22px">
+      <div class="pt-item" style="--pc:#15803d">
+        <div class="pt-b"><b style="color:var(--pc)">Voltage is the SAME across every branch:</b> <b>V<sub>1</sub> = V<sub>2</sub> = V<sub>supply</sub></b>!</div>
+      </div>
+      <div class="pt-item" style="--pc:#dc2626" data-s="1">
+        <div class="pt-b"><b style="color:var(--pc)">Current is CONSERVED at junctions:</b> <b>I<sub>total</sub> = I<sub>1</sub> + I<sub>2</sub></b> (total current entering a junction = total leaving!).</div>
+      </div>
+      <div class="pt-item" style="--pc:#0284c7" data-s="2">
+        <div class="pt-b"><b style="color:var(--pc)">Why domestic lighting is parallel:</b> every lamp gets full 230 V, has an independent switch, and if one bulb blows the others stay on!</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ps" data-nomatch>
+    <h2>Worked example: <span class="em">series circuit</span></h2>
+    <div class="pt-stack" style="flex:1;justify-content:center;gap:20px">
+      <div class="pt-item" style="--pc:#0284c7">
+        <div class="pt-b">A <b>12 V</b> battery is connected in series with a <b>4 Ω</b> resistor and a <b>2 Ω</b> resistor.</div>
+      </div>
+      <div class="pt-item" style="--pc:#15803d" data-s="1">
+        <div class="pt-b"><b>Step 1 — Total resistance:</b> R<sub>total</sub> = 4 + 2 = <b>6 Ω</b></div>
+      </div>
+      <div class="pt-item" style="--pc:#dc2626" data-s="2">
+        <div class="pt-b"><b>Step 2 — Current:</b> I = V ÷ R = 12 ÷ 6 = <b>2.0 A</b> (same through both resistors!)</div>
+      </div>
+      <div class="pt-item" style="--pc:#7c3aed" data-s="3">
+        <div class="pt-b"><b>Step 3 — Individual voltages:</b> V<sub>4Ω</sub> = 2 × 4 = <b>8 V</b> · V<sub>2Ω</sub> = 2 × 2 = <b>4 V</b> · Check: 8 + 4 = <b>12 V ✓</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ps" data-nomatch>
+    <i class="sico wb"></i>
+    <h2>Series &amp; parallel: <span class="em">your turn</span></h2>
+    <div class="ep-pair">
+      <div class="ep-ex">
+        <div class="ep-h">Worked example <span class="nt">(series loop)</span></div>
+        <div class="ep-step"><b>4 Ω</b> &amp; <b>2 Ω</b> resistors in series across a <b>12 V</b> battery.</div>
+        <div class="ep-step"><i>R</i><sub>tot</sub> = 4 + 2 = <b>6 Ω</b> → <i>I</i> = 12 ÷ 6 = <b>2.0 A</b></div>
+        <div class="ep-step"><i>V</i><sub>4Ω</sub> = 2 × 4 = <b>8 V</b> · <i>V</i><sub>2Ω</sub> = 2 × 2 = <b>4 V</b></div>
+        <div class="ep-ans">Check: 8 V + 4 V = 12 V ✓</div>
+      </div>
+      <div class="ep-try">
+        <div class="ep-h">Your turn (whiteboards)</div>
+        <div class="ep-step"><b>1.</b> <span class="ep-chg">10 Ω</span> &amp; <span class="ep-chg">5 Ω</span> in series on <b>15 V</b>. Find <b><i>I</i></b>.<div data-s="1" style="color:#005e22;font-weight:800;margin-top:4px">→ <i>R</i><sub>tot</sub> = 15 Ω → <i>I</i> = 15 ÷ 15 = <b>1.0 A</b></div></div>
+        <div class="ep-step"><b>2.</b> Same loop: find <b><i>V</i></b> across the <span class="ep-chg">10 Ω</span> resistor.<div data-s="2" style="color:#005e22;font-weight:800;margin-top:4px">→ <i>V</i> = 1.0 × 10 = <b>10 V</b> (and 5 V on 5 Ω)</div></div>
+        <div class="ep-step"><b>3.</b> Parallel junction (DA): <span class="ep-chg">3.0 A</span> enters, <span class="ep-chg">1.2 A</span> takes branch 1. Branch 2?<div data-s="3" style="color:#005e22;font-weight:800;margin-top:4px">→ 3.0 − 1.2 = <b>1.8 A</b> (current conserved!)</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i><i class="sico qc"></i>
+    <h2>Check: <span class="em">parallel branches</span></h2>
+    <div class="mid" style="font-size:32px;margin-bottom:8px">Two identical lamps are wired in <b>parallel</b> to a 12 V battery. One lamp breaks (blows). What happens to the other lamp?</div>
+    <div class="opts hinge" style="grid-template-columns:1fr;gap:10px;font-size:31px">
+      <div class="opt"><b>A</b> <span>It goes out because the circuit loop is completely broken</span></div>
+      <div class="opt correct" data-s="1"><b>B</b> <span>It stays lit at the exact same brightness (still gets full 12 V)</span></div>
+      <div class="opt"><b>C</b> <span>It becomes twice as bright because it gets double the voltage</span></div>
+      <div class="opt"><b>D</b> <span>It dims because total resistance increased</span></div>
+    </div>
+    <div class="rule-strip" data-s="1">✓ Each parallel branch has its own direct path across the <b>12 V</b> supply — independent brightness &amp; switches!</div>
+  </section>
+
+  <section class="ps" data-nomatch><h2>Exam Q: <span class="em">Ohm's law &amp; series</span></h2><div data-comp="examq" data-id="P2c-01" data-view="question" data-nohd="1"></div></section>
+
+  <section class="ps" data-nomatch><h2>Mark scheme: <span class="em">series (a)</span></h2><div data-comp="examq" data-id="P2c-01" data-part="a" data-view="answer" data-nohd="1"></div></section>
+
+  <section class="ps" data-nomatch><h2>Mark scheme: <span class="em">series (b)</span></h2><div data-comp="examq" data-id="P2c-01" data-part="b" data-view="answer" data-nohd="1"></div></section>
+
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Exam Q: <span class="em">domestic lighting</span></h2><div data-comp="examq" data-id="P2c-03" data-view="question" data-nohd="1"></div></section>
+
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: <span class="em">lighting (a)</span></h2><div data-comp="examq" data-id="P2c-03" data-part="a" data-view="answer" data-nohd="1"></div></section>
+
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: <span class="em">lighting (b)</span></h2><div data-comp="examq" data-id="P2c-03" data-part="b" data-view="answer" data-nohd="1"></div></section>
+</div>
+
+<script src="/js/diagrams.js"></script>
+<script src="/js/diagq.js"></script>
+<script src="/lessons/assets/phys.js"></script>
+<script src="/lessons/assets/exam-bank.js"></script>
+<script src="/lessons/assets/lesson.js"></script>
+</body>
+</html>

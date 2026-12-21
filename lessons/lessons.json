@@ -219,14 +219,25 @@
               "versions": []
             },
             {
-              "code": "3b",
-              "title": "Inheritance",
-              "spec": "3.14–3.39",
+              "code": "3b1",
+              "title": "DNA, cell division & genetic crosses",
+              "spec": "3.14–3.32",
               "reviewRound": 1,
               "status": "draft",
               "studentStatus": "draft",
               "split": true,
-              "draftUpdated": "2026-12-20",
+              "draftUpdated": "2026-12-21",
+              "versions": []
+            },
+            {
+              "code": "3b2",
+              "title": "Variation, mutations & natural selection",
+              "spec": "3.33–3.39",
+              "reviewRound": 1,
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-21",
               "versions": []
             }
           ]
@@ -621,14 +632,26 @@
               "reviewRound": 1
             },
             {
-              "code": "1c",
-              "title": "Forces, movement, shape and momentum",
-              "spec": "1.11–1.24",
+              "code": "1c1",
+              "title": "Forces, Newton's laws & weight",
+              "spec": "1.11–1.18",
+              "reviewRound": 1,
               "status": "draft",
               "studentStatus": "draft",
               "split": true,
-              "draftUpdated": "2026-12-19",
-              "reviewRound": 1
+              "draftUpdated": "2026-12-21",
+              "versions": []
+            },
+            {
+              "code": "1c2",
+              "title": "Terminal velocity, stopping distance & springs",
+              "spec": "1.19–1.24",
+              "reviewRound": 1,
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-21",
+              "versions": []
             }
           ]
         },
@@ -648,14 +671,25 @@
               "versions": []
             },
             {
-              "code": "2c",
-              "title": "Energy and voltage in circuits",
-              "spec": "2.7–2.21",
+              "code": "2c1",
+              "title": "Current, voltage & resistance",
+              "spec": "2.9–2.16, 2.21",
               "reviewRound": 1,
               "status": "draft",
               "studentStatus": "draft",
               "split": true,
-              "draftUpdated": "2026-12-20",
+              "draftUpdated": "2026-12-21",
+              "versions": []
+            },
+            {
+              "code": "2c2",
+              "title": "Series & parallel circuits",
+              "spec": "2.7–2.8, 2.17–2.20",
+              "reviewRound": 1,
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-21",
               "versions": []
             }
           ]
@@ -701,14 +735,25 @@
           "name": "Energy resources and energy transfers",
           "topics": [
             {
-              "code": "4b",
-              "title": "Energy transfers",
-              "spec": "4.2–4.10",
+              "code": "4b1",
+              "title": "Energy stores & efficiency",
+              "spec": "4.2–4.5",
               "reviewRound": 1,
               "status": "draft",
               "studentStatus": "draft",
               "split": true,
-              "draftUpdated": "2026-12-20",
+              "draftUpdated": "2026-12-21",
+              "versions": []
+            },
+            {
+              "code": "4b2",
+              "title": "Thermal transfer & insulation",
+              "spec": "4.6–4.10",
+              "reviewRound": 1,
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-21",
               "versions": []
             },
             {
