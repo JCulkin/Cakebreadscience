@@ -858,6 +858,14 @@ body.is-resizing *{cursor:col-resize!important}
 }
 .pchip:hover{background:var(--card-2);border-color:var(--border-strong)}
 .pchip.active{border-color:#facc15;background:rgba(250,204,21,.14)}
+.vchip.sec-v,.pchip.sec-v{box-shadow:inset 0 3px 0 var(--ink-v);border-color:color-mix(in srgb,var(--ink-v) 36%,var(--border))}
+.vchip.sec-c,.pchip.sec-c{box-shadow:inset 0 3px 0 var(--ink-c);border-color:color-mix(in srgb,var(--ink-c) 40%,var(--border))}
+.vchip.sec-b,.pchip.sec-b{box-shadow:inset 0 3px 0 var(--ink-b);border-color:color-mix(in srgb,var(--ink-b) 38%,var(--border))}
+.vchip.sec-d,.pchip.sec-d{box-shadow:inset 0 3px 0 var(--ink-d);border-color:color-mix(in srgb,var(--ink-d) 38%,var(--border))}
+.vchip.sec-i,.pchip.sec-i{box-shadow:inset 0 3px 0 var(--ink-i);border-color:color-mix(in srgb,var(--ink-i) 38%,var(--border))}
+.vchip.sec-a,.pchip.sec-a{box-shadow:inset 0 3px 0 var(--ink-a);border-color:color-mix(in srgb,var(--ink-a) 38%,var(--border))}
+.vchip.sec-p,.pchip.sec-p{box-shadow:inset 0 3px 0 var(--ink-p);border-color:color-mix(in srgb,var(--ink-p) 38%,var(--border))}
+.vchip.active,.pchip.active{border-color:#facc15;box-shadow:inset 0 3px 0 #facc15}
 .pchip-head{display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap}
 .pchip-notes{font-family:'JetBrains Mono',monospace;font-size:var(--vchip-note-fs,11.5px);color:var(--muted)}
 .diag-img-btn{
@@ -2689,15 +2697,16 @@ function renderFretboardSVGOnly(nums, ariaLabel, extraCls) {
 function renderFretSVG(name, voicing, colToken, note, nStr) {
   const nums = parseNFrets(voicing, nStr || 6);
   const colCls = colToken ? "ink-" + colToken : "";
+  const secCls = colToken ? " sec-" + colToken : "";
   const active = highlightedChord === name ? " active" : "";
   if (!nums) {
-    return `<button type="button" class="vchip${active}" data-chord="${esc(name)}">
+    return `<button type="button" class="vchip${secCls}${active}" data-chord="${esc(name)}">
       <div class="vchip-name ${colCls}">${esc(name)}</div>
       <div class="vchip-frets" style="margin-top:3px">${esc(voicing)}</div>
       ${note ? `<div class="vchip-note">${esc(note)}</div>` : ""}
     </button>`;
   }
-  return `<button type="button" class="vchip vchip-svg${active}" data-chord="${esc(name)}" title="Click to highlight ${esc(name)} in the song">
+  return `<button type="button" class="vchip vchip-svg${secCls}${active}" data-chord="${esc(name)}" title="Click to highlight ${esc(name)} in the song">
     <span class="vchip-name ${colCls}">${formatChordHtml(name)}</span>
     ${renderFretboardSVGOnly(nums, `${name} ${voicing}`)}
     <span class="vchip-frets">${esc(voicing)}</span>
@@ -3347,6 +3356,46 @@ function setActiveChordInst(song, inst) {
   MusicStore.setPref("chordPopupInst", clean);
 }
 
+function buildChordFirstColorMap(song) {
+  const map = new Map();
+  if (!song) return map;
+  const scan = (lines) => {
+    for (const ln of (lines || [])) {
+      if (!ln || !ln.length || isTabLine(ln)) continue;
+      const chordRow = isChordLine(ln);
+      for (const r of ln) {
+        if (r[1] === "note") continue;
+        const col = r[1] || "";
+        if (!col) continue;
+        const isBoldCh = r[2] === 1 && !/\[/.test(r[0]) && isChordLine([r]);
+        if (!chordRow && !isBoldCh) continue;
+        const parts = r[0].split(/(\s+|[,|–—→]|->)/);
+        let prevWord = "";
+        for (const part of parts) {
+          if (!part || /^(\s+|[,|–—→]|->)$/.test(part)) continue;
+          let core = part.replace(/^[(\[]+/, "");
+          while (core.length > 1 && /[.,:;]$/.test(core)) core = core.slice(0, -1);
+          while (core.length > 1 && core.endsWith("]") && !core.includes("[")) core = core.slice(0, -1);
+          while (core.length > 1 && core.endsWith(")") && (core.split("(").length - 1) < (core.split(")").length - 1)) core = core.slice(0, -1);
+          const cleanWord = core.toLowerCase();
+          if (CHORD_TOK_RE.test(core)) {
+            if (!(core.length === 1 && /^[A-G]$/.test(core) && /^(part|section|verse|chorus|bridge|interlude|outro|intro|ending|riff|tag|bar|solo|coda|theme|figure|fig|pattern|motif|fill|turnaround|vamp|break)$/i.test(prevWord))) {
+              const key = core.replace(/[*?`]+$/, "").toLowerCase();
+              if (!map.has(key)) map.set(key, col);
+            }
+          }
+          prevWord = cleanWord;
+        }
+      }
+    }
+  };
+  scan(song.lines);
+  for (const box of (song.boxes || [])) {
+    if (box.kind === "riff" || box.kind === "lyrics") scan(box.lines);
+  }
+  return map;
+}
+
 function extractAllUkeItems(song) {
   if (!song || typeof ChordEngine === "undefined") return [];
   const seen = new Set();
@@ -3509,6 +3558,11 @@ function renderSideCards(song) {
   const isDiag = MusicStore.state.voicingMode !== "frets";
   const hideChords = MusicStore.state.chordMode === "none";
   const sideInst = getActiveChordInst(song);
+  const firstColMap = buildChordFirstColorMap(song);
+  const chordColorFor = (it) => {
+    const k = (it.chord || "").replace(/[*?`]+$/, "").trim().toLowerCase();
+    return firstColMap.get(k) || it.col || "";
+  };
   const m = sideBoxFontMetrics();
   const instSwHtml = `<div class="vmode" role="group" aria-label="Chord instrument">
     <button type="button" data-side-inst="guitar" class="${sideInst === "guitar" ? "active" : ""}">Guitar</button>
@@ -3536,14 +3590,15 @@ function renderSideCards(song) {
       const isUke = renderAs === "ukulele" || renderAs === "ukulele-from-other";
       const nStr = isUke ? 4 : 6;
       const items = (box.items || []).map(it => {
-        if (renderAs === "guitar" || renderAs === "ukulele") return it;
+        const col = chordColorFor(it);
+        if (renderAs === "guitar" || renderAs === "ukulele") return { ...it, col };
         const shapes = typeof ChordEngine !== "undefined"
           ? (isUke ? ChordEngine.lookupUkeVoicings(it.chord, null) : ChordEngine.lookupGuitarVoicings(it.chord, null))
           : [];
         return {
           chord: it.chord,
           frets: shapes.length ? shapes[0].frets : "",
-          col: it.col,
+          col,
           note: it.note
         };
       });
@@ -3553,8 +3608,9 @@ function renderSideCards(song) {
         ? `<div class="voicing-grid diag-mode">${items.map(it => renderFretSVG(it.chord, it.frets, it.col, it.note, nStr)).join("")}</div><div class="side-hint">Tap a chord to highlight it in the song.</div>`
         : `<div class="voicing-grid" data-max-pair="${maxPair}" style="--vchip-min:${chipMin}px">${items.map(it => {
             const colCls = it.col ? "ink-" + it.col : "";
+            const secCls = it.col ? " sec-" + it.col : "";
             const act = highlightedChord === it.chord ? " active" : "";
-            return `<button type="button" class="vchip${act}" data-chord="${esc(it.chord)}" title="Click to highlight ${esc(it.chord)} in the song">
+            return `<button type="button" class="vchip${secCls}${act}" data-chord="${esc(it.chord)}" title="Click to highlight ${esc(it.chord)} in the song">
               <div class="vchip-top"><span class="vchip-name ${colCls}">${formatChordHtml(it.chord)}</span><span class="vchip-frets">${esc(it.frets)}</span></div>
               ${it.note ? `<div class="vchip-note">${esc(it.note)}</div>` : ""}
             </button>`;
@@ -3581,20 +3637,22 @@ function renderSideCards(song) {
       </section>`);
     } else if (renderAs === "piano" || renderAs === "piano-from-voicings") {
       const items = (box.items || []).map(it => {
-        if (renderAs === "piano") return it;
+        const col = chordColorFor(it);
+        if (renderAs === "piano") return { ...it, col };
         const spec = typeof ChordEngine !== "undefined" ? ChordEngine.parseChordSpec(it.chord) : null;
         return {
           chord: it.chord,
           notes: spec ? spec.notes : "",
           semis: spec ? spec.pianoSemis : [],
-          col: it.col,
+          col,
           note: it.note
         };
       });
       const chips = items.map(it => {
         const colCls = it.col ? "ink-" + it.col : "";
+        const secCls = it.col ? " sec-" + it.col : "";
         const act = highlightedChord === it.chord ? " active" : "";
-        return `<button type="button" class="pchip${act}" data-chord="${esc(it.chord)}" title="Click to highlight ${esc(it.chord)} in the song">
+        return `<button type="button" class="pchip${secCls}${act}" data-chord="${esc(it.chord)}" title="Click to highlight ${esc(it.chord)} in the song">
           <div class="pchip-head">
             <span class="vchip-name ${colCls}">${formatChordHtml(it.chord)}</span>
             <span class="pchip-notes">${esc(it.notes || "")}</span>
