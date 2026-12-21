@@ -296,8 +296,8 @@
       "leaderboard": false,
       "mobileReady": true,
       "touchReady": true,
-      "issues": ["Photo approval gallery pending teacher review (/interactive/presentation-roulette/gallery.html)"],
-      "summary": "Simple classroom Presentation Roulette improv game: optional random topic generator (General / Science / Room slips), auto-advancing full-bleed slides (10/15/20 s or Manual) with no-repeat pool, optional absurd SVG graph wildcards, local CC0/Public Domain WebP photo bank, and a contact-sheet photo approval gallery."
+      "issues": [],
+      "summary": "Simple classroom Presentation Roulette improv game: optional random topic generator (General / Science / Room slips), auto-advancing full-bleed slides (10/15/20 s or Manual) with persistent no-repeat pool & category spread, 8 SVG graph wildcards, 170 teacher-approved local CC0/Public Domain WebP photos, and a photo approval gallery."
     }
   ],
   "lessonWidgets": [

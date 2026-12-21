@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "count": 176,
+  "count": 170,
   "licenseSummary": "Strictly CC0 / Public Domain (Wikimedia Commons CC-Zero / Unsplash CC0 / PD-self & NASA Public Domain)",
   "photos": [
     {
@@ -262,19 +262,6 @@
       "url": "https://commons.wikimedia.org/wiki/File:Beekeeping_in_Hainan_-_01.jpg",
       "w": 960,
       "h": 720
-    },
-    {
-      "id": "pr-021",
-      "file": "img/pr-021.webp",
-      "cat": "people",
-      "subject": "Blacksmith",
-      "title": "Blacksmith Yuras Furs",
-      "creator": "Yuras Furs",
-      "license": "CC0",
-      "source": "Wikimedia Commons",
-      "url": "https://commons.wikimedia.org/wiki/File:Blacksmith_Yuras_Furs.jpg",
-      "w": 810,
-      "h": 810
     },
     {
       "id": "pr-022",
@@ -758,19 +745,6 @@
       "h": 810
     },
     {
-      "id": "pr-059",
-      "file": "img/pr-059.webp",
-      "cat": "vehicles",
-      "subject": "Cable car",
-      "title": "Le Brévent - telecabine",
-      "creator": "Nicolas Vigier",
-      "license": "CC0",
-      "source": "Wikimedia Commons",
-      "url": "https://commons.wikimedia.org/wiki/File:Le_Br%C3%A9vent_-_telecabine.jpg",
-      "w": 1080,
-      "h": 716
-    },
-    {
       "id": "pr-060",
       "file": "img/pr-060.webp",
       "cat": "vehicles",
@@ -808,19 +782,6 @@
       "url": "https://commons.wikimedia.org/wiki/File:Demolisher_at_Rajaville_June2008_001.jpg",
       "w": 1080,
       "h": 720
-    },
-    {
-      "id": "pr-063",
-      "file": "img/pr-063.webp",
-      "cat": "vehicles",
-      "subject": "Ferris wheel",
-      "title": "Ebisu Tower Ferris wheel and Don Quijote Dōtonbori store in Osaka, Japan",
-      "creator": "Wiki.cullin",
-      "license": "CC0",
-      "source": "Wikimedia Commons",
-      "url": "https://commons.wikimedia.org/wiki/File:Ebisu_Tower_Ferris_wheel_and_Don_Quijote_D%C5%8Dtonbori_store_in_Osaka,_Japan.jpg",
-      "w": 1080,
-      "h": 608
     },
     {
       "id": "pr-064",
@@ -1263,19 +1224,6 @@
       "url": "https://commons.wikimedia.org/wiki/File:Inubosaki-lighthouse_inside-stairs.jpg",
       "w": 1080,
       "h": 810
-    },
-    {
-      "id": "pr-098",
-      "file": "img/pr-098.webp",
-      "cat": "places",
-      "subject": "Pagoda / Torii",
-      "title": "Fukui-jinja torii",
-      "creator": "nnh",
-      "license": "Public Domain",
-      "source": "Wikimedia Commons",
-      "url": "https://commons.wikimedia.org/wiki/File:Fukui-jinja_torii.jpeg",
-      "w": 960,
-      "h": 720
     },
     {
       "id": "pr-099",
@@ -2097,19 +2045,6 @@
       "h": 689
     },
     {
-      "id": "pr-162",
-      "file": "img/pr-162.webp",
-      "cat": "quirky",
-      "subject": "Carnival mask",
-      "title": "Akerra",
-      "creator": "Chaluco",
-      "license": "Public Domain",
-      "source": "Wikimedia Commons",
-      "url": "https://commons.wikimedia.org/wiki/File:Akerra.jpg",
-      "w": 1080,
-      "h": 810
-    },
-    {
       "id": "pr-163",
       "file": "img/pr-163.webp",
       "cat": "quirky",
@@ -2134,19 +2069,6 @@
       "url": "https://commons.wikimedia.org/wiki/File:Footprint_quo_vadis.jpg",
       "w": 682,
       "h": 511
-    },
-    {
-      "id": "pr-165",
-      "file": "img/pr-165.webp",
-      "cat": "quirky",
-      "subject": "Giant soap bubble",
-      "title": "Soap bubbles1",
-      "creator": "Brocken Inaglory",
-      "license": "Public Domain",
-      "source": "Wikimedia Commons",
-      "url": "https://commons.wikimedia.org/wiki/File:Soap_bubbles1.jpg",
-      "w": 1024,
-      "h": 768
     },
     {
       "id": "pr-166",
