@@ -11,19 +11,14 @@
 <link rel="stylesheet" href="/lessons/tags.css">
 <link rel="stylesheet" href="/lessons/assets/exam-bank.css">
 <style>
-.ps .fac-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;flex:1;align-content:center}
-.ps .fac-card{background:#fff;border:2px solid #d6d3c9;border-radius:16px;padding:18px 22px;display:flex;align-items:center;gap:20px;box-shadow:0 4px 12px rgba(0,0,0,.05)}
-.ps .fac-card svg{flex:0 0 180px;width:180px;height:130px}
-.ps .fac-t{font:800 32px/1.15 'Barlow',Arial,sans-serif;margin-bottom:6px}
-.ps .fac-d{font:500 28px/1.28 'Barlow',Arial,sans-serif;color:#222}
 .ps .xp-labels{display:grid;grid-template-columns:1fr 1fr;text-align:center;margin-top:8px;font:800 32px/1.15 'Barlow',Arial,sans-serif}
-.ps .rh-wrap,.ps .pot-wrap{position:relative;display:flex;align-items:center;justify-content:center}
-.ps .rh-wrap img,.ps .pot-wrap img{display:block;max-width:100%;mix-blend-mode:multiply}
-.ps .pin-lbl{position:absolute;font:700 28px/1.1 'Barlow',Arial,sans-serif;color:#111;background:rgba(255,253,245,.94);padding:4px 12px;border-radius:8px;border:2px solid var(--lc,#15803d);white-space:nowrap}
-.ps .credit-sm{font:500 28px/1.2 'Barlow',Arial,sans-serif;color:#555;text-align:center}
+.ps .xp-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.ps .xp-b{font:800 28px/1 'Barlow',Arial,sans-serif;padding:12px 20px;border-radius:12px;border:3px solid #cbd5e1;background:#fff;color:#1e293b;cursor:pointer}
+.ps .xp-b.on{background:#111;color:#fff;border-color:#111}
+.ps .xp-panel{background:#fff;border:4px solid #0284c7;border-radius:18px;padding:24px 36px;width:100%;max-width:1160px;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.07)}
 </style>
 </head>
-<body class="subj-biology" data-status="draft" data-updated="2026-12-20" data-topic="biology/2h1" data-deck-ui="v2">
+<body class="subj-biology" data-status="draft" data-updated="2026-12-21" data-topic="biology/2h1" data-deck-ui="v2">
 <div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
 <header class="lhead">
   <div class="kick">IGCSE Biology · 2 Structures &amp; functions · Class Slides</div>
@@ -35,7 +30,7 @@
 <main class="launcher-wrap">
   <div class="launcher">
     <h2>Class Slides</h2>
-    <p>1600×900 interactive presentation for Transport in Plants (unicellular vs multicellular transport, vascular bundles, xylem &amp; phloem, plus Beyond IGCSE root hair cells, transpiration, environmental factors and the bubble potometer). Click <b>Start presentation</b> below, or press <b>F</b> once presenting for full screen.</p>
+    <p>1600×900 interactive presentation for Transport in Plants: why unicellular organisms rely on diffusion while multicellular organisms need transport systems, vascular bundles, xylem (water &amp; mineral ions) and phloem (sucrose &amp; amino acids). (Edexcel IGCSE specification 2.51–2.54). Click <b>Start presentation</b> below, or press <b>F</b> once presenting for full screen.</p>
     <div class="l-acts">
       <button type="button" class="l-btn main" id="launchPresent">▶ Start presentation</button>
       <button type="button" class="l-btn" id="launchOverview">▦ All slides</button>
@@ -48,13 +43,13 @@
 <div id="qsrc">
   <div class="q" data-type="mc" data-a="1" data-why="Unicellular organisms have a large surface area to volume ratio and a very short diffusion distance, so diffusion alone is fast enough."><p>Why can single-celled organisms such as <i>Paramecium</i> rely on <b>diffusion alone</b>?</p><ol><li>They have a tiny surface area to volume ratio</li><li>They have a large SA:V ratio and a very short diffusion distance</li><li>They do not carry out respiration</li><li>They pump blood through a heart</li></ol></div>
   <div class="q" data-type="mc" data-a="2" data-da="1" data-why="Xylem carries water and mineral ions one way only (roots up to leaves); phloem carries soluble sucrose and amino acids in both directions (translocation)."><p>Which row correctly matches <b>xylem</b> and <b>phloem</b>?</p><ol><li>Xylem: sucrose both ways · Phloem: water one way</li><li>Xylem: starch up only · Phloem: minerals down only</li><li>Xylem: water &amp; mineral ions up only · Phloem: sucrose &amp; amino acids both ways</li><li>Xylem: amino acids both ways · Phloem: water &amp; minerals up only</li></ol></div>
-  <div class="q" data-type="mc" data-a="3" data-beyond="1" data-why="Higher humidity increases water vapour in the air outside the leaf, reducing the diffusion gradient so transpiration slows down."><p>Which change <b>decreases</b> the rate of transpiration from a leafy shoot? (Beyond IGCSE)</p><ol><li>Increasing light intensity</li><li>Increasing wind speed</li><li>Increasing temperature</li><li>Increasing humidity</li></ol></div>
+  <div class="q" data-type="mc" data-a="0" data-da="1" data-why="Phloem transports soluble sugars as SUCROSE (plus amino acids), never insoluble starch!"><p>In what soluble form are sugars transported through the <b>phloem</b> of a flowering plant?</p><ol><li>Sucrose</li><li>Starch</li><li>Cellulose</li><li>Glycogen</li></ol></div>
 </div>
 
 <div id="deck-src">
 
   <!-- S1: HERO TITLE SLIDE -->
-  <section class="ps tslide" style="background:#08160d">
+  <section class="ps tslide" style="background:#08160d" data-nomatch>
     <img class="tbg" src="img/b2h1-hero.webp" alt="Backlit translucent oak leaf showing intricate branching emerald veins" style="object-position:center;object-fit:cover">
     <div class="tbox" style="max-width:720px">
       <div class="tkick">IGCSE Biology · Topic 2h · Part 1</div>
@@ -62,7 +57,7 @@
     </div>
   </section>
 
-  <!-- S2: UNICELLULAR VS MULTICELLULAR (SA+DA, PPTX S245–S246) -->
+  <!-- S2: UNICELLULAR VS MULTICELLULAR (SA+DA) -->
   <section class="ps" data-nomatch>
     <h2>Why need <span class="em">transport systems</span>?</h2>
     <div class="row" style="flex:1;align-items:center;gap:40px">
@@ -72,16 +67,16 @@
       </div>
       <div class="pt-stack" style="flex:1.08;gap:28px">
         <div class="pt-item" style="--pc:#15803d">
-          <div class="pt-b"><b style="color:var(--pc)">Unicellular organisms</b><br><b>Large SA:V ratio</b> and a tiny diffusion distance — gases &amp; nutrients enter directly by <b>diffusion</b>. No transport system needed!</div>
+          <div class="pt-b"><b style="color:var(--pc)">Unicellular organisms</b><br><b>Large SA:V ratio</b> and tiny diffusion distance — gases &amp; nutrients enter directly by <b>diffusion</b>. No transport system needed!</div>
         </div>
         <div class="pt-item" style="--pc:#c8001e" data-s="1">
-          <div class="pt-b"><b style="color:var(--pc)">Multicellular organisms</b><br><b>Small SA:V ratio</b> and cells buried deep inside — diffusion is <b>far too slow</b>, so they need a <b>mass transport system</b>.</div>
+          <div class="pt-b"><b style="color:var(--pc)">Multicellular organisms</b><br><b>Small SA:V ratio</b> and cells buried deep inside — diffusion is <b>far too slow</b>, so they need a <b>mass transport system</b>!</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- S3: PLANT TRANSPORT — VASCULAR BUNDLES (SA+DA, PPTX S247–S248) -->
+  <!-- S3: PLANT TRANSPORT — VASCULAR BUNDLES (SA+DA) -->
   <section class="ps" data-nomatch>
     <h2>Plant transport: <span class="em">vascular bundles</span></h2>
     <div class="row" style="flex:1;align-items:center;gap:38px">
@@ -97,7 +92,7 @@
           <div class="pt-b">Each vascular bundle contains two specialised vessels: <b>xylem</b> (inner) and <b>phloem</b> (outer).</div>
         </div>
         <div style="display:flex;align-items:center;gap:22px;padding-top:4px" data-s="1">
-          <svg viewBox="0 0 220 220" width="180" height="180" aria-label="Cross-section of a plant stem showing ring of vascular bundles">
+          <svg viewBox="0 0 220 220" width="180" height="180" role="img" aria-label="Cross-section of a plant stem showing ring of vascular bundles">
             <circle cx="110" cy="110" r="98" fill="#dcfce7" stroke="#15803d" stroke-width="5"/>
             <circle cx="110" cy="110" r="52" fill="#f0fdf4"/>
             <g transform="translate(110,110)">
@@ -119,7 +114,7 @@
     </div>
   </section>
 
-  <!-- S4: XYLEM VS PHLOEM (DA ONLY, PPTX S248–S250) -->
+  <!-- S4: XYLEM VS PHLOEM (DA ONLY) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <h2><span class="em">Xylem</span> vs <span class="em">phloem</span></h2>
@@ -146,14 +141,47 @@
     </aside>
   </section>
 
-  <!-- S5: HINGE 1 — XYLEM & PHLOEM (DA ONLY) -->
+  <!-- S5: INTERACTIVE XYLEM VS PHLOEM MATCHER (DA) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2>Try it: <span class="em">xylem or phloem</span>?</h2>
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:22px">
+      <div class="xp-row nonav" id="xpBtns">
+        <button type="button" class="xp-b on" data-k="w">Water &amp; minerals</button>
+        <button type="button" class="xp-b" data-k="s">Sucrose &amp; amino acids</button>
+        <button type="button" class="xp-b" data-k="d">Dead hollow lignin</button>
+        <button type="button" class="xp-b" data-k="l">Living sieve plates</button>
+      </div>
+      <div class="xp-panel" id="xpPanel">
+        <div id="xpHead" style="font:900 40px/1.1 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;color:#0284c7">XYLEM — ONE WAY ONLY (ROOTS → LEAVES ↑)</div>
+        <div id="xpMsg" style="font:700 31px/1.3 'Barlow',sans-serif;color:#334155;margin-top:14px">Xylem carries <b>water and dissolved mineral ions</b> strictly upwards from the roots to the leaves!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S6: TRUE OR FALSE (DA) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2>True or false: <span class="em">plant transport</span></h2>
+    <div class="tfmid">
+      <div data-comp="tf">
+        <div class="tfi" data-a="t" data-why="Unicellular organisms have a huge SA:V ratio and tiny diffusion distance, so diffusion alone is fast enough.">Single-celled organisms can rely on diffusion alone without a transport system.</div>
+        <div class="tfi" data-a="f" data-why="Phloem transports soluble SUCROSE and amino acids — starch is insoluble and stays stored in cells!">Phloem vessels transport insoluble starch from leaves to the roots.</div>
+        <div class="tfi" data-a="t" data-why="Xylem carries water and mineral ions strictly upwards from the roots to the stem and leaves.">Xylem transports water and mineral ions in one direction only: roots to leaves.</div>
+        <div class="tfi" data-a="t" data-why="Phloem transports sucrose & amino acids both up (to flowers/fruits) and down (to roots/tubers).">Phloem can transport sucrose and amino acids both upwards and downwards in a plant.</div>
+        <div class="tfi" data-a="f" data-why="Multicellular organisms have a SMALL SA:V ratio and deep internal cells, so diffusion is far too slow!">Large multicellular plants have a larger SA:V ratio than single-celled organisms.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S7: HINGE CHECK — XYLEM & PHLOEM (DA ONLY) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <i class="sico qc"></i>
     <h2>Check: <span class="em">xylem &amp; phloem</span></h2>
     <div class="col" style="flex:1;justify-content:center;gap:18px">
-      <div class="mid" style="font-size:35px">A ring of outer <b>phloem</b> is stripped off around a tree trunk, leaving inner <b>xylem</b> intact. What happens first?</div>
-      <div class="opts hinge" style="grid-template-columns:1fr;font-size:32px;gap:12px">
+      <div class="mid" style="font-size:34px">A ring of outer <b>phloem</b> is stripped off around a tree trunk, leaving inner <b>xylem</b> intact. What happens first?</div>
+      <div class="opts hinge" style="grid-template-columns:1fr;font-size:31px;gap:12px">
         <div class="opt"><b>A</b><span>Leaves wilt immediately because water can no longer reach them</span></div>
         <div class="opt correct" data-s="1"><b>B</b><span>Leaves stay turgid, but <b>sucrose</b> cannot reach the roots so roots starve</span></div>
         <div class="opt"><b>C</b><span>Starch stops moving up from the roots into the leaves</span></div>
@@ -163,156 +191,7 @@
     </div>
   </section>
 
-  <!-- S6: ROOT HAIR CELLS & OSMOSIS (BEYOND IGCSE, PPTX S251–S253) -->
-  <section class="ps" data-nomatch>
-    <i class="stag beyond"></i>
-    <h2>Root hair cells &amp; <span class="em">osmosis</span></h2>
-    <div class="row" style="flex:1;align-items:center;gap:34px">
-      <div class="rh-wrap" style="flex:1.08">
-        <img src="img/b2h1-root-hair.webp" alt="Cross-section of a root hair cell extending between moist soil particles" style="width:100%;max-height:470px;object-fit:contain">
-        <span class="pin-lbl" style="--lc:#15803d;top:4%;left:4%">Cell wall</span>
-        <span class="pin-lbl" style="--lc:#0284c7;top:4%;right:8%">Soil water film</span>
-        <span class="pin-lbl" style="--lc:#7c3aed;bottom:6%;left:2%">Nucleus</span>
-        <span class="pin-lbl" style="--lc:#0284c7;bottom:6%;left:27%">Large vacuole</span>
-        <span class="pin-lbl" style="--lc:#854d0e;bottom:6%;right:6%">Soil particles</span>
-      </div>
-      <div class="pt-stack" style="flex:.92;gap:22px">
-        <div class="pt-item" style="--pc:#15803d">
-          <div class="pt-b">Long, thin <b>root hair</b> gives a <b>huge surface area</b> for absorption.</div>
-        </div>
-        <div class="pt-item" style="--pc:#0284c7" data-s="1">
-          <div class="pt-b">Water enters by <b>osmosis</b>: <b>high water potential</b> in soil → <b>low water potential</b> inside the root cell.</div>
-        </div>
-        <div class="pt-item" style="--pc:#7c3aed" data-s="2">
-          <div class="pt-b"><b>No chloroplasts</b> (underground in the dark) — water maintains <b>turgor pressure</b> &amp; fuels photosynthesis.</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- S7: TRANSPIRATION & THE TRANSPIRATION STREAM (BEYOND IGCSE, PPTX S254–S255) -->
-  <section class="ps" data-nomatch>
-    <i class="stag beyond"></i>
-    <h2>The <span class="em">transpiration stream</span></h2>
-    <div class="row" style="flex:1;align-items:center;gap:38px">
-      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:8px">
-        <img src="img/pptx-transpiration-tree.webp" alt="Diagram showing step 1 root hair uptake, step 2 water pulled up xylem, step 3 water vapour diffusing out of leaf stomata" style="width:100%;max-height:470px;object-fit:contain;mix-blend-mode:multiply">
-        <div class="credit-sm">Diagram: Laurel Jules (Wikimedia Commons, CC BY-SA 3.0)</div>
-      </div>
-      <div class="pt-stack" style="flex:1;gap:22px">
-        <div class="pt-item" style="--pc:#854d0e">
-          <div class="pt-b"><b style="color:var(--pc)">1. Roots</b> — Water enters root hair cells by <b>osmosis</b> and passes into the xylem.</div>
-        </div>
-        <div class="pt-item" style="--pc:#0284c7" data-s="1">
-          <div class="pt-b"><b style="color:var(--pc)">2. Stem (xylem)</b> — A continuous column of water &amp; minerals is pulled up the plant (the <b>transpiration stream</b>).</div>
-        </div>
-        <div class="pt-item" style="--pc:#15803d" data-s="2">
-          <div class="pt-b"><b style="color:var(--pc)">3. Leaves (transpiration)</b> — Water <b>evaporates</b> from leaf cells and <b>diffuses out</b> of open stomata as water vapour.</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- S8: FOUR FACTORS AFFECTING TRANSPIRATION (BEYOND IGCSE, PPTX S256–S260) -->
-  <section class="ps" data-nomatch>
-    <i class="stag beyond"></i>
-    <h2>Transpiration: <span class="em">four factors</span></h2>
-    <div class="fac-grid">
-      <div class="fac-card">
-        <svg viewBox="0 0 180 130" aria-label="Graph of transpiration rate rising then levelling off with light intensity">
-          <line x1="26" y1="108" x2="168" y2="108" stroke="#111" stroke-width="3"/>
-          <line x1="26" y1="108" x2="26" y2="14" stroke="#111" stroke-width="3"/>
-          <path d="M 28 104 Q 65 28 118 28 L 164 28" fill="none" stroke="#d97706" stroke-width="5" stroke-linecap="round"/>
-          <text x="95" y="126" text-anchor="middle" font-family="Barlow,Arial,sans-serif" font-size="18" font-weight="700" fill="#444">Light intensity</text>
-        </svg>
-        <div>
-          <div class="fac-t" style="color:#d97706">Light intensity ↑</div>
-          <div class="fac-d">More <b>stomata open</b> for photosynthesis → faster loss (plateaus when all are open).</div>
-        </div>
-      </div>
-      <div class="fac-card" data-s="1">
-        <svg viewBox="0 0 180 130" aria-label="Graph of transpiration rate rising with temperature">
-          <line x1="26" y1="108" x2="168" y2="108" stroke="#111" stroke-width="3"/>
-          <line x1="26" y1="108" x2="26" y2="14" stroke="#111" stroke-width="3"/>
-          <path d="M 28 102 L 162 22" fill="none" stroke="#c8001e" stroke-width="5" stroke-linecap="round"/>
-          <text x="95" y="126" text-anchor="middle" font-family="Barlow,Arial,sans-serif" font-size="18" font-weight="700" fill="#444">Temperature</text>
-        </svg>
-        <div>
-          <div class="fac-t" style="color:#c8001e">Temperature ↑</div>
-          <div class="fac-d">Water molecules have more <b>kinetic energy</b> → faster evaporation &amp; diffusion.</div>
-        </div>
-      </div>
-      <div class="fac-card" data-s="2">
-        <svg viewBox="0 0 180 130" aria-label="Graph of transpiration rate rising with wind speed">
-          <line x1="26" y1="108" x2="168" y2="108" stroke="#111" stroke-width="3"/>
-          <line x1="26" y1="108" x2="26" y2="14" stroke="#111" stroke-width="3"/>
-          <path d="M 28 102 L 162 22" fill="none" stroke="#0284c7" stroke-width="5" stroke-linecap="round"/>
-          <text x="95" y="126" text-anchor="middle" font-family="Barlow,Arial,sans-serif" font-size="18" font-weight="700" fill="#444">Wind speed</text>
-        </svg>
-        <div>
-          <div class="fac-t" style="color:#0284c7">Wind speed ↑</div>
-          <div class="fac-d">Blows humid air away → maintains a <b>steeper diffusion gradient</b>.</div>
-        </div>
-      </div>
-      <div class="fac-card" data-s="3">
-        <svg viewBox="0 0 180 130" aria-label="Graph of transpiration rate falling with humidity">
-          <line x1="26" y1="108" x2="168" y2="108" stroke="#111" stroke-width="3"/>
-          <line x1="26" y1="108" x2="26" y2="14" stroke="#111" stroke-width="3"/>
-          <path d="M 28 24 L 162 102" fill="none" stroke="#7c3aed" stroke-width="5" stroke-linecap="round"/>
-          <text x="95" y="126" text-anchor="middle" font-family="Barlow,Arial,sans-serif" font-size="18" font-weight="700" fill="#444">Humidity</text>
-        </svg>
-        <div>
-          <div class="fac-t" style="color:#7c3aed">Humidity ↑ (Rate ↓)</div>
-          <div class="fac-d">Air already holds water vapour → <b>smaller concentration gradient</b> → slower!</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- S9: PRACTICAL — BUBBLE POTOMETER (BEYOND IGCSE, PPTX S261–S263) -->
-  <section class="ps" data-nomatch>
-    <i class="stag beyond"></i>
-    <h2>The <span class="em">bubble potometer</span></h2>
-    <div class="row" style="flex:1;align-items:center;gap:34px">
-      <div class="pot-wrap" style="flex:1.12">
-        <img src="img/b2h1-potometer.webp" alt="Bubble potometer apparatus with leafy shoot, reservoir tap, air bubble, ruler scale and beaker of water" style="width:100%;max-height:490px;object-fit:contain">
-        <span class="pin-lbl" style="--lc:#15803d;top:2%;left:26%">Leafy shoot</span>
-        <span class="pin-lbl" style="--lc:#0284c7;top:17%;left:45%">Reservoir &amp; tap</span>
-        <span class="pin-lbl" style="--lc:#c8001e;top:46%;left:43%">Air bubble</span>
-        <span class="pin-lbl" style="--lc:#444;bottom:14%;left:38%">Ruler scale</span>
-      </div>
-      <div class="pt-stack" style="flex:.88;gap:20px">
-        <div class="pt-item" style="--pc:#0284c7">
-          <div class="pt-b"><b>Cut &amp; assemble underwater</b> (airtight) so no air bubbles block the xylem.</div>
-        </div>
-        <div class="pt-item" style="--pc:#15803d" data-s="1">
-          <div class="pt-b"><b>Estimate rate</b> = distance bubble moves ÷ time (open tap to reset bubble).</div>
-        </div>
-        <div class="pt-item" style="--pc:#7c3aed" data-s="2">
-          <div class="pt-b">Change <b>one IV</b> (lamp / fan / plastic bag); keep shoot &amp; other factors <b>controlled</b>.</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- S10: HINGE 2 — TRANSPIRATION & HUMIDITY (BEYOND IGCSE) -->
-  <section class="ps" data-nomatch>
-    <i class="stag beyond"></i>
-    <i class="sico qc"></i>
-    <h2>Check: <span class="em">transpiration</span></h2>
-    <div class="col" style="flex:1;justify-content:center;gap:18px">
-      <div class="mid" style="font-size:35px">A clear plastic bag sprayed with water inside is placed over a leafy shoot in a potometer. How does the air bubble move?</div>
-      <div class="opts hinge" style="grid-template-columns:1fr;font-size:32px;gap:12px">
-        <div class="opt"><b>A</b><span>Faster, because extra water vapour speeds up photosynthesis</span></div>
-        <div class="opt"><b>B</b><span>Faster, because humidity opens more stomata</span></div>
-        <div class="opt correct" data-s="1"><b>C</b><span>More slowly, because higher humidity reduces the water vapour diffusion gradient</span></div>
-        <div class="opt"><b>D</b><span>Backwards, because leaves absorb liquid water through the cuticle</span></div>
-      </div>
-      <div class="rule-strip" data-s="1">✓ High humidity = less difference in water vapour inside vs outside → slower diffusion out of stomata!</div>
-    </div>
-  </section>
-
-  <!-- S11–S18: EXAM QUESTIONS & SPLIT MARK SCHEMES (B2h-01 & B2h-02) -->
+  <!-- S8–S15: EXAM QUESTIONS & SPLIT MARK SCHEMES (B2h-01 & B2h-02) -->
   <section class="ps" data-nomatch><h2>Exam question: unicellular diffusion (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="B2h-01" data-part="a" data-view="question" data-nohd="1"></div></section>
   <section class="ps" data-nomatch><h2>Mark scheme: unicellular diffusion (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="B2h-01" data-part="a" data-view="answer" data-nohd="1"></div></section>
   <section class="ps" data-nomatch><h2>Exam Q: transport (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="B2h-01" data-part="b" data-view="question" data-nohd="1"></div></section>
@@ -328,7 +207,29 @@
 
 <script src="/js/diagrams.js"></script>
 <script src="/js/diagq.js"></script>
+<script src="/lessons/assets/bio.js"></script>
 <script src="/lessons/assets/exam-bank.js"></script>
 <script src="/lessons/assets/lesson.js"></script>
+<script>
+(function(){
+  const S = {
+    w: { h:'XYLEM — ONE WAY ONLY (ROOTS → LEAVES ↑)', c:'#0284c7', m:'Xylem carries <b>water and dissolved mineral ions</b> strictly upwards from the roots to the leaves!' },
+    s: { h:'PHLOEM — BOTH WAYS (UP & DOWN ↑↓)',       c:'#b45309', m:'Phloem transports soluble <b>sucrose and amino acids</b> from leaves to growing shoots, fruits, and roots!' },
+    d: { h:'XYLEM — DEAD, HOLLOW, LIGNIFIED',          c:'#0369a1', m:'Xylem cells lose their end walls and cytoplasm, forming hollow tubes strengthened with tough <b>lignin</b>!' },
+    l: { h:'PHLOEM — LIVING CELLS WITH SIEVE PLATES',  c:'#d97706', m:'Phloem consists of <b>living cells</b> joined end-to-end by perforated sieve plates for translocation!' }
+  };
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('#xpBtns .xp-b');
+    if (!b) return;
+    e.stopPropagation();
+    const sec = b.closest('.ps');
+    sec.querySelectorAll('.xp-b').forEach(x => x.classList.toggle('on', x === b));
+    const it = S[b.dataset.k];
+    const hd = sec.querySelector('#xpHead'), pan = sec.querySelector('#xpPanel');
+    hd.textContent = it.h; hd.style.color = it.c; pan.style.borderColor = it.c;
+    sec.querySelector('#xpMsg').innerHTML = it.m;
+  });
+})();
+</script>
 </body>
 </html>
