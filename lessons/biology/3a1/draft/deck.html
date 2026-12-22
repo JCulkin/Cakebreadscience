@@ -13,28 +13,24 @@
 <link rel="stylesheet" href="/lessons/tags.css">
 <link rel="stylesheet" href="/lessons/assets/exam-bank.css">
 <style>
-.cmp-tbl{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.07);font:600 28px/1.25 'Barlow',Arial,sans-serif}
-.cmp-tbl th{padding:14px 20px;text-align:left;font-weight:800;color:#fff;font-size:28px}
-.cmp-tbl td{padding:12px 20px;border-top:1px solid #eceae2;color:#222}
-.cmp-tbl td:first-child{font-weight:800;color:#111;background:#faf9f5;width:22%}
 .chain4{display:flex;align-items:center;justify-content:center;gap:12px}
 .cnode{background:#fff;border:3px solid var(--nc,#15803d);border-radius:16px;padding:16px 18px;text-align:center;flex:1;box-shadow:0 4px 12px rgba(0,0,0,.06)}
 .cnode b{display:block;font:900 32px/1.05 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;color:var(--nc,#15803d)}
-.cnode span{font:600 30px/1.2 'Barlow',Arial,sans-serif;color:#333}
+.cnode span{font:600 28px/1.2 'Barlow',Arial,sans-serif;color:#333}
 .carr{font:900 34px/1 'Barlow',Arial,sans-serif;color:#999}
-.dual2{display:grid;grid-template-columns:1fr 1fr;gap:22px;flex:1;align-items:stretch}
-.dcard{background:#fff;border-top:7px solid var(--dc,#15803d);border-radius:16px;padding:20px 24px;display:flex;flex-direction:column;gap:12px;box-shadow:0 5px 14px rgba(0,0,0,.06)}
-.dcard h3{margin:0;font:900 34px/1.08 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;color:var(--dc,#15803d)}
-.dcard p{margin:0;font:600 31px/1.3 'Barlow',Arial,sans-serif;color:#222}
 .step-pills{display:flex;flex-direction:column;gap:14px;justify-content:center}
-.sp{display:flex;align-items:center;gap:14px;font:600 31px/1.25 'Barlow',Arial,sans-serif;color:#222}
-.sp i{flex:0 0 44px;height:44px;border-radius:50%;background:var(--sc,#15803d);color:#fff;font:900 31px/44px 'Barlow',Arial,sans-serif;text-align:center;font-style:normal}
+.sp{display:flex;align-items:center;gap:14px;font:600 30px/1.25 'Barlow',Arial,sans-serif;color:#222}
+.sp i{flex:0 0 44px;height:44px;border-radius:50%;background:var(--sc,#15803d);color:#fff;font:900 30px/44px 'Barlow',Arial,sans-serif;text-align:center;font-style:normal}
 .tube4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .tbadge{background:#fff;border-top:6px solid var(--tc,#15803d);border-radius:12px;padding:10px 12px;text-align:center;box-shadow:0 3px 10px rgba(0,0,0,.06);font:600 28px/1.18 'Barlow',Arial,sans-serif;color:#222}
 .tbadge b{display:block;color:var(--tc,#15803d);font-weight:800}
+.ps .pl-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.ps .pl-b{font:800 28px/1 'Barlow',Arial,sans-serif;padding:12px 20px;border-radius:12px;border:3px solid #cbd5e1;background:#fff;color:#1e293b;cursor:pointer}
+.ps .pl-b.on{background:#111;color:#fff;border-color:#111}
+.ps .pl-panel{background:#fff;border:4px solid #db2777;border-radius:18px;padding:24px 36px;width:100%;max-width:1160px;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.07)}
 </style>
 </head>
-<body class="subj-biology" data-status="draft" data-updated="2026-12-20" data-topic="biology/3a1" data-deck-ui="v2">
+<body class="subj-biology" data-status="draft" data-updated="2026-12-21" data-topic="biology/3a1" data-deck-ui="v2">
 <div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
 <header class="lhead">
   <div class="kick">IGCSE Biology · 3 Reproduction and inheritance · Class Slides</div>
@@ -46,7 +42,7 @@
 <main class="launcher-wrap">
   <div class="launcher">
     <h2>Class Slides</h2>
-    <p>Sexual vs asexual reproduction, gametes and fertilisation, runners and cuttings, insect vs wind pollination, pollen tube growth, germination practical and seed food reserves. (Edexcel IGCSE specification 3.1–3.7). Click <b>Start presentation</b> below, or press <b>F</b> once presenting for full screen.</p>
+    <p>Sexual vs asexual reproduction, gametes and fertilisation, natural runners and artificial cuttings, insect vs wind pollination, pollen tube growth, seed germination practical and food reserves. (Edexcel IGCSE specification 3.1–3.7). Click <b>Start presentation</b> below, or press <b>F</b> once presenting for full screen.</p>
     <div class="l-acts">
       <button type="button" class="l-btn main" id="launchPresent">▶ Start presentation</button>
       <button type="button" class="l-btn" id="launchOverview">▦ All slides</button>
@@ -57,17 +53,17 @@
 </main>
 
 <div id="qsrc">
-<div class="q" data-type="mc" data-a="0" data-why="Correct answer: Needs only one parent and produces genetically identical clones via mitosis."><p>Which statement accurately describes asexual reproduction?</p><ol><li>Needs only one parent and produces genetically identical clones via mitosis</li><li>Requires fusion of male and female gametes</li><li>Produces genetically varied offspring via meiosis</li><li>Always produces seeds inside a fruit</li></ol></div>
-<div class="q" data-type="mc" data-a="1" data-why="Correct answer: A diploid zygote, which divides by mitosis into an embryo."><p>What is produced immediately when a male gamete nucleus fuses with a female gamete nucleus?</p><ol><li>A haploid pollen grain</li><li>A diploid zygote, which divides by mitosis into an embryo</li><li>A wind-pollinated stigma</li><li>Two genetically identical parent plants</li></ol></div>
-<div class="q" data-type="mc" data-a="0" data-why="Correct answer: Long feathery stigmas hanging outside to catch light, smooth pollen."><p>Which feature is an adaptation of a WIND-pollinated flower?</p><ol><li>Long feathery stigmas hanging outside to catch light, smooth pollen</li><li>Large bright scented petals and sweet nectar</li><li>Heavy sticky spiked pollen grains</li><li>Stamens enclosed tightly inside colourful petals</li></ol></div>
-<div class="q" data-type="mc" data-a="3" data-why="Correct answer: Ovule becomes the seed; ovary becomes the fruit."><p>After fertilisation inside a flower, what do the ovule and ovary develop into?</p><ol><li>Ovule becomes the petal; ovary becomes the pollen tube</li><li>Ovary becomes the seed; stigma becomes the fruit</li><li>Anther becomes the seed; sepal becomes the fruit</li><li>Ovule becomes the seed; ovary becomes the fruit</li></ol></div>
-<div class="q" data-type="mc" data-a="3" data-da="1" data-why="Correct answer: Water, oxygen and warmth (suitable temperature)."><p>What three conditions are required for a dormant seed to germinate?</p><ol><li>Light, carbon dioxide and chlorophyll</li><li>Water, oil and freezing temperatures</li><li>Fertiliser, light and wind</li><li>Water, oxygen and warmth (suitable temperature)</li></ol></div>
-<div class="q" data-type="mc" data-a="1" data-da="1" data-why="Correct answer: It breaks down stored starch food reserves for respiration until it can photosynthesise."><p>Why does a germinating seed NOT need sunlight until its first green leaves appear?</p><ol><li>Seeds photosynthesise using their brown seed coat underground</li><li>It breaks down stored starch food reserves for respiration until it can photosynthesise</li><li>Seeds absorb glucose directly from damp cotton wool</li><li>Seeds do not need energy to grow roots or shoots</li></ol></div>
-<div class="q" data-type="mc" data-a="3" data-da="1" data-why="Correct answer: Strawberry runners (natural) and stem cuttings (artificial)."><p>Which pair gives one natural and one artificial method of asexual plant reproduction?</p><ol><li>Pollination (natural) and seed dispersal (artificial)</li><li>Fertilisation (natural) and germination (artificial)</li><li>Wind dispersal (natural) and pollen tubes (artificial)</li><li>Strawberry runners (natural) and stem cuttings (artificial)</li></ol></div>
+<div class="q" data-type="mc" data-a="0" data-why="Asexual reproduction needs only one parent and produces genetically identical clones via mitosis."><p>Which statement accurately describes asexual reproduction?</p><ol><li>Needs only one parent and produces genetically identical clones via mitosis</li><li>Requires fusion of male and female gametes</li><li>Produces genetically varied offspring via meiosis</li><li>Always produces seeds inside a fruit</li></ol></div>
+<div class="q" data-type="mc" data-a="1" data-why="Fusion of male and female gamete nuclei produces a diploid zygote, which divides by mitosis into an embryo."><p>What is produced immediately when a male gamete nucleus fuses with a female gamete nucleus?</p><ol><li>A haploid pollen grain</li><li>A diploid zygote, which divides by mitosis into an embryo</li><li>A wind-pollinated stigma</li><li>Two genetically identical parent plants</li></ol></div>
+<div class="q" data-type="mc" data-a="0" data-why="Wind-pollinated flowers have long feathery stigmas hanging outside to catch light, smooth pollen grains."><p>Which feature is an adaptation of a WIND-pollinated flower?</p><ol><li>Long feathery stigmas hanging outside to catch light, smooth pollen</li><li>Large bright scented petals and sweet nectar</li><li>Heavy sticky spiked pollen grains</li><li>Stamens enclosed tightly inside colourful petals</li></ol></div>
+<div class="q" data-type="mc" data-a="3" data-why="After fertilisation, the ovule develops into the seed and the ovary develops into the fruit (DA)."><p>After fertilisation inside a flower, what do the ovule and ovary develop into?</p><ol><li>Ovule becomes the petal; ovary becomes the pollen tube</li><li>Ovary becomes the seed; stigma becomes the fruit</li><li>Anther becomes the seed; sepal becomes the fruit</li><li>Ovule becomes the seed; ovary becomes the fruit</li></ol></div>
+<div class="q" data-type="mc" data-a="3" data-da="1" data-why="WOW: Water, Oxygen and Warmth (suitable temperature). Light is NOT needed!"><p>What three conditions are required for a dormant seed to germinate?</p><ol><li>Light, carbon dioxide and chlorophyll</li><li>Water, oil and freezing temperatures</li><li>Fertiliser, light and wind</li><li>Water, oxygen and warmth (suitable temperature)</li></ol></div>
+<div class="q" data-type="mc" data-a="1" data-da="1" data-why="Enzymes digest stored starch food reserves into glucose for aerobic respiration until green leaves appear."><p>Why does a germinating seed NOT need sunlight until its first green leaves appear?</p><ol><li>Seeds photosynthesise using their brown seed coat underground</li><li>It breaks down stored starch food reserves for respiration until it can photosynthesise</li><li>Seeds absorb glucose directly from damp cotton wool</li><li>Seeds do not need energy to grow roots or shoots</li></ol></div>
+<div class="q" data-type="mc" data-a="3" data-da="1" data-why="Strawberry runners are natural asexual reproduction; stem cuttings are artificial asexual reproduction."><p>Which pair gives one natural and one artificial method of asexual plant reproduction?</p><ol><li>Pollination (natural) and seed dispersal (artificial)</li><li>Fertilisation (natural) and germination (artificial)</li><li>Wind dispersal (natural) and pollen tubes (artificial)</li><li>Strawberry runners (natural) and stem cuttings (artificial)</li></ol></div>
 </div>
 
 <div id="deck-src">
-<!-- S1: TITLE -->
+  <!-- S1: TITLE -->
   <section class="ps tslide" data-nomatch>
     <img class="tbg" src="img/b3a1-hero.webp" alt="Macro photograph of a honeybee pollinating a flowering lily stamen dusted with pollen">
     <div class="tbox" style="max-width:850px">
@@ -76,29 +72,19 @@
     </div>
   </section>
 
-  <!-- S2: SEXUAL VS ASEXUAL REPRODUCTION -->
+  <!-- S2: SEXUAL VS ASEXUAL -->
   <section class="ps" data-nomatch>
     <h2><span class="em">Sexual</span> vs asexual reproduction</h2>
-    <div style="flex:1;display:flex;align-items:center">
-      <table class="cmp-tbl">
-        <thead>
-          <tr>
-            <th style="background:#111">Feature</th>
-            <th style="background:#15803d">Sexual reproduction</th>
-            <th style="background:#0284c7">Asexual reproduction</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>Parents</td><td><b>Two parents</b> (male &amp; female)</td><td><b>One parent</b> only</td></tr>
-          <tr data-s="1"><td>Gametes</td><td><b>Yes</b> — gametes fuse at fertilisation</td><td><b>No</b> gametes or fertilisation</td></tr>
-          <tr data-s="2"><td>Offspring</td><td><b>Genetically varied</b> (unique DNA)</td><td><b>Genetically identical</b> (clones)</td></tr>
-          <tr data-s="3"><td>Cell division</td><td>Meiosis (gametes) then mitosis</td><td><b>Mitosis only</b> · fast &amp; high numbers</td></tr>
-        </tbody>
-      </table>
-    </div>
+    <table class="cmp" style="font-size:29px;flex:1">
+      <tr><th>Feature</th><th>Sexual reproduction</th><th>Asexual reproduction</th></tr>
+      <tr><td><b>Parents</b></td><td><b>Two parents</b> (male &amp; female)</td><td><b>One parent</b> only</td></tr>
+      <tr data-s="1"><td><b>Gametes</b></td><td><b>Yes</b> — gametes fuse at fertilisation</td><td><b>No</b> gametes or fertilisation</td></tr>
+      <tr data-s="2"><td><b>Offspring</b></td><td><b>Genetically varied</b> (unique DNA)</td><td><b>Genetically identical</b> (clones)</td></tr>
+      <tr data-s="3"><td><b>Cell division</b></td><td>Meiosis (gametes) then mitosis</td><td><b>Mitosis only</b> · fast &amp; high numbers</td></tr>
+    </table>
   </section>
 
-  <!-- S3: GAMETES, FERTILISATION & EMBRYO -->
+  <!-- S3: FERTILISATION -> ZYGOTE -> EMBRYO -->
   <section class="ps" data-nomatch>
     <h2>Fertilisation → <span class="em">zygote → embryo</span></h2>
     <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:26px">
@@ -107,35 +93,64 @@
         <div class="carr">→</div>
         <div class="cnode" style="--nc:#dc2626"><b>Fertilisation</b><span>Male + female nuclei fuse</span></div>
         <div class="carr">→</div>
-        <div class="cnode" style="--nc:#7c3aed"><b>Zygote</b><span>Single diploid cell (full DNA)</span></div>
+        <div class="cnode" style="--nc:#7c3aed"><b>Zygote</b><span>Single diploid cell</span></div>
         <div class="carr">→</div>
         <div class="cnode" style="--nc:#15803d"><b>Embryo</b><span>Divides by mitosis</span></div>
       </div>
-      <div class="pt-item" style="--pc:#15803d" data-s="1">
-        <div class="pt-b">In flowering plants, the male gamete nucleus is inside a <b>pollen grain</b> (made in the anther) and the female gamete is an <b>egg cell</b> inside an <b>ovule</b> (in the ovary).</div>
-      </div>
+      <div class="pt-item" style="--pc:#15803d" data-s="1"><div class="pt-b">In flowering plants, the male gamete is inside a <b>pollen grain</b> (anther) and the female gamete is an <b>egg cell</b> inside an <b>ovule</b> (ovary).</div></div>
     </div>
   </section>
 
-  <!-- S4: ASEXUAL REPRODUCTION IN PLANTS (DA ONLY) -->
+  <!-- S4: PHOTO OPENER — NATURAL RUNNERS (DA) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
-    <h2><span class="em">Asexual</span> reproduction in plants</h2>
-    <div class="dual2">
-      <div class="dcard" style="--dc:#15803d">
-        <h3>Natural: Runners</h3>
-        <p>Plants like <b>strawberries</b> grow sideways horizontal stems called <b>runners</b> along the soil.</p>
-        <p>Where a runner touches damp ground, roots and a new shoot sprout → a genetically identical <b>clone</b>!</p>
+    <h2>Natural clones: <span class="em">runners</span></h2>
+    <div style="display:flex;gap:34px;align-items:center;flex:1;min-height:0">
+      <div style="flex:1.1">
+        <img src="img/b3a1-runner.webp" alt="Strawberry mother plant sending an arching green horizontal runner across dark soil to a rooted baby daughter plantlet" style="width:100%;max-height:500px;object-fit:cover;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.16)">
       </div>
-      <div class="dcard" style="--dc:#0284c7" data-s="1">
-        <h3>Artificial: Cuttings</h3>
-        <p>Gardeners snip a healthy stem, dip it in <b>rooting powder</b> (auxin) and plant it in moist compost.</p>
-        <p><b>Fast, cheap</b> and guarantees every new plant keeps the parent's best fruit or flower traits!</p>
+      <div class="pt-stack" style="flex:0.9;gap:22px">
+        <div class="pt-item" style="--pc:#15803d"><div class="pt-b">Plants like <b>strawberries</b> grow horizontal stems called <b>runners</b> across the soil.</div></div>
+        <div class="pt-item" style="--pc:#0284c7" data-s="1"><div class="pt-b">Where the runner touches damp soil, roots &amp; shoots grow by <b>mitosis</b>!</div></div>
+        <div class="pt-item" style="--pc:#d97706" data-s="2"><div class="pt-b">Each daughter plant is a <b>genetically identical clone</b> — zero pollination needed!</div></div>
       </div>
     </div>
   </section>
 
-  <!-- S5: INSECT VS WIND-POLLINATED FLOWERS -->
+  <!-- S5: ARTIFICIAL CLONES — CUTTINGS (SVG, DA) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2>Artificial clones: <span class="em">cuttings</span></h2>
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:20px">
+      <svg viewBox="0 0 1440 245" style="width:100%;height:auto;display:block" role="img" aria-label="Four steps of taking a plant cutting: snip healthy side shoot, dip in rooting powder, plant in moist compost, identical clone grows roots" font-family="Barlow,Arial,sans-serif">
+        <defs><marker id="cuA" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker></defs>
+        <rect x="20" y="25" width="305" height="190" rx="16" fill="#f0fdf4" stroke="#15803d" stroke-width="4"/>
+        <text x="172" y="78" text-anchor="middle" font-size="28" font-weight="900" fill="#15803d">1. SNIP STEM</text>
+        <text x="172" y="130" text-anchor="middle" font-size="25" font-weight="700" fill="#1e293b">Cut a healthy side</text>
+        <text x="172" y="166" text-anchor="middle" font-size="25" font-weight="700" fill="#1e293b">shoot from parent</text>
+        <line x1="330" y1="120" x2="372" y2="120" stroke="#334155" stroke-width="6" marker-end="url(#cuA)"/>
+
+        <rect x="382" y="25" width="315" height="190" rx="16" fill="#fffbeb" stroke="#d97706" stroke-width="4"/>
+        <text x="540" y="78" text-anchor="middle" font-size="28" font-weight="900" fill="#b45309">2. ROOTING POWDER</text>
+        <text x="540" y="130" text-anchor="middle" font-size="25" font-weight="700" fill="#1e293b">Dip cut end in</text>
+        <text x="540" y="166" text-anchor="middle" font-size="25" font-weight="700" fill="#1e293b">plant hormones (auxin)</text>
+        <line x1="702" y1="120" x2="744" y2="120" stroke="#334155" stroke-width="6" marker-end="url(#cuA)"/>
+
+        <rect x="754" y="25" width="310" height="190" rx="16" fill="#eff6ff" stroke="#0284c7" stroke-width="4"/>
+        <text x="909" y="78" text-anchor="middle" font-size="28" font-weight="900" fill="#0284c7">3. MOIST COMPOST</text>
+        <text x="909" y="130" text-anchor="middle" font-size="25" font-weight="700" fill="#1e293b">Plant in damp soil</text>
+        <text x="909" y="166" text-anchor="middle" font-size="25" font-weight="700" fill="#1e293b">under clear cover</text>
+        <line x1="1069" y1="120" x2="1111" y2="120" stroke="#334155" stroke-width="6" marker-end="url(#cuA)"/>
+
+        <rect x="1121" y="25" width="300" height="190" rx="16" fill="#faf5ff" stroke="#7c3aed" stroke-width="4"/>
+        <text x="1271" y="78" text-anchor="middle" font-size="28" font-weight="900" fill="#7c3aed">4. IDENTICAL CLONE</text>
+        <text x="1271" y="130" text-anchor="middle" font-size="25" font-weight="700" fill="#1e293b">Fast, cheap &amp; keeps</text>
+        <text x="1271" y="166" text-anchor="middle" font-size="25" font-weight="700" fill="#1e293b">best fruit / flowers!</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- S6: INSECT VS WIND POLLINATION -->
   <section class="ps" data-nomatch>
     <h2><span class="em">Insect</span> vs wind pollination</h2>
     <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px">
@@ -143,18 +158,45 @@
         <img src="img/b3a1-flowers.webp" alt="Insect-pollinated flower with bright petals and enclosed stamens on left compared with wind-pollinated grass flower with feathery external stigmas and dangling anthers on right" style="max-height:295px;width:auto;max-width:100%;object-fit:contain;mix-blend-mode:multiply">
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px">
-        <div class="pt-item" style="--pc:#db2777">
-          <div class="pt-b"><b style="color:#db2777">Insect-pollinated:</b> large bright petals, scent &amp; nectar; <b>enclosed</b> stamens &amp; sticky stigma; heavy, spiky pollen.</div>
-        </div>
-        <div class="pt-item" style="--pc:#15803d" data-s="1">
-          <div class="pt-b"><b style="color:#15803d">Wind-pollinated:</b> small dull petals, no nectar; <b>dangling anthers</b> &amp; <b>feathery external stigma</b>; huge clouds of light, smooth pollen.</div>
-        </div>
+        <div class="pt-item" style="--pc:#db2777"><div class="pt-b"><b style="color:#db2777">Insect-pollinated:</b> large bright petals, scent &amp; nectar; <b>enclosed</b> stamens &amp; sticky stigma; heavy, spiky pollen.</div></div>
+        <div class="pt-item" style="--pc:#15803d" data-s="1"><div class="pt-b"><b style="color:#15803d">Wind-pollinated:</b> small dull petals, no nectar; <b>dangling anthers</b> &amp; <b>feathery external stigma</b>; huge clouds of light, smooth pollen.</div></div>
       </div>
     </div>
-    <aside class="t-note">Fixed PPTX S32 typo ("POLINATED" → pollinated). Emphasise that pollination = transfer of pollen from anther to stigma (NOT fertilisation yet!).</aside>
   </section>
 
-  <!-- S6: POLLEN TUBE & FERTILISATION -->
+  <!-- S7: PHOTO — WIND POLLINATION IN ACTION -->
+  <section class="ps" data-nomatch>
+    <h2>Wind pollination <span class="em">up close</span></h2>
+    <div style="display:flex;gap:34px;align-items:center;flex:1;min-height:0">
+      <div style="flex:1.1">
+        <img src="img/b3a1-grass.webp" alt="Backlit wild meadow grass heads showing dangling yellow anthers and feathery stigmas releasing a cloud of golden pollen in the breeze" style="width:100%;max-height:500px;object-fit:cover;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.16)">
+      </div>
+      <div class="pt-stack" style="flex:0.9;gap:22px">
+        <div class="pt-item" style="--pc:#d97706"><div class="pt-b"><b>Dangling anthers</b> hang outside the flower so even a gentle breeze shakes pollen free!</div></div>
+        <div class="pt-item" style="--pc:#15803d" data-s="1"><div class="pt-b"><b>Feathery stigmas</b> give a huge surface area like nets to catch airborne pollen grains!</div></div>
+        <div class="pt-item" style="--pc:#0284c7" data-s="2"><div class="pt-b">No wasted energy making bright petals, scent, or nectar — grasses make <b>millions of light grains</b> instead!</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S8: INTERACTIVE POLLINATION CLASSIFIER -->
+  <section class="ps" data-nomatch>
+    <h2>Try it: <span class="em">insect or wind</span>?</h2>
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:22px">
+      <div class="pl-row nonav" id="plBtns">
+        <button type="button" class="pl-b on" data-k="spiky">Sticky spiky pollen</button>
+        <button type="button" class="pl-b" data-k="feath">Feathery hanging stigma</button>
+        <button type="button" class="pl-b" data-k="nect">Bright petals &amp; nectar</button>
+        <button type="button" class="pl-b" data-k="light">Millions of smooth grains</button>
+      </div>
+      <div class="pl-panel" id="plPanel">
+        <div id="plHead" style="font:900 40px/1.1 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;color:#db2777">INSECT-POLLINATED FLOWER</div>
+        <div id="plMsg" style="font:700 31px/1.3 'Barlow',sans-serif;color:#334155;margin-top:14px">Large, heavy, spiky or sticky pollen grains cling tightly to a visiting bee’s furry body so they rub off on the next flower!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S9: POLLEN TUBE & FERTILISATION -->
   <section class="ps" data-nomatch>
     <h2>Pollen tube &amp; <span class="em">fertilisation</span></h2>
     <div class="row" style="flex:1;align-items:center;gap:26px">
@@ -162,15 +204,15 @@
         <img src="img/b3a1-carpel.webp" alt="Cross section of a flower carpel showing pollen grain growing a pollen tube down the style into the ovule inside the ovary" style="max-height:530px;width:auto;max-width:100%;object-fit:contain;mix-blend-mode:multiply">
       </div>
       <div class="step-pills" style="flex:1.18">
-        <div class="sp" style="--sc:#d97706"><i>1</i><span><b>Pollination:</b> pollen grain lands on the sticky <b>stigma</b>.</span></div>
+        <div class="sp" style="--sc:#d97706"><i>1</i><span><b>Pollination:</b> pollen grain lands on the <b>stigma</b>.</span></div>
         <div class="sp" style="--sc:#ea580c" data-s="1"><i>2</i><span>A <b>pollen tube</b> grows down through the <b>style</b> into the ovary.</span></div>
-        <div class="sp" style="--sc:#dc2626" data-s="2"><i>3</i><span><b>Fertilisation:</b> male nucleus travels down the tube &amp; fuses with the egg nucleus inside the <b>ovule</b>.</span></div>
+        <div class="sp" style="--sc:#dc2626" data-s="2"><i>3</i><span><b>Fertilisation:</b> male nucleus fuses with the egg nucleus inside the <b>ovule</b>.</span></div>
         <div class="sp" style="--sc:#15803d" data-s="3"><i>4</i><span><b>Ovule → Seed</b> · <b>Ovary → Fruit</b> (Double Award).</span></div>
       </div>
     </div>
   </section>
 
-  <!-- S7: SEED GERMINATION PRACTICAL (DA ONLY) -->
+  <!-- S10: SEED GERMINATION PRACTICAL (DA) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <h2>Practical: <span class="em">seed germination</span></h2>
@@ -188,69 +230,77 @@
     </div>
   </section>
 
-  <!-- S8: FOOD RESERVES IN GERMINATING SEEDS (DA ONLY) -->
+  <!-- S11: FOOD RESERVES IN GERMINATING SEEDS (DA) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <h2>How seeds use <span class="em">food reserves</span></h2>
     <div class="pt-stack" style="flex:1;justify-content:center;gap:24px">
-      <div class="pt-item" style="--pc:#0284c7">
-        <div class="pt-b"><b style="color:var(--pc)">1. Water enters the seed:</b> softens the seed coat and activates <b>enzymes</b> (like amylase) inside the food store.</div>
-      </div>
-      <div class="pt-item" style="--pc:#d97706" data-s="1">
-        <div class="pt-b"><b style="color:var(--pc)">2. Starch → glucose:</b> insoluble stored <b>starch</b> is digested into soluble <b>glucose</b> for the embryo.</div>
-      </div>
-      <div class="pt-item" style="--pc:#15803d" data-s="2">
-        <div class="pt-b"><b style="color:var(--pc)">3. Respiration powers growth:</b> glucose + O<sub>2</sub> release energy for root &amp; shoot growth until <b>green leaves</b> open and start <b>photosynthesis</b>!</div>
+      <div class="pt-item" style="--pc:#0284c7"><div class="pt-b"><b style="color:var(--pc)">1. Water enters seed:</b> softens seed coat &amp; activates <b>enzymes</b> (amylase) inside the food store.</div></div>
+      <div class="pt-item" style="--pc:#d97706" data-s="1"><div class="pt-b"><b style="color:var(--pc)">2. Starch → glucose:</b> insoluble stored <b>starch</b> is digested into soluble <b>glucose</b> for the embryo.</div></div>
+      <div class="pt-item" style="--pc:#15803d" data-s="2"><div class="pt-b"><b style="color:var(--pc)">3. Respiration powers growth:</b> glucose + O<sub>2</sub> release energy until <b>green leaves</b> open and start <b>photosynthesis</b>!</div></div>
+    </div>
+  </section>
+
+  <!-- S12: TRUE OR FALSE -->
+  <section class="ps" data-nomatch>
+    <h2>True or false: <span class="em">plants</span></h2>
+    <div class="tfmid">
+      <div data-comp="tf">
+        <div class="tfi" data-a="f" data-why="Pollination is only pollen landing on the stigma — fertilisation happens later when the male & female nuclei fuse inside the ovule!">Pollination and fertilisation are the exact same process in flowering plants.</div>
+        <div class="tfi" data-a="t" data-why="Asexual reproduction uses mitosis from one parent only, so every daughter plant is a genetically identical clone.">Strawberry plants grown from horizontal runners are genetically identical clones of the parent.</div>
+        <div class="tfi" data-a="t" data-why="After fertilisation, the ovule becomes the seed and the ovary swells into the fruit (DA).">After fertilisation, the ovule develops into the seed.</div>
+        <div class="tfi" data-a="f" data-why="Seeds germinate underground in total darkness using stored starch reserves — they need Water, Oxygen & Warmth (WOW), NOT light!">Dormant seeds require bright sunlight in order to start germinating.</div>
+        <div class="tfi" data-a="t" data-why="Boiling drives out dissolved O₂ and oil seals out air, stopping aerobic respiration in the seed.">Seeds submerged in boiled, cooled water under a layer of oil fail to germinate due to lack of oxygen.</div>
       </div>
     </div>
   </section>
 
-  <!-- S9: HINGE CHECK — GERMINATION -->
+  <!-- S13: HINGE CHECK -->
   <section class="ps" data-nomatch>
-    <i class="stag da"></i>
-    <i class="sico qc"></i>
+    <i class="stag da"></i><i class="sico qc"></i>
     <h2>Check: <span class="em">germination practical</span></h2>
-    <div class="mid" style="font-size:32px;margin-bottom:8px">In Tube 3, seeds are placed in boiled, cooled water under a layer of oil. Why do they fail to germinate?</div>
-    <div class="opts" style="grid-template-columns:1fr;gap:14px;font-size:32px">
-      <div class="opt"><b>A</b> Oil blocks sunlight so the seeds cannot photosynthesise</div>
-      <div class="opt correct"><b>B</b> Boiling drove out dissolved oxygen, and oil stops air re-entering for respiration</div>
-      <div class="opt"><b>C</b> Boiled water has no water left to activate seed enzymes</div>
-      <div class="opt"><b>D</b> Oil freezes the seeds below their optimum enzyme temperature</div>
+    <div class="mid" style="font-size:32px;margin-bottom:8px">In Tube 3, seeds sit in boiled, cooled water under a layer of oil. Why do they fail to germinate?</div>
+    <div class="opts hinge" style="grid-template-columns:1fr;gap:12px;font-size:31px">
+      <div class="opt"><b>A</b> <span>Oil blocks sunlight so the seeds cannot photosynthesise</span></div>
+      <div class="opt correct" data-s="1"><b>B</b> <span>Boiling drove out dissolved oxygen, and oil stops air re-entering for respiration</span></div>
+      <div class="opt"><b>C</b> <span>Boiled water has no water left to activate seed enzymes</span></div>
+      <div class="opt"><b>D</b> <span>Oil freezes the seeds below their optimum enzyme temperature</span></div>
     </div>
     <div class="rule-strip" data-s="1">✓ Boiling removes dissolved <b>O<sub>2</sub></b> and oil seals out air → no aerobic <b>respiration</b> → no energy for growth!</div>
   </section>
 
-  <!-- S10: EXAM QUESTION -->
+  <!-- S14–S17: EXAM PRACTICE -->
   <section class="ps" data-nomatch>
-    <i class="stag da"></i>
-    <h2>Exam Q: <span class="em">plant reproduction</span></h2>
-    <div class="pt-stack" style="flex:1;justify-content:center;gap:22px">
-      <div class="pt-item" style="--pc:#15803d">
-        <div class="pt-b"><b>(a)</b> State <b>two</b> structural adaptations of a wind-pollinated flower and explain how each helps pollination. <b>[2 marks]</b></div>
-      </div>
-      <div class="pt-item" style="--pc:#d97706">
-        <div class="pt-b"><b>(b)</b> Describe what happens between a pollen grain landing on a stigma and a seed forming. <b>[3 marks]</b></div>
-      </div>
-      <div class="pt-item" style="--pc:#0284c7">
-        <div class="pt-b"><b>(c)</b> Explain how a germinating seed gets energy to grow underground in total darkness. <b>[2 marks]</b></div>
-      </div>
+    <h2>Exam Q1: <span class="em">pollination &amp; seeds</span></h2>
+    <div class="pt-stack" style="flex:1;justify-content:center;gap:24px">
+      <div class="pt-item" style="--pc:#15803d"><div class="pt-b"><b>(a)</b> State <b>two</b> structural adaptations of a wind-pollinated flower and explain how each helps pollination. <b>[2 marks]</b></div></div>
+      <div class="pt-item" style="--pc:#d97706"><div class="pt-b"><b>(b)</b> Describe what happens between a pollen grain landing on a stigma and a seed forming. <b>[3 marks]</b></div></div>
     </div>
   </section>
 
-  <!-- S11: MARK SCHEME -->
+  <section class="ps" data-nomatch>
+    <h2>Mark scheme: <span class="em">pollination</span></h2>
+    <div class="pt-stack" style="flex:1;justify-content:center;gap:22px">
+      <div class="pt-item" style="--pc:#15803d"><div class="pt-b"><b>(a)</b> Any 2: <b>feathery stigmas</b> outside to catch airborne pollen (1) · <b>long hanging anthers</b> to release pollen into wind (1) · <b>light smooth pollen</b> easily carried (1).</div></div>
+      <div class="pt-item" style="--pc:#d97706" data-s="1"><div class="pt-b"><b>(b)</b> <b>Pollen tube</b> grows down style to ovary (1) · male nucleus fuses with egg nucleus in <b>ovule</b> (fertilisation) (1) · fertilised ovule develops into a <b>seed</b> (1).</div></div>
+    </div>
+  </section>
+
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
-    <h2>Mark scheme: <span class="em">plants</span></h2>
+    <h2>Exam Q2: <span class="em">germination</span></h2>
+    <div class="pt-stack" style="flex:1;justify-content:center;gap:24px">
+      <div class="pt-item" style="--pc:#0284c7"><div class="pt-b"><b>(a)</b> Explain how a germinating seed gets energy to grow underground in total darkness. <b>[3 marks]</b></div></div>
+      <div class="pt-item" style="--pc:#15803d"><div class="pt-b"><b>(b)</b> Explain why a gardener might propagate prize roses using <b>cuttings</b> rather than seeds. <b>[2 marks]</b></div></div>
+    </div>
+  </section>
+
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2>Mark scheme: <span class="em">germination</span></h2>
     <div class="pt-stack" style="flex:1;justify-content:center;gap:22px">
-      <div class="pt-item" style="--pc:#15803d">
-        <div class="pt-b"><b>(a)</b> Any 2: <b>feathery stigmas</b> outside to catch airborne pollen (1) · <b>long hanging anthers</b> to release pollen into wind (1) · <b>light smooth pollen</b> easily carried (1).</div>
-      </div>
-      <div class="pt-item" style="--pc:#d97706" data-s="1">
-        <div class="pt-b"><b>(b)</b> <b>Pollen tube</b> grows down style to ovary (1) · male nucleus fuses with egg nucleus in <b>ovule</b> (fertilisation) (1) · fertilised ovule develops into a <b>seed</b> (1).</div>
-      </div>
-      <div class="pt-item" style="--pc:#0284c7" data-s="2">
-        <div class="pt-b"><b>(c)</b> Enzymes digest stored <b>starch food reserves into glucose</b> (1), which is used in <b>respiration</b> to release energy (1).</div>
-      </div>
+      <div class="pt-item" style="--pc:#0284c7"><div class="pt-b"><b>(a)</b> Water activates <b>enzymes</b> (amylase) (1) · digests stored <b>starch into glucose</b> (1) · glucose used in <b>respiration</b> to release energy for growth (1).</div></div>
+      <div class="pt-item" style="--pc:#15803d" data-s="1"><div class="pt-b"><b>(b)</b> Cuttings produce <b>genetically identical clones</b> keeping the parent’s desirable traits (1) · faster / cheaper than growing from seed (1).</div></div>
     </div>
   </section>
 </div>
@@ -260,5 +310,26 @@
 <script src="/lessons/assets/bio.js"></script>
 <script src="/lessons/assets/exam-bank.js"></script>
 <script src="/lessons/assets/lesson.js"></script>
+<script>
+(function(){
+  const S = {
+    spiky: { h:'INSECT-POLLINATED FLOWER', c:'#db2777', m:'Large, heavy, spiky or sticky pollen grains cling tightly to a visiting bee’s furry body so they rub off on the next flower!' },
+    feath: { h:'WIND-POLLINATED FLOWER',   c:'#15803d', m:'Large feathery stigmas hang outside the flower like nets to maximize surface area for catching airborne pollen!' },
+    nect:  { h:'INSECT-POLLINATED FLOWER', c:'#d97706', m:'Bright petals, sweet scent, and sugary nectar attract bees and butterflies deep inside the flower past the anthers!' },
+    light: { h:'WIND-POLLINATED FLOWER',   c:'#0284c7', m:'Huge quantities of tiny, smooth, lightweight pollen float easily on the wind — needed because most grains miss a stigma!' }
+  };
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('#plBtns .pl-b');
+    if (!b) return;
+    e.stopPropagation();
+    const sec = b.closest('.ps');
+    sec.querySelectorAll('.pl-b').forEach(x => x.classList.toggle('on', x === b));
+    const it = S[b.dataset.k];
+    const hd = sec.querySelector('#plHead'), pan = sec.querySelector('#plPanel');
+    hd.textContent = it.h; hd.style.color = it.c; pan.style.borderColor = it.c;
+    sec.querySelector('#plMsg').innerHTML = it.m;
+  });
+})();
+</script>
 </body>
 </html>

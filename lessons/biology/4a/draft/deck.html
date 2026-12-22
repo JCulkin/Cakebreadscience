@@ -20,13 +20,17 @@
 .dual2{display:grid;grid-template-columns:1fr 1fr;gap:22px;flex:1;align-items:stretch}
 .dcard{background:#fff;border-top:7px solid var(--dc,#15803d);border-radius:16px;padding:20px 24px;display:flex;flex-direction:column;gap:12px;box-shadow:0 5px 14px rgba(0,0,0,.06)}
 .dcard h3{margin:0;font:900 34px/1.08 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;color:var(--dc,#15803d)}
-.dcard ul{margin:0;padding-left:24px;font:600 31px/1.32 'Barlow',Arial,sans-serif;color:#222;display:flex;flex-direction:column;gap:8px}
-.step-pills{display:flex;flex-direction:column;gap:13px;justify-content:center;flex:1}
-.sp{display:flex;align-items:center;gap:14px;font:600 31px/1.24 'Barlow',Arial,sans-serif;color:#222}
-.sp i{flex:0 0 44px;height:44px;border-radius:50%;background:var(--sc,#15803d);color:#fff;font:900 31px/44px 'Barlow',Arial,sans-serif;text-align:center;font-style:normal}
+.dcard ul{margin:0;padding-left:24px;font:600 30px/1.3 'Barlow',Arial,sans-serif;color:#222;display:flex;flex-direction:column;gap:8px}
+.step-pills{display:flex;flex-direction:column;gap:14px;justify-content:center;flex:1}
+.sp{display:flex;align-items:center;gap:14px;font:600 30px/1.24 'Barlow',Arial,sans-serif;color:#222}
+.sp i{flex:0 0 44px;height:44px;border-radius:50%;background:var(--sc,#15803d);color:#fff;font:900 30px/44px 'Barlow',Arial,sans-serif;text-align:center;font-style:normal}
+.ps .qd-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.ps .qd-b{font:800 28px/1 'Barlow',Arial,sans-serif;padding:12px 20px;border-radius:12px;border:3px solid #cbd5e1;background:#fff;color:#1e293b;cursor:pointer}
+.ps .qd-b.on{background:#111;color:#fff;border-color:#111}
+.ps .qd-panel{background:#fff;border:4px solid #15803d;border-radius:18px;padding:24px 36px;width:100%;max-width:1160px;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.07)}
 </style>
 </head>
-<body class="subj-biology" data-status="draft" data-updated="2026-12-20" data-topic="biology/4a" data-deck-ui="v2">
+<body class="subj-biology" data-status="draft" data-updated="2026-12-21" data-topic="biology/4a" data-deck-ui="v2">
 <div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
 <header class="lhead">
   <div class="kick">IGCSE Biology · 4 Ecology and the environment · Class Slides</div>
@@ -38,7 +42,7 @@
 <main class="launcher-wrap">
   <div class="launcher">
     <h2>Class Slides</h2>
-    <p>Habitat, population, community and ecosystem, abiotic vs biotic factors, quadrat random sampling practical, plus Beyond IGCSE biodiversity and transects. (Edexcel IGCSE specification 4.1–4.5). Click <b>Start presentation</b> below, or press <b>F</b> once presenting for full screen.</p>
+    <p>Habitat, population, community and ecosystem, abiotic vs biotic factors, and random quadrat sampling practical (100% Single &amp; Double Award). (Edexcel IGCSE specification 4.1–4.2, 4.5). Click <b>Start presentation</b> below, or press <b>F</b> once presenting for full screen.</p>
     <div class="l-acts">
       <button type="button" class="l-btn main" id="launchPresent">▶ Start presentation</button>
       <button type="button" class="l-btn" id="launchOverview">▦ All slides</button>
@@ -49,15 +53,15 @@
 </main>
 
 <div id="qsrc">
-<div class="q" data-type="mc" data-a="0" data-why="Correct answer: All the organisms of ONE species living in a habitat."><p>What is a population in ecology?</p><ol><li>All the organisms of ONE species living in a habitat</li><li>All the different species living in a habitat</li><li>All the living and non-living factors in an area</li><li>The physical place where an organism lives</li></ol></div>
-<div class="q" data-type="mc" data-a="1" data-why="Correct answer: All the living organisms (community) interacting with all the non-living (abiotic) factors in an area."><p>What is an ecosystem?</p><ol><li>Only the plants growing in one field</li><li>All the living organisms (community) interacting with all the non-living (abiotic) factors in an area</li><li>A single species of animal</li><li>A square frame used to count daisies</li></ol></div>
-<div class="q" data-type="mc" data-a="1" data-why="Correct answer: Light intensity, temperature, soil pH and water availability."><p>Which list contains ONLY abiotic (non-living) factors?</p><ol><li>Predators, food availability and disease</li><li>Light intensity, temperature, soil pH and water availability</li><li>Light intensity, competition and pathogens</li><li>Soil pH, predators and temperature</li></ol></div>
-<div class="q" data-type="mc" data-a="2" data-why="Correct answer: To avoid human bias and ensure a representative sample."><p>Why should quadrats be placed using random coordinates when estimating population size?</p><ol><li>So you only count the patch with the most flowers</li><li>To make sure the quadrat is thrown as far as possible</li><li>To avoid human bias and ensure a representative sample</li><li>Because plants only grow at random coordinates</li></ol></div>
-<div class="q" data-type="mc" data-a="1" data-why="Correct answer: 600 daisies."><p>A 100 m² lawn has a mean of 6 daisies per 1 m² quadrat. What is the estimated total daisy population?</p><ol><li>60 daisies</li><li>600 daisies</li><li>106 daisies</li><li>16 daisies</li></ol></div>
+<div class="q" data-type="mc" data-a="0" data-why="A population is all the individuals of ONE species living in a habitat."><p>What is a population in ecology?</p><ol><li>All the organisms of ONE species living in a habitat</li><li>All the different species living in a habitat</li><li>All the living and non-living factors in an area</li><li>The physical place where an organism lives</li></ol></div>
+<div class="q" data-type="mc" data-a="1" data-why="An ecosystem is the community (all living species) interacting with all non-living (abiotic) factors."><p>What is an ecosystem?</p><ol><li>Only the plants growing in one field</li><li>All the living organisms (community) interacting with all the non-living (abiotic) factors in an area</li><li>A single species of animal</li><li>A square frame used to count daisies</li></ol></div>
+<div class="q" data-type="mc" data-a="1" data-why="Light intensity, temperature, soil pH and water are all non-living (abiotic) factors."><p>Which list contains ONLY abiotic (non-living) factors?</p><ol><li>Predators, food availability and disease</li><li>Light intensity, temperature, soil pH and water availability</li><li>Light intensity, competition and pathogens</li><li>Soil pH, predators and temperature</li></ol></div>
+<div class="q" data-type="mc" data-a="2" data-why="Using random coordinates eliminates human bias and produces a representative sample."><p>Why should quadrats be placed using random coordinates when estimating population size?</p><ol><li>So you only count the patch with the most flowers</li><li>To make sure the quadrat is thrown as far as possible</li><li>To avoid human bias and ensure a representative sample</li><li>Because plants only grow at random coordinates</li></ol></div>
+<div class="q" data-type="mc" data-a="1" data-why="Mean of 6 daisies per m² × 100 m² = 600 daisies."><p>A 100 m² lawn has a mean of 6 daisies per 1 m² quadrat. What is the estimated total daisy population?</p><ol><li>60 daisies</li><li>600 daisies</li><li>106 daisies</li><li>16 daisies</li></ol></div>
 </div>
 
 <div id="deck-src">
-<!-- S1: TITLE -->
+  <!-- S1: TITLE -->
   <section class="ps tslide" data-nomatch>
     <img class="tbg" src="img/b4a-hero.webp" alt="Sunlit wild temperate meadow ecosystem with clover, daisies and ferns">
     <div class="tbox" style="max-width:850px">
@@ -66,30 +70,33 @@
     </div>
   </section>
 
-  <!-- S2: FOUR KEY ECOLOGY TERMS -->
+  <!-- S2: PHOTO OPENER — A LIVING ECOSYSTEM -->
   <section class="ps" data-nomatch>
-    <h2>Four key <span class="em">ecology terms</span></h2>
-    <div class="kgrid4">
-      <div class="kcard" style="--kc:#0284c7">
-        <h3>Habitat</h3>
-        <p>The <b>place</b> where an organism lives (e.g. a woodland pond or meadow).</p>
+    <h2>Inside a <span class="em">coastal ecosystem</span></h2>
+    <div style="display:flex;gap:34px;align-items:center;flex:1;min-height:0">
+      <div style="flex:1.1">
+        <img src="img/b4a-rockpool.webp" alt="Crystal-clear sunlit coastal rockpool showing grey rocks, green seaweeds, limpets, barnacles, and tiny fish" style="width:100%;max-height:500px;object-fit:cover;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.16)">
       </div>
-      <div class="kcard" style="--kc:#15803d" data-s="1">
-        <h3>Population</h3>
-        <p>All the individuals of <b>ONE species</b> living in a habitat at the same time.</p>
-      </div>
-      <div class="kcard" style="--kc:#7c3aed" data-s="2">
-        <h3>Community</h3>
-        <p>All the populations of <b>ALL different species</b> living in a habitat.</p>
-      </div>
-      <div class="kcard" style="--kc:#d97706" data-s="3">
-        <h3>Ecosystem</h3>
-        <p>The <b>community + all abiotic (non-living) factors</b> interacting in an area.</p>
+      <div class="pt-stack" style="flex:0.9;gap:22px">
+        <div class="pt-item" style="--pc:#0284c7"><div class="pt-b">This rockpool is a complete <b>ecosystem</b> — living organisms interacting with their non-living environment!</div></div>
+        <div class="pt-item" style="--pc:#15803d" data-s="1"><div class="pt-b"><b>Living (biotic):</b> seaweeds, limpets, barnacles &amp; tiny fish competing and feeding.</div></div>
+        <div class="pt-item" style="--pc:#d97706" data-s="2"><div class="pt-b"><b>Non-living (abiotic):</b> sunlight, water temperature, salt concentration &amp; rock shelter!</div></div>
       </div>
     </div>
   </section>
 
-  <!-- S3: ABIOTIC VS BIOTIC FACTORS -->
+  <!-- S3: FOUR KEY ECOLOGY TERMS -->
+  <section class="ps" data-nomatch>
+    <h2>Four key <span class="em">ecology terms</span></h2>
+    <div class="kgrid4">
+      <div class="kcard" style="--kc:#0284c7"><h3>Habitat</h3><p>The <b>place</b> where an organism lives (e.g. a rockpool or meadow).</p></div>
+      <div class="kcard" style="--kc:#15803d" data-s="1"><h3>Population</h3><p>All individuals of <b>ONE species</b> living in a habitat at the same time.</p></div>
+      <div class="kcard" style="--kc:#7c3aed" data-s="2"><h3>Community</h3><p>All populations of <b>ALL different species</b> living in a habitat.</p></div>
+      <div class="kcard" style="--kc:#d97706" data-s="3"><h3>Ecosystem</h3><p>The <b>community + all abiotic (non-living) factors</b> interacting together.</p></div>
+    </div>
+  </section>
+
+  <!-- S4: ABIOTIC VS BIOTIC FACTORS -->
   <section class="ps" data-nomatch>
     <h2><span class="em">Abiotic</span> vs biotic factors</h2>
     <div class="dual2">
@@ -107,77 +114,136 @@
         <ul>
           <li><b>Availability of food</b> / prey</li>
           <li><b>Predators</b> eating the species</li>
-          <li><b>Competition</b> for light, water, space or mates</li>
+          <li><b>Competition</b> for light, water or space</li>
           <li><b>Pathogens &amp; disease</b></li>
         </ul>
       </div>
     </div>
   </section>
 
-  <!-- S4: QUADRAT SAMPLING PRACTICAL -->
+  <!-- S5: PHOTO OPENER — THE QUADRAT -->
   <section class="ps" data-nomatch>
-    <h2>Practical: <span class="em">quadrat sampling</span></h2>
+    <h2>Sampling with a <span class="em">quadrat</span></h2>
+    <div style="display:flex;gap:34px;align-items:center;flex:1;min-height:0">
+      <div style="flex:1.1">
+        <img src="img/b4a-quadrat.webp" alt="White square PVC gridded quadrat frame resting flat on a sunlit grassy meadow dotted with white daisies and clover" style="width:100%;max-height:500px;object-fit:cover;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.16)">
+      </div>
+      <div class="pt-stack" style="flex:0.9;gap:22px">
+        <div class="pt-item" style="--pc:#15803d"><div class="pt-b">Counting every daisy across a whole field is impossible — so ecologists take <b>random samples</b>!</div></div>
+        <div class="pt-item" style="--pc:#0284c7" data-s="1"><div class="pt-b">A <b>quadrat</b> is a square frame of known area (e.g. <b>0.5 m × 0.5 m = 0.25 m<sup>2</sup></b> or <b>1 m<sup>2</sup></b>).</div></div>
+        <div class="pt-item" style="--pc:#d97706" data-s="2"><div class="pt-b">Works for plants and <b>slow-moving animals</b> (like limpets) — NOT fast animals that run away!</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S6: PRACTICAL — RANDOM QUADRAT SAMPLING -->
+  <section class="ps" data-nomatch>
+    <h2>Practical: <span class="em">random quadrats</span></h2>
     <div class="step-pills">
-      <div class="sp" style="--sc:#15803d"><i>1</i><span>Mark out a <b>10 m × 10 m grid</b> with tape measures in both Area A (sunny) and Area B (shaded).</span></div>
-      <div class="sp" style="--sc:#0284c7" data-s="1"><i>2</i><span>Generate <b>random coordinates</b> (calculator / random number table) to place the <b>quadrat</b> — avoids bias!</span></div>
-      <div class="sp" style="--sc:#7c3aed" data-s="2"><i>3</i><span>Count all <b>daisies</b> inside the quadrat and repeat at least <b>10 times</b> in each area for reliability.</span></div>
-      <div class="sp" style="--sc:#d97706" data-s="3"><i>4</i><span>Calculate the <b>mean per m<sup>2</sup></b> → <b>Total population = mean per m<sup>2</sup> × total area (m<sup>2</sup>)</b>!</span></div>
+      <div class="sp" style="--sc:#15803d"><i>1</i><span>Lay two tape measures at right angles to mark a <b>10 m × 10 m grid</b> in Area A (sunny) and Area B (shaded).</span></div>
+      <div class="sp" style="--sc:#0284c7" data-s="1"><i>2</i><span>Use a <b>random number generator</b> to pick coordinates — eliminates human bias!</span></div>
+      <div class="sp" style="--sc:#7c3aed" data-s="2"><i>3</i><span>Count all daisies inside the quadrat and take at least <b>10 repeats</b> in each area for reliability.</span></div>
+      <div class="sp" style="--sc:#d97706" data-s="3"><i>4</i><span>Find the <b>mean per m<sup>2</sup></b>, then multiply by total field area!</span></div>
     </div>
-    <aside class="t-note">Fixed PPTX S11–S13 typo ("daises" → daisies). Exam trap: NEVER say "throw a quadrat randomly" — examiners prefer "use random coordinates on a grid"!</aside>
+    <div class="trap-box" data-s="3"><div><b>⚠ EXAMINER TRAP:</b> NEVER write <s>"throw the quadrat randomly"</s> — always write <b>use random coordinates on a grid</b>!</div></div>
   </section>
 
-  <!-- S5: BEYOND IGCSE — BIODIVERSITY & TRANSECTS -->
+  <!-- S7: WORKED CALCULATION — SCALING UP -->
   <section class="ps" data-nomatch>
-    <i class="stag beyond"></i>
-    <h2><span class="em">Biodiversity</span> &amp; belt transects</h2>
-    <div class="pt-stack" style="flex:1;justify-content:center;gap:22px">
-      <div class="pt-item" style="--pc:#15803d">
-        <div class="pt-b"><b style="color:var(--pc)">Biodiversity:</b> the variety of different species living in an ecosystem (e.g. rainforest = high; single field of wheat = low). High biodiversity makes ecosystems more stable!</div>
+    <i class="sico wb"></i>
+    <h2>Scaling up: <span class="em">your turn</span></h2>
+    <div class="ep-pair">
+      <div class="ep-ex">
+        <div class="ep-h">Worked example <span class="nt">(0.25 m² quadrat)</span></div>
+        <div class="ep-step">Field area = <b>200 m<sup>2</sup></b> · Quadrat = 0.5 m × 0.5 m = <b>0.25 m<sup>2</sup></b></div>
+        <div class="ep-step">Mean = <b>4 daisies per quadrat</b> (4 quadrats fit in 1 m<sup>2</sup>!)</div>
+        <div class="ep-step">Mean per m<sup>2</sup> = 4 × 4 = <b>16 daisies / m<sup>2</sup></b></div>
+        <div class="ep-ans">Total = 16 × 200 = 3,200 daisies</div>
       </div>
-      <div class="pt-item" style="--pc:#0284c7" data-s="1">
-        <div class="pt-b"><b style="color:var(--pc)">Belt transect:</b> lay a tape measure along an environmental gradient (e.g. from shade under a tree out into bright sun) and place quadrats at regular intervals to track distribution!</div>
+      <div class="ep-try">
+        <div class="ep-h">Your turn (whiteboards)</div>
+        <div class="ep-step"><b>1.</b> <span class="ep-chg">1 m<sup>2</sup></span> quadrat · mean <span class="ep-chg">7</span> daisies · <span class="ep-chg">100 m<sup>2</sup></span> lawn.<div data-s="1" style="color:#005e22;font-weight:800;margin-top:4px">→ 7 × 100 = <b>700 daisies</b></div></div>
+        <div class="ep-step"><b>2.</b> <span class="ep-chg">0.25 m<sup>2</sup></span> quadrat · mean <span class="ep-chg">3</span> clover · <span class="ep-chg">50 m<sup>2</sup></span> field.<div data-s="2" style="color:#005e22;font-weight:800;margin-top:4px">→ 3 × 4 = 12/m<sup>2</sup> → 12 × 50 = <b>600 clover</b></div></div>
+        <div class="ep-step"><b>3.</b> Why take <b>10 quadrats</b> instead of 2?<div data-s="3" style="color:#005e22;font-weight:800;margin-top:4px">→ More <b>representative / reliable</b> mean!</div></div>
       </div>
     </div>
-    <aside class="t-note">Fixed PPTX S14 typo ("Filed of wheat" → Field of wheat). Tagged Beyond IGCSE as biodiversity & transects are omitted from Double Award.</aside>
   </section>
 
-  <!-- S6: HINGE CHECK — QUADRAT SAMPLING -->
+  <!-- S8: INTERACTIVE QUADRAT COMPARATOR -->
+  <section class="ps" data-nomatch>
+    <h2>Try it: <span class="em">compare two areas</span></h2>
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:22px">
+      <div class="qd-row nonav" id="qdBtns">
+        <button type="button" class="qd-b on" data-k="sun">Area A: Open sunny field</button>
+        <button type="button" class="qd-b" data-k="shade">Area B: Under oak tree</button>
+        <button type="button" class="qd-b" data-k="tramp">Area C: Trampled footpath</button>
+      </div>
+      <div class="qd-panel" id="qdPanel">
+        <div id="qdHead" style="font:900 40px/1.1 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;color:#15803d">MEAN = 14 DAISIES / m² (HIGH!)</div>
+        <div id="qdMsg" style="font:700 31px/1.3 'Barlow',sans-serif;color:#334155;margin-top:14px">Abiotic factor: <b>high light intensity</b> in the open field allows faster photosynthesis → large daisy population!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S9: TRUE OR FALSE -->
+  <section class="ps" data-nomatch>
+    <h2>True or false: <span class="em">ecology</span></h2>
+    <div class="tfmid">
+      <div data-comp="tf">
+        <div class="tfi" data-a="f" data-why="A population is ONE species only; ALL different species together form a COMMUNITY!">A population includes all the different species of plants and animals in a woodland.</div>
+        <div class="tfi" data-a="t" data-why="An ecosystem includes both the living community AND all non-living (abiotic) factors.">An ecosystem is made up of a community interacting with all its abiotic factors.</div>
+        <div class="tfi" data-a="f" data-why="Predators and competition are living (BIOTIC) factors — temperature, light and pH are abiotic!">Predators and competition for food are examples of abiotic factors.</div>
+        <div class="tfi" data-a="t" data-why="Random coordinates remove human bias (e.g. picking only pretty patches) so the sample represents the whole area.">Using random coordinates to place quadrats avoids bias and improves validity.</div>
+        <div class="tfi" data-a="f" data-why="0.5 m × 0.5 m = 0.25 m², so FOUR quadrats fit inside 1 m² — you must multiply the mean per quadrat by 4!">A 0.5 m × 0.5 m quadrat has an area of 0.5 m².</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S10: HINGE CHECK -->
   <section class="ps" data-nomatch>
     <i class="sico qc"></i>
     <h2>Check: <span class="em">sampling with quadrats</span></h2>
-    <div class="mid" style="font-size:32px;margin-bottom:8px">A student uses a 0.5 m × 0.5 m quadrat (area = <b>0.25 m<sup>2</sup></b>) 10 times on a <b>200 m<sup>2</sup></b> lawn and gets a mean of <b>4 daisies per quadrat</b>. Estimate the total population:</div>
-    <div class="opts">
-      <div class="opt"><b>A</b> 800 daisies</div>
-      <div class="opt"><b>B</b> 40 daisies</div>
-      <div class="opt correct"><b>C</b> 3,200 daisies (16 per m² × 200 m²)</div>
-      <div class="opt"><b>D</b> 200 daisies</div>
+    <div class="mid" style="font-size:32px;margin-bottom:8px">A student uses a <b>0.5 m × 0.5 m</b> quadrat (0.25 m<sup>2</sup>) 10 times on a <b>200 m<sup>2</sup></b> lawn and gets a mean of <b>4 daisies per quadrat</b>. Estimate total daisies:</div>
+    <div class="opts hinge" style="grid-template-columns:1fr;gap:12px;font-size:31px">
+      <div class="opt"><b>A</b> <span>800 daisies (forgot to convert 0.25 m² to 1 m²)</span></div>
+      <div class="opt"><b>B</b> <span>40 daisies (only counted the 10 quadrats)</span></div>
+      <div class="opt correct" data-s="1"><b>C</b> <span>3,200 daisies (4 × 4 = 16 per m² × 200 m²)</span></div>
+      <div class="opt"><b>D</b> <span>200 daisies</span></div>
     </div>
-    <div class="rule-strip" data-s="1">✓ Watch the quadrat size! Four 0.25 m² quadrats fit in 1 m² → 4 × 4 = <b>16 daisies/m²</b> → 16 × 200 = <b>3,200</b>!</div>
+    <div class="rule-strip" data-s="1">✓ Four 0.25 m<sup>2</sup> quadrats fit in 1 m<sup>2</sup> → 4 × 4 = <b>16/m<sup>2</sup></b> → 16 × 200 = <b>3,200</b>!</div>
   </section>
 
-  <!-- S7: EXAM QUESTION -->
+  <!-- S11–S14: EXAM PRACTICE (100% SA+DA) -->
   <section class="ps" data-nomatch>
-    <h2>Exam Q: <span class="em">ecology &amp; quadrats</span></h2>
-    <div class="pt-stack" style="flex:1;justify-content:center;gap:22px">
-      <div class="pt-item" style="--pc:#15803d">
-        <div class="pt-b"><b>(a)</b> Explain the difference between a <b>population</b> and a <b>community</b>. <b>[2 marks]</b></div>
-      </div>
-      <div class="pt-item" style="--pc:#0284c7">
-        <div class="pt-b"><b>(b)</b> Describe how to use quadrats to compare the population size of clover in a trampled area and an untrampled area of a field. <b>[4 marks]</b></div>
-      </div>
+    <h2>Exam Q1: <span class="em">ecology terms</span></h2>
+    <div class="pt-stack" style="flex:1;justify-content:center;gap:24px">
+      <div class="pt-item" style="--pc:#15803d"><div class="pt-b"><b>(a)</b> Explain the difference between a <b>population</b> and a <b>community</b>. <b>[2 marks]</b></div></div>
+      <div class="pt-item" style="--pc:#0284c7"><div class="pt-b"><b>(b)</b> Give TWO <b>abiotic</b> factors and TWO <b>biotic</b> factors that could affect the population size of daisies in a meadow. <b>[4 marks]</b></div></div>
     </div>
   </section>
 
-  <!-- S8: MARK SCHEME -->
   <section class="ps" data-nomatch>
-    <h2>Mark scheme: <span class="em">ecology</span></h2>
+    <h2>Mark scheme: <span class="em">ecology terms</span></h2>
     <div class="pt-stack" style="flex:1;justify-content:center;gap:22px">
-      <div class="pt-item" style="--pc:#15803d">
-        <div class="pt-b"><b>(a)</b> Population = all organisms of <b>one species</b> in a habitat (1) · Community = all organisms of <b>all different species</b> in a habitat (1).</div>
-      </div>
-      <div class="pt-item" style="--pc:#0284c7" data-s="1">
-        <div class="pt-b"><b>(b)</b> Place quadrats at <b>random coordinates</b> to avoid bias (1) · Count clover plants inside same-sized quadrat (1) · Take <b>many repeats</b> (e.g. 10+) in each area (1) · Calculate &amp; compare the <b>mean</b> per quadrat / m<sup>2</sup> (1).</div>
-      </div>
+      <div class="pt-item" style="--pc:#15803d"><div class="pt-b"><b>(a)</b> Population = all organisms of <b>one species</b> in a habitat (1) · Community = all organisms of <b>all different species</b> in a habitat (1).</div></div>
+      <div class="pt-item" style="--pc:#0284c7" data-s="1"><div class="pt-b"><b>(b)</b> Abiotic (any 2): <b>light intensity, temperature, water, soil pH, mineral ions</b> (2) · Biotic (any 2): <b>competition (from grass), herbivores/grazing, pathogens/disease</b> (2).</div></div>
+    </div>
+  </section>
+
+  <section class="ps" data-nomatch>
+    <h2>Exam Q2: <span class="em">quadrat practical</span></h2>
+    <div class="pt-stack" style="flex:1;justify-content:center;gap:24px">
+      <div class="pt-item" style="--pc:#7c3aed"><div class="pt-b">Describe how a student should use <b>quadrats</b> to compare the population size of clover in a <b>trampled</b> area and an <b>untrampled</b> area of a field. <b>[4 marks]</b></div></div>
+    </div>
+  </section>
+
+  <section class="ps" data-nomatch>
+    <h2>Mark scheme: <span class="em">quadrats</span></h2>
+    <div class="pt-stack" style="flex:1;justify-content:center;gap:18px">
+      <div class="pt-item" style="--pc:#15803d"><div class="pt-b">• Mark grid with tape measures &amp; place quadrats at <b>random coordinates</b> to avoid bias (1)</div></div>
+      <div class="pt-item" style="--pc:#0284c7" data-s="1"><div class="pt-b">• Use the <b>same size quadrat</b> in both areas &amp; count clover plants inside (1)</div></div>
+      <div class="pt-item" style="--pc:#7c3aed" data-s="2"><div class="pt-b">• Take <b>many repeats</b> (e.g. 10+) in each area for reliability (1)</div></div>
+      <div class="pt-item" style="--pc:#d97706" data-s="3"><div class="pt-b">• Calculate and compare the <b>mean</b> number of clover plants per m<sup>2</sup> (1)</div></div>
     </div>
   </section>
 </div>
@@ -187,5 +253,25 @@
 <script src="/lessons/assets/bio.js"></script>
 <script src="/lessons/assets/exam-bank.js"></script>
 <script src="/lessons/assets/lesson.js"></script>
+<script>
+(function(){
+  const S = {
+    sun:   { h:'MEAN = 14 DAISIES / m² (HIGH!)',  c:'#15803d', m:'Abiotic factor: <b>high light intensity</b> in the open field allows faster photosynthesis → large daisy population!' },
+    shade: { h:'MEAN = 3 DAISIES / m² (LOW)',     c:'#0284c7', m:'Oak leaves shade the ground (<b>low light intensity</b>) and tree roots compete for water &amp; mineral ions → fewer daisies!' },
+    tramp: { h:'MEAN = 1 DAISY / m² (VERY LOW)',  c:'#dc2626', m:'Repeated trampling crushes leaves and compacts soil (less water &amp; oxygen for roots) → very few daisies survive!' }
+  };
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('#qdBtns .qd-b');
+    if (!b) return;
+    e.stopPropagation();
+    const sec = b.closest('.ps');
+    sec.querySelectorAll('.qd-b').forEach(x => x.classList.toggle('on', x === b));
+    const it = S[b.dataset.k];
+    const hd = sec.querySelector('#qdHead'), pan = sec.querySelector('#qdPanel');
+    hd.textContent = it.h; hd.style.color = it.c; pan.style.borderColor = it.c;
+    sec.querySelector('#qdMsg').innerHTML = it.m;
+  });
+})();
+</script>
 </body>
 </html>

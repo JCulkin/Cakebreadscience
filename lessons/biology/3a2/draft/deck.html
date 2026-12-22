@@ -16,15 +16,19 @@
 .dual2{display:grid;grid-template-columns:1fr 1fr;gap:22px;flex:1;align-items:stretch}
 .dcard{background:#fff;border-top:7px solid var(--dc,#15803d);border-radius:16px;padding:18px 22px;display:flex;flex-direction:column;gap:10px;box-shadow:0 5px 14px rgba(0,0,0,.06)}
 .dcard h3{margin:0;font:900 34px/1.08 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;color:var(--dc,#15803d)}
-.dcard ul{margin:0;padding-left:24px;font:600 31px/1.3 'Barlow',Arial,sans-serif;color:#222;display:flex;flex-direction:column;gap:8px}
+.dcard ul{margin:0;padding-left:24px;font:600 30px/1.28 'Barlow',Arial,sans-serif;color:#222;display:flex;flex-direction:column;gap:8px}
 .chain4{display:flex;align-items:center;justify-content:center;gap:12px}
 .cnode{background:#fff;border:3px solid var(--nc,#15803d);border-radius:16px;padding:16px 16px;text-align:center;flex:1;box-shadow:0 4px 12px rgba(0,0,0,.06)}
 .cnode b{display:block;font:900 30px/1.05 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;color:var(--nc,#15803d)}
-.cnode span{font:600 30px/1.18 'Barlow',Arial,sans-serif;color:#333}
+.cnode span{font:600 28px/1.18 'Barlow',Arial,sans-serif;color:#333}
 .carr{font:900 32px/1 'Barlow',Arial,sans-serif;color:#999}
+.ps .mc-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.ps .mc-b{font:800 28px/1 'Barlow',Arial,sans-serif;padding:12px 20px;border-radius:12px;border:3px solid #cbd5e1;background:#fff;color:#1e293b;cursor:pointer}
+.ps .mc-b.on{background:#111;color:#fff;border-color:#111}
+.ps .mc-panel{background:#fff;border:4px solid #db2777;border-radius:18px;padding:24px 36px;width:100%;max-width:1160px;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.07)}
 </style>
 </head>
-<body class="subj-biology" data-status="draft" data-updated="2026-12-20" data-topic="biology/3a2" data-deck-ui="v2">
+<body class="subj-biology" data-status="draft" data-updated="2026-12-21" data-topic="biology/3a2" data-deck-ui="v2">
 <div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
 <header class="lhead">
   <div class="kick">IGCSE Biology · 3 Reproduction and inheritance · Class Slides</div>
@@ -36,7 +40,7 @@
 <main class="launcher-wrap">
   <div class="launcher">
     <h2>Class Slides</h2>
-    <p>Male and female reproductive systems, fertilisation and implantation, the placenta and amniotic fluid, puberty hormones and the menstrual cycle. (Edexcel IGCSE specification 3.8–3.13). Click <b>Start presentation</b> below, or press <b>F</b> once presenting for full screen.</p>
+    <p>Male and female reproductive systems, fertilisation and implantation, the placenta and amniotic fluid, oestrogen and progesterone in the menstrual cycle, and puberty sex hormones. (Edexcel IGCSE specification 3.8–3.9, 3.11–3.13). Click <b>Start presentation</b> below, or press <b>F</b> once presenting for full screen.</p>
     <div class="l-acts">
       <button type="button" class="l-btn main" id="launchPresent">▶ Start presentation</button>
       <button type="button" class="l-btn" id="launchOverview">▦ All slides</button>
@@ -47,16 +51,16 @@
 </main>
 
 <div id="qsrc">
-<div class="q" data-type="mc" data-a="0" data-why="Correct answer: Inside the oviduct (Fallopian tube)."><p>Where does fertilisation normally take place in the human female reproductive system?</p><ol><li>Inside the oviduct (Fallopian tube)</li><li>Inside the ovary</li><li>Inside the cervix</li><li>Inside the vagina</li></ol></div>
-<div class="q" data-type="mc" data-a="0" data-why="Correct answer: In the thick lining of the uterus."><p>Where does the early embryo implant and develop into a foetus?</p><ol><li>In the thick lining of the uterus</li><li>Inside the ovary</li><li>Inside the sperm duct</li><li>Inside the urethra</li></ol></div>
-<div class="q" data-type="mc" data-a="0" data-da="1" data-why="Correct answer: By diffusion across thin membranes — maternal and foetal blood do NOT mix."><p>How do oxygen, glucose and urea move between mother and foetus across the placenta?</p><ol><li>By diffusion across thin membranes — maternal and foetal blood do NOT mix</li><li>Mother&#x27;s blood flows directly into the baby&#x27;s heart</li><li>Through the amniotic fluid by osmosis</li><li>Via nerve impulses along the umbilical cord</li></ol></div>
-<div class="q" data-type="mc" data-a="3" data-da="1" data-why="Correct answer: Cushions and protects the embryo against physical knocks and shocks."><p>What is the primary role of amniotic fluid surrounding the developing embryo?</p><ol><li>Provides oxygen directly to the embryo&#x27;s lungs</li><li>Produces oestrogen and progesterone</li><li>Carries sperm to the oviduct</li><li>Cushions and protects the embryo against physical knocks and shocks</li></ol></div>
-<div class="q" data-type="mc" data-a="3" data-da="1" data-why="Correct answer: Oestrogen repairs/builds up the uterus lining; progesterone maintains it."><p>What are the roles of oestrogen and progesterone in the menstrual cycle?</p><ol><li>Progesterone breaks down the lining; oestrogen triggers menstruation</li><li>Both hormones are secreted by the testes</li><li>Oestrogen is only active after day 28</li><li>Oestrogen repairs/builds up the uterus lining; progesterone maintains it</li></ol></div>
-<div class="q" data-type="mc" data-a="1" data-why="Correct answer: Testosterone (secreted by the testes)."><p>Which hormone controls male secondary sexual characteristics during puberty?</p><ol><li>Oestrogen (secreted by the ovaries)</li><li>Testosterone (secreted by the testes)</li><li>Insulin (secreted by the pancreas)</li><li>Progesterone (secreted by the uterus)</li></ol></div>
+<div class="q" data-type="mc" data-a="0" data-why="Fertilisation normally takes place inside the oviduct (Fallopian tube)."><p>Where does fertilisation normally take place in the human female reproductive system?</p><ol><li>Inside the oviduct (Fallopian tube)</li><li>Inside the ovary</li><li>Inside the cervix</li><li>Inside the vagina</li></ol></div>
+<div class="q" data-type="mc" data-a="0" data-why="The early embryo implants and develops in the thick vascular lining of the uterus."><p>Where does the early embryo implant and develop into a foetus?</p><ol><li>In the thick lining of the uterus</li><li>Inside the ovary</li><li>Inside the sperm duct</li><li>Inside the urethra</li></ol></div>
+<div class="q" data-type="mc" data-a="0" data-da="1" data-why="Substances cross the placenta by diffusion — maternal and foetal blood NEVER mix."><p>How do oxygen, glucose and urea move between mother and foetus across the placenta?</p><ol><li>By diffusion across thin membranes — maternal and foetal blood do NOT mix</li><li>Mother’s blood flows directly into the baby’s heart</li><li>Through the amniotic fluid by osmosis</li><li>Via nerve impulses along the umbilical cord</li></ol></div>
+<div class="q" data-type="mc" data-a="3" data-da="1" data-why="Amniotic fluid cushions and protects the embryo against physical knocks and shocks."><p>What is the primary role of amniotic fluid surrounding the developing embryo?</p><ol><li>Provides oxygen directly to the embryo’s lungs</li><li>Produces oestrogen and progesterone</li><li>Carries sperm to the oviduct</li><li>Cushions and protects the embryo against physical knocks and shocks</li></ol></div>
+<div class="q" data-type="mc" data-a="3" data-da="1" data-why="Oestrogen repairs/builds up the uterus lining; progesterone maintains it ready for implantation."><p>What are the roles of oestrogen and progesterone in the menstrual cycle?</p><ol><li>Progesterone breaks down the lining; oestrogen triggers menstruation</li><li>Both hormones are secreted by the testes</li><li>Oestrogen is only active after day 28</li><li>Oestrogen repairs/builds up the uterus lining; progesterone maintains it</li></ol></div>
+<div class="q" data-type="mc" data-a="1" data-why="Testosterone (secreted by the testes) controls male secondary sexual characteristics during puberty."><p>Which hormone controls male secondary sexual characteristics during puberty?</p><ol><li>Oestrogen (secreted by the ovaries)</li><li>Testosterone (secreted by the testes)</li><li>Insulin (secreted by the pancreas)</li><li>Progesterone (secreted by the uterus)</li></ol></div>
 </div>
 
 <div id="deck-src">
-<!-- S1: TITLE -->
+  <!-- S1: TITLE -->
   <section class="ps tslide" data-nomatch>
     <img class="tbg" src="img/b3a2-hero.webp" alt="Luminous 3D scientific render of an early dividing embryonic cell cluster">
     <div class="tbox" style="max-width:850px">
@@ -65,7 +69,22 @@
     </div>
   </section>
 
-  <!-- S2: MALE & FEMALE REPRODUCTIVE SYSTEMS -->
+  <!-- S2: PHOTO OPENER — FROM ONE CELL TO NEWBORN -->
+  <section class="ps" data-nomatch>
+    <h2>From <span class="em">one cell</span> to a newborn</h2>
+    <div style="display:flex;gap:34px;align-items:center;flex:1;min-height:0">
+      <div style="flex:1.1">
+        <img src="img/b3a2-hand.webp" alt="Tiny newborn baby hand curled gently around a parent's finger in soft natural light" style="width:100%;max-height:500px;object-fit:cover;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.16)">
+      </div>
+      <div class="pt-stack" style="flex:0.9;gap:22px">
+        <div class="pt-item" style="--pc:#db2777"><div class="pt-b">Every human starts as a <b>single diploid zygote</b> — formed when a sperm nucleus fuses with an egg nucleus!</div></div>
+        <div class="pt-item" style="--pc:#7c3aed" data-s="1"><div class="pt-b">Repeated <b>mitosis</b> turns that single cell into trillions of specialised cells over 9 months.</div></div>
+        <div class="pt-item" style="--pc:#0284c7" data-s="2"><div class="pt-b">Inside the uterus, the <b>placenta</b> supplies nutrients &amp; oxygen while <b>amniotic fluid</b> cushions the embryo!</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S3: MALE & FEMALE REPRODUCTIVE SYSTEMS -->
   <section class="ps" data-nomatch>
     <h2>Human <span class="em">reproductive systems</span></h2>
     <div class="dual2">
@@ -74,23 +93,23 @@
         <ul>
           <li><b>Testes:</b> make <b>sperm</b> &amp; <b>testosterone</b> (cooler in scrotum)</li>
           <li><b>Sperm duct:</b> carries sperm from testes</li>
-          <li><b>Glands (prostate):</b> add fluid containing nutrients → <b>semen</b></li>
-          <li><b>Urethra:</b> tube carrying semen (or urine) out</li>
+          <li><b>Glands (prostate):</b> add nutrient fluid → <b>semen</b></li>
+          <li><b>Urethra:</b> carries semen (or urine) out</li>
         </ul>
       </div>
       <div class="dcard" style="--dc:#db2777" data-s="1">
         <h3>Female system</h3>
         <ul>
           <li><b>Ovaries:</b> release <b>eggs (ova)</b>, oestrogen &amp; progesterone</li>
-          <li><b>Oviduct:</b> tube where <b>fertilisation</b> occurs (cilia sweep egg)</li>
-          <li><b>Uterus:</b> muscular organ where embryo <b>implants</b> &amp; grows</li>
+          <li><b>Oviduct:</b> site of <b>fertilisation</b> (cilia sweep egg)</li>
+          <li><b>Uterus:</b> muscular organ where embryo <b>implants</b></li>
           <li><b>Cervix &amp; vagina:</b> muscular ring &amp; birth canal</li>
         </ul>
       </div>
     </div>
   </section>
 
-  <!-- S3: FERTILISATION TO IMPLANTATION -->
+  <!-- S4: FERTILISATION TO IMPLANTATION -->
   <section class="ps" data-nomatch>
     <h2>Fertilisation &amp; <span class="em">implantation</span></h2>
     <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:26px">
@@ -103,13 +122,11 @@
         <div class="carr">→</div>
         <div class="cnode" style="--nc:#15803d"><b>Implantation</b><span>Embeds in uterus lining</span></div>
       </div>
-      <div class="pt-item" style="--pc:#0284c7" data-s="1">
-        <div class="pt-b">Human sperm (23 chromosomes) + egg (23 chromosomes) fuse → <b>diploid zygote (46 chromosomes)</b>, which divides by mitosis into an <b>embryo</b>.</div>
-      </div>
+      <div class="pt-item" style="--pc:#0284c7" data-s="1"><div class="pt-b">Human sperm (23 chromosomes) + egg (23 chromosomes) fuse → <b>diploid zygote (46 chromosomes)</b> → divides by mitosis into an <b>embryo</b>!</div></div>
     </div>
   </section>
 
-  <!-- S4: PLACENTA & AMNIOTIC FLUID (DA ONLY) -->
+  <!-- S5: PLACENTA & AMNIOTIC FLUID (DA) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <h2>The <span class="em">placenta</span> &amp; amniotic fluid</h2>
@@ -118,20 +135,48 @@
         <img src="img/b3a2-placenta.webp" alt="Cross section of human uterus showing foetus cushioned in amniotic fluid connected by umbilical cord to the placenta" style="max-height:530px;width:auto;max-width:100%;object-fit:contain;mix-blend-mode:multiply">
       </div>
       <div class="pt-stack" style="flex:1.12;gap:18px">
-        <div class="pt-item" style="--pc:#dc2626">
-          <div class="pt-b"><b style="color:var(--pc)">Placenta (nutrition):</b> folded villi give a <b>large surface area</b> for <b>diffusion</b> — passes <b>O<sub>2</sub>, glucose &amp; amino acids</b> TO foetus; removes <b>CO<sub>2</sub> &amp; urea</b>!</div>
-        </div>
-        <div class="pt-item" style="--pc:#7c3aed" data-s="1">
-          <div class="pt-b"><b style="color:var(--pc)">Blood NEVER mixes:</b> protects foetus from mother's higher blood pressure &amp; different blood group.</div>
-        </div>
-        <div class="pt-item" style="--pc:#0284c7" data-s="2">
-          <div class="pt-b"><b style="color:var(--pc)">Amniotic fluid</b> (in amnion sac): <b>cushions &amp; protects</b> the embryo from knocks and keeps temperature constant!</div>
-        </div>
+        <div class="pt-item" style="--pc:#dc2626"><div class="pt-b"><b style="color:var(--pc)">Placenta:</b> folded villi give a <b>large surface area</b> &amp; thin walls for rapid <b>diffusion</b>!</div></div>
+        <div class="pt-item" style="--pc:#7c3aed" data-s="1"><div class="pt-b"><b style="color:var(--pc)">Blood NEVER mixes:</b> protects the foetus from mother’s higher blood pressure &amp; different blood group.</div></div>
+        <div class="pt-item" style="--pc:#0284c7" data-s="2"><div class="pt-b"><b style="color:var(--pc)">Amniotic fluid</b> (inside amnion): <b>cushions &amp; protects</b> the embryo from physical knocks!</div></div>
       </div>
     </div>
   </section>
 
-  <!-- S5: PUBERTY & SECONDARY SEXUAL CHARACTERISTICS -->
+  <!-- S6: EXCHANGE ACROSS THE PLACENTA (SVG, DA) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2>Diffusion across the <span class="em">placenta</span></h2>
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:20px">
+      <svg viewBox="0 0 1440 275" style="width:100%;height:auto;display:block" role="img" aria-label="Mother's blood on left separated by thin placental membrane from foetal blood on right: oxygen, glucose and amino acids diffuse to foetus; carbon dioxide and urea diffuse to mother" font-family="Barlow,Arial,sans-serif">
+        <defs>
+          <marker id="plR" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker>
+          <marker id="plL" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker>
+        </defs>
+        <rect x="30" y="25" width="350" height="225" rx="20" fill="#fee2e2" stroke="#dc2626" stroke-width="5"/>
+        <text x="205" y="122" text-anchor="middle" font-size="34" font-weight="900" fill="#b91c1c">MOTHER’S</text>
+        <text x="205" y="166" text-anchor="middle" font-size="34" font-weight="900" fill="#b91c1c">BLOOD</text>
+
+        <rect x="1060" y="25" width="350" height="225" rx="20" fill="#eff6ff" stroke="#0284c7" stroke-width="5"/>
+        <text x="1235" y="122" text-anchor="middle" font-size="34" font-weight="900" fill="#0369a1">FOETAL</text>
+        <text x="1235" y="166" text-anchor="middle" font-size="34" font-weight="900" fill="#0369a1">BLOOD</text>
+
+        <!-- Thin barrier line -->
+        <line x1="720" y1="96" x2="720" y2="182" stroke="#7c3aed" stroke-width="7" stroke-dasharray="10 7"/>
+        <rect x="520" y="116" width="400" height="44" rx="12" fill="#faf5ff" stroke="#7c3aed" stroke-width="3"/>
+        <text x="720" y="140" text-anchor="middle" dominant-baseline="central" font-size="22" font-weight="900" fill="#7c3aed">Thin membrane · NO blood mixing!</text>
+
+        <!-- Useful arrow right -->
+        <line x1="415" y1="84" x2="1015" y2="84" stroke="#15803d" stroke-width="9" marker-end="url(#plR)"/>
+        <text x="720" y="62" text-anchor="middle" font-size="29" font-weight="900" fill="#15803d">O₂ · Glucose · Amino acids →</text>
+
+        <!-- Waste arrow left -->
+        <line x1="1025" y1="194" x2="425" y2="194" stroke="#dc2626" stroke-width="9" marker-end="url(#plL)"/>
+        <text x="720" y="238" text-anchor="middle" font-size="29" font-weight="900" fill="#dc2626">← CO₂ · Urea (waste removed)</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- S7: PUBERTY & SECONDARY SEXUAL CHARACTERISTICS -->
   <section class="ps" data-nomatch>
     <h2>Puberty &amp; <span class="em">sex hormones</span></h2>
     <div class="dual2">
@@ -156,118 +201,115 @@
     </div>
   </section>
 
-  <!-- S6: MENSTRUAL CYCLE — OESTROGEN & PROGESTERONE (DA ONLY) -->
+  <!-- S8: MENSTRUAL CYCLE — OESTROGEN & PROGESTERONE ONLY (DA) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <h2>The <span class="em">menstrual cycle</span> (28 days)</h2>
-    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px">
-      <svg viewBox="0 0 880 215" width="100%" height="205" aria-label="28-day menstrual cycle showing menstruation days 1-5, oestrogen rebuilding lining days 5-14, ovulation day 14, and progesterone maintaining lining days 14-28">
-          <!-- Phase bands -->
-          <rect x="60" y="20" width="140" height="145" fill="#fee2e2" rx="6"/>
-          <rect x="205" y="20" width="235" height="145" fill="#fce7f3" rx="6"/>
-          <rect x="445" y="20" width="380" height="145" fill="#f3e8ff" rx="6"/>
-          <!-- Ovulation line Day 14 -->
-          <line x1="442" y1="18" x2="442" y2="170" stroke="#dc2626" stroke-width="3.5" stroke-dasharray="8 6"/>
-          <!-- Uterus lining wave -->
-          <path d="M60,92 Q130,152 200,150 Q320,145 442,76 Q640,68 825,84 L825,165 L60,165 Z" fill="#f43f5e" opacity=".32"/>
-          <path d="M60,92 Q130,152 200,150 Q320,145 442,76 Q640,68 825,84" fill="none" stroke="#be123c" stroke-width="5"/>
-          <!-- Oestrogen peak curve -->
-          <path d="M60,152 Q290,145 408,42 Q455,108 620,115 Q750,122 825,152" fill="none" stroke="#db2777" stroke-width="4.5" stroke-dasharray="10 5"/>
-          <!-- Progesterone peak curve -->
-          <path d="M60,158 L442,155 Q580,38 725,52 Q790,72 825,158" fill="none" stroke="#7c3aed" stroke-width="4.5"/>
-          <!-- Labels -->
-          <g font-family="Barlow,Arial,sans-serif" font-size="22" font-weight="800" text-anchor="middle">
-            <text x="130" y="46" fill="#b91c1c">Days 1–5</text>
-            <text x="130" y="70" fill="#b91c1c">Menstruation</text>
-            <text x="315" y="46" fill="#be185d">Oestrogen rises</text>
-            <text x="442" y="198" fill="#dc2626">Day 14: OVULATION</text>
-            <text x="640" y="44" fill="#6d28d9">Progesterone peaks</text>
-            <text x="60" y="198" fill="#555">Day 1</text>
-            <text x="820" y="198" fill="#555">Day 28</text>
-          </g>
-        </svg>
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px">
+      <svg viewBox="0 0 880 215" width="100%" height="205" role="img" aria-label="28-day menstrual cycle showing menstruation days 1-5, oestrogen rebuilding lining days 5-14, ovulation day 14, and progesterone maintaining lining days 14-28" font-family="Barlow,Arial,sans-serif">
+        <rect x="60" y="20" width="140" height="145" fill="#fee2e2" rx="6"/>
+        <rect x="205" y="20" width="235" height="145" fill="#fce7f3" rx="6"/>
+        <rect x="445" y="20" width="380" height="145" fill="#f3e8ff" rx="6"/>
+        <line x1="442" y1="18" x2="442" y2="170" stroke="#dc2626" stroke-width="3.5" stroke-dasharray="8 6"/>
+        <path d="M60,92 Q130,152 200,150 Q320,145 442,76 Q640,68 825,84 L825,165 L60,165 Z" fill="#f43f5e" opacity=".32"/>
+        <path d="M60,92 Q130,152 200,150 Q320,145 442,76 Q640,68 825,84" fill="none" stroke="#be123c" stroke-width="5"/>
+        <path d="M60,152 Q290,145 408,42 Q455,108 620,115 Q750,122 825,152" fill="none" stroke="#db2777" stroke-width="4.5" stroke-dasharray="10 5"/>
+        <path d="M60,158 L442,155 Q580,38 725,52 Q790,72 825,158" fill="none" stroke="#7c3aed" stroke-width="4.5"/>
+        <g font-size="22" font-weight="800" text-anchor="middle">
+          <text x="130" y="46" fill="#b91c1c">Days 1–5</text>
+          <text x="130" y="70" fill="#b91c1c">Menstruation</text>
+          <text x="315" y="46" fill="#be185d">Oestrogen rises</text>
+          <text x="442" y="198" fill="#dc2626">Day 14: OVULATION</text>
+          <text x="640" y="44" fill="#6d28d9">Progesterone peaks</text>
+          <text x="60" y="198" fill="#555">Day 1</text>
+          <text x="820" y="198" fill="#555">Day 28</text>
+        </g>
+      </svg>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
-        <div class="pt-item" style="--pc:#db2777">
-          <div class="pt-b"><b style="color:#db2777">Oestrogen (ovaries):</b> <b>repairs &amp; thickens</b> the uterus lining after menstruation.</div>
-        </div>
-        <div class="pt-item" style="--pc:#7c3aed" data-s="1">
-          <div class="pt-b"><b style="color:#7c3aed">Progesterone (ovaries):</b> <b>maintains</b> the thick lining ready for implantation.</div>
-        </div>
+        <div class="pt-item" style="--pc:#db2777"><div class="pt-b"><b style="color:#db2777">Oestrogen (ovaries):</b> <b>repairs &amp; thickens</b> the uterus lining after menstruation.</div></div>
+        <div class="pt-item" style="--pc:#7c3aed" data-s="1"><div class="pt-b"><b style="color:#7c3aed">Progesterone (ovaries):</b> <b>maintains</b> the thick lining ready for implantation.</div></div>
       </div>
     </div>
   </section>
 
-  <!-- S7: BEYOND IGCSE — FSH & LH -->
-  <section class="ps" data-nomatch>
-    <i class="stag beyond"></i>
-    <h2>Pituitary control: <span class="em">FSH &amp; LH</span></h2>
-    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:22px">
-      <div class="dual2" style="flex:0">
-        <div class="dcard" style="--dc:#db2777">
-          <h3>FSH (Pituitary gland)</h3>
-          <ul>
-            <li>Causes an <b>egg (follicle) to mature</b> inside the ovary</li>
-            <li>Stimulates the ovaries to secrete <b>oestrogen</b></li>
-          </ul>
-        </div>
-        <div class="dcard" style="--dc:#7c3aed" data-s="1">
-          <h3>LH (Pituitary gland)</h3>
-          <ul>
-            <li>Triggered by high oestrogen around <b>day 14</b></li>
-            <li>Causes <b>ovulation</b> — release of the mature egg</li>
-          </ul>
-        </div>
-      </div>
-      <div class="rule-strip" data-s="2">Progesterone inhibits both FSH &amp; LH so no further eggs mature during the second half of the cycle!</div>
-    </div>
-  </section>
-
-  <!-- S8: HINGE CHECK — PLACENTA -->
+  <!-- S9: INTERACTIVE 28-DAY CYCLE EXPLORER (DA) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
-    <i class="sico qc"></i>
+    <h2>Try it: <span class="em">the 28-day cycle</span></h2>
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:22px">
+      <div class="mc-row nonav" id="mcBtns">
+        <button type="button" class="mc-b on" data-k="d1">Days 1–5</button>
+        <button type="button" class="mc-b" data-k="d6">Days 6–13</button>
+        <button type="button" class="mc-b" data-k="d14">Day 14</button>
+        <button type="button" class="mc-b" data-k="d15">Days 15–28</button>
+      </div>
+      <div class="mc-panel" id="mcPanel">
+        <div id="mcHead" style="font:900 40px/1.1 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;color:#dc2626">MENSTRUATION — LINING SHED</div>
+        <div id="mcMsg" style="font:700 31px/1.3 'Barlow',sans-serif;color:#334155;margin-top:14px">Progesterone levels have dropped → the uterus lining breaks down and leaves through the vagina.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S10: TRUE OR FALSE -->
+  <section class="ps" data-nomatch>
+    <h2>True or false: <span class="em">human reproduction</span></h2>
+    <div class="tfmid">
+      <div data-comp="tf">
+        <div class="tfi" data-a="f" data-why="Fertilisation occurs in the OVIDUCT (Fallopian tube); implantation happens in the uterus lining!">Fertilisation normally takes place inside the ovary.</div>
+        <div class="tfi" data-a="f" data-why="Maternal and foetal blood NEVER mix — substances exchange strictly by diffusion across thin placental membranes!">The mother’s blood flows directly through the umbilical cord into the baby’s body.</div>
+        <div class="tfi" data-a="t" data-why="Amniotic fluid inside the amnion cushions and protects the developing embryo from physical knocks.">Amniotic fluid cushions and protects the developing embryo against knocks and shocks.</div>
+        <div class="tfi" data-a="t" data-why="Oestrogen repairs and builds up the uterus lining; progesterone maintains it for implantation.">Oestrogen repairs the uterus lining, while progesterone maintains its thickness.</div>
+        <div class="tfi" data-a="t" data-why="Testosterone (testes) controls male puberty; oestrogen (ovaries) controls female puberty.">Testosterone and oestrogen control the development of secondary sexual characteristics during puberty.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S11: HINGE CHECK -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i><i class="sico qc"></i>
     <h2>Check: <span class="em">the placenta</span></h2>
-    <div class="mid" style="font-size:32px;margin-bottom:4px">How do nutrients reach a developing foetus via the placenta?</div>
-    <div class="opts" style="grid-template-columns:1fr;gap:8px;font-size:30px">
-      <div class="opt"><b>A</b> Mother's blood flows directly through the umbilical cord</div>
-      <div class="opt correct"><b>B</b> <span>O<sub>2</sub> &amp; glucose diffuse across — maternal and foetal blood never mix</span></div>
-      <div class="opt"><b>C</b> Amniotic fluid pumps glucose into the placenta by contraction</div>
-      <div class="opt"><b>D</b> Carbon dioxide and urea diffuse from mother into foetus</div>
+    <div class="mid" style="font-size:32px;margin-bottom:6px">How do nutrients reach a developing foetus via the placenta?</div>
+    <div class="opts hinge" style="grid-template-columns:1fr;gap:10px;font-size:30px">
+      <div class="opt"><b>A</b> <span>Mother’s blood flows directly through the umbilical cord</span></div>
+      <div class="opt correct" data-s="1"><b>B</b> <span>O<sub>2</sub> &amp; glucose diffuse across — maternal and foetal blood never mix</span></div>
+      <div class="opt"><b>C</b> <span>Amniotic fluid pumps glucose into the placenta by contraction</span></div>
+      <div class="opt"><b>D</b> <span>Carbon dioxide and urea diffuse from mother into foetus</span></div>
     </div>
     <div class="rule-strip" data-s="1">✓ To foetus: <b>O<sub>2</sub>, glucose, amino acids</b> · Out: <b>CO<sub>2</sub>, urea</b> — by <b>diffusion</b>, zero mixing!</div>
   </section>
 
-  <!-- S9: EXAM QUESTION -->
+  <!-- S12–S15: EXAM PRACTICE -->
   <section class="ps" data-nomatch>
-    <i class="stag da"></i>
-    <h2>Exam Q: <span class="em">human reproduction</span></h2>
-    <div class="pt-stack" style="flex:1;justify-content:center;gap:22px">
-      <div class="pt-item" style="--pc:#db2777">
-        <div class="pt-b"><b>(a)</b> Name the exact site in the female reproductive system where (i) <b>fertilisation</b> occurs and (ii) <b>implantation</b> occurs. <b>[2 marks]</b></div>
-      </div>
-      <div class="pt-item" style="--pc:#dc2626">
-        <div class="pt-b"><b>(b)</b> Name <b>two</b> useful substances that diffuse from mother to foetus across the placenta, and <b>one</b> waste product removed from the foetus. <b>[3 marks]</b></div>
-      </div>
-      <div class="pt-item" style="--pc:#0284c7">
-        <div class="pt-b"><b>(c)</b> State the role of <b>amniotic fluid</b> and the role of <b>progesterone</b> during pregnancy. <b>[2 marks]</b></div>
-      </div>
+    <h2>Exam Q1: <span class="em">systems &amp; puberty</span></h2>
+    <div class="pt-stack" style="flex:1;justify-content:center;gap:24px">
+      <div class="pt-item" style="--pc:#db2777"><div class="pt-b"><b>(a)</b> Name the exact site in the female reproductive system where (i) <b>fertilisation</b> occurs and (ii) <b>implantation</b> occurs. <b>[2 marks]</b></div></div>
+      <div class="pt-item" style="--pc:#0284c7"><div class="pt-b"><b>(b)</b> Name the hormone responsible for male secondary sexual characteristics, state where it is made, and give ONE effect. <b>[3 marks]</b></div></div>
     </div>
   </section>
 
-  <!-- S10: MARK SCHEME -->
+  <section class="ps" data-nomatch>
+    <h2>Mark scheme: <span class="em">systems &amp; puberty</span></h2>
+    <div class="pt-stack" style="flex:1;justify-content:center;gap:22px">
+      <div class="pt-item" style="--pc:#db2777"><div class="pt-b"><b>(a)</b> (i) <b>Oviduct</b> / Fallopian tube (1) · (ii) <b>Uterus</b> lining (1).</div></div>
+      <div class="pt-item" style="--pc:#0284c7" data-s="1"><div class="pt-b"><b>(b)</b> <b>Testosterone</b> (1) · made in the <b>testes</b> (1) · any 1: voice deepens / facial or pubic hair / broader shoulders / sperm production (1).</div></div>
+    </div>
+  </section>
+
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
-    <h2>Mark scheme: <span class="em">humans</span></h2>
+    <h2>Exam Q2: <span class="em">placenta &amp; hormones</span></h2>
+    <div class="pt-stack" style="flex:1;justify-content:center;gap:24px">
+      <div class="pt-item" style="--pc:#dc2626"><div class="pt-b"><b>(a)</b> Name <b>two</b> useful substances that diffuse from mother to foetus across the placenta, and <b>one</b> waste product removed from the foetus. <b>[3 marks]</b></div></div>
+      <div class="pt-item" style="--pc:#7c3aed"><div class="pt-b"><b>(b)</b> State the role of <b>amniotic fluid</b> and the role of <b>progesterone</b> during the menstrual cycle / pregnancy. <b>[2 marks]</b></div></div>
+    </div>
+  </section>
+
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2>Mark scheme: <span class="em">placenta</span></h2>
     <div class="pt-stack" style="flex:1;justify-content:center;gap:22px">
-      <div class="pt-item" style="--pc:#db2777">
-        <div class="pt-b"><b>(a)</b> (i) <b>Oviduct</b> / Fallopian tube (1) · (ii) <b>Uterus</b> lining (1).</div>
-      </div>
-      <div class="pt-item" style="--pc:#dc2626" data-s="1">
-        <div class="pt-b"><b>(b)</b> To foetus (any 2): <b>oxygen, glucose, amino acids, antibodies</b> (2) · Waste removed (any 1): <b>carbon dioxide</b> or <b>urea</b> (1).</div>
-      </div>
-      <div class="pt-item" style="--pc:#0284c7" data-s="2">
-        <div class="pt-b"><b>(c)</b> Amniotic fluid: <b>cushions / protects embryo from knocks</b> (1) · Progesterone: <b>maintains thick uterus lining</b> (1).</div>
-      </div>
+      <div class="pt-item" style="--pc:#dc2626"><div class="pt-b"><b>(a)</b> To foetus (any 2): <b>oxygen, glucose, amino acids</b> (2) · Waste removed (any 1): <b>carbon dioxide</b> or <b>urea</b> (1).</div></div>
+      <div class="pt-item" style="--pc:#7c3aed" data-s="1"><div class="pt-b"><b>(b)</b> Amniotic fluid: <b>cushions / protects embryo from knocks</b> (1) · Progesterone: <b>maintains thick uterus lining</b> (1).</div></div>
     </div>
   </section>
 </div>
@@ -277,5 +319,26 @@
 <script src="/lessons/assets/bio.js"></script>
 <script src="/lessons/assets/exam-bank.js"></script>
 <script src="/lessons/assets/lesson.js"></script>
+<script>
+(function(){
+  const S = {
+    d1:  { h:'MENSTRUATION — LINING SHED', c:'#dc2626', m:'Progesterone levels have dropped → the uterus lining breaks down and leaves through the vagina.' },
+    d6:  { h:'OESTROGEN RISES — REPAIRS LINING', c:'#db2777', m:'Ovaries secrete <b>oestrogen</b>, which <b>repairs and thickens</b> the blood-rich uterus lining.' },
+    d14: { h:'DAY 14 — OVULATION!', c:'#ea580c', m:'A mature <b>egg (ovum)</b> is released from an ovary into the oviduct, ready for possible fertilisation!' },
+    d15: { h:'PROGESTERONE PEAKS — MAINTAINS LINING', c:'#7c3aed', m:'<b>Progesterone</b> stays high to <b>maintain the thick uterus lining</b> in case a fertilised embryo implants!' }
+  };
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('#mcBtns .mc-b');
+    if (!b) return;
+    e.stopPropagation();
+    const sec = b.closest('.ps');
+    sec.querySelectorAll('.mc-b').forEach(x => x.classList.toggle('on', x === b));
+    const it = S[b.dataset.k];
+    const hd = sec.querySelector('#mcHead'), pan = sec.querySelector('#mcPanel');
+    hd.textContent = it.h; hd.style.color = it.c; pan.style.borderColor = it.c;
+    sec.querySelector('#mcMsg').innerHTML = it.m;
+  });
+})();
+</script>
 </body>
 </html>
