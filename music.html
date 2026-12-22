@@ -1137,6 +1137,77 @@ body.theory-mode .theory-view{display:flex}
 body.theory-mode .gallery-view,
 body.theory-mode .workspace{display:none!important}
 
+/* ---- Side-by-Side Song Review (Diff) ---- */
+.review-entry-btn{border-color:rgba(250,204,21,.45)!important;color:#fde047!important;background:rgba(250,204,21,.1)!important;font-weight:700}
+.review-entry-btn:hover{background:rgba(250,204,21,.2)!important;border-color:#facc15!important}
+body.light-mode .review-entry-btn{border-color:#f59e0b!important;color:#92400e!important;background:#fef3c7!important}
+body.light-mode .review-entry-btn:hover{background:#fde68a!important}
+.review-view{display:none;flex-direction:column;height:100vh;width:100vw;overflow:hidden;background:var(--bg);color:var(--ink)}
+body.review-mode .review-view{display:flex}
+body.review-mode .gallery-view,
+body.review-mode .workspace,
+body.review-mode .theory-view,
+body.review-mode .score-view{display:none!important}
+.rev-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 14px;background:var(--sidebar);border-bottom:1px solid var(--border);flex:none}
+.rev-title{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:22px;letter-spacing:.3px;display:flex;align-items:center;gap:8px}
+.rev-title-sub{font-family:'Barlow',sans-serif;font-size:13px;font-weight:600;color:var(--muted)}
+.rev-spacer{flex:1}
+.rev-list-scroll{flex:1;overflow-y:auto;padding:20px 24px 48px}
+.rev-list-wrap{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.rev-cta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 18px;border-radius:12px;background:var(--card);border:1px solid var(--border-strong)}
+.rev-cta b{color:#fde047}
+body.light-mode .rev-cta b{color:#b45309}
+.rev-card{display:grid;grid-template-columns:56px 1fr auto;gap:10px 14px;align-items:center;padding:12px 14px;border-radius:12px;background:var(--card);border:1px solid var(--border);border-left:5px solid #f59e0b;transition:border-color .15s,background .15s}
+.rev-card.st-approved{border-left-color:#22c55e}
+.rev-card.st-rejected{border-left-color:#ef4444}
+.rev-card:hover{background:var(--card-2);border-color:var(--border-strong)}
+.rev-art{width:56px;height:56px;border-radius:8px;object-fit:cover;background:var(--card-2)}
+.rev-info h3{font-size:17px;font-weight:800;line-height:1.2}
+.rev-info .rev-artist{font-size:12.5px;color:var(--muted);font-weight:600;margin-top:1px}
+.rev-info .rev-sum{font-size:13px;color:var(--ink-lyric);margin-top:4px;line-height:1.35}
+.rev-pills{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.rpill{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid var(--border-strong);background:var(--card-2);color:var(--ink-lyric)}
+.rpill.st-approved{background:rgba(34,197,94,.16);color:#86efac;border-color:rgba(34,197,94,.4)}
+.rpill.st-rejected{background:rgba(239,68,68,.16);color:#fca5a5;border-color:rgba(239,68,68,.4)}
+.rpill.st-pending{background:rgba(245,158,11,.15);color:#fcd34d;border-color:rgba(245,158,11,.38)}
+body.light-mode .rpill.st-approved{background:#dcfce7;color:#166534;border-color:#86efac}
+body.light-mode .rpill.st-rejected{background:#fee2e2;color:#991b1b;border-color:#fca5a5}
+body.light-mode .rpill.st-pending{background:#fef3c7;color:#92400e;border-color:#fcd34d}
+.rev-acts{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.rev-strip{display:flex;gap:6px;padding:6px 14px;background:var(--bg);border-bottom:1px solid var(--border);overflow-x:auto;flex:none}
+.rev-chip{flex:none;display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--ink-lyric);font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap}
+.rev-chip:hover{border-color:var(--border-strong);color:var(--ink)}
+.rev-chip.on{background:#facc15;color:#111;border-color:#facc15;font-weight:800}
+.rev-chip .rdot{width:8px;height:8px;border-radius:50%;flex:none;background:#f59e0b}
+.rev-chip.st-approved .rdot{background:#22c55e}
+.rev-chip.st-rejected .rdot{background:#ef4444}
+.rev-chip.on .rdot{outline:1.5px solid #111}
+.rev-note-strip{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:7px 14px;background:var(--card);border-bottom:1px solid var(--border);flex:none;font-size:13px}
+.rev-note-strip input{flex:1;min-width:200px;background:var(--bg);color:var(--ink);border:1px solid var(--border-strong);border-radius:8px;padding:5px 10px;font-family:inherit;font-size:13px}
+.rev-split{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px;background:var(--bg)}
+@media(max-width:960px){.rev-split{grid-template-columns:1fr;grid-template-rows:1fr 1fr}}
+.rev-pane{display:flex;flex-direction:column;min-height:0;min-width:0;background:var(--card);border:1.5px solid var(--border-strong);border-radius:10px;overflow:hidden}
+.rev-pane.after{border-color:rgba(34,197,94,.45)}
+.rev-phead{display:flex;align-items:center;gap:8px;padding:7px 12px;background:var(--card-2);border-bottom:1px solid var(--border);font-size:12.5px;font-weight:700;flex:none}
+.rev-badge{font-family:'Barlow Condensed',sans-serif;font-weight:800;letter-spacing:.8px;text-transform:uppercase;font-size:12px;padding:2px 8px;border-radius:4px}
+.rev-badge.before{background:#3f3f46;color:#f4f4f5}
+.rev-badge.after{background:#15803d;color:#ffffff}
+.rev-pbody{flex:1;min-height:0;overflow:auto;padding:12px 14px 28px}
+.rev-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,36%);gap:12px;align-items:start}
+.rev-inner.no-side{grid-template-columns:minmax(0,1fr)}
+.rev-sheet-mono{font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.42;white-space:pre;overflow-x:auto}
+.rev-side-col{display:flex;flex-direction:column;gap:10px;min-width:0}
+.rev-side-col .side-card{padding:10px}
+.rev-side-col .vchip-svg{padding:5px 4px}
+.rev-side-col .vchip-svg svg{width:76px;max-width:100%}
+.rev-side-col .voicing-grid.diag-mode{grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:5px}
+.rev-side-col .side-lyrics-mono{font-size:12.5px}
+.rev-side-col .side-riff-mono{font-size:11.5px}
+.btn-approve.is-on{background:#16a34a!important;border-color:#16a34a!important;color:#fff!important}
+.btn-reject.is-on{background:#dc2626!important;border-color:#dc2626!important;color:#fff!important}
+.rev-kbd{padding:5px 14px;background:var(--sidebar);border-top:1px solid var(--border);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;flex:none}
+.rev-kbd kbd{background:var(--card-2);border:1px solid var(--border-strong);border-radius:4px;padding:1px 5px;color:var(--ink);font-family:inherit;font-weight:700}
+
 .theory-bar{
   flex:0 0 auto;
   display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
@@ -1430,6 +1501,7 @@ body.light-mode .btn.has-notes{border-color:rgba(217,119,6,.5);color:#b45309;bac
             <option value="most">Most practised</option>
           </select>
           <button id="btn-theory-gal" type="button" class="btn" style="min-height:32px;padding:4px 10px;font-size:12.5px" title="Chord theory & notation reference (T)">♪ Theory</button>
+          <button id="btn-review-open" type="button" class="btn review-entry-btn hidden" style="min-height:32px;padding:4px 10px;font-size:12.5px" title="Review proposed song fixes side by side">⇄ Review</button>
           <button id="btn-batch-notes" type="button" class="btn" style="min-height:32px;padding:4px 10px;font-size:12.5px" title="View & copy all your quick feedback notes">✎ Notes</button>
           <button type="button" class="btn theme-btn" data-theme-toggle title="Toggle Light / Dark theme">☀</button>
           <div class="menu-wrap">
@@ -1560,6 +1632,62 @@ body.light-mode .btn.has-notes{border-color:rgba(217,119,6,.5);color:#b45309;bac
         <textarea id="score-notes-ta" class="score-notes-ta" placeholder="Fingering, tricky bars, target tempo… (syncs automatically)"></textarea>
         <a id="score-pdf-raw" class="btn" href="#" target="_blank" rel="noopener" style="min-height:32px;font-size:12.5px;text-decoration:none">Open PDF in new tab ↗</a>
       </aside>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- SIDE-BY-SIDE SONG REVIEW (PROPOSED FIXES COMPARER)                  -->
+  <!-- =================================================================== -->
+  <section id="review-view" class="review-view" aria-label="Side-by-side song review">
+    <!-- Queue / List View -->
+    <div id="rev-list-view" style="display:flex;flex-direction:column;height:100%;min-height:0">
+      <div class="rev-bar">
+        <button id="btn-rev-back-gal" type="button" class="btn" style="min-height:32px;padding:4px 10px;font-size:12.5px">← Gallery</button>
+        <div class="rev-title">⇄ Proposed Song Fixes <span id="rev-counts" class="rev-title-sub"></span></div>
+        <span class="rev-spacer"></span>
+        <button id="btn-rev-compare-all" type="button" class="btn btn-primary" style="min-height:32px;padding:4px 12px;font-size:12.5px">⇄ Compare All</button>
+        <button id="btn-rev-copy-list" type="button" class="btn" style="min-height:32px;padding:4px 10px;font-size:12.5px" title="Copy all Approve / Reject decisions to paste back in chat">📋 Copy Decisions</button>
+        <button type="button" class="btn theme-btn" data-theme-toggle title="Toggle Light / Dark theme">☀</button>
+      </div>
+      <div class="rev-list-scroll">
+        <div id="rev-list-wrap" class="rev-list-wrap"></div>
+      </div>
+    </div>
+
+    <!-- Split-Screen Comparer View -->
+    <div id="rev-cmp-view" class="hidden" style="display:flex;flex-direction:column;height:100%;min-height:0">
+      <div class="rev-bar">
+        <button id="btn-rev-to-list" type="button" class="btn" style="min-height:32px;padding:4px 10px;font-size:12.5px">← Queue</button>
+        <button id="btn-rev-prev" type="button" class="btn" style="min-height:32px;padding:4px 9px;font-size:12.5px" title="Previous song (←)">◀</button>
+        <span id="rev-counter" style="font-weight:800;font-size:13px;min-width:56px;text-align:center">1 / 4</span>
+        <button id="btn-rev-next" type="button" class="btn" style="min-height:32px;padding:4px 9px;font-size:12.5px" title="Next song (→)">▶</button>
+        <div class="rev-title" style="font-size:19px;margin-left:4px"><span id="rev-cmp-title"></span> <span id="rev-cmp-artist" class="rev-title-sub"></span></div>
+        <span class="rev-spacer"></span>
+        <label style="display:inline-flex;align-items:center;gap:5px;font-size:12.5px;color:var(--muted);cursor:pointer;user-select:none"><input id="rev-sync-chk" type="checkbox" checked> Sync scroll</label>
+        <button id="btn-rev-approve" type="button" class="btn btn-approve" style="min-height:32px;padding:4px 12px;font-size:12.5px" title="Approve this fix (A)">✓ Approve</button>
+        <button id="btn-rev-reject" type="button" class="btn btn-reject" style="min-height:32px;padding:4px 12px;font-size:12.5px" title="Reject this fix (R)">✕ Reject</button>
+        <button id="btn-rev-copy-cmp" type="button" class="btn" style="min-height:32px;padding:4px 10px;font-size:12.5px">📋 Copy Decisions</button>
+        <button type="button" class="btn theme-btn" data-theme-toggle title="Toggle Light / Dark theme">☀</button>
+      </div>
+      <div id="rev-strip" class="rev-strip"></div>
+      <div class="rev-note-strip">
+        <span id="rev-cmp-summary" style="font-weight:600;color:var(--ink)"></span>
+        <input id="rev-cmp-note" type="text" placeholder="Optional note for this song (e.g. tweak colour, keep riff at top)…">
+      </div>
+      <div class="rev-split">
+        <div class="rev-pane before">
+          <div class="rev-phead"><span class="rev-badge before">Before · Current</span><span id="rev-before-meta" style="color:var(--muted);margin-left:auto"></span></div>
+          <div id="rev-before-body" class="rev-pbody"></div>
+        </div>
+        <div class="rev-pane after">
+          <div class="rev-phead"><span class="rev-badge after">After · Proposed</span><span id="rev-after-meta" style="color:var(--muted);margin-left:auto"></span></div>
+          <div id="rev-after-body" class="rev-pbody"></div>
+        </div>
+      </div>
+      <div class="rev-kbd">
+        <span><kbd>←</kbd> <kbd>→</kbd> Previous / Next &nbsp;·&nbsp; <kbd>A</kbd> Approve &nbsp;·&nbsp; <kbd>R</kbd> Reject &nbsp;·&nbsp; <kbd>Esc</kbd> Back</span>
+        <span>Decisions sync automatically across devices · Click <strong>Copy Decisions</strong> to apply approved fixes in chat</span>
+      </div>
     </div>
   </section>
 
@@ -7637,6 +7765,294 @@ const NotesBatch = (() => {
   return { updateBadge, closeModal, isOpen: () => modalBg.classList.contains("open") };
 })();
 
+const REVIEW_PROPOSALS = [{"id":"legrand-windmills-in-your-mind","tags":["Sidebar split","20 chord diagrams","Coloured"],"summary":"Moved all 20 inline fret shapes from the top of the sheet into a colour-matched Guitar Chords (20) diagram side box, and styled the bottom footnote cleanly.","proposed":{"lines":[[["Dsus2","v",1],["                          ","v"],["Dm","v",1],["                            ","v"],["Gm6/D","v",1]],[["     Round like a circle in a spiral, like a wheel within a wheel,","v"]],[["                     ","v"],["Gm6/E","v",1],["          ","v"],["Gdim","v",1],["          ","v"],["Dm","v",1]],[["Never ending or be - ginning, on an ever-spinning reel,","v"]],[["                       ","v"],["D7sus4","v",1],["         ","v"],["D7","v",1],["             ","v"],["Gm7","v",1]],[["Like a snowball down a mountain, or a carnival bal - loon,","v"]],[["                       ","v"],["C9sus","v",1],["            ","v"],["C7","v",1],["               ","v"],["Fmaj7","v",1]],[["Like a carousel that's turning, running rings around the moon,","v"]],[["                             ","c"],["Bbmaj7","c",1],["                            ","c"],["Em7b5","c",1]],[["Like a clock whose hands are sweeping past the minutes of it's face,","c"]],[["                         ","c"],["A7","c",1],["                         ","c"],["Abdim","c",1]],[["And the world is like an apple whirling silently in space,","c"]],[["                          ","c"],["A7sus4","c",1],["      ","c"],["A7","c",1],["                ","c"],["Dm","c",1]],[["Like the circles that you find in the windmills of your mind!","c"]],[],[["       ","v"],["Dsus2","v",1],["           ","v"],["Dm","v",1],["                         ","v"],["Gm6/D","v",1]],[["Like a tunnel that you follow to a tunnel of it's own,","v"]],[["                    ","v"],["Gm6/E","v",1],["             ","v"],["Gdim","v",1],["          ","v"],["Dm","v",1]],[["Down a hollow, to a cavern, where the sun has never shone,","v"]],[["                            ","v"],["D7sus4","v",1],["       ","v"],["D7","v",1],["             ","v"],["Gm7","v",1]],[["Like a door that keeps revolving in a half-forgotten dream,","v"]],[["                      ","v"],["C9sus","v",1],["          ","v"],["C7","v",1],["          ","v"],["Fmaj7","v",1]],[["Or the ripples from a pebble someone tosses in a stream,","v"]],[["                             ","c"],["Bbmaj7","c",1],["                            ","c"],["Em7b5","c",1]],[["Like a clock whose hands are sweeping past the minutes of it's face,","c"]],[["                         ","c"],["A7","c",1],["                         ","c"],["Abdim","c",1]],[["And the world is like an apple whirling silently in space,","c"]],[["                          ","c"],["A7sus4","c",1],["      ","c"],["A7","c",1],["                ","c"],["Dm","c",1]],[["Like the circles that you find in the windmills of your mind!","c"]],[],[["          ","v"],["Dsus2","v",1],["          ","v"],["Dm","v",1],["                                ","v"],["Gm7","v",1]],[["Keys that jingle in your pocket, words that jangle in your head,","v"]],[["                     ","v"],["C9sus","v",1],["           ","v"],["C7","v",1],["                 ","v"],["Fmaj7","v",1]],[["Why did summer go so quickly, was it something that you said?","v"]],[["                      ","b"],["F7","b",1],["                                       ","b"],["Bbmaj7","b",1]],[["Lovers walk along the shore, and leave their footprints in the sand,","b"]],[["                        ","b"],["E4","b",1],["                ","b"],["E7","b",1],["              ","b"],["Am","b",1]],[["Is the sound of distant drumming just the fingers of your hand?","b"]],[["                      ","b"],["D7sus4","b",1],["           ","b"],["D7","b",1],["            ","b"],["Gm7","b",1]],[["Pictures hanging in a hallway, and the fragment of a song,","b"]],[["                            ","b"],["C9sus","b",1],["         ","b"],["C7","b",1],["                ","b"],["Fmaj7","b",1]],[["Half-remembered names and faces, but to whom do they belong?","b"]],[["                          ","c"],["Bbmaj7","c",1],["                       ","c"],["Em7b5","c",1]],[["When you knew that it was over,  you were suddenly aware,","c"]],[["       ","c"],["Gm6/D","",1],["  "],["              A7sus4/A#*       A7","c",1],["          ","c"],["Dm","c",1]],[["That the autumn leaves were turning to the colour of her hair!","c"]],[],[["  ","v"],["Dsus2","v",1],["       ","v"],["Dm","v",1],["                       ","v"],["Gm6/D","v",1]],[["A circle in a spiral, a wheel within a wheel,","v"]],[],[["                     ","v"],["Gm6/E","v",1],["          ","v"],["A7","v",1],["            ","v"],["Abdim","v",1]],[["Never ending or be - ginning, on an ever-spinning reel,","v"]],[["                   ","a"],["Dm/A","a",1]],[["As the images un - wind,","a"]],[["                          ","a"],["A7sus4","a",1],["      ","a"],["A7","a",1]],[["Like the circles that you find in the windmills...","a"]],[["            ","a"],["Dm","a",1]],[["...of your mind!","a"]],[],[["*A7sus4/A# = A#7b5","note",0]]],"boxes":[{"kind":"voicings","title":"Guitar Chords (20)","items":[{"chord":"Dsus2","frets":"xx0230","col":"v"},{"chord":"Dm","frets":"xx0231","col":"v"},{"chord":"Gm6/D","frets":"xx0330","col":"v"},{"chord":"Gm6/E","frets":"xx2330","col":"v"},{"chord":"Gdim","frets":"xx2323","col":"v"},{"chord":"D7sus4","frets":"xx0213","col":"v"},{"chord":"D7","frets":"x00212","col":"v"},{"chord":"Gm7","frets":"353333","col":"v"},{"chord":"C9sus","frets":"x33333","col":"v"},{"chord":"C7","frets":"x35353","col":"v"},{"chord":"Fmaj7","frets":"133210","col":"v"},{"chord":"Bbmaj7","frets":"x13231","col":"c"},{"chord":"Em7b5","frets":"010030","col":"c"},{"chord":"A7","frets":"x02020","col":"c"},{"chord":"Abdim","frets":"42040x","col":"c"},{"chord":"A7sus4","frets":"x02030","col":"c"},{"chord":"F7","frets":"131211","col":"b"},{"chord":"E4","frets":"022200","col":"b"},{"chord":"E7","frets":"020100","col":"b"},{"chord":"Dm/A","frets":"x00231","col":"a","note":"or x10230 (my idea)"}]}]}},{"id":"joanna-newsom-peach-plum-pear","tags":["Coloured","11 lines fixed"],"summary":"Coloured the final two uncoloured stanzas (blue bridge + purple outro) and styled the '(Simpler down-up chords)' cues as neat playing notes.","proposed":{"lines":[[["We speak in the store","v"]],[["I'm a sensitive bore","v"]],[["You seem markedly more","v"]],[["And I'm oozing surprise","v"]],[["But it's late in the day","v"]],[["And you're well on your way","v"]],[["What was golden went gray","v"]],[["And I'm suddenly shy","v"]],[],[["And the gatherin' floozies","v"]],[["Afford to be choosy","v"]],[["And all sneezing darkly","v"]],[["In the dimming divide","v"]],[["Well I have read the right books","v"]],[["To interpret your looks","v"]],[["You were knocking me down","v"]],[["With the palm of your eye","v"]],[],[["Oh nanananananananana","b"]],[["(Simpler down-up chords)","note",0]],[],[["This was unlike the story","v"]],[["It was written to be","v"]],[["I was riding its back","v"]],[["When it used to ride me","v"]],[["And we were galloping manic","v"]],[["To the mouth of the source","v"]],[["We were swallowing panic","v"]],[["In the face of its force","v"]],[["And","c"],[" I ","c",1],["am blue             ","c"],["(immediately, into 3rd)"]],[["…","c"]],[["I am blue and unwell","c"]],[["…","c"]],[["Made me bolt like a horse","c"]],[["Oh nanananananananana","b"]],[],[["Now it's done","b",0],["  (Simpler down-up chords)","note",0]],[["Watch it go","b",0],["  (Simpler down-up chords)","note",0]],[["You've changed some-ohhhh ooh","b",0]],[["Water runs from the snow","b",0]],[],[["Am I so dear?","p",0]],[["Do I run rare?","p",0]],[["And you've changed some","p",0]],[["Peach, plum, pear...","p",0]],[["Peach, plum...","p",0]]]}},{"id":"donovan-colours","tags":["Headers tidied"],"summary":"Removed the 3 announcing headers ([Intro], [Verse Sequence], [Ending]) so colour-coded sections speak for themselves.","proposed":{"lines":[[["   D (E)","p",1]],[["d |----0---0-0---------0-0-----0-0-|----0-------0-0-----0-------0-0-|","p",0]],[["A |----0---0-0---------0-0-----0-0-|----0-------0-0-----0-------0-0-|","p",0]],[["F#|0---0---0-0-0h1-0---0-0-----0-0-|----0-------0-0-----0-------0-0-|","p",0]],[["D |----0-------------------0h2-----|0-------------------------------|","p",0]],[["A |----0---------------------------|--------0h2-----0-------0-------|","p",0]],[["D |----0---------------------------|--------------------------------|","p",0]],[],[["d |----0-0-0-0-----0-0-0-0-----0-0-|----0-------0-0-----0-0---0-0-0-|----0-0---0-0-0-|","p",0]],[["A |----0-0-0-0-----0-0-0-0-----0-0-|----0-------0-0-----0-0---0-0-0-|----0-0---0-0-0-|","p",0]],[["F#|----0-0-0-0-----0-0-0-0-----0-0-|----0-------0-0-----0-0---0-0-0-|----0-0---0-0-0-|","p",0]],[["D |--------0-------0---------------|0-----------0-------------------|0---------------|","p",0]],[["A |0h2---------0h2---------0h2-----|------------------------0-------|--------0-------|","p",0]],[["D |--------------------------------|--------2b3-----0---------------|----------------|","p",0]],[],[["   D (E)","v",1]],[["d |----0-0---0---0-----0-0---0-0-0-|----0-0---0---------0-0---0-0-0-|","v",0]],[["A |----0-0---0---0-----0-0---0-0-0-|----0-0---0---------0-0---0-0-0-|","v",0]],[["F#|----0-0---0-1---0---0-0---0-0-0-|----0-0---0---------0-0---0-0-0-|","v",0]],[["D |0---------------0---------------|0-------------------------------|","v",0]],[["A |--------0---------------0-------|--------0---2---0-------0-------|","v",0]],[["D |--------------------------------|--------------------------------|","v",0]],[["   Yellow is the colour of my true love’s hair                   in the","v",0]],[],[["   G (A)                            D (E)                              (x2)","v",1]],[["d |----5-----5-5-5-----5-----5-5-5-|--------0-0---0-----0-0---0-0-0-|","v",0]],[["A |----5-----5-5-5-----5-----5-5-5-|---(0)--0-0---0-----0-0---0-0-0-|","v",0]],[["F#|----5-----5-5-5-----5-----5-5-5-|----0---0-0-0h1-0---0-0---0-0-0-|","v",0]],[["D |----5-------5-------5-------5---|------------------------0-------|","v",0]],[["A |5-------5-------5-------5-------(0)------------------------------|","v",0]],[["D |--------------------------------|0-------------------------------|","v",0]],[["   1. Morning’ when we rise         In the","v",0]],[["   2. Morning’ when we rise         That’s the","v",0]],[],[["   A (B)                            G (A)","v",1]],[["d |----7-----7-7-7-----7-----7-7-7-|----5-----5-5-5-----5-----5-5-5-|","v",0]],[["A |----7-----7-7-7-----7-----7-7-7-|----5-----5-5-5-----5-----5-5-5-|","v",0]],[["F#|----7-----7-7-7-----7-----7-7-7-|----5-----5-5-5-----5-----5-5-5-|","v",0]],[["D |----7-------7-------7-------7---|----5-------5-------5-------5---|","v",0]],[["A |7-------7-------7-------7-------|5-------5-------5-------5-------|","v",0]],[["D |--------------------------------|--------------------------------|","v",0]],[["   Time                             That’s the time I love the","v",0]],[],[["   D (E)","v",1]],[["d |--------0-0-0-0-----0-0-0-0-0-0-|----0-0---0-0-0-----0-0-0-0-0-0-|","v",0]],[["A |---(0)--0-0-0-0-----0-0-0-0-0-0-|----0-0---0-0-0-----0-0-0-0-0-0-|","v",0]],[["F#|----0---0-0-0-0-0h1-1-1-1-1-1-1-|0---0-0---0-0-0-----0-0-0-0-0-0-|","v",0]],[["D |--------0---0-----------0---0---|--------0---------------0---0---|","v",0]],[["A |--------------------------------|----------------0-------0-------|","v",0]],[["D |0-------------------------------|--------------------------------|","v",0]],[["   Best.","v",0]],[],[["   D (E)","p",1]],[["d |----0-0-0-0-0-0-----0-0-----0-0-|--0-0-0----0------0^-------------|","p",0]],[["A |----0-0-0-0-0-0-----0-0-----0-0-|--0-0-0----0------0^-------------|","p",0]],[["F#|----0-0-0-0-0-0-----0-0-----0-0-|--0-0-0----0------0^-------------|","p",0]],[["D |--------0-----------------------|0--------0--------0^-------------|","p",0]],[["A |0h2-------------0h2-----0h2-----|------------------0^-------------|","p",0]],[["D |--------------------------------|--------------2b3-0^-------------|","p",0]]]}},{"id":"eric-clapton-layla","tags":["Sidebar split","Coloured"],"summary":"Moved the 6-line intro riff into a colour-coded Intro Riff side box (purple) so the main sheet is pure colour-coded chords & lyrics with 0 uncoloured lines.","proposed":{"lines":[[["C#m7","v",1],["                         ","v"],["G#7","v",1]],[["What'll you do when you get lonely","v"]],[["      ","v"],["Cm","v",1],["       ","v"],["D","v",1],["           ","v"],["E","v",1],["    ","v"],["E7","v",1]],[["And nobody's waiting by your side?","v"]],[["F#m","v",1],["         ","v"],["B7","v",1],["       ","v"],["E","v",1],["         ","v"],["A","v",1]],[["You've been running, hidin much too long.","v"]],[["F#m","v",1],["           ","v"],["B","v",1],["                 ","v"],["E","v",1]],[["You know it's just your foolish pride.","v"]],[],[["    ","c"],["Dm","c",1],[" ","c"],["Bb","c",1]],[["Layla,","c"]],[["C","c",1],["            ","c"],["Dm","c",1]],[["got me on my knees.","c"]],[["     ","c"],["Bb","c",1]],[["Layla,","c"]],[["C","c",1],["               ","c"],["Dm","c",1]],[["beggin, darling please.","c"]],[["      ","c"],["Bb","c",1]],[["Layla,","c"]],[["C","c",1],["                 ","c"],["Dm","c",1],["                  ","c"],["Bb","c",1],["  ","c"],["C","c",1],["  ","c"],["A7","c",1]],[["darling won't you ease my worried mind.","c"]],[],[["I tried to give you consolation","v",0]],[["When your old man had let you down.","v",0]],[["Like a fool, I fell in love with you,","v",0]],[["Turned my whole world upside down.","v",0]],[],[["[Chorus]","c",1]],[],[["Make the best of the situation","v",0]],[["Before I finally go insane.","v",0]],[["Please don't say we'll never find a way","v",0]],[["Tell me all my love's in vain.","v",0]],[],[["[Chorus]","c",1]],[],[["Solo:  ","i",0],["Dm  Bb  C  Dm","i",1]],[],[["[Chorus]","c",1]]],"boxes":[{"kind":"riff","title":"Intro Riff","lines":[[["E|-------------------------------5-5--|","p",0]],[["B|---------------3-3-3--5-5-5-5--6-6--|","p",0]],[["G|-----2-2-------3-3-3--5-5-5-5--7-7--|  Last time end on A7","p",0]],[["D|-----0-0-------3-3-3--5-5-5-5--7-7--|","p",0]],[["A|0h3-----3-1----1-1-1--3-3------5-5--|","p",0]],[["E|------------------------------------|","p",0]]]}]}}];
+
+const ReviewApp = (() => {
+  const LS_KEY = "bigbook_review_v1";
+  const FB_URL = "https://elevenstudents-76f31-default-rtdb.europe-west1.firebasedatabase.app/musicBook/reviewDecisions";
+  let decisions = {};
+  try { decisions = JSON.parse(localStorage.getItem(LS_KEY) || "{}") || {}; } catch (e) { decisions = {}; }
+  let activeIdx = 0;
+  let inCompare = false;
+  let syncingScroll = false;
+
+  const entryBtn = document.getElementById("btn-review-open");
+  const listView = document.getElementById("rev-list-view");
+  const cmpView = document.getElementById("rev-cmp-view");
+  const listWrap = document.getElementById("rev-list-wrap");
+  const countsEl = document.getElementById("rev-counts");
+  const stripEl = document.getElementById("rev-strip");
+  const beforeBody = document.getElementById("rev-before-body");
+  const afterBody = document.getElementById("rev-after-body");
+  const noteInput = document.getElementById("rev-cmp-note");
+  const syncChk = document.getElementById("rev-sync-chk");
+
+  function getDec(id) {
+    const d = decisions[id];
+    return (d && typeof d === "object") ? { status: d.status || "pending", note: d.note || "", updatedAt: d.updatedAt || 0 } : { status: "pending", note: "", updatedAt: 0 };
+  }
+  function saveLocal() {
+    try { localStorage.setItem(LS_KEY, JSON.stringify(decisions)); } catch (e) {}
+  }
+  function setDec(id, patch) {
+    const prev = getDec(id);
+    const next = { ...prev, ...patch, updatedAt: Date.now() };
+    decisions[id] = next;
+    saveLocal();
+    fetch(`${FB_URL}/${encodeURIComponent(id)}.json`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(next)
+    }).catch(() => {});
+    updateEntryBadge();
+  }
+  function pullDecisions() {
+    if (!REVIEW_PROPOSALS.length) return;
+    fetch(`${FB_URL}.json`).then(r => r.ok ? r.json() : null).then(data => {
+      if (!data || typeof data !== "object") return;
+      let changed = false;
+      for (const p of REVIEW_PROPOSALS) {
+        const rem = data[p.id];
+        if (rem && typeof rem === "object" && (rem.updatedAt || 0) > getDec(p.id).updatedAt) {
+          decisions[p.id] = rem;
+          changed = true;
+        }
+      }
+      if (changed) {
+        saveLocal();
+        updateEntryBadge();
+        if (document.body.classList.contains("review-mode")) {
+          if (inCompare) renderCompare();
+          else renderQueue();
+        }
+      }
+    }).catch(() => {});
+  }
+
+  function updateEntryBadge() {
+    if (!entryBtn) return;
+    if (!REVIEW_PROPOSALS.length) {
+      entryBtn.classList.add("hidden");
+      return;
+    }
+    entryBtn.classList.remove("hidden");
+    const pending = REVIEW_PROPOSALS.filter(p => getDec(p.id).status === "pending").length;
+    entryBtn.textContent = pending ? `⇄ Review (${pending})` : `⇄ Review ✓`;
+  }
+
+  function renderSongSnapshot(songObj) {
+    const viewLines = transformLinesForChordMode(songObj.lines || [], "all");
+    const mainHtml = `<div class="rev-sheet-mono">${renderLinesHtml(viewLines, null, 1, songObj.tabStyle === "clean")}</div>`;
+    const cards = renderSideCards(songObj);
+    if (!cards.length) {
+      return `<div class="rev-inner no-side">${mainHtml}</div>`;
+    }
+    return `<div class="rev-inner">${mainHtml}<div class="rev-side-col">${cards.join("")}</div></div>`;
+  }
+
+  function metaLine(songObj) {
+    const lCnt = (songObj.lines || []).length;
+    const bNames = (songObj.boxes || []).map(b => b.title || b.kind);
+    return `${lCnt} lines · ${bNames.length ? bNames.join(", ") : "No side box"}`;
+  }
+
+  function renderQueue() {
+    const appr = REVIEW_PROPOSALS.filter(p => getDec(p.id).status === "approved").length;
+    const rej = REVIEW_PROPOSALS.filter(p => getDec(p.id).status === "rejected").length;
+    const pend = REVIEW_PROPOSALS.length - appr - rej;
+    countsEl.textContent = `${REVIEW_PROPOSALS.length} proposed · ${appr} approved · ${rej} rejected · ${pend} pending`;
+
+    let html = `<div class="rev-cta">
+      <div><strong>${REVIEW_PROPOSALS.length} song fixes ready to review</strong> — compare current vs proposed side by side, then click <b>Copy Decisions</b> to paste back in chat.</div>
+    </div>`;
+
+    REVIEW_PROPOSALS.forEach((p, idx) => {
+      const cur = SONGS.find(s => s.id === p.id);
+      if (!cur) return;
+      const d = getDec(p.id);
+      const stLbl = d.status === "approved" ? "✓ Approved" : (d.status === "rejected" ? "✕ Rejected" : "Pending");
+      const artHtml = cur.art ? `<img class="rev-art" src="${esc(cur.art)}" alt="">` : `<div class="rev-art"></div>`;
+      const tagPills = (p.tags || []).map(t => `<span class="rpill">${esc(t)}</span>`).join("");
+      const noteHtml = d.note ? `<div class="rev-sum" style="color:#fde047">✎ ${esc(d.note)}</div>` : "";
+      html += `<div class="rev-card st-${d.status}">
+        ${artHtml}
+        <div class="rev-info">
+          <h3>${esc(cur.title)}</h3>
+          <div class="rev-artist">${esc(cur.artist || "My Songs")}</div>
+          <div class="rev-sum">${esc(p.summary)}</div>
+          ${noteHtml}
+          <div class="rev-pills"><span class="rpill st-${d.status}">${stLbl}</span>${tagPills}</div>
+        </div>
+        <div class="rev-acts">
+          <button type="button" class="btn btn-primary" data-rev-open="${idx}" style="min-height:32px;padding:4px 12px;font-size:12.5px">Compare →</button>
+          <button type="button" class="btn btn-approve ${d.status === "approved" ? "is-on" : ""}" data-rev-qdec="${p.id}:approved" style="min-height:32px;padding:4px 9px;font-size:12.5px" title="Approve">✓</button>
+          <button type="button" class="btn btn-reject ${d.status === "rejected" ? "is-on" : ""}" data-rev-qdec="${p.id}:rejected" style="min-height:32px;padding:4px 9px;font-size:12.5px" title="Reject">✕</button>
+        </div>
+      </div>`;
+    });
+
+    listWrap.innerHTML = html;
+    listWrap.querySelectorAll("[data-rev-open]").forEach(btn => {
+      btn.onclick = () => openCompare(parseInt(btn.dataset.revOpen, 10));
+    });
+    listWrap.querySelectorAll("[data-rev-qdec]").forEach(btn => {
+      btn.onclick = () => {
+        const [id, st] = btn.dataset.revQdec.split(":");
+        const curSt = getDec(id).status;
+        setDec(id, { status: curSt === st ? "pending" : st });
+        renderQueue();
+      };
+    });
+  }
+
+  function renderCompare() {
+    if (!REVIEW_PROPOSALS.length) return;
+    activeIdx = Math.max(0, Math.min(REVIEW_PROPOSALS.length - 1, activeIdx));
+    const p = REVIEW_PROPOSALS[activeIdx];
+    const cur = SONGS.find(s => s.id === p.id);
+    if (!cur) return;
+    const prop = { ...cur, ...p.proposed };
+    const d = getDec(p.id);
+
+    document.getElementById("rev-counter").textContent = `${activeIdx + 1} / ${REVIEW_PROPOSALS.length}`;
+    document.getElementById("rev-cmp-title").textContent = cur.title;
+    document.getElementById("rev-cmp-artist").textContent = cur.artist ? `— ${cur.artist}` : "";
+    document.getElementById("rev-cmp-summary").textContent = p.summary;
+    noteInput.value = d.note || "";
+    document.getElementById("btn-rev-approve").classList.toggle("is-on", d.status === "approved");
+    document.getElementById("btn-rev-reject").classList.toggle("is-on", d.status === "rejected");
+    document.getElementById("btn-rev-prev").disabled = activeIdx === 0;
+    document.getElementById("btn-rev-next").disabled = activeIdx === REVIEW_PROPOSALS.length - 1;
+
+    stripEl.innerHTML = REVIEW_PROPOSALS.map((item, idx) => {
+      const sObj = SONGS.find(x => x.id === item.id);
+      const st = getDec(item.id).status;
+      return `<button type="button" class="rev-chip st-${st}${idx === activeIdx ? " on" : ""}" data-rev-jump="${idx}"><span class="rdot"></span>${esc(sObj ? sObj.title : item.id)}</button>`;
+    }).join("");
+    stripEl.querySelectorAll("[data-rev-jump]").forEach(btn => {
+      btn.onclick = () => { activeIdx = parseInt(btn.dataset.revJump, 10); renderCompare(); };
+    });
+
+    document.getElementById("rev-before-meta").textContent = metaLine(cur);
+    document.getElementById("rev-after-meta").textContent = metaLine(prop);
+    beforeBody.innerHTML = renderSongSnapshot(cur);
+    afterBody.innerHTML = renderSongSnapshot(prop);
+    beforeBody.scrollTop = 0;
+    afterBody.scrollTop = 0;
+  }
+
+  function openQueue(skipHistory) {
+    if (!REVIEW_PROPOSALS.length) return;
+    inCompare = false;
+    document.body.classList.remove("gallery-mode", "theory-mode", "score-mode", "fs-mode");
+    document.body.classList.add("review-mode");
+    listView.classList.remove("hidden");
+    cmpView.classList.add("hidden");
+    renderQueue();
+    pullDecisions();
+    if (!skipHistory) history.pushState({ view: "review" }, "", "#review");
+  }
+
+  function openCompare(idx) {
+    activeIdx = idx || 0;
+    inCompare = true;
+    listView.classList.add("hidden");
+    cmpView.classList.remove("hidden");
+    renderCompare();
+  }
+
+  function closeReview() {
+    document.body.classList.remove("review-mode");
+    openGallery();
+  }
+
+  function copyDecisions(btnEl) {
+    const lines = ["Songbook Review Decisions:"];
+    for (const p of REVIEW_PROPOSALS) {
+      const sObj = SONGS.find(x => x.id === p.id);
+      const d = getDec(p.id);
+      const tag = d.status === "approved" ? "APPROVE" : (d.status === "rejected" ? "REJECT" : "PENDING");
+      const name = sObj ? `${sObj.artist ? sObj.artist + " — " : ""}${sObj.title}` : p.id;
+      lines.push(`- [${tag}] ${name}${d.note ? ` (note: ${d.note})` : ""}`);
+    }
+    const text = lines.join("\n");
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = btnEl.textContent;
+        btnEl.textContent = "✓ Copied!";
+        setTimeout(() => { btnEl.textContent = orig; }, 1600);
+      }).catch(() => prompt("Copy your review decisions:", text));
+    } else {
+      prompt("Copy your review decisions:", text);
+    }
+  }
+
+  if (entryBtn) entryBtn.onclick = () => openQueue(false);
+  document.getElementById("btn-rev-back-gal").onclick = closeReview;
+  document.getElementById("btn-rev-compare-all").onclick = () => openCompare(0);
+  document.getElementById("btn-rev-to-list").onclick = () => {
+    inCompare = false;
+    cmpView.classList.add("hidden");
+    listView.classList.remove("hidden");
+    renderQueue();
+  };
+  document.getElementById("btn-rev-prev").onclick = () => { if (activeIdx > 0) { activeIdx--; renderCompare(); } };
+  document.getElementById("btn-rev-next").onclick = () => { if (activeIdx < REVIEW_PROPOSALS.length - 1) { activeIdx++; renderCompare(); } };
+  document.getElementById("btn-rev-approve").onclick = () => {
+    const p = REVIEW_PROPOSALS[activeIdx]; if (!p) return;
+    const curSt = getDec(p.id).status;
+    setDec(p.id, { status: curSt === "approved" ? "pending" : "approved" });
+    renderCompare();
+  };
+  document.getElementById("btn-rev-reject").onclick = () => {
+    const p = REVIEW_PROPOSALS[activeIdx]; if (!p) return;
+    const curSt = getDec(p.id).status;
+    setDec(p.id, { status: curSt === "rejected" ? "pending" : "rejected" });
+    renderCompare();
+  };
+  document.getElementById("btn-rev-copy-list").onclick = (e) => copyDecisions(e.currentTarget);
+  document.getElementById("btn-rev-copy-cmp").onclick = (e) => copyDecisions(e.currentTarget);
+
+  let revNoteTimer = null;
+  noteInput.addEventListener("input", () => {
+    const p = REVIEW_PROPOSALS[activeIdx]; if (!p) return;
+    clearTimeout(revNoteTimer);
+    revNoteTimer = setTimeout(() => setDec(p.id, { note: noteInput.value.trim() }), 300);
+  });
+
+  const syncScrollPair = (src, dst) => {
+    if (!syncChk.checked || syncingScroll) return;
+    syncingScroll = true;
+    const maxSrc = src.scrollHeight - src.clientHeight;
+    const maxDst = dst.scrollHeight - dst.clientHeight;
+    if (maxSrc > 0 && maxDst > 0) dst.scrollTop = Math.round((src.scrollTop / maxSrc) * maxDst);
+    requestAnimationFrame(() => { syncingScroll = false; });
+  };
+  beforeBody.addEventListener("scroll", () => syncScrollPair(beforeBody, afterBody));
+  afterBody.addEventListener("scroll", () => syncScrollPair(afterBody, beforeBody));
+
+  document.addEventListener("keydown", (e) => {
+    if (!document.body.classList.contains("review-mode")) return;
+    if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    if (e.key === "Escape") {
+      if (inCompare) { inCompare = false; cmpView.classList.add("hidden"); listView.classList.remove("hidden"); renderQueue(); }
+      else closeReview();
+    } else if (inCompare && e.key === "ArrowLeft" && activeIdx > 0) {
+      e.preventDefault(); activeIdx--; renderCompare();
+    } else if (inCompare && e.key === "ArrowRight" && activeIdx < REVIEW_PROPOSALS.length - 1) {
+      e.preventDefault(); activeIdx++; renderCompare();
+    } else if (inCompare && e.key.toLowerCase() === "a") {
+      document.getElementById("btn-rev-approve").click();
+    } else if (inCompare && e.key.toLowerCase() === "r") {
+      document.getElementById("btn-rev-reject").click();
+    }
+  });
+
+  updateEntryBadge();
+  pullDecisions();
+  return { openQueue, openCompare, closeReview, updateEntryBadge, pullDecisions };
+})();
+
 const onRemoteChange = () => {
   NotesBatch.updateBadge();
   if (filters.sec === "scores") ScoresApp.renderWall();
@@ -7652,6 +8068,8 @@ window.addEventListener("focus", () => MusicStore.pullRemote(onRemoteChange));
 // Init: open #theory, #scores, #score-id, #song-id, or default to visual Album Wall landing page!
 if (hashId === "theory") {
   openTheory(true);
+} else if (hashId === "review" && REVIEW_PROPOSALS.length) {
+  ReviewApp.openQueue(true);
 } else if (hashId === "scores" && window.innerWidth > 800) {
   ScoresApp.showTab(true);
 } else if (hashId && hashId.startsWith("score-") && window.innerWidth > 800) {
