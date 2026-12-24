@@ -1,9 +1,9 @@
 {
   "topic": "chemistry/1e",
   "source": "Chemistry 1e - Chemical formulae, equations and calculations.pptx",
-  "total": 45,
-  "origTotal": 45,
-  "slideRange": "1-45",
+  "total": 47,
+  "origTotal": 47,
+  "slideRange": "1-47",
   "slides": [
     {
       "num": 1,
@@ -129,56 +129,56 @@
       "origNum": 18,
       "img": "/lessons/diff/pptx/chemistry-1e/slide-18.webp",
       "title": "Moles",
-      "text": "Moles A mole is a measure of the amount of a substance (unit mol) 1 mole of any substance contains 6.02 × 10 23 particles. 1 mole of atoms or molecules will have a mass in grams that is equal to the A r or M r of that particular substance. NH 3 has an M r of 17 So 1 mole of NH 3 will weigh 17g 18 Each beaker contains 1 mole of the name atom/molecule"
+      "text": "Moles A mole is a measure of the amount of a substance (unit mol) 1 mole of any substance contains 6.02 × 10 23 particles. 1 mole of atoms or molecules has a mass (grams) equal to its A r or M r NH 3 has an M r of 17 So 1 mole of NH 3 will weigh 17g 18 Each beaker contains 1 mole of the name atom/molecule"
     },
     {
       "num": 19,
       "origNum": 19,
       "img": "/lessons/diff/pptx/chemistry-1e/slide-19.webp",
-      "title": "19",
-      "text": "19"
+      "title": "Moles",
+      "text": "Moles 1 mole of atoms or molecules has a mass (grams) equal to its A r or M r NH 3 has an M r of 17 So 1 mole of NH 3 will weigh 17g 19 Each beaker contains 1 mole of the name atom/molecule"
     },
     {
       "num": 20,
       "origNum": 20,
       "img": "/lessons/diff/pptx/chemistry-1e/slide-20.webp",
       "title": "20",
-      "text": "20 Iron oxide (Fe 2 O 3 ), more commonly known as rust, has an M r of 160 . This means that 1 mole of iron oxide will weigh exactly 160g ."
+      "text": "20"
     },
     {
       "num": 21,
       "origNum": 21,
       "img": "/lessons/diff/pptx/chemistry-1e/slide-21.webp",
-      "title": "Moles and Mass",
-      "text": "Moles and Mass There is a mathematical relationship between mass, moles and A r /M r : 21 MASS MOLES A r /M r n = number of moles m = mass (grams) M = A r or M r"
+      "title": "21",
+      "text": "21 Iron oxide (Fe 2 O 3 ), more commonly known as rust, has an M r of 160 . This means that 1 mole of iron oxide will weigh exactly 160g ."
     },
     {
       "num": 22,
       "origNum": 22,
       "img": "/lessons/diff/pptx/chemistry-1e/slide-22.webp",
-      "title": "22",
-      "text": "22 How many moles are present in 5000g of silver (Ag)? Silver has an A r of 108. Moles = mass ÷ A r 5000 ÷ 108 = 46.3 moles"
+      "title": "Moles and Mass",
+      "text": "Moles and Mass There is a mathematical relationship between mass, moles and A r /M r : 22 MASS MOLES A r or M r n = number of moles m = mass (grams) M = A r or M r"
     },
     {
       "num": 23,
       "origNum": 23,
       "img": "/lessons/diff/pptx/chemistry-1e/slide-23.webp",
       "title": "23",
-      "text": "23 What is the mass of 6 moles of pyrite (FeS 2 )? Pyrite has an M r of 120. Mass = moles × M r 6 × 120 = 720 grams"
+      "text": "23 How many moles are present in 5000g of silver (Ag)? Silver has an A r of 108. Moles = mass ÷ A r 5000 ÷ 108 = 46.3 moles"
     },
     {
       "num": 24,
       "origNum": 24,
       "img": "/lessons/diff/pptx/chemistry-1e/slide-24.webp",
-      "title": "Mass = 27g Relative atomic mass = 1 + 1 + 16 = 18 moles = 27/18 = 1.5 mol Moles = 0.25 mol",
-      "text": "Mass = 27g Relative atomic mass = 1 + 1 + 16 = 18 moles = 27/18 = 1.5 mol Moles = 0.25 mol Relative atom mass = 23+35.5 = 58.5 mass = number of moles x relative atomic mass = 0.25 x 58.5 = 14.625g"
+      "title": "24",
+      "text": "24 What is the mass of 6 moles of pyrite (FeS 2 )? Pyrite has an M r of 120. Mass = moles × M r 6 × 120 = 720 grams"
     },
     {
       "num": 25,
       "origNum": 25,
       "img": "/lessons/diff/pptx/chemistry-1e/slide-25.webp",
-      "title": "Number of molecules =",
-      "text": "Number of molecules ="
+      "title": "Mass = 27g Relative atomic mass = 1 + 1 + 16 = 18 moles = 27/18 = 1.5 mol Moles = 0.25 mol",
+      "text": "Mass = 27g Relative atomic mass = 1 + 1 + 16 = 18 moles = 27/18 = 1.5 mol Moles = 0.25 mol Relative atom mass = 23+35.5 = 58.5 mass = number of moles x relative atomic mass = 0.25 x 58.5 = 14.625g"
     },
     {
       "num": 26,
@@ -191,134 +191,148 @@
       "num": 27,
       "origNum": 27,
       "img": "/lessons/diff/pptx/chemistry-1e/slide-27.webp",
-      "title": "PPTX Slide 27",
-      "text": ""
+      "title": "Number of molecules =",
+      "text": "Number of molecules ="
     },
     {
       "num": 28,
       "origNum": 28,
       "img": "/lessons/diff/pptx/chemistry-1e/slide-28.webp",
-      "title": "Balanced equations and Moles",
-      "text": "28 C (s) + O 2 (g) → CO 2 (g) N 2 (g) + 3 H 2 (g) → 2 NH 3 (g) Balanced equations and Moles The coefficients (numbers before the molecules) indicate the numbers of moles of reactants required and products created No coefficient means 1"
+      "title": "PPTX Slide 28",
+      "text": ""
     },
     {
       "num": 29,
       "origNum": 29,
       "img": "/lessons/diff/pptx/chemistry-1e/slide-29.webp",
-      "title": "29",
-      "text": "29"
+      "title": "PPTX Slide 29",
+      "text": ""
     },
     {
       "num": 30,
       "origNum": 30,
       "img": "/lessons/diff/pptx/chemistry-1e/slide-30.webp",
-      "title": "Chemistry 1 e Formulae and Calculations 2",
-      "text": "Chemistry 1 e Formulae and Calculations 2"
+      "title": "Balanced equations and Moles",
+      "text": "30 C (s) + O 2 (g) → CO 2 (g) N 2 (g) + 3 H 2 (g) → 2 NH 3 (g) Balanced equations and Moles The coefficients (numbers before the molecules) indicate the numbers of moles of reactants required and products created No coefficient means 1"
     },
     {
       "num": 31,
       "origNum": 31,
       "img": "/lessons/diff/pptx/chemistry-1e/slide-31.webp",
-      "title": "What mass of magnesium oxide (MgO) can be produced when 6 grams of magnesium (Mg) is burnt",
-      "text": "What mass of magnesium oxide (MgO) can be produced when 6 grams of magnesium (Mg) is burnt in oxygen (O 2 )? 2 Mg (s) + O 2 (g) → 2 MgO (s) 31 Calculate the M r of the reactant in question, in this case Mg ( 40 ). Calculate the number of moles of Mg. This is calculated by dividing mass by M r (6 ÷ 24 = 0.25 moles ). In this equation, 2 moles of Mg react to produce 2 moles of MgO. As a result 0.25 moles of Mg will be needed to make 0.25 moles of MgO. Calculate the mass of 0.25 moles of MgO. Mass is calculated by multiplying the number of moles by the M r (0.25 × 40 = 10 grams )."
+      "title": "31",
+      "text": "31"
     },
     {
       "num": 32,
       "origNum": 32,
       "img": "/lessons/diff/pptx/chemistry-1e/slide-32.webp",
-      "title": "32",
-      "text": "32"
+      "title": "Chemistry 1 e Formulae and Calculations 2",
+      "text": "Chemistry 1 e Formulae and Calculations 2"
     },
     {
       "num": 33,
       "origNum": 33,
       "img": "/lessons/diff/pptx/chemistry-1e/slide-33.webp",
-      "title": "Yields",
-      "text": "Yields The yield of a reaction is the mass of a product formed A theoretical yield is the maximum amount of product that can be formed from a theoretical chemical reaction. Actual yields are the yields obtained from real reactions . Often significantly smaller than theoretical yields Real-life conditions of a reaction are never perfect There may incomplete reactions , where reactants don’t react together The percentage yield compares the actual yield of a reaction with the theoretical yield. Percentage yields vary from 0% (no product formed) to 100% (no product lost). 33"
+      "title": "What mass of magnesium oxide (MgO) can be produced when 6 grams of magnesium (Mg) is burnt",
+      "text": "What mass of magnesium oxide (MgO) can be produced when 6 grams of magnesium (Mg) is burnt in oxygen (O 2 )? 2 Mg (s) + O 2 (g) → 2 MgO (s) 33 Calculate the M r of the reactant in question, in this case Mg ( 24 ). Calculate the number of moles of Mg. This is calculated by dividing mass by M r (6 ÷ 24 = 0.25 moles ). In this equation, 2 moles of Mg react to produce 2 moles of MgO. As a result 0.25 moles of Mg will be needed to make 0.25 moles of MgO. Calculate the mass of 0.25 moles of MgO. Mass is calculated by multiplying the number of moles by the M r (0.25 × 40 = 10 grams )."
     },
     {
       "num": 34,
       "origNum": 34,
       "img": "/lessons/diff/pptx/chemistry-1e/slide-34.webp",
       "title": "34",
-      "text": "34 Most chemical reactions do not yield their theoretical potential. The actual yield of a reaction is usually lower than the theoretical yield. One reason for this is that some product may escape during the reaction."
+      "text": "34"
     },
     {
       "num": 35,
       "origNum": 35,
       "img": "/lessons/diff/pptx/chemistry-1e/slide-35.webp",
-      "title": "Percentage Yield",
-      "text": "Percentage yields measure how successful a chemical process is. Industry tries to maximise percentage yield to make more efficient processes Companies compare different reaction pathways to determine which is most profitable The Haber process (an industrial reaction that creates ammonia ) is carried out at very specific conditions to maximise profits and minimize waste. Percentage Yield 35 %Y = percentage yield A Y = actual yield T Y = theoretical yield"
+      "title": "Yields",
+      "text": "Yields The yield of a reaction is the mass of a product formed A theoretical yield is the maximum amount of product that can be formed from a theoretical chemical reaction. Actual yields are the yields obtained from real reactions . Often significantly smaller than theoretical yields Real-life conditions of a reaction are never perfect There may incomplete reactions , where reactants don’t react together The percentage yield compares the actual yield of a reaction with the theoretical yield. Percentage yields vary from 0% (no product formed) to 100% (no product lost). 35"
     },
     {
       "num": 36,
       "origNum": 36,
       "img": "/lessons/diff/pptx/chemistry-1e/slide-36.webp",
       "title": "36",
-      "text": "36 Copper oxide reacts with sulphuric acid to yield copper sulphate and water. In an experiment, 1.4 grams of copper sulphate crystals are made. If the theoretical yield is 2 grams , what is the percentage yield of copper sulphate? 1.4 ÷ 2 = 0.7 0.7 × 100 = 70%"
+      "text": "36 Most chemical reactions do not yield their theoretical potential. The actual yield of a reaction is usually lower than the theoretical yield. One reason for this is that some product may escape during the reaction."
     },
     {
       "num": 37,
       "origNum": 37,
       "img": "/lessons/diff/pptx/chemistry-1e/slide-37.webp",
-      "title": "Empirical and Molecular Formulae",
-      "text": "Empirical and Molecular Formulae The molecular formula shows the number of each atom of an element in a molecule The molecular formula is the actual formula of a compound, e.g. glucose is C 6 H 12 C 6 . The empirical formula is the simplest whole number ratio of atoms of elements in a molecule. It is calculated using experiments and is therefore termed empirical, e.f. the empirical formula for glucose is CH 2 C Molecular formulae are multiples of empirical formulae. 37"
+      "title": "Percentage Yield",
+      "text": "Percentage yields measure how successful a chemical process is. Industry tries to maximise percentage yield to make more efficient processes Companies compare different reaction pathways to determine which is most profitable The Haber process (an industrial reaction that creates ammonia ) is carried out at very specific conditions to maximise profits and minimize waste. Percentage Yield 37 %Y = percentage yield A Y = actual yield T Y = theoretical yield"
     },
     {
       "num": 38,
       "origNum": 38,
       "img": "/lessons/diff/pptx/chemistry-1e/slide-38.webp",
       "title": "38",
-      "text": "38 The empirical formula of a compound is CH 2 and its M r is 42. Calculate its molecular formula. 1. First calculate the M r of the empirical formula - 12 + (2 × 1) = 14 2. Divide the M r of the molecular formula by the M r of the empirical formula - 42 ÷ 14 = 3 3. Multiply the atoms present in the molecular formula by this factor - CH 2 × 3 = C 3 H 6"
+      "text": "38 Copper oxide reacts with sulphuric acid to yield copper sulphate and water. In an experiment, 1.4 grams of copper sulphate crystals are made. If the theoretical yield is 2 grams , what is the percentage yield of copper sulphate? 1.4 ÷ 2 = 0.7 0.7 × 100 = 70%"
     },
     {
       "num": 39,
       "origNum": 39,
       "img": "/lessons/diff/pptx/chemistry-1e/slide-39.webp",
-      "title": "39",
-      "text": "39 Calculate the empirical formula of magnesium chloride if 0.96 grams of magnesium combines with 2.84 grams of chlorine? 1. Write down the masses of each element combining. 2. Divide both elements by their respective A r to find molar ratio s 3. Divide each by the smaller value to find whole number ratio s 4. Use this to calculate the empirical formula."
+      "title": "Molecular formulae are multiples of empirical formulae.",
+      "text": "Molecular formulae are multiples of empirical formulae. The molecular formula shows the actual number of each atom of an element in a molecule E.g. glucose is C 6 H 12 C 6 . The empirical formula is the simplest whole number ratio of atoms of elements in a molecule. Experiments are sometimes limited and can only find this, not the true molecular formula. E.g. empirical formula for glucose is CH 2 C 39"
     },
     {
       "num": 40,
       "origNum": 40,
       "img": "/lessons/diff/pptx/chemistry-1e/slide-40.webp",
-      "title": "Finding Formulae of Compounds",
-      "text": "Finding Formulae of Compounds Experiments can determine the formulae of a compound . Combustion is used to find formulae of metal oxides Magnesium (a metal) reacts with oxygen to form magnesium oxide at high temperatures. Reduction is also used to find formulae of a metal oxides Reduction is the loss of oxygen from a substance. Copper oxide can be reduced into copper metal by heating. 40"
+      "title": "40",
+      "text": "40 Question : The empirical formula of a compound is CH 2 and its M r is 42. Calculate its true molecular formula. 1. First calculate the M r of the empirical formula - 12 + (2 × 1) = 14 2. Divide the M r of the molecular formula by the M r of the empirical formula - 42 ÷ 14 = 3 3. Multiply the atoms present in the molecular formula by this factor - CH 2 × 3 = C 3 H 6"
     },
     {
       "num": 41,
       "origNum": 41,
       "img": "/lessons/diff/pptx/chemistry-1e/slide-41.webp",
       "title": "41",
-      "text": "41 CRUCIBLE PIPE CLAY TRIANGLE MAGNESIUM RIBBON TRIPOD BUNSEN BURNER 1. Measure the mass of a crucible with its lid. 2. Add a sample of magnesium ribbon to the crucible and measure the mass - the mass of magnesium is calculated by subtracting the mass of the crucible from the total. 3. Heat the crucible until it is red hot . Continue heating until the mass of the crucible and its contents are constant . 4. Reweigh the crucible to find the mass of the magnesium oxide. Magnesium combustion experiment video. Calculating the mass of magnesium oxide formed by combustion."
+      "text": "41 Question : Calculate the empirical formula of magnesium chloride if 0.96 grams of magnesium combines with 2.84 grams of chlorine? 1. Write down the masses of each element combining. 2. Divide both elements by their respective A r to find molar ratio s 3. Divide each by the smaller value to find whole number ratio s 4. Use this to calculate the empirical formula."
     },
     {
       "num": 42,
       "origNum": 42,
       "img": "/lessons/diff/pptx/chemistry-1e/slide-42.webp",
-      "title": "42",
-      "text": "42"
+      "title": "Finding Formulae of Compounds",
+      "text": "Finding Formulae of Compounds Experiments can determine the formulae of a compound . Combustion is used to find formulae of metal oxides Magnesium (a metal) reacts with oxygen to form magnesium oxide at high temperatures. Reduction is also used to find formulae of a metal oxides Reduction is the loss of oxygen from a substance. Copper oxide can be reduced into copper metal by heating. 42"
     },
     {
       "num": 43,
       "origNum": 43,
       "img": "/lessons/diff/pptx/chemistry-1e/slide-43.webp",
       "title": "43",
-      "text": "43 1. Measure the mass of the empty boiling tube. 2. Add a sample of copper oxide into the boiling tube and remeasure the mass. 3. Add a stream of natural gas (methane) through a bung in the boiling tube. 4. Heat the tube strongly using a bunsen burner. As the copper oxide is reduced, it will change colour . The reaction is complete when all of the copper oxide has changed colour. 5. Once the tube has cooled, reweigh the boiling tube and its contents. Copper oxide reduction video. Calculating the mass of oxygen lost by reduction. EXCESS GAS COPPER OXIDE GAS VIA BUNG BOILING TUBE BUNSEN BURNER"
+      "text": "43 CRUCIBLE PIPE CLAY TRIANGLE MAGNESIUM RIBBON TRIPOD BUNSEN BURNER 1. Measure the mass of a crucible with its lid. 2. Add a sample of magnesium ribbon to the crucible and measure the mass - the mass of magnesium is calculated by subtracting the mass of the crucible from the total. 3. Heat the crucible until it is red hot . Continue heating until the mass of the crucible and its contents are constant . 4. Reweigh the crucible to find the mass of the magnesium oxide. Magnesium combustion experiment video. Calculating the mass of magnesium oxide formed by combustion."
     },
     {
       "num": 44,
       "origNum": 44,
       "img": "/lessons/diff/pptx/chemistry-1e/slide-44.webp",
-      "title": "Water of Crystallisation",
-      "text": "Water of Crystallisation Water of crystallisation is water chemically bonded in a crystal-like structure. E.g. copper sulphate (CuSO 4 ) is a salt often bonded to 5 molecules of water If solid crystals of salt contain water, they are said to be hydrated . If no water is present, the salt is said to be anhydrous . 44 Magnesium sulphate occurs as a hydrated salt with 6 water molecules . Its formula is written as MgSO 4 ·6H 2 O"
+      "title": "44",
+      "text": "44"
     },
     {
       "num": 45,
       "origNum": 45,
       "img": "/lessons/diff/pptx/chemistry-1e/slide-45.webp",
       "title": "45",
-      "text": "45 3.75 grams of hydrated aluminum nitrate Al(NO 3 ) 3 ·xH 2 O is heated until all the water present evaporates. The mass of the anhydrous aluminium nitrate is 2.13 grams . Calculate how many water molecules were present in the hydrated salt. 1. Write down the masses of both molecules. 2. Calculate the M r values for each molecule. 3. Divide the masses of each molecule by their M r to find the moles and deduce the empirical ratio."
+      "text": "45 1. Measure the mass of the empty boiling tube. 2. Add a sample of copper oxide into the boiling tube and remeasure the mass. 3. Add a stream of natural gas (methane) through a bung in the boiling tube. 4. Heat the tube strongly using a bunsen burner. As the copper oxide is reduced, it will change colour . The reaction is complete when all of the copper oxide has changed colour. 5. Once the tube has cooled, reweigh the boiling tube and its contents. Copper oxide reduction video. Calculating the mass of oxygen lost by reduction. EXCESS GAS COPPER OXIDE GAS VIA BUNG BOILING TUBE BUNSEN BURNER"
+    },
+    {
+      "num": 46,
+      "origNum": 46,
+      "img": "/lessons/diff/pptx/chemistry-1e/slide-46.webp",
+      "title": "Water of Crystallisation",
+      "text": "Water of Crystallisation Water of crystallisation is water chemically bonded in a crystal-like structure. E.g. copper sulphate (CuSO 4 ) is a salt often bonded to 5 molecules of water If solid crystals of salt contain water, they are said to be hydrated . If no water is present, the salt is said to be anhydrous . 46 Magnesium sulphate occurs as a hydrated salt with 6 water molecules . Its formula is written as MgSO 4 ·6H 2 O"
+    },
+    {
+      "num": 47,
+      "origNum": 47,
+      "img": "/lessons/diff/pptx/chemistry-1e/slide-47.webp",
+      "title": "47",
+      "text": "47 3.75 grams of hydrated aluminum nitrate Al(NO 3 ) 3 ·xH 2 O is heated until all the water present evaporates. The mass of the anhydrous aluminium nitrate is 2.13 grams . Calculate how many water molecules were present in the hydrated salt. 1. Write down the masses of both molecules. 2. Calculate the M r values for each molecule. 3. Divide the masses of each molecule by their M r to find the moles and deduce the empirical ratio."
     }
   ]
 }

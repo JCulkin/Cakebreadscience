@@ -11,24 +11,17 @@
 <link rel="stylesheet" href="/lessons/tags.css">
 <link rel="stylesheet" href="/lessons/assets/exam-bank.css">
 <style>
-.ps .vent-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;flex:1;align-items:center}
-.ps .vent-col{display:flex;flex-direction:column;gap:16px;padding:24px 28px;border-radius:16px;background:#fff;border:3.5px solid var(--vc,#005e22)}
-.ps .vent-col h3{margin:0;font:900 40px/1.05 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;color:var(--vc,#005e22)}
-.ps .vent-step{display:flex;align-items:flex-start;gap:14px;font:700 32px/1.24 'Barlow',Arial,sans-serif;color:#111}
-.ps .vent-num{flex:none;width:44px;height:44px;border-radius:50%;background:var(--vc,#005e22);color:#fff;font:900 28px/44px 'Barlow',Arial,sans-serif;text-align:center;margin-top:0}
+.ps .vent-step{display:flex;align-items:center;gap:16px;font:700 32px/1.26 'Barlow',Arial,sans-serif;color:#111;border-left:7px solid var(--vc,#005e22);padding:8px 0 8px 18px}
+.ps .vent-num{flex:none;width:46px;height:46px;border-radius:50%;background:var(--vc,#005e22);color:#fff;font:900 28px/46px 'Barlow',Arial,sans-serif;text-align:center}
 .ps .air-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:4px}
 .ps .air-pill{padding:12px 10px;border-radius:12px;background:#fff;border:3px solid var(--ac,#334155);text-align:center;font:800 28px/1.2 'Barlow',Arial,sans-serif;white-space:nowrap}
 .ps .air-pill b{color:var(--ac,#111)}
-.ps .smk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;flex:1;align-items:center}
-.ps .smk-card{display:flex;flex-direction:column;gap:16px;padding:26px 26px;border-radius:16px;background:#fff;border-top:10px solid var(--sc,#c8001e);box-shadow:0 6px 18px rgba(0,0,0,.08)}
-.ps .smk-card h3{margin:0;font:900 38px/1.05 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;color:var(--sc,#c8001e)}
-.ps .smk-card p{margin:0;font:700 32px/1.28 'Barlow',Arial,sans-serif;color:#111}
-.ps .smk-card .sub{font:800 28px/1.26 'Barlow',Arial,sans-serif;color:#475569;padding-top:12px;border-top:2px solid #e2e8f0}
 .ps .split-cap{display:grid;grid-template-columns:1fr 1fr;gap:28px;width:100%}
 .ps .split-cap .pt-item{margin:0}
+.ps .photo-bare{border-radius:16px;box-shadow:0 8px 22px rgba(0,0,0,.16);object-fit:cover;display:block}
 </style>
 </head>
-<body class="subj-biology" data-status="draft" data-updated="2026-12-20" data-topic="biology/2g" data-deck-ui="v2">
+<body class="subj-biology" data-status="draft" data-updated="2026-12-24" data-topic="biology/2g" data-deck-ui="v2">
 <div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
 <header class="lhead">
   <div class="kick">IGCSE Biology · 2 Structures and functions · Class Slides</div>
@@ -65,7 +58,7 @@
     </div>
   </section>
 
-  <!-- S2: THE GASEOUS EXCHANGE SYSTEM (PPTX S210 & S212) -->
+  <!-- S2: THE GASEOUS EXCHANGE SYSTEM (2026 GD S44 & S46) -->
   <section class="ps" data-nomatch>
     <h2>The <span class="em">gas exchange</span> system</h2>
     <div class="row" style="gap:40px;align-items:center">
@@ -73,41 +66,24 @@
         <video preload="auto" src="img/pptx-breathing.mp4" poster="img/pptx-breathing.webp" autoplay loop muted playsinline style="max-height:540px;width:auto;max-width:100%;object-fit:contain;mix-blend-mode:multiply"></video>
       </div>
       <div class="pt-stack" style="flex:1.15;gap:24px">
-        <div class="pt-item" style="--pc:#005e22">
-          <div class="pt-b"><b style="color:var(--pc)">Why lungs?</b> Large mammals have a small surface area to volume ratio — lungs bring <b>oxygen</b> into the blood and remove <b>carbon dioxide</b>.</div>
-        </div>
-        <div class="pt-item" style="--pc:#1d4ed8" data-s="1">
-          <div class="pt-b"><b style="color:var(--pc)">Ventilation (breathing)</b> = physical movement of air in and out of the lungs.</div>
-        </div>
-        <div class="pt-item" style="--pc:#c8001e" data-s="2">
-          <div class="pt-b"><b style="color:var(--pc)">Not respiration!</b> Respiration is the chemical reaction inside cells that releases energy (ATP).</div>
-        </div>
+        <div class="pt-item" style="--pc:#005e22"><div class="pt-b"><b style="color:var(--pc)">Why lungs?</b> Bring <b>oxygen</b> into blood and remove <b>carbon dioxide</b>.</div></div>
+        <div class="pt-item" style="--pc:#1d4ed8" data-s="1"><div class="pt-b"><b style="color:var(--pc)">Ventilation</b> = physical movement of air in and out of lungs.</div></div>
+        <div class="pt-item" style="--pc:#c8001e" data-s="2"><div class="pt-b"><b style="color:var(--pc)">Not respiration!</b> Respiration releases energy (ATP) inside cells.</div></div>
       </div>
     </div>
   </section>
 
-  <!-- S3: STRUCTURE OF THE THORAX — CLEAN 8-LABEL ANATOMY (PPTX S213) -->
+  <!-- S3: STRUCTURE OF THE THORAX — 8-LABEL ANATOMY (2026 GD S47) -->
   <section class="ps" data-nomatch>
     <h2>Structure of the <span class="em">thorax</span></h2>
     <div style="flex:1;position:relative;display:flex;align-items:center;justify-content:center;min-height:0">
       <svg viewBox="0 0 1440 680" style="width:100%;height:100%;max-height:660px;display:block" role="img" aria-label="Labelled human thorax diagram showing pleural membranes, ribs, intercostal muscles, diaphragm, trachea, bronchi, bronchioles and alveoli" font-family="Barlow,Arial,sans-serif">
-        <!-- Centred thorax illustration (1200x900 -> 880x660 placed at x=280, y=10) -->
         <image href="img/b2g-thorax.webp" x="280" y="10" width="880" height="660" style="mix-blend-mode:multiply"/>
-
-        <!-- LEFT 4 LABELS -->
         <g stroke="#1e293b" stroke-width="3.2" stroke-linecap="round">
-          <!-- Pleural membranes -> top-left membrane edge of right lung -->
-          <line x1="392" y1="158" x2="612" y2="178"/>
-          <circle cx="612" cy="178" r="6" fill="#005e22"/>
-          <!-- Ribs -> rib oval cross-section -->
-          <line x1="392" y1="290" x2="522" y2="290"/>
-          <circle cx="522" cy="290" r="6" fill="#005e22"/>
-          <!-- Intercostal muscles -> red strip between ribs -->
-          <line x1="392" y1="418" x2="496" y2="394"/>
-          <circle cx="496" cy="394" r="6" fill="#005e22"/>
-          <!-- Diaphragm -> muscular dome at bottom -->
-          <line x1="392" y1="564" x2="640" y2="540"/>
-          <circle cx="640" cy="540" r="6" fill="#005e22"/>
+          <line x1="392" y1="158" x2="612" y2="178"/><circle cx="612" cy="178" r="6" fill="#005e22"/>
+          <line x1="392" y1="290" x2="522" y2="290"/><circle cx="522" cy="290" r="6" fill="#005e22"/>
+          <line x1="392" y1="418" x2="496" y2="394"/><circle cx="496" cy="394" r="6" fill="#005e22"/>
+          <line x1="392" y1="564" x2="640" y2="540"/><circle cx="640" cy="540" r="6" fill="#005e22"/>
         </g>
         <g font-size="31" font-weight="900" fill="#111" text-anchor="end">
           <text x="378" y="168">Pleural membranes</text>
@@ -115,22 +91,12 @@
           <text x="378" y="428">Intercostal muscles</text>
           <text x="378" y="574">Diaphragm</text>
         </g>
-
-        <!-- RIGHT 4 LABELS (stepped reveal) -->
         <g data-s="1">
           <g stroke="#1e293b" stroke-width="3.2" stroke-linecap="round">
-            <!-- Trachea -> ringed windpipe -->
-            <line x1="1048" y1="158" x2="720" y2="200"/>
-            <circle cx="720" cy="200" r="6" fill="#005e22"/>
-            <!-- Bronchi -> main left bronchus -->
-            <line x1="1048" y1="290" x2="770" y2="318"/>
-            <circle cx="770" cy="318" r="6" fill="#005e22"/>
-            <!-- Bronchioles -> fine branching tube -->
-            <line x1="1048" y1="418" x2="844" y2="386"/>
-            <circle cx="844" cy="386" r="6" fill="#005e22"/>
-            <!-- Alveoli -> grape-like clusters -->
-            <line x1="1048" y1="548" x2="892" y2="442"/>
-            <circle cx="892" cy="442" r="6" fill="#005e22"/>
+            <line x1="1048" y1="158" x2="720" y2="200"/><circle cx="720" cy="200" r="6" fill="#005e22"/>
+            <line x1="1048" y1="290" x2="770" y2="318"/><circle cx="770" cy="318" r="6" fill="#005e22"/>
+            <line x1="1048" y1="418" x2="844" y2="386"/><circle cx="844" cy="386" r="6" fill="#005e22"/>
+            <line x1="1048" y1="548" x2="892" y2="442"/><circle cx="892" cy="442" r="6" fill="#005e22"/>
           </g>
           <g font-size="31" font-weight="900" fill="#111" text-anchor="start">
             <text x="1062" y="168">Trachea</text>
@@ -143,99 +109,117 @@
     </div>
   </section>
 
-  <!-- S4: STRUCTURES & FUNCTIONS SUMMARY TABLE (PPTX S214) -->
+  <!-- S4: AIRWAYS — SPLIT FROM S4 + REAL SEM CILIA MICROGRAPH -->
   <section class="ps" data-nomatch>
-    <h2>Thorax: <span class="em">structures &amp; functions</span></h2>
-    <div style="flex:1;display:flex;flex-direction:column;justify-content:center">
-      <table class="cmp" style="font-size:30px;margin:0">
-        <thead>
-          <tr><th style="width:28%">Structure</th><th>Function</th></tr>
-        </thead>
-        <tbody>
-          <tr><th>Trachea</th><td>Windpipe with <b>C-shaped cartilage rings</b> (keeps airway open); lined with mucus &amp; cilia</td></tr>
-          <tr><th>Bronchi &amp; bronchioles</th><td>Branching tubes carrying air from trachea deep into each lung to the alveoli</td></tr>
-          <tr><th>Alveoli</th><td>Millions of tiny moist air sacs where <b>O<sub>2</sub> and CO<sub>2</sub> diffuse</b> with blood</td></tr>
-          <tr><th>Ribs &amp; intercostal muscles</th><td>Protect the lungs and move the ribcage up/out or down/in during breathing</td></tr>
-          <tr><th>Diaphragm</th><td>Domed sheet of muscle separating thorax from abdomen; flattens when breathing in</td></tr>
-          <tr><th>Pleural membranes</th><td>Thin moist double membranes forming an <b>airtight seal</b> and reducing friction</td></tr>
-        </tbody>
-      </table>
+    <h2>The <span class="em">airways</span></h2>
+    <div class="row" style="flex:1;align-items:center;gap:34px">
+      <div class="pt-stack" style="flex:1.25;gap:22px">
+        <div class="pt-item" style="--pc:#005e22"><div class="pt-b"><b style="color:var(--pc)">Trachea:</b> windpipe with <b>C-shaped cartilage rings</b> (keeps airway open), lined with mucus &amp; cilia.</div></div>
+        <div class="pt-item" style="--pc:#1d4ed8" data-s="1"><div class="pt-b"><b style="color:var(--pc)">Bronchi &amp; bronchioles:</b> branching tubes carrying air deep into each lung.</div></div>
+        <div class="pt-item" style="--pc:#dc2626" data-s="2"><div class="pt-b"><b style="color:var(--pc)">Alveoli:</b> millions of moist air sacs where O<sub>2</sub> &amp; CO<sub>2</sub> diffuse.</div></div>
+      </div>
+      <div style="flex:.75;display:flex;flex-direction:column;align-items:center;gap:10px">
+        <img class="photo-bare" src="img/wiki-cilia-sem.webp" alt="Real scanning electron micrograph of beating cilia lining human airways" style="width:100%;max-height:420px">
+        <div style="font:800 28px/1.2 'Barlow',Arial,sans-serif;color:#475569;text-align:center">Real SEM: beating airway cilia</div>
+      </div>
     </div>
   </section>
 
-  <!-- S5: VENTILATION — INHALATION VS EXHALATION (PPTX S215–S219) -->
+  <!-- S5: CHEST WALL & PUMP — SPLIT FROM S4 -->
   <section class="ps" data-nomatch>
-    <h2>Ventilation: <span class="em">breathing in &amp; out</span></h2>
-    <div class="vent-grid">
-      <div class="vent-col" style="--vc:#005e22">
-        <h3>↓ Inhalation (breathing in)</h3>
-        <div class="vent-step"><span class="vent-num">1</span><span><b>External intercostal muscles contract</b> → ribs move <b>up &amp; out</b></span></div>
-        <div class="vent-step"><span class="vent-num">2</span><span><b>Diaphragm contracts</b> and <b>flattens</b></span></div>
-        <div class="vent-step"><span class="vent-num">3</span><span>Thorax <b>volume increases</b> → air <b>pressure drops</b> below outside</span></div>
-        <div class="vent-step"><span class="vent-num">4</span><span>Air is forced <b>into</b> the lungs</span></div>
+    <h2>The <span class="em">chest wall &amp; diaphragm</span></h2>
+    <div class="row" style="flex:1;align-items:center;gap:34px">
+      <div style="flex:.78;display:flex;justify-content:center">
+        <img src="img/b2g-thorax.webp" alt="Human thorax showing ribcage, intercostal muscles, pleural membranes and diaphragm" style="max-height:490px;width:auto;max-width:100%;object-fit:contain;mix-blend-mode:multiply">
       </div>
-      <div class="vent-col" style="--vc:#1d4ed8" data-s="1">
-        <h3>↑ Exhalation (breathing out)</h3>
-        <div class="vent-step"><span class="vent-num">1</span><span><b>External intercostal muscles relax</b> → ribs move <b>down &amp; in</b></span></div>
-        <div class="vent-step"><span class="vent-num">2</span><span><b>Diaphragm relaxes</b> and returns to a <b>dome shape</b></span></div>
-        <div class="vent-step"><span class="vent-num">3</span><span>Thorax <b>volume decreases</b> → air <b>pressure rises</b> above outside</span></div>
-        <div class="vent-step"><span class="vent-num">4</span><span>Air is forced <b>out of</b> the lungs</span></div>
+      <div class="pt-stack" style="flex:1.22;gap:24px">
+        <div class="pt-item" style="--pc:#005e22"><div class="pt-b"><b style="color:var(--pc)">Ribs &amp; intercostal muscles:</b> protect lungs and move the ribcage up/out or down/in.</div></div>
+        <div class="pt-item" style="--pc:#1d4ed8" data-s="1"><div class="pt-b"><b style="color:var(--pc)">Diaphragm:</b> domed muscle sheet below lungs; flattens when breathing in.</div></div>
+        <div class="pt-item" style="--pc:#7c3aed" data-s="2"><div class="pt-b"><b style="color:var(--pc)">Pleural membranes:</b> airtight double layer with fluid to reduce friction.</div></div>
       </div>
     </div>
-    <div class="rule-strip" style="margin-top:14px" data-s="2">⚠ Muscles move FIRST → volume changes → pressure changes → air follows! (Air never pushes the ribs open.)</div>
   </section>
 
-  <!-- S6: HINGE 1 — VENTILATION MECHANISM (2x2 OUTCOME x MECHANISM) -->
+  <!-- S6: VENTILATION — INHALATION (SPLIT & DE-BOXED, 2026 GD S51) -->
+  <section class="ps" data-nomatch>
+    <h2>Ventilation: <span class="em">breathing in</span> (inhalation)</h2>
+    <div class="row" style="flex:1;align-items:center;gap:36px">
+      <div style="flex:1.25;display:flex;flex-direction:column;gap:18px">
+        <div class="vent-step" style="--vc:#005e22"><span class="vent-num">1</span><span><b>External intercostals contract</b> → ribs move <b>up &amp; out</b></span></div>
+        <div class="vent-step" style="--vc:#005e22" data-s="1"><span class="vent-num">2</span><span><b>Diaphragm contracts</b> and <b>flattens</b></span></div>
+        <div class="vent-step" style="--vc:#005e22" data-s="2"><span class="vent-num">3</span><span>Thorax <b>volume increases</b> → <b>pressure drops</b></span></div>
+        <div class="vent-step" style="--vc:#005e22" data-s="3"><span class="vent-num">4</span><span>Air is forced <b>into</b> the lungs</span></div>
+      </div>
+      <div style="flex:.72;display:flex;justify-content:center">
+        <img class="photo-bare" src="img/b2g-hero.webp" alt="Expanding human lungs filling with inhaled air" style="width:450px;height:450px;object-position:88% center">
+      </div>
+    </div>
+  </section>
+
+  <!-- S7: VENTILATION — EXHALATION (SPLIT & DE-BOXED, 2026 GD S52) -->
+  <section class="ps" data-nomatch>
+    <h2>Ventilation: <span class="em">breathing out</span> (exhalation)</h2>
+    <div class="row" style="flex:1;align-items:center;gap:36px">
+      <div style="flex:1.28;display:flex;flex-direction:column;gap:16px">
+        <div class="vent-step" style="--vc:#1d4ed8"><span class="vent-num">1</span><span><b>External intercostals relax</b> → ribs move <b>down &amp; in</b></span></div>
+        <div class="vent-step" style="--vc:#1d4ed8" data-s="1"><span class="vent-num">2</span><span><b>Diaphragm relaxes</b> into a <b>dome</b></span></div>
+        <div class="vent-step" style="--vc:#1d4ed8" data-s="2"><span class="vent-num">3</span><span>Thorax <b>volume decreases</b> → <b>pressure rises</b></span></div>
+        <div class="vent-step" style="--vc:#1d4ed8" data-s="3"><span class="vent-num">4</span><span>Air is forced <b>out of</b> the lungs</span></div>
+        <div class="rule-strip" data-s="3">⚠ Muscles move FIRST → volume → pressure → air!</div>
+      </div>
+      <div style="flex:.68;display:flex;justify-content:center">
+        <video preload="auto" src="img/pptx-breathing.mp4" poster="img/pptx-breathing.webp" autoplay loop muted playsinline style="max-height:460px;width:auto;max-width:100%;object-fit:contain;mix-blend-mode:multiply"></video>
+      </div>
+    </div>
+  </section>
+
+  <!-- S8: HINGE 1 — VENTILATION MECHANISM -->
   <section class="ps" data-nomatch>
     <i class="sico qc"></i>
     <h2>Check: <span class="em">inhalation</span></h2>
-    <div class="col" style="flex:1;justify-content:center;gap:18px">
-      <div class="mid" style="font-size:36px">Which sequence correctly explains why air moves <b>into</b> the lungs when you breathe in?</div>
-      <div class="opts hinge" style="grid-template-columns:1fr;font-size:32px;gap:14px">
-        <div class="opt"><b>A</b><span>Air rushes into the lungs first → pushes the ribs out and flattens the diaphragm</span></div>
-        <div class="opt correct" data-s="1"><b>B</b><span>Diaphragm contracts &amp; flattens + ribs move up &amp; out → thorax volume increases → pressure drops → air enters</span></div>
-        <div class="opt"><b>C</b><span>Diaphragm relaxes &amp; domes + ribs move up &amp; out → thorax volume increases → pressure rises → air enters</span></div>
-        <div class="opt"><b>D</b><span>Diaphragm contracts &amp; flattens → thorax volume decreases → pressure drops → air enters</span></div>
+    <div class="row" style="flex:1;align-items:center;gap:32px">
+      <div style="flex:.52;display:flex;justify-content:center">
+        <img src="img/b2g-thorax.webp" alt="Human thorax ribcage and diaphragm" style="max-height:430px;width:auto;max-width:100%;object-fit:contain;mix-blend-mode:multiply">
       </div>
-      <div class="rule-strip" data-s="1">✓ Bigger volume = LOWER pressure (air flows from high outside pressure into low thorax pressure).</div>
+      <div class="col" style="flex:1.48;display:flex;flex-direction:column;gap:14px">
+        <div class="mid" style="font-size:34px">Which sequence explains why air moves <b>into</b> the lungs?</div>
+        <div class="opts hinge" style="grid-template-columns:1fr;font-size:32px;gap:12px">
+          <div class="opt"><b>A</b><span>Air rushes in first → pushes ribs out and flattens diaphragm</span></div>
+          <div class="opt correct" data-s="1"><b>B</b><span>Diaphragm flattens + ribs up/out → volume up → pressure drops → air enters</span></div>
+          <div class="opt"><b>C</b><span>Diaphragm domes + ribs up/out → volume up → pressure rises → air enters</span></div>
+          <div class="opt"><b>D</b><span>Diaphragm flattens → volume down → pressure drops → air enters</span></div>
+        </div>
+        <div class="rule-strip" data-s="1">✓ Bigger volume = LOWER pressure inside → outside air flows in!</div>
+      </div>
     </div>
   </section>
 
-  <!-- S7: ALVEOLI & GAS EXCHANGE BY DIFFUSION (PPTX S220–S221) -->
+  <!-- S9: ALVEOLI & GAS EXCHANGE BY DIFFUSION (2026 GD S54–S55) -->
   <section class="ps" data-nomatch>
     <h2>Alveoli: <span class="em">gas exchange</span></h2>
     <div class="row" style="gap:34px;align-items:center">
       <div style="flex:1.12">
-        <svg viewBox="0 0 820 560" style="width:100%;height:100%;max-height:540px;display:block" role="img" aria-label="Cross-section of an alveolus wrapped by a blood capillary showing oxygen diffusing into red blood cells and carbon dioxide diffusing into the alveolus" font-family="Barlow,Arial,sans-serif">
+        <svg viewBox="0 0 820 560" style="width:100%;height:100%;max-height:540px;display:block" role="img" aria-label="Cross-section of an alveolus wrapped by a blood capillary showing O2 in and CO2 out" font-family="Barlow,Arial,sans-serif">
           <image href="img/b2g-alveolus.webp" x="70" y="10" width="680" height="510" style="mix-blend-mode:multiply"/>
-          <!-- Air in/out -->
           <text x="410" y="34" text-anchor="middle" font-size="26" font-weight="900" fill="#334155">Air in &amp; out</text>
-          <!-- Blood flow labels cleanly above capillaries -->
           <text x="118" y="138" text-anchor="middle" font-size="25" font-weight="900" fill="#1d4ed8">Deoxygenated</text>
           <text x="118" y="168" text-anchor="middle" font-size="23" font-weight="800" fill="#475569">from heart →</text>
           <text x="702" y="138" text-anchor="middle" font-size="25" font-weight="900" fill="#dc2626">Oxygenated</text>
           <text x="702" y="168" text-anchor="middle" font-size="23" font-weight="800" fill="#475569">→ to heart</text>
-          <!-- O2 diffusion arrow (alveolus -> blood) -->
           <path d="M446 332 V432" stroke="#dc2626" stroke-width="8" stroke-linecap="round"/>
           <polygon points="432,424 446,448 460,424" fill="#dc2626"/>
           <rect x="462" y="344" width="120" height="44" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="3"/>
           <text x="522" y="375" text-anchor="middle" font-size="28" font-weight="900" fill="#b91c1c">O₂ in</text>
-          <!-- CO2 diffusion arrow (blood -> alveolus) -->
           <path d="M366 446 V344" stroke="#1d4ed8" stroke-width="8" stroke-linecap="round"/>
           <polygon points="352,352 366,328 380,352" fill="#1d4ed8"/>
           <rect x="218" y="344" width="134" height="44" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="3"/>
           <text x="285" y="375" text-anchor="middle" font-size="28" font-weight="900" fill="#1e3a8a">CO₂ out</text>
-          <!-- Bottom caption inside viewBox -->
-          <text x="410" y="544" text-anchor="middle" font-size="26" font-weight="900" fill="#0f172a">Walls just 1 cell thick · O₂ binds to haemoglobin in red blood cells</text>
+          <text x="410" y="544" text-anchor="middle" font-size="26" font-weight="900" fill="#0f172a">Walls 1 cell thick · O₂ binds to haemoglobin</text>
         </svg>
       </div>
       <div class="pt-stack" style="flex:.88;gap:20px">
-        <div class="pt-item" style="--pc:#dc2626">
-          <div class="pt-b"><b style="color:var(--pc)">Oxygen (O<sub>2</sub>)</b> diffuses from high concentration in alveolar air → into blood (binds to RBCs).</div>
-        </div>
-        <div class="pt-item" style="--pc:#1d4ed8" data-s="1">
-          <div class="pt-b"><b style="color:var(--pc)">Carbon dioxide (CO<sub>2</sub>)</b> diffuses from blood → into alveolar air to be exhaled.</div>
-        </div>
+        <div class="pt-item" style="--pc:#dc2626"><div class="pt-b"><b style="color:var(--pc)">Oxygen (O<sub>2</sub>)</b> diffuses from alveolus → blood.</div></div>
+        <div class="pt-item" style="--pc:#1d4ed8" data-s="1"><div class="pt-b"><b style="color:var(--pc)">Carbon dioxide (CO<sub>2</sub>)</b> diffuses from blood → alveolus.</div></div>
         <div class="air-strip" data-s="2">
           <div class="air-pill" style="--ac:#dc2626"><b>O<sub>2</sub></b><br>21% → 16%</div>
           <div class="air-pill" style="--ac:#1d4ed8"><b>CO<sub>2</sub></b><br>0.04% → 4%</div>
@@ -249,83 +233,70 @@
     </aside>
   </section>
 
-  <!-- S8: HOW ALVEOLI ARE ADAPTED FOR DIFFUSION (PPTX S222) -->
+  <!-- S10: ALVEOLI ADAPTATIONS + VISUAL CROSS-SECTION (2026 GD S56) -->
   <section class="ps" data-nomatch>
     <h2>Alveoli <span class="em">adaptations</span></h2>
-    <div class="pt-stack" style="flex:1;justify-content:center;gap:20px">
-      <div class="pt-item" style="--pc:#005e22">
-        <div class="pt-b"><b style="color:var(--pc)">Huge surface area</b>: ~700 million tiny spherical air sacs (~70 m², the size of a tennis court!) for fast diffusion.</div>
+    <div class="row" style="flex:1;align-items:center;gap:34px">
+      <div style="flex:.72">
+        <img class="photo-bare" src="img/wiki-alveoli-histo.webp" alt="Microscopic cross-section of a single-cell-thick alveolus wrapped by a red-blood-cell capillary" style="width:100%;max-height:460px">
       </div>
-      <div class="pt-item" style="--pc:#dc2626" data-s="1">
-        <div class="pt-b"><b style="color:var(--pc)">Short diffusion distance</b>: Both the alveolus wall and capillary wall are just <b>one cell thick</b> (and permeable).</div>
-      </div>
-      <div class="pt-item" style="--pc:#1d4ed8" data-s="2">
-        <div class="pt-b"><b style="color:var(--pc)">Steep concentration gradient</b>: Rich network of capillaries + constant ventilation continually bring fresh O<sub>2</sub> and sweep blood away.</div>
-      </div>
-      <div class="pt-item" style="--pc:#7c3aed" data-s="3">
-        <div class="pt-b"><b style="color:var(--pc)">Moist lining</b>: Thin layer of moisture dissolves O<sub>2</sub> and CO<sub>2</sub> so they can diffuse across cell membranes.</div>
+      <div class="pt-stack" style="flex:1.28;gap:18px">
+        <div class="pt-item" style="--pc:#005e22"><div class="pt-b"><b style="color:var(--pc)">Huge surface area:</b> ~700 million tiny sacs (~70 m²).</div></div>
+        <div class="pt-item" style="--pc:#dc2626" data-s="1"><div class="pt-b"><b style="color:var(--pc)">Short distance:</b> alveolus &amp; capillary walls are <b>1 cell thick</b>.</div></div>
+        <div class="pt-item" style="--pc:#1d4ed8" data-s="2"><div class="pt-b"><b style="color:var(--pc)">Steep gradient:</b> rich blood flow + constant ventilation.</div></div>
+        <div class="pt-item" style="--pc:#7c3aed" data-s="3"><div class="pt-b"><b style="color:var(--pc)">Moist lining:</b> dissolves gases for faster diffusion.</div></div>
       </div>
     </div>
   </section>
 
-  <!-- S9: HINGE 2 — EXHALED AIR & DIFFUSION MECHANISM (2x2) -->
+  <!-- S11: HINGE 2 — EXHALED AIR & DIFFUSION -->
   <section class="ps" data-nomatch>
     <i class="sico qc"></i>
     <h2>Check: <span class="em">exhaled air</span> &amp; diffusion</h2>
-    <div class="col" style="flex:1;justify-content:center;gap:18px">
-      <div class="mid" style="font-size:36px">How does oxygen move from an alveolus into a capillary, and what is true about <b>exhaled air</b>?</div>
-      <div class="opts hinge" style="grid-template-columns:1fr;font-size:32px;gap:14px">
-        <div class="opt"><b>A</b><span>By <b>active transport</b> · exhaled air contains <b>0% oxygen</b></span></div>
-        <div class="opt"><b>B</b><span>By <b>diffusion</b> · exhaled air is almost <b>100% carbon dioxide</b></span></div>
-        <div class="opt correct" data-s="1"><b>C</b><span>By <b>diffusion</b> down a concentration gradient · exhaled air still contains <b>~16% oxygen</b></span></div>
-        <div class="opt"><b>D</b><span>By <b>active transport</b> using ATP · exhaled air still contains <b>~16% oxygen</b></span></div>
+    <div class="row" style="flex:1;align-items:center;gap:32px">
+      <div style="flex:.54;display:flex;justify-content:center">
+        <img src="img/b2g-alveolus.webp" alt="Alveolus and blood capillary" style="max-height:410px;width:auto;max-width:100%;object-fit:contain;mix-blend-mode:multiply">
       </div>
-      <div class="rule-strip" data-s="1">✓ Gas exchange is passive DIFFUSION — never active transport — and exhaled air still holds ~16% O₂!</div>
+      <div class="col" style="flex:1.46;display:flex;flex-direction:column;gap:14px">
+        <div class="mid" style="font-size:34px">How does O<sub>2</sub> enter blood, and what is true about <b>exhaled air</b>?</div>
+        <div class="opts hinge" style="grid-template-columns:1fr;font-size:32px;gap:12px">
+          <div class="opt"><b>A</b><span>By <b>active transport</b> · exhaled air has <b>0% O<sub>2</sub></b></span></div>
+          <div class="opt"><b>B</b><span>By <b>diffusion</b> · exhaled air is almost <b>100% CO<sub>2</sub></b></span></div>
+          <div class="opt correct" data-s="1"><b>C</b><span>By <b>diffusion</b> · exhaled air still has <b>~16% O<sub>2</sub></b></span></div>
+          <div class="opt"><b>D</b><span>By <b>active transport</b> · exhaled air still has <b>~16% O<sub>2</sub></b></span></div>
+        </div>
+        <div class="rule-strip" data-s="1">✓ Passive DIFFUSION — never active transport — and ~16% O₂ remains!</div>
+      </div>
     </div>
   </section>
 
-  <!-- S10: PRACTICAL 1 — RELEASE OF CO2 IN EXHALED AIR (DA ONLY, PPTX S227) -->
+  <!-- S12: PRACTICAL 1 — RELEASE OF CO2 IN EXHALED AIR (DA) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <h2>Practical: <span class="em">CO<sub>2</sub> in exhaled air</span></h2>
     <div class="row" style="gap:36px;align-items:center">
       <div style="flex:1.05">
-        <svg viewBox="0 0 740 500" style="width:100%;height:100%;max-height:530px;display:block" role="img" aria-label="Two conical flasks connected to a mouthpiece: Flask A bubbles inhaled air through clear limewater; Flask B bubbles exhaled air turning limewater cloudy" font-family="Barlow,Arial,sans-serif">
-          <!-- Mouthpiece top centre -->
+        <svg viewBox="0 0 740 500" style="width:100%;height:100%;max-height:530px;display:block" role="img" aria-label="Flask A bubbles inhaled air through clear limewater; Flask B bubbles exhaled air turning limewater cloudy" font-family="Barlow,Arial,sans-serif">
           <rect x="292" y="18" width="156" height="46" rx="12" fill="#fee2e2" stroke="#c8001e" stroke-width="3.5"/>
           <text x="370" y="50" text-anchor="middle" font-size="25" font-weight="900" fill="#7f1d1d">Mouthpiece</text>
-          <!-- Connecting T-tube -->
           <path d="M370 64 V104 M222 104 H518" fill="none" stroke="#334155" stroke-width="8" stroke-linecap="round"/>
-          <!-- Flask A (left — inhaled air) -->
           <path d="M134 148 H246 L290 388 A16 16 0 0 1 274 408 H106 A16 16 0 0 1 90 388 Z" fill="#fff" stroke="#1e293b" stroke-width="4.5"/>
-          <!-- Clear limewater in A -->
           <path d="M107 320 H273 L288 388 A14 14 0 0 1 274 405 H106 A14 14 0 0 1 92 388 Z" fill="#e0f2fe" opacity=".82"/>
-          <!-- Bung A -->
           <rect x="138" y="132" width="104" height="36" rx="5" fill="#9a3412" stroke="#111" stroke-width="3"/>
-          <!-- Long inlet tube A (dips into liquid!) -->
           <path d="M168 92 V376" fill="none" stroke="#1d4ed8" stroke-width="6"/>
           <polygon points="158,368 168,386 178,368" fill="#1d4ed8"/>
-          <!-- Short outlet tube A (above liquid to mouthpiece) -->
           <path d="M222 104 V252" fill="none" stroke="#1d4ed8" stroke-width="6"/>
-          <!-- Bubbles A -->
           <circle cx="152" cy="364" r="5" fill="#fff" stroke="#0284c7" stroke-width="2"/>
           <circle cx="184" cy="354" r="6" fill="#fff" stroke="#0284c7" stroke-width="2"/>
           <text x="190" y="452" text-anchor="middle" font-size="30" font-weight="900" fill="#1d4ed8">Flask A</text>
           <text x="190" y="484" text-anchor="middle" font-size="24" font-weight="800" fill="#475569">Inhaled air (clear)</text>
           <text x="122" y="88" text-anchor="middle" font-size="24" font-weight="900" fill="#1d4ed8">Air IN ↓</text>
-
-          <!-- Flask B (right — exhaled air) -->
           <path d="M494 148 H606 L650 388 A16 16 0 0 1 634 408 H466 A16 16 0 0 1 450 388 Z" fill="#fff" stroke="#1e293b" stroke-width="4.5"/>
-          <!-- Cloudy limewater in B -->
           <path d="M467 320 H633 L648 388 A14 14 0 0 1 634 405 H466 A14 14 0 0 1 452 388 Z" fill="#cbd5e1" opacity=".92"/>
-          <!-- Bung B -->
           <rect x="498" y="132" width="104" height="36" rx="5" fill="#9a3412" stroke="#111" stroke-width="3"/>
-          <!-- Long tube B (from mouthpiece dipping into liquid!) -->
           <path d="M518 104 V376" fill="none" stroke="#c8001e" stroke-width="6"/>
           <polygon points="508,368 518,386 528,368" fill="#c8001e"/>
-          <!-- Short exhaust tube B (above liquid to outside) -->
           <path d="M572 92 V252" fill="none" stroke="#c8001e" stroke-width="6"/>
-          <!-- Bubbles B -->
           <circle cx="534" cy="364" r="6" fill="#fff" stroke="#64748b" stroke-width="2"/>
           <circle cx="504" cy="350" r="5" fill="#fff" stroke="#64748b" stroke-width="2"/>
           <circle cx="546" cy="340" r="5" fill="#fff" stroke="#64748b" stroke-width="2"/>
@@ -335,144 +306,147 @@
         </svg>
       </div>
       <div class="pt-stack" style="flex:.92;gap:22px">
-        <div class="pt-item" style="--pc:#1d4ed8">
-          <div class="pt-b"><b style="color:var(--pc)">Flask A (inhaled air)</b>: Atmospheric air (~0.04% CO<sub>2</sub>) bubbles through → <b>stays clear</b> (limewater) or <b>orange</b> (hydrogencarbonate).</div>
-        </div>
-        <div class="pt-item" style="--pc:#c8001e" data-s="1">
-          <div class="pt-b"><b style="color:var(--pc)">Flask B (exhaled air)</b>: High CO<sub>2</sub> (~4%) bubbles through → limewater turns <b>cloudy / milky</b> (or hydrogencarbonate turns <b style="color:#ca8a04">yellow</b>)!</div>
-        </div>
-        <div class="pt-item" style="--pc:#005e22" data-s="2">
-          <div class="pt-b"><b style="color:var(--pc)">Why?</b> Cells release extra CO<sub>2</sub> during <b>aerobic respiration</b>.</div>
-        </div>
+        <div class="pt-item" style="--pc:#1d4ed8"><div class="pt-b"><b style="color:var(--pc)">Flask A (inhaled):</b> low CO<sub>2</sub> → limewater stays <b>clear</b> (indicator <b>orange</b>).</div></div>
+        <div class="pt-item" style="--pc:#c8001e" data-s="1"><div class="pt-b"><b style="color:var(--pc)">Flask B (exhaled):</b> high CO<sub>2</sub> → limewater turns <b>cloudy</b> (indicator <b style="color:#ca8a04">yellow</b>).</div></div>
+        <div class="pt-item" style="--pc:#005e22" data-s="2"><div class="pt-b"><b style="color:var(--pc)">Why?</b> Cells produce extra CO<sub>2</sub> during <b>aerobic respiration</b>.</div></div>
       </div>
     </div>
   </section>
 
-  <!-- S11: PRACTICAL 2 — EFFECT OF EXERCISE ON BREATHING (DA ONLY, PPTX S223–S226) -->
+  <!-- S13: PRACTICAL 2 — EXERCISE METHOD (DA, SPLIT FROM S11, 2026 GD S57–S60) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <h2>Practical: <span class="em">exercise &amp; breathing</span></h2>
-    <div class="row" style="gap:34px;align-items:stretch">
-      <div class="pt-stack" style="flex:1.05;gap:20px;justify-content:center">
-        <div class="pt-item" style="--pc:#005e22">
-          <div class="pt-b"><b style="color:var(--pc)">1. Resting rate</b>: Count breaths for 1 minute at rest; repeat <b>3 times</b> and calculate a mean.</div>
-        </div>
-        <div class="pt-item" style="--pc:#d97706" data-s="1">
-          <div class="pt-b"><b style="color:var(--pc)">2. After exercise</b>: Jog on the spot for 1 minute, count breaths immediately, rest, and repeat 3× (and test several people).</div>
-        </div>
-        <div class="pt-item" style="--pc:#1d4ed8" data-s="2">
-          <div class="pt-b"><b style="color:var(--pc)">3. Control variables</b>: Same exercise type &amp; duration, same person (or age/sex), room temperature, and recovery time.</div>
-        </div>
+    <div class="row" style="flex:1;align-items:center;gap:34px">
+      <div style="flex:.82;display:flex;justify-content:center">
+        <img src="img/pptx-exercise.webp" alt="Athlete exercising vigorously to raise breathing rate" style="width:100%;max-height:430px;object-fit:contain;mix-blend-mode:multiply">
       </div>
-      <div style="flex:.92;align-self:center;display:flex;flex-direction:column;justify-content:center;gap:20px;padding:28px 30px;border-radius:16px;background:#fff;border:3.5px solid #005e22" data-s="3">
-        <div style="font:900 38px/1.05 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;color:#005e22">Why do rate &amp; depth increase?</div>
-        <div style="font:700 32px/1.32 'Barlow',Arial,sans-serif;color:#111">• Contracting muscles need <b>more oxygen</b> for faster <b>aerobic respiration</b> (releasing energy).</div>
-        <div style="font:700 32px/1.32 'Barlow',Arial,sans-serif;color:#111">• Breathing faster and deeper also removes the extra <b>carbon dioxide</b> produced.</div>
+      <div class="pt-stack" style="flex:1.18;gap:20px">
+        <div class="pt-item" style="--pc:#005e22"><div class="pt-b"><b style="color:var(--pc)">1. At rest:</b> count breaths for 1 min; <b>repeat 3×</b> for a mean.</div></div>
+        <div class="pt-item" style="--pc:#d97706" data-s="1"><div class="pt-b"><b style="color:var(--pc)">2. Exercise:</b> jog 1 min, recount immediately, recover &amp; repeat 3×.</div></div>
+        <div class="pt-item" style="--pc:#1d4ed8" data-s="2"><div class="pt-b"><b style="color:var(--pc)">3. Controls:</b> same exercise, duration, person &amp; temperature.</div></div>
       </div>
     </div>
   </section>
 
-  <!-- S12: EFFECTS OF SMOKING — THE 3 TOXIC CULPRITS (DA ONLY, PPTX S228–S230) -->
+  <!-- S14: WHY RATE & DEPTH INCREASE (DA, SPLIT FROM S11) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2>Why do <span class="em">rate &amp; depth</span> rise?</h2>
+    <div class="row" style="flex:1;align-items:center;gap:34px">
+      <div class="pt-stack" style="flex:1.22;gap:24px">
+        <div class="pt-item" style="--pc:#005e22"><div class="pt-b">Contracting muscles need <b>more oxygen</b> for faster <b>aerobic respiration</b> (releasing energy).</div></div>
+        <div class="pt-item" style="--pc:#c8001e" data-s="1"><div class="pt-b">Faster, deeper breathing also removes the extra <b>carbon dioxide</b> produced!</div></div>
+      </div>
+      <div style="flex:.72;display:flex;justify-content:center">
+        <img class="photo-bare" src="img/b2g-hero.webp" alt="Glowing human lungs supplying oxygen during exercise" style="width:450px;height:450px;object-position:88% center">
+      </div>
+    </div>
+  </section>
+
+  <!-- S15: EFFECTS OF SMOKING — 3 TOXIC CULPRITS (DA, DE-BOXED, 2026 GD S62–S63) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <h2>Smoking: <span class="em">three toxic culprits</span></h2>
-    <div class="smk-grid">
-      <div class="smk-card" style="--sc:#1e293b">
-        <h3>1. Tar</h3>
-        <p>Sticky black deposit containing <b>carcinogens</b> (chemicals that mutate cell DNA → <b>lung cancer</b>).</p>
-        <div class="sub">Also paralyses cilia &amp; irritates airways → <b>chronic bronchitis</b>.</div>
+    <div class="row" style="flex:1;align-items:center;gap:34px">
+      <div style="flex:.78;display:flex;justify-content:center">
+        <img src="img/pptx-smoking-body.webp" alt="Diagram of smoking damage across human lungs, heart and arteries" style="max-height:470px;width:auto;max-width:100%;object-fit:contain;mix-blend-mode:multiply">
       </div>
-      <div class="smk-card" style="--sc:#c2410c" data-s="1">
-        <h3>2. Smoke irritants</h3>
-        <p>Damage and weaken the thin elastic walls of the alveoli until they <b>burst and fuse</b>.</p>
-        <div class="sub">Causes <b>emphysema</b> — drastically cutting surface area for gas exchange.</div>
-      </div>
-      <div class="smk-card" style="--sc:#c8001e" data-s="2">
-        <h3>3. CO &amp; Nicotine</h3>
-        <p><b>Carbon monoxide (CO)</b> binds irreversibly to haemoglobin → blood carries less O<sub>2</sub>.</p>
-        <div class="sub"><b>Nicotine</b> is addictive, narrows arteries &amp; raises blood pressure → <b>CHD</b>.</div>
+      <div class="pt-stack" style="flex:1.22;gap:22px">
+        <div class="pt-item" style="--pc:#1e293b"><div class="pt-b"><b style="color:var(--pc)">1. Tar:</b> carcinogens → <b>lung cancer</b>; paralyses cilia → <b>bronchitis</b>.</div></div>
+        <div class="pt-item" style="--pc:#c2410c" data-s="1"><div class="pt-b"><b style="color:var(--pc)">2. Irritants:</b> break down alveolar walls → <b>emphysema</b>.</div></div>
+        <div class="pt-item" style="--pc:#c8001e" data-s="2"><div class="pt-b"><b style="color:var(--pc)">3. CO &amp; Nicotine:</b> CO blocks O<sub>2</sub> in blood; nicotine narrows arteries → <b>CHD</b>.</div></div>
       </div>
     </div>
   </section>
 
-  <!-- S13: SMOKING — CILIA & CHRONIC BRONCHITIS (DA ONLY, PPTX S232–S233) -->
+  <!-- S16: SMOKING — CILIA & CHRONIC BRONCHITIS (DA, 2026 GD S66–S67) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <h2>Smoking: <span class="em">cilia &amp; bronchitis</span></h2>
     <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:20px">
-      <img src="img/b2g-cilia-smoking.webp" alt="Side-by-side comparison of healthy pink ciliated airway epithelium with clean mucus on the left versus tar-coated damaged airway with paralysed cilia and thick infected mucus on the right" style="width:100%;max-height:390px;object-fit:cover;border-radius:16px;box-shadow:0 8px 22px rgba(0,0,0,.15)">
+      <img class="photo-bare" src="img/b2g-cilia-smoking.webp" alt="Side-by-side comparison of healthy ciliated airway versus tar-coated smoker's airway with paralysed cilia" style="width:100%;max-height:390px">
       <div class="split-cap">
-        <div class="pt-item" style="--pc:#005e22">
-          <div class="pt-b"><b style="color:var(--pc)">Healthy airway</b>: Goblet cells trap dust &amp; bacteria in mucus; beating <b>cilia</b> sweep it up out of the lungs.</div>
-        </div>
-        <div class="pt-item" style="--pc:#c8001e" data-s="1">
-          <div class="pt-b"><b style="color:var(--pc)">Smoker's airway</b>: <b>Tar</b> paralyses cilia &amp; boosts mucus → trapped bacteria cause <b>chest infections</b> &amp; smoker's cough (<b>bronchitis</b>).</div>
-        </div>
+        <div class="pt-item" style="--pc:#005e22"><div class="pt-b"><b style="color:var(--pc)">Healthy:</b> mucus traps bacteria; beating <b>cilia</b> sweep it out.</div></div>
+        <div class="pt-item" style="--pc:#c8001e" data-s="1"><div class="pt-b"><b style="color:var(--pc)">Smoker:</b> <b>tar</b> paralyses cilia → trapped bacteria → <b>bronchitis</b>.</div></div>
       </div>
     </div>
   </section>
 
-  <!-- S14: SMOKING — EMPHYSEMA (DA ONLY, PPTX S234–S235) -->
+  <!-- S17: SMOKING — EMPHYSEMA (DA, 2026 GD S68–S69) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <h2>Smoking: <span class="em">emphysema</span></h2>
     <div class="row" style="gap:30px;align-items:center">
       <div style="flex:1.12;display:flex;flex-direction:column;gap:12px">
-        <img src="img/b2g-emphysema-art.webp" alt="Healthy honeycomb alveoli on the left versus burst and fused irregular emphysema cavities on the right" style="width:100%;max-height:350px;object-fit:cover;border-radius:16px;box-shadow:0 8px 22px rgba(0,0,0,.15)">
+        <img class="photo-bare" src="img/b2g-emphysema-art.webp" alt="Healthy honeycomb alveoli versus burst and fused irregular emphysema cavities" style="width:100%;max-height:350px">
         <div style="display:grid;grid-template-columns:1fr 1fr;text-align:center;font:900 28px/1.15 'Barlow',Arial,sans-serif">
           <span style="color:#005e22">Healthy: huge surface area</span>
           <span style="color:#c8001e">Emphysema: burst &amp; fused</span>
         </div>
       </div>
       <div style="flex:.88;display:flex;flex-direction:column;gap:16px" data-s="1">
-        <img src="img/pptx-emphysema-lung.webp" alt="Real pathology section of an emphysema lung showing large black tar-filled cavities" style="width:100%;max-height:270px;object-fit:cover;border-radius:16px;box-shadow:0 8px 22px rgba(0,0,0,.18)">
-        <div class="pt-item" style="--pc:#c8001e">
-          <div class="pt-b">Alveolar walls break down → <b>far smaller surface area</b> → less O<sub>2</sub> diffuses into blood → constant breathlessness.</div>
-        </div>
+        <img class="photo-bare" src="img/pptx-emphysema-lung.webp" alt="Real pathology section of an emphysema lung showing large black tar-filled cavities" style="width:100%;max-height:270px">
+        <div class="pt-item" style="--pc:#c8001e"><div class="pt-b">Alveolar walls break down → <b>tiny surface area</b> → constant breathlessness.</div></div>
       </div>
     </div>
   </section>
 
-  <!-- S15: SMOKING — LUNG CANCER & CORONARY HEART DISEASE (DA ONLY, PPTX S231 & S236–S238) -->
+  <!-- S18: LUNG CANCER & HEART DISEASE (DA, 2026 GD S65, S70–S72) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <h2>Lung cancer &amp; <span class="em">heart disease</span></h2>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:34px;flex:1;align-items:center">
       <div style="display:flex;flex-direction:column;gap:14px;align-items:center">
-        <img src="img/pptx-cancer-lung.webp" alt="Real diseased smoker's lung showing a large pale tumour and black tar deposits" style="height:310px;width:auto;max-width:100%;object-fit:contain;border-radius:16px;box-shadow:0 8px 22px rgba(0,0,0,.18)">
-        <div class="pt-item" style="--pc:#1e293b;width:100%">
-          <div class="pt-b"><b style="color:var(--pc)">Lung cancer</b>: <b>Tar</b> contains carcinogens that cause uncontrolled cell division → malignant <b>tumours</b>.</div>
-        </div>
+        <img class="photo-bare" src="img/pptx-cancer-lung.webp" alt="Real diseased smoker's lung showing a large pale tumour and black tar deposits" style="height:310px;width:auto;max-width:100%;object-fit:contain">
+        <div class="pt-item" style="--pc:#1e293b;width:100%"><div class="pt-b"><b style="color:var(--pc)">Lung cancer:</b> <b>tar</b> carcinogens cause uncontrolled cell division → <b>tumours</b>.</div></div>
       </div>
       <div style="display:flex;flex-direction:column;gap:14px;align-items:center" data-s="1">
         <img src="img/pptx-chd-artery.webp" alt="Coronary artery narrowed by fatty plaque and blocked by a blood clot" style="height:310px;width:auto;max-width:100%;object-fit:contain;mix-blend-mode:multiply">
-        <div class="pt-item" style="--pc:#c8001e;width:100%">
-          <div class="pt-b"><b style="color:var(--pc)">Coronary heart disease (CHD)</b>: <b>CO</b> cuts O<sub>2</sub> + <b>nicotine</b> narrows arteries &amp; raises blood pressure → fatty plaques + clot → <b>heart attack</b>.</div>
-        </div>
+        <div class="pt-item" style="--pc:#c8001e;width:100%"><div class="pt-b"><b style="color:var(--pc)">CHD:</b> <b>CO</b> cuts O<sub>2</sub> + <b>nicotine</b> narrows arteries → fatty plaques + clot → <b>heart attack</b>.</div></div>
       </div>
     </div>
   </section>
 
-  <!-- S16: HINGE 3 — MATCHING SMOKING CHEMICALS TO EFFECTS (DA ONLY, 2x2) -->
+  <!-- S19: HINGE 3 — SMOKING CHEMICALS (DA) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <i class="sico qc"></i>
     <h2>Check: <span class="em">smoking</span> &amp; disease</h2>
-    <div class="col" style="flex:1;justify-content:center;gap:18px">
-      <div class="mid" style="font-size:36px">Which row correctly matches a chemical in cigarette smoke to its main biological effect?</div>
-      <div class="opts hinge" style="grid-template-columns:1fr;font-size:32px;gap:14px">
-        <div class="opt"><b>A</b><span><b>Nicotine</b> contains carcinogens that mutate lung cells into tumours</span></div>
-        <div class="opt"><b>B</b><span><b>Carbon monoxide</b> paralyses cilia in the bronchi, trapping mucus and bacteria</span></div>
-        <div class="opt correct" data-s="1"><b>C</b><span><b>Carbon monoxide</b> binds irreversibly to haemoglobin, reducing oxygen transport</span></div>
-        <div class="opt"><b>D</b><span><b>Tar</b> binds to red blood cells instead of oxygen, causing breathlessness</span></div>
+    <div class="row" style="flex:1;align-items:center;gap:32px">
+      <div style="flex:.52;display:flex;justify-content:center">
+        <img class="photo-bare" src="img/pptx-emphysema-lung.webp" alt="Real smoker's lung pathology" style="width:100%;max-height:380px">
       </div>
-      <div class="rule-strip" data-s="1">✓ Tar = carcinogens + paralysed cilia · CO = binds haemoglobin · Nicotine = addictive + narrows arteries!</div>
+      <div class="col" style="flex:1.48;display:flex;flex-direction:column;gap:14px">
+        <div class="mid" style="font-size:34px">Which row matches a cigarette chemical to its main effect?</div>
+        <div class="opts hinge" style="grid-template-columns:1fr;font-size:32px;gap:12px">
+          <div class="opt"><b>A</b><span><b>Nicotine</b> contains carcinogens that cause tumours</span></div>
+          <div class="opt"><b>B</b><span><b>Carbon monoxide</b> paralyses airway cilia</span></div>
+          <div class="opt correct" data-s="1"><b>C</b><span><b>Carbon monoxide</b> binds irreversibly to haemoglobin, cutting O<sub>2</sub></span></div>
+          <div class="opt"><b>D</b><span><b>Tar</b> binds to red blood cells instead of oxygen</span></div>
+        </div>
+        <div class="rule-strip" data-s="1">✓ Tar = cancer &amp; cilia · CO = haemoglobin · Nicotine = addictive &amp; CHD!</div>
+      </div>
     </div>
   </section>
 
-  <!-- S17–S44: EXAM QUESTIONS & SPLIT MARK SCHEMES (B2g-01..B2g-06) -->
-  <section class="ps" data-nomatch><h2>Exam question: structure of thorax (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="B2g-01" data-part="a" data-view="question" data-nohd="1"></div></section>
-  <section class="ps" data-nomatch><h2>Mark scheme: structure of thorax (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="B2g-01" data-part="a" data-view="answer" data-nohd="1"></div></section>
+  <!-- S20: TRUE OR FALSE (2026 GD S73–S74!) -->
+  <section class="ps" data-nomatch>
+    <h2>True or false: <span class="em">gas exchange</span></h2>
+    <div class="tfmid">
+      <div data-comp="tf">
+        <div class="tfi" data-a="f" data-why="A DROP in thorax pressure (caused by volume increasing) forces air into the lungs.">An increase in pressure inside the thorax causes inhalation.</div>
+        <div class="tfi" data-a="t" data-why="C-shaped cartilage rings keep the trachea open when air pressure changes.">Cartilage rings keep the trachea open during breathing.</div>
+        <div class="tfi" data-a="f" data-why="Exhaled air still contains about 16% oxygen (down from 21%).">Exhaled air contains 0% oxygen.</div>
+        <div class="tfi" data-a="t" data-why="Both alveolar and capillary walls are just one cell thick for a short diffusion distance.">Alveolar walls are one cell thick to speed up diffusion.</div>
+        <div class="tfi" data-a="t" data-why="CO binds irreversibly to haemoglobin to form carboxyhaemoglobin, reducing oxygen transport.">Carbon monoxide reduces the oxygen-carrying capacity of blood.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S21–S46: EXAM QUESTIONS & SPLIT MARK SCHEMES (B2g-01..B2g-06) -->
+  <section class="ps" data-nomatch><h2>Exam question: structure of thorax (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="B2g-01" data-part="a" data-view="question" data-nohd="1" data-img="img/b2g-thorax.webp" data-alt="Human thorax diagram" data-cap="Human thorax"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: structure of thorax (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="B2g-01" data-part="a" data-view="answer" data-nohd="1" data-img="img/b2g-thorax.webp" data-alt="Human thorax diagram" data-cap="Human thorax"></div></section>
   <section class="ps" data-nomatch><h2>Exam question: cartilage &amp; pleura (<span class="nt">b–c</span>)</h2><div data-comp="examq" data-id="B2g-01" data-parts="b,c" data-view="question" data-nohd="1"></div></section>
   <section class="ps" data-nomatch><h2>Mark scheme: cartilage &amp; pleura (<span class="nt">b–c</span>)</h2><div data-comp="examq" data-id="B2g-01" data-parts="b,c" data-view="answer" data-nohd="1"></div></section>
 
@@ -481,16 +455,16 @@
   <section class="ps" data-nomatch><h2>Exam question: chest puncture (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="B2g-02" data-part="b" data-view="question" data-nohd="1"></div></section>
   <section class="ps" data-nomatch><h2>Mark scheme: chest puncture (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="B2g-02" data-part="b" data-view="answer" data-nohd="1"></div></section>
 
-  <section class="ps" data-nomatch><h2>Exam question: alveolar diffusion (<span class="nt">a–b</span>)</h2><div data-comp="examq" data-id="B2g-03" data-parts="a,b" data-view="question" data-nohd="1"></div></section>
-  <section class="ps" data-nomatch><h2>Mark scheme: alveolar diffusion (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="B2g-03" data-part="a" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Exam question: alveolar diffusion (<span class="nt">a–b</span>)</h2><div data-comp="examq" data-id="B2g-03" data-parts="a,b" data-view="question" data-nohd="1" data-img="img/b2g-alveolus.webp" data-alt="Alveolus and blood capillary" data-cap="Alveolus gas exchange"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: alveolar diffusion (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="B2g-03" data-part="a" data-view="answer" data-nohd="1" data-img="img/b2g-alveolus.webp" data-alt="Alveolus and blood capillary" data-cap="Alveolus gas exchange"></div></section>
   <section class="ps" data-nomatch><h2>Mark scheme: alveolar diffusion (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="B2g-03" data-part="b" data-view="answer" data-nohd="1"></div></section>
   <section class="ps" data-nomatch><h2>Exam question: inspired vs expired air (<span class="nt">c</span>)</h2><div data-comp="examq" data-id="B2g-03" data-part="c" data-view="question" data-nohd="1"></div></section>
   <section class="ps" data-nomatch><h2>Mark scheme: inspired vs expired air (<span class="nt">c</span>)</h2><div data-comp="examq" data-id="B2g-03" data-part="c" data-view="answer" data-nohd="1"></div></section>
 
-  <section class="ps" data-nomatch><i class="stag da"></i><h2>Exam Q: smoking (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="B2g-04" data-part="a" data-view="question" data-nohd="1"></div></section>
-  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: smoking (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="B2g-04" data-part="a" data-view="answer" data-nohd="1"></div></section>
-  <section class="ps" data-nomatch><i class="stag da"></i><h2>Exam Q: heart risk (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="B2g-04" data-part="b" data-view="question" data-nohd="1"></div></section>
-  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: heart (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="B2g-04" data-part="b" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Exam Q: smoking (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="B2g-04" data-part="a" data-view="question" data-nohd="1" data-img="img/pptx-cancer-lung.webp" data-alt="Smoker's lung pathology" data-cap="Smoker's lung specimen"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: smoking (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="B2g-04" data-part="a" data-view="answer" data-nohd="1" data-img="img/pptx-cancer-lung.webp" data-alt="Smoker's lung pathology" data-cap="Smoker's lung specimen"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Exam Q: heart risk (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="B2g-04" data-part="b" data-view="question" data-nohd="1" data-img="img/pptx-chd-artery.webp" data-alt="Blocked coronary artery" data-cap="Coronary heart disease"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: heart (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="B2g-04" data-part="b" data-view="answer" data-nohd="1" data-img="img/pptx-chd-artery.webp" data-alt="Blocked coronary artery" data-cap="Coronary heart disease"></div></section>
 
   <section class="ps" data-nomatch><i class="stag da"></i><h2>Exam Q: exhaled CO<sub>2</sub> (<span class="nt">a–b</span>)</h2><div data-comp="examq" data-id="B2g-05" data-parts="a,b" data-view="question" data-nohd="1"></div></section>
   <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: exhaled CO<sub>2</sub> (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="B2g-05" data-part="a" data-view="answer" data-nohd="1"></div></section>
@@ -498,8 +472,8 @@
   <section class="ps" data-nomatch><i class="stag da"></i><h2>Exam Q: indicator (<span class="nt">c</span>)</h2><div data-comp="examq" data-id="B2g-05" data-part="c" data-view="question" data-nohd="1"></div></section>
   <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: indicator (<span class="nt">c</span>)</h2><div data-comp="examq" data-id="B2g-05" data-part="c" data-view="answer" data-nohd="1"></div></section>
 
-  <section class="ps" data-nomatch><i class="stag da"></i><h2>Exam Q: exercise (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="B2g-06" data-part="a" data-view="question" data-nohd="1"></div></section>
-  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: exercise (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="B2g-06" data-part="a" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Exam Q: exercise (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="B2g-06" data-part="a" data-view="question" data-nohd="1" data-img="img/pptx-exercise.webp" data-alt="Athlete exercising" data-cap="Breathing &amp; exercise"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: exercise (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="B2g-06" data-part="a" data-view="answer" data-nohd="1" data-img="img/pptx-exercise.webp" data-alt="Athlete exercising" data-cap="Breathing &amp; exercise"></div></section>
   <section class="ps" data-nomatch><i class="stag da"></i><h2>Exam Q: CORMS plan (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="B2g-06" data-part="b" data-view="question" data-nohd="1"></div></section>
   <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: CORMS (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="B2g-06" data-part="b" data-view="answer" data-nohd="1"></div></section>
 

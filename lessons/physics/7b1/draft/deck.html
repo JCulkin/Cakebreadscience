@@ -16,11 +16,12 @@
 .ps .dec-tabs{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .ps .dec-tab{font:800 29px/1 'Barlow',Arial,sans-serif;padding:12px 22px;border-radius:12px;border:3px solid #cbd5e1;background:#fff;color:#1e293b;cursor:pointer}
 .ps .dec-tab.on{background:#111;color:#fff;border-color:#111}
-.ps .dec-eq{font:900 54px/1.15 'Barlow',Arial,sans-serif;color:#111;text-align:center;background:#fff;border:4px solid #1565c0;border-radius:18px;padding:24px 36px;box-shadow:0 6px 20px rgba(0,0,0,.07)}
+.ps .dec-eq{font:900 54px/1.15 'Barlow',Arial,sans-serif;color:#111;text-align:center;background:#fff;border:4px solid #1565c0;border-radius:18px;padding:22px 34px;box-shadow:0 6px 20px rgba(0,0,0,.07)}
 .ps .dec-rule{font:700 32px/1.3 'Barlow',Arial,sans-serif;color:#334155;text-align:center}
+.ps .photo-bare{border-radius:16px;box-shadow:0 8px 22px rgba(0,0,0,.16);object-fit:cover;display:block}
 </style>
 </head>
-<body class="subj-physics" data-status="draft" data-updated="2026-12-21" data-topic="physics/7b1" data-deck-ui="v2">
+<body class="subj-physics" data-status="draft" data-updated="2026-12-24" data-topic="physics/7b1" data-deck-ui="v2">
 <div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
 <header class="lhead">
   <div class="kick">IGCSE Physics · 7 Radioactivity and particles · Class Slides</div>
@@ -32,7 +33,7 @@
 <main class="launcher-wrap">
   <div class="launcher">
     <h2>Class Slides</h2>
-    <p>Atomic structure, nuclide notation, isotopes, alpha (α), beta (β⁻) and gamma (γ) radiations, penetrating power and ionisation practical, GM tubes and photographic film, background radiation, and balanced nuclear decay equations (Edexcel IGCSE specification 7.2–7.10). Click <b>Start presentation</b> below, or press <b>F</b> once presenting for full screen.</p>
+    <p>Atomic structure, nuclide notation, isotopes, alpha (α), beta (β⁻) and gamma (γ) radiations, penetrating power and ionisation practical, GM tubes and photographic film, background radiation, and balanced nuclear decay equations. Click <b>Start presentation</b> below, or press <b>F</b> once presenting for full screen.</p>
     <div class="l-acts">
       <button type="button" class="l-btn main" id="launchPresent">▶ Start presentation</button>
       <button type="button" class="l-btn" id="launchOverview">▦ All slides</button>
@@ -60,16 +61,16 @@
     </div>
   </section>
 
-  <!-- S2: INSIDE THE ATOM -->
+  <!-- S2: INSIDE THE ATOM (2026 GD S13–S16) -->
   <section class="ps" data-nomatch>
     <h2>Inside the <span class="em">atom</span></h2>
     <div style="display:flex;gap:36px;align-items:center;flex:1;min-height:0">
-      <div style="flex:1.05">
-        <img src="img/p7b1-atoms.webp" alt="Visualisation of an atomic nucleus surrounded by orbiting electrons" style="width:100%;max-height:500px;object-fit:cover;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.16)">
+      <div style="flex:1.0">
+        <img class="photo-bare" src="img/pptx-nucleus-glow.webp" alt="Glowing atomic nucleus made of tightly packed protons and neutrons" style="width:100%;max-height:480px">
       </div>
-      <div class="pt-stack" style="flex:0.95;gap:22px">
-        <div class="pt-item" style="--pc:#dc2626"><div class="pt-b"><b>Nucleus:</b> tiny, dense, <b>positively charged</b> centre holding <b>protons &amp; neutrons</b>.</div></div>
-        <div class="pt-item" style="--pc:#1565c0" data-s="1"><div class="pt-b"><b>Electrons:</b> tiny negative particles orbiting far outside — atoms are <b>99.99% empty space</b>!</div></div>
+      <div class="pt-stack" style="flex:1.0;gap:22px">
+        <div class="pt-item" style="--pc:#dc2626"><div class="pt-b"><b>Nucleus:</b> tiny, dense, <b>positive</b> centre holding <b>protons &amp; neutrons</b>.</div></div>
+        <div class="pt-item" style="--pc:#1565c0" data-s="1"><div class="pt-b"><b>Electrons:</b> negative particles orbiting far outside — atoms are <b>99.99% empty space</b>!</div></div>
         <div class="pt-item" style="--pc:#15803d" data-s="2"><div class="pt-b"><b>Neutral atom:</b> number of protons <b>=</b> number of electrons.</div></div>
       </div>
     </div>
@@ -91,22 +92,18 @@
   <section class="ps" data-nomatch>
     <h2>Reading <span class="em">nuclide notation</span></h2>
     <div style="flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:16px">
-      <svg viewBox="0 0 1440 360" style="width:100%;height:auto;display:block" role="img" aria-label="Carbon-14 nuclide notation: 14 is mass or nucleon number (protons plus neutrons), 6 is atomic or proton number (protons)" font-family="Barlow,Arial,sans-serif">
+      <svg viewBox="0 0 1440 360" style="width:100%;height:auto;display:block" role="img" aria-label="Carbon-14 nuclide notation: 14 is mass or nucleon number, 6 is atomic or proton number" font-family="Barlow,Arial,sans-serif">
         <defs><marker id="nnA" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1565c0"/></marker>
         <marker id="nnR" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker></defs>
-        <!-- Giant 14 6 C -->
         <text x="720" y="148" text-anchor="end" font-size="112" font-weight="900" fill="#dc2626">14</text>
         <text x="720" y="290" text-anchor="end" font-size="112" font-weight="900" fill="#1565c0">6</text>
         <text x="748" y="256" font-size="225" font-weight="900" fill="#111">C</text>
-        <!-- Top callout -->
         <line x1="575" y1="108" x2="460" y2="108" stroke="#dc2626" stroke-width="6" marker-end="url(#nnR)"/>
         <text x="442" y="96" text-anchor="end" font-size="32" font-weight="900" fill="#dc2626">MASS (NUCLEON) NUMBER</text>
         <text x="442" y="138" text-anchor="end" font-size="27" font-weight="700" fill="#334155">protons + neutrons = 14</text>
-        <!-- Bottom callout -->
         <line x1="610" y1="252" x2="460" y2="252" stroke="#1565c0" stroke-width="6" marker-end="url(#nnA)"/>
         <text x="442" y="242" text-anchor="end" font-size="32" font-weight="900" fill="#1565c0">ATOMIC (PROTON) NUMBER</text>
         <text x="442" y="284" text-anchor="end" font-size="27" font-weight="700" fill="#334155">protons = 6 (identifies element)</text>
-        <!-- Right summary -->
         <rect x="955" y="75" width="455" height="215" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="4"/>
         <text x="990" y="136" font-size="33" font-weight="900" fill="#1565c0">Protons = 6</text>
         <text x="990" y="196" font-size="33" font-weight="900" fill="#475569">Neutrons = 14 − 6 = 8</text>
@@ -115,19 +112,19 @@
     </div>
   </section>
 
-  <!-- S5: WHITEBOARD — COUNTING PARTICLES -->
+  <!-- S5: WHITEBOARD — COUNTING PARTICLES + REAL URANINITE -->
   <section class="ps" data-nomatch>
     <i class="sico wb"></i>
     <h2><span class="em">Count</span> the particles</h2>
-    <div class="pt-stack" style="flex:1;justify-content:center;gap:24px">
-      <div class="pt-item" style="--pc:#1565c0">
-        <div class="pt-b"><b>1. Lithium-7 (<sup>7</sup><sub>3</sub>Li):</b> protons? neutrons? electrons? <span data-s="1" style="color:#15803d;font-weight:900">→ 3 p · 4 n · 3 e⁻</span></div>
+    <div class="row" style="flex:1;align-items:center;gap:34px">
+      <div class="pt-stack" style="flex:1.28;gap:22px">
+        <div class="pt-item" style="--pc:#1565c0"><div class="pt-b"><b>1. <sup>7</sup><sub>3</sub>Li:</b> p? n? e⁻? <span data-s="1" style="color:#15803d;font-weight:900">→ 3 p · 4 n · 3 e⁻</span></div></div>
+        <div class="pt-item" style="--pc:#d97706"><div class="pt-b"><b>2. <sup>32</sup><sub>16</sub>S:</b> p? n? e⁻? <span data-s="2" style="color:#15803d;font-weight:900">→ 16 p · 16 n · 16 e⁻</span></div></div>
+        <div class="pt-item" style="--pc:#dc2626"><div class="pt-b"><b>3. <sup>238</sup><sub>92</sub>U:</b> p? n? <span data-s="3" style="color:#15803d;font-weight:900">→ 92 p · 146 n</span></div></div>
       </div>
-      <div class="pt-item" style="--pc:#d97706">
-        <div class="pt-b"><b>2. Sulfur-32 (<sup>32</sup><sub>16</sub>S):</b> protons? neutrons? electrons? <span data-s="2" style="color:#15803d;font-weight:900">→ 16 p · 16 n · 16 e⁻</span></div>
-      </div>
-      <div class="pt-item" style="--pc:#dc2626">
-        <div class="pt-b"><b>3. Uranium-238 (<sup>238</sup><sub>92</sub>U):</b> protons? neutrons? <span data-s="3" style="color:#15803d;font-weight:900">→ 92 p · 146 n</span></div>
+      <div style="flex:.72;display:flex;flex-direction:column;align-items:center;gap:10px">
+        <img class="photo-bare" src="img/wiki-uraninite.webp" alt="Natural black metallic uraninite uranium ore mineral rock" style="width:100%;max-height:380px">
+        <div style="font:800 28px/1.2 'Barlow',Arial,sans-serif;color:#475569;text-align:center">Uraninite (uranium ore)</div>
       </div>
     </div>
   </section>
@@ -136,33 +133,31 @@
   <section class="ps" data-nomatch>
     <h2>What are <span class="em">isotopes</span>?</h2>
     <div style="flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:18px">
-      <svg viewBox="0 0 1440 275" style="width:100%;height:auto;display:block" role="img" aria-label="Comparison of Carbon-12 (6 protons, 6 neutrons) and Carbon-14 (6 protons, 8 neutrons)" font-family="Barlow,Arial,sans-serif">
+      <svg viewBox="0 0 1440 275" style="width:100%;height:auto;display:block" role="img" aria-label="Comparison of Carbon-12 and Carbon-14 isotopes" font-family="Barlow,Arial,sans-serif">
         <rect x="60" y="24" width="580" height="225" rx="20" fill="#dcfce7" stroke="#15803d" stroke-width="4"/>
         <text x="350" y="84" text-anchor="middle" font-size="44" font-weight="900" fill="#14532d">¹²₆C — Carbon-12</text>
         <text x="350" y="142" text-anchor="middle" font-size="33" font-weight="800" fill="#1565c0">6 protons (same element!)</text>
         <text x="350" y="192" text-anchor="middle" font-size="33" font-weight="800" fill="#334155">6 neutrons → STABLE</text>
-
         <rect x="800" y="24" width="580" height="225" rx="20" fill="#fef3c7" stroke="#d97706" stroke-width="4"/>
         <text x="1090" y="84" text-anchor="middle" font-size="44" font-weight="900" fill="#78350f">¹⁴₆C — Carbon-14</text>
         <text x="1090" y="142" text-anchor="middle" font-size="33" font-weight="800" fill="#1565c0">6 protons (same element!)</text>
-        <text x="1090" y="192" text-anchor="middle" font-size="33" font-weight="800" fill="#dc2626">8 neutrons → UNSTABLE (radioactive!)</text>
+        <text x="1090" y="192" text-anchor="middle" font-size="33" font-weight="800" fill="#dc2626">8 neutrons → UNSTABLE</text>
       </svg>
-      <div class="rule-strip" data-s="1"><b>Exact definition:</b> atoms of the same element with the <b>same number of protons</b>, but <b>different numbers of neutrons</b>!</div>
+      <div class="rule-strip" data-s="1"><b>Isotopes:</b> atoms of the same element with the <b>same protons</b>, but <b>different neutrons</b>!</div>
     </div>
   </section>
 
-  <!-- S7: RANDOM RADIOACTIVE DECAY -->
+  <!-- S7: RANDOM RADIOACTIVE DECAY + CLOUD CHAMBER -->
   <section class="ps" data-nomatch>
     <h2>Unstable nuclei &amp; <span class="em">random decay</span></h2>
-    <div class="pt-stack" style="flex:1;justify-content:center;gap:24px">
-      <div class="pt-item" style="--pc:#dc2626">
-        <div class="pt-b">Some nuclei have too many neutrons, too many protons, or too much energy — they are <b>unstable</b>.</div>
+    <div class="row" style="flex:1;align-items:center;gap:34px">
+      <div style="flex:.92">
+        <img class="photo-bare" src="img/p7b1-atoms.webp" alt="Cloud chamber showing alpha and beta radiation vapour tracks radiating randomly from a radioactive mineral rock" style="width:100%;max-height:460px">
       </div>
-      <div class="pt-item" style="--pc:#1565c0" data-s="1">
-        <div class="pt-b">To become more stable, they emit <b>ionising radiation</b> (<b>α, β⁻, or γ</b>) from the <b>nucleus</b>.</div>
-      </div>
-      <div class="pt-item" style="--pc:#7c3aed" data-s="2">
-        <div class="pt-b"><b>Random process:</b> impossible to predict <i>which</i> nucleus will decay next or <i>when</i> — unaffected by heat, pressure, or chemical bonding!</div>
+      <div class="pt-stack" style="flex:1.08;gap:22px">
+        <div class="pt-item" style="--pc:#dc2626"><div class="pt-b"><b>Unstable nuclei</b> emit ionising radiation (<b>α, β⁻, γ</b>) from the <b>nucleus</b> to become stable.</div></div>
+        <div class="pt-item" style="--pc:#7c3aed" data-s="1"><div class="pt-b"><b>Completely random:</b> impossible to predict <i>which</i> nucleus decays next or <i>when</i>.</div></div>
+        <div class="pt-item" style="--pc:#1565c0" data-s="2"><div class="pt-b">Unaffected by <b>heat, pressure, or chemical bonding</b>!</div></div>
       </div>
     </div>
   </section>
@@ -170,13 +165,20 @@
   <!-- S8: THREE TYPES OF IONISING RADIATION -->
   <section class="ps" data-nomatch>
     <h2>Meet <span class="em">alpha, beta &amp; gamma</span></h2>
-    <table class="cmp" style="font-size:31px;flex:1">
-      <tr><th>Radiation</th><th>Symbol</th><th>What is it?</th><th>Charge</th><th>Mass</th></tr>
-      <tr><td><b style="color:#dc2626">Alpha</b></td><td><b>α</b> &nbsp;(<sup>4</sup><sub>2</sub>He)</td><td><b>Helium nucleus</b> (2p + 2n)</td><td><b style="color:#dc2626">+2</b></td><td><b>4</b> (heavy)</td></tr>
-      <tr data-s="1"><td><b style="color:#1565c0">Beta</b></td><td><b>β⁻</b> &nbsp;(<sup>0</sup><sub>−1</sub>e)</td><td><b>Fast-moving electron</b> (from nucleus!)</td><td><b style="color:#1565c0">−1</b></td><td><b>≈ 0</b> (tiny)</td></tr>
-      <tr data-s="2"><td><b style="color:#7c3aed">Gamma</b></td><td><b>γ</b></td><td>High-frequency <b>EM wave</b></td><td><b>0</b></td><td><b>0</b></td></tr>
-    </table>
-    <div class="trap-box" data-s="2"><div><b>⚠ EXAMINER TRAP:</b> Alpha is a helium <b>nucleus</b> (NOT a helium atom — it has NO electrons!).</div></div>
+    <div class="row" style="flex:1;align-items:center;gap:28px">
+      <div style="flex:.52">
+        <img class="photo-bare" src="img/pptx-radiation-waves.webp" alt="Atomic nucleus emitting particles and electromagnetic radiation" style="width:100%;max-height:460px">
+      </div>
+      <div style="flex:1.48;display:flex;flex-direction:column;gap:16px">
+        <table class="cmp" style="font-size:31px;margin:0">
+          <tr><th>Type</th><th>What is it?</th><th>Charge</th><th>Mass</th></tr>
+          <tr><td><b style="color:#dc2626">Alpha (α)</b></td><td><b>Helium nucleus</b> (2p + 2n)</td><td><b style="color:#dc2626">+2</b></td><td><b>4</b></td></tr>
+          <tr data-s="1"><td><b style="color:#1565c0">Beta (β⁻)</b></td><td><b>Fast electron</b> (from nucleus)</td><td><b style="color:#1565c0">−1</b></td><td><b>≈ 0</b></td></tr>
+          <tr data-s="2"><td><b style="color:#7c3aed">Gamma (γ)</b></td><td>High-frequency <b>EM wave</b></td><td><b>0</b></td><td><b>0</b></td></tr>
+        </table>
+        <div class="trap-box" data-s="2"><div><b>⚠ EXAMINER TRAP:</b> Alpha is a helium <b>nucleus</b> — NOT an atom (no electrons)!</div></div>
+      </div>
+    </div>
   </section>
 
   <!-- S9: PENETRATING POWER DIAGRAM -->
@@ -189,27 +191,18 @@
           <marker id="pbA" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1565c0"/></marker>
           <marker id="pgA" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7c3aed"/></marker>
         </defs>
-        <!-- Barriers -->
         <rect x="430" y="45" width="24" height="255" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
         <text x="442" y="344" text-anchor="middle" font-size="28" font-weight="900" fill="#92400e">Paper</text>
-
         <rect x="780" y="45" width="44" height="255" rx="6" fill="#cbd5e1" stroke="#475569" stroke-width="3"/>
         <text x="802" y="344" text-anchor="middle" font-size="28" font-weight="900" fill="#334155">5 mm Aluminium</text>
-
         <rect x="1140" y="45" width="110" height="255" rx="8" fill="#475569" stroke="#1e293b" stroke-width="4"/>
         <text x="1195" y="344" text-anchor="middle" font-size="28" font-weight="900" fill="#1e293b">Thick Lead / Concrete</text>
-
-        <!-- Alpha -->
         <text x="120" y="106" text-anchor="middle" font-size="36" font-weight="900" fill="#dc2626">α (Alpha)</text>
         <line x1="225" y1="95" x2="418" y2="95" stroke="#dc2626" stroke-width="10" marker-end="url(#paA)"/>
         <text x="315" y="76" text-anchor="middle" font-size="25" font-weight="800" fill="#dc2626">~5 cm air</text>
-
-        <!-- Beta -->
         <text x="120" y="188" text-anchor="middle" font-size="36" font-weight="900" fill="#1565c0">β⁻ (Beta)</text>
         <line x1="225" y1="176" x2="768" y2="176" stroke="#1565c0" stroke-width="8" marker-end="url(#pbA)"/>
         <text x="615" y="156" text-anchor="middle" font-size="25" font-weight="800" fill="#1565c0">~1 m air</text>
-
-        <!-- Gamma -->
         <text x="120" y="270" text-anchor="middle" font-size="36" font-weight="900" fill="#7c3aed">γ (Gamma)</text>
         <path d="M225 258 Q265 232 305 258 T385 258 T465 258 T545 258 T625 258 T705 258 T785 258 T865 258 T945 258 T1025 258 T1105 258 T1185 258 T1265 258 T1345 258" fill="none" stroke="#7c3aed" stroke-width="7" marker-end="url(#pgA)"/>
         <text x="980" y="216" text-anchor="middle" font-size="25" font-weight="800" fill="#7c3aed">reduced by lead</text>
@@ -217,150 +210,222 @@
     </div>
   </section>
 
-  <!-- S10: IONISATION VS PENETRATION -->
+  <!-- S10: IONISATION VS PENETRATION + REAL SMOKE DETECTOR -->
   <section class="ps" data-nomatch>
     <h2>Why <span class="em">ionising &amp; penetration</span> are opposites</h2>
-    <div class="pt-stack" style="flex:1;justify-content:center;gap:22px">
-      <div class="pt-item" style="--pc:#dc2626">
-        <div class="pt-b"><b>Ionisation</b> = knocking electrons off neutral atoms to create charged <b>ions</b>.</div>
+    <div class="row" style="flex:1;align-items:center;gap:34px">
+      <div class="pt-stack" style="flex:1.25;gap:22px">
+        <div class="pt-item" style="--pc:#dc2626"><div class="pt-b"><b>Ionisation</b> = knocking electrons off neutral atoms to make <b>ions</b>.</div></div>
+        <div class="pt-item" style="--pc:#b45309" data-s="1"><div class="pt-b"><b>Alpha (α):</b> heavy &amp; <b>+2 charge</b> → <b>strongly ionising</b>, loses energy fast (short range!).</div></div>
+        <div class="pt-item" style="--pc:#7c3aed" data-s="2"><div class="pt-b"><b>Gamma (γ):</b> zero mass &amp; charge → <b>weakly ionising</b>, travels far through matter!</div></div>
       </div>
-      <div class="pt-item" style="--pc:#b45309" data-s="1">
-        <div class="pt-b"><b>Alpha (α):</b> huge mass (4) &amp; <b>+2 charge</b> → smashes into atoms constantly → <b>STRONGLY ionising</b>, so runs out of energy fast (poor penetration)!</div>
-      </div>
-      <div class="pt-item" style="--pc:#7c3aed" data-s="2">
-        <div class="pt-b"><b>Gamma (γ):</b> zero mass &amp; zero charge → rarely hits atoms → <b>WEAKLY ionising</b>, so travels straight through matter (high penetration)!</div>
+      <div style="flex:.72;display:flex;flex-direction:column;align-items:center;gap:10px">
+        <img src="img/wiki-smoke-alarm.webp" alt="Ceiling smoke alarm containing an alpha radiation source" style="width:100%;max-height:360px;object-fit:contain;mix-blend-mode:multiply">
+        <div style="font:800 28px/1.2 'Barlow',Arial,sans-serif;color:#475569;text-align:center">Alpha ionises air in smoke alarms (stopped by plastic!)</div>
       </div>
     </div>
   </section>
 
-  <!-- S11: PRACTICAL — INVESTIGATING PENETRATION -->
+  <!-- S11: PRACTICAL — INVESTIGATING PENETRATION + REAL GEIGER COUNTER -->
   <section class="ps" data-nomatch>
     <h2>Practical: <span class="em">penetration experiment</span></h2>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px;flex:1;align-items:center">
-      <div class="pt-stack" style="gap:18px">
-        <div class="pt-item" style="--pc:#1565c0"><div class="pt-b"><b>1. Background first:</b> measure count rate with <b>no source</b> and <b>subtract it</b> from every reading.</div></div>
-        <div class="pt-item" style="--pc:#15803d" data-s="1"><div class="pt-b"><b>2. Control variables:</b> keep <b>source–GM distance</b> and counting time (e.g. 60 s) constant.</div></div>
+    <div class="row" style="flex:1;align-items:center;gap:34px">
+      <div style="flex:.82">
+        <img class="photo-bare" src="img/wiki-geiger.webp" alt="Yellow school Geiger-Muller counter with black handheld detector tube" style="width:100%;max-height:440px">
       </div>
-      <div class="pt-stack" style="gap:18px" data-s="2">
-        <div class="pt-item" style="--pc:#d97706"><div class="pt-b"><b>3. Test absorbers:</b> insert paper → 5 mm Al → thick lead and record the drop in count rate.</div></div>
-        <div class="pt-item" style="--pc:#dc2626"><div class="pt-b"><b>4. Random decay:</b> count for a long time &amp; <b>repeat 3× to average</b>!</div></div>
+      <div class="pt-stack" style="flex:1.18;gap:18px">
+        <div class="pt-item" style="--pc:#1565c0"><div class="pt-b"><b>1. Subtract background:</b> measure count rate with <b>no source</b> first.</div></div>
+        <div class="pt-item" style="--pc:#15803d" data-s="1"><div class="pt-b"><b>2. Control variables:</b> fixed <b>source–GM distance</b> &amp; counting time.</div></div>
+        <div class="pt-item" style="--pc:#d97706" data-s="2"><div class="pt-b"><b>3. Test absorbers:</b> paper → 5 mm Al → lead; <b>repeat 3×</b> (random decay!).</div></div>
       </div>
     </div>
   </section>
 
-  <!-- S12: DETECTING RADIATION (DA) -->
+  <!-- S12: DETECTING RADIATION — REAL GM COUNTER & REAL FILM BADGE (DA) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <h2><span class="em">Detecting</span> radiation</h2>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:34px;flex:1;align-items:center">
-      <div class="pt-item" style="--pc:#1565c0">
-        <div class="pt-h">1. Geiger-Müller (GM) tube</div>
-        <div class="pt-b">Radiation ionises low-pressure gas inside the tube → sends an electrical pulse to a <b>counter</b> (clicks per second / minute).</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:36px;flex:1;align-items:center">
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <img class="photo-bare" src="img/wiki-geiger.webp" alt="Geiger-Muller tube and electronic counter" style="width:100%;height:310px">
+        <div class="pt-item" style="--pc:#1565c0">
+          <div class="pt-b"><b style="color:var(--pc)">Geiger-Müller (GM) tube:</b> radiation ionises gas inside → electrical pulse to a <b>counter</b>.</div>
+        </div>
       </div>
-      <div class="pt-item" style="--pc:#7c3aed" data-s="1">
-        <div class="pt-h">2. Photographic film</div>
-        <div class="pt-b">Radiation darkens (fogs) photographic film — used in <b>film badges</b> worn by hospital and nuclear workers to monitor dose!</div>
+      <div style="display:flex;flex-direction:column;gap:16px" data-s="1">
+        <img class="photo-bare" src="img/wiki-film-badge.webp" alt="Front and back of a radiation worker film badge dosimeter" style="width:100%;height:310px">
+        <div class="pt-item" style="--pc:#7c3aed">
+          <div class="pt-b"><b style="color:var(--pc)">Photographic film:</b> radiation darkens (fogs) film inside <b>film badges</b> to monitor dose.</div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- S13: BACKGROUND RADIATION -->
+  <!-- S13: BEYOND IGCSE — 1896 DISCOVERY OF RADIOACTIVITY (2026 GD S56–S57!) -->
+  <section class="ps darkbg" data-nomatch style="background:#111318;color:#fff">
+    <i class="stag beyond"></i>
+    <h2 style="color:#fff">1896: <span style="color:#fbbf24">discovering</span> radioactivity</h2>
+    <div style="display:grid;grid-template-columns:1.25fr 1fr .8fr;gap:26px;flex:1;align-items:center">
+      <div style="display:flex;flex-direction:column;gap:12px;align-items:center">
+        <img class="photo-bare" src="img/pptx-curies.webp" alt="Historic 1896 photograph of early X-ray fluoroscope demonstration in a physics lab" style="width:100%;height:390px">
+        <div style="font:800 28px/1.2 'Barlow',Arial,sans-serif;color:#fde047">1896 X-ray lab demo</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;align-items:center" data-s="1">
+        <img class="photo-bare" src="img/pptx-becquerel.webp" alt="Henri Becquerel's 1896 photographic plate fogged by uranium salt inside a dark drawer" style="width:100%;height:390px">
+        <div style="font:800 28px/1.2 'Barlow',Arial,sans-serif;color:#e2e8f0">Becquerel's fogged plate (1896)</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;align-items:center" data-s="2">
+        <img class="photo-bare" src="img/pptx-rontgen-hand.webp" alt="Rontgen's 1895 first X-ray photograph of Bertha Rontgen's hand with wedding ring" style="width:100%;height:390px">
+        <div style="font:800 28px/1.2 'Barlow',Arial,sans-serif;color:#93c5fd">First X-ray (1895)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S14: BACKGROUND RADIATION — SOURCES (2026 GD S44–S46) -->
   <section class="ps" data-nomatch>
     <h2><span class="em">Background</span> radiation</h2>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:34px;flex:1;align-items:center">
-      <div class="pt-item" style="--pc:#15803d">
-        <div class="pt-h">Natural sources (~85%)</div>
-        <ul>
-          <li>— <b>Radon gas</b> from underground rocks &amp; soil (biggest!)</li>
-          <li>— <b>Cosmic rays</b> from space &amp; the Sun</li>
-          <li>— Radioactive isotopes in <b>rocks, buildings &amp; food</b></li>
-        </ul>
+    <div class="row" style="flex:1;align-items:center;gap:34px">
+      <div style="flex:.72;display:flex;flex-direction:column;gap:16px">
+        <img class="photo-bare" src="img/pptx-cosmic-rays.webp" alt="Exploding supernova sending cosmic rays through space" style="width:100%;height:230px">
+        <img class="photo-bare" src="img/pptx-cooling-tower.webp" alt="Nuclear power station cooling tower" style="width:100%;height:230px">
       </div>
-      <div class="pt-item" style="--pc:#1565c0" data-s="1">
-        <div class="pt-h">Artificial sources (~15%)</div>
-        <ul>
-          <li>— <b>Medical</b> X-rays, CT &amp; nuclear scans</li>
-          <li>— Nuclear power stations &amp; weapons fallout (&lt;1%)</li>
-        </ul>
+      <div class="pt-stack" style="flex:1.28;gap:22px">
+        <div class="pt-item" style="--pc:#15803d"><div class="pt-b"><b style="color:var(--pc)">Natural (~85%):</b> <b>radon gas</b> from rocks (biggest!), <b>cosmic rays</b> from space, plus rocks &amp; food.</div></div>
+        <div class="pt-item" style="--pc:#1565c0" data-s="1"><div class="pt-b"><b style="color:var(--pc)">Artificial (~15%):</b> medical <b>X-rays &amp; scans</b>; nuclear power &amp; fallout (&lt;1%).</div></div>
+        <div class="rule-strip" data-s="1">Always <b>subtract background count rate</b> in experiments!</div>
       </div>
     </div>
-    <div class="rule-strip" data-s="1">Background radiation is around us <b>24/7</b> — always subtract it in experiments!</div>
   </section>
 
-  <!-- S14: QUICK CHECK 1 — PENETRATION & IONISATION -->
+  <!-- S15: RADON GAS — UK & SPAIN HOTSPOTS (2026 GD S48–S51!) -->
+  <section class="ps" data-nomatch>
+    <h2>Radon gas: <span class="em">rocks &amp; hotspots</span></h2>
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px">
+      <div style="display:grid;grid-template-columns:1fr .82fr 1.18fr;gap:24px;align-items:center">
+        <img src="img/pptx-radon-house.webp" alt="Diagram showing radon gas seeping up from bedrock through cracks into a house" style="width:100%;height:390px;object-fit:contain;mix-blend-mode:multiply">
+        <img src="img/pptx-radon-uk.webp" alt="UK radon map showing dark hotspots over granite in Cornwall and Devon" style="width:100%;height:390px;object-fit:contain;mix-blend-mode:multiply">
+        <img src="img/pptx-radon-spain.webp" alt="MARNA radiation map of Spain showing natural gamma and radon hotspots in western granite regions" style="width:100%;height:390px;object-fit:contain;mix-blend-mode:multiply">
+      </div>
+      <div class="rule-strip" data-s="1">Uranium in underground <b>granite</b> decays into radioactive <b>radon gas</b> — levels vary sharply by geology!</div>
+    </div>
+  </section>
+
+  <!-- S16: HINGE — PENETRATION & IONISATION -->
   <section class="ps" data-nomatch>
     <i class="sico qc"></i>
     <h2>Check: <span class="em">radiation properties</span></h2>
-    <div class="mid" style="font-size:32px;margin-bottom:8px">A radioactive source’s count rate barely changes through paper, drops sharply through 5 mm aluminium, and falls to background behind lead. What does it emit?</div>
-    <div class="opts hinge" style="grid-template-columns:1fr;gap:10px;font-size:31px">
-      <div class="opt"><b>A</b> <span>Alpha only</span></div>
-      <div class="opt"><b>B</b> <span>Beta only</span></div>
-      <div class="opt correct" data-s="1"><b>C</b> <span>Beta and gamma</span></div>
-      <div class="opt"><b>D</b> <span>Alpha and gamma</span></div>
+    <div class="row" style="flex:1;align-items:center;gap:32px">
+      <div style="flex:.54;display:flex;flex-direction:column;align-items:center;gap:10px">
+        <img class="photo-bare" src="img/p7b1-hero.webp" alt="Paper, aluminium foil, and lead bricks in front of a Geiger-Muller tube" style="width:100%;max-height:360px">
+        <div style="font:800 28px/1.2 'Barlow',Arial,sans-serif;color:#475569;text-align:center">Paper → Al → Lead</div>
+      </div>
+      <div class="col" style="flex:1.46;display:flex;flex-direction:column;gap:12px">
+        <div class="mid" style="font-size:33px">Count rate barely changes through paper, drops sharply through 5 mm Al, and reaches background behind lead. What is emitted?</div>
+        <div class="opts hinge" style="grid-template-columns:1fr;gap:10px;font-size:32px">
+          <div class="opt"><b>A</b> <span>Alpha only</span></div>
+          <div class="opt"><b>B</b> <span>Beta only</span></div>
+          <div class="opt correct" data-s="1"><b>C</b> <span><b>Beta and gamma</b></span></div>
+          <div class="opt"><b>D</b> <span>Alpha and gamma</span></div>
+        </div>
+        <div class="rule-strip" data-s="1">✓ No paper drop → no α · Al drop → β · still needs lead → γ!</div>
+      </div>
     </div>
-    <div class="rule-strip" data-s="1">✓ No drop with paper → no α · big drop with Al → β present · still above background until lead → γ present!</div>
   </section>
 
-  <!-- S15: BALANCING NUCLEAR EQUATIONS (DA) -->
+  <!-- S17: BALANCING NUCLEAR EQUATIONS (DA) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <h2>Balancing <span class="em">nuclear equations</span></h2>
-    <div class="pt-stack" style="flex:1;justify-content:center;gap:24px">
-      <div class="pt-item" style="--pc:#dc2626">
-        <div class="pt-b"><b>Rule 1 (Top numbers):</b> total <b>mass number (A)</b> before = total mass number after.</div>
+    <div class="row" style="flex:1;align-items:center;gap:34px">
+      <div class="pt-stack" style="flex:1.28;gap:24px">
+        <div class="pt-item" style="--pc:#dc2626"><div class="pt-b"><b>Rule 1 (Top):</b> total <b>mass number (A)</b> before = total after.</div></div>
+        <div class="pt-item" style="--pc:#1565c0" data-s="1"><div class="pt-b"><b>Rule 2 (Bottom):</b> total <b>atomic number (Z)</b> before = total after.</div></div>
+        <div class="pt-item" style="--pc:#15803d" data-s="2"><div class="pt-b">If <b>Z changes</b>, the atom turns into a <b>new element</b>!</div></div>
       </div>
-      <div class="pt-item" style="--pc:#1565c0" data-s="1">
-        <div class="pt-b"><b>Rule 2 (Bottom numbers):</b> total <b>atomic / charge number (Z)</b> before = total atomic number after.</div>
-      </div>
-      <div class="pt-item" style="--pc:#15803d" data-s="2">
-        <div class="pt-b">If the <b>atomic number (Z) changes</b>, the atom literally turns into a <b>new element</b>!</div>
+      <div style="flex:.72;display:flex;flex-direction:column;align-items:center;gap:10px">
+        <img class="photo-bare" src="img/pptx-yellowcake.webp" alt="Yellowcake uranium oxide powder in a glass test tube" style="width:100%;max-height:360px">
+        <div style="font:800 28px/1.2 'Barlow',Arial,sans-serif;color:#475569;text-align:center">Uranium decays into thorium</div>
       </div>
     </div>
   </section>
 
-  <!-- S16: ALPHA DECAY (DA) -->
+  <!-- S18: ALPHA DECAY (DA) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <h2><span class="em">Alpha</span> decay</h2>
-    <div style="flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:24px;align-items:center">
-      <div class="dec-eq"><sup>238</sup><sub>92</sub>U &nbsp;→&nbsp; <sup>234</sup><sub>90</sub>Th &nbsp;+&nbsp; <span style="color:#dc2626"><sup>4</sup><sub>2</sub>α</span></div>
-      <div class="pt-stack" style="width:100%;max-width:1160px;gap:18px">
-        <div class="pt-item" style="--pc:#dc2626"><div class="pt-b">Emits 2 protons + 2 neutrons: <b>mass number −4</b> (238 → 234) and <b>atomic number −2</b> (92 → 90).</div></div>
-        <div class="pt-item" style="--pc:#15803d" data-s="1"><div class="pt-b"><b>Check balance:</b> Top: 234 + 4 = <b>238</b> ✓ &nbsp;|&nbsp; Bottom: 90 + 2 = <b>92</b> ✓</div></div>
+    <div style="flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:22px;align-items:center">
+      <div class="row" style="width:100%;max-width:1280px;gap:34px;align-items:center;flex:0 0 auto">
+        <svg viewBox="0 0 420 200" style="width:390px;height:auto;flex:none;display:block" role="img" aria-label="Heavy uranium nucleus ejecting a 2-proton 2-neutron alpha particle" font-family="Barlow,Arial,sans-serif">
+          <circle cx="110" cy="100" r="68" fill="#fef2f2" stroke="#dc2626" stroke-width="5"/>
+          <text x="110" y="96" text-anchor="middle" font-size="34" font-weight="900" fill="#7f1d1d">²³⁸U</text>
+          <text x="110" y="132" text-anchor="middle" font-size="24" font-weight="800" fill="#991b1b">92 p</text>
+          <line x1="194" y1="100" x2="262" y2="100" stroke="#dc2626" stroke-width="8" stroke-linecap="round"/>
+          <polygon points="256,86 280,100 256,114" fill="#dc2626"/>
+          <circle cx="326" cy="84" r="20" fill="#dc2626"/><text x="326" y="93" text-anchor="middle" font-size="24" font-weight="900" fill="#fff">+</text>
+          <circle cx="360" cy="84" r="20" fill="#64748b"/>
+          <circle cx="326" cy="118" r="20" fill="#64748b"/>
+          <circle cx="360" cy="118" r="20" fill="#dc2626"/><text x="360" y="127" text-anchor="middle" font-size="24" font-weight="900" fill="#fff">+</text>
+          <text x="343" y="172" text-anchor="middle" font-size="28" font-weight="900" fill="#dc2626">⁴₂α (2p + 2n)</text>
+        </svg>
+        <div class="dec-eq" style="flex:1"><sup>238</sup><sub>92</sub>U &nbsp;→&nbsp; <sup>234</sup><sub>90</sub>Th &nbsp;+&nbsp; <span style="color:#dc2626"><sup>4</sup><sub>2</sub>α</span></div>
+      </div>
+      <div class="pt-stack" style="width:100%;max-width:1280px;gap:16px">
+        <div class="pt-item" style="--pc:#dc2626"><div class="pt-b">Emits 2 protons + 2 neutrons → <b>mass −4</b> and <b>atomic −2</b>.</div></div>
+        <div class="pt-item" style="--pc:#15803d" data-s="1"><div class="pt-b"><b>Check:</b> Top 234 + 4 = <b>238</b> ✓ &nbsp;|&nbsp; Bottom 90 + 2 = <b>92</b> ✓</div></div>
       </div>
     </div>
   </section>
 
-  <!-- S17: BETA-MINUS DECAY (DA) -->
+  <!-- S19: BETA-MINUS DECAY (DA) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <h2><span class="em">Beta-minus</span> decay</h2>
-    <div style="flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:24px;align-items:center">
-      <div class="dec-eq"><sup>14</sup><sub>6</sub>C &nbsp;→&nbsp; <sup>14</sup><sub>7</sub>N &nbsp;+&nbsp; <span style="color:#1565c0"><sup>0</sup><sub>−1</sub>e</span></div>
-      <div class="pt-stack" style="width:100%;max-width:1160px;gap:18px">
-        <div class="pt-item" style="--pc:#1565c0"><div class="pt-b">Inside the nucleus, a <b>neutron turns into a proton + fast electron</b> (which shoots out as β⁻)!</div></div>
-        <div class="pt-item" style="--pc:#15803d" data-s="1"><div class="pt-b"><b>Mass number unchanged</b> (14 → 14) · <b>atomic number +1</b> (6 → 7): &nbsp;7 + (−1) = <b>6</b> ✓</div></div>
+    <div style="flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:22px;align-items:center">
+      <div class="row" style="width:100%;max-width:1280px;gap:34px;align-items:center;flex:0 0 auto">
+        <svg viewBox="0 0 420 200" style="width:390px;height:auto;flex:none;display:block" role="img" aria-label="A neutron turning into a proton plus a fast beta-minus electron" font-family="Barlow,Arial,sans-serif">
+          <circle cx="80" cy="96" r="40" fill="#64748b"/>
+          <text x="80" y="108" text-anchor="middle" font-size="38" font-weight="900" fill="#fff">n</text>
+          <text x="80" y="168" text-anchor="middle" font-size="25" font-weight="800" fill="#475569">neutron</text>
+          <line x1="138" y1="96" x2="194" y2="96" stroke="#1565c0" stroke-width="8" stroke-linecap="round"/>
+          <polygon points="188,82 212,96 188,110" fill="#1565c0"/>
+          <circle cx="262" cy="96" r="40" fill="#dc2626"/>
+          <text x="262" y="108" text-anchor="middle" font-size="36" font-weight="900" fill="#fff">p⁺</text>
+          <text x="262" y="168" text-anchor="middle" font-size="25" font-weight="800" fill="#dc2626">proton</text>
+          <text x="322" y="108" text-anchor="middle" font-size="36" font-weight="900" fill="#111">+</text>
+          <circle cx="372" cy="96" r="24" fill="#1565c0"/>
+          <text x="372" y="105" text-anchor="middle" font-size="28" font-weight="900" fill="#fff">e⁻</text>
+          <text x="372" y="168" text-anchor="middle" font-size="25" font-weight="800" fill="#1565c0">β⁻</text>
+        </svg>
+        <div class="dec-eq" style="flex:1"><sup>14</sup><sub>6</sub>C &nbsp;→&nbsp; <sup>14</sup><sub>7</sub>N &nbsp;+&nbsp; <span style="color:#1565c0"><sup>0</sup><sub>−1</sub>e</span></div>
+      </div>
+      <div class="pt-stack" style="width:100%;max-width:1280px;gap:16px">
+        <div class="pt-item" style="--pc:#1565c0"><div class="pt-b">Inside the nucleus, a <b>neutron → proton + fast electron</b> (β⁻)!</div></div>
+        <div class="pt-item" style="--pc:#15803d" data-s="1"><div class="pt-b"><b>Mass unchanged</b> (14 → 14) · <b>atomic +1</b> (6 → 7): &nbsp;7 + (−1) = <b>6</b> ✓</div></div>
       </div>
     </div>
   </section>
 
-  <!-- S18: GAMMA & NEUTRON EMISSION (DA) -->
+  <!-- S20: GAMMA & NEUTRON EMISSION + STABILITY BELT (DA, 2026 GD S70 & S74) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <h2><span class="em">Gamma &amp; neutron</span> emission</h2>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:34px;flex:1;align-items:center">
-      <div class="pt-item" style="--pc:#7c3aed">
-        <div class="pt-h">Gamma (γ) emission</div>
-        <div class="pt-b">Nucleus releases spare energy as a γ wave — <b>mass number &amp; atomic number stay UNCHANGED!</b><br><br><b><sup>60</sup><sub>27</sub>Co* → <sup>60</sup><sub>27</sub>Co + <sup>0</sup><sub>0</sub>γ</b></div>
+    <div class="row" style="flex:1;align-items:center;gap:34px">
+      <div class="pt-stack" style="flex:1.25;gap:24px">
+        <div class="pt-item" style="--pc:#7c3aed">
+          <div class="pt-b"><b style="color:var(--pc)">Gamma (γ):</b> spare energy released — <b>A &amp; Z unchanged</b>.<br><b><sup>60</sup><sub>27</sub>Co* → <sup>60</sup><sub>27</sub>Co + <sup>0</sup><sub>0</sub>γ</b></div>
+        </div>
+        <div class="pt-item" style="--pc:#475569" data-s="1">
+          <div class="pt-b"><b style="color:var(--pc)">Neutron (n):</b> ejects <sup>1</sup><sub>0</sub>n — <b>mass −1, Z unchanged</b>.<br><b><sup>5</sup><sub>2</sub>He → <sup>4</sup><sub>2</sub>He + <sup>1</sup><sub>0</sub>n</b></div>
+        </div>
       </div>
-      <div class="pt-item" style="--pc:#475569" data-s="1">
-        <div class="pt-h">Neutron (n) emission</div>
-        <div class="pt-b">Nucleus ejects 1 neutron (<b><sup>1</sup><sub>0</sub>n</b>) — <b>mass number −1</b>, <b>atomic number unchanged</b> (same element!).<br><br><b><sup>5</sup><sub>2</sub>He → <sup>4</sup><sub>2</sub>He + <sup>1</sup><sub>0</sub>n</b></div>
+      <div style="flex:.72;display:flex;flex-direction:column;align-items:center;gap:8px">
+        <img src="img/pptx-stability-belt.webp" alt="Graph of neutron number N versus proton number Z showing the nuclear belt of stability" style="max-height:430px;width:auto;max-width:100%;object-fit:contain;mix-blend-mode:multiply">
+        <div style="font:800 28px/1.2 'Barlow',Arial,sans-serif;color:#475569">Belt of nuclear stability</div>
       </div>
     </div>
   </section>
 
-  <!-- S19: INTERACTIVE DECAY SWITCHER (DA) -->
+  <!-- S21: INTERACTIVE DECAY SWITCHER (DA) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <h2>Explore: <span class="em">4 nuclear decays</span></h2>
@@ -376,25 +441,24 @@
     </div>
   </section>
 
-  <!-- S20: WHITEBOARD PRACTICE — NUCLEAR EQUATIONS (DA) -->
+  <!-- S22: WHITEBOARD PRACTICE — NUCLEAR EQUATIONS (DA) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <i class="sico wb"></i>
     <h2><span class="em">Balance</span> nuclear equations</h2>
-    <div class="pt-stack" style="flex:1;justify-content:center;gap:24px">
-      <div class="pt-item" style="--pc:#dc2626">
-        <div class="pt-b"><b>1.</b> <sup>226</sup><sub>88</sub>Ra → <b>___</b> + <sup>4</sup><sub>2</sub>α <span data-s="1" style="color:#15803d;font-weight:900">→ <sup>222</sup><sub>86</sub>Rn</span></div>
+    <div class="row" style="flex:1;align-items:center;gap:34px">
+      <div class="pt-stack" style="flex:1.28;gap:24px">
+        <div class="pt-item" style="--pc:#dc2626"><div class="pt-b"><b>1.</b> <sup>226</sup><sub>88</sub>Ra → <b>___</b> + <sup>4</sup><sub>2</sub>α <span data-s="1" style="color:#15803d;font-weight:900">→ <sup>222</sup><sub>86</sub>Rn</span></div></div>
+        <div class="pt-item" style="--pc:#1565c0"><div class="pt-b"><b>2.</b> <sup>131</sup><sub>53</sub>I → <b>___</b> + <sup>0</sup><sub>−1</sub>e <span data-s="2" style="color:#15803d;font-weight:900">→ <sup>131</sup><sub>54</sub>Xe</span></div></div>
+        <div class="pt-item" style="--pc:#7c3aed"><div class="pt-b"><b>3.</b> <sup>210</sup><sub>84</sub>Po → <sup>206</sup><sub>82</sub>Pb + <b>___</b> <span data-s="3" style="color:#15803d;font-weight:900">→ <sup>4</sup><sub>2</sub>α (alpha!)</span></div></div>
       </div>
-      <div class="pt-item" style="--pc:#1565c0">
-        <div class="pt-b"><b>2.</b> <sup>131</sup><sub>53</sub>I → <b>___</b> + <sup>0</sup><sub>−1</sub>e <span data-s="2" style="color:#15803d;font-weight:900">→ <sup>131</sup><sub>54</sub>Xe</span></div>
-      </div>
-      <div class="pt-item" style="--pc:#7c3aed">
-        <div class="pt-b"><b>3.</b> <sup>210</sup><sub>84</sub>Po → <sup>206</sup><sub>82</sub>Pb + <b>___</b> <span data-s="3" style="color:#15803d;font-weight:900">→ <sup>4</sup><sub>2</sub>α (alpha!)</span></div>
+      <div style="flex:.72">
+        <img class="photo-bare" src="img/pptx-film-strip.webp" alt="Black and white 35mm photographic film strips" style="width:100%;max-height:360px">
       </div>
     </div>
   </section>
 
-  <!-- S21: TRUE OR FALSE -->
+  <!-- S23: TRUE OR FALSE -->
   <section class="ps" data-nomatch>
     <h2>True or false: <span class="em">atoms &amp; decay</span></h2>
     <div class="tfmid">
@@ -409,33 +473,15 @@
     </div>
   </section>
 
-  <!-- S22–S27: LIVE SYNTHETIC EXAM BANK (P7b-01, P7b-02, P7b-03) -->
-  <section class="ps" data-nomatch>
-    <h2>Exam Q1: <span class="em">isotopes &amp; notation</span></h2>
-    <div data-comp="examq" data-id="P7b-01" data-view="question" data-nohd="1"></div>
-  </section>
-  <section class="ps" data-nomatch>
-    <h2>Mark scheme: <span class="em">isotopes</span></h2>
-    <div data-comp="examq" data-id="P7b-01" data-view="answer" data-nohd="1"></div>
-  </section>
-  <section class="ps" data-nomatch>
-    <h2>Exam Q2: <span class="em">penetration practical</span></h2>
-    <div data-comp="examq" data-id="P7b-02" data-view="question" data-nohd="1"></div>
-  </section>
-  <section class="ps" data-nomatch>
-    <h2>Mark scheme: <span class="em">penetration</span></h2>
-    <div data-comp="examq" data-id="P7b-02" data-view="answer" data-nohd="1"></div>
-  </section>
-  <section class="ps" data-nomatch>
-    <i class="stag da"></i>
-    <h2>Exam Q3: <span class="em">decay equations</span></h2>
-    <div data-comp="examq" data-id="P7b-03" data-view="question" data-nohd="1"></div>
-  </section>
-  <section class="ps" data-nomatch>
-    <i class="stag da"></i>
-    <h2>Mark scheme: <span class="em">decay equations</span></h2>
-    <div data-comp="examq" data-id="P7b-03" data-view="answer" data-nohd="1"></div>
-  </section>
+  <!-- S24–S29: LIVE SYNTHETIC EXAM BANK (P7b-01, P7b-02, P7b-03) -->
+  <section class="ps" data-nomatch><h2>Exam Q1: <span class="em">isotopes &amp; notation</span></h2><div data-comp="examq" data-id="P7b-01" data-view="question" data-nohd="1" data-img="img/wiki-uraninite.webp" data-alt="Uraninite mineral rock" data-cap="Radioactive uranium ore"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: <span class="em">isotopes</span></h2><div data-comp="examq" data-id="P7b-01" data-view="answer" data-nohd="1" data-img="img/wiki-uraninite.webp" data-alt="Uraninite mineral rock" data-cap="Radioactive uranium ore"></div></section>
+  <section class="ps" data-nomatch><h2>Exam Q2: <span class="em">radiation types</span> (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="P7b-02" data-part="a" data-view="question" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: <span class="em">radiation types</span> (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="P7b-02" data-part="a" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Exam Q2: <span class="em">penetration</span> (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="P7b-02" data-part="b" data-view="question" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: <span class="em">penetration</span> (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="P7b-02" data-part="b" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Exam Q3: <span class="em">decay equations</span></h2><div data-comp="examq" data-id="P7b-03" data-view="question" data-nohd="1" data-img="img/p7b1-atoms.webp" data-alt="Cloud chamber radiation tracks" data-cap="Cloud chamber decay tracks"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: <span class="em">decay equations</span></h2><div data-comp="examq" data-id="P7b-03" data-view="answer" data-nohd="1" data-img="img/p7b1-atoms.webp" data-alt="Cloud chamber radiation tracks" data-cap="Cloud chamber decay tracks"></div></section>
 </div>
 
 <script src="/js/diagrams.js"></script>

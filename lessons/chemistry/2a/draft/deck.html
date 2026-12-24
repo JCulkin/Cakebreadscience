@@ -50,7 +50,7 @@
 .ps .vid-link:hover{background:rgba(255,255,255,.22)}
 </style>
 </head>
-<body class="subj-chemistry" data-status="draft" data-updated="2026-12-20" data-topic="chemistry/2a" data-deck-ui="v2">
+<body class="subj-chemistry" data-status="draft" data-updated="2026-12-24" data-topic="chemistry/2a" data-deck-ui="v2">
 <div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
 <header class="lhead">
   <div class="kick">IGCSE Chemistry · 2 Inorganic chemistry · Class Slides</div>
@@ -173,10 +173,31 @@
     </aside>
   </section>
 
-  <!-- S6: GENERAL EQUATION WITH WATER — IN-PLACE PILL SWAP + CLOSE-UP THUMBNAILS (PPTX S7) -->
+  <!-- S6: REAL-WORLD HOOK — SODIUM IN THE RIVER (2026 GD PPTX S7) -->
+  <section class="ps darkbg" data-nomatch style="background:#0d1117;color:#fff">
+    <h2 style="color:#fff">A pound of sodium <span style="color:#facc15">in a river</span></h2>
+    <div class="row" style="gap:34px;align-items:center">
+      <div style="flex:1.25">
+        <img src="img/pptx-na-river.webp" alt="Person throwing a lump of sodium metal into a wide river" style="width:100%;max-height:530px;object-fit:cover;border-radius:16px;box-shadow:0 12px 32px rgba(0,0,0,.45)">
+      </div>
+      <div class="pt-stack" style="flex:.75;gap:22px">
+        <div style="font:800 35px/1.28 'Barlow',Arial,sans-serif;color:#f8fafc">Predict what happens the instant it hits the water!</div>
+        <div style="font:700 32px/1.4 'Barlow',Arial,sans-serif;color:#cbd5e1" data-s="1">
+          • Rapid <b style="color:#fde047">hydrogen gas (H<sub>2</sub>)</b> + intense heat → explosions!<br>
+          • Leaves <b style="color:#d8b4fe">alkaline NaOH(aq)</b> behind
+        </div>
+      </div>
+    </div>
+    <aside class="t-note">
+      <h4>Discussion hook (2026 PPTX S7)</h4>
+      <p>Use this real photo to get students predicting before showing the general equation: heat + hydrogen gas + air = explosions, plus corrosive sodium hydroxide dissolved in water.</p>
+    </aside>
+  </section>
+
+  <!-- S7: GENERAL EQUATION WITH WATER — IN-PLACE PILL SWAP + pH SCALE (2026 GD PPTX S5 & S8) -->
   <section class="ps" data-nomatch>
     <h2>Alkali metals + <span class="em">cold water</span></h2>
-    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:34px;padding-bottom:26px">
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:24px;padding-bottom:10px">
       <div class="g1-ex-block" data-g1-group="w" data-g1-idx="0">
         <div class="g1-ex-bar">
           <div class="rx-pills">
@@ -190,15 +211,20 @@
           </div>
           <button type="button" class="g1-ex-btn nonav" data-g1-cycle="w" title="Cycle example">↻ Example</button>
         </div>
-        <div class="g1-ex-formula"><span class="note">Every alkali metal gives the <b>same two product types</b> — proving they are one chemical family!</span></div>
+        <div class="g1-ex-formula"><span class="note">Every alkali metal gives the <b>same two product types</b> — one chemical family!</span></div>
       </div>
 
-      <div class="row" style="gap:28px;margin-top:6px" data-s="1">
-        <div class="pt-item" style="--pc:#7c3aed;flex:1">
-          <div class="pt-b"><b style="color:var(--pc)">Why "alkali" metals?</b> Metal hydroxide dissolves to make an <b style="color:#7c3aed">alkaline solution</b> (turns universal indicator <b style="color:#7c3aed">purple / blue</b>).</div>
+      <div class="row" style="gap:28px;align-items:center;margin-top:4px" data-s="1">
+        <div style="flex:.92;display:flex;justify-content:center">
+          <img src="img/pptx-ph-scale.webp" alt="Universal indicator pH scale from 0 acidic red to 14 strongly alkaline purple" style="width:100%;max-height:210px;object-fit:contain;border-radius:12px;mix-blend-mode:multiply">
         </div>
-        <div class="pt-item" style="--pc:#b45309;flex:1">
-          <div class="pt-b"><b style="color:var(--pc)">Fizzing gas = hydrogen (H<sub>2</sub>)</b> — NEVER oxygen! Squeaky pop with a lit splint.</div>
+        <div class="pt-stack" style="flex:1.08;gap:14px">
+          <div class="pt-item" style="--pc:#7c3aed">
+            <div class="pt-b"><b style="color:var(--pc)">Alkaline solution:</b> metal hydroxide turns indicator <b style="color:#7c3aed">purple</b> (pH 12–14).</div>
+          </div>
+          <div class="pt-item" style="--pc:#b45309">
+            <div class="pt-b"><b style="color:var(--pc)">Fizzing gas = H<sub>2</sub></b> (squeaky pop — NEVER oxygen!).</div>
+          </div>
         </div>
       </div>
     </div>
@@ -256,23 +282,26 @@
     </div>
   </section>
 
-  <!-- S10: SUMMARY TABLE — COMPARING LI, NA, K WITH WATER -->
+  <!-- S11: SUMMARY TABLE — COMPARING LI, NA, K WITH WATER + REAL PHOTO STRIP -->
   <section class="ps" data-nomatch>
     <h2>Comparing <span class="em">Li, Na &amp; K</span> in water</h2>
-    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:22px">
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px">
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:22px">
+        <img src="img/g1-li-water.webp" alt="Lithium fizzing gently on purple water" style="width:100%;height:190px;object-fit:cover;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.15)">
+        <img src="img/g1-na-water.webp" alt="Molten sodium ball skimming on water with yellow flame" style="width:100%;height:190px;object-fit:cover;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.15)">
+        <img src="img/g1-k-water.webp" alt="Potassium burning violently with a lilac flame" style="width:100%;height:190px;object-fit:cover;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.15)">
+      </div>
       <table class="cmp" style="font-size:32px;margin:0">
         <thead>
-          <tr><th>Metal</th><th>Speed &amp; fizzing</th><th>Melts?</th><th>Flame</th><th>Alkaline product</th></tr>
+          <tr><th>Metal</th><th>Fizzing</th><th>Melts?</th><th>Flame</th><th>Products</th></tr>
         </thead>
         <tbody>
-          <tr><th style="color:#dc2626">Lithium (Li)</th><td>Steady fizz, slow</td><td>No (stays solid)</td><td>None (unless lit)</td><td>LiOH(aq) + H<sub>2</sub></td></tr>
-          <tr><th style="color:#ca8a04">Sodium (Na)</th><td>Rapid fizz, fast</td><td><b>Yes — silvery ball</b></td><td>Occasional <b style="color:#ca8a04">yellow</b></td><td>NaOH(aq) + H<sub>2</sub></td></tr>
-          <tr><th style="color:#7c3aed">Potassium (K)</th><td>Violent, very fast</td><td><b>Yes — instantly</b></td><td>Instant <b style="color:#7c3aed">lilac</b></td><td>KOH(aq) + H<sub>2</sub></td></tr>
+          <tr><th style="color:#dc2626">Lithium</th><td>Steady</td><td>No</td><td>None</td><td>LiOH + H<sub>2</sub></td></tr>
+          <tr><th style="color:#ca8a04">Sodium</th><td>Rapid</td><td><b>Silvery ball</b></td><td><b style="color:#ca8a04">Yellow</b></td><td>NaOH + H<sub>2</sub></td></tr>
+          <tr><th style="color:#7c3aed">Potassium</th><td>Violent</td><td><b>Instantly</b></td><td><b style="color:#7c3aed">Lilac</b></td><td>KOH + H<sub>2</sub></td></tr>
         </tbody>
       </table>
-      <div class="pt-item" style="--pc:#c8001e" data-s="1">
-        <div class="pt-b"><b>Family proof:</b> All float, fizz (H<sub>2</sub>), and make alkaline hydroxides. <b>Trend proof:</b> Reactivity <b>increases</b> down Group 1 (<b>Li &lt; Na &lt; K</b>).</div>
-      </div>
+      <div class="rule-strip" data-s="1">Reactivity <b>increases down Group 1</b>: Li &lt; Na &lt; K (all float, fizz H<sub>2</sub>, make alkalis).</div>
     </div>
   </section>
 
@@ -313,10 +342,10 @@
     </div>
   </section>
 
-  <!-- S13: REACTIONS WITH OXYGEN IN AIR — IN-PLACE PILL SWAP (PPTX S14 & S15) -->
+  <!-- S14: REACTIONS WITH OXYGEN IN AIR — IN-PLACE PILL SWAP + REAL OXIDES (2026 GD PPTX S15–S17) -->
   <section class="ps" data-nomatch>
     <h2>Alkali metals + <span class="em">oxygen</span> (in air)</h2>
-    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:32px;padding-bottom:24px">
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:26px;padding-bottom:10px">
       <div class="g1-ex-block" data-g1-group="o" data-g1-idx="0">
         <div class="g1-ex-bar">
           <div class="rx-pills">
@@ -332,42 +361,63 @@
         <div class="g1-ex-formula"><span class="note">Freshly cut alkali metals react with O<sub>2</sub> in air and <b style="color:#111">tarnish dull grey</b>.</span></div>
       </div>
 
-      <div class="pt-item" style="--pc:#c8001e" data-s="1">
-        <div class="pt-b"><b>Same trend as with water ↓</b> — Lithium tarnishes <b>slowly</b> → Sodium tarnishes <b>quickly</b> → Potassium tarnishes <b>almost immediately</b>!</div>
+      <div class="row" style="gap:28px;align-items:center" data-s="1">
+        <img src="img/pptx-oxides-grid.webp" alt="Collection of real metal oxide powders in wooden sample trays" style="height:195px;width:auto;max-width:340px;object-fit:cover;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.16)">
+        <div class="pt-item" style="--pc:#c8001e;flex:1">
+          <div class="pt-b"><b>Same trend ↓</b> — Lithium tarnishes <b>slowly</b> → Sodium <b>quickly</b> → Potassium <b>almost immediately</b>!</div>
+        </div>
       </div>
     </div>
     <aside class="t-note">
       <h4>Examiner note (beyond basic tarnishing)</h4>
-      <p>At IGCSE, write simple oxides (<b>Li₂O, Na₂O, K₂O</b>) for tarnishing in air. When burned vigorously in pure oxygen, sodium also forms peroxide (Na₂O₂) and potassium forms peroxide/superoxide (KO₂) — interesting extension from your PPTX S14, not required to memorise for IGCSE.</p>
+      <p>At IGCSE, write simple oxides (<b>Li₂O, Na₂O, K₂O</b>) for tarnishing in air. When burned vigorously in pure oxygen, sodium also forms peroxide (Na₂O₂) and potassium forms peroxide/superoxide (KO₂) — interesting extension from your PPTX S17, not required to memorise for IGCSE.</p>
     </aside>
   </section>
 
-  <!-- S14: BURNING OTHER METALS IN OXYGEN (PPTX S16–S20) -->
+  <!-- S15: BURNING OTHER METALS IN OXYGEN (2026 GD PPTX S23–S25) -->
   <section class="ps" data-nomatch>
     <h2>Burning metals <span class="em">in oxygen</span></h2>
     <div class="row" style="gap:34px;align-items:center">
-      <div style="flex:1.25;display:flex;flex-direction:column;gap:16px">
-        <div class="mid" style="font-size:33px">Heating supplies <b>activation energy</b> so less reactive metals also form metal oxides:</div>
-        <table class="cmp" style="font-size:30px;margin:0">
+      <div style="flex:1.18;display:flex;flex-direction:column;gap:16px">
+        <div class="mid" style="font-size:32px">Less reactive metals need heat to form metal oxides:</div>
+        <table class="cmp" style="font-size:31px;margin:0">
           <thead>
-            <tr><th>Metal</th><th>Observation when heated</th><th>Balanced equation</th></tr>
+            <tr><th>Metal</th><th>Observation</th><th>Equation</th></tr>
           </thead>
           <tbody>
-            <tr><th>Magnesium</th><td>Dazzling white flame → white ash</td><td><b>2Mg + O<sub>2</sub> → 2MgO</b></td></tr>
-            <tr><th>Iron</th><td>Glows red &amp; sparkles → brown-black</td><td><b>4Fe + 3O<sub>2</sub> → 2Fe<sub>2</sub>O<sub>3</sub></b></td></tr>
-            <tr><th>Copper</th><td>Turns red/orange → black coating</td><td><b>2Cu + O<sub>2</sub> → 2CuO</b></td></tr>
+            <tr><th>Magnesium</th><td>Bright white flame → white ash</td><td><b>2Mg + O<sub>2</sub> → 2MgO</b></td></tr>
+            <tr><th>Iron</th><td>Red sparks → brown-black solid</td><td><b>4Fe + 3O<sub>2</sub> → 2Fe<sub>2</sub>O<sub>3</sub></b></td></tr>
+            <tr><th>Copper</th><td>Glows → black coating</td><td><b>2Cu + O<sub>2</sub> → 2CuO</b></td></tr>
           </tbody>
         </table>
       </div>
-      <div style="flex:.72;display:flex;flex-direction:column;align-items:center;gap:14px">
-        <img src="img/pptx-oxides-powders.webp" alt="Piles of different coloured metal oxide powders" style="width:100%;max-height:340px;object-fit:cover;border-radius:16px;box-shadow:0 8px 22px rgba(0,0,0,.16)">
-        <div style="font:700 28px/1.2 'Barlow',Arial,sans-serif;color:#475569;text-align:center">Metal oxides are solid powders — alkali metals react even <b>without</b> heating!</div>
+      <div style="flex:.78;display:flex;flex-direction:column;align-items:center;gap:14px">
+        <img src="img/pptx-burning-metal.webp" alt="Metal burning with bright white sparks in a chemistry demonstration" style="width:100%;max-height:220px;object-fit:cover;border-radius:14px;box-shadow:0 8px 20px rgba(0,0,0,.16)">
+        <img src="img/pptx-oxides-powders.webp" alt="Piles of different coloured metal oxide powders" style="width:100%;max-height:220px;object-fit:cover;border-radius:14px;box-shadow:0 8px 20px rgba(0,0,0,.16)">
       </div>
     </div>
     <aside class="t-note">
-      <h4>Video link (from PPTX S18)</h4>
+      <h4>Video link (from PPTX S23)</h4>
       <p>Optional demo clip of burning metals in oxygen: <a href="https://www.youtube.com/watch?v=hQyJIxiSvUA" target="_blank" rel="noopener">YouTube demo ↗</a>. Contrast this with Group 1: magnesium/iron/copper need a Bunsen burner, whereas lithium, sodium and potassium tarnish at room temperature!</p>
     </aside>
+  </section>
+
+  <!-- S16: WHITEBOARD PRACTICE — BALANCING GROUP 1 EQUATIONS (2026 GD PPTX S21–S22) -->
+  <section class="ps" data-nomatch>
+    <i class="sico wb"></i>
+    <h2>Balance <span class="em">Group 1 equations</span></h2>
+    <div class="row" style="gap:34px;align-items:center">
+      <div class="pt-stack" style="flex:1.22;gap:20px">
+        <div class="pt-item" style="--pc:#dc2626"><div class="pt-b"><b>1.</b> 2Li + 2H<sub>2</sub>O → 2LiOH + <b style="color:#64748b">___</b> <span data-s="1" style="color:#005e22;font-weight:900">→ H<sub>2</sub></span></div></div>
+        <div class="pt-item" style="--pc:#ca8a04"><div class="pt-b"><b>2.</b> 4Na + O<sub>2</sub> → <b style="color:#64748b">___</b> Na<sub>2</sub>O <span data-s="2" style="color:#005e22;font-weight:900">→ 2</span></div></div>
+        <div class="pt-item" style="--pc:#7c3aed"><div class="pt-b"><b>3.</b> <b style="color:#64748b">___</b> K + 2H<sub>2</sub>O → 2KOH + H<sub>2</sub> <span data-s="3" style="color:#005e22;font-weight:900">→ 2</span></div></div>
+        <div class="pt-item" style="--pc:#15803d"><div class="pt-b"><b>4.</b> 4Li + <b style="color:#64748b">___</b> O<sub>2</sub> → 2Li<sub>2</sub>O <span data-s="4" style="color:#005e22;font-weight:900">→ 1 (just O<sub>2</sub>)</span></div></div>
+      </div>
+      <div style="flex:.75;display:flex;flex-direction:column;align-items:center;gap:12px">
+        <img src="img/pptx-li-pellets.webp" alt="Close-up of dull grey lithium metal pellets" style="width:100%;max-height:360px;object-fit:cover;border-radius:16px;box-shadow:0 8px 22px rgba(0,0,0,.16)">
+        <div style="font:800 28px/1.2 'Barlow',Arial,sans-serif;color:#475569;text-align:center">Same pattern for every Group 1 metal!</div>
+      </div>
+    </div>
   </section>
 
   <!-- S15: PREDICTING RUBIDIUM & CAESIUM — FULL-BLEED DARK SPLIT (PPTX S21–S22) -->
@@ -511,25 +561,25 @@
   <section class="ps" data-nomatch><h2>Exam question: Li, Na &amp; K in water (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C2a-02" data-part="b" data-view="question" data-nohd="1"></div></section>
   <section class="ps" data-nomatch><h2>Mark scheme: Li, Na &amp; K in water (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C2a-02" data-part="b" data-view="answer" data-nohd="1"></div></section>
 
-  <section class="ps" data-nomatch><h2>Exam question: predicting rubidium (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C2a-03" data-part="a" data-view="question" data-nohd="1"></div></section>
-  <section class="ps" data-nomatch><h2>Mark scheme: predicting rubidium (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C2a-03" data-part="a" data-view="answer" data-nohd="1"></div></section>
-  <section class="ps" data-nomatch><h2>Exam question: rubidium in water (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C2a-03" data-part="b" data-view="question" data-nohd="1"></div></section>
-  <section class="ps" data-nomatch><h2>Mark scheme: rubidium in water (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C2a-03" data-part="b" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Exam question: predicting rubidium (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C2a-03" data-part="a" data-view="question" data-nohd="1" data-img="img/pptx-cs-crystals.webp" data-alt="Alkali metal crystals in sealed glass ampoule" data-cap="Lower Group 1 alkali metal"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: predicting rubidium (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C2a-03" data-part="a" data-view="answer" data-nohd="1" data-img="img/pptx-cs-crystals.webp" data-alt="Alkali metal crystals in sealed glass ampoule" data-cap="Lower Group 1 alkali metal"></div></section>
+  <section class="ps" data-nomatch><h2>Exam question: rubidium in water (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C2a-03" data-part="b" data-view="question" data-nohd="1" data-img="img/pptx-cs-boom.webp" data-alt="Explosive reaction of heavy alkali metal with water" data-cap="Heavy alkali metal + water"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: rubidium in water (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C2a-03" data-part="b" data-view="answer" data-nohd="1" data-img="img/pptx-cs-boom.webp" data-alt="Explosive reaction of heavy alkali metal with water" data-cap="Heavy alkali metal + water"></div></section>
 
-  <section class="ps" data-nomatch><h2>Exam Q: identifying metals (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C2a-04" data-part="a" data-view="question" data-nohd="1"></div></section>
-  <section class="ps" data-nomatch><h2>Mark scheme: identifying metals (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C2a-04" data-part="a" data-view="answer" data-nohd="1"></div></section>
-  <section class="ps" data-nomatch><h2>Exam Q: identifying metals (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C2a-04" data-part="b" data-view="question" data-nohd="1"></div></section>
-  <section class="ps" data-nomatch><h2>Mark scheme: metals (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C2a-04" data-part="b" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Exam Q: identifying metals (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C2a-04" data-part="a" data-view="question" data-nohd="1" data-img="img/pptx-flames.webp" data-alt="Flame colours of alkali metals" data-cap="Group 1 flame colours"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: identifying metals (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C2a-04" data-part="a" data-view="answer" data-nohd="1" data-img="img/pptx-flames.webp" data-alt="Flame colours of alkali metals" data-cap="Group 1 flame colours"></div></section>
+  <section class="ps" data-nomatch><h2>Exam Q: identifying metals (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C2a-04" data-part="b" data-view="question" data-nohd="1" data-img="img/g1-k-water.webp" data-alt="Potassium burning with a lilac flame on water" data-cap="Potassium + cold water"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: metals (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C2a-04" data-part="b" data-view="answer" data-nohd="1" data-img="img/g1-k-water.webp" data-alt="Potassium burning with a lilac flame on water" data-cap="Potassium + cold water"></div></section>
 
-  <section class="ps" data-nomatch><h2>Exam Q: heating in oxygen (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C2a-05" data-part="a" data-view="question" data-nohd="1"></div></section>
-  <section class="ps" data-nomatch><h2>Mark scheme: heating in oxygen (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C2a-05" data-part="a" data-view="answer" data-nohd="1"></div></section>
-  <section class="ps" data-nomatch><h2>Exam Q: heating in oxygen (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C2a-05" data-part="b" data-view="question" data-nohd="1"></div></section>
-  <section class="ps" data-nomatch><h2>Mark scheme: heating in oxygen (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C2a-05" data-part="b" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Exam Q: heating in oxygen (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C2a-05" data-part="a" data-view="question" data-nohd="1" data-img="img/pptx-oxides-powders.webp" data-alt="Coloured metal oxide powders" data-cap="Metal oxide powders"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: heating in oxygen (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C2a-05" data-part="a" data-view="answer" data-nohd="1" data-img="img/pptx-oxides-powders.webp" data-alt="Coloured metal oxide powders" data-cap="Metal oxide powders"></div></section>
+  <section class="ps" data-nomatch><h2>Exam Q: heating in oxygen (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C2a-05" data-part="b" data-view="question" data-nohd="1" data-img="img/pptx-burning-metal.webp" data-alt="Metal burning brightly in oxygen" data-cap="Burning metal in oxygen"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: heating in oxygen (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C2a-05" data-part="b" data-view="answer" data-nohd="1" data-img="img/pptx-burning-metal.webp" data-alt="Metal burning brightly in oxygen" data-cap="Burning metal in oxygen"></div></section>
 
-  <section class="ps" data-nomatch><h2>Exam Q: safety &amp; gas test (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C2a-06" data-part="a" data-view="question" data-nohd="1"></div></section>
-  <section class="ps" data-nomatch><h2>Mark scheme: safety &amp; gas test (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C2a-06" data-part="a" data-view="answer" data-nohd="1"></div></section>
-  <section class="ps" data-nomatch><h2>Exam Q: safety &amp; gas test (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C2a-06" data-part="b" data-view="question" data-nohd="1"></div></section>
-  <section class="ps" data-nomatch><h2>Mark scheme: safety &amp; gas test (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C2a-06" data-part="b" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Exam Q: safety &amp; gas test (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C2a-06" data-part="a" data-view="question" data-nohd="1" data-img="img/pptx-ph-scale.webp" data-alt="Universal indicator pH scale" data-cap="Universal indicator pH scale"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: safety &amp; gas test (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C2a-06" data-part="a" data-view="answer" data-nohd="1" data-img="img/pptx-ph-scale.webp" data-alt="Universal indicator pH scale" data-cap="Universal indicator pH scale"></div></section>
+  <section class="ps" data-nomatch><h2>Exam Q: safety &amp; gas test (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C2a-06" data-part="b" data-view="question" data-nohd="1" data-img="img/pptx-na-river.webp" data-alt="Sodium metal thrown into river" data-cap="Alkali metal safety"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: safety &amp; gas test (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C2a-06" data-part="b" data-view="answer" data-nohd="1" data-img="img/pptx-na-river.webp" data-alt="Sodium metal thrown into river" data-cap="Alkali metal safety"></div></section>
 
   <section class="ps" data-auto="quiz"></section>
 </div>

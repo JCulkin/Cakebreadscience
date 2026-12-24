@@ -11,6 +11,7 @@ General site pedagogy lives in `research-and-design.md` (don't repeat it here); 
 ---
 
 ## 1. Pre-Flight & Workflow (Carbon vs Neon)
+- **Authoritative `.pptx` source (UNBREAKABLE):** ALL teacher `.pptx` files live strictly under **`G:\My Drive\2. Science\`** (Google Drive FS — check `Test-Path "G:\My Drive\2. Science"` directly, since `Get-PSDrive` can omit virtual mounts). **NEVER read, render, or extract from `OneDrive` / `BACKUP 2.9.2024`** — that is an outdated 2024 archive.
 - **Model split:** Use **Carbon** for bulk first-draft builds (`deck.html` + `index.html` from raw `.pptx` + spec), bespoke SVGs, 2×2 hinges, and 3-slide Physics spines; use **Neon** for fast iterative tweaks during Staging Review and `freeze.py` runs.
 - **Inspect 5 shared sources before drafting any topic:**
   1. **Spec CLI pre-flight (MANDATORY):** Run `python tools/lessons/verify_lesson.py --spec <subj>/<code>` to read verbatim Double Award (`js/spec.js`) and Single Award (`CBSCourse.SA` / `SA_TEXT`) points. Points omitted from `js/spec.js` (e.g. `P3.24–3.29`, `C2.33`, `C2.40–2.41`, `C3.5–3.7`, `C3.19–3.22`) are **Beyond IGCSE** (`<i class="stag beyond">` / `<details class="beyond-block">`), NEVER `DA-only`.
