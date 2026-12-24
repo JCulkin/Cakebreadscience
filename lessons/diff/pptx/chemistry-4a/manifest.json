@@ -1,9 +1,9 @@
 {
   "topic": "chemistry/4a",
   "source": "Chemistry 4a - Hydrocarbons.pptx",
-  "total": 22,
-  "origTotal": 22,
-  "slideRange": "1-22",
+  "total": 29,
+  "origTotal": 29,
+  "slideRange": "1-29",
   "slides": [
     {
       "num": 1,
@@ -44,120 +44,169 @@
       "num": 6,
       "origNum": 6,
       "img": "/lessons/diff/pptx/chemistry-4a/slide-06.webp",
-      "title": "Chemical formulas – E.g. butane",
-      "text": "Chemical formulas – E.g. butane 6 Molecular formula: C 4 H 10 Empirical formula: C 2 H 5 General formula: C n H 2n+2 Structural formula: CH 3 CH 2 CH 2 CH 3 Displayed formula: C C C C H H H H H H H H H H"
+      "title": "Butane:",
+      "text": "Butane: 6 C 4 H 10 C C C C H H H H H H H H H H"
     },
     {
       "num": 7,
       "origNum": 7,
       "img": "/lessons/diff/pptx/chemistry-4a/slide-07.webp",
-      "title": "Representing Organic Compounds",
-      "text": "Representing Organic Compounds Molecular formula: the actual number of atoms of each element in a molecule. E.g. butane has the molecular formula C 4 H 10 . Empirical formula: the simplest whole number ratio of atoms of each element in a molecule. E.g. butane has the empirical formula C 2 H 5 . General formula: applies to families of compounds. A simplified expression for a family of compounds that gives the molecular formula for any of its members. E.g. butane is an alkane , which has the general formula C n H 2n+2 : for every n carbon atom, there are 2n+2 hydrogen atoms 7"
+      "title": "Chemical formulas – E.g. butane",
+      "text": "Chemical formulas – E.g. butane 7 Molecular formula: C 4 H 10 Empirical formula: C 2 H 5 General formula: C n H 2n+2 Structural formula: CH 3 CH 2 CH 2 CH 3 Displayed formula: C C C C H H H H H H H H H H"
     },
     {
       "num": 8,
       "origNum": 8,
       "img": "/lessons/diff/pptx/chemistry-4a/slide-08.webp",
       "title": "Representing Organic Compounds",
-      "text": "Representing Organic Compounds The displayed formula shows graphically the spatial arrangement of atoms and their bonds The structural formula shows how the compound is arranged carbon by carbon, without showing the actual bonds. Butane has the structural formula CH 3 CH 2 CH 2 CH 3 8 C C C C H H H H H H H H H H The displayed formula of butane."
+      "text": "Representing Organic Compounds Molecular formula: the actual number of atoms of each element in a molecule. E.g. butane has the molecular formula C 4 H 10 . Empirical formula: the simplest whole number ratio of atoms of each element in a molecule. E.g. butane has the empirical formula C 2 H 5 . General formula: applies to families of compounds. A simplified expression for a family of compounds that gives the molecular formula for any of its members. E.g. butane is an alkane , which has the general formula C n H 2n+2 : for every n carbon atom, there are 2n+2 hydrogen atoms 8"
     },
     {
       "num": 9,
       "origNum": 9,
       "img": "/lessons/diff/pptx/chemistry-4a/slide-09.webp",
-      "title": "Homologous Series",
-      "text": "Homologous Series A homologous series is a group of compounds represented by the same general formula The alkenes are represented by C n H 2n The alkanes are represented by C n H 2n+2 Molecules in a homologous series will also have the same functional group . Functional group: a group of atoms bonded together in a specific arrangement . This arrangement influences the physical and chemical properties of the series. 9 FUNCTIONAL GROUP OF AN ALKANE C C H H H H C C H H FUNCTIONAL GROUP OF AN ALKENE"
+      "title": "Representing Organic Compounds",
+      "text": "Representing Organic Compounds The displayed formula shows graphically the spatial arrangement of atoms and their bonds The structural formula shows how the compound is arranged carbon by carbon, without showing the actual bonds. Butane has the structural formula CH 3 CH 2 CH 2 CH 3 9 C C C C H H H H H H H H H H The displayed formula of butane."
     },
     {
       "num": 10,
       "origNum": 10,
       "img": "/lessons/diff/pptx/chemistry-4a/slide-10.webp",
-      "title": "Isomers",
-      "text": "Isomers Isomers are compounds with the same molecular formula , but whose atoms are arranged differently . Isomers will have different structural formulas . Isomers usually have similar chemical properties , but different physical properties . Butane and methylpropane both have the molecular formula C 4 H 10 Butane has a boiling point of -1°C, methylpropane of -12°C. 10 C C C C H H H H H H H H H H BUTANE ( C 4 H 10 ) C C C H H H H H H H C H H H METHYLPROPANE ( C 4 H 10 )"
+      "title": "Video – molecular and empirical formulae",
+      "text": "Video – molecular and empirical formulae 10"
     },
     {
       "num": 11,
       "origNum": 11,
       "img": "/lessons/diff/pptx/chemistry-4a/slide-11.webp",
-      "title": "Naming Organic Compounds",
-      "text": "Naming Organic Compounds Organic compounds have a prefix and a suffix . The prefix indicates how many carbon atoms there are in the longest chain of the compound. The suffix indicates the functional group of the compound. Alkanes have the suffix - ane . Alkenes have the suffix -ene . Organic compounds naming (nomenclature) is governed by the International Union of Pure and Applied Chemistry 11"
+      "title": "Homologous Series",
+      "text": "Homologous Series Homologous series - group of compounds represented by the same general formula Alkanes - C n H 2n+2 Alkenes - C n H 2n Molecules in a homologous series have the same functional group . Functional group: a group of atoms bonded together in a specific arrangement . This arrangement influences the physical and chemical properties of the series. 11 FUNCTIONAL GROUP OF AN ALKANE C C H H H H … … … … C C H H FUNCTIONAL GROUP OF AN ALKENE"
     },
     {
       "num": 12,
       "origNum": 12,
       "img": "/lessons/diff/pptx/chemistry-4a/slide-12.webp",
       "title": "12",
-      "text": "12 This molecule has 6 carbon atoms and 14 hydrogen atoms . It has a straight chain of 6 carbon atoms so has the prefix hex . It belongs to the alkane family and follows the homologous series C n H 2n+2 . This molecule is hexane ."
+      "text": "12"
     },
     {
       "num": 13,
       "origNum": 13,
       "img": "/lessons/diff/pptx/chemistry-4a/slide-13.webp",
-      "title": "13",
-      "text": "13 This molecule has 3 carbon atoms and 6 hydrogen atoms . It has a straight chain of 3 carbon atoms so has the prefix prop . It belongs to the alkene family and follows the homologous series C n H 2n . This molecule is propene ."
+      "title": "Naming Organic Compounds",
+      "text": "Naming Organic Compounds Organic compounds have a prefix and a suffix . The prefix indicates how many carbon atoms there are in the longest chain of the compound. The suffix indicates the functional group Alkanes have the suffix - ane . Alkenes have the suffix - ene . 13"
     },
     {
       "num": 14,
       "origNum": 14,
       "img": "/lessons/diff/pptx/chemistry-4a/slide-14.webp",
       "title": "14",
-      "text": "14 This molecule has 4 carbon atoms and 8 hydrogen atoms . It has a straight chain of 4 carbon atoms so has the prefix but . The functional group (the C=C bond) starts on the second carbon . It belongs to the alkene family and follows the homologous series C n H 2n . This molecule is but-2-ene ."
+      "text": "14"
     },
     {
       "num": 15,
       "origNum": 15,
       "img": "/lessons/diff/pptx/chemistry-4a/slide-15.webp",
       "title": "15",
-      "text": "15 This molecule has 4 carbon atoms and 10 hydrogen atoms . It has a straight chain of 3 carbon atoms so has the prefix prop . There is a methyl group ( CH 3 ) attached the second carbon in the chain. It belongs to the alkane family and follows the homologous series C n H 2n+2 . This molecule is 2-methylpropane ."
+      "text": "15 It has a chain of 6 carbon atoms so has the prefix hex- It has only C-C bonds, which is the functional group of alkanes, so the suffix is - ane This molecule is hexane"
     },
     {
       "num": 16,
       "origNum": 16,
       "img": "/lessons/diff/pptx/chemistry-4a/slide-16.webp",
-      "title": "Organic reactions",
-      "text": "Organic reactions Three key terms in organic reactions: Addition : molecules react to form a single product. Substitution : swap one part of a molecule for another. Combustion : react with oxygen, producing energy and oxides. 16"
+      "title": "16",
+      "text": "16 It has a chain of 3 carbon atoms so has the prefix prop- It has a C=C bond, which is the functional group of alkenes, so the suffix is - ene This molecule is propene"
     },
     {
       "num": 17,
       "origNum": 17,
       "img": "/lessons/diff/pptx/chemistry-4a/slide-17.webp",
       "title": "17",
-      "text": "17 Addition reactions are a type of combination Substitution reactions are a type of displacement = combustion reactions"
+      "text": "17 It has a chain of 4 carbon atoms so has the prefix but- It has a C=C bond, which is the functional group of alkenes, so the suffix is -ene This molecule is butene ADVANCED The C=C bond is on the 2 nd carbon, so to be really specific it is but-2-ene"
     },
     {
       "num": 18,
       "origNum": 18,
       "img": "/lessons/diff/pptx/chemistry-4a/slide-18.webp",
-      "title": "Reactions Involving Organic Compounds",
-      "text": "Reactions Involving Organic Compounds In addition reactions , 2+ molecules combine to form a larger molecule . e.g. the addition of ethene and steam to form ethanol ( C 2 H 5 OH ): C 2 H 4 (g) + H 2 O (g) → C 2 H 5 OH (l) 18"
+      "title": "18",
+      "text": "18 This molecule has 4 carbon atoms and 10 hydrogen atoms . But the longest chain is only 3 carbon atoms so has the prefix prop- . It has only C-C bonds, which is the functional group of alkanes, so the suffix is - ane This molecule is propane ADVANCED There is a methyl group ( CH 3 ) attached the 2 nd carbon in the chain. This molecule is 2-methylpropane ."
     },
     {
       "num": 19,
       "origNum": 19,
       "img": "/lessons/diff/pptx/chemistry-4a/slide-19.webp",
-      "title": "Reactions Involving Organic Compounds",
-      "text": "Reactions Involving Organic Compounds In substitution reactions , one functional group is replaced by another. e.g. the substitution of methane by chlorine under UV light to form chloromethane ( CH 3 Cl ): CH 4 (g) + Cl 2 (g) → CH 3 Cl (g) + HCl (g) 19"
+      "title": "19",
+      "text": "19"
     },
     {
       "num": 20,
       "origNum": 20,
       "img": "/lessons/diff/pptx/chemistry-4a/slide-20.webp",
-      "title": "20",
-      "text": "20 Hydrocarbons are most commonly associated with combustion reactions."
+      "title": "Isomers",
+      "text": "Isomers Isomers are compounds with the same molecular formula , but whose atoms are arranged differently . Isomers have different structural formulas . Isomers usually have similar chemical properties , but different physical properties . Butane and methylpropane both have the molecular formula C 4 H 10 Butane has a boiling point of -1°C, methylpropane of -12°C. 20 C C C C H H H H H H H H H H BUTANE ( C 4 H 10 ) C C C H H H H H H H C H H H METHYLPROPANE ( C 4 H 10 )"
     },
     {
       "num": 21,
       "origNum": 21,
       "img": "/lessons/diff/pptx/chemistry-4a/slide-21.webp",
-      "title": "Combustion is when a substance reacts rapidly with oxygen, releasing energy as heat and li",
-      "text": "Combustion is when a substance reacts rapidly with oxygen, releasing energy as heat and light. Requires three things: A continuous supply of oxygen A fuel , e.g. wood, fossil fuels, hydrocarbons, hydrogen, alcohols Heat – after some initial heat, generated heat often keeps the reaction going Combustion forms oxides – some acidic , others alkaline . 21 Reminder from 2c: Gases in the atmosphere"
+      "title": "Types of organic reactions",
+      "text": "Types of organic reactions Three key types Addition : molecules combine to form a single product. Substitution : swap one part of a molecule for another. Combustion : react with oxygen, totally breaking apart , producing energy and oxides. 21"
     },
     {
       "num": 22,
       "origNum": 22,
       "img": "/lessons/diff/pptx/chemistry-4a/slide-22.webp",
-      "title": "Reactions Involving Organic Compounds",
-      "text": "Combustion reactions: organic compounds react rapidly with oxygen ( O 2 ) to form carbon-based products and water. e.g. complete combustion of pentane C 5 H 12 (g) + 8 O 2 (g) → 5 CO 2 (g) + 6 H 2 O (l) 22 Reactions Involving Organic Compounds"
+      "title": "22",
+      "text": "22 REMINDER from 1e REMINDER from 1e Organic chemistry terms are similar to inorganic terms Addition Substitution Combustion"
+    },
+    {
+      "num": 23,
+      "origNum": 23,
+      "img": "/lessons/diff/pptx/chemistry-4a/slide-23.webp",
+      "title": "Addition reactions",
+      "text": "Addition reactions 2+ molecules combine to form a larger molecule . e.g. the addition of ethene and steam to form ethanol ( C 2 H 5 OH ): C 2 H 4 (g) + H 2 O (g) → C 2 H 5 OH (l) 23"
+    },
+    {
+      "num": 24,
+      "origNum": 24,
+      "img": "/lessons/diff/pptx/chemistry-4a/slide-24.webp",
+      "title": "Substitution reactions",
+      "text": "Substitution reactions An atom or group of atoms is replaced by something else. e.g. the substitution of hydrogen in methane by chlorine under UV light to form chloromethane ( CH 3 Cl ): CH 4 (g) + Cl 2 (g) → CH 3 Cl (g) + HCl (g) 24"
+    },
+    {
+      "num": 25,
+      "origNum": 25,
+      "img": "/lessons/diff/pptx/chemistry-4a/slide-25.webp",
+      "title": "25",
+      "text": "25 Hydrocarbons are most commonly associated with combustion reactions."
+    },
+    {
+      "num": 26,
+      "origNum": 26,
+      "img": "/lessons/diff/pptx/chemistry-4a/slide-26.webp",
+      "title": "Combustion is when a substance reacts rapidly with oxygen, releasing energy as heat and li",
+      "text": "Combustion is when a substance reacts rapidly with oxygen, releasing energy as heat and light. Requires three things: Oxygen – continuous supply F uel – e.g. wood, fossil fuels, hydrogen, hydrocarbons, or alcohols Heat – after some initial heat, generated heat often keeps the reaction going Combustion forms oxides – some acidic , others alkaline . 26 Reminder from 2c: Gases in the atmosphere"
+    },
+    {
+      "num": 27,
+      "origNum": 27,
+      "img": "/lessons/diff/pptx/chemistry-4a/slide-27.webp",
+      "title": "Combustion reactions",
+      "text": "Organic compounds react rapidly with oxygen ( O 2 ) to form carbon-based products and water. e.g. complete combustion of pentane C 5 H 12 (g) + 8 O 2 (g) → 5 CO 2 (g) + 6 H 2 O (l) 27 Combustion reactions"
+    },
+    {
+      "num": 28,
+      "origNum": 28,
+      "img": "/lessons/diff/pptx/chemistry-4a/slide-28.webp",
+      "title": "28",
+      "text": "28 Addition reactions are a type of combination Substitution reactions are a type of displacement = combustion reactions"
+    },
+    {
+      "num": 29,
+      "origNum": 29,
+      "img": "/lessons/diff/pptx/chemistry-4a/slide-29.webp",
+      "title": "Three reactions",
+      "text": "Three reactions 1 2 3 29 Ethene Water Alcohol Methane Chlorine Chloromethane Hydrochloric acid Methane Oxygen Carbon dioxide Water"
     }
   ]
 }

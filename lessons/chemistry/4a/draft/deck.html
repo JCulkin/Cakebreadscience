@@ -13,13 +13,16 @@
 <link rel="stylesheet" href="/lessons/tags.css">
 <link rel="stylesheet" href="/lessons/assets/exam-bank.css">
 <style>
+.photo-bare{width:100%;object-fit:cover;border-radius:16px;box-shadow:0 8px 22px rgba(0,0,0,.15);display:block}
+.photo-cut{display:block;max-width:100%;object-fit:contain;mix-blend-mode:multiply;background:transparent;box-shadow:none;border-radius:0}
+.ps .cap-txt{font:700 28px/1.2 'Barlow',sans-serif;color:#475569;text-align:center}
 .ps .nam-tabs{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .ps .nam-tab{font:800 29px/1 'Barlow',Arial,sans-serif;padding:12px 22px;border-radius:12px;border:3px solid #cbd5e1;background:#fff;color:#1e293b;cursor:pointer}
 .ps .nam-tab.on{background:#111;color:#fff;border-color:#111}
 .ps .nam-box{background:#fff;border:4px solid #c8001e;border-radius:18px;padding:24px 36px;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.07);width:100%;max-width:1100px}
 </style>
 </head>
-<body class="subj-chemistry" data-status="draft" data-updated="2026-12-21" data-topic="chemistry/4a" data-deck-ui="v2">
+<body class="subj-chemistry" data-status="draft" data-updated="2026-12-24" data-topic="chemistry/4a" data-deck-ui="v2">
 <div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
 <header class="lhead">
   <div class="kick">IGCSE Chemistry · 4 Organic chemistry · Class Slides</div>
@@ -31,7 +34,7 @@
 <main class="launcher-wrap">
   <div class="launcher">
     <h2>Class Slides</h2>
-    <p>Hydrocarbons, empirical, molecular, general, structural and displayed formulae, homologous series, functional groups, IUPAC naming, structural isomers, and classifying organic reactions as addition, substitution or combustion (Edexcel IGCSE specification 4.1–4.6). Click <b>Start presentation</b> below, or press <b>F</b> once presenting for full screen.</p>
+    <p>Hydrocarbons, empirical, molecular, general, structural and displayed formulae, homologous series, functional groups, IUPAC naming, structural isomers, and classifying organic reactions as addition, substitution or combustion. Click <b>Start presentation</b> below, or press <b>F</b> once presenting for full screen.</p>
     <div class="l-acts">
       <button type="button" class="l-btn main" id="launchPresent">▶ Start presentation</button>
       <button type="button" class="l-btn" id="launchOverview">▦ All slides</button>
@@ -51,7 +54,7 @@
 <div id="deck-src">
   <!-- S1: TITLE -->
   <section class="ps tslide" style="background:#0c0f14" data-nomatch>
-    <img class="tbg" src="img/c4a-hero.webp" alt="3D ball-and-stick hydrocarbon models beside a glass conical flask of golden liquid on dark slate" style="object-position:center;object-fit:cover">
+    <img class="tbg" src="img/c4a-hero.webp" alt="3D hydrocarbon models beside a glass flask of golden organic fuel on dark slate">
     <div class="tbox" style="left:56px;right:auto;max-width:600px">
       <div class="tkick">IGCSE Chemistry · Topic 4a</div>
       <h1 style="font-size:86px">Organic<br><span class="em">Chemistry</span></h1>
@@ -62,42 +65,48 @@
   <section class="ps" data-nomatch>
     <h2>What is a <span class="em">hydrocarbon</span>?</h2>
     <div style="display:flex;gap:36px;align-items:center;flex:1;min-height:0">
-      <div style="flex:1.15">
-        <img src="img/c4a-stove.webp" alt="Portable butane camping stove burning a vivid blue flame beneath a kettle in morning mountain light" style="width:100%;max-height:510px;object-fit:cover;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.16)">
+      <div style="flex:1.1">
+        <img class="photo-bare" src="img/c4a-stove.webp" alt="Portable butane camping stove burning a vivid blue flame beneath a kettle" style="max-height:500px">
       </div>
-      <div class="pt-stack" style="flex:0.85;gap:22px">
-        <div class="pt-item" style="--pc:#c8001e"><div class="pt-b"><b>Organic chemistry</b> is the study of <b>carbon</b> compounds — carbon forms 4 bonds, building huge chains and rings!</div></div>
-        <div class="pt-item" style="--pc:#1d4ed8" data-s="1"><div class="pt-b"><b>Hydrocarbon:</b> a compound of <b>hydrogen and carbon ONLY</b> (e.g. butane, C<sub>4</sub>H<sub>10</sub>).</div></div>
-        <div class="trap-box" data-s="2"><div><b>⚠ EXAMINER TRAP:</b> Always include the word <b>ONLY</b>! Ethanol (C<sub>2</sub>H<sub>5</sub>OH) is NOT a hydrocarbon — it contains oxygen!</div></div>
+      <div class="pt-stack" style="flex:0.9;gap:20px">
+        <div class="pt-item" style="--pc:#c8001e"><div class="pt-b"><b>Organic chemistry:</b> study of <b>carbon</b> compounds (C forms 4 bonds).</div></div>
+        <div class="pt-item" style="--pc:#1d4ed8" data-s="1"><div class="pt-b"><b>Hydrocarbon:</b> compound of <b>hydrogen and carbon ONLY</b>!</div></div>
+        <div class="trap-box" data-s="2"><div><b>⚠ TRAP:</b> Always write <b>ONLY</b>! Ethanol (C<sub>2</sub>H<sub>5</sub>OH) has oxygen → NOT a hydrocarbon!</div></div>
       </div>
     </div>
   </section>
 
-  <!-- S3: FIVE WAYS TO WRITE ONE MOLECULE -->
+  <!-- S3: FIVE WAYS TO WRITE BUTANE (2026 GD BUTANE LIGHTER PHOTO!) -->
   <section class="ps" data-nomatch>
     <h2>Five ways to write <span class="em">butane</span></h2>
-    <table class="cmp" style="font-size:31px;flex:1">
-      <tr><th>Formula type</th><th>What it shows</th><th>Butane example</th></tr>
-      <tr><td><b>Molecular</b></td><td>Actual number of each atom</td><td><b>C<sub>4</sub>H<sub>10</sub></b></td></tr>
-      <tr data-s="1"><td><b>Empirical</b> <i style="font-style:normal;color:#1565c0">(DA)</i></td><td>Simplest whole-number ratio</td><td><b>C<sub>2</sub>H<sub>5</sub></b></td></tr>
-      <tr data-s="2"><td><b>General</b></td><td>Rule for the whole family</td><td><b>C<sub>n</sub>H<sub>2n+2</sub></b></td></tr>
-      <tr data-s="3"><td><b>Structural</b></td><td>Carbon-by-carbon grouping</td><td><b>CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub></b></td></tr>
-      <tr data-s="4"><td><b>Displayed</b></td><td>Every atom &amp; every covalent bond</td><td>Full drawn bonds</td></tr>
-    </table>
+    <div style="display:flex;gap:30px;align-items:center;flex:1;min-height:0">
+      <div style="flex:0.42;text-align:center">
+        <img class="photo-bare" src="img/pptx-butane-lighter.webp" alt="Real pocket lighter burning liquid butane fuel" style="max-height:430px;width:auto;margin:0 auto">
+        <div class="cap-txt" style="margin-top:8px">Butane (C<sub>4</sub>H<sub>10</sub>)</div>
+      </div>
+      <table class="cmp" style="font-size:29px;flex:1">
+        <tr><th>Type</th><th>Shows…</th><th>Butane</th></tr>
+        <tr><td><b>Molecular</b></td><td>Actual atoms</td><td><b>C<sub>4</sub>H<sub>10</sub></b></td></tr>
+        <tr data-s="1"><td><b>Empirical</b></td><td>Simplest ratio</td><td><b>C<sub>2</sub>H<sub>5</sub></b></td></tr>
+        <tr data-s="2"><td><b>General</b></td><td>Family rule</td><td><b>C<sub>n</sub>H<sub>2n+2</sub></b></td></tr>
+        <tr data-s="3"><td><b>Structural</b></td><td>C-by-C groups</td><td><b>CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub></b></td></tr>
+        <tr data-s="4"><td><b>Displayed</b></td><td>Every bond</td><td>Full drawn bonds</td></tr>
+      </table>
+    </div>
   </section>
 
-  <!-- S4: MOLECULAR VS EMPIRICAL FORMULA -->
+  <!-- S4: MOLECULAR VS EMPIRICAL FORMULA (DA) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
-    <h2><span class="em">Molecular</span> vs <span class="em">empirical</span> formula</h2>
+    <h2><span class="em">Molecular</span> vs <span class="em">empirical</span></h2>
     <table class="cmp" style="font-size:32px;flex:1">
-      <tr><th>Molecule</th><th>Molecular (actual)</th><th>Divide by…</th><th>Empirical (simplest ratio)</th></tr>
+      <tr><th>Molecule</th><th>Molecular</th><th>Divide by</th><th>Empirical</th></tr>
       <tr><td><b>Butane</b></td><td>C<sub>4</sub>H<sub>10</sub></td><td>÷ 2</td><td><b style="color:#c8001e">C<sub>2</sub>H<sub>5</sub></b></td></tr>
       <tr data-s="1"><td><b>Ethene</b></td><td>C<sub>2</sub>H<sub>4</sub></td><td>÷ 2</td><td><b style="color:#15803d">CH<sub>2</sub></b></td></tr>
       <tr data-s="2"><td><b>Butene</b></td><td>C<sub>4</sub>H<sub>8</sub></td><td>÷ 4</td><td><b style="color:#15803d">CH<sub>2</sub></b></td></tr>
-      <tr data-s="3"><td><b>Propane</b></td><td>C<sub>3</sub>H<sub>8</sub></td><td>cannot simplify!</td><td><b style="color:#1d4ed8">C<sub>3</sub>H<sub>8</sub></b></td></tr>
+      <tr data-s="3"><td><b>Propane</b></td><td>C<sub>3</sub>H<sub>8</sub></td><td>cannot simplify</td><td><b style="color:#1d4ed8">C<sub>3</sub>H<sub>8</sub></b></td></tr>
     </table>
-    <div class="rule-strip" data-s="3">Notice: ALL alkenes (C<sub>n</sub>H<sub>2n</sub>) share the exact same empirical formula — <b>CH<sub>2</sub></b>!</div>
+    <div class="rule-strip" data-s="3">All alkenes (C<sub>n</sub>H<sub>2n</sub>) share the exact same empirical formula — <b>CH<sub>2</sub></b>!</div>
   </section>
 
   <!-- S5: STRUCTURAL VS DISPLAYED (STANDARD MOLECULE SVGs) -->
@@ -115,46 +124,39 @@
         <div style="font:800 31px/1.2 'Barlow',sans-serif;color:#334155">Structural: <b>CH<sub>2</sub>=CH<sub>2</sub></b></div>
       </div>
     </div>
-    <div class="rule-strip" data-s="1"><b>Displayed</b> shows EVERY covalent bond line · <b>Structural</b> writes each carbon’s attached atoms in order!</div>
+    <div class="rule-strip" data-s="1"><b>Displayed</b> shows every bond · <b>Structural</b> writes each carbon’s atoms in order!</div>
   </section>
 
   <!-- S6: WHITEBOARD — FORMULA WORKOUT -->
   <section class="ps" data-nomatch>
     <i class="sico wb"></i>
     <h2><span class="em">Formula</span> workout</h2>
-    <div class="pt-stack" style="flex:1;justify-content:center;gap:24px">
-      <div class="pt-item" style="--pc:#1d4ed8">
-        <div class="pt-b"><b>1. [DA]</b> Empirical formula of hexane (<b>C<sub>6</sub>H<sub>14</sub></b>)? <span data-s="1" style="color:#15803d;font-weight:900">→ C<sub>3</sub>H<sub>7</sub></span></div>
+    <div style="display:flex;gap:32px;align-items:center;flex:1;min-height:0">
+      <div class="pt-stack" style="flex:1.25;justify-content:center;gap:22px">
+        <div class="pt-item" style="--pc:#1d4ed8"><div class="pt-b"><b>1. [DA]</b> Empirical formula of hexane (<b>C<sub>6</sub>H<sub>14</sub></b>)? <span data-s="1" style="color:#15803d;font-weight:900">→ C<sub>3</sub>H<sub>7</sub></span></div></div>
+        <div class="pt-item" style="--pc:#0284c7"><div class="pt-b"><b>2.</b> Structural formula of propane (C<sub>3</sub>H<sub>8</sub>)? <span data-s="2" style="color:#15803d;font-weight:900">→ CH<sub>3</sub>CH<sub>2</sub>CH<sub>3</sub></span></div></div>
+        <div class="pt-item" style="--pc:#c8001e"><div class="pt-b"><b>3.</b> NOT a hydrocarbon: CH<sub>4</sub> · C<sub>3</sub>H<sub>6</sub> · CH<sub>3</sub>OH? <span data-s="3" style="color:#15803d;font-weight:900">→ CH<sub>3</sub>OH (O!)</span></div></div>
       </div>
-      <div class="pt-item" style="--pc:#0284c7">
-        <div class="pt-b"><b>2.</b> Write the <b>structural formula</b> of propane (C<sub>3</sub>H<sub>8</sub>). <span data-s="2" style="color:#15803d;font-weight:900">→ CH<sub>3</sub>CH<sub>2</sub>CH<sub>3</sub></span></div>
-      </div>
-      <div class="pt-item" style="--pc:#c8001e">
-        <div class="pt-b"><b>3.</b> Which is NOT a hydrocarbon: CH<sub>4</sub> · C<sub>3</sub>H<sub>6</sub> · CH<sub>3</sub>COOH? <span data-s="3" style="color:#15803d;font-weight:900">→ CH<sub>3</sub>COOH (has O!)</span></div>
+      <div style="flex:0.65">
+        <img class="photo-bare" src="img/pptx-gas-ring.webp" alt="Blue hydrocarbon gas stove flame" style="max-height:330px">
       </div>
     </div>
   </section>
 
-  <!-- S7: HOMOLOGOUS SERIES (DA) -->
+  <!-- S7: HOMOLOGOUS SERIES (DA + 2026 GD PHOTO) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
-    <h2>What is a <span class="em">homologous series</span>?</h2>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:26px;flex:1;align-items:center">
-      <div class="pt-item" style="--pc:#c8001e">
-        <div class="pt-h">1. Same general formula</div>
-        <div class="pt-b">e.g. every alkane fits <b>C<sub>n</sub>H<sub>2n+2</sub></b>; every alkene fits <b>C<sub>n</sub>H<sub>2n</sub></b>.</div>
+    <h2><span class="em">Homologous</span> series</h2>
+    <div style="display:flex;gap:34px;align-items:center;flex:1;min-height:0">
+      <div class="pt-stack" style="flex:1.2;gap:18px">
+        <div class="pt-item" style="--pc:#c8001e"><div class="pt-b"><b>1. Same general formula</b> (e.g. C<sub>n</sub>H<sub>2n+2</sub>)</div></div>
+        <div class="pt-item" style="--pc:#1d4ed8" data-s="1"><div class="pt-b"><b>2. Differ by –CH<sub>2</sub>–</b> between neighbours</div></div>
+        <div class="pt-item" style="--pc:#15803d" data-s="2"><div class="pt-b"><b>3. Similar chemical properties</b> (same functional group)</div></div>
+        <div class="pt-item" style="--pc:#d97706" data-s="3"><div class="pt-b"><b>4. Gradual trend in physical properties</b> (BP rises!)</div></div>
       </div>
-      <div class="pt-item" style="--pc:#1d4ed8" data-s="1">
-        <div class="pt-h">2. Differ by –CH<sub>2</sub>–</div>
-        <div class="pt-b">Each consecutive member increases by 1 carbon and 2 hydrogens (M<sub>r</sub> +14).</div>
-      </div>
-      <div class="pt-item" style="--pc:#15803d" data-s="2">
-        <div class="pt-h">3. Similar chemical properties</div>
-        <div class="pt-b">Because they all share the exact same <b>functional group</b>!</div>
-      </div>
-      <div class="pt-item" style="--pc:#d97706" data-s="3">
-        <div class="pt-h">4. Trend in physical properties</div>
-        <div class="pt-b">Boiling point and viscosity increase smoothly as chains get longer.</div>
+      <div style="flex:0.75;text-align:center">
+        <img class="photo-bare" src="img/pptx-flame-nozzle.webp" alt="Hydrocarbon petrol fuel igniting from a pump nozzle" style="max-height:370px">
+        <div class="cap-txt" style="margin-top:8px">One chemical family!</div>
       </div>
     </div>
   </section>
@@ -162,36 +164,35 @@
   <!-- S8: FUNCTIONAL GROUPS (DA) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
-    <h2>Meet the <span class="em">functional groups</span></h2>
+    <h2><span class="em">Functional</span> groups</h2>
     <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px">
-      <div class="mid" style="font-size:32px">A <b>functional group</b> is the atom or group of atoms that determines how a molecule reacts:</div>
+      <div class="mid" style="font-size:32px">The reactive group of atoms that gives a family its <b>chemical properties</b>:</div>
       <table class="cmp" style="font-size:31px">
-        <tr><th>Homologous series</th><th>Functional group</th><th>Name ending</th><th>Example</th></tr>
-        <tr><td><b>Alkanes</b></td><td>Single C–C only</td><td><b>-ane</b></td><td>Eth<b>ane</b> (C<sub>2</sub>H<sub>6</sub>)</td></tr>
-        <tr data-s="1"><td><b>Alkenes</b></td><td><b style="color:#15803d">&gt;C=C&lt;</b> double bond</td><td><b style="color:#15803d">-ene</b></td><td>Eth<b>ene</b> (C<sub>2</sub>H<sub>4</sub>)</td></tr>
-        <tr data-s="2"><td><b>Haloalkanes</b></td><td><b style="color:#ea580c">–Cl / –Br</b> halogen</td><td><b style="color:#ea580c">chloro- / bromo-</b></td><td><b>Bromo</b>methane</td></tr>
+        <tr><th>Series</th><th>Functional group</th><th>Ending</th><th>Example</th></tr>
+        <tr><td><b>Alkanes</b></td><td>Single C–C only</td><td><b>-ane</b></td><td><span style="display:inline-flex;align-items:center;gap:12px"><span>Eth<b>ane</b> (C<sub>2</sub>H<sub>6</sub>)</span><img src="/lessons/assets/molecules/svg/c2h6.svg" alt="Ethane" style="height:56px;width:auto"></span></td></tr>
+        <tr data-s="1"><td><b>Alkenes</b></td><td><b style="color:#15803d">&gt;C=C&lt;</b> double bond</td><td><b style="color:#15803d">-ene</b></td><td><span style="display:inline-flex;align-items:center;gap:12px"><span>Eth<b>ene</b> (C<sub>2</sub>H<sub>4</sub>)</span><img src="/lessons/assets/molecules/svg/c2h4.svg" alt="Ethene" style="height:56px;width:auto"></span></td></tr>
+        <tr data-s="2"><td><b>Haloalkanes</b></td><td><b style="color:#ea580c">–Cl / –Br</b> halogen</td><td><b style="color:#ea580c">chloro- / bromo-</b></td><td><b>Bromo</b>methane (CH<sub>3</sub>Br)</td></tr>
       </table>
     </div>
   </section>
 
-  <!-- S9: IUPAC NAMING RULES (DA) -->
+  <!-- S9: IUPAC NAMING RULES (DA + 2026 GD MNEMONIC PHOTO!) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <h2><span class="em">IUPAC</span> naming: prefix + suffix</h2>
-    <div style="display:grid;grid-template-columns:1.1fr 0.9fr;gap:34px;flex:1;align-items:center">
-      <table class="cmp" style="font-size:30px">
-        <tr><th>Longest C chain</th><th>Prefix</th></tr>
-        <tr><td><b>1</b> carbon</td><td><b style="color:#1d4ed8">meth-</b></td></tr>
-        <tr><td><b>2</b> carbons</td><td><b style="color:#0284c7">eth-</b></td></tr>
-        <tr><td><b>3</b> carbons</td><td><b style="color:#15803d">prop-</b></td></tr>
-        <tr><td><b>4</b> carbons</td><td><b style="color:#d97706">but-</b></td></tr>
-        <tr><td><b>5</b> carbons</td><td><b style="color:#c8001e">pent-</b></td></tr>
-        <tr><td><b>6</b> carbons</td><td><b style="color:#7c3aed">hex-</b></td></tr>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;flex:1;align-items:center">
+      <table class="cmp" style="font-size:29px">
+        <tr><th>Carbons</th><th>Prefix</th><th>Hook</th></tr>
+        <tr><td><b>1</b></td><td><b style="color:#1d4ed8">meth-</b></td><td><b>M</b>ummy</td></tr>
+        <tr><td><b>2</b></td><td><b style="color:#0284c7">eth-</b></td><td><b>E</b>ats</td></tr>
+        <tr><td><b>3</b></td><td><b style="color:#15803d">prop-</b></td><td><b>P</b>eanut</td></tr>
+        <tr><td><b>4</b></td><td><b style="color:#d97706">but-</b></td><td><b>B</b>utter</td></tr>
+        <tr><td><b>5</b></td><td><b style="color:#c8001e">pent-</b></td><td><b>P</b>ancakes</td></tr>
+        <tr><td><b>6</b></td><td><b style="color:#7c3aed">hex-</b></td><td><b>H</b>appily</td></tr>
       </table>
-      <div class="pt-stack" style="gap:20px" data-s="1">
-        <div class="pt-item" style="--pc:#1d4ed8"><div class="pt-b"><b>Step 1:</b> Count the <b>longest continuous carbon chain</b> → prefix!</div></div>
-        <div class="pt-item" style="--pc:#15803d"><div class="pt-b"><b>Step 2:</b> Spot the <b>functional group</b> → suffix (<b>-ane</b> or <b>-ene</b>)!</div></div>
-        <div class="pt-item" style="--pc:#c8001e"><div class="pt-b"><b>Step 3:</b> Use the <b>lowest number</b> for a double bond or side branch (e.g. <b>but-1-ene</b>).</div></div>
+      <div style="display:flex;flex-direction:column;gap:14px;align-items:center">
+        <img class="photo-bare" src="img/pptx-mnemonic-pancakes.webp" alt="Mummy Eats Peanut Butter Pancakes Happily mnemonic image" style="max-height:240px">
+        <div class="pt-item" style="--pc:#1d4ed8;width:100%" data-s="1"><div class="pt-b"><b>Longest chain</b> → prefix · <b>Group</b> → suffix · <b>Lowest number</b> for branches/C=C!</div></div>
       </div>
     </div>
   </section>
@@ -209,7 +210,7 @@
       </div>
       <div class="nam-box">
         <div id="namName" style="font:900 54px/1.1 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;color:#c8001e">Hexane (C₆H₁₄)</div>
-        <div id="namWhy" style="font:700 31px/1.3 'Barlow',sans-serif;color:#334155;margin-top:12px">Longest chain = <b>6 carbons (hex-)</b> · all single bonds (<b>-ane</b>) → <b>hexane</b>!</div>
+        <div id="namWhy" style="font:700 31px/1.3 'Barlow',sans-serif;color:#334155;margin-top:12px">Longest chain = <b>6 carbons (hex-)</b> · single bonds (<b>-ane</b>) → <b>hexane</b>!</div>
       </div>
     </div>
   </section>
@@ -220,7 +221,6 @@
     <h2>Isomers of <span class="em">C<sub>4</sub>H<sub>10</sub></span></h2>
     <div style="flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:14px">
       <svg viewBox="0 0 1440 310" style="width:100%;height:auto;display:block" role="img" aria-label="Structural isomers of C4H10: straight-chain butane versus branched methylpropane" font-family="Barlow,Arial,sans-serif">
-        <!-- Butane -->
         <text x="350" y="34" text-anchor="middle" font-size="34" font-weight="900" fill="#1d4ed8">BUTANE (straight chain)</text>
         <g stroke="#111" stroke-width="5" stroke-linecap="round">
           <line x1="145" y1="150" x2="555" y2="150"/>
@@ -243,54 +243,35 @@
           <circle cx="500" cy="224" r="16" fill="#fff"/><text x="500" y="224" fill="#475569">H</text>
         </g>
         <text x="350" y="290" text-anchor="middle" font-size="30" font-weight="800" fill="#334155">CH₃CH₂CH₂CH₃ · BP = −0.5 °C</text>
-
-        <!-- Methylpropane -->
-        <text x="1070" y="34" text-anchor="middle" font-size="34" font-weight="900" fill="#c8001e">METHYLPROPANE (branched)</text>
+        <text x="1070" y="24" text-anchor="middle" font-size="34" font-weight="900" fill="#c8001e">METHYLPROPANE (branched)</text>
         <g stroke="#111" stroke-width="5" stroke-linecap="round">
-          <line x1="905" y1="180" x2="1235" y2="180"/>
-          <line x1="960" y1="125" x2="960" y2="235"/><line x1="1070" y1="100" x2="1070" y2="235"/><line x1="1180" y1="125" x2="1180" y2="235"/>
-          <line x1="1010" y1="100" x2="1130" y2="100"/><line x1="1070" y1="54" x2="1070" y2="100"/>
+          <line x1="905" y1="186" x2="1235" y2="186"/>
+          <line x1="960" y1="131" x2="960" y2="241"/><line x1="1070" y1="112" x2="1070" y2="241"/><line x1="1180" y1="131" x2="1180" y2="241"/>
+          <line x1="1010" y1="112" x2="1130" y2="112"/><line x1="1070" y1="68" x2="1070" y2="112"/>
         </g>
         <g font-size="29" font-weight="900" text-anchor="middle" dominant-baseline="central">
-          <circle cx="960" cy="180" r="21" fill="#fff"/><text x="960" y="180" fill="#111">C</text>
-          <circle cx="1070" cy="180" r="21" fill="#fff"/><text x="1070" y="180" fill="#111">C</text>
-          <circle cx="1180" cy="180" r="21" fill="#fff"/><text x="1180" y="180" fill="#111">C</text>
-          <circle cx="1070" cy="100" r="21" fill="#fee2e2" stroke="#c8001e" stroke-width="3"/><text x="1070" y="100" fill="#c8001e">C</text>
-          <circle cx="892" cy="180" r="16" fill="#fff"/><text x="892" y="180" fill="#475569">H</text>
-          <circle cx="1248" cy="180" r="16" fill="#fff"/><text x="1248" y="180" fill="#475569">H</text>
-          <circle cx="960" cy="116" r="16" fill="#fff"/><text x="960" y="116" fill="#475569">H</text>
-          <circle cx="960" cy="246" r="16" fill="#fff"/><text x="960" y="246" fill="#475569">H</text>
-          <circle cx="1070" cy="246" r="16" fill="#fff"/><text x="1070" y="246" fill="#475569">H</text>
-          <circle cx="1180" cy="116" r="16" fill="#fff"/><text x="1180" y="116" fill="#475569">H</text>
-          <circle cx="1180" cy="246" r="16" fill="#fff"/><text x="1180" y="246" fill="#475569">H</text>
-          <circle cx="1002" cy="100" r="15" fill="#fff"/><text x="1002" y="100" fill="#c8001e">H</text>
-          <circle cx="1138" cy="100" r="15" fill="#fff"/><text x="1138" y="100" fill="#c8001e">H</text>
-          <circle cx="1070" cy="48" r="15" fill="#fff"/><text x="1070" y="48" fill="#c8001e">H</text>
+          <circle cx="960" cy="186" r="21" fill="#fff"/><text x="960" y="186" fill="#111">C</text>
+          <circle cx="1070" cy="186" r="21" fill="#fff"/><text x="1070" y="186" fill="#111">C</text>
+          <circle cx="1180" cy="186" r="21" fill="#fff"/><text x="1180" y="186" fill="#111">C</text>
+          <circle cx="1070" cy="112" r="21" fill="#fee2e2" stroke="#c8001e" stroke-width="3"/><text x="1070" y="112" fill="#c8001e">C</text>
+          <circle cx="892" cy="186" r="16" fill="#fff"/><text x="892" y="186" fill="#475569">H</text>
+          <circle cx="1248" cy="186" r="16" fill="#fff"/><text x="1248" y="186" fill="#475569">H</text>
+          <circle cx="960" cy="122" r="16" fill="#fff"/><text x="960" y="122" fill="#475569">H</text>
+          <circle cx="960" cy="250" r="16" fill="#fff"/><text x="960" y="250" fill="#475569">H</text>
+          <circle cx="1070" cy="250" r="16" fill="#fff"/><text x="1070" y="250" fill="#475569">H</text>
+          <circle cx="1180" cy="122" r="16" fill="#fff"/><text x="1180" y="122" fill="#475569">H</text>
+          <circle cx="1180" cy="250" r="16" fill="#fff"/><text x="1180" y="250" fill="#475569">H</text>
+          <circle cx="1002" cy="112" r="15" fill="#fff"/><text x="1002" y="112" fill="#c8001e">H</text>
+          <circle cx="1138" cy="112" r="15" fill="#fff"/><text x="1138" y="112" fill="#c8001e">H</text>
+          <circle cx="1070" cy="64" r="15" fill="#fff"/><text x="1070" y="64" fill="#c8001e">H</text>
         </g>
         <text x="1070" y="290" text-anchor="middle" font-size="30" font-weight="800" fill="#334155">CH₃CH(CH₃)CH₃ · BP = −12 °C</text>
       </svg>
-      <div class="rule-strip" data-s="1"><b>Isomers:</b> SAME molecular formula (<b>C<sub>4</sub>H<sub>10</sub></b>), DIFFERENT structural formula — you must break &amp; move a bond!</div>
+      <div class="rule-strip" data-s="1"><b>Isomers:</b> SAME molecular formula (<b>C<sub>4</sub>H<sub>10</sub></b>), DIFFERENT structural formula!</div>
     </div>
   </section>
 
-  <!-- S12: ISOMERS TRAP — BENDING VS BRANCHING (DA) -->
-  <section class="ps" data-nomatch>
-    <i class="stag da"></i>
-    <h2>Trap: <span class="em">bending ≠ branching</span></h2>
-    <div class="pt-stack" style="flex:1;justify-content:center;gap:24px">
-      <div class="pt-item" style="--pc:#dc2626">
-        <div class="pt-b">Drawing an L-shaped 4-carbon chain is STILL just <b>butane</b> — single C–C bonds rotate freely!</div>
-      </div>
-      <div class="pt-item" style="--pc:#15803d" data-s="1">
-        <div class="pt-b">To make a true isomer, you must move a carbon off an <b>end</b> onto a <b>middle</b> carbon (making a branch!).</div>
-      </div>
-      <div class="pt-item" style="--pc:#1d4ed8" data-s="2">
-        <div class="pt-b"><b>Pentane (C<sub>5</sub>H<sub>12</sub>)</b> has <b>3 isomers</b>: pentane (5-chain), 2-methylbutane (4+1), 2,2-dimethylpropane (3+1+1).</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- S13: QUICK CHECK 1 — ISOMERS (DA) -->
+  <!-- S12: QUICK CHECK 1 — ISOMERS (DA) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <i class="sico qc"></i>
@@ -302,81 +283,65 @@
       <div class="opt correct" data-s="1"><b>C</b> <span>But-1-ene (C<sub>4</sub>H<sub>8</sub>) and but-2-ene (C<sub>4</sub>H<sub>8</sub>)</span></div>
       <div class="opt"><b>D</b> <span>Methane (CH<sub>4</sub>) and chloromethane (CH<sub>3</sub>Cl)</span></div>
     </div>
-    <div class="rule-strip" data-s="1">✓ First check: do BOTH molecules have the <b>exact same molecular formula</b> (same C and H count)?</div>
+    <div class="rule-strip" data-s="1">✓ First check: do BOTH molecules have the <b>exact same molecular formula</b>?</div>
   </section>
 
-  <!-- S14: THREE ORGANIC REACTION TYPES (DA) -->
-  <section class="ps" data-nomatch>
-    <i class="stag da"></i>
-    <h2>Three <span class="em">organic reaction</span> types</h2>
-    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:26px;flex:1;align-items:center">
-      <div class="pt-item" style="--pc:#15803d">
-        <div class="pt-h">1. Addition</div>
-        <div class="pt-b">Two molecules join into <b>ONE single product</b> (double bond opens!).</div>
-      </div>
-      <div class="pt-item" style="--pc:#7c3aed" data-s="1">
-        <div class="pt-h">2. Substitution</div>
-        <div class="pt-b">One atom/group <b>swaps places</b> with another (makes <b>TWO products</b>).</div>
-      </div>
-      <div class="pt-item" style="--pc:#c8001e" data-s="2">
-        <div class="pt-h">3. Combustion</div>
-        <div class="pt-b">Fuel reacts rapidly with <b>oxygen (O<sub>2</sub>)</b> releasing heat → CO<sub>2</sub> + H<sub>2</sub>O.</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- S15: ADDITION VS SUBSTITUTION EXAMPLES (DA) -->
+  <!-- S13: ADDITION VS SUBSTITUTION (DA + 2026 GD BROMINE PHOTO) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <h2><span class="em">Addition</span> vs <span class="em">substitution</span></h2>
-    <div class="pt-stack" style="flex:1;justify-content:center;gap:26px">
-      <div class="pt-item" style="--pc:#15803d">
-        <div class="pt-h">Addition (1 + 1 = 1)</div>
-        <div class="pt-b"><b>C<sub>2</sub>H<sub>4</sub> + Br<sub>2</sub> → C<sub>2</sub>H<sub>4</sub>Br<sub>2</sub></b> &nbsp; (ethene + bromine → dibromoethane · ONE product!)</div>
+    <div style="display:flex;gap:34px;align-items:center;flex:1;min-height:0">
+      <div class="pt-stack" style="flex:1.25;gap:24px">
+        <div class="pt-item" style="--pc:#15803d">
+          <div class="pt-h">Addition (1 + 1 = 1 product!)</div>
+          <div class="pt-b"><b>C<sub>2</sub>H<sub>4</sub> + Br<sub>2</sub> → C<sub>2</sub>H<sub>4</sub>Br<sub>2</sub></b><br>Double bond opens — fast at room temp!</div>
+        </div>
+        <div class="pt-item" style="--pc:#7c3aed" data-s="1">
+          <div class="pt-h">Substitution (swap → 2 products!)</div>
+          <div class="pt-b"><b>CH<sub>4</sub> + Br<sub>2</sub> → CH<sub>3</sub>Br + HBr</b><br>1 H swaps with 1 Br in <b>UV light</b>!</div>
+        </div>
       </div>
-      <div class="pt-item" style="--pc:#7c3aed" data-s="1">
-        <div class="pt-h">Substitution (swap → 2 products)</div>
-        <div class="pt-b"><b>CH<sub>4</sub> + Br<sub>2</sub> → CH<sub>3</sub>Br + HBr</b> &nbsp; (methane + bromine in UV → 1 H swaps with 1 Br!)</div>
+      <div style="flex:0.55;text-align:center">
+        <img class="photo-cut" src="img/pptx-bromine-tube.webp" alt="Orange liquid bromine water inside a test tube" style="max-height:380px;margin:0 auto">
+        <div class="cap-txt">Bromine water</div>
       </div>
     </div>
   </section>
 
-  <!-- S16: COMBUSTION REACTIONS (DA) -->
+  <!-- S14: COMBUSTION REACTIONS (DA + 2026 GD REAL FLAMES!) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <h2><span class="em">Combustion</span> reactions</h2>
-    <div class="pt-stack" style="flex:1;justify-content:center;gap:24px">
-      <div class="pt-item" style="--pc:#0284c7">
-        <div class="pt-b"><b>Complete combustion</b> (plenty of O<sub>2</sub>): hydrocarbon + oxygen → <b>CO<sub>2</sub> + H<sub>2</sub>O</b><br>e.g. <b>CH<sub>4</sub> + 2O<sub>2</sub> → CO<sub>2</sub> + 2H<sub>2</sub>O</b></div>
+    <div style="display:flex;gap:34px;align-items:center;flex:1;min-height:0">
+      <div style="flex:0.85;display:flex;gap:14px">
+        <img class="photo-bare" src="img/pptx-four-flames.webp" alt="Four Bunsen flames changing from smoky yellow incomplete combustion to roaring blue complete combustion" style="height:370px">
       </div>
-      <div class="pt-item" style="--pc:#d97706" data-s="1">
-        <div class="pt-b"><b>Incomplete combustion</b> (limited O<sub>2</sub>): makes toxic <b>CO</b> and/or black <b>soot (C)</b> + H<sub>2</sub>O.</div>
-      </div>
-      <div class="pt-item" style="--pc:#c8001e" data-s="2">
-        <div class="pt-b">Every combustion reaction is strongly <b>exothermic</b> — releasing heat energy!</div>
+      <div class="pt-stack" style="flex:1.15;gap:20px">
+        <div class="pt-item" style="--pc:#0284c7"><div class="pt-b"><b>Complete</b> (plenty O<sub>2</sub>): <b>CO<sub>2</sub> + H<sub>2</sub>O</b><br>e.g. CH<sub>4</sub> + 2O<sub>2</sub> → CO<sub>2</sub> + 2H<sub>2</sub>O</div></div>
+        <div class="pt-item" style="--pc:#d97706" data-s="1"><div class="pt-b"><b>Incomplete</b> (limited O<sub>2</sub>): toxic <b>CO</b> &amp; black <b>soot (C)</b> + H<sub>2</sub>O.</div></div>
+        <div class="pt-item" style="--pc:#c8001e" data-s="2"><div class="pt-b">Strongly <b>exothermic</b> — releases heat energy!</div></div>
       </div>
     </div>
   </section>
 
-  <!-- S17: WHITEBOARD — CLASSIFY THE REACTION (DA) -->
+  <!-- S15: WHITEBOARD — CLASSIFY THE REACTION (DA + 2026 GD CAMPFIRE) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <i class="sico wb"></i>
     <h2><span class="em">Classify</span> each reaction</h2>
-    <div class="pt-stack" style="flex:1;justify-content:center;gap:24px">
-      <div class="pt-item" style="--pc:#15803d">
-        <div class="pt-b"><b>1.</b> C<sub>3</sub>H<sub>6</sub> + Br<sub>2</sub> → C<sub>3</sub>H<sub>6</sub>Br<sub>2</sub> <span data-s="1" style="color:#15803d;font-weight:900">→ Addition (1 product!)</span></div>
+    <div style="display:flex;gap:32px;align-items:center;flex:1;min-height:0">
+      <div class="pt-stack" style="flex:1.3;gap:22px">
+        <div class="pt-item" style="--pc:#15803d"><div class="pt-b"><b>1.</b> C<sub>3</sub>H<sub>6</sub> + Br<sub>2</sub> → C<sub>3</sub>H<sub>6</sub>Br<sub>2</sub> <span data-s="1" style="color:#15803d;font-weight:900">→ Addition</span></div></div>
+        <div class="pt-item" style="--pc:#c8001e"><div class="pt-b"><b>2.</b> C<sub>3</sub>H<sub>8</sub> + 5O<sub>2</sub> → 3CO<sub>2</sub> + 4H<sub>2</sub>O <span data-s="2" style="color:#c8001e;font-weight:900">→ Combustion</span></div></div>
+        <div class="pt-item" style="--pc:#7c3aed"><div class="pt-b"><b>3.</b> C<sub>2</sub>H<sub>6</sub> + Cl<sub>2</sub> → C<sub>2</sub>H<sub>5</sub>Cl + HCl <span data-s="3" style="color:#7c3aed;font-weight:900">→ Substitution</span></div></div>
       </div>
-      <div class="pt-item" style="--pc:#c8001e">
-        <div class="pt-b"><b>2.</b> C<sub>3</sub>H<sub>8</sub> + 5O<sub>2</sub> → 3CO<sub>2</sub> + 4H<sub>2</sub>O <span data-s="2" style="color:#c8001e;font-weight:900">→ Combustion</span></div>
-      </div>
-      <div class="pt-item" style="--pc:#7c3aed">
-        <div class="pt-b"><b>3.</b> C<sub>2</sub>H<sub>6</sub> + Cl<sub>2</sub> → C<sub>2</sub>H<sub>5</sub>Cl + HCl (UV) <span data-s="3" style="color:#7c3aed;font-weight:900">→ Substitution (H ↔ Cl)</span></div>
+      <div style="flex:0.55">
+        <img class="photo-bare" src="img/pptx-campfire.webp" alt="Bright combustion campfire flames" style="max-height:380px">
       </div>
     </div>
   </section>
 
-  <!-- S18: TRUE OR FALSE -->
+  <!-- S16: TRUE OR FALSE -->
   <section class="ps" data-nomatch>
     <h2>True or false: <span class="em">organic intro</span></h2>
     <div class="tfmid">
@@ -386,56 +351,18 @@
         <div class="tfi" data-a="t" data-why="Every consecutive member of a homologous series increases by one –CH₂– unit.">Consecutive members of a homologous series differ by –CH₂–.</div>
         <div class="tfi" data-a="f" data-why="Single bonds rotate freely — an L-shaped 4-carbon chain is still butane, NOT an isomer!">Bending a straight chain of 4 carbons into an L-shape creates a new isomer.</div>
         <div class="tfi" data-a="t" data-why="In addition reactions, two reactant molecules combine into ONE single product.">Addition reactions always form a single product.</div>
-        <div class="tfi" data-a="f" data-why="Methane + bromine makes CH₃Br + HBr (a swap → SUBSTITUTION, not addition).">Methane + bromine → bromomethane + HBr is an addition reaction.</div>
       </div>
     </div>
   </section>
 
-  <!-- S19: QUICK CHECK 2 — HYDROCARBON DEFINITION -->
-  <section class="ps" data-nomatch>
-    <i class="sico qc"></i>
-    <h2>Check: <span class="em">what is a hydrocarbon?</span></h2>
-    <div class="mid" style="font-size:32px;margin-bottom:8px">Which of these four molecules is a <b>hydrocarbon</b>?</div>
-    <div class="opts hinge" style="grid-template-columns:1fr 1fr;gap:16px;font-size:32px">
-      <div class="opt"><b>A</b> <span>CH<sub>3</sub>OH (methanol)</span></div>
-      <div class="opt"><b>B</b> <span>CH<sub>3</sub>Cl (chloromethane)</span></div>
-      <div class="opt correct" data-s="1"><b>C</b> <span>C<sub>5</sub>H<sub>10</sub> (pentene)</span></div>
-      <div class="opt"><b>D</b> <span>CO<sub>2</sub> (carbon dioxide)</span></div>
-    </div>
-    <div class="rule-strip" data-s="1">✓ A hydrocarbon contains <b>hydrogen and carbon ONLY</b> — reject anything with O or Cl!</div>
-  </section>
+  <!-- S17–S22: LIVE EXAM BANK (C4a-03, C4a-04) -->
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Exam Q1: <span class="em">formulae &amp; series</span></h2><div data-comp="examq" data-id="C4a-03" data-view="question" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: <span class="em">formulae (a)</span></h2><div data-comp="examq" data-id="C4a-03" data-part="a" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: <span class="em">series (b)</span></h2><div data-comp="examq" data-id="C4a-03" data-part="b" data-view="answer" data-nohd="1"></div></section>
 
-  <!-- S20: EXAM QUESTION -->
-  <section class="ps" data-nomatch>
-    <h2>Exam Q: <span class="em">organic foundations</span></h2>
-    <div class="pt-stack" style="flex:1;justify-content:center;gap:22px">
-      <div class="pt-item" style="--pc:#c8001e">
-        <div class="pt-b"><b>(a)</b> State what is meant by the term <b>hydrocarbon</b>. <b>[1 mark]</b></div>
-      </div>
-      <div class="pt-item" style="--pc:#1d4ed8">
-        <div class="pt-b"><b>(b) [DA]</b> Give the <b>empirical formula</b> of butane (C<sub>4</sub>H<sub>10</sub>) and state two features of a <b>homologous series</b>. <b>[3 marks]</b></div>
-      </div>
-      <div class="pt-item" style="--pc:#15803d">
-        <div class="pt-b"><b>(c) [DA]</b> Explain why butane and methylpropane are <b>isomers</b>. <b>[2 marks]</b></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- S21: MARK SCHEME -->
-  <section class="ps" data-nomatch>
-    <h2>Mark scheme: <span class="em">organic foundations</span></h2>
-    <div class="pt-stack" style="flex:1;justify-content:center;gap:20px">
-      <div class="pt-item" style="--pc:#c8001e">
-        <div class="pt-b"><b>(a)</b> A compound containing <b>hydrogen and carbon ONLY</b> (1).</div>
-      </div>
-      <div class="pt-item" style="--pc:#1d4ed8" data-s="1">
-        <div class="pt-b"><b>(b)</b> <b>C<sub>2</sub>H<sub>5</sub></b> (1) · Any 2: same general formula · differ by –CH<sub>2</sub>– · same functional group / similar chemical properties · trend in physical properties (2).</div>
-      </div>
-      <div class="pt-item" style="--pc:#15803d" data-s="2">
-        <div class="pt-b"><b>(c)</b> Both have the <b>same molecular formula (C<sub>4</sub>H<sub>10</sub>)</b> (1) · but <b>different structural formulae</b> (1).</div>
-      </div>
-    </div>
-  </section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Exam Q2: <span class="em">isomers &amp; types</span></h2><div data-comp="examq" data-id="C4a-04" data-view="question" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: <span class="em">isomers (a)</span></h2><div data-comp="examq" data-id="C4a-04" data-part="a" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: <span class="em">types (b)</span></h2><div data-comp="examq" data-id="C4a-04" data-part="b" data-view="answer" data-nohd="1"></div></section>
 </div>
 
 <script src="/js/diagrams.js"></script>
@@ -446,10 +373,10 @@
 <script>
 (function(){
   const M = {
-    hex:  { n:'Hexane (C₆H₁₄)', w:'Longest chain = <b>6 carbons (hex-)</b> · single bonds only (<b>-ane</b>) → <b>hexane</b>!' },
-    prop: { n:'Propene (C₃H₆)', w:'Longest chain = <b>3 carbons (prop-)</b> · contains C=C double bond (<b>-ene</b>) → <b>propene</b>!' },
-    b1:   { n:'But-1-ene (C₄H₈)', w:'Longest chain = <b>4 carbons (but-)</b> · C=C starts at carbon <b>1</b> → <b>but-1-ene</b>!' },
-    mp:   { n:'Methylpropane (C₄H₁₀)', w:'Longest chain = <b>3 carbons (prop-)</b> · one <b>methyl (–CH₃)</b> branch on carbon 2 → <b>methylpropane</b>!' }
+    hex:  { n:'Hexane (C₆H₁₄)', w:'Longest chain = <b>6 carbons (hex-)</b> · single bonds (<b>-ane</b>) → <b>hexane</b>!' },
+    prop: { n:'Propene (C₃H₆)', w:'Longest chain = <b>3 carbons (prop-)</b> · C=C double bond (<b>-ene</b>) → <b>propene</b>!' },
+    b1:   { n:'But-1-ene (C₄H₈)', w:'Longest chain = <b>4 carbons (but-)</b> · C=C on carbon <b>1</b> → <b>but-1-ene</b>!' },
+    mp:   { n:'Methylpropane (C₄H₁₀)', w:'Longest chain = <b>3 carbons (prop-)</b> · <b>methyl</b> branch on C2 → <b>methylpropane</b>!' }
   };
   document.addEventListener('click', e => {
     const b = e.target.closest && e.target.closest('#namTabs .nam-tab');

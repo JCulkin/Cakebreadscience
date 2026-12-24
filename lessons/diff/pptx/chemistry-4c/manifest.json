@@ -1,9 +1,9 @@
 {
   "topic": "chemistry/4c",
   "source": "Chemistry 4cd - Alkanes and alkenes.pptx",
-  "total": 15,
-  "origTotal": 15,
-  "slideRange": "1-15",
+  "total": 17,
+  "origTotal": 17,
+  "slideRange": "1-17",
   "slides": [
     {
       "num": 1,
@@ -23,92 +23,106 @@
       "num": 3,
       "origNum": 3,
       "img": "/lessons/diff/pptx/chemistry-4c/slide-03.webp",
-      "title": "Alkanes",
-      "text": "Alkanes Alkanes : one of the main groups of hydrocarbons The general formula is C n H 2n+2 . Saturated compounds - all bonds between carbon atoms are single bonds . Most alkanes are highly flammable compounds. 3"
+      "title": "3",
+      "text": "3"
     },
     {
       "num": 4,
       "origNum": 4,
       "img": "/lessons/diff/pptx/chemistry-4c/slide-04.webp",
       "title": "Alkanes",
-      "text": "Alkanes 4"
+      "text": "Alkanes Single bonds between all carbons. General formula is C n H 2n+2 Saturated compounds – maximum possible number of hydrogens Most are highly flammable compounds. 4"
     },
     {
       "num": 5,
       "origNum": 5,
       "img": "/lessons/diff/pptx/chemistry-4c/slide-05.webp",
-      "title": "5",
-      "text": "5 METHANE ETHANE PROPANE BUTANE PENTANE The structural formulae of the first five alkanes"
+      "title": "Alkanes",
+      "text": "Alkanes 5"
     },
     {
       "num": 6,
       "origNum": 6,
       "img": "/lessons/diff/pptx/chemistry-4c/slide-06.webp",
       "title": "6",
-      "text": "6 Alkanes such as propane ( C 3 H 8 ) are used in domestic heating and cooking."
+      "text": "6 METHANE ETHANE PROPANE BUTANE PENTANE The displayed formulae of the first five alkanes"
     },
     {
       "num": 7,
       "origNum": 7,
       "img": "/lessons/diff/pptx/chemistry-4c/slide-07.webp",
-      "title": "Group 7 Elements - The Halogens",
-      "text": "Group 7 Elements - The Halogens Halogens exist as diatomic molecules . They form molecules of 2 atoms covalently bonded Fluorine exists as F 2 , chlorine as Cl 2 , bromine as Br 2 and iodine as I 2 . As you move down the group (Atomic number increasing) become darker in colour. boiling points increase . B ecome less reactive 7 Reminder from 2b: Group 7 - Halogens"
+      "title": "7",
+      "text": "7 Alkanes such as propane ( C 3 H 8 ) are used in domestic heating and cooking."
     },
     {
       "num": 8,
       "origNum": 8,
       "img": "/lessons/diff/pptx/chemistry-4c/slide-08.webp",
-      "title": "8",
-      "text": "8 Chlorofluorocarbons (CFCs) are a well-known family of haloalkanes. Halogens are usually depicted as green atoms ."
+      "title": "Group 7 Elements - The Halogens",
+      "text": "Group 7 Elements - The Halogens Halogens exist as diatomic molecules . They form molecules of 2 atoms covalently bonded Fluorine exists as F 2 , chlorine as Cl 2 , bromine as Br 2 and iodine as I 2 . As you move down the group (Atomic number increasing) become darker in colour. boiling points increase . B ecome less reactive 8 Reminder from 2b: Group 7 - Halogens"
     },
     {
       "num": 9,
       "origNum": 9,
       "img": "/lessons/diff/pptx/chemistry-4c/slide-09.webp",
-      "title": "Alkanes and Halogens",
-      "text": "Alkanes and Halogens Alkanes react with halogens to form haloalkanes . Formed in substitution reactions . UV light is required. E.g. methane (CH 4 ) reacts with bromine (Br 2 ) to form the halokane bromomethane and hydrogen bromide (HBr). CH 4 (g) + Br 2 (l) → CH 3 Br (g) + HBr (g) 9"
+      "title": "9",
+      "text": "9 Chlorofluorocarbons (CFCs) are a well-known family of haloalkanes. Halogens are usually depicted as green atoms ."
     },
     {
       "num": 10,
       "origNum": 10,
       "img": "/lessons/diff/pptx/chemistry-4c/slide-10.webp",
-      "title": "Alkenes",
-      "text": "Alkenes Another group of hydrocarbons are called the alkenes . The general formula is C n H 2n . Alkenes are unsaturated compounds: they have at least one carbon-carbon double bond (C=C) This is the functional group of the alkenes. 10 Ethene (C 2 H 4 ) is smallest alkene. Note the presence of a carbon to carbon double bond ."
+      "title": "Alkanes and Halogens",
+      "text": "Alkanes and Halogens 10 Alkanes react with halogens to form haloalkanes . Formed in substitution reactions . UV light is required. E.g. methane (CH 4 ) reacts with bromine (Br 2 ) to form the halokane bromomethane and hydrogen bromide (HBr). CH 4 (g) + Br 2 (l) → CH 3 Br (g) + HBr (g) UV"
     },
     {
       "num": 11,
       "origNum": 11,
       "img": "/lessons/diff/pptx/chemistry-4c/slide-11.webp",
       "title": "Alkenes",
-      "text": "Alkenes 11"
+      "text": "Alkenes At least one double bond between all carbons. General formula is C n H 2n Unsaturated compounds – NOT the maximum number of hydrogens possible Most are highly flammable compounds. 11 Ethene (C 2 H 4 ) is smallest alkene."
     },
     {
       "num": 12,
       "origNum": 12,
       "img": "/lessons/diff/pptx/chemistry-4c/slide-12.webp",
-      "title": "12",
-      "text": "12 The structural formulae of the first 3 alkenes. ETHENE PROPENE BUT-1-ENE BUT-2-ENE"
+      "title": "Alkenes",
+      "text": "Alkenes 12"
     },
     {
       "num": 13,
       "origNum": 13,
       "img": "/lessons/diff/pptx/chemistry-4c/slide-13.webp",
-      "title": "Alkenes and Halogens",
-      "text": "Alkenes and Halogens Halogens react with alkenes to form dihaloalkanes . Formed in addition reactions The C=C double bond is broken T wo halogens are added to adjacent carbon atoms E.g. reaction of ethene (C 2 H 4 ) with bromine ( Br 2 ) to form dibromoethane ( C 2 H 4 Br 2 ): 13"
+      "title": "13",
+      "text": "13 The structural formulae of the first 3 alkenes. ETHENE PROPENE BUT-1-ENE BUT-2-ENE"
     },
     {
       "num": 14,
       "origNum": 14,
       "img": "/lessons/diff/pptx/chemistry-4c/slide-14.webp",
-      "title": "14",
-      "text": "14 Bromine water is an orange liquid containing diatomic bromine (Br 2 ) dissolved in water"
+      "title": "Alkenes and Halogens",
+      "text": "→ Alkenes and Halogens Halogens react with alkenes to form dihaloalkanes . Formed in addition reactions The C=C double bond is broken Two halogens are added to adjacent carbon atoms No UV light required E.g. reaction of ethene (C 2 H 4 ) with bromine ( Br 2 ) to form dibromoethane ( C 2 H 4 Br 2 ): 14"
     },
     {
       "num": 15,
       "origNum": 15,
       "img": "/lessons/diff/pptx/chemistry-4c/slide-15.webp",
+      "title": "15",
+      "text": "15 Alkanes + halogen → haloalkanes Alkenes + halogen → dihaloalkanes UV"
+    },
+    {
+      "num": 16,
+      "origNum": 16,
+      "img": "/lessons/diff/pptx/chemistry-4c/slide-16.webp",
+      "title": "16",
+      "text": "16 Bromine water is an orange liquid containing diatomic bromine (Br 2 ) dissolved in water"
+    },
+    {
+      "num": 17,
+      "origNum": 17,
+      "img": "/lessons/diff/pptx/chemistry-4c/slide-17.webp",
       "title": "Tests for Alkenes",
-      "text": "Tests for Alkenes Bromine water is used to test if a substance is an alkene or an alkane When added to an alkene , the alkene double bond is broken Two bromine atoms are added to form a dihaloalkane . This causes the bromine water to decolourise , leaving a colourless solution. There are no double bonds to break in an alkane When bromine water is added to an alkane, the solution remains orange. 15 Br 2 ADDED TO ALKENE Br 2 ADDED TO ALKANE"
+      "text": "Tests for Alkenes Bromine water is used to test for alkenes When added to an alkene , the double bond is broken Two bromine atoms are added to form a dihaloalkane This decolourises the bromine water There are no double bonds to break in an alkane When bromine water is added, the solution remains orange. 17 Br 2 ADDED TO ALKENE Br 2 ADDED TO ALKANE"
     }
   ]
 }

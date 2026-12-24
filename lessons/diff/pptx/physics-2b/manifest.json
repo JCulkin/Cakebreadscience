@@ -1,16 +1,16 @@
 {
   "topic": "physics/2b",
-  "source": "3 - Mains electricity.pptx",
-  "total": 73,
-  "origTotal": 73,
-  "slideRange": "1-73",
+  "source": "2b - Mains electricity (slides).pptx",
+  "total": 74,
+  "origTotal": 74,
+  "slideRange": "1-74",
   "slides": [
     {
       "num": 1,
       "origNum": 1,
       "img": "/lessons/diff/pptx/physics-2b/slide-01.webp",
-      "title": "Topic 3",
-      "text": "Topic 3 Mains electricity"
+      "title": "Topic 2b",
+      "text": "Topic 2b Mains electricity"
     },
     {
       "num": 2,
@@ -30,8 +30,8 @@
       "num": 4,
       "origNum": 4,
       "img": "/lessons/diff/pptx/physics-2b/slide-04.webp",
-      "title": "Topic 3 contents – click to go to the lesson",
-      "text": "Topic 3 contents – click to go to the lesson"
+      "title": "Topic 2b contents – click to go to the lesson",
+      "text": "Topic 2b contents – click to go to the lesson"
     },
     {
       "num": 5,
@@ -51,8 +51,8 @@
       "num": 7,
       "origNum": 7,
       "img": "/lessons/diff/pptx/physics-2b/slide-07.webp",
-      "title": "3.1 Alternating current",
-      "text": "3.1 Alternating current"
+      "title": "2b.1 Alternating current",
+      "text": "2b.1 Alternating current"
     },
     {
       "num": 8,
@@ -142,8 +142,8 @@
       "num": 20,
       "origNum": 20,
       "img": "/lessons/diff/pptx/physics-2b/slide-20.webp",
-      "title": "11",
-      "text": "11"
+      "title": "WS2",
+      "text": "WS2"
     },
     {
       "num": 21,
@@ -156,22 +156,22 @@
       "num": 22,
       "origNum": 22,
       "img": "/lessons/diff/pptx/physics-2b/slide-22.webp",
-      "title": "WS2",
-      "text": "WS2"
+      "title": "PPTX Slide 22",
+      "text": ""
     },
     {
       "num": 23,
       "origNum": 23,
       "img": "/lessons/diff/pptx/physics-2b/slide-23.webp",
-      "title": "PPTX Slide 23",
-      "text": ""
+      "title": "2b.2 Cables and plugs",
+      "text": "2b.2 Cables and plugs Why are UK plugs considered the best and safest in the world?"
     },
     {
       "num": 24,
       "origNum": 24,
       "img": "/lessons/diff/pptx/physics-2b/slide-24.webp",
-      "title": "3.2 Cables and plugs",
-      "text": "3.2 Cables and plugs Why are UK plugs considered the best and safest in the world?"
+      "title": "PPTX Slide 24",
+      "text": ""
     },
     {
       "num": 25,
@@ -184,15 +184,15 @@
       "num": 26,
       "origNum": 26,
       "img": "/lessons/diff/pptx/physics-2b/slide-26.webp",
-      "title": "PPTX Slide 26",
-      "text": ""
+      "title": "Plugs",
+      "text": "Plugs Metallic pins made of good conductors connect appliances to the mains circuit through sockets, which leads via wires to a power station The outside plastic casing is an insulator to protect from contact with the circuit wires"
     },
     {
       "num": 27,
       "origNum": 27,
       "img": "/lessons/diff/pptx/physics-2b/slide-27.webp",
-      "title": "Plugs",
-      "text": "Plugs Metallic pins made of good conductors connect appliances to the mains circuit through sockets, which leads via wires to a power station The outside plastic casing is an insulator to protect from contact with the circuit wires"
+      "title": "PPTX Slide 27",
+      "text": ""
     },
     {
       "num": 28,
@@ -247,57 +247,57 @@
       "num": 35,
       "origNum": 35,
       "img": "/lessons/diff/pptx/physics-2b/slide-35.webp",
-      "title": "Live wire & metal casing",
-      "text": "Live wire & metal casing If wiring is damaged, sometimes the live wire can connect with the metal casing of appliances Electrocution!"
+      "title": "PPTX Slide 35",
+      "text": ""
     },
     {
       "num": 36,
       "origNum": 36,
       "img": "/lessons/diff/pptx/physics-2b/slide-36.webp",
-      "title": "The earth wire",
-      "text": "The earth wire Earth wire connected to metal parts of appliances – prevents possible electrocution from short circuit How? If live wire becomes connected to metal casing, metal casing becomes live . Person touching casing is connected to ground, so provides a path for current. CURRENT (through the heart) kills. But if the earth wire is also connected to casing, offers path of less resistance than person (10,000 Ω ), so current flows through it instead."
+      "title": "Live wire & metal casing",
+      "text": "Live wire & metal casing If wiring is damaged, sometimes the live wire can connect with the metal casing of appliances Electrocution!"
     },
     {
       "num": 37,
       "origNum": 37,
       "img": "/lessons/diff/pptx/physics-2b/slide-37.webp",
-      "title": "Double insulation",
-      "text": "Double insulation Some modern appliances don’t need an earth wire, but are double insulated instead. This means the casing is made from an insulator, so if the live wire did touch it, no current could flow through it anyway"
+      "title": "The earth wire",
+      "text": "The earth wire Earth wire connected to metal parts of appliances – prevents possible electrocution from short circuit How? If live wire becomes connected to metal casing, metal casing becomes live . Person touching casing is connected to ground, so provides a path for current. CURRENT (through the heart) kills. But if the earth wire is also connected to casing, offers path of less resistance than person (10,000 Ω ), so current flows through it instead."
     },
     {
       "num": 38,
       "origNum": 38,
       "img": "/lessons/diff/pptx/physics-2b/slide-38.webp",
-      "title": "Safety measures",
-      "text": "Safety measures Power surges can damage appliances and cause fires/electrocution A fuse will melt and break a circuit if too high a current flows through it. Must be placed on the live wire . Downside: needs replacing Circuit breakers instantly breaks the circuit Nothing melts or breaks – can be switched back to previous state Downside: expensive."
+      "title": "Double insulation",
+      "text": "Double insulation Some modern appliances don’t need an earth wire, as… The casing is made from an insulator , so if the live wire does touch it, no current could flow through it anyway"
     },
     {
       "num": 39,
       "origNum": 39,
       "img": "/lessons/diff/pptx/physics-2b/slide-39.webp",
-      "title": "Copy and complete",
-      "text": "Copy and complete"
+      "title": "Safety measures",
+      "text": "Safety measures Power surges can damage appliances and cause fires/electrocution A fuse will melt and break a circuit if too high a current flows through it. Must be placed on the live wire . Downside: needs replacing Circuit breakers instantly breaks the circuit Nothing melts or breaks – can be switched back to previous state Downside: expensive."
     },
     {
       "num": 40,
       "origNum": 40,
       "img": "/lessons/diff/pptx/physics-2b/slide-40.webp",
-      "title": "Choosing a fuse",
-      "text": "Choosing a fuse Fuses are placed in plugs for appliances to avoid too high a current passing through. Use a fuse with a rating just above the max working current. E.g. if 12A is the max working current for a kettle, it needs a 13A fuse E.g. if a screen only uses 2A, use a 3A fuse 3A Fuse : Lamp, television, computer, mixer, blender, fridge, freezer, power drill, jig saw, soldering iron. 13A Fuse : Washing machine, dishwasher, microwave, kettle, toaster, iron."
+      "title": "Copy and complete",
+      "text": "Copy and complete"
     },
     {
       "num": 41,
       "origNum": 41,
       "img": "/lessons/diff/pptx/physics-2b/slide-41.webp",
-      "title": "‘Short circuit’",
-      "text": "‘Short circuit’ If a branch in a parallel circuit has no resistance, a very high (dangerous) current will flow through it Can break appliance Can connect live wire to casing and electrocute people"
+      "title": "Choosing a fuse",
+      "text": "Choosing a fuse Fuses are placed in plugs for appliances to avoid too high a current passing through. Use a fuse with a rating just above the max working current. E.g. if 12A is the max working current for a kettle, it needs a 13A fuse E.g. if a screen only uses 2A, use a 3A fuse 3A Fuse : Lamp, television, computer, mixer, blender, fridge, freezer, power drill, jig saw, soldering iron. 13A Fuse : Washing machine, dishwasher, microwave, kettle, toaster, iron."
     },
     {
       "num": 42,
       "origNum": 42,
       "img": "/lessons/diff/pptx/physics-2b/slide-42.webp",
-      "title": "PPTX Slide 42",
-      "text": ""
+      "title": "‘Short circuit’",
+      "text": "‘Short circuit’ If a branch in a parallel circuit has no resistance, a very high (dangerous) current will flow through it Can break appliance Can connect live wire to casing and electrocute people"
     },
     {
       "num": 43,
@@ -317,85 +317,85 @@
       "num": 45,
       "origNum": 45,
       "img": "/lessons/diff/pptx/physics-2b/slide-45.webp",
-      "title": "1. Explain why a current would flow through you if you touched a metal part of a faulty ap",
-      "text": "1. Explain why a current would flow through you if you touched a metal part of a faulty appliance and did not have an Earth connection (2) The metal casing will have the same voltage as the live wire. (1) There is then a large potential difference between the metal casing (230V) and the ground I stand on (0V), so a current will flow. (1) 2. Explain why the fuse must be in the live wire and not the neutral wire of a circuit. (2) It is the live wire that is connected to the 230V of the power station. (1) If a fuse is placed on the neutral wire, even if it blows, the appliance is still connected "
+      "title": "PPTX Slide 45",
+      "text": ""
     },
     {
       "num": 46,
       "origNum": 46,
       "img": "/lessons/diff/pptx/physics-2b/slide-46.webp",
-      "title": "Extension question: Explain why electrons flow through the live and neutral wires, and why",
-      "text": "Extension question: Explain why electrons flow through the live and neutral wires, and why the current changes direction (3)"
+      "title": "1. Explain why a current would flow through you if you touched a metal part of a faulty ap",
+      "text": "1. Explain why a current would flow through you if you touched a metal part of a faulty appliance and did not have an Earth connection (2) The metal casing will have the same voltage as the live wire. (1) There is then a large potential difference between the metal casing (230V) and the ground I stand on (0V), so a current will flow. (1) 2. Explain why the fuse must be in the live wire and not the neutral wire of a circuit. (2) It is the live wire that is connected to the 230V of the power station. (1) If a fuse is placed on the neutral wire, even if it blows, the appliance is still connected "
     },
     {
       "num": 47,
       "origNum": 47,
       "img": "/lessons/diff/pptx/physics-2b/slide-47.webp",
       "title": "Extension question: Explain why electrons flow through the live and neutral wires, and why",
-      "text": "Extension question: Explain why electrons flow through the live and neutral wires, and why the current changes direction (3) Electrons flow from high to low potential (1) When the live wire has a highly positive voltage, electrons flow from the live wire to the neutral, since it is lower at 0V (1) When the live wire has a highly negative voltage, electrons flow from the neutral to the live wire, since 0V is greater than a negative voltage (1)"
+      "text": "Extension question: Explain why electrons flow through the live and neutral wires, and why the current changes direction (3)"
     },
     {
       "num": 48,
       "origNum": 48,
       "img": "/lessons/diff/pptx/physics-2b/slide-48.webp",
-      "title": "PPTX Slide 48",
-      "text": ""
+      "title": "Extension question: Explain why electrons flow through the live and neutral wires, and why",
+      "text": "Extension question: Explain why electrons flow through the live and neutral wires, and why the current changes direction (3) Electrons flow from high to low potential (1) When the live wire has a highly positive voltage, electrons flow from the live wire to the neutral, since it is lower at 0V (1) When the live wire has a highly negative voltage, electrons flow from the neutral to the live wire, since 0V is greater than a negative voltage (1)"
     },
     {
       "num": 49,
       "origNum": 49,
       "img": "/lessons/diff/pptx/physics-2b/slide-49.webp",
-      "title": "3.3 Power & the heating effect",
-      "text": "3.3 Power & the heating effect What’s the difference between charge and current ?"
+      "title": "PPTX Slide 49",
+      "text": ""
     },
     {
       "num": 50,
       "origNum": 50,
       "img": "/lessons/diff/pptx/physics-2b/slide-50.webp",
-      "title": "Power",
-      "text": "Power Power is the rate at which energy is transferred 1 Watt = 1 Joule per second E.g. a 75W bulb transfers 75 Joules of energy every second 1736-1819 REMINDER REMINDER"
+      "title": "2b.3 Power & the heating effect",
+      "text": "2b.3 Power & the heating effect What’s the difference between charge and current ?"
     },
     {
       "num": 51,
       "origNum": 51,
       "img": "/lessons/diff/pptx/physics-2b/slide-51.webp",
-      "title": "PPTX Slide 51",
-      "text": ""
+      "title": "Power",
+      "text": "Power Power is the rate at which energy is transferred 1 Watt = 1 Joule per second E.g. a 75W bulb transfers 75 Joules of energy every second 1736-1819 REMINDER REMINDER"
     },
     {
       "num": 52,
       "origNum": 52,
       "img": "/lessons/diff/pptx/physics-2b/slide-52.webp",
-      "title": "Power in a circuit",
-      "text": "Power in a circuit Current, potential difference The power provided by a battery depends on The voltage – how much energy each unit of charge (or electron) transfers The current – how much charge is flowing The resistance – how hard it is for each unit of charge (or electron) to transfer."
+      "title": "PPTX Slide 52",
+      "text": ""
     },
     {
       "num": 53,
       "origNum": 53,
       "img": "/lessons/diff/pptx/physics-2b/slide-53.webp",
-      "title": "Energy transfer – equations!",
-      "text": "Energy transfer – equations! Energy transferred depends on power. Power depends on current and voltage . Using these equations we can calculate how much energy batteries/cells transfer to components or entire circuits Previous equations Current, potential difference, time"
+      "title": "Power in a circuit",
+      "text": "Power in a circuit Current, potential difference The power provided by a battery depends on The voltage – how much energy each unit of charge (or electron) transfers The current – how much charge is flowing The resistance – how hard it is for each unit of charge (or electron) to transfer."
     },
     {
       "num": 54,
       "origNum": 54,
       "img": "/lessons/diff/pptx/physics-2b/slide-54.webp",
-      "title": "PPTX Slide 54",
-      "text": ""
+      "title": "Energy transfer – equations!",
+      "text": "Energy transfer – equations! Energy transferred depends on power. Power depends on current and voltage . Using these equations we can calculate how much energy batteries/cells transfer to components or entire circuits Previous equations Current, potential difference, time"
     },
     {
       "num": 55,
       "origNum": 55,
       "img": "/lessons/diff/pptx/physics-2b/slide-55.webp",
-      "title": "A charge of 1.5 coulombs runs through a bulb in 0.5 seconds . What is the current in the b",
-      "text": "A charge of 1.5 coulombs runs through a bulb in 0.5 seconds . What is the current in the bulb 3A A charge of 4.0 coulombs was moved through a potential difference of 24 volts , how much energy was transferred? 96 Joules An average lightning strike has a current of 30,000 amps and transfers 15 coulombs of electrical charge. How fast does lightening strike? 0.0005 s If it transfers 500 megajoules of energy what is the voltage of the bolt 3 x 10 7 V A current of 2 amps flows through a toaster for 150 seconds transferring 4500J of energy. Calculate the potential difference across the toaster. 15V"
+      "title": "PPTX Slide 55",
+      "text": ""
     },
     {
       "num": 56,
       "origNum": 56,
       "img": "/lessons/diff/pptx/physics-2b/slide-56.webp",
-      "title": "WS1",
-      "text": "WS1"
+      "title": "A charge of 1.5 coulombs runs through a bulb in 0.5 seconds . What is the current in the b",
+      "text": "A charge of 1.5 coulombs runs through a bulb in 0.5 seconds . What is the current in the bulb 3A A charge of 4.0 coulombs was moved through a potential difference of 24 volts , how much energy was transferred? 96 Joules An average lightning strike has a current of 30,000 amps and transfers 15 coulombs of electrical charge. How fast does lightening strike? 0.0005 s If it transfers 500 megajoules of energy what is the voltage of the bolt 3 x 10 7 V A current of 2 amps flows through a toaster for 150 seconds transferring 4500J of energy. Calculate the potential difference across the toaster. 15V"
     },
     {
       "num": 57,
@@ -408,57 +408,57 @@
       "num": 58,
       "origNum": 58,
       "img": "/lessons/diff/pptx/physics-2b/slide-58.webp",
-      "title": "Filament inside a lightbulb",
-      "text": "Filament inside a lightbulb"
+      "title": "WS1",
+      "text": "WS1"
     },
     {
       "num": 59,
       "origNum": 59,
       "img": "/lessons/diff/pptx/physics-2b/slide-59.webp",
-      "title": "Current causes the heating effect",
-      "text": "Current causes the heating effect"
+      "title": "Filament inside a lightbulb",
+      "text": "Filament inside a lightbulb"
     },
     {
       "num": 60,
       "origNum": 60,
       "img": "/lessons/diff/pptx/physics-2b/slide-60.webp",
       "title": "Current causes the heating effect",
-      "text": "Current causes the heating effect Electrons bump against ions in the lattice Collisions transfer energy by electricity to thermal energy in wire and surroundings (dissipated) Greater current -> more collisions -> greater heating"
+      "text": "Current causes the heating effect"
     },
     {
       "num": 61,
       "origNum": 61,
       "img": "/lessons/diff/pptx/physics-2b/slide-61.webp",
-      "title": "Heating effect – useful/not useful",
-      "text": "Heating effect – useful/not useful"
+      "title": "Current causes the heating effect",
+      "text": "Current causes the heating effect Electrons bump against ions in the lattice Collisions transfer energy by electricity to thermal energy in wire and surroundings (dissipated) Greater current -> more collisions -> greater heating"
     },
     {
       "num": 62,
       "origNum": 62,
       "img": "/lessons/diff/pptx/physics-2b/slide-62.webp",
-      "title": "Heating effect & efficiency",
-      "text": "Heating effect & efficiency Collisions transfer input energy wastefully to thermal energy This means some of the energy or power provided is wasted and so reduces the efficiency"
+      "title": "Heating effect – useful/not useful",
+      "text": "Heating effect – useful/not useful"
     },
     {
       "num": 63,
       "origNum": 63,
       "img": "/lessons/diff/pptx/physics-2b/slide-63.webp",
-      "title": "Why does using voltages as high as 400,000 volts make powerlines more efficient?",
-      "text": "Why does using voltages as high as 400,000 volts make powerlines more efficient? Hints : heating effect… power…"
+      "title": "Heating effect & efficiency",
+      "text": "Heating effect & efficiency Collisions transfer input energy wastefully to thermal energy This means some of the energy or power provided is wasted and so reduces the efficiency"
     },
     {
       "num": 64,
       "origNum": 64,
       "img": "/lessons/diff/pptx/physics-2b/slide-64.webp",
-      "title": "P=IV so you can transfer the same amount of power at low current if you use high voltage (",
-      "text": "P=IV so you can transfer the same amount of power at low current if you use high voltage (1) Lower current heats the wires less (1) Less energy transferred by heating means less energy dissipated/wasted, and so a more efficient process! (1) (Better for our bills and for the universe) Why does using voltages as high as 400,000 volts make powerlines more efficient?"
+      "title": "Why does using voltages as high as 400,000 volts make powerlines more efficient?",
+      "text": "Why does using voltages as high as 400,000 volts make powerlines more efficient? Hints : heating effect… power…"
     },
     {
       "num": 65,
       "origNum": 65,
       "img": "/lessons/diff/pptx/physics-2b/slide-65.webp",
-      "title": "PPTX Slide 65",
-      "text": ""
+      "title": "P=IV so you can transfer the same amount of power at low current if you use high voltage (",
+      "text": "P=IV so you can transfer the same amount of power at low current if you use high voltage (1) Lower current heats the wires less (1) Less energy transferred by heating means less energy dissipated/wasted, and so a more efficient process! (1) (Better for our bills and for the universe) Why does using voltages as high as 400,000 volts make powerlines more efficient?"
     },
     {
       "num": 66,
@@ -471,22 +471,22 @@
       "num": 67,
       "origNum": 67,
       "img": "/lessons/diff/pptx/physics-2b/slide-67.webp",
-      "title": "Power in a circuit",
-      "text": "Power in a circuit Power can be calculated from just the current and resistance … Derive the below using the two equations on the right Current, resistance"
+      "title": "PPTX Slide 67",
+      "text": ""
     },
     {
       "num": 68,
       "origNum": 68,
       "img": "/lessons/diff/pptx/physics-2b/slide-68.webp",
-      "title": "to the 2000W kettle",
-      "text": "to the 2000W kettle"
+      "title": "Power in a circuit",
+      "text": "Power in a circuit Power can be calculated from just the current and resistance … Derive the below using the two equations on the right Current, resistance"
     },
     {
       "num": 69,
       "origNum": 69,
       "img": "/lessons/diff/pptx/physics-2b/slide-69.webp",
-      "title": "PPTX Slide 69",
-      "text": ""
+      "title": "to the 2000W kettle",
+      "text": "to the 2000W kettle"
     },
     {
       "num": 70,
@@ -506,14 +506,21 @@
       "num": 72,
       "origNum": 72,
       "img": "/lessons/diff/pptx/physics-2b/slide-72.webp",
-      "title": "Extension",
-      "text": "Extension"
+      "title": "PPTX Slide 72",
+      "text": ""
     },
     {
       "num": 73,
       "origNum": 73,
       "img": "/lessons/diff/pptx/physics-2b/slide-73.webp",
-      "title": "PPTX Slide 73",
+      "title": "Extension",
+      "text": "Extension"
+    },
+    {
+      "num": 74,
+      "origNum": 74,
+      "img": "/lessons/diff/pptx/physics-2b/slide-74.webp",
+      "title": "PPTX Slide 74",
       "text": ""
     }
   ]

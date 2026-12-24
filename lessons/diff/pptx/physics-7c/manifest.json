@@ -1,358 +1,407 @@
 {
   "topic": "physics/7c",
-  "source": "7 - Radioactivity and particles.pptx",
-  "total": 50,
-  "origTotal": 184,
-  "slideRange": "135-184",
+  "source": "7c - Fission & fusion (slides).pptx",
+  "total": 57,
+  "origTotal": 57,
+  "slideRange": "1-57",
   "slides": [
     {
       "num": 1,
-      "origNum": 135,
+      "origNum": 1,
       "img": "/lessons/diff/pptx/physics-7c/slide-01.webp",
-      "title": "16.1 Nuclear fission",
-      "text": "16.1 Nuclear fission What exactly happens in a nuclear power plant? What do those big grey towers do?"
+      "title": "Unit 7c",
+      "text": "Unit 7c Fission and fusion"
     },
     {
       "num": 2,
-      "origNum": 136,
+      "origNum": 2,
       "img": "/lessons/diff/pptx/physics-7c/slide-02.webp",
+      "title": "PPTX Slide 2",
+      "text": ""
+    },
+    {
+      "num": 3,
+      "origNum": 3,
+      "img": "/lessons/diff/pptx/physics-7c/slide-03.webp",
+      "title": "Topic 7c: Fission and fusion",
+      "text": "Topic 7c: Fission and fusion"
+    },
+    {
+      "num": 4,
+      "origNum": 4,
+      "img": "/lessons/diff/pptx/physics-7c/slide-04.webp",
+      "title": "7c.1 Nuclear fission",
+      "text": "7c.1 Nuclear fission What exactly happens in a nuclear power plant? What do those big grey towers do?"
+    },
+    {
+      "num": 5,
+      "origNum": 5,
+      "img": "/lessons/diff/pptx/physics-7c/slide-05.webp",
       "title": "All nuclei contain nuclear energy",
       "text": "All nuclei contain nuclear energy All atoms contain nuclei and therefore nuclear energy Nuclear energy can only be usefully extracted from some elements: Splitting big elements Joining very small elements"
     },
     {
-      "num": 3,
-      "origNum": 137,
-      "img": "/lessons/diff/pptx/physics-7c/slide-03.webp",
+      "num": 6,
+      "origNum": 6,
+      "img": "/lessons/diff/pptx/physics-7c/slide-06.webp",
       "title": "3 Nuclear processes",
       "text": "3 Nuclear processes All three processes are dangerous but can be used to generate energy: Nuclear decay Nucleus emits radiation, becoming stable. Small change to the nucleus. Nuclear fission Nucleus splits in two roughly equal size parts Nuclear fusion Two nuclei fuse to form a single larger nucleus fission, fissure – means cut. Nucleus is cut"
     },
     {
-      "num": 4,
-      "origNum": 138,
-      "img": "/lessons/diff/pptx/physics-7c/slide-04.webp",
+      "num": 7,
+      "origNum": 7,
+      "img": "/lessons/diff/pptx/physics-7c/slide-07.webp",
       "title": "Powerplants & turbines",
       "text": "Powerplants & turbines Most powerplants work the same way, just like steam engines Use something to heat up water Hot water makes steam Steam turns a turbine Turbine used to move something, e.g. a train, or to ground flour, or is used to make electricity"
     },
     {
-      "num": 5,
-      "origNum": 139,
-      "img": "/lessons/diff/pptx/physics-7c/slide-05.webp",
+      "num": 8,
+      "origNum": 8,
+      "img": "/lessons/diff/pptx/physics-7c/slide-08.webp",
       "title": "Unstable nuclei",
       "text": "Unstable nuclei For every element, there is a range of isotopes that are stable – there is a range of possible number of neutrons that are stable E.g. carbon tends to have 6,7 or 8 neutrons. Any more or less and it will be unstable Nuclei can also simply have too much energy and release gamma radiation to become more stable SLIDES FROM PREVIOUS LESSON"
     },
     {
-      "num": 6,
-      "origNum": 140,
-      "img": "/lessons/diff/pptx/physics-7c/slide-06.webp",
+      "num": 9,
+      "origNum": 9,
+      "img": "/lessons/diff/pptx/physics-7c/slide-09.webp",
       "title": "Unstable nuclei",
-      "text": "Unstable nuclei The shaded part of the graph shows stable nuclei (the right amount of neutrons and protons) The red dots shows an unstable nuclei that will likely decay As a nucleus decays its neutron and proton numbers change and it moves toward the ‘belt of stability’ SLIDES FROM PREVIOUS LESSON"
+      "text": "Unstable nuclei The shaded part of the graph shows stable nuclei (the right amount of neutrons and protons) The red dots shows an unstable nuclei that will likely decay As a nucleus decays, its neutron and proton numbers change and it moves toward the ‘belt of stability’ SLIDES FROM PREVIOUS LESSON"
     },
     {
-      "num": 7,
-      "origNum": 141,
-      "img": "/lessons/diff/pptx/physics-7c/slide-07.webp",
+      "num": 10,
+      "origNum": 10,
+      "img": "/lessons/diff/pptx/physics-7c/slide-10.webp",
       "title": "Nuclear fission",
       "text": "Nuclear fission An atom breaks apart, releasing: Two roughly equal-size ‘daughter’ atoms A few fast neutrons Thermal energy The most common isotope to undergo fission is uranium-235 (U-235)"
     },
     {
-      "num": 8,
-      "origNum": 142,
-      "img": "/lessons/diff/pptx/physics-7c/slide-08.webp",
+      "num": 11,
+      "origNum": 11,
+      "img": "/lessons/diff/pptx/physics-7c/slide-11.webp",
       "title": "The ‘daughter’ atoms are unstable and so are radioactive . They should be handled carefull",
       "text": "The ‘daughter’ atoms are unstable and so are radioactive . They should be handled carefully The neutrons released go on to cause more atoms to undergo fission, causing a chain reaction The thermal energy is used to heat water and so produce electricity Two roughly equal-size ‘daughter’ atoms A few fast neutrons Thermal energy Nuclear fission"
     },
     {
-      "num": 9,
-      "origNum": 143,
-      "img": "/lessons/diff/pptx/physics-7c/slide-09.webp",
+      "num": 12,
+      "origNum": 12,
+      "img": "/lessons/diff/pptx/physics-7c/slide-12.webp",
       "title": "Chain reaction",
-      "text": "Chain reaction Fire neutrons as a suitable isotope (e.g. U-235 or P-239) Need to balance amount and speed of neutrons released by fission Too few, reaction dies down Too many, reaction goes out of control – meltdown/explosion"
+      "text": "Chain reaction Fire neutrons as a suitable isotope (e.g. U-235 or P-239) Need to balance amount and speed of neutrons released by fission Too few, reaction dies down Too many, reaction goes out of control – meltdown/explosion Simulation"
     },
     {
-      "num": 10,
-      "origNum": 144,
-      "img": "/lessons/diff/pptx/physics-7c/slide-10.webp",
+      "num": 13,
+      "origNum": 13,
+      "img": "/lessons/diff/pptx/physics-7c/slide-13.webp",
       "title": "After 30 cycles, more than 68,000 billion atoms have been spilt",
       "text": "After 30 cycles, more than 68,000 billion atoms have been spilt"
     },
     {
-      "num": 11,
-      "origNum": 145,
-      "img": "/lessons/diff/pptx/physics-7c/slide-11.webp",
+      "num": 14,
+      "origNum": 14,
+      "img": "/lessons/diff/pptx/physics-7c/slide-14.webp",
       "title": "Nuclear fission",
       "text": "Nuclear fission"
     },
     {
-      "num": 12,
-      "origNum": 146,
-      "img": "/lessons/diff/pptx/physics-7c/slide-12.webp",
+      "num": 15,
+      "origNum": 15,
+      "img": "/lessons/diff/pptx/physics-7c/slide-15.webp",
       "title": "Nuclear fission – reactor details",
-      "text": "Nuclear fission – reactor details Control rods Can be moved in/out to control reaction Absorb neutrons, used to speed up/slow down the reaction The moderator Always in the reactor - graphite Slows down all neutrons to roughly the correct speed required for fission The coolant Constantly flowing through reactor Transfers thermal energy from the reaction chamber to power the turbine"
+      "text": "Nuclear fission – reactor details Control rods - Boron Can be moved in/out to control reaction Absorb neutrons, used to speed up/slow down the reaction The moderator Always in the reactor - graphite Slows down all neutrons to roughly the correct speed required for fission The coolant Constantly flowing through reactor Transfers thermal energy from the reaction chamber to power the turbine"
     },
     {
-      "num": 13,
-      "origNum": 147,
-      "img": "/lessons/diff/pptx/physics-7c/slide-13.webp",
+      "num": 16,
+      "origNum": 16,
+      "img": "/lessons/diff/pptx/physics-7c/slide-16.webp",
       "title": "What a meltdown looks like",
       "text": "What a meltdown looks like Everything melt s… And sinks down to the bottom of the reactor. Meltdowns are dangerous due to radioactive fuel and waste contamination – no explosions!"
     },
     {
-      "num": 14,
-      "origNum": 148,
-      "img": "/lessons/diff/pptx/physics-7c/slide-14.webp",
+      "num": 17,
+      "origNum": 17,
+      "img": "/lessons/diff/pptx/physics-7c/slide-17.webp",
       "title": "Elephant’s foot – reactor material melted through to the basement",
       "text": "Elephant’s foot – reactor material melted through to the basement"
     },
     {
-      "num": 15,
-      "origNum": 149,
-      "img": "/lessons/diff/pptx/physics-7c/slide-15.webp",
-      "title": "PPTX Slide 149",
-      "text": ""
-    },
-    {
-      "num": 16,
-      "origNum": 150,
-      "img": "/lessons/diff/pptx/physics-7c/slide-16.webp",
-      "title": "PPTX Slide 150",
-      "text": ""
-    },
-    {
-      "num": 17,
-      "origNum": 151,
-      "img": "/lessons/diff/pptx/physics-7c/slide-17.webp",
-      "title": "PPTX Slide 151",
-      "text": ""
-    },
-    {
       "num": 18,
-      "origNum": 152,
+      "origNum": 18,
       "img": "/lessons/diff/pptx/physics-7c/slide-18.webp",
-      "title": "16.2 Nuclear fusion",
-      "text": "16.2 Nuclear fusion What exactly is the sun?"
+      "title": "PPTX Slide 18",
+      "text": ""
     },
     {
       "num": 19,
-      "origNum": 153,
+      "origNum": 19,
       "img": "/lessons/diff/pptx/physics-7c/slide-19.webp",
-      "title": "PPTX Slide 153",
+      "title": "PPTX Slide 19",
       "text": ""
     },
     {
       "num": 20,
-      "origNum": 154,
+      "origNum": 20,
       "img": "/lessons/diff/pptx/physics-7c/slide-20.webp",
-      "title": "The STRONG Nuclear force",
-      "text": "The STRONG Nuclear force"
-    },
-    {
-      "num": 21,
-      "origNum": 155,
-      "img": "/lessons/diff/pptx/physics-7c/slide-21.webp",
-      "title": "Nuclear fusion",
-      "text": "Nuclear fusion Two small nuclei join to make a larger one Requires enormous force, temperature and/or pressure to overcome electrostatic repulsion between protons inside nuclei Mass lost -> turned into KE/thermal energy H-2 H-3 ‘spare’ neutron He-4"
-    },
-    {
-      "num": 22,
-      "origNum": 156,
-      "img": "/lessons/diff/pptx/physics-7c/slide-22.webp",
-      "title": "PPTX Slide 156",
+      "title": "PPTX Slide 20",
       "text": ""
     },
     {
+      "num": 21,
+      "origNum": 21,
+      "img": "/lessons/diff/pptx/physics-7c/slide-21.webp",
+      "title": "PPTX Slide 21",
+      "text": ""
+    },
+    {
+      "num": 22,
+      "origNum": 22,
+      "img": "/lessons/diff/pptx/physics-7c/slide-22.webp",
+      "title": "7c.2 Nuclear fusion",
+      "text": "7c.2 Nuclear fusion What exactly is the sun?"
+    },
+    {
       "num": 23,
-      "origNum": 157,
+      "origNum": 23,
       "img": "/lessons/diff/pptx/physics-7c/slide-23.webp",
-      "title": "PPTX Slide 157",
+      "title": "PPTX Slide 23",
       "text": ""
     },
     {
       "num": 24,
-      "origNum": 158,
+      "origNum": 24,
       "img": "/lessons/diff/pptx/physics-7c/slide-24.webp",
+      "title": "The STRONG Nuclear force",
+      "text": "The STRONG Nuclear force"
+    },
+    {
+      "num": 25,
+      "origNum": 25,
+      "img": "/lessons/diff/pptx/physics-7c/slide-25.webp",
+      "title": "Nuclear fusion",
+      "text": "Nuclear fusion Two small nuclei join to make a larger one Requires enormous force, temperature and/or pressure to overcome electrostatic repulsion between protons inside nuclei Mass lost -> turned into KE/thermal energy H-2 H-3 ‘spare’ neutron He-4"
+    },
+    {
+      "num": 26,
+      "origNum": 26,
+      "img": "/lessons/diff/pptx/physics-7c/slide-26.webp",
+      "title": "PPTX Slide 26",
+      "text": ""
+    },
+    {
+      "num": 27,
+      "origNum": 27,
+      "img": "/lessons/diff/pptx/physics-7c/slide-27.webp",
+      "title": "PPTX Slide 27",
+      "text": ""
+    },
+    {
+      "num": 28,
+      "origNum": 28,
+      "img": "/lessons/diff/pptx/physics-7c/slide-28.webp",
       "title": "Fusion is efficient",
       "text": "Fusion is efficient Produces same amount of energy: Fusion of a glass of water Burning a tanker of petrol Fusion is clean Waste product is just helium! … which is actually running out."
     },
     {
-      "num": 25,
-      "origNum": 159,
-      "img": "/lessons/diff/pptx/physics-7c/slide-25.webp",
-      "title": "PPTX Slide 159",
-      "text": ""
-    },
-    {
-      "num": 26,
-      "origNum": 160,
-      "img": "/lessons/diff/pptx/physics-7c/slide-26.webp",
-      "title": "Elements – fission and fusion",
-      "text": "Elements – fission and fusion Fusion works for elements lighter than iron (56) Fission works for elements larger than iron Either way, the nuclei produced are more tightly bound and energy is released"
-    },
-    {
-      "num": 27,
-      "origNum": 161,
-      "img": "/lessons/diff/pptx/physics-7c/slide-27.webp",
-      "title": "Nuclear fusion in stars",
-      "text": "Nuclear fusion in stars Enormous temperature and pressure at centre of stars Stars turn hydrogen into helium (and other elements) The thermal energy released by fusion IS what makes the star hot in the first place"
-    },
-    {
-      "num": 28,
-      "origNum": 162,
-      "img": "/lessons/diff/pptx/physics-7c/slide-28.webp",
-      "title": "PPTX Slide 162",
-      "text": ""
-    },
-    {
       "num": 29,
-      "origNum": 163,
+      "origNum": 29,
       "img": "/lessons/diff/pptx/physics-7c/slide-29.webp",
-      "title": "PPTX Slide 163",
+      "title": "PPTX Slide 29",
       "text": ""
     },
     {
       "num": 30,
-      "origNum": 164,
+      "origNum": 30,
       "img": "/lessons/diff/pptx/physics-7c/slide-30.webp",
-      "title": "PPTX Slide 164",
-      "text": ""
+      "title": "Elements – fission and fusion",
+      "text": "Elements – fission and fusion Fusion works for elements lighter than iron (56) Fission works for elements larger than iron Either way, the nuclei produced are more tightly bound and energy is released"
     },
     {
       "num": 31,
-      "origNum": 165,
+      "origNum": 31,
       "img": "/lessons/diff/pptx/physics-7c/slide-31.webp",
-      "title": "PPTX Slide 165",
-      "text": ""
+      "title": "Nuclear fusion in stars",
+      "text": "Nuclear fusion in stars Enormous temperature and pressure at centre of stars Stars turn hydrogen into helium (and other elements) The thermal energy released by fusion IS what makes the star hot in the first place"
     },
     {
       "num": 32,
-      "origNum": 166,
+      "origNum": 32,
       "img": "/lessons/diff/pptx/physics-7c/slide-32.webp",
-      "title": "16.3 Nuclear issues",
-      "text": "16.3 Nuclear issues"
+      "title": "PPTX Slide 32",
+      "text": ""
     },
     {
       "num": 33,
-      "origNum": 167,
+      "origNum": 33,
       "img": "/lessons/diff/pptx/physics-7c/slide-33.webp",
+      "title": "PPTX Slide 33",
+      "text": ""
+    },
+    {
+      "num": 34,
+      "origNum": 34,
+      "img": "/lessons/diff/pptx/physics-7c/slide-34.webp",
+      "title": "PPTX Slide 34",
+      "text": ""
+    },
+    {
+      "num": 35,
+      "origNum": 35,
+      "img": "/lessons/diff/pptx/physics-7c/slide-35.webp",
+      "title": "PPTX Slide 35",
+      "text": ""
+    },
+    {
+      "num": 36,
+      "origNum": 36,
+      "img": "/lessons/diff/pptx/physics-7c/slide-36.webp",
+      "title": "7c.3 Nuclear issues",
+      "text": "7c.3 Nuclear issues"
+    },
+    {
+      "num": 37,
+      "origNum": 37,
+      "img": "/lessons/diff/pptx/physics-7c/slide-37.webp",
+      "title": "PPTX Slide 37",
+      "text": ""
+    },
+    {
+      "num": 38,
+      "origNum": 38,
+      "img": "/lessons/diff/pptx/physics-7c/slide-38.webp",
+      "title": "PPTX Slide 38",
+      "text": ""
+    },
+    {
+      "num": 39,
+      "origNum": 39,
+      "img": "/lessons/diff/pptx/physics-7c/slide-39.webp",
       "title": "Fission vs fusion",
       "text": "Fission vs fusion Fission splits big nuclei, fusion joins small nuclei Fission has been used since the 50’s to make power. Fusion is too difficult and so still hasn’t been made to work. Fusion can produce a lot more power Fission waste product is radioactive, fusion waste product is just helium"
     },
     {
-      "num": 34,
-      "origNum": 168,
-      "img": "/lessons/diff/pptx/physics-7c/slide-34.webp",
+      "num": 40,
+      "origNum": 40,
+      "img": "/lessons/diff/pptx/physics-7c/slide-40.webp",
       "title": "Origin of atoms",
       "text": "Origin of atoms Hydrogen formed at Big Bang Elements up to iron (Fe) formed by fusion in stars Heavier elements produced in massive energy events such as supernovae"
     },
     {
-      "num": 35,
-      "origNum": 169,
-      "img": "/lessons/diff/pptx/physics-7c/slide-35.webp",
+      "num": 41,
+      "origNum": 41,
+      "img": "/lessons/diff/pptx/physics-7c/slide-41.webp",
       "title": "Nuclear power downsides",
-      "text": "Nuclear power downsides Radioactive waste (still radioactive) an ongoing problem, but small compared to fossil fuel pollution Risk of catastrophic events, e.g. Chernobyl 1986 and Fukushima 2011 Expensive to decommission nuclear Many people/countries against nuclear despite much safer overall record"
+      "text": "Nuclear power downsides Radioactive waste (still radioactive) an ongoing problem, but small compared to fossil fuel pollution Risk of catastrophic events, e.g. Chernobyl 1986 and Fukushima 2011 Expensive to decommission (take apart) nuclear powerplants Many people/countries against nuclear despite much safer overall record"
     },
     {
-      "num": 36,
-      "origNum": 170,
-      "img": "/lessons/diff/pptx/physics-7c/slide-36.webp",
+      "num": 42,
+      "origNum": 42,
+      "img": "/lessons/diff/pptx/physics-7c/slide-42.webp",
       "title": "Nuclear waste storage",
       "text": "1950’s Nuclear waste storage"
     },
     {
-      "num": 37,
-      "origNum": 171,
-      "img": "/lessons/diff/pptx/physics-7c/slide-37.webp",
+      "num": 43,
+      "origNum": 43,
+      "img": "/lessons/diff/pptx/physics-7c/slide-43.webp",
       "title": "Nuclear waste storage",
       "text": "1950’s – 2020’s Nuclear waste storage"
     },
     {
-      "num": 38,
-      "origNum": 172,
-      "img": "/lessons/diff/pptx/physics-7c/slide-38.webp",
+      "num": 44,
+      "origNum": 44,
+      "img": "/lessons/diff/pptx/physics-7c/slide-44.webp",
       "title": "Onkalo , Finland",
       "text": "Onkalo , Finland Nuclear waste storage"
     },
     {
-      "num": 39,
-      "origNum": 173,
-      "img": "/lessons/diff/pptx/physics-7c/slide-39.webp",
-      "title": "PPTX Slide 173",
+      "num": 45,
+      "origNum": 45,
+      "img": "/lessons/diff/pptx/physics-7c/slide-45.webp",
+      "title": "PPTX Slide 45",
       "text": ""
     },
     {
-      "num": 40,
-      "origNum": 174,
-      "img": "/lessons/diff/pptx/physics-7c/slide-40.webp",
-      "title": "PPTX Slide 174",
+      "num": 46,
+      "origNum": 46,
+      "img": "/lessons/diff/pptx/physics-7c/slide-46.webp",
+      "title": "PPTX Slide 46",
       "text": ""
     },
     {
-      "num": 41,
-      "origNum": 175,
-      "img": "/lessons/diff/pptx/physics-7c/slide-41.webp",
-      "title": "PPTX Slide 175",
+      "num": 47,
+      "origNum": 47,
+      "img": "/lessons/diff/pptx/physics-7c/slide-47.webp",
+      "title": "PPTX Slide 47",
       "text": ""
     },
     {
-      "num": 42,
-      "origNum": 176,
-      "img": "/lessons/diff/pptx/physics-7c/slide-42.webp",
+      "num": 48,
+      "origNum": 48,
+      "img": "/lessons/diff/pptx/physics-7c/slide-48.webp",
       "title": "Nuclear power upsides",
       "text": "Nuclear power upsides Nuclear fuel is DENSE in energy Nuclear fuels are not burned, so do not produce CO 2 Uranium for fission is non-renewable… but plentiful supplies for 100’s of years Safer on the whole! Coal is most dangerous. Just releases water!"
     },
     {
-      "num": 43,
-      "origNum": 177,
-      "img": "/lessons/diff/pptx/physics-7c/slide-43.webp",
+      "num": 49,
+      "origNum": 49,
+      "img": "/lessons/diff/pptx/physics-7c/slide-49.webp",
       "title": "Nuclear bombs",
       "text": "Nuclear bombs"
     },
     {
-      "num": 44,
-      "origNum": 178,
-      "img": "/lessons/diff/pptx/physics-7c/slide-44.webp",
-      "title": "PPTX Slide 178",
+      "num": 50,
+      "origNum": 50,
+      "img": "/lessons/diff/pptx/physics-7c/slide-50.webp",
+      "title": "PPTX Slide 50",
       "text": ""
     },
     {
-      "num": 45,
-      "origNum": 179,
-      "img": "/lessons/diff/pptx/physics-7c/slide-45.webp",
+      "num": 51,
+      "origNum": 51,
+      "img": "/lessons/diff/pptx/physics-7c/slide-51.webp",
+      "title": "PPTX Slide 51",
+      "text": ""
+    },
+    {
+      "num": 52,
+      "origNum": 52,
+      "img": "/lessons/diff/pptx/physics-7c/slide-52.webp",
       "title": "Decay equations",
       "text": "Decay equations"
     },
     {
-      "num": 46,
-      "origNum": 180,
-      "img": "/lessons/diff/pptx/physics-7c/slide-46.webp",
+      "num": 53,
+      "origNum": 53,
+      "img": "/lessons/diff/pptx/physics-7c/slide-53.webp",
       "title": "Decay equations",
       "text": "Decay equations"
     },
     {
-      "num": 47,
-      "origNum": 181,
-      "img": "/lessons/diff/pptx/physics-7c/slide-47.webp",
+      "num": 54,
+      "origNum": 54,
+      "img": "/lessons/diff/pptx/physics-7c/slide-54.webp",
       "title": "Decay equations",
       "text": "Decay equations"
     },
     {
-      "num": 48,
-      "origNum": 182,
-      "img": "/lessons/diff/pptx/physics-7c/slide-48.webp",
+      "num": 55,
+      "origNum": 55,
+      "img": "/lessons/diff/pptx/physics-7c/slide-55.webp",
       "title": "How many neutrons are produced?",
       "text": "How many neutrons are produced?"
     },
     {
-      "num": 49,
-      "origNum": 183,
-      "img": "/lessons/diff/pptx/physics-7c/slide-49.webp",
-      "title": "PPTX Slide 183",
+      "num": 56,
+      "origNum": 56,
+      "img": "/lessons/diff/pptx/physics-7c/slide-56.webp",
+      "title": "PPTX Slide 56",
       "text": ""
     },
     {
-      "num": 50,
-      "origNum": 184,
-      "img": "/lessons/diff/pptx/physics-7c/slide-50.webp",
-      "title": "PPTX Slide 184",
+      "num": 57,
+      "origNum": 57,
+      "img": "/lessons/diff/pptx/physics-7c/slide-57.webp",
+      "title": "PPTX Slide 57",
       "text": ""
     }
   ]

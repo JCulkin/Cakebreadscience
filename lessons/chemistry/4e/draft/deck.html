@@ -13,13 +13,21 @@
 <link rel="stylesheet" href="/lessons/tags.css">
 <link rel="stylesheet" href="/lessons/assets/exam-bank.css">
 <style>
+.photo-bare{width:100%;object-fit:cover;border-radius:16px;box-shadow:0 8px 22px rgba(0,0,0,.15);display:block}
+.photo-cut{display:block;max-width:100%;object-fit:contain;mix-blend-mode:multiply;background:transparent;box-shadow:none;border-radius:0}
+.ps .cap-txt{font:700 28px/1.2 'Barlow',sans-serif;color:#475569;text-align:center}
+.ps .p4-row{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;flex:1;align-items:center}
+.ps .p4-col{display:flex;flex-direction:column;gap:10px;text-align:center}
+.ps .p4-col img{width:100%;height:240px;object-fit:cover;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.14)}
+.ps .p4-col b{font:900 30px/1.05 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;color:var(--pc,#15803d)}
+.ps .p4-col span{font:600 28px/1.15 'Barlow',sans-serif;color:#334155}
 .ps .pol-tabs{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .ps .pol-tab{font:800 28px/1 'Barlow',Arial,sans-serif;padding:12px 20px;border-radius:12px;border:3px solid #cbd5e1;background:#fff;color:#1e293b;cursor:pointer}
 .ps .pol-tab.on{background:#111;color:#fff;border-color:#111}
 .ps .pol-card{background:#fff;border:4px solid #c8001e;border-radius:18px;padding:24px 36px;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.07);width:100%;max-width:1180px}
 </style>
 </head>
-<body class="subj-chemistry" data-status="draft" data-updated="2026-12-21" data-topic="chemistry/4e" data-deck-ui="v2">
+<body class="subj-chemistry" data-status="draft" data-updated="2026-12-24" data-topic="chemistry/4e" data-deck-ui="v2">
 <div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
 <header class="lhead">
   <div class="kick">IGCSE Chemistry · 4 Organic chemistry · Class Slides</div>
@@ -31,7 +39,7 @@
 <main class="launcher-wrap">
   <div class="launcher">
     <h2>Class Slides</h2>
-    <p>Addition polymerisation from alkene monomers, drawing repeat units for poly(ethene), poly(propene), poly(chloroethene) (PVC) and PTFE (Teflon), deducing monomers from polymers, and disposal problems (inertness, landfill, incineration, recycling) (Edexcel IGCSE specification 4.44–4.47). Click <b>Start presentation</b> below, or press <b>F</b> once presenting for full screen.</p>
+    <p>Addition polymerisation from alkene monomers, drawing repeat units for poly(ethene), poly(propene), poly(chloroethene) (PVC) and PTFE (Teflon), deducing monomers from polymers, and disposal problems (inertness, landfill, incineration, recycling). Click <b>Start presentation</b> below, or press <b>F</b> once presenting for full screen.</p>
     <div class="l-acts">
       <button type="button" class="l-btn main" id="launchPresent">▶ Start presentation</button>
       <button type="button" class="l-btn" id="launchOverview">▦ All slides</button>
@@ -51,60 +59,73 @@
 <div id="deck-src">
   <!-- S1: TITLE -->
   <section class="ps tslide" style="background:#0e1116" data-nomatch>
-    <img class="tbg" src="img/c4e-hero.webp" alt="Everyday addition polymers: translucent polythene film, PVC pipe, polypropylene rope coils, and polymer beads" style="object-position:center;object-fit:cover">
+    <img class="tbg" src="img/c4e-hero.webp" alt="Everyday addition polymers: translucent polythene film, PVC pipe, polypropylene rope coils, and polymer beads">
     <div class="tbox" style="left:56px;right:auto;max-width:600px">
       <div class="tkick">IGCSE Chemistry · Topic 4e</div>
       <h1 style="font-size:88px">Synthetic<br><span class="em">Polymers</span></h1>
     </div>
   </section>
 
-  <!-- S2: MONOMERS TO POLYMERS -->
+  <!-- S2: EVERYDAY POLYMERS (2026 GD REAL PHOTOS!) -->
+  <section class="ps" data-nomatch>
+    <h2>Polymers <span class="em">everywhere</span></h2>
+    <div class="p4-row">
+      <div class="p4-col" style="--pc:#15803d"><img src="img/pptx-polythene-bag.webp" alt="Polythene shopping bag"><b>Poly(ethene)</b><span>Bags &amp; bottles</span></div>
+      <div class="p4-col" style="--pc:#0284c7" data-s="1"><img src="img/pptx-plastic-peppers.webp" alt="Polypropylene food crate and film"><b>Poly(propene)</b><span>Crates &amp; ropes</span></div>
+      <div class="p4-col" style="--pc:#d97706" data-s="2"><img src="img/pptx-pvc-windows.webp" alt="uPVC window frames"><b>PVC</b><span>Frames &amp; pipes</span></div>
+      <div class="p4-col" style="--pc:#7c3aed" data-s="3"><img src="img/c4e-ptfe.webp" alt="Non-stick PTFE frying pan"><b>PTFE (Teflon)</b><span>Non-stick pans</span></div>
+    </div>
+  </section>
+
+  <!-- S3: MONOMERS TO POLYMERS (SVG) -->
   <section class="ps" data-nomatch>
     <h2>Many <span class="em">monomers</span> → one <span class="em">polymer</span></h2>
     <div style="flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:18px">
       <svg viewBox="0 0 1440 250" style="width:100%;height:auto;display:block" role="img" aria-label="Many individual alkene monomers linking end-to-end into one long addition polymer chain" font-family="Barlow,Arial,sans-serif">
         <defs><marker id="poA" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c8001e"/></marker></defs>
-        <!-- Separate monomers -->
         <rect x="40" y="75" width="95" height="68" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="4"/><text x="88" y="119" text-anchor="middle" font-size="28" font-weight="900" fill="#14532d">C=C</text>
         <text x="155" y="120" text-anchor="middle" font-size="34" font-weight="900" fill="#475569">+</text>
         <rect x="175" y="75" width="95" height="68" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="4"/><text x="223" y="119" text-anchor="middle" font-size="28" font-weight="900" fill="#14532d">C=C</text>
         <text x="290" y="120" text-anchor="middle" font-size="34" font-weight="900" fill="#475569">+</text>
         <rect x="310" y="75" width="95" height="68" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="4"/><text x="358" y="119" text-anchor="middle" font-size="28" font-weight="900" fill="#14532d">C=C</text>
-        <text x="225" y="210" text-anchor="middle" font-size="31" font-weight="900" fill="#15803d">MANY MONOMERS (small alkenes)</text>
-        <!-- Arrow -->
+        <text x="225" y="210" text-anchor="middle" font-size="31" font-weight="900" fill="#15803d">MANY MONOMERS (alkenes)</text>
         <line x1="445" y1="109" x2="585" y2="109" stroke="#c8001e" stroke-width="8" marker-end="url(#poA)"/>
         <text x="515" y="80" text-anchor="middle" font-size="26" font-weight="900" fill="#c8001e">high P</text>
         <text x="515" y="150" text-anchor="middle" font-size="26" font-weight="900" fill="#475569">catalyst</text>
-        <!-- Long polymer chain -->
         <line x1="620" y1="109" x2="1400" y2="109" stroke="#1d4ed8" stroke-width="8"/>
         <rect x="655" y="75" width="110" height="68" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="4"/><text x="710" y="119" text-anchor="middle" font-size="28" font-weight="900" fill="#1e3a8a">C–C</text>
         <rect x="795" y="75" width="110" height="68" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="4"/><text x="850" y="119" text-anchor="middle" font-size="28" font-weight="900" fill="#1e3a8a">C–C</text>
         <rect x="935" y="75" width="110" height="68" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="4"/><text x="990" y="119" text-anchor="middle" font-size="28" font-weight="900" fill="#1e3a8a">C–C</text>
         <rect x="1075" y="75" width="110" height="68" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="4"/><text x="1130" y="119" text-anchor="middle" font-size="28" font-weight="900" fill="#1e3a8a">C–C</text>
         <rect x="1215" y="75" width="110" height="68" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="4"/><text x="1270" y="119" text-anchor="middle" font-size="28" font-weight="900" fill="#1e3a8a">C–C</text>
-        <text x="1010" y="210" text-anchor="middle" font-size="31" font-weight="900" fill="#1d4ed8">1 GIANT ADDITION POLYMER (only product!)</text>
+        <text x="1010" y="210" text-anchor="middle" font-size="31" font-weight="900" fill="#1d4ed8">1 GIANT ADDITION POLYMER</text>
       </svg>
-      <div class="rule-strip" data-s="1"><b>Mono</b> = one · <b>Poly</b> = many! Every C=C double bond opens to join thousands of monomers end-to-end!</div>
+      <div class="rule-strip" data-s="1"><b>Mono</b> = one · <b>Poly</b> = many! C=C double bonds open to link monomers end-to-end!</div>
     </div>
   </section>
 
-  <!-- S3: DRAWING THE REPEAT UNIT — 3 GOLDEN RULES -->
+  <!-- S4: DRAWING A REPEAT UNIT — 3 GOLDEN RULES (+ 2026 GD REPEAT TILE ANALOGY!) -->
   <section class="ps" data-nomatch>
-    <h2>Drawing a <span class="em">repeat unit</span>: 3 rules</h2>
-    <div class="pt-stack" style="flex:1;justify-content:center;gap:24px">
-      <div class="pt-item" style="--pc:#15803d"><div class="pt-b"><b>1. Open C=C → C–C:</b> turn the double bond into a <b>single bond</b> (backbone is ALWAYS 2 carbons!).</div></div>
-      <div class="pt-item" style="--pc:#1d4ed8" data-s="1"><div class="pt-b"><b>2. Put branches UP &amp; DOWN:</b> arrange the 4 groups above and below the two C atoms (like an H-shape!).</div></div>
-      <div class="pt-item" style="--pc:#c8001e" data-s="2"><div class="pt-b"><b>3. Add trailing bonds + brackets + n:</b> draw single bonds poking OUT through <b>[ ]<sub>n</sub></b>!</div></div>
+    <h2>Drawing a <span class="em">repeat unit</span></h2>
+    <div style="display:flex;gap:34px;align-items:center;flex:1;min-height:0">
+      <div style="flex:0.68;text-align:center">
+        <img class="photo-bare" src="img/pptx-repeat-tile.webp" alt="Repeating botanical tile pattern illustrating a polymer repeat unit" style="max-height:390px;width:auto;margin:0 auto">
+        <div class="cap-txt" style="margin-top:8px">One tile repeated <i>n</i> times!</div>
+      </div>
+      <div class="pt-stack" style="flex:1.25;gap:22px">
+        <div class="pt-item" style="--pc:#15803d"><div class="pt-b"><b>1. Open C=C → C–C:</b> backbone is ALWAYS <b>2 carbons</b>!</div></div>
+        <div class="pt-item" style="--pc:#1d4ed8" data-s="1"><div class="pt-b"><b>2. Groups UP &amp; DOWN:</b> arrange the 4 groups in an H-shape.</div></div>
+        <div class="pt-item" style="--pc:#c8001e" data-s="2"><div class="pt-b"><b>3. Trailing bonds + [ ]<sub>n</sub>:</b> bonds poke OUT through brackets!</div></div>
+      </div>
     </div>
   </section>
 
-  <!-- S4: POLYMER 1 — POLY(ETHENE) (SA+DA) -->
+  <!-- S5: POLYMER 1 — POLY(ETHENE) -->
   <section class="ps" data-nomatch>
     <h2>Polymer 1: <span class="em">poly(ethene)</span></h2>
     <div style="flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:16px">
       <svg viewBox="0 0 1440 290" style="width:100%;height:auto;display:block" role="img" aria-label="n ethene monomers polymerising into poly(ethene) repeat unit" font-family="Barlow,Arial,sans-serif">
         <defs><marker id="peA" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
-        <!-- n Ethene -->
         <text x="210" y="156" font-size="64" font-weight="900" font-style="italic" fill="#15803d">n</text>
         <g stroke="#111" stroke-width="6" stroke-linecap="round">
           <line x1="330" y1="134" x2="450" y2="134" stroke="#15803d"/><line x1="330" y1="150" x2="450" y2="150" stroke="#15803d"/>
@@ -119,9 +140,7 @@
           <circle cx="450" cy="220" r="18" fill="#fff"/><text x="450" y="220" fill="#475569">H</text>
         </g>
         <text x="390" y="276" text-anchor="middle" font-size="31" font-weight="900" fill="#15803d">Ethene (monomer)</text>
-        <!-- Arrow -->
         <line x1="570" y1="142" x2="760" y2="142" stroke="#15803d" stroke-width="8" marker-end="url(#peA)"/>
-        <!-- Poly(ethene) repeat unit -->
         <g stroke="#111" stroke-width="6" stroke-linecap="round">
           <line x1="880" y1="142" x2="1220" y2="142"/>
           <line x1="990" y1="74" x2="990" y2="210"/><line x1="1110" y1="74" x2="1110" y2="210"/>
@@ -142,7 +161,7 @@
     </div>
   </section>
 
-  <!-- S5: POLYMER 2 — POLY(PROPENE) (DA) -->
+  <!-- S6: POLYMER 2 — POLY(PROPENE) (DA) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <h2>Polymer 2: <span class="em">poly(propene)</span></h2>
@@ -181,11 +200,11 @@
         </g>
         <text x="1050" y="276" text-anchor="middle" font-size="30" font-weight="900" fill="#1d4ed8">Poly(propene) — ropes &amp; crates</text>
       </svg>
-      <div class="rule-strip" data-s="1"><b>Exam trick:</b> NEVER draw 3 carbons in the backbone — bend <b>–CH<sub>3</sub></b> up as a side branch!</div>
+      <div class="rule-strip" data-s="1"><b>Exam trick:</b> NEVER draw 3 carbons in the backbone — bend <b>–CH<sub>3</sub></b> up!</div>
     </div>
   </section>
 
-  <!-- S6: POLYMER 3 — POLY(CHLOROETHENE) / PVC (DA) -->
+  <!-- S7: POLYMER 3 — PVC (DA) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <h2>Polymer 3: <span class="em">PVC</span></h2>
@@ -227,23 +246,23 @@
     </div>
   </section>
 
-  <!-- S7: POLYMER 4 — PTFE / TEFLON (PHOTO-LED, DA) -->
+  <!-- S8: POLYMER 4 — PTFE / TEFLON (2026 GD TEFAL PAN + PHOTO!) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <h2>Polymer 4: <span class="em">PTFE (Teflon)</span></h2>
     <div style="display:flex;gap:36px;align-items:center;flex:1;min-height:0">
-      <div style="flex:1.05">
-        <img src="img/c4e-ptfe.webp" alt="Water droplets beading cleanly like pearls on a smooth matte-black PTFE non-stick frying pan" style="width:100%;max-height:500px;object-fit:cover;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.18)">
+      <div style="flex:1;text-align:center">
+        <img class="photo-cut" src="img/pptx-tefal-pan.webp" alt="Real Tefal frying pan coated with non-stick PTFE Teflon" style="max-height:430px;margin:0 auto">
       </div>
-      <div class="pt-stack" style="flex:0.95;gap:22px">
-        <div class="pt-item" style="--pc:#7c3aed"><div class="pt-b"><b>Monomer:</b> tetrafluoroethene (<b>F<sub>2</sub>C=CF<sub>2</sub></b>) — all 4 hydrogens replaced by <b>fluorine (F)</b>!</div></div>
-        <div class="pt-item" style="--pc:#1d4ed8" data-s="1"><div class="pt-b"><b>Repeat unit:</b> <b>–[CF<sub>2</sub>–CF<sub>2</sub>]–<sub>n</sub></b> (poly(tetrafluoroethene)).</div></div>
-        <div class="pt-item" style="--pc:#15803d" data-s="2"><div class="pt-b"><b>Ultra-slippery &amp; heat-proof:</b> non-stick frying pans &amp; waterproof Gore-Tex jackets!</div></div>
+      <div class="pt-stack" style="flex:1;gap:22px">
+        <div class="pt-item" style="--pc:#7c3aed"><div class="pt-b"><b>Monomer:</b> tetrafluoroethene (<b>F<sub>2</sub>C=CF<sub>2</sub></b>).</div></div>
+        <div class="pt-item" style="--pc:#1d4ed8" data-s="1"><div class="pt-b"><b>Repeat unit:</b> <b>–[CF<sub>2</sub>–CF<sub>2</sub>]–<sub>n</sub></b></div></div>
+        <div class="pt-item" style="--pc:#15803d" data-s="2"><div class="pt-b">Ultra-slippery &amp; heat-proof: <b>non-stick pans</b> &amp; waterproof fabrics!</div></div>
       </div>
     </div>
   </section>
 
-  <!-- S8: INTERACTIVE POLYMER REFERENCE SWITCHER -->
+  <!-- S9: INTERACTIVE POLYMER REFERENCE SWITCHER -->
   <section class="ps" data-nomatch>
     <h2>Compare: <span class="em">the 4 IGCSE polymers</span></h2>
     <div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:24px">
@@ -253,85 +272,69 @@
         <button type="button" class="pol-tab" data-k="pvc">PVC</button>
         <button type="button" class="pol-tab" data-k="ptfe">PTFE (Teflon)</button>
       </div>
-      <div class="pol-card">
-        <div id="polName" style="font:900 48px/1.1 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;color:#15803d">Poly(ethene)</div>
-        <div id="polInfo" style="font:700 32px/1.35 'Barlow',sans-serif;color:#1e293b;margin-top:14px"><b>Monomer:</b> ethene (CH<sub>2</sub>=CH<sub>2</sub>) &nbsp;|&nbsp; <b>Repeat unit:</b> –[CH<sub>2</sub>–CH<sub>2</sub>]–<sub>n</sub><br><b>Uses:</b> plastic bags, squeezy bottles, cling film</div>
+      <div class="pol-card" style="display:flex;gap:30px;align-items:center;text-align:left">
+        <img id="polImg" class="photo-bare" src="img/pptx-polythene-bag.webp" alt="Poly(ethene) plastic bag" style="width:240px;height:185px;flex-shrink:0">
+        <div>
+          <div id="polName" style="font:900 46px/1.1 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;color:#15803d">Poly(ethene)</div>
+          <div id="polInfo" style="font:700 30px/1.35 'Barlow',sans-serif;color:#1e293b;margin-top:10px"><b>Monomer:</b> ethene (CH<sub>2</sub>=CH<sub>2</sub>) &nbsp;|&nbsp; <b>Repeat unit:</b> –[CH<sub>2</sub>–CH<sub>2</sub>]–<sub>n</sub><br><b>Uses:</b> plastic bags, squeezy bottles, cling film</div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- S9: GOING BACKWARDS — POLYMER TO MONOMER -->
-  <section class="ps" data-nomatch>
-    <h2>Reverse: <span class="em">polymer → monomer</span></h2>
-    <div class="pt-stack" style="flex:1;justify-content:center;gap:24px">
-      <div class="pt-item" style="--pc:#c8001e"><div class="pt-b"><b>Step 1:</b> Pick out <b>one 2-carbon repeat unit</b> from the long chain.</div></div>
-      <div class="pt-item" style="--pc:#1d4ed8" data-s="1"><div class="pt-b"><b>Step 2:</b> Erase the brackets, <b>n</b>, and trailing single bonds sticking out left &amp; right.</div></div>
-      <div class="pt-item" style="--pc:#15803d" data-s="2"><div class="pt-b"><b>Step 3:</b> Put the <b>C=C double bond BACK</b> between the two carbons!</div></div>
-    </div>
-    <div class="rule-strip" data-s="2">Example: <b>–CH<sub>2</sub>–CHCl–CH<sub>2</sub>–CHCl–</b> → monomer is <b>CH<sub>2</sub>=CHCl</b> (chloroethene)!</div>
-  </section>
-
-  <!-- S10: WHITEBOARD PRACTICE -->
+  <!-- S10: WHITEBOARD — REVERSE POLYMER TO MONOMER (+ 2026 GD PHOTO) -->
   <section class="ps" data-nomatch>
     <i class="sico wb"></i>
-    <h2><span class="em">Name</span> the monomer</h2>
-    <div class="pt-stack" style="flex:1;justify-content:center;gap:24px">
-      <div class="pt-item" style="--pc:#15803d"><div class="pt-b"><b>1.</b> Polymer is <b>–[CH<sub>2</sub>–CH<sub>2</sub>]–<sub>n</sub></b> → monomer? <span data-s="1" style="color:#15803d;font-weight:900">→ ethene (CH<sub>2</sub>=CH<sub>2</sub>)</span></div></div>
-      <div class="pt-item" style="--pc:#0284c7"><div class="pt-b"><b>2. [DA]</b> Polymer is <b>–[CF<sub>2</sub>–CF<sub>2</sub>]–<sub>n</sub></b> → monomer? <span data-s="2" style="color:#0284c7;font-weight:900">→ tetrafluoroethene (CF<sub>2</sub>=CF<sub>2</sub>)</span></div></div>
-      <div class="pt-item" style="--pc:#7c3aed"><div class="pt-b"><b>3. [DA]</b> Polymer is <b>–[CH(CH<sub>3</sub>)–CH(CH<sub>3</sub>)]–<sub>n</sub></b> → monomer? <span data-s="3" style="color:#7c3aed;font-weight:900">→ but-2-ene!</span></div></div>
-    </div>
-  </section>
-
-  <!-- S11: QUICK CHECK 1 — REPEAT UNIT HINGE -->
-  <section class="ps" data-nomatch>
-    <i class="sico qc"></i>
-    <h2>Check: <span class="em">repeat units</span></h2>
-    <div class="mid" style="font-size:32px;margin-bottom:8px">Which statement is TRUE for <b>every</b> addition polymer repeat unit?</div>
-    <div class="opts hinge" style="grid-template-columns:1fr;gap:10px;font-size:31px">
-      <div class="opt"><b>A</b> <span>It still contains a C=C double bond inside the brackets</span></div>
-      <div class="opt correct" data-s="1"><b>B</b> <span>The C=C opens to a C–C single bond, with trailing bonds through the brackets</span></div>
-      <div class="opt"><b>C</b> <span>Water is always lost as a second product during polymerisation</span></div>
-      <div class="opt"><b>D</b> <span>It has no bonds crossing the square brackets</span></div>
-    </div>
-    <div class="rule-strip" data-s="1">✓ Always double-check: <b>single C–C</b> inside, <b>trailing bonds</b> outside, and <b>n</b> at bottom-right!</div>
-  </section>
-
-  <!-- S12: WHY PLASTICS DON'T ROT -->
-  <section class="ps" data-nomatch>
-    <h2>Why don’t <span class="em">plastics rot</span>?</h2>
-    <div class="pt-stack" style="flex:1;justify-content:center;gap:24px">
-      <div class="pt-item" style="--pc:#c8001e"><div class="pt-b">Addition polymers have very strong, unreactive <b>C–C single bonds</b> along their entire backbone.</div></div>
-      <div class="pt-item" style="--pc:#d97706" data-s="1"><div class="pt-b">This makes them <b>chemically inert</b> (great for storing acids &amp; food — terrible for disposal!).</div></div>
-      <div class="pt-item" style="--pc:#dc2626" data-s="2"><div class="pt-b"><b>Non-biodegradable:</b> bacteria and fungi cannot break them down — they persist for <b>hundreds of years</b>!</div></div>
-    </div>
-  </section>
-
-  <!-- S13: LANDFILL VS RECYCLING (PHOTO-LED) -->
-  <section class="ps" data-nomatch>
-    <h2>Disposal: <span class="em">landfill vs recycling</span></h2>
-    <div style="flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:14px">
-      <img src="img/c4e-disposal.webp" alt="Split photo showing piles of plastic bottles in landfill on left versus clean sorted bowls of recycled polymer pellets on right" style="width:100%;max-height:475px;object-fit:cover;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.16)">
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;text-align:center;font:800 31px/1.2 'Barlow',sans-serif" data-s="1">
-        <div style="color:#dc2626">Landfill — fills land &amp; pollutes oceans</div>
-        <div style="color:#15803d">Recycling — saves crude oil &amp; cuts waste</div>
+    <h2>Reverse: <span class="em">polymer → monomer</span></h2>
+    <div style="display:flex;gap:32px;align-items:center;flex:1;min-height:0">
+      <div class="pt-stack" style="flex:1.28;gap:20px">
+        <div class="pt-item" style="--pc:#111"><div class="pt-b">Drop brackets &amp; trailing bonds → put the <b>C=C</b> back!</div></div>
+        <div class="pt-item" style="--pc:#15803d"><div class="pt-b"><b>1.</b> –[CH<sub>2</sub>–CH<sub>2</sub>]–<sub>n</sub> <span data-s="1" style="color:#15803d;font-weight:900">→ ethene (CH<sub>2</sub>=CH<sub>2</sub>)</span></div></div>
+        <div class="pt-item" style="--pc:#0284c7"><div class="pt-b"><b>2. [DA]</b> –[CF<sub>2</sub>–CF<sub>2</sub>]–<sub>n</sub> <span data-s="2" style="color:#0284c7;font-weight:900">→ CF<sub>2</sub>=CF<sub>2</sub></span></div></div>
+        <div class="pt-item" style="--pc:#7c3aed"><div class="pt-b"><b>3. [DA]</b> –[CH<sub>2</sub>–CHCl]–<sub>n</sub> <span data-s="3" style="color:#7c3aed;font-weight:900">→ chloroethene</span></div></div>
+      </div>
+      <div style="flex:0.65;text-align:center">
+        <img class="photo-cut" src="img/pptx-pp-crates.webp" alt="Plastic chair, crate and pipes made from polymers" style="max-height:310px;margin:0 auto">
       </div>
     </div>
   </section>
 
-  <!-- S14: DISPOSAL METHODS COMPARED -->
+  <!-- S11: WHY PLASTICS DON'T ROT (2026 GD REAL LANDFILL & BEACH PLASTIC!) -->
   <section class="ps" data-nomatch>
-    <h2>Comparing <span class="em">disposal options</span></h2>
-    <table class="cmp" style="font-size:30px;flex:1">
-      <tr><th>Method</th><th>Advantage</th><th>Problem / disadvantage</th></tr>
-      <tr><td><b>Landfill</b></td><td>Cheap &amp; easy</td><td><b>Non-biodegradable</b> · fills up land · visual &amp; marine pollution</td></tr>
-      <tr data-s="1"><td><b>Incineration (burning)</b></td><td>Reduces volume · releases heat for electricity</td><td>Releases <b>CO<sub>2</sub></b> (global warming) &amp; <b>toxic gases</b> (e.g. HCl from PVC!)</td></tr>
-      <tr data-s="2"><td><b>Recycling</b></td><td>Saves finite crude oil · cuts landfill &amp; CO<sub>2</sub></td><td>Expensive &amp; slow to <b>collect &amp; sort</b> different polymer types</td></tr>
-    </table>
+    <h2>Why don’t <span class="em">plastics rot</span>?</h2>
+    <div style="display:flex;gap:34px;align-items:center;flex:1;min-height:0">
+      <div style="flex:1.08;display:flex;flex-direction:column;gap:14px">
+        <img class="photo-bare" src="img/pptx-landfill.webp" alt="Vast landfill site covered in non-biodegradable plastic waste" style="max-height:225px">
+        <img class="photo-bare" src="img/pptx-beach-plastic.webp" alt="Plastic bottles washed up on an ocean beach" style="max-height:225px">
+      </div>
+      <div class="pt-stack" style="flex:0.92;gap:20px">
+        <div class="pt-item" style="--pc:#c8001e"><div class="pt-b">Strong, unreactive <b>C–C single bonds</b> make plastics <b>chemically inert</b>.</div></div>
+        <div class="pt-item" style="--pc:#d97706" data-s="1"><div class="pt-b"><b>Non-biodegradable:</b> microbes cannot break them down!</div></div>
+        <div class="pt-item" style="--pc:#0284c7" data-s="2"><div class="pt-b">Persists in landfills &amp; oceans for <b>hundreds of years</b>!</div></div>
+      </div>
+    </div>
   </section>
 
-  <!-- S15: TRUE OR FALSE -->
+  <!-- S12: INCINERATION VS RECYCLING (2026 GD REAL PHOTOS!) -->
   <section class="ps" data-nomatch>
-    <h2>True or false: <span class="em">synthetic polymers</span></h2>
+    <h2>Disposal: <span class="em">burning vs recycling</span></h2>
+    <div style="display:flex;gap:38px;align-items:center;flex:1;min-height:0">
+      <div style="flex:1;text-align:center">
+        <img class="photo-bare" src="img/pptx-burning-plastic.webp" alt="Pile of plastic waste burning and releasing thick toxic smoke" style="height:290px">
+        <div style="font:900 34px/1.1 'Barlow Condensed',sans-serif;color:#dc2626;text-transform:uppercase;margin-top:12px">Incineration</div>
+        <div class="cap-txt">Releases <b>CO<sub>2</sub></b> &amp; <b>toxic gases</b> (e.g. HCl from PVC)!</div>
+      </div>
+      <div style="flex:1;text-align:center" data-s="1">
+        <img class="photo-bare" src="img/pptx-recycling-cage.webp" alt="Wire cage filled with sorted plastic bottles for recycling" style="height:290px">
+        <div style="font:900 34px/1.1 'Barlow Condensed',sans-serif;color:#15803d;text-transform:uppercase;margin-top:12px">Recycling</div>
+        <div class="cap-txt">Saves crude oil — but slow &amp; costly to <b>sort</b>!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S13: TRUE OR FALSE -->
+  <section class="ps" data-nomatch>
+    <h2>True or false: <span class="em">polymers</span></h2>
     <div class="tfmid">
       <div data-comp="tf">
         <div class="tfi" data-a="f" data-why="The C=C double bond OPENS into a C–C single bond in an addition polymer.">Addition polymers still contain C=C double bonds along their backbone.</div>
@@ -343,7 +346,7 @@
     </div>
   </section>
 
-  <!-- S16: QUICK CHECK 2 — DISPOSAL HINGE -->
+  <!-- S14: QUICK CHECK — DISPOSAL HINGE -->
   <section class="ps" data-nomatch>
     <i class="sico qc"></i>
     <h2>Check: <span class="em">disposing of plastics</span></h2>
@@ -357,23 +360,14 @@
     <div class="rule-strip" data-s="1">✓ Incinerating plastics = <b>CO<sub>2</sub> (greenhouse gas) + toxic gases</b>!</div>
   </section>
 
-  <!-- S17: EXAM QUESTION -->
-  <section class="ps" data-nomatch>
-    <h2>Exam Q: <span class="em">addition polymers</span></h2>
-    <div class="pt-stack" style="flex:1;justify-content:center;gap:22px">
-      <div class="pt-item" style="--pc:#15803d"><div class="pt-b"><b>(a)</b> Describe how <b>poly(ethene)</b> is formed from <b>ethene</b> molecules. <b>[2 marks]</b></div></div>
-      <div class="pt-item" style="--pc:#0284c7"><div class="pt-b"><b>(b)</b> Explain why poly(ethene) bags cause long-term environmental problems in landfill, and state <b>one</b> problem with burning them instead. <b>[3 marks]</b></div></div>
-    </div>
-  </section>
+  <!-- S15–S20: LIVE EXAM BANK (C4e-01, C4e-03) -->
+  <section class="ps" data-nomatch><h2>Exam Q1: <span class="em">addition polymers</span></h2><div data-comp="examq" data-id="C4e-01" data-view="question" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: <span class="em">polymers (a)</span></h2><div data-comp="examq" data-id="C4e-01" data-part="a" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: <span class="em">repeat unit (b)</span></h2><div data-comp="examq" data-id="C4e-01" data-part="b" data-view="answer" data-nohd="1"></div></section>
 
-  <!-- S18: MARK SCHEME -->
-  <section class="ps" data-nomatch>
-    <h2>Mark scheme: <span class="em">addition polymers</span></h2>
-    <div class="pt-stack" style="flex:1;justify-content:center;gap:22px">
-      <div class="pt-item" style="--pc:#15803d"><div class="pt-b"><b>(a)</b> Many small ethene <b>monomers</b> join together (1) · the <b>C=C double bond opens</b> to form a long chain of C–C single bonds (1).</div></div>
-      <div class="pt-item" style="--pc:#0284c7" data-s="1"><div class="pt-b"><b>(b)</b> Landfill: chemically <b>inert / non-biodegradable</b> (1) so persists for centuries &amp; fills up land (1) · Burning: releases <b>toxic gases</b> or <b>CO<sub>2</sub></b> (greenhouse gas) (1).</div></div>
-    </div>
-  </section>
+  <section class="ps" data-nomatch><h2>Exam Q2: <span class="em">repeat units</span></h2><div data-comp="examq" data-id="C4e-03" data-view="question" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: <span class="em">monomers (a)</span></h2><div data-comp="examq" data-id="C4e-03" data-part="a" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: <span class="em">poly(propene) (b)</span></h2><div data-comp="examq" data-id="C4e-03" data-part="b" data-view="answer" data-nohd="1"></div></section>
 </div>
 
 <script src="/js/diagrams.js"></script>
@@ -384,10 +378,10 @@
 <script>
 (function(){
   const P = {
-    pe:   { n:'Poly(ethene)', c:'#15803d', i:'<b>Monomer:</b> ethene (CH<sub>2</sub>=CH<sub>2</sub>) &nbsp;|&nbsp; <b>Repeat unit:</b> –[CH<sub>2</sub>–CH<sub>2</sub>]–<sub>n</sub><br><b>Uses:</b> plastic bags, squeezy bottles, cling film' },
-    pp:   { n:'Poly(propene)', c:'#0284c7', i:'<b>Monomer:</b> propene (CH<sub>2</sub>=CHCH<sub>3</sub>) &nbsp;|&nbsp; <b>Repeat unit:</b> –[CH<sub>2</sub>–CH(CH<sub>3</sub>)]–<sub>n</sub><br><b>Uses:</b> strong ropes, plastic crates, carpets' },
-    pvc:  { n:'Poly(chloroethene) — PVC', c:'#d97706', i:'<b>Monomer:</b> chloroethene (CH<sub>2</sub>=CHCl) &nbsp;|&nbsp; <b>Repeat unit:</b> –[CH<sub>2</sub>–CHCl]–<sub>n</sub><br><b>Uses:</b> drainpipes, window frames, electrical wire insulation' },
-    ptfe: { n:'Poly(tetrafluoroethene) — PTFE', c:'#7c3aed', i:'<b>Monomer:</b> tetrafluoroethene (CF<sub>2</sub>=CF<sub>2</sub>) &nbsp;|&nbsp; <b>Repeat unit:</b> –[CF<sub>2</sub>–CF<sub>2</sub>]–<sub>n</sub><br><b>Uses:</b> non-stick frying pans (Teflon), waterproof coatings' }
+    pe:   { n:'Poly(ethene)', c:'#15803d', img:'img/pptx-polythene-bag.webp', i:'<b>Monomer:</b> ethene (CH<sub>2</sub>=CH<sub>2</sub>) &nbsp;|&nbsp; <b>Repeat unit:</b> –[CH<sub>2</sub>–CH<sub>2</sub>]–<sub>n</sub><br><b>Uses:</b> plastic bags, squeezy bottles, cling film' },
+    pp:   { n:'Poly(propene)', c:'#0284c7', img:'img/pptx-pp-crates.webp', i:'<b>Monomer:</b> propene (CH<sub>2</sub>=CHCH<sub>3</sub>) &nbsp;|&nbsp; <b>Repeat unit:</b> –[CH<sub>2</sub>–CH(CH<sub>3</sub>)]–<sub>n</sub><br><b>Uses:</b> strong ropes, plastic crates, carpets' },
+    pvc:  { n:'Poly(chloroethene) — PVC', c:'#d97706', img:'img/pptx-pvc-windows.webp', i:'<b>Monomer:</b> chloroethene (CH<sub>2</sub>=CHCl) &nbsp;|&nbsp; <b>Repeat unit:</b> –[CH<sub>2</sub>–CHCl]–<sub>n</sub><br><b>Uses:</b> drainpipes, window frames, electrical wire insulation' },
+    ptfe: { n:'Poly(tetrafluoroethene) — PTFE', c:'#7c3aed', img:'img/pptx-tefal-pan.webp', i:'<b>Monomer:</b> tetrafluoroethene (CF<sub>2</sub>=CF<sub>2</sub>) &nbsp;|&nbsp; <b>Repeat unit:</b> –[CF<sub>2</sub>–CF<sub>2</sub>]–<sub>n</sub><br><b>Uses:</b> non-stick frying pans (Teflon), waterproof coatings' }
   };
   document.addEventListener('click', e => {
     const b = e.target.closest && e.target.closest('#polTabs .pol-tab');
@@ -399,6 +393,8 @@
     const nm = sec.querySelector('#polName');
     nm.textContent = it.n; nm.style.color = it.c;
     sec.querySelector('#polInfo').innerHTML = it.i;
+    const im = sec.querySelector('#polImg');
+    if (im) im.src = it.img;
   });
 })();
 </script>

@@ -1,6 +1,6 @@
 {
   "topic": "physics/4c",
-  "source": "9 - Work and power.pptx",
+  "source": "4c - Work and power (slides).pptx",
   "total": 61,
   "origTotal": 61,
   "slideRange": "1-61",
@@ -9,8 +9,8 @@
       "num": 1,
       "origNum": 1,
       "img": "/lessons/diff/pptx/physics-4c/slide-01.webp",
-      "title": "Topic 9",
-      "text": "Topic 9 Work and power"
+      "title": "Topic 4c",
+      "text": "Topic 4c Work and power"
     },
     {
       "num": 2,
@@ -23,8 +23,8 @@
       "num": 3,
       "origNum": 3,
       "img": "/lessons/diff/pptx/physics-4c/slide-03.webp",
-      "title": "Topic 9 Contents – click to go to the lesson",
-      "text": "Topic 9 Contents – click to go to the lesson"
+      "title": "Topic 4c Contents – click to go to the lesson",
+      "text": "Topic 4c Contents – click to go to the lesson"
     },
     {
       "num": 4,
@@ -37,8 +37,8 @@
       "num": 5,
       "origNum": 5,
       "img": "/lessons/diff/pptx/physics-4c/slide-05.webp",
-      "title": "9.1 Energy and work",
-      "text": "9.1 Energy and work Where does the energy come from to push the boulder?"
+      "title": "4c.1 Energy and work",
+      "text": "4c.1 Energy and work Where does the energy come from to push the boulder?"
     },
     {
       "num": 6,
@@ -72,15 +72,15 @@
       "num": 10,
       "origNum": 10,
       "img": "/lessons/diff/pptx/physics-4c/slide-10.webp",
-      "title": "Hot fill",
-      "text": "Hot fill Fill in the gaps to complete each sentence. You should only use the words energy and temperature . Energy or temperature? __________ is a measure of how hot or cold something is. A thermometer measures __________. A candle flame has a bigger __________ than a bath of lukewarm water. A bath of lukewarm water has a bigger __________ than a white hot spark. A cup of boiling water has the same __________ as a kettle full of boiling water . Adding water at 40 o C to a cup of water at 40 o C increases its _______."
+      "title": "Fill in the gaps to complete each sentence. You should only use the words energy and tempe",
+      "text": "Fill in the gaps to complete each sentence. You should only use the words energy and temperature . Energy or temperature? __________ is a measure of how hot or cold something is. A thermometer measures __________. A candle flame has a greater __________ than a bath of lukewarm water. A bath of lukewarm water has a greater __________ than a white-hot spark. A cup of boiling water has the same __________ as a kettle full of boiling water . Adding water at 40 o C to a cup of water at 40 o C increases its _______."
     },
     {
       "num": 11,
       "origNum": 11,
       "img": "/lessons/diff/pptx/physics-4c/slide-11.webp",
-      "title": "Hot fill",
-      "text": "Hot fill Fill in the gaps to complete each sentence. You should only use the words energy and temperature . Energy or temperature? __________ is a measure of how hot or cold something is. A thermometer measures __________. A candle flame has a bigger __________ than a bath of lukewarm water. A bath of lukewarm water has a bigger __________ than a white hot spark. A cup of boiling water has the same __________ as a kettle full of boiling water . Adding water at 40 o C to a cup of water at 40 o C increases its _______. Temperature temperature temperature temperature energy energy"
+      "title": "Fill in the gaps to complete each sentence. You should only use the words energy and tempe",
+      "text": "Fill in the gaps to complete each sentence. You should only use the words energy and temperature . Energy or temperature? __________ is a measure of how hot or cold something is. A thermometer measures __________. A candle flame has a greater __________ than a bath of lukewarm water. A bath of lukewarm water has a greater __________ than a white-hot spark. A cup of boiling water has the same __________ as a kettle full of boiling water . Adding water at 40 o C to a cup of water at 40 o C increases its _______. Temperature temperature temperature temperature energy energy"
     },
     {
       "num": 12,
@@ -93,29 +93,29 @@
       "num": 13,
       "origNum": 13,
       "img": "/lessons/diff/pptx/physics-4c/slide-13.webp",
-      "title": "9.2 Gravitational potential energy",
-      "text": "9.2 Gravitational potential energy What would happen if this were on the Moon?"
+      "title": "4c.2 Gravitational potential energy",
+      "text": "4c.2 Gravitational potential energy What would happen if this were on the Moon?"
     },
     {
       "num": 14,
       "origNum": 14,
       "img": "/lessons/diff/pptx/physics-4c/slide-14.webp",
-      "title": "DELIGHT",
-      "text": "DELIGHT The diagram shows an electric motor pulling a box along a rough surface. The motor exerts a force of 130 N on the box. Calculate the work done by the 130 N force in pulling the box 7 m along the surface and give its unit. (3 marks) Calculate the power given to the electric motor if this takes 1 minute (3 marks)"
+      "title": "Gravitational potential energy (GPE)",
+      "text": "Gravitational potential energy (GPE) Objects have energy due to gravity. Higher (h) – more energy More mass (m) – more energy On the surface of a larger planet with stronger gravity (g) - more energy"
     },
     {
       "num": 15,
       "origNum": 15,
       "img": "/lessons/diff/pptx/physics-4c/slide-15.webp",
-      "title": "Gravitational potential energy (GPE)",
-      "text": "Gravitational potential energy (GPE) Objects have energy due to gravity. Higher (h) – more energy Heavier (m) – more energy On the surface of a larger planet with stronger gravity (g) - more energy"
+      "title": "GPE and weight",
+      "text": "GPE and weight Recall that Then we can express GPE a different way: 100g"
     },
     {
       "num": 16,
       "origNum": 16,
       "img": "/lessons/diff/pptx/physics-4c/slide-16.webp",
-      "title": "GPE and weight",
-      "text": "GPE and weight Recall that Then we can express GPE a different way: 100g"
+      "title": "Example GPE",
+      "text": "Example GPE A little piano is released from 10m above the ground. Its mass is 80kg. What is its GPE just before it’s released? Extension : Do you think the man would survive the piano drop on the moon? g moon = 1.6 N/kg GPE = m x g x h = 80 x 10 x 10 = 8,000 Joules"
     },
     {
       "num": 17,
@@ -128,22 +128,22 @@
       "num": 18,
       "origNum": 18,
       "img": "/lessons/diff/pptx/physics-4c/slide-18.webp",
-      "title": "Example GPE",
-      "text": "Example GPE A little piano is released from 10m above the ground. Its mass is 80kg. What is its GPE just before it’s released? GPE = m x g x h = 80 x 10 x 10 = 8,000 Joules"
+      "title": "G.P.E. - examples",
+      "text": "A 5kg box is lifted onto a shelf 5m high. Calculate the GPE now stored in the box A skydiver jumps out a plane at 3000m. She weighs 40kg. How much GPE does she lose? A 500kg hippo climbs a tree and ends up with 32,500 Joules of GPE. How high did it climb? m x g x h = 5 x 10 x 5 = 250 Joules 40 x 10 x 3000 = 1,200,000 Joules h = GPE = 32,500 = 6.5m m x g 500 x 10 G.P.E. - examples"
     },
     {
       "num": 19,
       "origNum": 19,
       "img": "/lessons/diff/pptx/physics-4c/slide-19.webp",
-      "title": "G.P.E. - examples",
-      "text": "A 5kg box is lifted onto a shelf 5m high. Calculate the GPE now stored in the box A skydiver jumps out a plane at 3000m. She weighs 40kg. How much GPE does she lose? A 500kg hippo climbs a tree and ends up with 32,500 Joules of GPE. How high did it climb? m x g x h = 5 x 10 x 5 = 250 Joules 40 x 10 x 3000 = 1,200,000 Joules h = GPE = 32,500 = 6.5m m x g 500 x 10 G.P.E. - examples"
+      "title": "G.P.E. & work done Which force did work, and how much?",
+      "text": "A 5kg box is lifted onto a shelf 5m high. Calculate the GPE now stored in the box A skydiver jumps out a plane at 3000m. She weighs 40kg. How much GPE does she lose? A 500kg hippo climbs a tree and ends up with 32,500 Joules of GPE. How high did it climb? Gravity/weight - 1,200,000 Joules Thrust /force from hippo = 32,500 Joules G.P.E. & work done Which force did work, and how much? Thrust / force from man - 250 Joules"
     },
     {
       "num": 20,
       "origNum": 20,
       "img": "/lessons/diff/pptx/physics-4c/slide-20.webp",
-      "title": "G.P.E. & work done Which force did work, and how much?",
-      "text": "A 5kg box is lifted onto a shelf 5m high. Calculate the GPE now stored in the box A skydiver jumps out a plane at 3000m. She weighs 40kg. How much GPE does she lose? A 500kg hippo climbs a tree and ends up with 32,500 Joules of GPE. How high did it climb? Gravity/weight - 1,200,000 Joules Thrust /force from hippo = 32,500 Joules G.P.E. & work done Which force did work, and how much? Thrust / force from man - 250 Joules"
+      "title": "Rearranging equations",
+      "text": "Rearranging equations 1) Rearrange the equation to make B the subject A = B x C 2) Rearrange the equation to make F the subject D = 2 x E x F 3) Rearrange the equation to make m the subject G = ½ x m x n 4) Rearrange the equation to make R the subject S = T x R² B= A C F= D 2 x E m= 2 x G n R = S T"
     },
     {
       "num": 21,
@@ -198,8 +198,8 @@
       "num": 28,
       "origNum": 28,
       "img": "/lessons/diff/pptx/physics-4c/slide-28.webp",
-      "title": "9.3 Kinetic energy",
-      "text": "9.3 Kinetic energy What’s worse? - Piano twice as heavy - Piano twice as fast"
+      "title": "4c.3 Kinetic energy",
+      "text": "4c.3 Kinetic energy What’s worse? - Piano twice as heavy - Piano twice as fast"
     },
     {
       "num": 29,
@@ -240,50 +240,50 @@
       "num": 34,
       "origNum": 34,
       "img": "/lessons/diff/pptx/physics-4c/slide-34.webp",
-      "title": "Rearranging equations",
-      "text": "Rearranging equations 1) Rearrange the equation to make B the subject A = B x C 2) Rearrange the equation to make F the subject D = 2 x E x F 3) Rearrange the equation to make m the subject G = ½ x m x n 4) Rearrange the equation to make R the subject S = T x R² B= A C F= D 2 x E m= 2 x G n R = S T"
+      "title": "What is the KE when a car travels at a velocity of 20m/s and has a mass of 1200 kg. 240000",
+      "text": "What is the KE when a car travels at a velocity of 20m/s and has a mass of 1200 kg. 240000J What is the KE of a hot air balloon with a velocity of 10m/s and a mass of 1890kg. 94,500J What is the KE of a year 11 pupil with a mass of 55kg swinging back on their chair and falling off it at a speed of 0.6m/s. 9.9J What is the velocity of a Wii remote flung from a hand through a TV, with a kinetic energy of 1.44J and a mass of 4.5kg. 0.8m/s What is the mass of a wind turbine blade with a kinetic energy of 104040J, turning at 6m/s. 5780kg Challenge Question : A bowling ball of mass 2kg is dropped fr"
     },
     {
       "num": 35,
       "origNum": 35,
       "img": "/lessons/diff/pptx/physics-4c/slide-35.webp",
-      "title": "What is the KE when a car travels at a velocity of 20m/s and has a mass of 1200 kg. 240000",
-      "text": "What is the KE when a car travels at a velocity of 20m/s and has a mass of 1200 kg. 240000J What is the KE of a hot air balloon with a velocity of 10m/s and a mass of 1890kg. 94,500J What is the KE of a year 11 pupil with a mass of 55kg swinging back on their chair and falling off it at a speed of 0.6m/s. 9.9J What is the velocity of a Wii remote flung from a hand through a TV, with a kinetic energy of 1.44J and a mass of 4.5kg. 0.8m/s What is the mass of a wind turbine blade with a kinetic energy of 104040J, turning at 6m/s. 5780kg Challenge Question : A bowling ball of mass 2kg is dropped fr"
+      "title": "Past exam questions",
+      "text": "m x g x h = 7.26 x 10 x 1.3 = 94.4 J Past exam questions"
     },
     {
       "num": 36,
       "origNum": 36,
       "img": "/lessons/diff/pptx/physics-4c/slide-36.webp",
-      "title": "Energy at the top E p = m x g x h equals Energy at the bottom E k = ½ m x v 2",
-      "text": "Energy at the top E p = m x g x h equals Energy at the bottom E k = ½ m x v 2 The cart has a mass of 1200kg. If drops from 75m height, what speed will it reach at the bottom?"
+      "title": "Past exam questions",
+      "text": "16.6 Past exam questions"
     },
     {
       "num": 37,
       "origNum": 37,
       "img": "/lessons/diff/pptx/physics-4c/slide-37.webp",
-      "title": "E p = m x g x h = 1200 x 10 x 75 = 900,000 J Energy at the bottom = 900,000 J",
-      "text": "E p = m x g x h = 1200 x 10 x 75 = 900,000 J Energy at the bottom = 900,000 J"
+      "title": "Energy at the top E p = m x g x h equals Energy at the bottom E k = ½ m x v 2",
+      "text": "Energy at the top E p = m x g x h equals Energy at the bottom E k = ½ m x v 2 The cart has a mass of 1200kg. If drops from 75m height, what speed will it reach at the bottom?"
     },
     {
       "num": 38,
       "origNum": 38,
       "img": "/lessons/diff/pptx/physics-4c/slide-38.webp",
-      "title": "900,000 = v 2 600",
-      "text": "900,000 = v 2 600 If the Energy at the bottom is 900,000 J , how fast is it moving? E k = ½ m x v 2 900,000 = ½ 1200 x v 2 900,000 = 600 x v 2 v = 38.7 m/s 1,500 = √ v"
+      "title": "E p = m x g x h = 1200 x 10 x 75 = 900,000 J Energy at the bottom = 900,000 J",
+      "text": "E p = m x g x h = 1200 x 10 x 75 = 900,000 J Energy at the bottom = 900,000 J"
     },
     {
       "num": 39,
       "origNum": 39,
       "img": "/lessons/diff/pptx/physics-4c/slide-39.webp",
-      "title": "Past exam questions",
-      "text": "m x g x h = 7.26 x 10 x 1.3 = 94.4 J Past exam questions"
+      "title": "900,000 = v 2 600",
+      "text": "900,000 = v 2 600 E k = ½ x m x v 2 900,000 = ½ x 1200 x v 2 900,000 = 600 x v 2 v = 38.7 m/s 1,500 = √ v"
     },
     {
       "num": 40,
       "origNum": 40,
       "img": "/lessons/diff/pptx/physics-4c/slide-40.webp",
-      "title": "Past exam questions",
-      "text": "16.6 Past exam questions"
+      "title": "PPTX Slide 40",
+      "text": ""
     },
     {
       "num": 41,
@@ -331,50 +331,50 @@
       "num": 47,
       "origNum": 47,
       "img": "/lessons/diff/pptx/physics-4c/slide-47.webp",
-      "title": "PPTX Slide 47",
-      "text": ""
+      "title": "4c.4 Power",
+      "text": "4c.4 Power What do we mean when we say a car is powerful?"
     },
     {
       "num": 48,
       "origNum": 48,
       "img": "/lessons/diff/pptx/physics-4c/slide-48.webp",
-      "title": "9.4 Power",
-      "text": "9.4 Power What do we mean when we say a car is powerful?"
+      "title": "Power",
+      "text": "Power Power is the rate at which work is done – how quickly energy is transferred 1 Watt = 1 Joule per second E.g. a 75W bulb transfers 75 Joules of energy every second 1736-1819"
     },
     {
       "num": 49,
       "origNum": 49,
       "img": "/lessons/diff/pptx/physics-4c/slide-49.webp",
-      "title": "Power",
-      "text": "Power Power is the rate at which work is done – how quickly energy is transferred 1 Watt = 1 Joule per second E.g. a 75W bulb transfers 75 Joules of energy every second 1736-1819"
+      "title": "A horse lifts a mass of 75kg a distance of 1m in 1s How much energy was gained? What is th",
+      "text": "A horse lifts a mass of 75kg a distance of 1m in 1s How much energy was gained? What is the power of the horse? How long would it take the horse to lift a mass of 600 kg?"
     },
     {
       "num": 50,
       "origNum": 50,
       "img": "/lessons/diff/pptx/physics-4c/slide-50.webp",
-      "title": "A horse lifts a mass of 75kg a distance of 1m in 1s How much energy was gained? What is th",
-      "text": "A horse lifts a mass of 75kg a distance of 1m in 1s How much energy was gained? What is the power of the horse? How long would it take the horse to lift a mass of 600 kg?"
+      "title": "LEARNING PIT STOP.......",
+      "text": "LEARNING PIT STOP....... 1,250,000 J of work is done in one minute by a food blender. What is the power of the blender? 20833W A weightlifter has a power of 1500 W does 4500 joules of work to lift a weight. How long does it take to lift the weight? 3s A car has a power of 5000W. It travels along a road for 2.5 minutes. How much work is done against friction? 750000J A ski lift takes 5 minutes to move from the bottom to the top of the ski slope. The lift and passengers weigh 1700 N and moves 200 m up in the air. Find the Power the ski lift has. 1133W"
     },
     {
       "num": 51,
       "origNum": 51,
       "img": "/lessons/diff/pptx/physics-4c/slide-51.webp",
-      "title": "LEARNING PIT STOP.......",
-      "text": "LEARNING PIT STOP....... 1,250,000 J of work is done in one minute by a food blender. What is the power of the blender? 20833W A weightlifter has a power of 1500 W does 4500 joules of work to lift a weight. How long does it take to lift the weight? 3s A car has a power of 5000W. It travels along a road for 2.5 minutes. How much work is done against friction? 750000J A ski lift takes 5 minutes to move from the bottom to the top of the ski slope. The lift and passengers weigh 1700 N and moves 200 m up in the air. Find the Power the ski lift has. 1133W"
+      "title": "WS1",
+      "text": "WS1"
     },
     {
       "num": 52,
       "origNum": 52,
       "img": "/lessons/diff/pptx/physics-4c/slide-52.webp",
-      "title": "WS1",
-      "text": "WS1"
+      "title": "Power - example",
+      "text": "Power - example"
     },
     {
       "num": 53,
       "origNum": 53,
       "img": "/lessons/diff/pptx/physics-4c/slide-53.webp",
-      "title": "Power - example",
-      "text": "Power - example"
+      "title": "WS2",
+      "text": "WS2"
     },
     {
       "num": 54,
@@ -387,15 +387,15 @@
       "num": 55,
       "origNum": 55,
       "img": "/lessons/diff/pptx/physics-4c/slide-55.webp",
-      "title": "WS2",
-      "text": "WS2"
+      "title": "PPTX Slide 55",
+      "text": ""
     },
     {
       "num": 56,
       "origNum": 56,
       "img": "/lessons/diff/pptx/physics-4c/slide-56.webp",
-      "title": "PPTX Slide 56",
-      "text": ""
+      "title": "DELIGHT",
+      "text": "DELIGHT The diagram shows an electric motor pulling a box along a rough surface. The motor exerts a force of 130 N on the box. Calculate the work done by the 130 N force in pulling the box 7 m along the surface and give its unit. (3 marks) Calculate the power given to the electric motor if this takes 1 minute (3 marks)"
     },
     {
       "num": 57,

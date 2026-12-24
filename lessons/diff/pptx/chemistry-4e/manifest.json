@@ -1,16 +1,16 @@
 {
   "topic": "chemistry/4e",
-  "source": "Chemistry 4h - Synthetic polymers.pptx",
-  "total": 18,
-  "origTotal": 18,
-  "slideRange": "1-18",
+  "source": "Chemistry 4e - Synthetic polymers.pptx",
+  "total": 39,
+  "origTotal": 39,
+  "slideRange": "1-39",
   "slides": [
     {
       "num": 1,
       "origNum": 1,
       "img": "/lessons/diff/pptx/chemistry-4e/slide-01.webp",
-      "title": "Chemistry 4h Synthetic polymers",
-      "text": "Chemistry 4h Synthetic polymers"
+      "title": "Chemistry 4e Synthetic polymers",
+      "text": "Chemistry 4e Synthetic polymers"
     },
     {
       "num": 2,
@@ -23,8 +23,8 @@
       "num": 3,
       "origNum": 3,
       "img": "/lessons/diff/pptx/chemistry-4e/slide-03.webp",
-      "title": "Monomers and Polymers",
-      "text": "Monomers and Polymers A polymer is a substance of high molecular mass Made of smaller repeating units called monomers Monomers are joined by covalent bonds Polymers formed during addition reactions The C=C bond in an alkene monomer can break to form a single bond with the adjacent monomer Polymers based on alkenes/haloalkenes have a wide range of uses. Plastics, nylons and resins are all derived from addition polymerisation. 3 Polymers are formed from long chains of repeating units called monomers ."
+      "title": "Plastics video",
+      "text": "Plastics video 3"
     },
     {
       "num": 4,
@@ -38,98 +38,245 @@
       "origNum": 5,
       "img": "/lessons/diff/pptx/chemistry-4e/slide-05.webp",
       "title": "5",
-      "text": "5 ETHENE POLYETHENE HIGH PRESSURE AND CATALYST Addition polymers are drawn using specific conventions. The C=C bond is broken A pair of square brackets are drawn surrounding the new polymer. Bonds are also drawn leaving the brackets. An n is added to indicate that only one of many identical repeating units is shown."
+      "text": "5"
     },
     {
       "num": 6,
       "origNum": 6,
       "img": "/lessons/diff/pptx/chemistry-4e/slide-06.webp",
-      "title": "CH 3",
-      "text": "CH 3 PROPENE POLYPROPENE HIGH PRESSURE AND CATALYST CH 3"
+      "title": "6",
+      "text": "6 ETHENE POLYETHENE HIGH PRESSURE AND INITIATOR Addition polymers The C=C bond is broken, and monomers are added together A pair of square brackets are drawn surrounding the new polymer. Bonds are also drawn leaving the brackets. An n is added to indicate that only one of many identical repeating units is shown."
     },
     {
       "num": 7,
       "origNum": 7,
       "img": "/lessons/diff/pptx/chemistry-4e/slide-07.webp",
-      "title": "7",
-      "text": "7 POLYPROPENE"
+      "title": "The initiator",
+      "text": "The initiator The initiator is a reactive molecule that breaks a double bond and begins the whole process. It is NOT a catalyst because it IS used up. ETHENE INITIATOR + INITIATOR ?"
     },
     {
       "num": 8,
       "origNum": 8,
       "img": "/lessons/diff/pptx/chemistry-4e/slide-08.webp",
-      "title": "Cl",
-      "text": "Cl CHLOROETHENE POLYCHLOROETHENE HIGH PRESSURE AND CATALYST Cl"
+      "title": "8",
+      "text": "8 POLYETHENE"
     },
     {
       "num": 9,
       "origNum": 9,
       "img": "/lessons/diff/pptx/chemistry-4e/slide-09.webp",
       "title": "9",
-      "text": "9 POLYCHLOROETHENE (PVC)"
+      "text": "9 POLYETHENE"
     },
     {
       "num": 10,
       "origNum": 10,
       "img": "/lessons/diff/pptx/chemistry-4e/slide-10.webp",
-      "title": "TETRAFLUOROETHENE",
-      "text": "TETRAFLUOROETHENE POLYTETRAFLUOROETHENE HIGH PRESSURE AND CATALYST F F F F F F F F"
+      "title": "10",
+      "text": "10"
     },
     {
       "num": 11,
       "origNum": 11,
       "img": "/lessons/diff/pptx/chemistry-4e/slide-11.webp",
-      "title": "11",
-      "text": "11 POLYTETRAFLUOROETHENE (Teflon)"
+      "title": "Alkene polymerisation",
+      "text": "Alkene polymerisation Pay attention to where the double bond is This will be broken to form links with other monomers – don’t assume they just join up end-to-end 11"
     },
     {
       "num": 12,
       "origNum": 12,
       "img": "/lessons/diff/pptx/chemistry-4e/slide-12.webp",
-      "title": "Concerns with Addition Polymers",
-      "text": "Concerns with Addition Polymers Addition polymers are made of long chains of C–C bonds. They are very inert - very chemically stable. Products made from them do not biodegrade This causes environmental issues: Most of these products are disposed in landfill sites . They can persist for thousands of years . Millions of tonnes of plastics are in the oceans , creating hazards for birds and aquatic species. 12"
+      "title": "CH 3",
+      "text": "CH 3 PROPENE POLYPROPENE HIGH PRESSURE AND INITIATOR CH 3"
     },
     {
       "num": 13,
       "origNum": 13,
       "img": "/lessons/diff/pptx/chemistry-4e/slide-13.webp",
-      "title": "13",
-      "text": "13 Many products containing addition polymers are dumped in landfill sites . Being non-biodegradable, they will persist in the environment for thousands of years ."
+      "title": "CH 3",
+      "text": "CH 3 POLYPROPENE CH 3 CH 3 CH 3 CH 3"
     },
     {
       "num": 14,
       "origNum": 14,
       "img": "/lessons/diff/pptx/chemistry-4e/slide-14.webp",
       "title": "14",
-      "text": "14 Plastics that make their way into waterways and oceans are a major ecological threat ."
+      "text": "14 POLYPROPENE"
     },
     {
       "num": 15,
       "origNum": 15,
       "img": "/lessons/diff/pptx/chemistry-4e/slide-15.webp",
-      "title": "15",
-      "text": "15 The amount of plastic pollution has increased from almost nothing in 1950 to over 350 million tons per year in 2015 PLASTIC POLLUTION OVER TIME TIME → PLASTIC POLLUTION (MILLION TONNES) →"
+      "title": "Cl",
+      "text": "Cl CHLOROETHENE POLYCHLOROETHENE HIGH PRESSURE AND INITIATOR Cl"
     },
     {
       "num": 16,
       "origNum": 16,
       "img": "/lessons/diff/pptx/chemistry-4e/slide-16.webp",
-      "title": "Disposing of Addition Polymers",
-      "text": "Disposing of Addition Polymers Addition polymers are also disposed of by burning Greenhouse gases that contribute to global warming are released If the polymer contains a halogen , toxic gases are often created. Incomplete combustion of polymers is also likely to yield carbon monoxide ( CO ). Many addition polymers can be recycled . This is a cost and labour-intensive process. 16 Widespread recycling is likely the best long-term solution for dealing with addition polymers."
+      "title": "16",
+      "text": "16 POLYCHLOROETHENE (PVC)"
     },
     {
       "num": 17,
       "origNum": 17,
       "img": "/lessons/diff/pptx/chemistry-4e/slide-17.webp",
-      "title": "17",
-      "text": "17 Burning plastics can cause major environmental damage."
+      "title": "TETRAFLUOROETHENE",
+      "text": "TETRAFLUOROETHENE POLYTETRAFLUOROETHENE HIGH PRESSURE AND INITIATOR F F F F F F F F"
     },
     {
       "num": 18,
       "origNum": 18,
       "img": "/lessons/diff/pptx/chemistry-4e/slide-18.webp",
       "title": "18",
-      "text": "18 Widespread recycling, whilst time and labour-intensive, is the most ecologically viable way of reducing plastic pollution."
+      "text": "18 POLYTETRAFLUOROETHENE (Teflon)"
+    },
+    {
+      "num": 19,
+      "origNum": 19,
+      "img": "/lessons/diff/pptx/chemistry-4e/slide-19.webp",
+      "title": "Monomers and Polymers",
+      "text": "Monomers and Polymers Polymer – A long-chain molecule made from many repeating smaller units (monomers) joined together. High molecular mass Addition reactions: a lkene C=C bonds - to form single covalent bond with the other monomers Monomer – A small molecule that can join with other monomers to form a polymer. 19 Polymers are formed from long chains of repeating units called monomers ."
+    },
+    {
+      "num": 20,
+      "origNum": 20,
+      "img": "/lessons/diff/pptx/chemistry-4e/slide-20.webp",
+      "title": "20",
+      "text": "20"
+    },
+    {
+      "num": 21,
+      "origNum": 21,
+      "img": "/lessons/diff/pptx/chemistry-4e/slide-21.webp",
+      "title": "21",
+      "text": "21"
+    },
+    {
+      "num": 22,
+      "origNum": 22,
+      "img": "/lessons/diff/pptx/chemistry-4e/slide-22.webp",
+      "title": "22",
+      "text": "22"
+    },
+    {
+      "num": 23,
+      "origNum": 23,
+      "img": "/lessons/diff/pptx/chemistry-4e/slide-23.webp",
+      "title": "23",
+      "text": "23"
+    },
+    {
+      "num": 24,
+      "origNum": 24,
+      "img": "/lessons/diff/pptx/chemistry-4e/slide-24.webp",
+      "title": "24",
+      "text": "24"
+    },
+    {
+      "num": 25,
+      "origNum": 25,
+      "img": "/lessons/diff/pptx/chemistry-4e/slide-25.webp",
+      "title": "25",
+      "text": "25"
+    },
+    {
+      "num": 26,
+      "origNum": 26,
+      "img": "/lessons/diff/pptx/chemistry-4e/slide-26.webp",
+      "title": "Concerns with Addition Polymers",
+      "text": "Concerns with Addition Polymers Addition polymers based on alkenes/haloalkenes have a wide range of uses, e.g. plastics, nylons and resins . They are very inert - very chemically stable. Products made from them do not biodegrade This causes environmental issues: Millions of tonnes of plastics are in the oceans , creating hazards for birds and aquatic species. 26"
+    },
+    {
+      "num": 27,
+      "origNum": 27,
+      "img": "/lessons/diff/pptx/chemistry-4e/slide-27.webp",
+      "title": "Time to break down",
+      "text": "Time to break down Polypropylene – 100–500 years Polyethene – 100–1,000 years Polychloroethene – 1,000+ years Polytetrafluoroethene – 10,000+ years 27"
+    },
+    {
+      "num": 28,
+      "origNum": 28,
+      "img": "/lessons/diff/pptx/chemistry-4e/slide-28.webp",
+      "title": "28",
+      "text": "28 Products containing addition polymers are dumped in landfill sites . Being non-biodegradable , they will persist in the environment for thousands of years ."
+    },
+    {
+      "num": 29,
+      "origNum": 29,
+      "img": "/lessons/diff/pptx/chemistry-4e/slide-29.webp",
+      "title": "29",
+      "text": "29 Plastics that make their way into waterways and oceans are a major ecological threat ."
+    },
+    {
+      "num": 30,
+      "origNum": 30,
+      "img": "/lessons/diff/pptx/chemistry-4e/slide-30.webp",
+      "title": "30",
+      "text": "30"
+    },
+    {
+      "num": 31,
+      "origNum": 31,
+      "img": "/lessons/diff/pptx/chemistry-4e/slide-31.webp",
+      "title": "31",
+      "text": "31"
+    },
+    {
+      "num": 32,
+      "origNum": 32,
+      "img": "/lessons/diff/pptx/chemistry-4e/slide-32.webp",
+      "title": "32",
+      "text": "32 The amount of plastic pollution has increased from almost nothing in 1950 to over 350 million tons per year in 2015 PLASTIC POLLUTION OVER TIME TIME → PLASTIC POLLUTION (MILLION TONNES) →"
+    },
+    {
+      "num": 33,
+      "origNum": 33,
+      "img": "/lessons/diff/pptx/chemistry-4e/slide-33.webp",
+      "title": "33",
+      "text": "33 Burning plastics can cause major environmental damage."
+    },
+    {
+      "num": 34,
+      "origNum": 34,
+      "img": "/lessons/diff/pptx/chemistry-4e/slide-34.webp",
+      "title": "Disposing of Addition Polymers",
+      "text": "Disposing of Addition Polymers Addition polymers are also disposed of by burning Greenhouse gases are released Polymers containing halogens release toxic gases Incomplete combustion releases carbon monoxide ( CO ). Many addition polymers can be recycled . Expensive and labour-intensive 34"
+    },
+    {
+      "num": 35,
+      "origNum": 35,
+      "img": "/lessons/diff/pptx/chemistry-4e/slide-35.webp",
+      "title": "35",
+      "text": "35"
+    },
+    {
+      "num": 36,
+      "origNum": 36,
+      "img": "/lessons/diff/pptx/chemistry-4e/slide-36.webp",
+      "title": "36",
+      "text": "36 Widespread recycling, whilst time and labour-intensive, is the most ecologically viable way of reducing plastic pollution."
+    },
+    {
+      "num": 37,
+      "origNum": 37,
+      "img": "/lessons/diff/pptx/chemistry-4e/slide-37.webp",
+      "title": "37",
+      "text": "37"
+    },
+    {
+      "num": 38,
+      "origNum": 38,
+      "img": "/lessons/diff/pptx/chemistry-4e/slide-38.webp",
+      "title": "38",
+      "text": "38"
+    },
+    {
+      "num": 39,
+      "origNum": 39,
+      "img": "/lessons/diff/pptx/chemistry-4e/slide-39.webp",
+      "title": "39",
+      "text": "39 Best and worst countries for waste, landfill, recycling etc."
     }
   ]
 }

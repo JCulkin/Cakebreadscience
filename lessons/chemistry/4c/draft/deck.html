@@ -13,7 +13,10 @@
 <link rel="stylesheet" href="/lessons/tags.css">
 <link rel="stylesheet" href="/lessons/assets/exam-bank.css">
 <style>
-.ps .hero-f{display:inline-flex;align-items:baseline;gap:6px;background:#fff;border:4px solid var(--fc,#c8001e);border-radius:20px;padding:18px 42px;font:900 76px/1 'Barlow',Arial,sans-serif;color:var(--fc,#c8001e);box-shadow:0 8px 24px rgba(0,0,0,.07)}
+.photo-bare{width:100%;object-fit:cover;border-radius:16px;box-shadow:0 8px 22px rgba(0,0,0,.15);display:block}
+.photo-cut{display:block;max-width:100%;object-fit:contain;mix-blend-mode:multiply;background:transparent;box-shadow:none;border-radius:0}
+.ps .cap-txt{font:700 28px/1.2 'Barlow',sans-serif;color:#475569;text-align:center}
+.ps .hero-f{display:inline-flex;align-items:baseline;gap:6px;background:#fff;border:4px solid var(--fc,#c8001e);border-radius:20px;padding:16px 38px;font:900 70px/1 'Barlow',Arial,sans-serif;color:var(--fc,#c8001e);box-shadow:0 8px 24px rgba(0,0,0,.07)}
 .ps .mol-row{display:flex;gap:34px;align-items:center;justify-content:center;flex:1;min-height:0}
 .ps .mol-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
 .ps .mol-name{font:900 38px/1.05 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;color:#111}
@@ -44,7 +47,7 @@
 .ps .br-liq.clear{background:rgba(219,234,254,.45)}
 </style>
 </head>
-<body class="subj-chemistry" data-status="draft" data-updated="2026-12-21" data-topic="chemistry/4c" data-deck-ui="v2">
+<body class="subj-chemistry" data-status="draft" data-updated="2026-12-24" data-topic="chemistry/4c" data-deck-ui="v2">
 <div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
 <header class="lhead">
   <div class="kick">IGCSE Chemistry · 4 Organic chemistry · Class Slides</div>
@@ -56,7 +59,7 @@
 <main class="launcher-wrap">
   <div class="launcher">
     <h2>Class Slides</h2>
-    <p>Saturated alkanes (C<sub>n</sub>H<sub>2n+2</sub>), displayed &amp; structural formulae up to pentane, UV mono-substitution with halogens, unsaturated alkenes (C<sub>n</sub>H<sub>2n</sub>, &gt;C=C&lt;), butene isomers, bromine addition, and the bromine water test (Edexcel IGCSE specification 4.19–4.28). Click <b>Start presentation</b> below, or press <b>F</b> once presenting for full screen.</p>
+    <p>Saturated alkanes (C<sub>n</sub>H<sub>2n+2</sub>), displayed &amp; structural formulae up to pentane, UV mono-substitution with halogens, unsaturated alkenes (C<sub>n</sub>H<sub>2n</sub>, &gt;C=C&lt;), butene isomers, bromine addition, and the bromine water test. Click <b>Start presentation</b> below, or press <b>F</b> once presenting for full screen.</p>
     <div class="l-acts">
       <button type="button" class="l-btn main" id="launchPresent">▶ Start presentation</button>
       <button type="button" class="l-btn" id="launchOverview">▦ All slides</button>
@@ -78,37 +81,43 @@
 <div id="deck-src">
   <!-- S1: TITLE -->
   <section class="ps tslide" style="background:#0e1217" data-nomatch>
-    <img class="tbg" src="img/c4c-hero.webp" alt="3D hydrocarbon molecular model beside orange and colourless bromine water test tubes on dark slate" style="object-position:center;object-fit:cover">
+    <img class="tbg" src="img/c4c-hero.webp" alt="3D hydrocarbon molecular model beside orange and colourless bromine water test tubes">
     <div class="tbox" style="left:56px;right:auto;max-width:600px">
       <div class="tkick">IGCSE Chemistry · Topic 4c</div>
       <h1 style="font-size:90px">Alkanes<br><span class="em">&amp; Alkenes</span></h1>
     </div>
   </section>
 
-  <!-- S2: PHOTO OPENER — ALKANES AS EVERYDAY FUELS -->
+  <!-- S2: ALKANES AS EVERYDAY FUELS (2026 GD REAL GAS RING!) -->
   <section class="ps" data-nomatch>
-    <h2>Alkanes: <span class="em">clean everyday fuels</span></h2>
+    <h2>Alkanes: <span class="em">everyday fuels</span></h2>
     <div style="display:flex;gap:36px;align-items:center;flex:1;min-height:0">
-      <div style="flex:1.18">
-        <img src="img/c4c-propane.webp" alt="Clean roaring blue gas ring burning methane and propane on a kitchen stove burner" style="width:100%;max-height:515px;object-fit:cover;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.18)">
+      <div style="flex:1.15">
+        <img class="photo-bare" src="img/pptx-gas-ring.webp" alt="Roaring blue gas stove rings burning natural gas methane" style="max-height:480px">
       </div>
-      <div class="pt-stack" style="flex:0.82;gap:22px">
+      <div class="pt-stack" style="flex:0.85;gap:22px">
         <div class="pt-item" style="--pc:#1d4ed8"><div class="pt-b"><b>Natural gas</b> (methane, CH<sub>4</sub>) heats homes &amp; cooks food.</div></div>
-        <div class="pt-item" style="--pc:#0284c7" data-s="1"><div class="pt-b"><b>Camping &amp; BBQ bottles</b> burn propane (C<sub>3</sub>H<sub>8</sub>) and butane (C<sub>4</sub>H<sub>10</sub>).</div></div>
-        <div class="pt-item" style="--pc:#c8001e" data-s="2"><div class="pt-b">All belong to one homologous series: the <b>alkanes</b>!</div></div>
+        <div class="pt-item" style="--pc:#0284c7" data-s="1"><div class="pt-b"><b>Camping &amp; lighters</b> burn propane (C<sub>3</sub>H<sub>8</sub>) &amp; butane (C<sub>4</sub>H<sub>10</sub>).</div></div>
+        <div class="pt-item" style="--pc:#c8001e" data-s="2"><div class="pt-b">All belong to one family: the <b>alkanes</b>!</div></div>
       </div>
     </div>
   </section>
 
-  <!-- S3: WHAT IS AN ALKANE? -->
+  <!-- S3: WHAT IS AN ALKANE? (2026 GD BUTANE LIGHTER PHOTO!) -->
   <section class="ps" data-nomatch>
     <h2>What is an <span class="em">alkane</span>?</h2>
-    <div style="flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:28px">
-      <div class="hero-f" style="--fc:#1d4ed8">C<sub>n</sub>H<sub>2n+2</sub></div>
-      <div class="pt-stack" style="width:100%;max-width:1180px;gap:20px">
-        <div class="pt-item" style="--pc:#1d4ed8"><div class="pt-b"><b>Hydrocarbons:</b> made of <b>carbon and hydrogen ONLY</b>.</div></div>
-        <div class="pt-item" style="--pc:#15803d" data-s="1"><div class="pt-b"><b>Saturated:</b> contain <b>ONLY single C–C covalent bonds</b> — every carbon forms 4 single bonds.</div></div>
-        <div class="pt-item" style="--pc:#475569" data-s="2"><div class="pt-b">Fairly <b>unreactive</b> — mainly undergo combustion (burning) and UV substitution.</div></div>
+    <div style="display:flex;gap:34px;align-items:center;flex:1;min-height:0">
+      <div style="flex:1.25;display:flex;flex-direction:column;gap:22px;align-items:flex-start">
+        <div class="hero-f" style="--fc:#1d4ed8">C<sub>n</sub>H<sub>2n+2</sub></div>
+        <div class="pt-stack" style="gap:16px">
+          <div class="pt-item" style="--pc:#1d4ed8"><div class="pt-b"><b>Hydrocarbons:</b> carbon and hydrogen <b>ONLY</b>.</div></div>
+          <div class="pt-item" style="--pc:#15803d" data-s="1"><div class="pt-b"><b>Saturated:</b> contain <b>ONLY single C–C bonds</b>!</div></div>
+          <div class="pt-item" style="--pc:#475569" data-s="2"><div class="pt-b">Unreactive — mainly undergo combustion &amp; UV substitution.</div></div>
+        </div>
+      </div>
+      <div style="flex:0.55;text-align:center">
+        <img class="photo-bare" src="img/pptx-butane-lighter.webp" alt="Pocket butane lighter flame" style="max-height:420px;width:auto;margin:0 auto">
+        <div class="cap-txt" style="margin-top:8px">Butane (C<sub>4</sub>H<sub>10</sub>)</div>
       </div>
     </div>
   </section>
@@ -117,14 +126,14 @@
   <section class="ps" data-nomatch>
     <h2>The first <span class="em">five alkanes</span></h2>
     <table class="cmp" style="font-size:32px;flex:1">
-      <tr><th>Carbons (n)</th><th>Name</th><th>Molecular formula</th><th>Structural formula</th></tr>
+      <tr><th>n</th><th>Name</th><th>Molecular</th><th>Structural</th></tr>
       <tr><td><b>1</b></td><td><b style="color:#1d4ed8">Meth</b>ane</td><td><b>CH<sub>4</sub></b></td><td>CH<sub>4</sub></td></tr>
       <tr data-s="1"><td><b>2</b></td><td><b style="color:#0284c7">Eth</b>ane</td><td><b>C<sub>2</sub>H<sub>6</sub></b></td><td>CH<sub>3</sub>CH<sub>3</sub></td></tr>
       <tr data-s="2"><td><b>3</b></td><td><b style="color:#15803d">Prop</b>ane</td><td><b>C<sub>3</sub>H<sub>8</sub></b></td><td>CH<sub>3</sub>CH<sub>2</sub>CH<sub>3</sub></td></tr>
       <tr data-s="3"><td><b>4</b></td><td><b style="color:#d97706">But</b>ane</td><td><b>C<sub>4</sub>H<sub>10</sub></b></td><td>CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub></td></tr>
       <tr data-s="4"><td><b>5</b></td><td><b style="color:#c8001e">Pent</b>ane</td><td><b>C<sub>5</sub>H<sub>12</sub></b></td><td>CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub></td></tr>
     </table>
-    <div class="rule-strip" data-s="4">Memory hook: <b>M</b>onkeys <b>E</b>at <b>P</b>eeled <b>B</b>ananas <b>P</b>olitely — each step adds <b>–CH<sub>2</sub>–</b>!</div>
+    <div class="rule-strip" data-s="4"><b>M</b>ummy <b>E</b>ats <b>P</b>eanut <b>B</b>utter <b>P</b>ancakes — each step adds <b>–CH<sub>2</sub>–</b>!</div>
   </section>
 
   <!-- S5: DISPLAYED FORMULAE — METHANE & ETHANE (STANDARD MOLECULE SVGs) -->
@@ -142,106 +151,30 @@
         <div class="mol-f">C<sub>2</sub>H<sub>6</sub> · CH<sub>3</sub>CH<sub>3</sub></div>
       </div>
     </div>
-    <div class="rule-strip" data-s="1">Golden drawing check: every <b>C</b> has exactly <b>4 bonds</b> · every <b>H</b> has exactly <b>1 bond</b>!</div>
+    <div class="rule-strip" data-s="1">Every <b>C</b> forms <b>4 bonds</b> · every <b>H</b> forms <b>1 bond</b>!</div>
   </section>
 
-  <!-- S6: DISPLAYED FORMULAE — PROPANE, BUTANE & PENTANE -->
-  <section class="ps" data-nomatch>
-    <h2>Chains: <span class="em">propane, butane &amp; pentane</span></h2>
-    <div style="flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:14px">
-      <svg viewBox="0 0 1440 430" style="width:100%;height:auto;display:block" role="img" aria-label="Displayed formulae of propane C3H8, butane C4H10, and pentane C5H12" font-family="Barlow,Arial,sans-serif">
-        <!-- PROPANE (top-left) -->
-        <text x="270" y="34" text-anchor="middle" font-size="32" font-weight="900" fill="#15803d">PROPANE (C₃H₈)</text>
-        <g stroke="#111" stroke-width="5" stroke-linecap="round">
-          <line x1="115" y1="125" x2="425" y2="125"/>
-          <line x1="170" y1="70" x2="170" y2="180"/><line x1="270" y1="70" x2="270" y2="180"/><line x1="370" y1="70" x2="370" y2="180"/>
-        </g>
-        <g font-size="30" font-weight="900" text-anchor="middle" dominant-baseline="central">
-          <circle cx="170" cy="125" r="20" fill="#fff"/><text x="170" y="125" fill="#111">C</text>
-          <circle cx="270" cy="125" r="20" fill="#fff"/><text x="270" y="125" fill="#111">C</text>
-          <circle cx="370" cy="125" r="20" fill="#fff"/><text x="370" y="125" fill="#111">C</text>
-          <circle cx="100" cy="125" r="16" fill="#fff"/><text x="100" y="125" fill="#475569">H</text>
-          <circle cx="440" cy="125" r="16" fill="#fff"/><text x="440" y="125" fill="#475569">H</text>
-          <circle cx="170" cy="58" r="16" fill="#fff"/><text x="170" y="58" fill="#475569">H</text>
-          <circle cx="270" cy="58" r="16" fill="#fff"/><text x="270" y="58" fill="#475569">H</text>
-          <circle cx="370" cy="58" r="16" fill="#fff"/><text x="370" y="58" fill="#475569">H</text>
-          <circle cx="170" cy="192" r="16" fill="#fff"/><text x="170" y="192" fill="#475569">H</text>
-          <circle cx="270" cy="192" r="16" fill="#fff"/><text x="270" y="192" fill="#475569">H</text>
-          <circle cx="370" cy="192" r="16" fill="#fff"/><text x="370" y="192" fill="#475569">H</text>
-        </g>
-        <!-- BUTANE (top-right) -->
-        <text x="1030" y="34" text-anchor="middle" font-size="32" font-weight="900" fill="#d97706">BUTANE (C₄H₁₀)</text>
-        <g stroke="#111" stroke-width="5" stroke-linecap="round">
-          <line x1="825" y1="125" x2="1235" y2="125"/>
-          <line x1="880" y1="70" x2="880" y2="180"/><line x1="980" y1="70" x2="980" y2="180"/><line x1="1080" y1="70" x2="1080" y2="180"/><line x1="1180" y1="70" x2="1180" y2="180"/>
-        </g>
-        <g font-size="30" font-weight="900" text-anchor="middle" dominant-baseline="central">
-          <circle cx="880" cy="125" r="20" fill="#fff"/><text x="880" y="125" fill="#111">C</text>
-          <circle cx="980" cy="125" r="20" fill="#fff"/><text x="980" y="125" fill="#111">C</text>
-          <circle cx="1080" cy="125" r="20" fill="#fff"/><text x="1080" y="125" fill="#111">C</text>
-          <circle cx="1180" cy="125" r="20" fill="#fff"/><text x="1180" y="125" fill="#111">C</text>
-          <circle cx="810" cy="125" r="16" fill="#fff"/><text x="810" y="125" fill="#475569">H</text>
-          <circle cx="1250" cy="125" r="16" fill="#fff"/><text x="1250" y="125" fill="#475569">H</text>
-          <circle cx="880" cy="58" r="16" fill="#fff"/><text x="880" y="58" fill="#475569">H</text>
-          <circle cx="980" cy="58" r="16" fill="#fff"/><text x="980" y="58" fill="#475569">H</text>
-          <circle cx="1080" cy="58" r="16" fill="#fff"/><text x="1080" y="58" fill="#475569">H</text>
-          <circle cx="1180" cy="58" r="16" fill="#fff"/><text x="1180" y="58" fill="#475569">H</text>
-          <circle cx="880" cy="192" r="16" fill="#fff"/><text x="880" y="192" fill="#475569">H</text>
-          <circle cx="980" cy="192" r="16" fill="#fff"/><text x="980" y="192" fill="#475569">H</text>
-          <circle cx="1080" cy="192" r="16" fill="#fff"/><text x="1080" y="192" fill="#475569">H</text>
-          <circle cx="1180" cy="192" r="16" fill="#fff"/><text x="1180" y="192" fill="#475569">H</text>
-        </g>
-        <!-- PENTANE (bottom-centre) -->
-        <text x="720" y="256" text-anchor="middle" font-size="32" font-weight="900" fill="#c8001e">PENTANE (C₅H₁₂)</text>
-        <g stroke="#111" stroke-width="5" stroke-linecap="round">
-          <line x1="465" y1="345" x2="975" y2="345"/>
-          <line x1="520" y1="290" x2="520" y2="400"/><line x1="620" y1="290" x2="620" y2="400"/><line x1="720" y1="290" x2="720" y2="400"/><line x1="820" y1="290" x2="820" y2="400"/><line x1="920" y1="290" x2="920" y2="400"/>
-        </g>
-        <g font-size="30" font-weight="900" text-anchor="middle" dominant-baseline="central">
-          <circle cx="520" cy="345" r="20" fill="#fff"/><text x="520" y="345" fill="#111">C</text>
-          <circle cx="620" cy="345" r="20" fill="#fff"/><text x="620" y="345" fill="#111">C</text>
-          <circle cx="720" cy="345" r="20" fill="#fff"/><text x="720" y="345" fill="#111">C</text>
-          <circle cx="820" cy="345" r="20" fill="#fff"/><text x="820" y="345" fill="#111">C</text>
-          <circle cx="920" cy="345" r="20" fill="#fff"/><text x="920" y="345" fill="#111">C</text>
-          <circle cx="450" cy="345" r="16" fill="#fff"/><text x="450" y="345" fill="#475569">H</text>
-          <circle cx="990" cy="345" r="16" fill="#fff"/><text x="990" y="345" fill="#475569">H</text>
-          <circle cx="520" cy="278" r="16" fill="#fff"/><text x="520" y="278" fill="#475569">H</text>
-          <circle cx="620" cy="278" r="16" fill="#fff"/><text x="620" y="278" fill="#475569">H</text>
-          <circle cx="720" cy="278" r="16" fill="#fff"/><text x="720" y="278" fill="#475569">H</text>
-          <circle cx="820" cy="278" r="16" fill="#fff"/><text x="820" y="278" fill="#475569">H</text>
-          <circle cx="920" cy="278" r="16" fill="#fff"/><text x="920" y="278" fill="#475569">H</text>
-          <circle cx="520" cy="412" r="16" fill="#fff"/><text x="520" y="412" fill="#475569">H</text>
-          <circle cx="620" cy="412" r="16" fill="#fff"/><text x="620" y="412" fill="#475569">H</text>
-          <circle cx="720" cy="412" r="16" fill="#fff"/><text x="720" y="412" fill="#475569">H</text>
-          <circle cx="820" cy="412" r="16" fill="#fff"/><text x="820" y="412" fill="#475569">H</text>
-          <circle cx="920" cy="412" r="16" fill="#fff"/><text x="920" y="412" fill="#475569">H</text>
-        </g>
-      </svg>
-    </div>
-  </section>
-
-  <!-- S7: WHITEBOARD FORMULA WORKOUT -->
+  <!-- S6: WHITEBOARD FORMULA WORKOUT (+ 2026 GD FLAME PHOTO) -->
   <section class="ps" data-nomatch>
     <i class="sico wb"></i>
     <h2>Whiteboards: <span class="em">alkane formulae</span></h2>
-    <div class="pt-stack" style="flex:1;justify-content:center;gap:22px">
-      <div class="pt-item" style="--pc:#1d4ed8">
-        <div class="pt-b"><b>1.</b> Use <b>C<sub>n</sub>H<sub>2n+2</sub></b> to write the formula of <b>octane</b> (8 carbons). <span data-s="1" style="color:#15803d;font-weight:900">→ C<sub>8</sub>H<sub>18</sub></span></div>
+    <div style="display:flex;gap:32px;align-items:center;flex:1;min-height:0">
+      <div class="pt-stack" style="flex:1.28;gap:22px">
+        <div class="pt-item" style="--pc:#1d4ed8"><div class="pt-b"><b>1.</b> Formula of <b>octane</b> (8 carbons)? <span data-s="1" style="color:#15803d;font-weight:900">→ C<sub>8</sub>H<sub>18</sub></span></div></div>
+        <div class="pt-item" style="--pc:#0284c7"><div class="pt-b"><b>2.</b> Alkane with <b>22 H</b> atoms — how many C? <span data-s="2" style="color:#15803d;font-weight:900">→ 10 (C<sub>10</sub>H<sub>22</sub>)</span></div></div>
+        <div class="pt-item" style="--pc:#c8001e"><div class="pt-b"><b>3.</b> Odd one out: C<sub>4</sub>H<sub>10</sub> · C<sub>6</sub>H<sub>14</sub> · C<sub>5</sub>H<sub>10</sub>? <span data-s="3" style="color:#15803d;font-weight:900">→ C<sub>5</sub>H<sub>10</sub></span></div></div>
       </div>
-      <div class="pt-item" style="--pc:#0284c7">
-        <div class="pt-b"><b>2.</b> An alkane has <b>22 hydrogen atoms</b>. How many carbons? <span data-s="2" style="color:#15803d;font-weight:900">→ 10 carbons (C<sub>10</sub>H<sub>22</sub>)</span></div>
-      </div>
-      <div class="pt-item" style="--pc:#c8001e">
-        <div class="pt-b"><b>3.</b> Odd one out: <b>C<sub>4</sub>H<sub>10</sub></b> · <b>C<sub>6</sub>H<sub>14</sub></b> · <b>C<sub>5</sub>H<sub>10</sub></b> · <b>C<sub>7</sub>H<sub>16</sub></b> <span data-s="3" style="color:#15803d;font-weight:900">→ C<sub>5</sub>H<sub>10</sub> (not 2n+2!)</span></div>
+      <div style="flex:0.65">
+        <img class="photo-bare" src="img/pptx-flame-nozzle.webp" alt="Burning octane petrol fuel" style="max-height:340px">
       </div>
     </div>
   </section>
 
-  <!-- S8: ALKANES + HALOGENS — SUBSTITUTION (DA ONLY — PILL-SWAP STANDARD) -->
+  <!-- S7: ALKANES + HALOGENS — SUBSTITUTION (DA — PILL-SWAP STANDARD) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <h2>Alkanes: <span class="em">UV substitution</span></h2>
-    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:28px">
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:26px">
       <div class="ex-block" data-ex-idx="0">
         <div class="ex-bar">
           <div class="rx-pills">
@@ -257,21 +190,23 @@
         </div>
         <div class="ex-formula"><span class="note">Condition: requires <b>ultraviolet (UV) radiation</b> · mono-substitution.</span></div>
       </div>
-      <div class="pt-stack" style="gap:16px">
-        <div class="pt-item" style="--pc:#7c3aed" data-s="1"><div class="pt-b"><b>UV light</b> provides the energy needed to start the reaction — nothing happens in the dark!</div></div>
-        <div class="pt-item" style="--pc:#dc2626" data-s="2"><div class="pt-b"><b>Two products:</b> one H atom swaps with one halogen atom, making a <b>hydrogen halide</b> too (HBr / HCl).</div></div>
+      <div style="display:flex;gap:30px;align-items:center;justify-content:center">
+        <img class="photo-cut" src="img/pptx-bromine-tube.webp" alt="Orange liquid bromine in test tube" style="max-height:175px">
+        <div class="pt-stack" style="gap:16px">
+          <div class="pt-item" style="--pc:#7c3aed" data-s="1"><div class="pt-b"><b>UV light</b> starts the reaction — nothing happens in the dark!</div></div>
+          <div class="pt-item" style="--pc:#dc2626" data-s="2"><div class="pt-b"><b>Two products:</b> 1 H swaps with 1 halogen atom (+ HBr / HCl).</div></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- S9: HOW MONO-SUBSTITUTION WORKS VISUALLY (DA) -->
+  <!-- S8: HOW MONO-SUBSTITUTION WORKS VISUALLY (DA) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <h2>How <span class="em">substitution</span> works</h2>
     <div style="flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:14px">
       <svg viewBox="0 0 1440 310" style="width:100%;height:auto;display:block" role="img" aria-label="Mono-substitution of methane with bromine in UV light producing bromomethane and hydrogen bromide" font-family="Barlow,Arial,sans-serif">
         <defs><marker id="subA" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7c3aed"/></marker></defs>
-        <!-- Methane -->
         <g stroke="#111" stroke-width="5"><line x1="110" y1="150" x2="250" y2="150"/><line x1="180" y1="80" x2="180" y2="220"/></g>
         <circle cx="180" cy="150" r="22" fill="#1e293b"/><text x="180" y="150" text-anchor="middle" dominant-baseline="central" font-size="28" font-weight="900" fill="#fff">C</text>
         <circle cx="180" cy="70" r="18" fill="#e2e8f0" stroke="#111" stroke-width="3"/><text x="180" y="70" text-anchor="middle" dominant-baseline="central" font-size="26" font-weight="900" fill="#111">H</text>
@@ -280,24 +215,20 @@
         <circle cx="260" cy="150" r="20" fill="#fef08a" stroke="#ca8a04" stroke-width="4"/><text x="260" y="150" text-anchor="middle" dominant-baseline="central" font-size="26" font-weight="900" fill="#713f12">H</text>
         <text x="180" y="292" text-anchor="middle" font-size="30" font-weight="800" fill="#1d4ed8">CH₄</text>
         <text x="345" y="156" text-anchor="middle" font-size="44" font-weight="900" fill="#111">+</text>
-        <!-- Br2 -->
         <line x1="435" y1="150" x2="525" y2="150" stroke="#111" stroke-width="6"/>
         <circle cx="430" cy="150" r="26" fill="#fb923c" stroke="#9a3412" stroke-width="4"/><text x="430" y="150" text-anchor="middle" dominant-baseline="central" font-size="26" font-weight="900" fill="#fff">Br</text>
         <circle cx="530" cy="150" r="26" fill="#fb923c" stroke="#9a3412" stroke-width="4"/><text x="530" y="150" text-anchor="middle" dominant-baseline="central" font-size="26" font-weight="900" fill="#fff">Br</text>
         <text x="480" y="292" text-anchor="middle" font-size="30" font-weight="800" fill="#ea580c">Br₂</text>
-        <!-- UV Arrow -->
         <text x="695" y="122" text-anchor="middle" font-size="30" font-weight="900" fill="#7c3aed">UV light</text>
         <line x1="605" y1="150" x2="770" y2="150" stroke="#7c3aed" stroke-width="8" marker-end="url(#subA)"/>
-        <!-- Bromomethane -->
         <g stroke="#111" stroke-width="5"><line x1="870" y1="150" x2="1015" y2="150"/><line x1="940" y1="80" x2="940" y2="220"/></g>
         <circle cx="940" cy="150" r="22" fill="#1e293b"/><text x="940" y="150" text-anchor="middle" dominant-baseline="central" font-size="28" font-weight="900" fill="#fff">C</text>
         <circle cx="940" cy="70" r="18" fill="#e2e8f0" stroke="#111" stroke-width="3"/><text x="940" y="70" text-anchor="middle" dominant-baseline="central" font-size="26" font-weight="900" fill="#111">H</text>
         <circle cx="940" cy="230" r="18" fill="#e2e8f0" stroke="#111" stroke-width="3"/><text x="940" y="230" text-anchor="middle" dominant-baseline="central" font-size="26" font-weight="900" fill="#111">H</text>
         <circle cx="860" cy="150" r="18" fill="#e2e8f0" stroke="#111" stroke-width="3"/><text x="860" y="150" text-anchor="middle" dominant-baseline="central" font-size="26" font-weight="900" fill="#111">H</text>
         <circle cx="1025" cy="150" r="26" fill="#fb923c" stroke="#9a3412" stroke-width="4"/><text x="1025" y="150" text-anchor="middle" dominant-baseline="central" font-size="26" font-weight="900" fill="#fff">Br</text>
-        <text x="945" y="292" text-anchor="middle" font-size="30" font-weight="800" fill="#7c3aed">CH₃Br (bromomethane)</text>
+        <text x="945" y="292" text-anchor="middle" font-size="30" font-weight="800" fill="#7c3aed">CH₃Br</text>
         <text x="1125" y="156" text-anchor="middle" font-size="44" font-weight="900" fill="#111">+</text>
-        <!-- HBr -->
         <line x1="1215" y1="150" x2="1300" y2="150" stroke="#111" stroke-width="6"/>
         <circle cx="1210" cy="150" r="20" fill="#fef08a" stroke="#ca8a04" stroke-width="4"/><text x="1210" y="150" text-anchor="middle" dominant-baseline="central" font-size="26" font-weight="900" fill="#713f12">H</text>
         <circle cx="1305" cy="150" r="26" fill="#fb923c" stroke="#9a3412" stroke-width="4"/><text x="1305" y="150" text-anchor="middle" dominant-baseline="central" font-size="26" font-weight="900" fill="#fff">Br</text>
@@ -307,63 +238,38 @@
     </div>
   </section>
 
-  <!-- S10: BEYOND IGCSE — CFCs -->
-  <section class="ps" data-nomatch>
-    <i class="stag beyond"></i>
-    <h2>Haloalkanes in history: <span class="em">CFCs</span></h2>
-    <div style="display:flex;gap:36px;align-items:center;flex:1;min-height:0">
-      <div style="flex:0.7;text-align:center">
-        <img src="/lessons/assets/molecules/svg/ch3cl.svg" alt="Chloromethane haloalkane molecule" style="height:310px;width:auto;object-fit:contain">
-      </div>
-      <div class="pt-stack" style="flex:1.3;gap:22px">
-        <div class="pt-item" style="--pc:#0284c7"><div class="pt-b"><b>CFCs</b> (chlorofluorocarbons) are haloalkanes once used in fridges and aerosol sprays.</div></div>
-        <div class="pt-item" style="--pc:#dc2626" data-s="1"><div class="pt-b">High in the stratosphere, <b>UV light</b> split CFCs and destroyed the Earth’s <b>ozone layer</b>!</div></div>
-        <div class="pt-item" style="--pc:#15803d" data-s="2"><div class="pt-b">Banned globally in 1987 (Montreal Protocol) — the ozone hole is now slowly healing.</div></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- S11: QUICK CHECK 1 — ALKANES (DA) -->
-  <section class="ps" data-nomatch>
-    <i class="stag da"></i>
-    <i class="sico qc"></i>
-    <h2>Check: <span class="em">alkane reactions</span></h2>
-    <div class="mid" style="font-size:32px;margin-bottom:8px">Methane reacts with bromine in bright sunlight (UV). Which row is correct?</div>
-    <div class="opts hinge" style="grid-template-columns:1fr;gap:10px;font-size:31px">
-      <div class="opt"><b>A</b> <span>Addition reaction → single product CH<sub>4</sub>Br<sub>2</sub></span></div>
-      <div class="opt correct" data-s="1"><b>B</b> <span>Substitution reaction → bromomethane (CH<sub>3</sub>Br) + HBr</span></div>
-      <div class="opt"><b>C</b> <span>Substitution reaction → no UV light needed</span></div>
-      <div class="opt"><b>D</b> <span>Cracking reaction → ethene + hydrogen</span></div>
-    </div>
-    <div class="rule-strip" data-s="1">✓ Alkanes have NO double bond to open — they must <b>substitute</b> 1 H for 1 Br using <b>UV light</b>!</div>
-  </section>
-
-  <!-- S12: PART 2 DIVIDER — ALKENES -->
+  <!-- S9: PART 2 DIVIDER — ALKENES -->
   <section class="ps tslide" data-nomatch>
-    <img class="tbg" src="img/c4c-polymers.webp" alt="Colourful polyethylene polymer beads spilled from a glass beaker showing products made from alkenes" style="object-position:center;object-fit:cover">
+    <img class="tbg" src="img/c4c-polymers.webp" alt="Colourful polymer beads showing plastics made from alkenes">
     <div class="tbox" style="left:56px;right:auto;max-width:600px">
       <div class="tkick">IGCSE Chemistry · Part 2</div>
       <h1 style="font-size:90px">The<br><span class="em">Alkenes</span></h1>
     </div>
   </section>
 
-  <!-- S13: WHAT IS AN ALKENE? -->
+  <!-- S10: WHAT IS AN ALKENE? (+ 2026 GD PLASTIC BOTTLES PHOTO!) -->
   <section class="ps" data-nomatch>
     <h2>What is an <span class="em">alkene</span>?</h2>
-    <div style="flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:26px">
-      <div style="display:flex;gap:36px;align-items:center">
-        <div class="hero-f" style="--fc:#15803d">C<sub>n</sub>H<sub>2n</sub></div>
-        <div class="hero-f" style="--fc:#c8001e">&gt;C=C&lt;</div>
+    <div style="display:flex;gap:34px;align-items:center;flex:1;min-height:0">
+      <div style="flex:1.2;display:flex;flex-direction:column;gap:20px;align-items:flex-start">
+        <div style="display:flex;gap:24px">
+          <div class="hero-f" style="--fc:#15803d">C<sub>n</sub>H<sub>2n</sub></div>
+          <div class="hero-f" style="--fc:#c8001e">&gt;C=C&lt;</div>
+        </div>
+        <div class="pt-stack" style="gap:14px">
+          <div class="pt-item" style="--pc:#15803d"><div class="pt-b"><b>Unsaturated:</b> contain a <b>C=C double bond</b>!</div></div>
+          <div class="pt-item" style="--pc:#c8001e" data-s="1"><div class="pt-b">More reactive than alkanes — feedstock for <b>plastics</b>!</div></div>
+          <div class="pt-item" style="--pc:#475569" data-s="2"><div class="pt-b"><b>No “methene”:</b> need ≥ <b>2 carbons</b> for C=C!</div></div>
+        </div>
       </div>
-      <div class="pt-stack" style="width:100%;max-width:1180px;gap:18px">
-        <div class="pt-item" style="--pc:#15803d"><div class="pt-b"><b>Unsaturated hydrocarbons:</b> contain at least one <b>C=C double bond</b> (their functional group).</div></div>
-        <div class="pt-item" style="--pc:#c8001e" data-s="1"><div class="pt-b">Much <b>more reactive</b> than alkanes — the C=C double bond opens easily to add new atoms!</div></div>
-        <div class="pt-item" style="--pc:#475569" data-s="2"><div class="pt-b"><b>Why is there no “methene”?</b> You need at least <b>2 carbons</b> to make a C=C bond!</div></div>
+      <div style="flex:0.7;text-align:center">
+        <img class="photo-cut" src="img/pptx-plastic-bottles.webp" alt="Colourful everyday plastic containers made from alkenes" style="max-height:360px;margin:0 auto">
+        <div class="cap-txt" style="margin-top:8px">Alkenes make plastics!</div>
       </div>
     </div>
   </section>
 
-  <!-- S14: ETHENE & PROPENE -->
+  <!-- S11: ETHENE & PROPENE -->
   <section class="ps" data-nomatch>
     <h2>Drawing <span class="em">ethene &amp; propene</span></h2>
     <div class="mol-row">
@@ -399,20 +305,17 @@
     </div>
   </section>
 
-  <!-- S15: ISOMERS OF BUTENE (C4H8) -->
+  <!-- S12: ISOMERS OF BUTENE (C4H8) -->
   <section class="ps" data-nomatch>
-    <h2>Two isomers of <span class="em">butene (C<sub>4</sub>H<sub>8</sub>)</span></h2>
+    <h2>Isomers of <span class="em">butene (C<sub>4</sub>H<sub>8</sub>)</span></h2>
     <div style="flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:14px">
       <svg viewBox="0 0 1440 310" style="width:100%;height:auto;display:block" role="img" aria-label="Displayed formulae of but-1-ene and but-2-ene showing different double bond positions" font-family="Barlow,Arial,sans-serif">
-        <!-- BUT-1-ENE -->
         <text x="350" y="36" text-anchor="middle" font-size="34" font-weight="900" fill="#15803d">BUT-1-ENE</text>
         <g stroke="#111" stroke-width="5" stroke-linecap="round">
-          <line x1="170" y1="142" x2="270" y2="142" stroke="#15803d" stroke-width="6"/>
-          <line x1="170" y1="158" x2="270" y2="158" stroke="#15803d" stroke-width="6"/>
+          <line x1="170" y1="142" x2="270" y2="142" stroke="#15803d" stroke-width="6"/><line x1="170" y1="158" x2="270" y2="158" stroke="#15803d" stroke-width="6"/>
           <line x1="270" y1="150" x2="540" y2="150"/>
           <line x1="170" y1="150" x2="115" y2="90"/><line x1="170" y1="150" x2="115" y2="210"/>
-          <line x1="270" y1="150" x2="270" y2="80"/>
-          <line x1="370" y1="80" x2="370" y2="220"/><line x1="470" y1="80" x2="470" y2="220"/>
+          <line x1="270" y1="150" x2="270" y2="80"/><line x1="370" y1="80" x2="370" y2="220"/><line x1="470" y1="80" x2="470" y2="220"/>
         </g>
         <g font-size="30" font-weight="900" text-anchor="middle" dominant-baseline="central">
           <circle cx="170" cy="150" r="22" fill="#fff"/><text x="170" y="150" fill="#15803d">C</text>
@@ -429,17 +332,12 @@
           <circle cx="550" cy="150" r="17" fill="#fff"/><text x="550" y="150" fill="#475569">H</text>
         </g>
         <text x="350" y="292" text-anchor="middle" font-size="30" font-weight="800" fill="#334155">CH₂=CHCH₂CH₃</text>
-
-        <!-- BUT-2-ENE -->
         <text x="1080" y="36" text-anchor="middle" font-size="34" font-weight="900" fill="#c8001e">BUT-2-ENE</text>
         <g stroke="#111" stroke-width="5" stroke-linecap="round">
           <line x1="850" y1="150" x2="1030" y2="150"/>
-          <line x1="1030" y1="142" x2="1130" y2="142" stroke="#c8001e" stroke-width="6"/>
-          <line x1="1030" y1="158" x2="1130" y2="158" stroke="#c8001e" stroke-width="6"/>
+          <line x1="1030" y1="142" x2="1130" y2="142" stroke="#c8001e" stroke-width="6"/><line x1="1030" y1="158" x2="1130" y2="158" stroke="#c8001e" stroke-width="6"/>
           <line x1="1130" y1="150" x2="1305" y2="150"/>
-          <line x1="930" y1="80" x2="930" y2="220"/>
-          <line x1="1030" y1="150" x2="1030" y2="80"/><line x1="1130" y1="150" x2="1130" y2="80"/>
-          <line x1="1230" y1="80" x2="1230" y2="220"/>
+          <line x1="930" y1="80" x2="930" y2="220"/><line x1="1030" y1="150" x2="1030" y2="80"/><line x1="1130" y1="150" x2="1130" y2="80"/><line x1="1230" y1="80" x2="1230" y2="220"/>
         </g>
         <g font-size="30" font-weight="900" text-anchor="middle" dominant-baseline="central">
           <circle cx="930" cy="150" r="22" fill="#fff"/><text x="930" y="150" fill="#111">C</text>
@@ -457,34 +355,30 @@
         </g>
         <text x="1080" y="292" text-anchor="middle" font-size="30" font-weight="800" fill="#334155">CH₃CH=CHCH₃</text>
       </svg>
-      <div class="rule-strip" data-s="1"><b>Position isomers:</b> same molecular formula (<b>C<sub>4</sub>H<sub>8</sub></b>), different position of the <b>C=C</b> double bond!</div>
+      <div class="rule-strip" data-s="1"><b>Position isomers:</b> same formula (<b>C<sub>4</sub>H<sub>8</sub></b>), different C=C double bond position!</div>
     </div>
   </section>
 
-  <!-- S16: THE BROMINE WATER TEST (PHOTO-LED) -->
+  <!-- S13: THE BROMINE WATER TEST (PHOTO-LED) -->
   <section class="ps" data-nomatch>
     <h2>Testing with <span class="em">bromine water</span></h2>
     <div style="display:flex;gap:36px;align-items:center;flex:1;min-height:0">
-      <div style="flex:1.0;text-align:center">
-        <img src="img/c4c-bromine-test.webp" alt="Two test tubes side by side: left tube stays bright orange with alkane, right tube turns completely colourless with alkene" style="max-height:475px;width:auto;max-width:100%;object-fit:contain;mix-blend-mode:multiply">
+      <div style="flex:1;text-align:center">
+        <img class="photo-cut" src="img/c4c-bromine-test.webp" alt="Two test tubes side by side: left tube stays bright orange with alkane, right tube turns completely colourless with alkene" style="max-height:475px;margin:0 auto">
       </div>
-      <div class="pt-stack" style="flex:1.0;gap:22px">
-        <div class="pt-item" style="--pc:#ea580c">
-          <div class="pt-b"><b style="color:#ea580c">Alkane (saturated):</b> bromine water <b>stays orange</b> — no reaction.</div>
-        </div>
-        <div class="pt-item" style="--pc:#0284c7" data-s="1">
-          <div class="pt-b"><b style="color:#0284c7">Alkene (unsaturated):</b> bromine water turns from <b style="color:#ea580c">orange</b> to <b>colourless</b>!</div>
-        </div>
-        <div class="trap-box" data-s="2"><div><b>⚠ EXAMINER TRAP:</b> NEVER write “turns <s>clear</s>”! Orange bromine water is already clear — always write <b>colourless</b>!</div></div>
+      <div class="pt-stack" style="flex:1;gap:22px">
+        <div class="pt-item" style="--pc:#ea580c"><div class="pt-b"><b style="color:#ea580c">Alkane:</b> bromine water <b>stays orange</b>.</div></div>
+        <div class="pt-item" style="--pc:#0284c7" data-s="1"><div class="pt-b"><b style="color:#0284c7">Alkene:</b> turns <b style="color:#ea580c">orange</b> → <b>colourless</b>!</div></div>
+        <div class="trap-box" data-s="2"><div><b>⚠ TRAP:</b> NEVER write <s>clear</s>! Always write <b>colourless</b>!</div></div>
       </div>
     </div>
   </section>
 
-  <!-- S17: ALKENES + BROMINE — ADDITION (DA ONLY — PILL-SWAP STANDARD) -->
+  <!-- S14: ALKENES + BROMINE — ADDITION (DA — PILL-SWAP + 2026 GD PHOTO) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <h2>Alkenes + bromine: <span class="em">addition</span></h2>
-    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:28px">
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:22px">
       <div class="ex-block" data-ex-idx="0">
         <div class="ex-bar">
           <div class="rx-pills">
@@ -496,67 +390,21 @@
           </div>
           <button type="button" class="ex-btn nonav" data-ex-cycle="add" title="Cycle example">↻ Example</button>
         </div>
-        <div class="ex-formula"><span class="note">Fast at room temperature — <b>NO UV light</b> needed · <b>ONE product only</b>!</span></div>
+        <div class="ex-formula"><span class="note">Fast at room temperature — <b>NO UV light</b> · <b>ONE product only</b>!</span></div>
       </div>
-      <div class="pt-stack" style="gap:16px">
-        <div class="pt-item" style="--pc:#15803d" data-s="1"><div class="pt-b">The <b>C=C double bond opens</b> into a C–C single bond, so both Br atoms add across it.</div></div>
-        <div class="pt-item" style="--pc:#7c3aed" data-s="2"><div class="pt-b">Notice the ending flips: eth<b>ene</b> → dibromoeth<b>ane</b> (now saturated!).</div></div>
+      <div style="display:flex;gap:30px;align-items:center" data-s="1">
+        <img class="photo-cut" src="img/pptx-bromine-tube.webp" alt="Orange liquid bromine water" style="height:190px;flex-shrink:0">
+        <div class="pt-stack" style="flex:1;gap:14px">
+          <div class="pt-item" style="--pc:#15803d"><div class="pt-b">The <b>C=C opens</b> into a C–C single bond so both Br atoms add across.</div></div>
+          <div class="pt-item" style="--pc:#7c3aed"><div class="pt-b">Ending flips: eth<b>ene</b> → dibromoeth<b>ane</b> (now saturated!).</div></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- S18: HOW ADDITION WORKS VISUALLY (DA) -->
+  <!-- S15: INTERACTIVE BROMINE TESTER -->
   <section class="ps" data-nomatch>
-    <i class="stag da"></i>
-    <h2>How <span class="em">addition</span> works</h2>
-    <div style="flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:14px">
-      <svg viewBox="0 0 1440 310" style="width:100%;height:auto;display:block" role="img" aria-label="Addition of Br2 across ethene double bond forming colourless 1,2-dibromoethane" font-family="Barlow,Arial,sans-serif">
-        <defs><marker id="addA" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
-        <!-- Ethene -->
-        <g stroke="#111" stroke-width="5" stroke-linecap="round">
-          <line x1="165" y1="142" x2="295" y2="142" stroke="#15803d" stroke-width="6"/>
-          <line x1="165" y1="158" x2="295" y2="158" stroke="#15803d" stroke-width="6"/>
-          <line x1="165" y1="150" x2="110" y2="90"/><line x1="165" y1="150" x2="110" y2="210"/>
-          <line x1="295" y1="150" x2="350" y2="90"/><line x1="295" y1="150" x2="350" y2="210"/>
-        </g>
-        <circle cx="165" cy="150" r="22" fill="#15803d"/><text x="165" y="150" text-anchor="middle" dominant-baseline="central" font-size="28" font-weight="900" fill="#fff">C</text>
-        <circle cx="295" cy="150" r="22" fill="#15803d"/><text x="295" y="150" text-anchor="middle" dominant-baseline="central" font-size="28" font-weight="900" fill="#fff">C</text>
-        <circle cx="102" cy="82" r="18" fill="#e2e8f0" stroke="#111" stroke-width="3"/><text x="102" y="82" text-anchor="middle" dominant-baseline="central" font-size="26" font-weight="900" fill="#111">H</text>
-        <circle cx="102" cy="218" r="18" fill="#e2e8f0" stroke="#111" stroke-width="3"/><text x="102" y="218" text-anchor="middle" dominant-baseline="central" font-size="26" font-weight="900" fill="#111">H</text>
-        <circle cx="358" cy="82" r="18" fill="#e2e8f0" stroke="#111" stroke-width="3"/><text x="358" y="82" text-anchor="middle" dominant-baseline="central" font-size="26" font-weight="900" fill="#111">H</text>
-        <circle cx="358" cy="218" r="18" fill="#e2e8f0" stroke="#111" stroke-width="3"/><text x="358" y="218" text-anchor="middle" dominant-baseline="central" font-size="26" font-weight="900" fill="#111">H</text>
-        <text x="230" y="292" text-anchor="middle" font-size="30" font-weight="800" fill="#15803d">C₂H₄ (ethene)</text>
-        <text x="435" y="156" text-anchor="middle" font-size="44" font-weight="900" fill="#111">+</text>
-        <!-- Br2 -->
-        <line x1="535" y1="150" x2="625" y2="150" stroke="#111" stroke-width="6"/>
-        <circle cx="530" cy="150" r="26" fill="#fb923c" stroke="#9a3412" stroke-width="4"/><text x="530" y="150" text-anchor="middle" dominant-baseline="central" font-size="26" font-weight="900" fill="#fff">Br</text>
-        <circle cx="630" cy="150" r="26" fill="#fb923c" stroke="#9a3412" stroke-width="4"/><text x="630" y="150" text-anchor="middle" dominant-baseline="central" font-size="26" font-weight="900" fill="#fff">Br</text>
-        <text x="580" y="292" text-anchor="middle" font-size="30" font-weight="800" fill="#ea580c">Br₂ (orange)</text>
-        <!-- Arrow -->
-        <line x1="715" y1="150" x2="865" y2="150" stroke="#15803d" stroke-width="8" marker-end="url(#addA)"/>
-        <text x="790" y="122" text-anchor="middle" font-size="28" font-weight="800" fill="#15803d">instant!</text>
-        <!-- 1,2-dibromoethane -->
-        <g stroke="#111" stroke-width="5" stroke-linecap="round">
-          <line x1="990" y1="150" x2="1280" y2="150"/>
-          <line x1="1070" y1="75" x2="1070" y2="225"/><line x1="1200" y1="75" x2="1200" y2="225"/>
-        </g>
-        <circle cx="1070" cy="150" r="22" fill="#1e293b"/><text x="1070" y="150" text-anchor="middle" dominant-baseline="central" font-size="28" font-weight="900" fill="#fff">C</text>
-        <circle cx="1200" cy="150" r="22" fill="#1e293b"/><text x="1200" y="150" text-anchor="middle" dominant-baseline="central" font-size="28" font-weight="900" fill="#fff">C</text>
-        <circle cx="980" cy="150" r="18" fill="#e2e8f0" stroke="#111" stroke-width="3"/><text x="980" y="150" text-anchor="middle" dominant-baseline="central" font-size="26" font-weight="900" fill="#111">H</text>
-        <circle cx="1290" cy="150" r="18" fill="#e2e8f0" stroke="#111" stroke-width="3"/><text x="1290" y="150" text-anchor="middle" dominant-baseline="central" font-size="26" font-weight="900" fill="#111">H</text>
-        <circle cx="1070" cy="68" r="18" fill="#e2e8f0" stroke="#111" stroke-width="3"/><text x="1070" y="68" text-anchor="middle" dominant-baseline="central" font-size="26" font-weight="900" fill="#111">H</text>
-        <circle cx="1200" cy="68" r="18" fill="#e2e8f0" stroke="#111" stroke-width="3"/><text x="1200" y="68" text-anchor="middle" dominant-baseline="central" font-size="26" font-weight="900" fill="#111">H</text>
-        <circle cx="1070" cy="230" r="25" fill="#fb923c" stroke="#9a3412" stroke-width="4"/><text x="1070" y="230" text-anchor="middle" dominant-baseline="central" font-size="26" font-weight="900" fill="#fff">Br</text>
-        <circle cx="1200" cy="230" r="25" fill="#fb923c" stroke="#9a3412" stroke-width="4"/><text x="1200" y="230" text-anchor="middle" dominant-baseline="central" font-size="26" font-weight="900" fill="#fff">Br</text>
-        <text x="1135" y="292" text-anchor="middle" font-size="30" font-weight="800" fill="#7c3aed">C₂H₄Br₂ (colourless!)</text>
-      </svg>
-      <div class="rule-strip" data-s="1"><b>1 + 1 = 1:</b> two molecules join into <b>one single colourless product</b> — no HBr left over!</div>
-    </div>
-  </section>
-
-  <!-- S19: INTERACTIVE BROMINE TESTER -->
-  <section class="ps" data-nomatch>
-    <h2>Try it: <span class="em">virtual bromine water test</span></h2>
+    <h2>Try it: <span class="em">bromine water test</span></h2>
     <div class="br-lab">
       <div class="br-tabs nonav" id="brTabs">
         <button type="button" class="br-tab on" data-k="propane">Propane (C<sub>3</sub>H<sub>8</sub>)</button>
@@ -568,27 +416,31 @@
         <div class="br-tube"><div class="br-liq" id="brLiq"></div></div>
         <div style="max-width:740px;display:flex;flex-direction:column;gap:18px;align-items:flex-start">
           <div id="brTitle" style="font:900 40px/1.1 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;color:#1d4ed8">Propane — C₃H₈</div>
-          <div id="brOut" style="font:700 32px/1.3 'Barlow',Arial,sans-serif;color:#334155">Pick a hydrocarbon, predict what happens, then click <b>Test with Br₂(aq)</b>!</div>
+          <div id="brOut" style="font:700 32px/1.3 'Barlow',Arial,sans-serif;color:#334155">Pick a hydrocarbon, predict, then click <b>Test with Br₂(aq)</b>!</div>
           <button type="button" class="br-go nonav" id="brGo">Test with Br₂(aq)</button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- S20: ALKANES VS ALKENES SUMMARY TABLE -->
+  <!-- S16: ALKANES VS ALKENES SUMMARY TABLE -->
   <section class="ps" data-nomatch>
     <h2>Alkanes vs <span class="em">alkenes</span></h2>
-    <table class="cmp" style="font-size:30px;flex:1">
-      <tr><th>Feature</th><th>Alkanes</th><th>Alkenes</th></tr>
-      <tr><td><b>General formula</b></td><td><b>C<sub>n</sub>H<sub>2n+2</sub></b></td><td><b>C<sub>n</sub>H<sub>2n</sub></b></td></tr>
-      <tr data-s="1"><td><b>Carbon bonds</b></td><td>Single C–C only (<b>saturated</b>)</td><td>Contains <b>C=C</b> (<b>unsaturated</b>)</td></tr>
-      <tr data-s="2"><td><b>Bromine water</b></td><td>Stays <b style="color:#ea580c">orange</b></td><td>Turns <b style="color:#ea580c">orange</b> → <b>colourless</b></td></tr>
-      <tr data-s="3"><td><b>Halogen reaction (DA)</b></td><td><b>Substitution</b> (needs <b>UV</b>)</td><td><b>Addition</b> (room temp, fast)</td></tr>
-      <tr data-s="4"><td><b>Products with Br<sub>2</sub></b></td><td>Haloalkane + <b>HBr</b> (2 products)</td><td><b>Dibromoalkane</b> (1 product)</td></tr>
-    </table>
+    <div style="display:flex;gap:28px;align-items:center;flex:1;min-height:0">
+      <table class="cmp" style="font-size:29px;flex:1.35">
+        <tr><th>Feature</th><th>Alkanes</th><th>Alkenes</th></tr>
+        <tr><td><b>Formula</b></td><td><b>C<sub>n</sub>H<sub>2n+2</sub></b></td><td><b>C<sub>n</sub>H<sub>2n</sub></b></td></tr>
+        <tr data-s="1"><td><b>Bonds</b></td><td>Single C–C (<b>saturated</b>)</td><td><b>C=C</b> (<b>unsaturated</b>)</td></tr>
+        <tr data-s="2"><td><b>Br<sub>2</sub>(aq)</b></td><td>Stays <b style="color:#ea580c">orange</b></td><td><b style="color:#ea580c">Orange</b> → <b>colourless</b></td></tr>
+        <tr data-s="3"><td><b>With Br<sub>2</sub></b></td><td>Substitution (UV) → 2 prod</td><td>Addition (fast) → 1 prod</td></tr>
+      </table>
+      <div style="flex:0.42;text-align:center">
+        <img class="photo-cut" src="img/c4c-bromine-test.webp" alt="Alkane stays orange while alkene turns bromine water colourless" style="max-height:380px;margin:0 auto">
+      </div>
+    </div>
   </section>
 
-  <!-- S21: TRUE OR FALSE RAPID FIRE -->
+  <!-- S17: TRUE OR FALSE -->
   <section class="ps" data-nomatch>
     <h2>True or false: <span class="em">alkanes &amp; alkenes</span></h2>
     <div class="tfmid">
@@ -598,12 +450,11 @@
         <div class="tfi" data-a="f" data-why="You need at least 2 carbon atoms to form a C=C double bond — the smallest alkene is ethene (C₂H₄).">Methene (CH₂) is the smallest member of the alkene family.</div>
         <div class="tfi" data-a="t" data-why="Both have formula C₄H₈ but the C=C bond sits in a different position along the chain.">But-1-ene and but-2-ene are structural isomers with formula C₄H₈.</div>
         <div class="tfi" data-a="f" data-why="Alkenes react instantly with bromine at room temperature — UV is needed for ALKANES.">Alkenes require UV light to react with bromine water.</div>
-        <div class="tfi" data-a="t" data-why="In addition, the C=C opens and both Br atoms attach to make one dibromoalkane molecule.">Ethene + bromine makes only ONE product: dibromoethane.</div>
       </div>
     </div>
   </section>
 
-  <!-- S22: QUICK CHECK 2 — BROMINE WATER HINGE -->
+  <!-- S18: QUICK CHECK — BROMINE WATER HINGE -->
   <section class="ps" data-nomatch>
     <i class="sico qc"></i>
     <h2>Check: <span class="em">bromine water test</span></h2>
@@ -617,37 +468,14 @@
     <div class="rule-strip" data-s="1">✓ Always pair <b>orange → colourless</b> with <b>unsaturated / C=C double bond</b>!</div>
   </section>
 
-  <!-- S23: EXAM QUESTION -->
-  <section class="ps" data-nomatch>
-    <h2>Exam Q: <span class="em">alkanes &amp; alkenes</span></h2>
-    <div class="pt-stack" style="flex:1;justify-content:center;gap:22px">
-      <div class="pt-item" style="--pc:#1d4ed8">
-        <div class="pt-b"><b>(a)</b> Explain why propane (C<sub>3</sub>H<sub>8</sub>) is described as a <b>saturated hydrocarbon</b>. <b>[2 marks]</b></div>
-      </div>
-      <div class="pt-item" style="--pc:#ea580c">
-        <div class="pt-b"><b>(b)</b> Describe a chemical test to distinguish between propane and propene, giving the result for each. <b>[3 marks]</b></div>
-      </div>
-      <div class="pt-item" style="--pc:#7c3aed">
-        <div class="pt-b"><b>(c) [DA]</b> Write a balanced equation for the reaction of <b>ethene with bromine</b> and name the type of reaction. <b>[2 marks]</b></div>
-      </div>
-    </div>
-  </section>
+  <!-- S19–S24: LIVE EXAM BANK (C4c-05, C4d-03) -->
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Exam Q1: <span class="em">alkanes &amp; UV</span></h2><div data-comp="examq" data-id="C4c-05" data-view="question" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: <span class="em">alkanes (a)</span></h2><div data-comp="examq" data-id="C4c-05" data-part="a" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: <span class="em">UV (b)</span></h2><div data-comp="examq" data-id="C4c-05" data-part="b" data-view="answer" data-nohd="1"></div></section>
 
-  <!-- S24: MARK SCHEME -->
-  <section class="ps" data-nomatch>
-    <h2>Mark scheme: <span class="em">alkanes &amp; alkenes</span></h2>
-    <div class="pt-stack" style="flex:1;justify-content:center;gap:20px">
-      <div class="pt-item" style="--pc:#1d4ed8">
-        <div class="pt-b"><b>(a)</b> Contains <b>hydrogen and carbon only</b> (1) · contains <b>only single C–C bonds</b> (1).</div>
-      </div>
-      <div class="pt-item" style="--pc:#ea580c" data-s="1">
-        <div class="pt-b"><b>(b)</b> Shake with <b>bromine water</b> (1) · propane: <b>stays orange</b> (1) · propene: turns <b>orange to colourless</b> (1) <i>(reject “clear”)</i>.</div>
-      </div>
-      <div class="pt-item" style="--pc:#7c3aed" data-s="2">
-        <div class="pt-b"><b>(c)</b> <b>C<sub>2</sub>H<sub>4</sub> + Br<sub>2</sub> → C<sub>2</sub>H<sub>4</sub>Br<sub>2</sub></b> (1) · <b>addition</b> reaction (1).</div>
-      </div>
-    </div>
-  </section>
+  <section class="ps" data-nomatch><h2>Exam Q2: <span class="em">alkenes &amp; Br<sub>2</sub></span></h2><div data-comp="examq" data-id="C4d-03" data-view="question" data-nohd="1" data-img="img/c4c-bromine-test.webp" data-alt="Bromine water test" data-cap="Bromine water test"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: <span class="em">alkenes (a)</span></h2><div data-comp="examq" data-id="C4d-03" data-part="a" data-view="answer" data-nohd="1" data-img="img/c4c-bromine-test.webp" data-alt="Bromine water test" data-cap="Bromine water test"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: <span class="em">addition (b)</span></h2><div data-comp="examq" data-id="C4d-03" data-part="b" data-view="answer" data-nohd="1" data-img="img/c4c-bromine-test.webp" data-alt="Bromine water test" data-cap="Bromine water test"></div></section>
 </div>
 
 <script src="/js/diagrams.js"></script>
@@ -664,7 +492,7 @@
     { a:'ethane', b:'bromine', c:'bromoethane', d:'hydrogen bromide', f:'<span class="eq">C<sub>2</sub>H<sub>6</sub> + Br<sub>2</sub> → C<sub>2</sub>H<sub>5</sub>Br + HBr</span><span class="note">UV light · mono-substitution</span>', btn:'↻ 3/3' }
   ];
   const ADD = [
-    { a:'alkene', b:'bromine', c:'dibromoalkane', f:'<span class="note">Fast at room temperature — <b>NO UV light</b> needed · <b>ONE product only</b>!</span>', btn:'↻ Example' },
+    { a:'alkene', b:'bromine', c:'dibromoalkane', f:'<span class="note">Fast at room temperature — <b>NO UV light</b> · <b>ONE product only</b>!</span>', btn:'↻ Example' },
     { a:'ethene', b:'bromine', c:'dibromoethane', f:'<span class="eq">C<sub>2</sub>H<sub>4</sub> + Br<sub>2</sub> → C<sub>2</sub>H<sub>4</sub>Br<sub>2</sub></span><span class="note">Orange → colourless · C=C opens</span>', btn:'↻ 1/2' },
     { a:'propene', b:'bromine', c:'dibromopropane', f:'<span class="eq">C<sub>3</sub>H<sub>6</sub> + Br<sub>2</sub> → C<sub>3</sub>H<sub>6</sub>Br<sub>2</sub></span><span class="note">Orange → colourless · 1 single product</span>', btn:'↻ 2/2' }
   ];
@@ -683,10 +511,10 @@
   });
 
   const TESTS = {
-    propane: { title:'Propane — C₃H₈', color:'#1d4ed8', clear:false, msg:'<b>Stays orange!</b> Saturated alkane (C–C single bonds only) — cannot react without UV light.' },
-    propene: { title:'Propene — C₃H₆', color:'#15803d', clear:true,  msg:'<b>Turns orange → colourless!</b> Unsaturated alkene — Br₂ adds rapidly across the C=C double bond.' },
-    butane:  { title:'Butane — C₄H₁₀', color:'#1d4ed8', clear:false, msg:'<b>Stays orange!</b> Fits CₙH₂ₙ₊₂ — saturated alkane with no C=C double bond.' },
-    but2ene: { title:'But-2-ene — C₄H₈', color:'#15803d', clear:true,  msg:'<b>Turns orange → colourless!</b> Fits CₙH₂ₙ — the central C=C double bond opens and adds Br₂!' }
+    propane: { title:'Propane — C₃H₈', color:'#1d4ed8', clear:false, msg:'<b>Stays orange!</b> Saturated alkane — no C=C double bond.' },
+    propene: { title:'Propene — C₃H₆', color:'#15803d', clear:true,  msg:'<b>Orange → colourless!</b> Unsaturated alkene — Br₂ adds across C=C.' },
+    butane:  { title:'Butane — C₄H₁₀', color:'#1d4ed8', clear:false, msg:'<b>Stays orange!</b> Saturated alkane (CₙH₂ₙ₊₂).' },
+    but2ene: { title:'But-2-ene — C₄H₈', color:'#15803d', clear:true,  msg:'<b>Orange → colourless!</b> Central C=C opens and adds Br₂!' }
   };
   let cur = 'propane';
   document.addEventListener('click', e => {
