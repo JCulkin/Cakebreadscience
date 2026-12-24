@@ -1,6 +1,8 @@
 {
   "topic": "B2e2",
+  "subject": "biology",
   "title": "Nutrition in humans",
+  "spec": "B2.24–B2.32",
   "questions": [
     {
       "id": "B2e2-01",
@@ -27,6 +29,7 @@
             "B2.29"
           ],
           "sa": true,
+          "da": false,
           "course": "SA+DA",
           "ao": "AO1",
           "kind": "standard",
@@ -61,6 +64,7 @@
             "B2.28"
           ],
           "sa": false,
+          "da": true,
           "course": "DA",
           "ao": "AO1",
           "kind": "chain",
@@ -96,6 +100,7 @@
             "B2.27"
           ],
           "sa": true,
+          "da": false,
           "course": "SA+DA",
           "ao": "AO1",
           "kind": "standard",
@@ -117,6 +122,7 @@
         }
       ],
       "sa": true,
+      "da": false,
       "course": "MIXED",
       "marks": 6
     },
@@ -161,6 +167,7 @@
             "B2.30"
           ],
           "sa": false,
+          "da": true,
           "course": "DA",
           "ao": "AO1",
           "kind": "standard",
@@ -187,6 +194,7 @@
             "B2.31"
           ],
           "sa": false,
+          "da": true,
           "course": "DA",
           "ao": "AO2",
           "kind": "chain",
@@ -228,6 +236,7 @@
             "B2.32"
           ],
           "sa": false,
+          "da": true,
           "course": "DA",
           "ao": "AO2",
           "kind": "chain",
@@ -264,8 +273,436 @@
         }
       ],
       "sa": false,
+      "da": true,
       "course": "DA",
       "marks": 7
+    },
+    {
+      "id": "B2e2-03",
+      "title": "Balanced diet, micronutrients and varying daily energy needs",
+      "spec": [
+        "B2.24",
+        "B2.25",
+        "B2.26"
+      ],
+      "level": "foundation",
+      "stimulus": "The table compares the recommended daily energy intake for four individuals.",
+      "table": {
+        "headers": [
+          "Individual",
+          "Recommended daily energy intake (kJ)"
+        ],
+        "rows": [
+          [
+            "6-year-old child",
+            "6 500"
+          ],
+          [
+            "Adult office worker (sedentary)",
+            "9 200"
+          ],
+          [
+            "Pregnant woman (third trimester)",
+            "10 500"
+          ],
+          [
+            "Adult construction labourer",
+            "14 000"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Complete",
+          "spec": [
+            "B2.24",
+            "B2.25"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO1",
+          "kind": "table-fill",
+          "marks": 3,
+          "text": "Complete the table naming <b>one</b> dietary source and the main biological function of each micronutrient.",
+          "table": {
+            "headers": [
+              "Nutrient",
+              "Good dietary source",
+              "Function in the body"
+            ],
+            "rows": [
+              [
+                "Vitamin C",
+                "Citrus fruit / peppers",
+                "(i) ………"
+              ],
+              [
+                "Vitamin D",
+                "(ii) ………",
+                "Helps absorb calcium for strong bones and teeth (prevents rickets)"
+              ],
+              [
+                "Iron",
+                "Red meat / spinach",
+                "(iii) ………"
+              ]
+            ]
+          },
+          "markScheme": {
+            "rule": "1 mark per gap (max 3)",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "(i) Keeps skin / gums / connective tissue healthy / helps wound healing (<b>prevents scurvy</b>)"
+              },
+              {
+                "code": "MP2",
+                "text": "(ii) <b>Oily fish / eggs / liver / fortified dairy</b> (also made in skin in sunlight)"
+              },
+              {
+                "code": "MP3",
+                "text": "(iii) Needed to make <b>haemoglobin</b> in red blood cells to transport oxygen (<b>prevents anaemia</b>)"
+              }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": [
+            "B2.26"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Use the data table to explain why (i) the <b>construction labourer</b> needs more energy per day than the office worker, and (ii) the <b>pregnant woman</b> needs both extra energy and extra protein/calcium.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "(i) Construction work involves much more <b>muscle contraction / physical activity</b>, requiring a higher rate of <b>respiration</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "(ii) Pregnant woman needs extra energy to support <b>growth/respiration of the developing fetus</b> and carrying extra body mass"
+              },
+              {
+                "code": "MP3",
+                "text": "Extra <b>protein</b> is needed to build new fetal cells/tissues AND extra <b>calcium</b> is needed for fetal bones and teeth"
+              }
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 6
+    },
+    {
+      "id": "B2e2-04",
+      "title": "Bile production, neutralisation, emulsification and pancreatic enzymes",
+      "spec": [
+        "B2.27",
+        "B2.29",
+        "B2.30",
+        "B2.31"
+      ],
+      "level": "core",
+      "stimulus": "The diagram shows organs of the human digestive system involved in digesting fats and proteins.",
+      "diagram": {
+        "source": "dg",
+        "maker": "gut",
+        "hard": false,
+        "seed": 4
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Identify",
+          "spec": [
+            "B2.27",
+            "B2.30"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Identify organs <b>A</b> and <b>B</b>, and state the role of each in supplying <b>bile</b> to the small intestine (<b>C</b>).",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>A = liver</b>: <b>produces / makes</b> bile"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>B = gall bladder</b>: <b>stores</b> bile (and releases it via the bile duct into the duodenum)"
+              }
+            ],
+            "reject": [
+              "gall bladder produces bile"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": [
+            "B2.31"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Explain the <b>two</b> functions of bile when it mixes with acidic food entering the small intestine (<b>C</b>).",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Bile is alkaline and <b>neutralises hydrochloric acid</b> from the stomach, providing the <b>optimum pH</b> for intestinal/pancreatic enzymes"
+              },
+              {
+                "code": "MP2",
+                "text": "Bile <b>emulsifies</b> large lipid globules into tiny droplets"
+              },
+              {
+                "code": "MP3",
+                "text": "Increasing the <b>surface area</b> of lipids so <b>lipase</b> digests them much faster"
+              }
+            ],
+            "reject": [
+              "bile contains lipase / bile chemically digests fat"
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "State",
+          "spec": [
+            "B2.29"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Organ <b>D</b> (pancreas) secretes <b>protease</b> and <b>lipase</b> into the small intestine. State the soluble end-products formed by (i) protease and (ii) lipase.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "(i) Protease digests proteins into <b>amino acids</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "(ii) Lipase digests lipids into <b>fatty acids and glycerol</b>"
+              }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "MIXED",
+      "marks": 7
+    },
+    {
+      "id": "B2e2-05",
+      "title": "Adaptations of the small intestine and villi for absorption",
+      "spec": [
+        "B2.32"
+      ],
+      "level": "core",
+      "stimulus": "The inner lining of the human ileum is folded into millions of microscopic finger-like projections called <b>villi</b>. Each villus contains a dense network of blood capillaries surrounding a central lacteal.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": [
+            "B2.32"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 4,
+          "text": "Explain <b>four</b> structural adaptations of a villus (and the small intestine) that allow rapid absorption of digested food molecules.",
+          "markScheme": {
+            "rule": "4 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Millions of villi (plus microvilli on epithelial cells) provide a <b>very large surface area</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Epithelium is only <b>one cell thick</b>, giving a <b>short diffusion distance</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "Rich <b>blood capillary network</b> continuously carries absorbed glucose and amino acids away, maintaining a <b>steep concentration gradient</b>"
+              },
+              {
+                "code": "MP4",
+                "text": "Central <b>lacteal</b> absorbs and transports digested lipids (<b>fatty acids and glycerol</b>)"
+              }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": [
+            "B2.32"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Epithelial cells on the surface of a villus contain unusually large numbers of <b>mitochondria</b>. Explain why this is important when glucose concentration in the gut falls below that in the blood.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Mitochondria carry out <b>aerobic respiration</b> to release <b>energy (ATP)</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Energy is needed for <b>active transport</b> to absorb glucose <b>against a concentration gradient</b> (from lower to higher concentration)"
+              }
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 6
+    },
+    {
+      "id": "B2e2-06",
+      "title": "Food calorimetry investigation: comparing energy content of foods",
+      "spec": [
+        "B2.25",
+        "B2.26"
+      ],
+      "level": "higher",
+      "stimulus": "A student compares the energy stored in a high-fat potato crisp and a plain low-fat biscuit by burning a <b>0.80 g</b> sample of each underneath a boiling tube containing <b>20 g (20 cm³)</b> of water. Specific heat capacity of water = 4.2 J/g °C.",
+      "table": {
+        "headers": [
+          "Food sample",
+          "Mass burned (g)",
+          "Initial water temp (°C)",
+          "Final water temp (°C)",
+          "Temperature rise ΔT (°C)"
+        ],
+        "rows": [
+          [
+            "Potato crisp (high lipid)",
+            "0.80",
+            "20.0",
+            "44.0",
+            "24.0"
+          ],
+          [
+            "Plain biscuit (high carb)",
+            "0.80",
+            "20.0",
+            "33.5",
+            "13.5"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": [
+            "B2.25",
+            "B2.26"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 3,
+          "text": "Calculate the energy transferred to the water <b>per gram</b> of potato crisp burned, using <code>energy (J) = mass of water × 4.2 × ΔT</code>, and explain why the crisp released more energy per gram than the biscuit.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "M1",
+                "text": "Energy transferred to water = 20 × 4.2 × 24.0 = <b>2016 J</b>"
+              },
+              {
+                "code": "M2",
+                "text": "Energy per gram = 2016 ÷ 0.80 = <b>2520 J/g</b> (accept 2.52 kJ/g)"
+              },
+              {
+                "code": "M3",
+                "text": "The crisp has a much higher <b>lipid (fat)</b> content, and lipids store roughly <b>twice as much energy per gram</b> as carbohydrates"
+              }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Evaluate",
+          "spec": [
+            "B2.25",
+            "B2.26"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 3,
+          "text": "The nutrition label on the crisp packet states an energy value of <b>21 500 J/g</b>. Give <b>one</b> reason why the student's experimental value is much lower, and suggest <b>two</b> practical improvements to increase accuracy.",
+          "markScheme": {
+            "rule": "3 marks (1 reason + 2 distinct improvements)",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Reason: large <b>heat loss to the surrounding air</b> (and glass tube / mounted needle) OR <b>incomplete combustion</b> of the food sample"
+              },
+              {
+                "code": "MP2",
+                "text": "Improvement 1: surround apparatus with a <b>draught shield / insulating jacket</b> (or add a lid to the tube) to reduce heat loss"
+              },
+              {
+                "code": "MP3",
+                "text": "Improvement 2: hold the burning food <b>close directly beneath</b> the tube / use a <b>metal calorimeter</b> / <b>stir the water</b> gently to ensure even temperature"
+              }
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 6
     }
   ]
 }

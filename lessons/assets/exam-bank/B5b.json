@@ -1,0 +1,424 @@
+{
+  "topic": "B5b",
+  "subject": "biology",
+  "title": "Selective breeding",
+  "spec": "B5.10–B5.11",
+  "questions": [
+    {
+      "id": "B5b-01",
+      "title": "Selective breeding in crop plants for higher wheat yield",
+      "spec": ["B5.10"],
+      "level": "foundation",
+      "stimulus": "Wild ancestral wheat produced small, sparse grains on tall stems that easily snapped in strong winds. Over centuries, farmers developed modern bread wheat with heavy grain heads on short, sturdy stalks.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Describe",
+          "spec": ["B5.10"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO1",
+          "kind": "chain",
+          "marks": 4,
+          "text": "Describe the step-by-step process of <b>selective breeding</b> used to develop wheat plants with larger grains and shorter stems.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "4 marks",
+            "points": [
+              { "code": "MP1", "text": "<b>Select parent plants</b> from the existing population that already show the largest grains and shortest stems", "link": "then…" },
+              { "code": "MP2", "text": "<b>Cross-pollinate (breed)</b> these selected parent plants together and collect/grow their seeds", "link": "next…" },
+              { "code": "MP3", "text": "<b>Select the best offspring</b> that inherit the desired alleles (largest grains and shortest stems) and breed them together", "link": "finally…" },
+              { "code": "MP4", "text": "<b>Repeat over many generations</b> until all plants consistently display the desired characteristics" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "State",
+          "spec": ["B5.10"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "State <b>two</b> other desired characteristics (besides grain size and stem height) that plant breeders selectively breed into food crops.",
+          "markScheme": {
+            "rule": "Any 2 from 4",
+            "points": [
+              { "code": "MP1", "text": "<b>Disease / pest resistance</b> (e.g. resistance to fungal rust)" },
+              { "code": "MP2", "text": "<b>Tolerance to harsh climates</b> (drought resistance or frost tolerance)" },
+              { "code": "MP3", "text": "<b>Improved flavour, nutritional value or faster ripening / longer shelf life</b>" }
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 6
+    },
+    {
+      "id": "B5b-02",
+      "title": "Selective breeding in dairy cattle for higher milk yield",
+      "spec": ["B5.11"],
+      "level": "core",
+      "stimulus": "The table shows how the mean daily milk yield of cows in a large commercial dairy herd changed over 40 years of selective breeding.",
+      "table": {
+        "headers": ["Year", "1985", "1995", "2005", "2015", "2025"],
+        "rows": [
+          ["Mean daily milk yield (dm³/day)", "16.0", "21.0", "26.5", "30.5", "32.0"]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Show that",
+          "spec": ["B5.11"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "show-that",
+          "marks": 2,
+          "text": "Show that the percentage increase in mean daily milk yield between 1985 and 2025 is <b>100%</b>.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "2 marks (M1, A1)",
+            "points": [
+              { "code": "M1", "text": "Increase = 32.0 − 16.0 = 16.0 dm³/day; <span class=\"eb-frac\"><span>16.0</span><span>16.0</span></span> × 100" },
+              { "code": "A1", "text": "= 1.0 × 100 = <b>100%</b>" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["B5.11"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Bulls do not produce milk. Explain how a farmer selects both <b>cows</b> and <b>bulls</b> to selectively breed cattle for higher milk yield.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Select <b>cows that produce the highest daily volume of milk</b>" },
+              { "code": "MP2", "text": "Select <b>bulls whose mothers and/or daughters have very high milk yields</b> (indicating the bull carries high-yield alleles)" },
+              { "code": "MP3", "text": "Mate these selected animals (or use artificial insemination), select the highest-yielding female offspring, and <b>repeat over many generations</b>" }
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Suggest",
+          "spec": ["B5.11"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 1,
+          "text": "Suggest why the increase in milk yield per decade slowed down between 2015 and 2025 (only +1.5 dm³/day) compared with 1985–1995 (+5.0 dm³/day).",
+          "markScheme": {
+            "rule": "1 mark",
+            "points": [
+              { "code": "MP1", "text": "<b>Less genetic variation</b> remains in the herd (most high-yield alleles are already fixed) OR cows are approaching their <b>physiological / biological limit</b> for milk production" }
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 6
+    },
+    {
+      "id": "B5b-03",
+      "title": "Combining two desired plant characteristics by selective breeding",
+      "spec": ["B5.10"],
+      "level": "core",
+      "stimulus": "A horticulturalist grows two pure-breeding tomato varieties. <b>Variety P</b> produces large, sweet fruit but is easily killed by fungal blight. <b>Variety Q</b> produces small, sour fruit but is strongly resistant to fungal blight.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": ["B5.10"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "chain",
+          "marks": 4,
+          "text": "Explain how the horticulturalist can use selective breeding to develop a new tomato variety that has <b>both large, sweet fruit and resistance to fungal blight</b>.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "4 marks",
+            "points": [
+              { "code": "MP1", "text": "<b>Cross-pollinate Variety P with Variety Q</b> (transferring pollen from anthers of one onto the stigma of the other)", "link": "so…" },
+              { "code": "MP2", "text": "Collect and grow seeds from the cross, then test offspring for <b>blight resistance and fruit size/sweetness</b>", "link": "next…" },
+              { "code": "MP3", "text": "<b>Select only offspring plants showing BOTH large sweet fruit AND blight resistance</b> and interbreed them", "link": "and…" },
+              { "code": "MP4", "text": "<b>Repeat selection and breeding over many generations</b> until a pure-breeding variety with both traits is established" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["B5.10"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "standard",
+          "marks": 2,
+          "text": "During controlled cross-pollination, the breeder removes the anthers from the chosen female parent flowers and ties small paper bags over them. Explain why both steps are necessary.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Removing anthers prevents <b>self-pollination</b>" },
+              { "code": "MP2", "text": "Paper bags stop <b>insects or wind</b> bringing unwanted pollen from other plants, ensuring only pollen from the chosen male parent fertilises the ovules" }
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 6
+    },
+    {
+      "id": "B5b-04",
+      "title": "Inbreeding, reduced genetic diversity and animal welfare",
+      "spec": ["B5.11"],
+      "level": "core",
+      "stimulus": "Many pedigree dog breeds and intensively farmed livestock have been selectively bred for specific appearance or rapid meat growth by mating closely related individuals over many generations.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": ["B5.11"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO1",
+          "kind": "chain",
+          "marks": 3,
+          "text": "Explain why mating closely related animals during selective breeding (<b>inbreeding</b>) increases the risk of inherited genetic disorders.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Breeding from a small number of related parents <b>reduces the gene pool / genetic diversity</b>", "link": "so…" },
+              { "code": "MP2", "text": "Both parents are much more likely to carry the <b>same harmful recessive alleles</b>", "link": "increasing…" },
+              { "code": "MP3", "text": "Increases the probability that offspring inherit <b>two copies (homozygous recessive)</b> and express the inherited disorder" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["B5.11"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain why a selectively bred herd of sheep with very low genetic diversity is at high risk if a <b>new viral disease</b> enters the flock.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Because all sheep have very similar alleles, there is a much lower chance that any individuals possess an <b>allele giving resistance</b> to the new virus" },
+              { "code": "MP2", "text": "The disease could therefore spread rapidly and <b>wipe out most or all of the flock</b>" }
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "State",
+          "spec": ["B5.11"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 1,
+          "text": "Give <b>one</b> example of an animal-welfare problem caused by selective breeding for extreme physical characteristics.",
+          "markScheme": {
+            "rule": "1 mark",
+            "points": [
+              { "code": "MP1", "text": "Any valid example: e.g. <b>breathing difficulties</b> in flat-faced dogs (pugs/bulldogs), <b>hip dysplasia / joint failure</b> in fast-growing broiler chickens or large dogs, OR <b>difficult births</b> in heavily muscled cattle" }
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 6
+    },
+    {
+      "id": "B5b-05",
+      "title": "Comparing selective breeding with natural selection and genetic modification",
+      "spec": ["B5.10", "B5.11"],
+      "level": "higher",
+      "stimulus": "Both selective breeding and natural selection change the frequency of alleles in a population over time, but they differ in how selection occurs and what traits are favoured.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Complete",
+          "spec": ["B5.10", "B5.11"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO1",
+          "kind": "table-fill",
+          "marks": 3,
+          "text": "Complete the table to compare <b>selective breeding</b> with <b>natural selection</b>.",
+          "table": {
+            "headers": ["Feature", "Selective breeding", "Natural selection"],
+            "rows": [
+              ["What selects which individuals reproduce?", "(i) ………", "Environmental selection pressures (e.g. predators, disease)"],
+              ["Traits that become more common", "Traits useful to humans (e.g. high yield, docility)", "(ii) ………"],
+              ["Effect on genetic diversity of population", "(iii) ………", "Generally maintains greater genetic variation"]
+            ]
+          },
+          "markScheme": {
+            "rule": "1 mark each (max 3)",
+            "points": [
+              { "code": "MP1", "text": "(i) <b>Humans / farmers / breeders</b>" },
+              { "code": "MP2", "text": "(ii) Traits that improve <b>survival and reproductive success</b> in the wild" },
+              { "code": "MP3", "text": "(iii) <b>Reduces genetic diversity</b> (narrows the gene pool)" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["B5.10", "B5.11"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "A student claims that selective breeding uses restriction enzymes to insert useful genes from one species into another. Correct the student's misconception by explaining how selective breeding actually works.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Restriction enzymes and transferring genes between species describe <b>genetic modification</b>, not selective breeding" },
+              { "code": "MP2", "text": "Selective breeding uses <b>no laboratory gene editing</b> — it relies solely on natural existing alleles within the <b>same species</b> by choosing parents and breeding the best offspring over generations" }
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Suggest",
+          "spec": ["B5.11"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Domestic merino sheep have been selectively bred to grow continuously thick, heavy wool fleeces. Suggest <b>two</b> reasons why these sheep would struggle to survive if left untended in the wild.",
+          "markScheme": {
+            "rule": "Any 2 from 3",
+            "points": [
+              { "code": "MP1", "text": "Heavy fleece causes <b>overheating / heat stress</b> in summer and slows movement, making escape from predators harder" },
+              { "code": "MP2", "text": "Overgrown wool around the eyes can impair vision or become waterlogged/snagged on bushes" },
+              { "code": "MP3", "text": "Traps moisture and faeces, increasing risk of <b>parasite / flystrike infections</b>" }
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 7
+    },
+    {
+      "id": "B5b-06",
+      "title": "Evaluating a selective breeding trial for drought-tolerant maize",
+      "spec": ["B5.10"],
+      "level": "stretch",
+      "stimulus": "Plant breeders ran a 6-generation selective breeding programme to raise maize grain yield in dry soil. In Generation 6, an unexpected outbreak of root-rot fungus struck both the selectively bred maize and a traditional mixed maize variety grown in adjacent plots.",
+      "table": {
+        "headers": ["Generation", "1", "2", "3", "4", "5", "6"],
+        "rows": [
+          ["Mean grain mass per plant in dry soil (g)", "60", "71", "85", "98", "110", "120"]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": ["B5.10"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 2,
+          "text": "Calculate the <b>mean gain in grain mass per generation</b> between Generation 1 and Generation 6 (5 generational steps).",
+          "markScheme": {
+            "style": "calc",
+            "rule": "2 marks (M1, A1)",
+            "points": [
+              { "code": "M1", "text": "Total gain = 120 − 60 = 60 g over 5 steps (6 − 1 = 5)" },
+              { "code": "A1", "text": "Mean gain = 60 ÷ 5 = <b>12 g per generation</b>" }
+            ],
+            "reject": ["60 ÷ 6 = 10 g (divided by 6 generations instead of 5 steps between Gen 1 and Gen 6)"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Evaluate",
+          "spec": ["B5.10"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 3,
+          "text": "In the Generation 6 root-rot outbreak, only <b>12%</b> of the selectively bred maize survived compared with <b>74%</b> of the traditional mixed variety. Evaluate the success of this selective breeding programme.",
+          "markScheme": {
+            "rule": "3 marks (positive + negative + biological link)",
+            "points": [
+              { "code": "MP1", "text": "<b>Success:</b> doubled mean grain yield in dry soil from <b>60 g to 120 g per plant</b> (100% increase), improving drought food production" },
+              { "code": "MP2", "text": "<b>Drawback:</b> extreme vulnerability to root-rot fungus (only <b>12% survival vs 74%</b> in the traditional variety)" },
+              { "code": "MP3", "text": "<b>Biological reason:</b> selecting narrowly for drought yield <b>reduced genetic diversity</b>, accidentally losing alleles for fungal resistance" }
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Suggest",
+          "spec": ["B5.10"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Suggest how the plant breeders could restore fungal resistance while keeping high grain yield in dry soil.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "<b>Outcross</b> the high-yielding Generation 6 maize with surviving root-rot resistant plants from the traditional variety to reintroduce resistance alleles" },
+              { "code": "MP2", "text": "Select offspring that combine <b>both high grain yield in dry soil and root-rot resistance</b> and continue selective breeding" }
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 7
+    }
+  ]
+}

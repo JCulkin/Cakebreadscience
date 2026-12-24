@@ -1,0 +1,414 @@
+{
+  "topic": "B4a",
+  "subject": "biology",
+  "title": "The organism in the environment",
+  "spec": "B4.1–B4.5",
+  "questions": [
+    {
+      "id": "B4a-01",
+      "title": "Ecological terms in a freshwater pond",
+      "spec": ["B4.1"],
+      "level": "foundation",
+      "stimulus": "A school nature reserve contains a freshwater pond with Canadian pondweed, 42 common frogs, ramshorn snails, dragonfly larvae, soft mud, dissolved oxygen and sunlight.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Complete",
+          "spec": ["B4.1"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "table-fill",
+          "marks": 4,
+          "text": "Complete the table by matching each ecological term to the correct example from the pond.",
+          "table": {
+            "headers": ["Example from the pond", "Ecological term"],
+            "rows": [
+              ["All 42 common frogs living in the pond", "(i) ………"],
+              ["The pond itself where the organisms live", "(ii) ………"],
+              ["All the pondweed, frogs, snails and dragonfly larvae together", "(iii) ………"],
+              ["All the living organisms in the pond interacting with the water, mud, oxygen and sunlight", "(iv) ………"]
+            ]
+          },
+          "markScheme": {
+            "rule": "1 mark each (max 4)",
+            "points": [
+              { "code": "MP1", "text": "(i) <b>Population</b>" },
+              { "code": "MP2", "text": "(ii) <b>Habitat</b>" },
+              { "code": "MP3", "text": "(iii) <b>Community</b>" },
+              { "code": "MP4", "text": "(iv) <b>Ecosystem</b>" }
+            ],
+            "reject": ["swapping population and community"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["B4.1"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain the difference between a <b>community</b> and an <b>ecosystem</b>.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "A <b>community</b> includes only all the <b>living organisms (populations of different species)</b> in an area" },
+              { "code": "MP2", "text": "An <b>ecosystem</b> includes the community <b>plus all the non-living (abiotic) factors</b> interacting together" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 6
+    },
+    {
+      "id": "B4a-02",
+      "title": "Estimating buttercup population size using random quadrats",
+      "spec": ["B4.2"],
+      "level": "core",
+      "stimulus": "A biology class used five 1 m × 1 m quadrats placed randomly across a 25 m × 10 m meadow to estimate the population size of buttercups. The diagram shows the five quadrat positions and the buttercups counted inside each frame.",
+      "diagram": { "source": "dg", "maker": "quadrat", "hard": false, "seed": 1 },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": ["B4.2"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 3,
+          "text": "Count the buttercups in the five quadrats (8, 4, 5, 5 and 8), calculate the <b>mean number of buttercups per m²</b>, and estimate the <b>total buttercup population</b> in the whole 25 m × 10 m field.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "3 marks (M1, M2, A1)",
+            "points": [
+              { "code": "M1", "text": "Mean per 1 m² quadrat = (8 + 4 + 5 + 5 + 8) ÷ 5 = 30 ÷ 5 = <b>6 buttercups/m²</b>" },
+              { "code": "M2", "text": "Total field area = 25 × 10 = <b>250 m²</b>" },
+              { "code": "A1", "text": "Estimated population = 6 × 250 = <b>1500 buttercups</b>" }
+            ],
+            "reject": ["6 × (25 + 10) = 210 (used perimeter instead of area)"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["B4.2"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain why the students laid two tape measures along the edges of the field and used a <b>random number generator</b> to pick coordinates instead of placing quadrats where they saw buttercups.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Avoids <b>sampling bias</b> (prevents unconsciously choosing patches with lots of flowers)" },
+              { "code": "MP2", "text": "Ensures a <b>representative sample</b> of the whole meadow so the population estimate is valid" }
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Suggest",
+          "spec": ["B4.2"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "standard",
+          "marks": 1,
+          "text": "Suggest <b>one</b> way the students could improve the reliability of their population estimate.",
+          "markScheme": {
+            "rule": "1 mark",
+            "points": [
+              { "code": "MP1", "text": "Sample a <b>larger number of random quadrats</b> (e.g. 15–20 instead of 5) and calculate a new mean" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 6
+    },
+    {
+      "id": "B4a-03",
+      "title": "Comparing dandelion density in trampled versus untrampled grassland",
+      "spec": ["B4.2", "B4.5"],
+      "level": "core",
+      "stimulus": "A student compared the population density of dandelions in two grassland areas using eight random <b>0.5 m × 0.5 m</b> quadrats in each area. Area A is a frequently walked sports field; Area B is an undisturbed wildflower verge.",
+      "table": {
+        "headers": ["Area", "Q1", "Q2", "Q3", "Q4", "Q5", "Q6", "Q7", "Q8", "Total"],
+        "rows": [
+          ["Area A (sports field)", "2", "1", "0", "3", "1", "2", "1", "2", "12"],
+          ["Area B (wildflower verge)", "7", "8", "6", "9", "8", "7", "7", "8", "60"]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Show that",
+          "spec": ["B4.2"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "show-that",
+          "marks": 2,
+          "text": "Show that the mean population density of dandelions in Area A is <b>6.0 plants per m²</b>.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "2 marks (M1, A1)",
+            "points": [
+              { "code": "M1", "text": "Mean per 0.25 m² quadrat = 12 ÷ 8 = <b>1.5 plants per quadrat</b> (quadrat area = 0.5 × 0.5 = 0.25 m²)" },
+              { "code": "A1", "text": "Density per m² = 1.5 ÷ 0.25 (or 1.5 × 4) = <b>6.0 plants per m²</b>" }
+            ],
+            "reject": ["1.5 plants/m² (forgot to scale from 0.25 m² to 1 m²)"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Calculate",
+          "spec": ["B4.2"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 2,
+          "text": "Calculate the mean population density of dandelions in Area B (in plants per m²), and find how many times greater it is than in Area A.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "2 marks (M1, A1)",
+            "points": [
+              { "code": "M1", "text": "Area B mean per quadrat = 60 ÷ 8 = 7.5; density = 7.5 × 4 = <b>30.0 plants per m²</b>" },
+              { "code": "A1", "text": "Ratio = 30.0 ÷ 6.0 = <b>5 times greater</b>" }
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Suggest",
+          "spec": ["B4.5"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Suggest <b>two</b> reasons why the population density of dandelions is much lower on the sports field than on the wildflower verge.",
+          "markScheme": {
+            "rule": "Any 2 from 3",
+            "points": [
+              { "code": "MP1", "text": "<b>Trampling / regular mowing</b> damages leaves and removes flowers before seeds can form" },
+              { "code": "MP2", "text": "<b>Compacted soil</b> holds less air / water, reducing root respiration and water uptake" },
+              { "code": "MP3", "text": "Use of <b>selective weedkillers / herbicides</b> or intense competition from dense turf grass" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 6
+    },
+    {
+      "id": "B4a-04",
+      "title": "Abiotic and biotic factors affecting plant distribution",
+      "spec": ["B4.5"],
+      "level": "core",
+      "stimulus": "The distribution and population size of bluebells on a deciduous woodland floor are controlled by both non-living (abiotic) and living (biotic) environmental factors.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Complete",
+          "spec": ["B4.5"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "table-fill",
+          "marks": 2,
+          "text": "Classify the following six factors into <b>abiotic</b> and <b>biotic</b> factors in the table: <i>light intensity, grazing by rabbits, soil pH, fungal disease, soil water content, competition from brambles</i>.",
+          "table": {
+            "headers": ["Abiotic factors (non-living)", "Biotic factors (living)"],
+            "rows": [
+              ["(i) ………", "(ii) ………"]
+            ]
+          },
+          "markScheme": {
+            "rule": "2 marks (1 mark for all three abiotic correct; 1 mark for all three biotic correct)",
+            "points": [
+              { "code": "MP1", "text": "(i) <b>Abiotic:</b> light intensity, soil pH, soil water content" },
+              { "code": "MP2", "text": "(ii) <b>Biotic:</b> grazing by rabbits, fungal disease, competition from brambles" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["B4.5"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "chain",
+          "marks": 3,
+          "text": "Bluebells grow and flower rapidly in April before the oak trees overhead open their leaves. Explain why bluebell growth slows dramatically once the oak canopy closes in June.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "The oak leaf canopy blocks sunlight, sharply reducing <b>light intensity</b> (an abiotic factor) reaching the woodland floor", "link": "so…" },
+              { "code": "MP2", "text": "Light intensity becomes a limiting factor, reducing the rate of <b>photosynthesis</b> in bluebell leaves", "link": "so…" },
+              { "code": "MP3", "text": "Less <b>glucose</b> is made for respiration and building new biomass / growth" }
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Explain",
+          "spec": ["B4.5"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain how an invasive shrub spreading across the woodland floor could reduce the native bluebell population.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Increases <b>competition</b> (a biotic factor) for essential resources" },
+              { "code": "MP2", "text": "Outcompetes bluebells for <b>light, water, space and soil mineral ions</b> (e.g. nitrates)" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 7
+    },
+    {
+      "id": "B4a-05",
+      "title": "Evaluating quadrat sampling methods and limitations",
+      "spec": ["B4.2", "B4.5"],
+      "level": "higher",
+      "stimulus": "A student wants to compare the populations of white clover plants and ground beetles in a sunny pasture (Area X, 400 m²) and a shaded pine plantation (Area Y, 400 m²). In each area, the student places three 0.5 m × 0.5 m quadrats onto the greenest patches they can see and counts the clover plants and beetles inside each frame.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Evaluate",
+          "spec": ["B4.2"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 3,
+          "text": "Identify <b>three</b> weaknesses in the student's method for estimating the clover population, and state how each should be improved.",
+          "markScheme": {
+            "rule": "Any 3 from 4 (weakness + improvement)",
+            "points": [
+              { "code": "MP1", "text": "<b>Biased placement</b> (choosing the greenest patches) → use a <b>random coordinate grid</b> with tape measures and a random number generator" },
+              { "code": "MP2", "text": "<b>Too few quadrats</b> (only 3 per area) → take at least <b>10+ random quadrats</b> in each area for a reliable mean" },
+              { "code": "MP3", "text": "<b>Edge/counting rule missing</b> (clover spreads in mats) → use a consistent rule for plants touching the border (e.g. include top/left edges, exclude bottom/right) OR measure percentage cover with a gridded quadrat" },
+              { "code": "MP4", "text": "<b>No abiotic measurements</b> → measure light intensity and soil pH/moisture in each quadrat to link differences to environmental factors" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["B4.2", "B4.5"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Explain why open-frame quadrats are <b>unsuitable</b> for sampling ground beetles, and suggest <b>two</b> abiotic factors that could explain why clover grows poorly under pine trees.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Ground beetles are <b>mobile / fast-moving animals</b> and will run away or hide as the quadrat is placed (quadrats are for stationary plants or slow-moving organisms)" },
+              { "code": "MP2", "text": "<b>Low light intensity</b> beneath dense evergreen pine needles limits photosynthesis" },
+              { "code": "MP3", "text": "<b>Acidic soil pH</b> (from decaying pine needles) or <b>lower soil water</b> availability under tree roots" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 6
+    },
+    {
+      "id": "B4a-06",
+      "title": "CORMS investigation: comparing daisy populations in two habitats",
+      "spec": ["B4.2", "B4.5"],
+      "level": "stretch",
+      "stimulus": "A park ranger notices that daisies appear far more abundant on an open, sunlit lawn than on a nearby lawn shaded by large beech trees. Both lawns measure 20 m × 20 m.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Design",
+          "spec": ["B4.2"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "corms",
+          "marks": 5,
+          "text": "Design a valid ecological investigation using quadrats to compare the population size of daisies in the <b>sunlit lawn</b> and the <b>shaded lawn</b>.",
+          "markScheme": {
+            "style": "corms",
+            "rule": "Any 5 from 6 (CORMS)",
+            "points": [
+              { "code": "C", "text": "<b>Change (areas compared):</b> sample both the <b>sunlit lawn</b> and the <b>shaded lawn</b>" },
+              { "code": "O", "text": "<b>Organism:</b> identify and count the <b>same species (daisies)</b> in both areas" },
+              { "code": "R", "text": "<b>Repeat:</b> place at least <b>10 random quadrats</b> in each lawn (using tape measures and random coordinates) and calculate a <b>mean</b> per quadrat" },
+              { "code": "M1", "text": "<b>Measure:</b> count the <b>number of daisy plants</b> inside each quadrat (using a consistent border rule)" },
+              { "code": "M2", "text": "<b>Calculate:</b> multiply the mean per m² by the total lawn area (<b>400 m²</b>) to estimate total population size in each lawn" },
+              { "code": "S", "text": "<b>Same:</b> use the <b>same quadrat size</b> (e.g. 0.5 m × 0.5 m or 1 m × 1 m), sample on the <b>same day/season</b>, and check other variables such as mowing frequency or soil moisture" }
+            ],
+            "reject": ["throwing the quadrat blindly over the shoulder as a truly random method (accept only with coordinates)"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Predict",
+          "spec": ["B4.5"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Predict which lawn will have the larger daisy population and explain your prediction biologically.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "The <b>sunlit lawn</b> will have the larger daisy population" },
+              { "code": "MP2", "text": "Higher <b>light intensity</b> enables a faster rate of <b>photosynthesis</b>, producing more glucose for growth and reproduction" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 7
+    }
+  ]
+}

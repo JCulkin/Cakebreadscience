@@ -2583,14 +2583,486 @@ const DG = (() => {
       x: `At room temperature chlorine is a pale green gas, bromine (${brJ.id}) is a red-brown volatile liquid, and iodine (${iJ.id}) is a dark grey solid: melting and boiling points increase down Group 7.` };
   };
 
+  /* ---------- five-kingdom microbes: bacterium, fungus, virus (B1b: B1.2 / B1.4) ---------- */
+  M.kingdoms = r => {
+    const W = 480, H = 228;
+    const panels = sh([
+      { kind: 'bact', sub: 'Cell wall, circular DNA,', sub2: 'plasmids, no nucleus' },
+      { kind: 'fung', sub: 'Chitin wall, nucleus,', sub2: 'vacuole, no chloroplasts' },
+      { kind: 'vir',  sub: 'Protein coat + RNA/DNA,', sub2: 'no cell membrane/cytoplasm' }
+    ], r);
+    const ids = ['Specimen A', 'Specimen B', 'Specimen C'];
+    let g = T(W / 2, 18, 'Three microscopic specimens (not to scale)', { size: 12, w: 700 });
+    panels.forEach((p, i) => {
+      p.id = ids[i];
+      const x0 = 10 + i * 156, cx = x0 + 74;
+      g += `<rect x="${x0}" y="28" width="148" height="186" rx="8" fill="#fff" stroke="${INK}" stroke-width="1.6"/>`;
+      g += T(cx, 46, p.id, { size: 12.5, w: 700 });
+      if (p.kind === 'bact') {
+        g += `<rect x="${cx - 40}" y="76" width="80" height="44" rx="22" fill="#e2e8f0" stroke="${INK}" stroke-width="2.2"/>`;
+        g += `<rect x="${cx - 34}" y="82" width="68" height="32" rx="16" fill="#fff" stroke="${INK}" stroke-width="1.2"/>`;
+        g += `<path d="M${cx - 18} 96C${cx - 10} 86 ${cx + 2} 108 ${cx + 12} 95C${cx + 16} 90 ${cx + 2} 87 ${cx - 8} 102" fill="none" stroke="${INK}" stroke-width="1.8"/>`;
+        g += `<circle cx="${cx + 21}" cy="98" r="5" fill="none" stroke="${INK}" stroke-width="1.4" stroke-dasharray="2 1"/>`;
+        g += `<path d="M${cx + 40} 98Q${cx + 54} 88 ${cx + 62} 98T${cx + 69} 96" fill="none" stroke="${INK}" stroke-width="1.6"/>`;
+      } else if (p.kind === 'fung') {
+        g += `<ellipse cx="${cx}" cy="98" rx="34" ry="30" fill="#fef3c7" stroke="${INK}" stroke-width="2.4"/>`;
+        g += `<ellipse cx="${cx}" cy="98" rx="28" ry="24" fill="#fff" stroke="${INK}" stroke-width="1.2"/>`;
+        g += `<circle cx="${cx - 10}" cy="94" r="9" fill="#94a3b8" stroke="${INK}" stroke-width="1.5"/>`;
+        g += `<ellipse cx="${cx + 12}" cy="102" rx="10" ry="13" fill="#e2e8f0" stroke="${INK}" stroke-width="1.3" stroke-dasharray="3 2"/>`;
+      } else {
+        const hex = Array.from({ length: 6 }, (_, k) => [cx + 26 * Math.cos(k * Math.PI / 3), 98 + 26 * Math.sin(k * Math.PI / 3)]);
+        g += `<polygon points="${hex.map(v => v.map(z => z.toFixed(1)).join(',')).join(' ')}" fill="#f1f5f9" stroke="${INK}" stroke-width="2.2"/>`;
+        g += `<path d="M${cx - 12} 90Q${cx} 82 ${cx + 12} 92T${cx - 10} 106T${cx + 12} 108" fill="none" stroke="${INK}" stroke-width="1.8"/>`;
+        hex.forEach(([hx, hy]) => { g += `<circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="2.8" fill="${INK}"/>`; });
+      }
+      g += T(cx, 152, p.sub, { size: 9.5, w: 600 });
+      g += T(cx, 168, p.sub2, { size: 9.5, fill: '#333' });
+    });
+    const svg = wrap(W, H, g);
+    const bact = panels.find(p => p.kind === 'bact'), fung = panels.find(p => p.kind === 'fung'), vir = panels.find(p => p.kind === 'vir');
+    if (r.hard) return { title: 'Viruses compared with cellular organisms', spec: 'B1.4', kind: 'diagram', svg,
+      q: `Which specimen is a virus, and why are viruses not classified as living organisms?`,
+      o: [
+        `${vir.id} is a virus because it has a protein coat, lacks cell structure, and reproduces only inside a host cell`,
+        `${bact.id} is a virus because it lacks a nucleus, has a plasmid ring, and can only respire inside animal blood`,
+        `${vir.id} is a virus because it has a chitin cell wall, contains chloroplasts, and feeds by saprotrophic digestion`,
+        `${fung.id} is a virus because it is unicellular, contains a large vacuole, and stores starch inside its cytoplasm`
+      ],
+      x: `${vir.id} is a virus (protein coat + genetic material, no cytoplasm or cell membrane). Viruses are non-living because they are not cells and can only reproduce inside living host cells.` };
+    return { title: 'Comparing prokaryotic and eukaryotic microbes', spec: 'B1.2', kind: 'diagram', svg,
+      q: 'Which specimen is a prokaryotic bacterium, and what key feature identifies it?',
+      o: [
+        `${bact.id} is a bacterium because it has a circular chromosome of DNA and plasmids with no nucleus`,
+        `${fung.id} is a bacterium because it has a chitin cell wall and a membrane-bound nucleus inside cytoplasm`,
+        `${vir.id} is a bacterium because it has a rigid protein coat and lacks a cell membrane or cytoplasm`,
+        `${bact.id} is a bacterium because it has cellulose cell walls and chloroplasts for photosynthesis`
+      ],
+      x: `Bacteria (${bact.id}) are prokaryotic cells: they have no nucleus, instead containing a circular chromosome of DNA (plus optional plasmids) inside cytoplasm.` };
+  };
+
+  /* ---------- levels of organisation ladder (B2a: B2.1) ---------- */
+  M.orglevel = r => {
+    const W = 480, H = 215;
+    const isPlant = r.int(0, 1) === 1;
+    const tiers = isPlant
+      ? [['Organelle', 'chloroplast'], ['Cell', 'palisade cell'], ['Tissue', 'palisade mesophyll'], ['Organ', 'leaf'], ['Organ system', 'shoot system']]
+      : [['Organelle', 'mitochondrion'], ['Cell', 'muscle cell'], ['Tissue', 'muscle tissue'], ['Organ', 'stomach'], ['Organ system', 'digestive system']];
+    const hideIdx = r.hard ? r.pick([2, 3]) : r.pick([1, 2, 3]);
+    let g = T(W / 2, 18, `Levels of organisation in a ${isPlant ? 'flowering plant' : 'mammal'} (smallest → largest)`, { size: 12, w: 700 });
+    tiers.forEach(([lvl, ex], i) => {
+      const x = 12 + i * 92, y = 128 - i * 16, h = 58 + i * 16;
+      const hidden = i === hideIdx;
+      g += `<rect x="${x}" y="${y}" width="84" height="${h}" rx="6" fill="${hidden ? '#fef3c7' : '#f8fafc'}" stroke="${INK}" stroke-width="${hidden ? 2.4 : 1.5}"${hidden ? ' stroke-dasharray="5 3"' : ''}/>`;
+      g += T(x + 42, y + 20, hidden ? 'Level X' : lvl, { size: 11, w: 700 });
+      g += T(x + 42, y + 38, ex.split(' ')[0], { size: 9.5, fill: '#333' });
+      if (ex.includes(' ')) g += T(x + 42, y + 51, ex.split(' ')[1], { size: 9.5, fill: '#333' });
+      if (i < 4) g += arrow(x + 84, y + 26, x + 92, y + 18, INK, 1.8);
+    });
+    g += T(W / 2, 204, 'Increasing scale and structural complexity →', { size: 10, fill: '#444' });
+    const svg = wrap(W, H, g);
+    const ansLvl = tiers[hideIdx][0], ansEx = tiers[hideIdx][1];
+    if (r.hard) {
+      const isTissue = hideIdx === 2;
+      return { title: 'Distinguishing tissues and organs', spec: 'B2.1', kind: 'diagram', svg,
+        q: `What is Level X (${ansEx}), and what correctly defines this level of organisation?`,
+        o: isTissue ? [
+          'Tissue: a group of similar specialised cells working together for one function',
+          'Organ: a group of similar specialised cells working together for one function',
+          'Tissue: several different organ systems linked together inside one organism',
+          'Organ: one very large specialised cell containing many identical organelles'
+        ] : [
+          'Organ: several different tissues working together to carry out a specific job',
+          'Tissue: several different tissues working together to carry out a specific job',
+          'Organ: a single layer of identical cells performing only one simple reaction',
+          'Organ system: a single structure made from one uniform type of plant cell'
+        ],
+        x: isTissue
+          ? `A tissue (${ansEx}) is a group of similar cells working together to perform a particular function; several different tissues combine to form an organ.`
+          : `An organ (${ansEx}) is made of several different tissues working together to perform a specific function; several organs form an organ system.` };
+    }
+    const wrongLvls = ['Organelle', 'Cell', 'Tissue', 'Organ', 'Organ system'].filter(x => x !== ansLvl);
+    return { title: 'Levels of organisation', spec: 'B2.1', kind: 'diagram', svg,
+      q: `Which level of organisation is shown by Level X (${ansEx}) in the sequence?`,
+      o: [ansLvl, ...sh(wrongLvls, r).slice(0, 3)],
+      x: `Levels of organisation increase in order: Organelle → Cell → Tissue → Organ → Organ system, so ${ansEx} is at the ${ansLvl.toLowerCase()} level.` };
+  };
+
+  /* ---------- human influences: eutrophication & enhanced greenhouse effect (B4d: B4.17 / B4.14) ---------- */
+  M.eutroph = r => {
+    const W = 480, H = 224;
+    if (r.hard) {
+      let g = T(W / 2, 18, 'Enhanced greenhouse effect in Earth’s atmosphere', { size: 12, w: 700 });
+      g += `<rect x="14" y="168" width="452" height="36" fill="#d1fae5" stroke="${INK}" stroke-width="1.6"/>` + T(240, 191, 'Earth’s surface (warms up)', { size: 11.5, w: 700 });
+      g += `<rect x="14" y="66" width="452" height="36" fill="#e2e8f0" stroke="${INK}" stroke-width="1.4" stroke-dasharray="6 4"/>` + T(268, 88, 'Greenhouse gases (CO₂, CH₄, N₂O, CFCs, H₂O)', { size: 10.5, w: 700 });
+      g += `<circle cx="56" cy="36" r="16" fill="#fef08a" stroke="${INK}" stroke-width="1.6"/>` + T(56, 40, 'Sun', { size: 10, w: 700 });
+      g += arrow(64, 52, 92, 166, INK, 2.2) + T(102, 128, 'Short-λ solar', { size: 9.5, w: 600, a: 'start' }) + T(102, 140, 'radiation', { size: 9.5, w: 600, a: 'start' });
+      g += arrow(220, 166, 266, 102, '#c8001e', 2.2) + T(265, 140, 'Long-λ IR', { size: 9.5, w: 700, a: 'start', fill: '#c8001e' });
+      g += arrow(280, 102, 344, 166, '#c8001e', 2.2) + T(362, 134, 'Ray X', { size: 11, w: 700, a: 'start', fill: '#c8001e' });
+      g += arrow(394, 102, 434, 36, '#64748b', 1.5) + T(436, 48, 'Escapes', { size: 9, a: 'start', fill: '#444' });
+      const svg = wrap(W, H, g);
+      return { title: 'Enhanced greenhouse effect', spec: 'B4.14', kind: 'diagram', svg,
+        q: 'What does Ray X show, and why does burning more fossil fuels increase global warming?',
+        o: [
+          'Infrared radiation re-emitted back to Earth; extra CO₂ traps more outgoing infrared radiation',
+          'Ultraviolet rays entering through an ozone hole; extra CO₂ destroys stratospheric ozone layers',
+          'Visible sunlight reflected by clouds; extra CO₂ blocks all incoming sunlight from reaching Earth',
+          'Heat conducted directly from power stations; extra CO₂ releases oxygen gas into the upper air'
+        ],
+        x: 'Greenhouse gases (CO₂, CH₄, N₂O, CFCs) absorb outgoing long-wavelength infrared radiation and re-emit it back towards Earth (Ray X), warming the atmosphere. It is NOT caused by the ozone hole.' };
+    }
+    let g = T(W / 2, 18, 'Eutrophication after nitrate fertiliser leaches into a river', { size: 12, w: 700 });
+    const steps = [
+      ['1. Leaching', 'Nitrates wash', 'into river water'],
+      ['2. Algal bloom', 'Surface algae grow', 'and block sunlight'],
+      ['3. Stage X', 'Underwater plants', 'die → ???'],
+      ['4. Fish die', 'Dissolved oxygen', 'falls very low']
+    ];
+    steps.forEach(([h, s1, s2], i) => {
+      const x = 10 + i * 118, hi = i === 2;
+      g += `<rect x="${x}" y="48" width="106" height="126" rx="7" fill="${hi ? '#fef3c7' : '#f8fafc'}" stroke="${INK}" stroke-width="${hi ? 2.4 : 1.5}"${hi ? ' stroke-dasharray="5 3"' : ''}/>`;
+      g += T(x + 53, 72, h, { size: 11, w: 700 });
+      g += T(x + 53, 104, s1, { size: 9.5, fill: '#222' });
+      g += T(x + 53, 120, s2, { size: 9.5, fill: '#222' });
+      if (i < 3) g += arrow(x + 106, 111, x + 118, 111, INK, 2);
+    });
+    g += T(W / 2, 202, 'Sequence of biological events causing aquatic animals to suffocate', { size: 10, fill: '#444' });
+    const svg = wrap(W, H, g);
+    return { title: 'Eutrophication sequence', spec: 'B4.17', kind: 'diagram', svg,
+      q: 'What happens at Stage X to cause the dissolved oxygen concentration in the river to drop?',
+      o: [
+        'Decomposer bacteria multiply on dead plants and respire aerobically, using up dissolved oxygen',
+        'Nitrate fertiliser reacts chemically with dissolved oxygen to form toxic ammonia gas bubbles',
+        'Surface algae switch to anaerobic respiration in bright sunlight and absorb all oxygen from fish',
+        'Dead underwater plants release carbon monoxide that directly blocks oxygen binding in fish gills'
+      ],
+      x: 'Blocked light kills underwater plants; aerobic decomposer bacteria break down the dead plants and respire rapidly, using up dissolved oxygen so fish suffocate.' };
+  };
+
+  /* ---------- genetic modification: recombinant plasmid steps (B5c: B5.12 / B5.13) ---------- */
+  M.gmod = r => {
+    const W = 480, H = 224;
+    let g = T(W / 2, 18, 'Making recombinant DNA to produce human insulin in bacteria', { size: 12, w: 700 });
+    const box = (x, title, body) => `<rect x="${x}" y="34" width="106" height="154" rx="7" fill="#fff" stroke="${INK}" stroke-width="1.6"/>` + T(x + 53, 52, title, { size: 10.5, w: 700 }) + body;
+    // Step 1: Human DNA cut
+    g += box(10, '1. Cut gene', `<line x1="28" y1="88" x2="98" y2="88" stroke="${INK}" stroke-width="2.5"/><line x1="28" y1="98" x2="98" y2="98" stroke="${INK}" stroke-width="2.5"/><rect x="48" y="83" width="30" height="20" fill="#fef08a" stroke="${INK}"/><line x1="48" y1="74" x2="48" y2="112" stroke="#c8001e" stroke-dasharray="3 2"/><line x1="78" y1="74" x2="78" y2="112" stroke="#c8001e" stroke-dasharray="3 2"/>` + T(63, 134, 'Enzyme P', { size: 10.5, w: 700, fill: '#c8001e' }) + T(63, 150, 'cuts insulin gene', { size: 9 }));
+    // Step 2: Plasmid cut
+    g += box(128, '2. Cut plasmid', `<path d="M196 84A26 26 0 1 0 196 112" fill="none" stroke="${INK}" stroke-width="2.6"/>` + T(181, 134, 'Same Enzyme P', { size: 10, w: 700, fill: '#c8001e' }) + T(181, 150, 'opens ring', { size: 9 }));
+    // Step 3: Splice with ligase
+    g += box(246, '3. Join DNA', `<circle cx="299" cy="98" r="26" fill="none" stroke="${INK}" stroke-width="2.6"/><path d="M318 80A26 26 0 0 1 318 116" fill="none" stroke="#16a34a" stroke-width="5"/>` + T(299, 134, 'Enzyme Q', { size: 10.5, w: 700, fill: '#166534' }) + T(299, 150, 'joins gene in', { size: 9 }));
+    // Step 4: Bacterium
+    g += box(364, '4. Insert', `<rect x="380" y="76" width="74" height="44" rx="22" fill="#e2e8f0" stroke="${INK}" stroke-width="2"/><circle cx="417" cy="98" r="13" fill="#fff" stroke="${INK}" stroke-width="2"/><path d="M427 89A13 13 0 0 1 427 107" fill="none" stroke="#16a34a" stroke-width="3.5"/>` + T(417, 136, 'Transgenic', { size: 10, w: 700 }) + T(417, 150, 'bacterium', { size: 9.5 }));
+    [116, 234, 352].forEach(x => { g += arrow(x, 110, x + 12, 110, INK, 1.8); });
+    g += T(W / 2, 210, 'Recombinant plasmid carries the human insulin gene into the bacterial host', { size: 10, fill: '#444' });
+    const svg = wrap(W, H, g);
+    if (r.hard) return { title: 'Plasmid vector in genetic modification', spec: 'B5.13', kind: 'diagram', svg,
+      q: 'What is the role of the bacterial plasmid in Step 3–4, and why can bacteria make human insulin?',
+      o: [
+        'It acts as a vector carrying the gene into bacteria; the genetic code is universal across organisms',
+        'It acts as a restriction enzyme cutting DNA; bacteria only express genes taken from other bacteria',
+        'It acts as a nutrient store for the cell; bacteria convert glucose directly into human insulin',
+        'It acts as a selective breeding hormone; human cells and bacteria share identical cell walls'
+      ],
+      x: 'A plasmid (or virus) acts as a vector to transfer recombinant DNA into a host cell. Because the DNA genetic code is universal, bacteria read the human gene and make identical human insulin.' };
+    return { title: 'Enzymes used in genetic modification', spec: 'B5.12', kind: 'diagram', svg,
+      q: 'Which enzymes are represented by Enzyme P (cutting DNA) and Enzyme Q (joining DNA)?',
+      o: [
+        'Enzyme P = restriction enzyme; Enzyme Q = DNA ligase',
+        'Enzyme P = DNA ligase; Enzyme Q = restriction enzyme',
+        'Enzyme P = amylase enzyme; Enzyme Q = protease enzyme',
+        'Enzyme P = lipase enzyme; Enzyme Q = restriction enzyme'
+      ],
+      x: 'Restriction enzymes (P) cut DNA at specific base sequences to isolate the gene and open the plasmid; DNA ligase (Q) joins (splices) the gene into the plasmid to form recombinant DNA.' };
+  };
+
+  /* ---------- reversible reactions: CuSO4·5H2O & NH4Cl (C3c: C3.17 / C3.18) ---------- */
+  M.reversible = r => {
+    const W = 480, H = 222;
+    if (r.hard) {
+      let g = T(W / 2, 18, 'Heating solid ammonium chloride in a boiling tube', { size: 12, w: 700 });
+      // Boiling tube angled slightly or upright
+      g += `<path d="M180 34V166Q180 186 200 186H220Q240 186 240 166V34" fill="#fff" stroke="${INK}" stroke-width="2"/>`;
+      g += `<ellipse cx="210" cy="172" rx="22" ry="8" fill="#e2e8f0" stroke="${INK}"/>`;
+      g += `<rect x="182" y="58" width="56" height="22" fill="#cbd5e1" opacity=".85" stroke="${INK}" stroke-dasharray="3 2"/>`;
+      g += arrow(210, 156, 210, 92, INK, 1.8);
+      // Flame below
+      g += `<path d="M210 190C202 204 205 214 210 216C215 214 218 204 210 190Z" fill="#fed7aa" stroke="${INK}" stroke-width="1.4"/>`;
+      g += T(168, 174, 'White solid NH₄Cl', { size: 10, w: 700, a: 'end' }) + T(168, 188, '(hot bottom)', { size: 9.5, a: 'end', fill: '#444' });
+      g += T(254, 126, 'Colourless gases:', { size: 10, w: 600, a: 'start' }) + T(254, 140, 'NH₃(g) + HCl(g)', { size: 10.5, w: 700, a: 'start' });
+      g += T(254, 68, 'White ring of NH₄Cl(s)', { size: 10.5, w: 700, a: 'start' }) + T(254, 82, 're-forms at cooler top', { size: 9.5, a: 'start', fill: '#444' });
+      const svg = wrap(W, H, g);
+      return { title: 'Reversible thermal decomposition of NH₄Cl', spec: 'C3.18', kind: 'diagram', svg,
+        q: 'Why does a white solid re-form near the cooler top of the boiling tube?',
+        o: [
+          'NH₄Cl undergoes reversible thermal decomposition into NH₃ and HCl gases, which recombine on cooling',
+          'NH₄Cl simply undergoes physical sublimation from solid to gas and condenses back without reacting',
+          'NH₄Cl reacts permanently with oxygen from the air to form insoluble ammonium oxide crystals',
+          'Water of crystallisation evaporates from the bottom and freezes back into ice crystals near the top'
+        ],
+        x: 'NH₄Cl(s) ⇌ NH₃(g) + HCl(g) is a reversible chemical reaction (thermal decomposition), NOT physical sublimation: the two gases recombine into solid NH₄Cl where the tube is cooler.' };
+    }
+    let g = T(W / 2, 18, 'Reversible dehydration and hydration of copper(II) sulfate', { size: 12, w: 700 });
+    g += `<rect x="24" y="48" width="166" height="122" rx="8" fill="#dbeafe" stroke="${INK}" stroke-width="1.8"/>`;
+    g += T(107, 84, 'Hydrated CuSO₄·5H₂O', { size: 11.5, w: 700 }) + T(107, 108, 'Blue crystals', { size: 11, fill: '#1e40af', w: 700 }) + T(107, 134, '(contains water)', { size: 9.5, fill: '#333' });
+    g += `<rect x="290" y="48" width="166" height="122" rx="8" fill="#f8fafc" stroke="${INK}" stroke-width="1.8"/>`;
+    g += T(373, 84, 'Anhydrous CuSO₄ + H₂O', { size: 11, w: 700 }) + T(373, 108, 'White powder', { size: 11, w: 700 }) + T(373, 134, '(water driven off)', { size: 9.5, fill: '#333' });
+    g += arrow(196, 86, 284, 86, INK, 2.2) + T(240, 74, '+ heat (endo)', { size: 10, w: 700 });
+    g += arrow(284, 132, 196, 132, INK, 2.2) + T(240, 152, '+ water (Step Y)', { size: 10, w: 700 });
+    g += T(W / 2, 200, 'Symbol ⇌ shows the reaction can proceed in both forward and reverse directions', { size: 10, fill: '#444' });
+    const svg = wrap(W, H, g);
+    return { title: 'Reversible hydration of copper(II) sulfate', spec: 'C3.17', kind: 'diagram', svg,
+      q: 'What is observed in Step Y when water is added to white anhydrous copper(II) sulfate?',
+      o: [
+        'It turns blue and the reaction is exothermic (the tube gets warmer)',
+        'It turns blue and the reaction is endothermic (the tube gets colder)',
+        'It stays white and fizzes vigorously as hydrogen gas is released',
+        'It turns black and melts because copper(II) oxide is formed instead'
+      ],
+      x: 'Heating blue hydrated CuSO₄·5H₂O is endothermic, so the reverse reaction (adding water to white anhydrous CuSO₄) turns it blue and is exothermic — the reverse energy change.' };
+  };
+
+  /* ---------- mains electricity: 3-pin plug & fault safety (P2b: P2.2 / P2.3) ---------- */
+  M.mainsplug = r => {
+    const W = 470, H = 228;
+    const labs = sh(['P', 'Q', 'R'], r);
+    const lEarth = labs[0], lNeut = labs[1], lLive = labs[2];
+    let g = T(W / 2, 18, 'Inside a UK 3-pin mains plug (wires labelled P, Q and R)', { size: 12, w: 700 });
+    // Plug outline
+    g += `<path d="M170 38H300L342 96V184H128V96Z" fill="#f8fafc" stroke="${INK}" stroke-width="2.2"/>`;
+    // 3 pins
+    g += `<rect x="225" y="50" width="20" height="24" rx="2" fill="#cbd5e1" stroke="${INK}" stroke-width="1.6"/>`;
+    g += `<rect x="150" y="106" width="24" height="18" rx="2" fill="#cbd5e1" stroke="${INK}" stroke-width="1.6"/>`;
+    g += `<rect x="296" y="106" width="24" height="18" rx="2" fill="#cbd5e1" stroke="${INK}" stroke-width="1.6"/>`;
+    // Fuse on right (between live pin and live wire)
+    g += `<rect x="288" y="132" width="38" height="16" rx="3" fill="#fef08a" stroke="${INK}" stroke-width="1.6"/>` + T(307, 144, 'Fuse', { size: 9.5, w: 700 });
+    g += `<line x1="308" y1="124" x2="308" y2="132" stroke="${INK}" stroke-width="2.2"/>`;
+    // Wires into cable grip
+    g += `<path d="M235 74V166" fill="none" stroke="#16a34a" stroke-width="3.2" stroke-dasharray="6 3"/>`;
+    g += `<path d="M162 124V156Q162 168 228 168" fill="none" stroke="#2563eb" stroke-width="3.2"/>`;
+    g += `<path d="M307 148V158Q307 168 242 168" fill="none" stroke="#92400e" stroke-width="3.2"/>`;
+    // Cable grip
+    g += `<rect x="210" y="164" width="50" height="14" rx="2" fill="#94a3b8" stroke="${INK}" stroke-width="1.4"/>` + T(235, 198, 'Cable grip', { size: 10, fill: '#444' });
+    // Labels
+    g += `<line x1="245" y1="62" x2="346" y2="62" stroke="#555" stroke-width="1.2" stroke-dasharray="3 2"/>` + T(352, 66, `${lEarth} (green/yellow)`, { size: 10.5, w: 700, a: 'start' });
+    g += T(118, 118, `${lNeut} (blue)`, { size: 10.5, w: 700, a: 'end' });
+    g += T(352, 118, `${lLive} (brown)`, { size: 10.5, w: 700, a: 'start' });
+    const svg = wrap(W, H, g);
+    if (r.hard) return { title: 'Earth wire and fuse fault protection', spec: 'P2.3', kind: 'diagram', svg,
+      q: `If the live wire (${lLive}) comes loose and touches the metal casing of a toaster, how do wire ${lEarth} and the fuse prevent electric shock?`,
+      o: [
+        `Wire ${lEarth} provides a low-resistance path to earth, causing a large current surge that melts the fuse`,
+        `Wire ${lEarth} carries normal operating current back to the mains, keeping the casing at 230 V safely`,
+        `The fuse stops any current entering the toaster during normal use so the metal case can never heat up`,
+        `Wire ${lEarth} insulates the metal casing with plastic so no charge can ever flow through the fuse wire`
+      ],
+      x: `The earth wire (${lEarth}) connects the metal casing to earth via a very low-resistance path; a live fault causes a large surge current that melts the fuse on the live wire (${lLive}) and disconnects the supply.` };
+    return { title: 'UK 3-pin mains plug wiring', spec: 'P2.2', kind: 'diagram', svg,
+      q: 'Which wire is connected to the fuse, and why must the fuse be on that wire?',
+      o: [
+        `Wire ${lLive} (live) so that when the fuse melts, the appliance is disconnected from the 230 V supply`,
+        `Wire ${lNeut} (neutral) so that the appliance stays at 230 V while current stops returning to the mains`,
+        `Wire ${lEarth} (earth) so that normal current flows safely through the metal casing during everyday use`,
+        `Wire ${lNeut} (neutral) because the neutral wire carries alternating 230 V voltage into the fuse first`
+      ],
+      x: `The fuse is always wired in series with the brown live wire (${lLive}) so melting the fuse completely isolates the appliance from the high-voltage (230 V) live supply.` };
+  };
+
+  /* ---------- work done on a ramp & GPE ↔ KE track (P4c: P4.12 / P4.14) ---------- */
+  M.gpeke = r => {
+    const W = 470, H = 226;
+    if (r.hard) {
+      const m = r.pick([2, 4, 5, 10]), h = r.pick([5, 8, 10, 12]), gpe = m * 10 * h;
+      let g = T(W / 2, 18, `Frictionless track: trolley of mass ${m} kg released from rest at A (g = 10 N/kg)`, { size: 11.5, w: 700 });
+      g += `<path d="M56 64C108 64 140 176 218 176C282 176 312 120 370 120H426" fill="none" stroke="${INK}" stroke-width="2.6"/>`;
+      g += `<line x1="36" y1="178" x2="436" y2="178" stroke="#64748b" stroke-width="1.4" stroke-dasharray="5 3"/>`;
+      // Carts at A, B, C
+      g += `<circle cx="72" cy="57" r="7" fill="#111"/>` + T(72, 43, 'A (rest)', { size: 11, w: 700 });
+      g += `<circle cx="218" cy="169" r="7" fill="#fff" stroke="${INK}" stroke-width="2"/>` + T(218, 155, 'B (lowest)', { size: 11, w: 700 });
+      g += `<circle cx="386" cy="113" r="7" fill="#fff" stroke="${INK}" stroke-width="2"/>` + T(386, 99, 'C', { size: 11, w: 700 });
+      // Height bars
+      g += `<line x1="46" y1="64" x2="46" y2="178" stroke="${INK}" stroke-width="1.3" stroke-dasharray="3 2"/>` + T(38, 124, `${h} m`, { size: 11, w: 700, a: 'end' });
+      g += `<line x1="416" y1="120" x2="416" y2="178" stroke="${INK}" stroke-width="1.3" stroke-dasharray="3 2"/>` + T(424, 152, `${h / 2} m`, { size: 11, w: 700, a: 'start' });
+      g += T(W / 2, 212, 'Ignore air resistance and friction (Not to scale)', { size: 10, fill: '#444' });
+      const svg = wrap(W, H, g);
+      return { title: 'GPE and KE on a frictionless track', spec: 'P4.14', kind: 'diagram', svg,
+        q: `What is the kinetic energy of the ${m} kg trolley when it reaches position C (halfway up, at height ${h / 2} m)?`,
+        o: [`${n(gpe / 2)} J`, `${n(gpe)} J`, `${n(m * h)} J`, '0 J'],
+        x: `Total energy at A is GPE = mgh = ${m} × 10 × ${h} = ${n(gpe)} J. At C (height ${h / 2} m), remaining GPE = ${n(gpe / 2)} J, so by conservation of energy KE = ${n(gpe)} − ${n(gpe / 2)} = ${n(gpe / 2)} J.` };
+    }
+    const F = r.pick([20, 30, 40, 50]), d = r.pick([4, 5, 6, 8]), h = r.pick([1.5, 2, 2.5]), wDone = F * d;
+    let g = T(W / 2, 18, 'Pulling a crate up a smooth ramp at steady speed', { size: 12, w: 700 });
+    g += `<polygon points="74,178 366,178 366,76" fill="#f1f5f9" stroke="${INK}" stroke-width="2"/>`;
+    // Crate on slope
+    g += `<g transform="translate(210,124) rotate(-19.2)"><rect x="-24" y="-26" width="48" height="26" fill="#cbd5e1" stroke="${INK}" stroke-width="1.8"/>`
+      + arrow(24, -13, 82, -13, '#c8001e', 2.4) + T(56, -21, `F = ${F} N`, { size: 11, w: 700, fill: '#c8001e' }) + `</g>`;
+    g += T(238, 158, `ramp length = ${d} m`, { size: 11, w: 700 });
+    g += T(378, 132, `h = ${h} m`, { size: 11, w: 700, a: 'start' });
+    g += T(W / 2, 206, 'Work done = force × distance moved in the direction of the force', { size: 10, fill: '#444' });
+    const svg = wrap(W, H, g);
+    return { title: 'Work done pulling a crate up a ramp', spec: 'P4.12', kind: 'diagram', svg,
+      q: `What is the work done by the ${F} N pulling force in moving the crate all the way up the ${d} m ramp?`,
+      o: [`${n(wDone)} J`, `${n(F * h)} J`, `${n(F * (d + h))} J`, `${n(F / d)} J`],
+      x: `Use W = F × d with the distance moved IN THE DIRECTION of the ${F} N force (the ${d} m ramp length, not the vertical height ${h} m): W = ${F} × ${d} = ${n(wDone)} J.` };
+  };
+
+  /* ---------- industrial fermenter (B5a: B5.8) ---------- */
+  M.fermenter = r => {
+    const W = 480, H = 236;
+    const labs = sh(['W', 'X', 'Y', 'Z'], r);
+    const lCool = labs[0], lPad = labs[1], lAir = labs[2], lProbe = labs[3];
+    let g = T(W / 2, 18, 'Industrial fermenter for growing microorganisms', { size: 12, w: 700 });
+    // Cooling water jacket (outer) + vessel (inner)
+    g += `<rect x="150" y="42" width="160" height="154" rx="18" fill="#dbeafe" stroke="${INK}" stroke-width="2"/>`;
+    g += `<rect x="166" y="48" width="128" height="136" rx="12" fill="#f8fafc" stroke="${INK}" stroke-width="1.6"/>`;
+    // Liquid culture inside
+    g += `<rect x="167" y="88" width="126" height="95" rx="8" fill="#fef3c7" opacity=".75"/>`;
+    // Stirring shaft + paddles
+    g += `<line x1="230" y1="30" x2="230" y2="164" stroke="${INK}" stroke-width="2.4"/>`;
+    g += `<rect x="196" y="114" width="68" height="8" rx="2" fill="#64748b" stroke="${INK}"/>`;
+    g += `<rect x="196" y="144" width="68" height="8" rx="2" fill="#64748b" stroke="${INK}"/>`;
+    // Air sparger at bottom
+    g += `<path d="M126 170H260" stroke="${INK}" stroke-width="2.2"/>`;
+    [194, 214, 234, 252].forEach(bx => { g += `<circle cx="${bx}" cy="160" r="3" fill="#fff" stroke="${INK}"/>`; });
+    // pH & temperature probe on right
+    g += `<rect x="270" y="60" width="8" height="72" rx="2" fill="#94a3b8" stroke="${INK}"/>`;
+    // Callout lines & labels
+    g += `<line x1="150" y1="74" x2="112" y2="74" stroke="#555" stroke-dasharray="3 2"/>` + T(106, 72, `${lCool}: water jacket`, { size: 10.5, w: 700, a: 'end' }) + T(106, 86, '(cold water in/out)', { size: 9, a: 'end', fill: '#444' });
+    g += `<line x1="126" y1="170" x2="108" y2="170" stroke="#555" stroke-dasharray="3 2"/>` + T(104, 168, `${lAir}: sterile air`, { size: 10.5, w: 700, a: 'end' }) + T(104, 182, 'supply (sparger)', { size: 9, a: 'end', fill: '#444' });
+    g += `<line x1="264" y1="148" x2="328" y2="148" stroke="#555" stroke-dasharray="3 2"/>` + T(334, 146, `${lPad}: stirring paddles`, { size: 10.5, w: 700, a: 'start' }) + T(334, 160, '(motor driven)', { size: 9, a: 'start', fill: '#444' });
+    g += `<line x1="278" y1="84" x2="328" y2="84" stroke="#555" stroke-dasharray="3 2"/>` + T(334, 82, `${lProbe}: pH & temp probes`, { size: 10.5, w: 700, a: 'start' }) + T(334, 96, '(acid/alkali control)', { size: 9, a: 'start', fill: '#444' });
+    g += T(W / 2, 218, 'Aseptic steam sterilisation prevents unwanted contaminating microbes', { size: 10, fill: '#444' });
+    const svg = wrap(W, H, g);
+    if (r.hard) return { title: 'Controlling temperature in a fermenter', spec: 'B5.8', kind: 'diagram', svg,
+      q: `Why is feature ${lCool} (the cooling water jacket) essential during large-scale fermentation?`,
+      o: [
+        'Respiration by microorganisms releases heat that would overheat the culture and denature enzymes',
+        'Water from the cooling jacket diffuses through the steel wall to dilute toxic ethanol inside',
+        'Microorganisms absorb heat during respiration so cold water prevents the culture from freezing',
+        'Cold water kills all bacteria inside the vessel so only non-living enzymes continue reacting'
+      ],
+      x: `Microorganisms release heat energy during respiration; without cooling jacket ${lCool}, temperature rises above the optimum and enzymes denature, killing the culture.` };
+    return { title: 'Features of an industrial fermenter', spec: 'B5.8', kind: 'diagram', svg,
+      q: `What is the main function of feature ${lPad} (the motor-driven stirring paddles)?`,
+      o: [
+        'Keep microorganisms mixed evenly with nutrients, oxygen, and uniform temperature throughout',
+        'Chop the microbial cell walls open so enzymes leak out directly into the surrounding water',
+        'Pump cold cooling water through the outer jacket to prevent enzymes from denaturing',
+        'Sterilise the incoming air supply by filtering out competing bacteria and fungal spores'
+      ],
+      x: `Stirring paddles (${lPad}) keep the culture mixed so microorganisms stay suspended with even access to nutrients, oxygen, and an even temperature.` };
+  };
+
+  /* ---------- excretion in plants & humans (B2i: B2.70 / B2.71) ---------- */
+  M.excrete = r => {
+    const W = 480, H = 220;
+    if (r.hard) {
+      let g = T(W / 2, 18, 'Human excretory organs and metabolic waste products', { size: 12, w: 700 });
+      const orgs = sh([
+        { name: 'Lungs', waste: 'Carbon dioxide (CO₂)', src: 'from cellular respiration' },
+        { name: 'Kidneys', waste: 'Urea, excess water & salts', src: 'in urine' },
+        { name: 'Skin', waste: 'Water, salts & trace urea', src: 'from sweat glands (sweat)' }
+      ], r);
+      const ids = ['Organ P', 'Organ Q', 'Organ R'];
+      orgs.forEach((o, i) => {
+        o.id = ids[i];
+        const x = 12 + i * 156;
+        g += `<rect x="${x}" y="36" width="146" height="148" rx="8" fill="#f8fafc" stroke="${INK}" stroke-width="1.6"/>`;
+        g += T(x + 73, 58, o.id, { size: 12, w: 700 });
+        g += `<line x1="${x + 14}" y1="68" x2="${x + 132}" y2="68" stroke="#cbd5e1"/>`;
+        g += T(x + 73, 98, 'Excretes:', { size: 10, fill: '#444' });
+        g += T(x + 73, 118, o.waste.split(',')[0], { size: 10.5, w: 700 });
+        if (o.waste.includes(',')) g += T(x + 73, 134, o.waste.slice(o.waste.indexOf(',') + 2), { size: 9.5, w: 600 });
+        g += T(x + 73, 162, o.src, { size: 9, fill: '#555' });
+      });
+      g += T(W / 2, 206, 'Excretion removes metabolic waste made by chemical reactions inside cells', { size: 10, fill: '#444' });
+      const svg = wrap(W, H, g);
+      const kid = orgs.find(x => x.name === 'Kidneys'), lng = orgs.find(x => x.name === 'Lungs');
+      return { title: 'Human organs of excretion', spec: 'B2.71', kind: 'diagram', svg,
+        q: `Which organ is the kidneys, and why is passing faeces from the rectum NOT listed as excretion?`,
+        o: [
+          `${kid.id} is the kidneys; faeces is undigested food that never entered cells, so passing it is egestion`,
+          `${lng.id} is the kidneys; faeces is metabolic waste made in the liver and excreted through the lungs`,
+          `${kid.id} is the kidneys; faeces is excreted through the skin whenever body temperature rises sharply`,
+          `${orgs.find(x => x.name === 'Skin').id} is the kidneys; faeces consists mainly of urea filtered directly from blood plasma`
+        ],
+        x: `Kidneys (${kid.id}) excrete urea, excess water and salts in urine. Passing faeces is EGESTION (removal of undigested food), not excretion of metabolic waste.` };
+    }
+    let g = T(W / 2, 18, 'Gas excretion through leaf stomata in bright light vs darkness', { size: 12, w: 700 });
+    g += `<rect x="20" y="38" width="208" height="148" rx="8" fill="#fefce8" stroke="${INK}" stroke-width="1.6"/>`;
+    g += T(124, 58, 'Condition A: Bright sunlight', { size: 11, w: 700 }) + T(124, 76, 'Photosynthesis > Respiration', { size: 9.8, fill: '#166534', w: 600 });
+    g += `<ellipse cx="96" cy="144" rx="48" ry="20" fill="#bbf7d0" stroke="${INK}" stroke-width="1.6"/>` + T(96, 148, 'Leaf', { size: 11, w: 700 });
+    g += arrow(128, 132, 174, 114, '#166534', 2.2) + T(174, 105, 'Net Gas X out', { size: 10, w: 700, fill: '#166534' });
+    g += `<rect x="252" y="38" width="208" height="148" rx="8" fill="#f1f5f9" stroke="${INK}" stroke-width="1.6"/>`;
+    g += T(356, 58, 'Condition B: Complete darkness', { size: 11, w: 700 }) + T(356, 76, 'Respiration only (no photo.)', { size: 9.8, fill: '#991b1b', w: 600 });
+    g += `<ellipse cx="328" cy="144" rx="48" ry="20" fill="#cbd5e1" stroke="${INK}" stroke-width="1.6"/>` + T(328, 148, 'Leaf', { size: 11, w: 700 });
+    g += arrow(360, 132, 406, 114, '#991b1b', 2.2) + T(406, 105, 'Net Gas Y out', { size: 10, w: 700, fill: '#991b1b' });
+    g += T(W / 2, 206, 'Both gases diffuse out through stomatal pores as metabolic waste', { size: 10, fill: '#444' });
+    const svg = wrap(W, H, g);
+    return { title: 'Excretion in flowering plants', spec: 'B2.70', kind: 'diagram', svg,
+      q: 'Which metabolic waste gases are excreted as Gas X (in bright sunlight) and Gas Y (in darkness)?',
+      o: [
+        'Gas X = oxygen (from photosynthesis); Gas Y = carbon dioxide (from respiration)',
+        'Gas X = carbon dioxide (from photosynthesis); Gas Y = oxygen (from respiration)',
+        'Gas X = nitrogen (from soil nitrates); Gas Y = oxygen (from transpiration)',
+        'Gas X = oxygen only; plants do not excrete any gas during complete darkness'
+      ],
+      x: 'Plants excrete oxygen (from photosynthesis, exceeding respiration in bright light) and carbon dioxide (from respiration, the only process occurring in darkness) through their stomata.' };
+  };
+
+  /* ---------- structural isomers of C4H10 / C4H8 (C4a: C4.3 / C4.5) ---------- */
+  M.isomers = r => {
+    const W = 480, H = 224;
+    const isAlkene = r.hard;
+    let g = T(W / 2, 18, `Two hydrocarbon molecules, P and Q (both formula ${isAlkene ? 'C₄H₈' : 'C₄H₁₀'})`, { size: 12, w: 700 });
+    g += `<rect x="14" y="34" width="218" height="156" rx="8" fill="#fff" stroke="${INK}" stroke-width="1.6"/>` + T(123, 52, 'Molecule P', { size: 11.5, w: 700 });
+    g += `<rect x="248" y="34" width="218" height="156" rx="8" fill="#fff" stroke="${INK}" stroke-width="1.6"/>` + T(357, 52, 'Molecule Q', { size: 11.5, w: 700 });
+    const cChain = (xs, y, dblIdx) => {
+      let s = '';
+      for (let i = 0; i < xs.length - 1; i++) {
+        if (i === dblIdx) s += `<line x1="${xs[i] + 9}" y1="${y - 3}" x2="${xs[i + 1] - 9}" y2="${y - 3}" stroke="${INK}" stroke-width="2"/><line x1="${xs[i] + 9}" y1="${y + 3}" x2="${xs[i + 1] - 9}" y2="${y + 3}" stroke="${INK}" stroke-width="2"/>`;
+        else s += `<line x1="${xs[i] + 9}" y1="${y}" x2="${xs[i + 1] - 9}" y2="${y}" stroke="${INK}" stroke-width="2"/>`;
+      }
+      xs.forEach(x => { s += T(x, y + 5, 'C', { size: 14, w: 700 }); });
+      return s;
+    };
+    if (!isAlkene) {
+      // Butane (straight 4-C chain) vs Methylpropane (branched 3-C + branch)
+      g += cChain([54, 100, 146, 192], 112, -1) + T(123, 152, 'CH₃–CH₂–CH₂–CH₃', { size: 11, w: 600 }) + T(123, 174, 'straight 4-carbon chain', { size: 9.5, fill: '#444' });
+      g += cChain([298, 357, 416], 102, -1) + `<line x1="357" y1="112" x2="357" y2="132" stroke="${INK}" stroke-width="2"/>` + T(357, 146, 'C', { size: 14, w: 700 }) + T(357, 174, 'branched 3-carbon chain', { size: 9.5, fill: '#444' });
+    } else {
+      // But-1-ene vs But-2-ene
+      g += cChain([54, 100, 146, 192], 112, 0) + T(123, 152, 'CH₂=CH–CH₂–CH₃', { size: 11, w: 600 }) + T(123, 174, 'C=C between C1 and C2', { size: 9.5, fill: '#444' });
+      g += cChain([288, 334, 380, 426], 112, 1) + T(357, 152, 'CH₃–CH=CH–CH₃', { size: 11, w: 600 }) + T(357, 174, 'C=C between C2 and C3', { size: 9.5, fill: '#444' });
+    }
+    g += T(W / 2, 210, 'Both molecules contain only carbon and hydrogen atoms', { size: 10, fill: '#444' });
+    const svg = wrap(W, H, g);
+    if (isAlkene) return { title: 'Position isomers of butene (C₄H₈)', spec: 'C4.5', kind: 'diagram', svg,
+      q: 'Why are Molecule P (but-1-ene) and Molecule Q (but-2-ene) classified as isomers?',
+      o: [
+        'They have the same molecular formula (C₄H₈) but different structural formulae (C=C position)',
+        'They have different molecular formulae because moving the C=C bond changes the number of H atoms',
+        'They are different polymers formed when ethene monomers add together at high temperature',
+        'They have the same structural formula and differ only by rotating the same molecule upside down'
+      ],
+      x: 'Isomers have the SAME molecular formula (C₄H₈) but DIFFERENT structural formulae — here the C=C double bond sits at different carbon positions along the 4-carbon chain.' };
+    return { title: 'Chain isomers of C₄H₁₀', spec: 'C4.3', kind: 'diagram', svg,
+      q: 'What is the empirical formula of both Molecule P and Molecule Q (molecular formula C₄H₁₀)?',
+      o: [
+        'C₂H₅ (the simplest whole-number ratio of carbon to hydrogen atoms)',
+        'C₄H₁₀ (empirical formula is always identical to molecular formula)',
+        'CH₂ (the general formula ratio shared by every hydrocarbon family)',
+        'C₂H₄ (found by dividing both subscripts by two and subtracting one H)'
+      ],
+      x: 'The empirical formula is the simplest whole-number ratio of atoms of each element in a compound: dividing C₄H₁₀ by 2 gives C₂H₅.' };
+  };
+
   const MAKERS = [
-    ['vt', 'P1.8'], ['dt', 'P1.3'], ['forces', 'P1.15'], ['stopping', 'P1.19'], ['fe', 'P1.23'], ['scales', 'P5.4'], ['density', 'P5.3'], ['circuit', 'P2.19'], ['iv', 'P2.9'],
-    ['wave', 'P3.3'], ['emspec', 'P3.11'], ['emhazard', 'P3.10'], ['reflect', 'P3.15'], ['ray', 'P3.16'], ['tir', 'P3.21'], ['fibreprism', 'P3.20'], ['sankey', 'P4.4'], ['thermal', 'P4.8'], ['pressure', 'P5.7'], ['gaslaw', 'P5.20'],
+    ['vt', 'P1.8'], ['dt', 'P1.3'], ['forces', 'P1.15'], ['stopping', 'P1.19'], ['fe', 'P1.23'], ['scales', 'P5.4'], ['density', 'P5.3'], ['mainsplug', 'P2.2'], ['circuit', 'P2.19'], ['iv', 'P2.9'],
+    ['wave', 'P3.3'], ['emspec', 'P3.11'], ['emhazard', 'P3.10'], ['reflect', 'P3.15'], ['ray', 'P3.16'], ['tir', 'P3.21'], ['fibreprism', 'P3.20'], ['sankey', 'P4.4'], ['thermal', 'P4.8'], ['gpeke', 'P4.12'], ['pressure', 'P5.7'], ['gaslaw', 'P5.20'],
     ['magnet', 'P6.4'], ['motor', 'P6.13'], ['generator', 'P6.15'], ['dynamo', 'P6.16'], ['penetration', 'P7.5'], ['half', 'P7.13'], ['fission', 'P7.18'], ['orbit', 'P8.5'], ['starlife', 'P8.9'],
     ['particles', 'C1.1'], ['cool', 'C1.1'], ['diffusion', 'C1.3'], ['separation', 'C1.10'], ['chrom', 'C1.12'], ['nucleus', 'C1.16'], ['atom', 'C1.22'], ['ionic', 'C1.40'], ['covalent', 'C1.46'], ['allotropes', 'C1.50'],
-    ['alkali', 'C2.1'], ['halogens', 'C2.5'], ['airO2', 'C2.14'], ['displace', 'C2.16'], ['rusting', 'C2.18'], ['ph', 'C2.29'], ['indicators', 'C2.32'], ['solubility', 'C2.34'], ['saltprep', 'C2.39'], ['iontest', 'C2.47'], ['calorim', 'C3.3'], ['profile', 'C3.1'], ['rate', 'C3.10'], ['table', 'C3.15'], ['fraccol', 'C4.8'], ['displayed', 'C4.21'], ['polymer', 'C4.46'],
-    ['cell', 'B2.2'], ['foodtest', 'B2.9'], ['enzyme', 'B2.11'], ['visking', 'B2.17'], ['osmosis', 'B2.17'], ['photo', 'B2.20'], ['leaf', 'B2.21'], ['starchleaf', 'B2.23'], ['gut', 'B2.27'], ['respiration', 'B2.39'], ['thorax', 'B2.46'], ['heart', 'B2.65'], ['reflex', 'B2.90'], ['eye', 'B2.91'],
-    ['flower', 'B3.3'], ['germinate', 'B3.5'], ['menstrual', 'B3.9'], ['punnett', 'B3.23'], ['pedigree', 'B3.24'], ['quadrat', 'B4.2'], ['foodweb', 'B4.6'], ['pyramid', 'B4.9'], ['carbon', 'B4.10'], ['bars', '—']];
+    ['alkali', 'C2.1'], ['halogens', 'C2.5'], ['airO2', 'C2.14'], ['displace', 'C2.16'], ['rusting', 'C2.18'], ['ph', 'C2.29'], ['indicators', 'C2.32'], ['solubility', 'C2.34'], ['saltprep', 'C2.39'], ['iontest', 'C2.47'], ['calorim', 'C3.3'], ['profile', 'C3.1'], ['rate', 'C3.10'], ['table', 'C3.15'], ['reversible', 'C3.17'], ['isomers', 'C4.3'], ['fraccol', 'C4.8'], ['displayed', 'C4.21'], ['polymer', 'C4.46'],
+    ['kingdoms', 'B1.2'], ['orglevel', 'B2.1'], ['cell', 'B2.2'], ['foodtest', 'B2.9'], ['enzyme', 'B2.11'], ['visking', 'B2.17'], ['osmosis', 'B2.17'], ['photo', 'B2.20'], ['leaf', 'B2.21'], ['starchleaf', 'B2.23'], ['gut', 'B2.27'], ['respiration', 'B2.39'], ['thorax', 'B2.46'], ['heart', 'B2.65'], ['excrete', 'B2.70'], ['reflex', 'B2.90'], ['eye', 'B2.91'],
+    ['flower', 'B3.3'], ['germinate', 'B3.5'], ['menstrual', 'B3.9'], ['punnett', 'B3.23'], ['pedigree', 'B3.24'], ['quadrat', 'B4.2'], ['foodweb', 'B4.6'], ['pyramid', 'B4.9'], ['carbon', 'B4.10'], ['eutroph', 'B4.17'], ['fermenter', 'B5.8'], ['gmod', 'B5.12'], ['bars', '—']];
   /* DG.make(name, hard, seed): seed (a whole number) picks the drawing and the question; leave it out for a random one. The result carries its seed. */
   const newSeed = () => 1 + Math.floor(Math.random() * 2147483646);
   function make(name, hard, seed) { seed = seed || newSeed(); const r = rnd(seed); r.hard = !!hard; const q = M[name](r); q.o = q.o.slice(0, 4); q.seed = seed; q.maker = name; q.hard = !!hard; return q; }

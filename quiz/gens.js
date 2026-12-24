@@ -491,6 +491,230 @@ eqGen('P7.13-g2', r => {
     x: `Subtract background first: source count = ${r0} − ${bg} = ${a0}. After ${k} half-lives: ${a0} ÷ ${2 ** k} = ${a0 / (2 ** k)}. Add background back: ${a0 / (2 ** k)} + ${bg} = <b>${rEnd} counts/min</b>.` };
 }, true);
 
+/* ---------- Wave 4 expansion: 15 dynamic calculation/data generators ---------- */
+G('B2.16-g2', r => {
+  if (r.int(0, 1)) {
+    const l1 = r.pick([1, 2, 3]), k = r.pick([2, 3, 4]), l2 = l1 * k;
+    return { q: `Agar Cube A has sides of ${l1} cm and Agar Cube B has sides of ${l2} cm. How many times greater is the surface area to volume ratio (SA : V) of Cube A compared with Cube B?`,
+      o: R.opts(k, [k * k, k * k * k, k + 3, k * 3], 'times'),
+      x: `Cube A has SA : V = ${R.n(6 / l1)} : 1 and Cube B has SA : V = ${R.n(6 / l2)} : 1. Dividing gives (${R.n(6 / l1)}) ÷ (${R.n(6 / l2)}) = <b>${k} times</b> greater (SA : V scales inversely with side length).` };
+  }
+  const [a, b] = r.pick([[2, 2], [4, 2], [4, 4], [6, 2], [5, 2], [6, 3]]);
+  const sa = 2 * (a * b + a + b), vol = a * b, g = gcd(sa, vol), right = `${sa / g} : ${vol / g}`;
+  const half = a * b + a + b, gh = gcd(half, vol);
+  const cands = [`${vol / g} : ${sa / g}`, `${half / gh} : ${vol / gh}`, `6 : ${a}`, `${a} : 1`, `2 : 1`, `5 : 1`].filter(w => w !== right);
+  return { q: `A flattened model cell is a cuboid measuring ${a} mm × ${b} mm × 1 mm. What is its simplest surface area to volume ratio (SA : V)?`,
+    o: [right, ...[...new Set(cands)].slice(0, 3)],
+    x: `Surface area = 2(${a}×${b} + ${a}×1 + ${b}×1) = ${sa} mm². Volume = ${a}×${b}×1 = ${vol} mm³. Simplest ratio ${sa} : ${vol} = <b>${right}</b>.` };
+}, true);
+eqGen('B2.24-g1', r => {
+  const [mw, dT] = r.pick([[20, 10], [20, 15], [20, 20], [20, 25], [20, 30], [40, 10], [40, 20], [50, 10], [50, 20], [50, 30]]);
+  const mf = r.pick([0.5, 1.0, 1.5, 2.0]);
+  const t1 = r.pick([18, 20, 21, 22]), t2 = t1 + dT, food = r.pick(['biscuit', 'cracker', 'dry pasta', 'oatcake']);
+  const Q = mw * 4.2 * dT, perG = Q / mf;
+  return { q: `Burning ${mf.toFixed(1)} g of ${food} heats ${mw} g of water from ${t1} °C to ${t2} °C (c = 4.2 J/g °C). What is the energy released per gram of ${food}?`,
+    ans: perG, wrong: [Q, Q * mf, mf * 4.2 * dT, mw * dT / mf, perG * 10], unit: 'J/g',
+    x: `ΔT = ${t2} − ${t1} = ${dT} °C. Heat to water = ${mw} × 4.2 × ${dT} = ${R.n(Q)} J. Energy per gram = ${R.n(Q)} ÷ ${mf.toFixed(1)} = <b>${R.n(perG)} J/g</b>.` };
+}, true);
+G('B3.25-g2', r => {
+  const cases = [
+    ['Two heterozygous carrier parents (Aa × Aa)', 'heterozygous (Aa)', 50, 'AA, Aa, Aa, aa → 2 out of 4 (50%)'],
+    ['Two heterozygous carrier parents (Aa × Aa)', 'homozygous dominant (AA)', 25, 'AA, Aa, Aa, aa → 1 out of 4 (25%)'],
+    ['Two heterozygous carrier parents (Aa × Aa)', 'homozygous recessive (aa)', 25, 'AA, Aa, Aa, aa → 1 out of 4 (25%)'],
+    ['A homozygous dominant parent (AA) and a heterozygous parent (Aa)', 'homozygous recessive (aa)', 0, 'AA, AA, Aa, Aa → 0 out of 4 (0%)'],
+    ['A homozygous dominant parent (AA) and a heterozygous parent (Aa)', 'heterozygous (Aa)', 50, 'AA, AA, Aa, Aa → 2 out of 4 (50%)'],
+    ['A homozygous dominant parent (AA) and a homozygous recessive parent (aa)', 'heterozygous (Aa)', 100, 'All 4 outcomes are Aa (100%)'],
+    ['A heterozygous parent (Bb) and a homozygous recessive parent (bb)', 'heterozygous (Bb)', 50, 'Bb, Bb, bb, bb → 2 out of 4 (50%)']
+  ];
+  const [parents, target, pct, why] = r.pick(cases);
+  if (pct === 0 || pct === 100 || r.int(0, 1)) {
+    const pool = ['0%', '25%', '50%', '75%', '100%'].filter(v => v !== `${pct}%`);
+    return { q: `${parents} are crossed. What is the percentage probability that an offspring is ${target}?`,
+      o: [`${pct}%`, ...pool.slice(0, 3)],
+      x: `Punnett square gives ${why}, so the probability is <b>${pct}%</b>.` };
+  }
+  const tot = r.pick([40, 80, 120, 160, 200]), ans = tot * pct / 100;
+  return { q: `${parents} produce ${tot} offspring. How many offspring are expected to be ${target}?`,
+    o: R.opts(ans, [tot * (100 - pct) / 100, tot * (pct === 50 ? 0.25 : 0.5), tot * (pct === 25 ? 0.75 : 0.125), tot], ''),
+    x: `Punnett square gives ${why}, so ${pct}% of ${tot} = <b>${ans}</b> offspring.` };
+}, true);
+G('B4.9-g2', r => {
+  if (r.int(0, 1)) {
+    const e0 = r.pick([5000, 10000, 20000, 50000, 100000]), p1 = r.pick([10, 12, 15]), p2 = r.pick([10, 15, 20]);
+    const e1 = e0 * p1 / 100, e2 = e1 * p2 / 100;
+    return { q: `Producers store ${R.n(e0)} kJ of energy. ${p1}% is transferred to primary consumers and ${p2}% of that reaches secondary consumers. How much energy reaches secondary consumers?`,
+      o: R.opts(e2, [e1, e0 * (p1 + p2) / 100, e2 * 10, e2 / 10], 'kJ'),
+      x: `Primary consumers receive ${p1}% of ${R.n(e0)} = ${R.n(e1)} kJ. Secondary consumers receive ${p2}% of ${R.n(e1)} = <b>${R.n(e2)} kJ</b>.` };
+  }
+  const ing = r.pick([400, 500, 800, 1000, 2000]), pct = r.pick([5, 8, 10, 12, 15]), bio = ing * pct / 100, eg = ing * 0.5, resp = ing - eg - bio;
+  return { q: `Caterpillars eat ${R.n(ing)} kJ of leaves. ${R.n(eg)} kJ is lost in faeces and ${R.n(resp)} kJ is lost in respiration, with the rest forming new biomass. What percentage becomes new biomass?`,
+    o: R.opts(pct, [100 - pct, Math.round(resp / ing * 100), 50, pct * 2], '%').map(v => v.replace(' %', '%')),
+    x: `New biomass = ${R.n(ing)} − (${R.n(eg)} + ${R.n(resp)}) = ${R.n(bio)} kJ. Efficiency = (${R.n(bio)} ÷ ${R.n(ing)}) × 100 = <b>${pct}%</b>.` };
+}, true);
+
+G('C1.17-g2', r => {
+  if (r.int(0, 1)) {
+    const sets = [['copper', 63, 65, 69], ['bromine', 79, 81, 51], ['silver', 107, 109, 52], ['rubidium', 85, 87, 72], ['antimony', 121, 123, 57], ['iridium', 191, 193, 37], ['lithium', 6, 7, 8], ['gallium', 69, 71, 60]];
+    const [el, m1, m2, p1] = r.pick(sets), p2 = 100 - p1, ar = (p1 * m1 + p2 * m2) / 100, f = v => v.toFixed(1);
+    const cands = [f((m1 + m2) / 2), f((p2 * m1 + p1 * m2) / 100), f(ar + 0.4), f(ar - 0.4), f(m1), f(m2)].filter(v => v !== f(ar));
+    return { q: `A natural sample of ${el} contains ${p1}% ${el}-${m1} and ${p2}% ${el}-${m2}. Calculate its relative atomic mass (Ar) to 1 decimal place.`,
+      o: [f(ar), ...[...new Set(cands)].slice(0, 3)],
+      x: `Ar = (${p1} × ${m1} + ${p2} × ${m2}) ÷ 100 = ${p1 * m1 + p2 * m2} ÷ 100 = <b>${f(ar)}</b> (closer to ${p1 > p2 ? el + '-' + m1 : el + '-' + m2}).` };
+  }
+  const sets = [['chlorine', 35, 37, 3, 1], ['boron', 10, 11, 1, 4], ['rubidium', 85, 87, 7, 3], ['lithium', 6, 7, 1, 9], ['copper', 63, 65, 7, 3]];
+  const [el, m1, m2, a, b] = r.pick(sets), tot = a + b, ar = (a * m1 + b * m2) / tot, f = v => v.toFixed(1);
+  const cands = [f((m1 + m2) / 2), f((b * m1 + a * m2) / tot), f(ar + 0.5), f(ar - 0.5), f(m1)].filter(v => v !== f(ar));
+  return { q: `Isotopes ${el}-${m1} and ${el}-${m2} occur in the relative ratio ${a} : ${b}. What is the relative atomic mass (Ar) of ${el} to 1 decimal place?`,
+    o: [f(ar), ...[...new Set(cands)].slice(0, 3)],
+    x: `Total parts = ${a} + ${b} = ${tot}. Ar = (${a} × ${m1} + ${b} × ${m2}) ÷ ${tot} = <b>${f(ar)}</b>.` };
+}, true);
+G('C1.26-g2', r => {
+  const items = [
+    ['magnesium nitrate', 'Mg(NO₃)₂', { Mg: 1, N: 2, O: 6 }, 86, 134],
+    ['calcium nitrate', 'Ca(NO₃)₂', { Ca: 1, N: 2, O: 6 }, 102, 150],
+    ['copper(II) nitrate', 'Cu(NO₃)₂', { Cu: 1, N: 2, O: 6 }, 125.5, 173.5],
+    ['zinc nitrate', 'Zn(NO₃)₂', { Zn: 1, N: 2, O: 6 }, 127, 175],
+    ['ammonium sulfate', '(NH₄)₂SO₄', { N: 2, H: 8, S: 1, O: 4 }, 114, 118],
+    ['ammonium carbonate', '(NH₄)₂CO₃', { N: 2, H: 8, C: 1, O: 3 }, 78, 82],
+    ['aluminium sulfate', 'Al₂(SO₄)₃', { Al: 2, S: 3, O: 12 }, 150, 278],
+    ['iron(III) hydroxide', 'Fe(OH)₃', { Fe: 1, O: 3, H: 3 }, 73, 75],
+    ['magnesium hydroxide', 'Mg(OH)₂', { Mg: 1, O: 2, H: 2 }, 41, 42],
+    ['iron(III) sulfate', 'Fe₂(SO₄)₃', { Fe: 2, S: 3, O: 12 }, 208, 336],
+    ['aluminium hydroxide', 'Al(OH)₃', { Al: 1, O: 3, H: 3 }, 44, 46],
+    ['hydrated copper(II) sulfate', 'CuSO₄·5H₂O', { Cu: 1, S: 1, O: 9, H: 10 }, 177.5, 159.5]
+  ];
+  const [name, sym, counts, t1, t2] = r.pick(items);
+  const m = Object.entries(counts).reduce((s, [e, n]) => s + AR[e] * n, 0);
+  const arStr = Object.keys(counts).map(e => `${e} = ${AR[e]}`).join(', ');
+  return { q: `What is the relative formula mass (Mr) of ${name}, ${sym}? (${arStr})`,
+    o: R.opts(m, [t1, t2, m + 16, m - 16], ''),
+    x: `Multiply every atom inside brackets by the outer subscript: ${Object.entries(counts).map(([e, n]) => (n > 1 ? n + ' × ' : '') + AR[e]).join(' + ')} = <b>${R.n(m)}</b>.` };
+}, true);
+eqGen('C1.28-g2', r => {
+  const mode = r.int(0, 2);
+  if (mode === 0) {
+    const c = r.pick(CMPDS), m = mr(c), mol = r.pick([0.1, 0.2, 0.25, 0.5, 2, 3]), mass = +(mol * m).toFixed(2);
+    return { q: `Calculate the number of moles in ${R.n(mass)} g of ${c[0]}, ${c[1]}. (${arList(c)})`,
+      ans: mol, wrong: [mass * m, m / mass, mol * 10, mol / 10], unit: 'mol',
+      x: `First find Mr(${c[1]}) = ${R.n(m)}. Then moles = mass ÷ Mr = ${R.n(mass)} ÷ ${R.n(m)} = <b>${R.n(mol)} mol</b>.` };
+  }
+  if (mode === 1) {
+    const c = r.pick(CMPDS), m = mr(c), mol = r.pick([0.2, 0.25, 0.5, 2, 4]), mass = +(mol * m).toFixed(2);
+    return { q: `A ${R.n(mol)} mol sample of an unknown substance has a mass of ${R.n(mass)} g. What is its relative formula mass (Mr)?`,
+      ans: m, wrong: [mass * mol, mol / mass, m * 2, m / 2], unit: '',
+      x: `Rearranging moles = mass ÷ Mr gives Mr = mass ÷ moles = ${R.n(mass)} ÷ ${R.n(mol)} = <b>${R.n(m)}</b>.` };
+  }
+  const [name, sym, m] = r.pick([['calcium carbonate', 'CaCO₃', 100], ['magnesium oxide', 'MgO', 40], ['sodium hydroxide', 'NaOH', 40], ['iron(III) oxide', 'Fe₂O₃', 160]]);
+  const mol = r.pick([5, 10, 20, 25, 50]), kg = +(mol * m / 1000).toFixed(2);
+  return { q: `How many moles are contained in ${R.n(kg)} kg of ${name}, ${sym} (Mr = ${m})?`,
+    ans: mol, wrong: [mol / 1000, kg * m, mol * 10, mol / 10], unit: 'mol',
+    x: `Convert mass to grams first: ${R.n(kg)} kg = ${R.n(kg * 1000)} g. Moles = ${R.n(kg * 1000)} ÷ ${m} = <b>${mol} mol</b>.` };
+}, true);
+G('C4.17-g2', r => {
+  const f = (c, h) => `C${sub(c)}H${sub(h)}`;
+  if (r.int(0, 1)) {
+    const nTot = r.pick([10, 12, 14, 15, 16]), nEne = r.pick([2, 3, 4, 5, 6]), nAlk = nTot - nEne;
+    const right = f(nAlk, 2 * nAlk + 2);
+    const wrong = [f(nAlk, 2 * nAlk), f(nAlk, 2 * nAlk - 2), f(nAlk + 1, 2 * (nAlk + 1) + 2), f(nAlk - 1, 2 * (nAlk - 1) + 2)].filter(w => w !== right);
+    return { q: `Cracking breaks one molecule of ${f(nTot, 2 * nTot + 2)} into ${f(nEne, 2 * nEne)} and one shorter alkane. What is the formula of the alkane?`,
+      o: [right, ...[...new Set(wrong)].slice(0, 3)],
+      x: `Conserve atoms: C = ${nTot} − ${nEne} = ${nAlk}; H = ${2 * nTot + 2} − ${2 * nEne} = ${2 * nAlk + 2} → <b>${right}</b> (fits CₙH₂ₙ₊₂).` };
+  }
+  const [nTot, nAlk, nEne] = r.pick([[10, 6, 2], [12, 8, 2], [12, 6, 3], [14, 8, 3], [14, 6, 4], [16, 8, 4], [16, 10, 3]]);
+  const right = f(nEne, 2 * nEne);
+  const wrong = [f(2 * nEne, 4 * nEne), f(nEne, 2 * nEne + 2), f(nEne + 1, 2 * (nEne + 1)), f(nEne, 2 * nEne - 2)].filter(w => w !== right);
+  return { q: `Balance this cracking equation: ${f(nTot, 2 * nTot + 2)} → ${f(nAlk, 2 * nAlk + 2)} + 2 × [?]. What is the molecular formula of the alkene?`,
+    o: [right, ...[...new Set(wrong)].slice(0, 3)],
+    x: `Remaining atoms = ${nTot - nAlk} C and ${2 * nTot + 2 - (2 * nAlk + 2)} H, shared equally between 2 alkene molecules → <b>${right}</b>.` };
+}, true);
+G('C4.24-g2', r => {
+  const f = (c, h) => `C${sub(c)}H${sub(h)}`;
+  if (r.int(0, 1)) {
+    const n = r.pick([2, 3, 4, 5, 6, 7, 8]), mrVal = 14 * n, right = f(n, 2 * n);
+    const wrong = [f(n, 2 * n + 2), f(n + 1, 2 * (n + 1)), n > 2 ? f(n - 1, 2 * (n - 1)) : f(4, 8), f(n, 2 * n - 2)].filter(w => w !== right);
+    return { q: `An alkene (general formula CₙH₂ₙ) has a relative molecular mass (Mr) of ${mrVal}. What is its molecular formula? (C = 12, H = 1)`,
+      o: [right, ...[...new Set(wrong)].slice(0, 3)],
+      x: `Each CH₂ unit has mass 12 + 2 = 14. Number of carbons n = ${mrVal} ÷ 14 = ${n}, giving <b>${right}</b>.` };
+  }
+  const n = r.pick([2, 3, 4, 5, 6, 7, 8, 9, 10]), right = f(n, 2 * n);
+  const wrong = [f(n, 2 * n + 2), f(n, 2 * n - 2), f(n, n + 2), f(n + 1, 2 * n)].filter(w => w !== right);
+  return { q: `Which molecular formula represents an alkene with one C=C double bond and ${n} carbon atoms?`,
+    o: [right, ...[...new Set(wrong)].slice(0, 3)],
+    x: `Alkenes have general formula CₙH₂ₙ, so ${n} carbon atoms pair with 2 × ${n} = ${2 * n} hydrogen atoms → <b>${right}</b>.` };
+}, true);
+
+G('P1.6-g2', r => {
+  if (r.int(0, 1)) {
+    const aMag = r.pick([0.5, 1, 1.5, 2, 2.5, 3, 4, 5]), t = r.pick([2, 4, 5, 6, 8, 10]), v = r.pick([0, 2, 4, 5, 6]), u = v + aMag * t;
+    const ans = `−${R.n(aMag)} m/s²`;
+    return { q: `A vehicle slows down uniformly from ${R.n(u)} m/s to ${v} m/s in ${t} s. What is its acceleration?`,
+      o: [ans, `+${R.n(aMag)} m/s²`, `−${R.n(aMag)} m/s`, `+${R.n(aMag)} m/s`],
+      x: `a = (v − u) ÷ t = (${v} − ${R.n(u)}) ÷ ${t} = <b>${ans}</b> (negative because velocity decreases; unit is m/s²).` };
+  }
+  const u = r.pick([4, 5, 6, 8, 10, 12]), a = r.pick([1.5, 2, 2.5, 3, 4]), t = r.pick([2, 4, 5, 6, 8]), v = u + a * t;
+  return { q: `A train travels at ${u} m/s and accelerates uniformly at ${a} m/s² for ${t} s. What is its final velocity?`,
+    o: R.opts(v, [a * t, u + a / t, u * a * t, v + u], 'm/s'),
+    x: `v = u + (a × t) = ${u} + (${a} × ${t}) = ${u} + ${R.n(a * t)} = <b>${R.n(v)} m/s</b> (remember to add initial velocity u).` };
+}, true);
+eqGen('P1.17-g2', r => {
+  const m = r.pick([20, 40, 80, 400, 800, 1200, 1600]), a = r.pick([1.5, 2, 2.5, 3, 4]), fNet = m * a;
+  const fDrag = Math.round(fNet * r.pick([0.25, 0.5])), fDrive = fNet + fDrag, art = m === 80 || m === 800 ? 'An' : 'A';
+  if (r.int(0, 1)) return { q: `${art} ${R.n(m)} kg vehicle has a forward driving force of ${R.n(fDrive)} N and an opposing drag force of ${R.n(fDrag)} N. What is its acceleration?`,
+    ans: a, wrong: [fDrive / m, (fDrive + fDrag) / m, fDrag / m, a * 2], unit: 'm/s²',
+    x: `Resultant force = ${R.n(fDrive)} − ${R.n(fDrag)} = ${R.n(fNet)} N. Then a = F ÷ m = ${R.n(fNet)} ÷ ${R.n(m)} = <b>${R.n(a)} m/s²</b>.` };
+  return { q: `${art} ${R.n(m)} kg vehicle accelerates at ${R.n(a)} m/s² against an opposing drag force of ${R.n(fDrag)} N. What forward driving force is needed?`,
+    ans: fDrive, wrong: [fNet, fNet - fDrag > 0 ? fNet - fDrag : fDrive * 2, fDrive + fDrag, fNet * 2], unit: 'N',
+    x: `Resultant force needed = m × a = ${R.n(m)} × ${R.n(a)} = ${R.n(fNet)} N. Driving force = ${R.n(fNet)} + ${R.n(fDrag)} = <b>${R.n(fDrive)} N</b>.` };
+}, true);
+eqGen('P2.5-g2', r => {
+  const V = r.pick([6, 12, 24, 230]), I = r.pick([0.5, 1.5, 2, 2.5, 3, 4, 5]), mins = r.pick([2, 3, 4, 5, 10]), t = mins * 60, E = I * V * t;
+  if (r.int(0, 1)) return { q: `A ${V} V appliance draws ${I} A for ${mins} minutes. How much electrical energy is transferred?`,
+    ans: E, wrong: [I * V * mins, I * V, E / 10, I * t], unit: 'J',
+    x: `Convert time to seconds: t = ${mins} × 60 = ${t} s. E = I × V × t = ${I} × ${V} × ${t} = <b>${R.n(E)} J</b>.` };
+  return { q: `A ${V} V heater transfers ${R.n(E)} J of energy in ${mins} minutes. What current does it draw?`,
+    ans: I, wrong: [E / (V * mins), E / V, I * 2, I / 2], unit: 'A',
+    x: `Convert time to seconds: t = ${mins} × 60 = ${t} s. I = E ÷ (V × t) = ${R.n(E)} ÷ (${V} × ${t}) = <b>${I} A</b>.` };
+}, true);
+eqGen('P2.15-g2', r => {
+  const iMa = r.pick([100, 200, 250, 400, 500, 600, 800]), I = iMa / 1000, mins = r.pick([2, 3, 4, 5, 10, 15]), t = mins * 60, Q = +(I * t).toFixed(2);
+  if (r.int(0, 1)) return { q: `A current of ${iMa} mA flows through a circuit for ${mins} minutes. How much charge flows?`,
+    ans: Q, wrong: [iMa * t, I * mins, iMa * mins, Q * 10], unit: 'C',
+    x: `Convert units: I = ${iMa} mA = ${I} A and t = ${mins} × 60 = ${t} s. Q = I × t = ${I} × ${t} = <b>${R.n(Q)} C</b>.` };
+  return { q: `A charge of ${R.n(Q)} C passes through a sensor in ${mins} minutes. What is the current in milliamps (mA)?`,
+    ans: iMa, wrong: [I, Q / mins, iMa * 60, iMa / 10], unit: 'mA',
+    x: `t = ${mins} × 60 = ${t} s. I = Q ÷ t = ${R.n(Q)} ÷ ${t} = ${I} A = <b>${iMa} mA</b>.` };
+}, true);
+G('P5.17-g2', r => {
+  const pts = [['liquid nitrogen boiling', -196], ['dry ice subliming', -78], ['Mars at night', -73], ['a domestic freezer', -18], ['Antarctica in winter', -60], ['absolute zero', -273], ['liquid oxygen boiling', -183], ['outer space background', -270], ['melting ice', 0], ['liquid helium boiling', -269]];
+  const [ctx, c] = r.pick(pts), k = c + 273;
+  const cs = v => (v < 0 ? '−' + Math.abs(v) : String(v)) + ' °C', ks = v => v + ' K';
+  const uniq = (first, cands) => { const o = [first]; for (const s of cands) if (!o.includes(s) && o.length < 4) o.push(s); return o; };
+  if (r.int(0, 1)) return { q: `The temperature of ${ctx} is ${cs(c)}. What is this temperature on the Kelvin scale?`,
+    o: uniq(ks(k), [ks(Math.abs(c - 273)), ks(Math.abs(c)), ks(k + 100), ks(k + 273), ks(k + 50)]),
+    x: `K = °C + 273 = ${c < 0 ? '−' + Math.abs(c) : c} + 273 = <b>${k} K</b> (0 K = −273 °C is the lowest possible temperature).` };
+  return { q: `The temperature of ${ctx} is ${k} K. What is this temperature in °C?`,
+    o: uniq(cs(c), [cs(k + 273), cs(k), cs(-c), cs(c - 100), cs(c + 100)]),
+    x: `°C = K − 273 = ${k} − 273 = <b>${cs(c)}</b>.` };
+}, true);
+eqGen('P8.6-g2', r => {
+  const [name, rKm, tLab, tS] = r.pick([
+    ['A low-Earth satellite', 6800, '95 minutes', 95 * 60],
+    ['A weather satellite', 7200, '100 minutes', 100 * 60],
+    ['A polar-orbiting satellite', 7000, '98 minutes', 98 * 60],
+    ['A navigation satellite', 26600, '12 hours', 12 * 3600],
+    ['A geostationary satellite', 42200, '24 hours', 24 * 3600],
+    ['A Mars orbiter', 4000, '120 minutes', 120 * 60]
+  ]);
+  const rM = rKm * 1000, v = 2 * Math.PI * rM / tS;
+  if (r.int(0, 1)) return { q: `${name} has an orbital radius of ${R.n(rKm)} km and an orbital period of ${tLab}. What is its orbital speed in m/s?`,
+    ans: v, wrong: [2 * Math.PI * rKm / tS, rM / tS, Math.PI * rM / tS, 2 * Math.PI * rM / (tS / 60)], unit: 'm/s',
+    x: `Convert units: r = ${R.n(rM)} m and T = ${R.n(tS)} s. v = 2πr ÷ T = 2 × π × ${R.n(rM)} ÷ ${R.n(tS)} = <b>${R.n(v)} m/s</b>.` };
+  const vR = Math.round(v), T = 2 * Math.PI * rM / vR;
+  return { q: `${name} orbits at a radius of ${R.n(rKm)} km with an orbital speed of ${R.n(vR)} m/s. What is its orbital time period in seconds?`,
+    ans: T, wrong: [rM / vR, Math.PI * rM / vR, 2 * Math.PI * rKm / vR, T * 2], unit: 's',
+    x: `Convert r = ${R.n(rM)} m. T = 2πr ÷ v = 2 × π × ${R.n(rM)} ÷ ${R.n(vR)} = <b>${R.n(T)} s</b>.` };
+}, true);
+
 const CALC_IDS = new Set(['P3.5-01', 'P3.5-02', 'P3.5-03', 'P3.6-01', 'P3.6-02', 'P3.6-03', 'P3.6-04', 'P3.7-01', 'P3.7-02', 'P3.7-03', 'P3.7-04',
   'P7.11-03', 'P7.13-01', 'P7.13-02', 'P7.13-03', 'P3.18-01', 'P3.19-02', 'P3.22-01', 'P3.22-02',
   'C1.12-01', 'C1.17-01', 'C1.17-03', 'C1.26-01', 'C1.26-02', 'C1.26-03', 'C1.26-04', 'C1.28-01', 'C1.28-02', 'C1.28-04',
@@ -505,5 +729,7 @@ const CALC_IDS = new Set(['P3.5-01', 'P3.5-02', 'P3.5-03', 'P3.6-01', 'P3.6-02',
   'B2.16-g1', 'B2.17-g1', 'B2.23-g1', 'B2.50-g1', 'B2.66-g1', 'B3.25-g1', 'B4.2-g1', 'B4.9-g1',
   'C1.31-g1', 'C1.33-g2', 'C1.36-g1', 'C2.10-g1', 'C3.3-g2', 'C4.19-g1', 'C4.24-g1',
   'P1.19-g1', 'P1.23-g1', 'P2.4-g2', 'P3.7-g2', 'P4.3-g1', 'P4.15-g1', 'P7.8-g1', 'P7.13-g2',
-  'B2.17-07', 'C1.29-05', 'C1.30-05', 'C2.9-06', 'C3.3-04', 'C3.4-05', 'P1.4-03', 'P1.4-05', 'P1.5-05', 'P1.8-05', 'P1.9-05', 'P1.10-05', 'P1.23-04', 'P2.5-04', 'P2.14-07', 'P2.15-04', 'P2.20-06', 'P2.21-05', 'P3.3-07', 'P4.12-06', 'P4.13-04', 'P4.13-05', 'P4.14-04', 'P4.16-05', 'P5.21-04']);
+  'B2.17-07', 'C1.29-05', 'C1.30-05', 'C2.9-06', 'C3.3-04', 'C3.4-05', 'P1.4-03', 'P1.4-05', 'P1.5-05', 'P1.8-05', 'P1.9-05', 'P1.10-05', 'P1.23-04', 'P2.5-04', 'P2.14-07', 'P2.15-04', 'P2.20-06', 'P2.21-05', 'P3.3-07', 'P4.12-06', 'P4.13-04', 'P4.13-05', 'P4.14-04', 'P4.16-05', 'P5.21-04',
+  'B2.16-g2', 'B2.24-g1', 'B3.25-g2', 'B4.9-g2', 'C1.17-g2', 'C1.26-g2', 'C1.28-g2', 'C4.17-g2', 'C4.24-g2', 'P1.6-g2', 'P1.17-g2', 'P2.5-g2', 'P2.15-g2', 'P5.17-g2', 'P8.6-g2',
+  'C1.17-06', 'C1.26-05', 'C1.26-06', 'C1.28-05', 'C1.28-06', 'P1.6-05', 'P1.6-06', 'P1.17-05', 'P2.5-05', 'P2.5-06', 'P2.15-05']);
 QUESTIONS.forEach(q => { if (CALC_IDS.has(q.id)) q.calc = true; });

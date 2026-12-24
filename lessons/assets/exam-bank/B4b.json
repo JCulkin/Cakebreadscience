@@ -1,0 +1,433 @@
+{
+  "topic": "B4b",
+  "subject": "biology",
+  "title": "Feeding relationships",
+  "spec": "B4.6–B4.9",
+  "questions": [
+    {
+      "id": "B4b-01",
+      "title": "Marine food web and trophic levels",
+      "spec": ["B4.6", "B4.7", "B4.8"],
+      "level": "foundation",
+      "stimulus": "The diagram shows a food web from a temperate coastal sea ecosystem.",
+      "diagram": { "source": "dg", "maker": "foodweb", "hard": true, "seed": 5 },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Complete",
+          "spec": ["B4.6"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "table-fill",
+          "marks": 4,
+          "text": "Using the food web, complete the table by giving <b>one</b> example of an organism at each trophic level.",
+          "table": {
+            "headers": ["Trophic level", "Example from the food web"],
+            "rows": [
+              ["Producer", "(i) ………"],
+              ["Primary consumer", "(ii) ………"],
+              ["Secondary consumer", "(iii) ………"],
+              ["Tertiary consumer", "(iv) ………"]
+            ]
+          },
+          "markScheme": {
+            "rule": "1 mark each (max 4)",
+            "points": [
+              { "code": "MP1", "text": "(i) <b>Phytoplankton</b> OR <b>seaweed</b>" },
+              { "code": "MP2", "text": "(ii) <b>Krill</b> OR <b>zooplankton</b> OR <b>sea urchin</b> OR <b>limpet</b>" },
+              { "code": "MP3", "text": "(iii) <b>Herring</b> OR <b>crab</b>" },
+              { "code": "MP4", "text": "(iv) <b>Puffin</b> OR <b>cod</b>" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "State",
+          "spec": ["B4.8"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "State what the <b>arrows</b> in the food web represent, and name the original source of energy for the entire food web.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "The <b>direction of energy (and biomass / substance) transfer</b> from the organism eaten to the organism that eats it" },
+              { "code": "MP2", "text": "<b>Sunlight / the Sun</b> (light energy absorbed by producers in photosynthesis)" }
+            ],
+            "reject": ["just 'what eats what' without mentioning energy or biomass transfer"]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 6
+    },
+    {
+      "id": "B4b-02",
+      "title": "Food web interdependence and the role of decomposers",
+      "spec": ["B4.6", "B4.7"],
+      "level": "core",
+      "stimulus": "In a Pacific kelp forest, giant kelp is grazed by both sea urchins and abalone. Sea otters eat sea urchins and abalone, while killer whales occasionally prey on sea otters. Bacteria and fungi live on the rocky seabed.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Predict",
+          "spec": ["B4.7"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "chain",
+          "marks": 3,
+          "text": "Predict and explain the effect on both the <b>sea urchin</b> population and the <b>giant kelp</b> population if an outbreak of disease sharply reduces the sea otter population.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "<b>Sea urchin population increases</b> because fewer are eaten by sea otters (reduced predation)", "link": "causing…" },
+              { "code": "MP2", "text": "Increased grazing pressure from the larger sea urchin population", "link": "so…" },
+              { "code": "MP3", "text": "<b>Giant kelp population decreases</b>" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["B4.6"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain the ecological role of <b>decomposers</b> (bacteria and fungi) on the seabed.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Break down / digest <b>dead organic matter and waste</b> (faeces) by secreting extracellular enzymes" },
+              { "code": "MP2", "text": "Release / recycle <b>mineral ions</b> (and CO₂ via respiration) back into the environment for producers (kelp) to reuse" }
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Explain",
+          "spec": ["B4.7"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 1,
+          "text": "Explain why a food web is a better model of feeding relationships in a kelp forest than a single food chain.",
+          "markScheme": {
+            "rule": "1 mark",
+            "points": [
+              { "code": "MP1", "text": "Most organisms eat <b>more than one type of food</b> / are eaten by more than one predator, showing interdependence across linked chains" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 6
+    },
+    {
+      "id": "B4b-03",
+      "title": "Pyramids of numbers versus pyramids of biomass",
+      "spec": ["B4.7"],
+      "level": "core",
+      "stimulus": "Ecologists surveyed all organisms supported by a single mature oak tree in a woodland plot and recorded both population counts and total dry biomass at each trophic level.",
+      "table": {
+        "headers": ["Trophic level", "Organism", "Number of organisms", "Total dry biomass (kg)"],
+        "rows": [
+          ["Producer", "Oak tree", "1", "4500"],
+          ["Primary consumer", "Winter moth caterpillars", "12 000", "18.0"],
+          ["Secondary consumer", "Blue tits", "24", "0.25"],
+          ["Tertiary consumer", "Sparrowhawk", "1", "0.03"]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": ["B4.7"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Describe the shape of the <b>pyramid of numbers</b> for this food chain and explain why it does not have a classic broad-base pyramid shape.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "It has a <b>very narrow base</b> (1 oak tree) supporting a <b>very wide second bar</b> (12 000 caterpillars), then narrows upward" },
+              { "code": "MP2", "text": "Pyramids of numbers ignore the <b>size / mass of individual organisms</b> — one huge oak tree can support thousands of tiny caterpillars" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["B4.7"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Explain why the <b>pyramid of biomass</b> for this food chain has a regular pyramid shape, and explain why scientists measure <b>dry mass</b> rather than fresh (wet) mass.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Biomass accounts for the <b>total mass of living organic material</b> at each level, which decreases at every trophic level due to energy losses (4500 → 18.0 → 0.25 → 0.03 kg)" },
+              { "code": "MP2", "text": "<b>Water content varies</b> greatly between organisms and over time (e.g. after rain or drinking)" },
+              { "code": "MP3", "text": "Dry mass measures only <b>organic tissue / chemical energy store</b> so comparisons are accurate and valid" }
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "State",
+          "spec": ["B4.7"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "standard",
+          "marks": 1,
+          "text": "State <b>one</b> ethical or practical disadvantage of measuring dry biomass in a field study.",
+          "markScheme": {
+            "rule": "1 mark",
+            "points": [
+              { "code": "MP1", "text": "Organisms must be <b>killed and dried in an oven</b> (destructive / unethical for wild animals like blue tits and sparrowhawks)" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 6
+    },
+    {
+      "id": "B4b-04",
+      "title": "Pyramid of biomass calculations and energy losses",
+      "spec": ["B4.7", "B4.8", "B4.9"],
+      "level": "core",
+      "stimulus": "The diagram shows a pyramid of biomass (not to scale) for a four-level woodland food chain.",
+      "diagram": { "source": "dg", "maker": "pyramid", "hard": false, "seed": 3 },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": ["B4.8", "B4.9"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 3,
+          "text": "Use the values on the pyramid to calculate the percentage of biomass transferred: (i) from <b>oak tree leaves to caterpillars</b>, and (ii) from <b>caterpillars to blue tits</b>.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "3 marks (M1, A1, A2)",
+            "points": [
+              { "code": "M1", "text": "Formula used: (biomass at higher level ÷ biomass at lower level) × 100" },
+              { "code": "A1", "text": "(i) (200 ÷ 1000) × 100 = <b>20%</b>" },
+              { "code": "A2", "text": "(ii) (20 ÷ 200) × 100 = <b>10%</b>" }
+            ],
+            "reject": ["dividing lower by higher (e.g. 500%)"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["B4.9"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Only about <b>10%</b> of the energy in caterpillars becomes new biomass in blue tits. Explain <b>three</b> ways in which the remaining 90% of energy is lost.",
+          "markScheme": {
+            "rule": "Any 3 from 4",
+            "points": [
+              { "code": "MP1", "text": "<b>Respiration:</b> glucose is respired for movement and maintaining body temperature, dissipating <b>heat energy</b> to the surroundings" },
+              { "code": "MP2", "text": "<b>Egestion (faeces):</b> indigestible parts of caterpillars pass out as faeces without being absorbed" },
+              { "code": "MP3", "text": "<b>Excretion (urine):</b> metabolic waste products (e.g. urea/uric acid) remove chemical energy" },
+              { "code": "MP4", "text": "<b>Uneaten organisms / parts:</b> not all caterpillars are caught and eaten by blue tits (some die and decompose)" }
+            ],
+            "reject": ["energy is destroyed / used up completely (must state transferred as heat or lost in waste)"]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 6
+    },
+    {
+      "id": "B4b-05",
+      "title": "Energy transfer along food chains and human food supply",
+      "spec": ["B4.8", "B4.9"],
+      "level": "higher",
+      "stimulus": "The table shows the energy stored as new biomass per square metre per year along a pasture food chain.",
+      "table": {
+        "headers": ["Trophic level", "Organism", "Energy stored in biomass (kJ/m²/year)"],
+        "rows": [
+          ["Producer", "Pasture grass", "80 000"],
+          ["Primary consumer", "Beef cattle", "6400"],
+          ["Secondary consumer", "Humans (eating beef)", "512"]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Show that",
+          "spec": ["B4.9"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "show-that",
+          "marks": 2,
+          "text": "Show that the percentage of energy transferred from pasture grass to beef cattle is <b>8.0%</b>.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "2 marks (M1, A1)",
+            "points": [
+              { "code": "M1", "text": "<span class=\"eb-frac\"><span>6400</span><span>80 000</span></span> × 100" },
+              { "code": "A1", "text": "= 0.08 × 100 = <b>8.0%</b>" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["B4.9"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "chain",
+          "marks": 2,
+          "text": "Explain why natural food chains rarely contain more than <b>four or five</b> trophic levels.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Because roughly <b>90% of energy is lost</b> at every trophic transfer", "link": "so…" },
+              { "code": "MP2", "text": "After 4–5 levels there is <b>too little energy remaining</b> to support a viable population of another predator level" }
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Explain",
+          "spec": ["B4.8", "B4.9"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "chain",
+          "marks": 3,
+          "text": "Use the data in the table to explain why a fixed area of farmland can feed far more people if used to grow edible crops (such as wheat or beans) directly for humans rather than to raise beef cattle.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Eating crops directly makes humans <b>primary consumers</b> (a shorter food chain with one fewer trophic transfer)", "link": "avoiding…" },
+              { "code": "MP2", "text": "Avoids the ~92% energy loss through cattle respiration, movement, heat and faeces (80 000 → 6400 kJ/m²/year)", "link": "so…" },
+              { "code": "MP3", "text": "Far more chemical energy from the original plant biomass is available to feed humans (over 10× more than the 512 kJ/m²/year from beef)" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 7
+    },
+    {
+      "id": "B4b-06",
+      "title": "Pyramids of energy transfer and comparing animal efficiencies",
+      "spec": ["B4.7", "B4.8", "B4.9"],
+      "level": "stretch",
+      "stimulus": "Researchers measured the percentage of ingested plant energy converted into new animal biomass by two herbivores feeding on the same grassland: cattle (warm-blooded mammals) converted <b>7%</b>, whereas locusts (cold-blooded insects) converted <b>19%</b>.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": ["B4.7", "B4.8"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "In some open-ocean ecosystems, the total biomass of zooplankton at a single instant can be larger than that of the fast-reproducing phytoplankton they eat. Explain why a <b>pyramid of energy transfer</b> (measured per year) is still strictly pyramid-shaped.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "A pyramid of energy transfer measures the <b>total energy flowing through each trophic level over a full year</b> (not a single snapshot)" },
+              { "code": "MP2", "text": "Energy is always lost at every transfer (respiration/heat/waste), so total energy transferred to consumers must always be less than energy captured by producers" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["B4.9"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Explain why <b>locusts</b> convert a much higher percentage (19%) of their food energy into new biomass than <b>cattle</b> (7%).",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Cattle are warm-blooded mammals that maintain a high, constant internal body temperature (~38 °C)" },
+              { "code": "MP2", "text": "Cattle therefore use a much larger proportion of their absorbed food in <b>respiration</b>, releasing <b>thermal (heat) energy</b> to the surroundings" },
+              { "code": "MP3", "text": "Locusts do not regulate body temperature internally, so less energy is lost as heat from respiration and more is available for growth / biomass" }
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Explain",
+          "spec": ["B4.8", "B4.9"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain why matter (such as carbon atoms) is <b>recycled</b> within an ecosystem, whereas energy is said to <b>flow in one direction</b>.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Decomposers return carbon / mineral atoms from dead organisms back to air and soil for producers to reuse" },
+              { "code": "MP2", "text": "Energy lost as <b>heat from respiration</b> dissipates into the surroundings and cannot be reused by plants for photosynthesis (continuous sunlight input is required)" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 7
+    }
+  ]
+}

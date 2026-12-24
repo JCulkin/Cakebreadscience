@@ -1,6 +1,8 @@
 {
   "topic": "B2e1",
+  "subject": "biology",
   "title": "Nutrition in plants",
+  "spec": "B2.18–B2.23",
   "questions": [
     {
       "id": "B2e1-01",
@@ -26,6 +28,7 @@
             "B2.19"
           ],
           "sa": true,
+          "da": false,
           "course": "SA+DA",
           "ao": "AO1",
           "kind": "standard",
@@ -62,6 +65,7 @@
             "B2.20"
           ],
           "sa": true,
+          "da": false,
           "course": "SA+DA",
           "ao": "AO2",
           "kind": "chain",
@@ -103,6 +107,7 @@
             "B2.20"
           ],
           "sa": true,
+          "da": false,
           "course": "SA+DA",
           "ao": "AO2",
           "kind": "standard",
@@ -127,6 +132,7 @@
         }
       ],
       "sa": true,
+      "da": false,
       "course": "SA+DA",
       "marks": 7
     },
@@ -153,6 +159,7 @@
             "B2.21"
           ],
           "sa": true,
+          "da": false,
           "course": "SA+DA",
           "ao": "AO2",
           "kind": "standard",
@@ -193,6 +200,7 @@
             "B2.22"
           ],
           "sa": false,
+          "da": true,
           "course": "DA",
           "ao": "AO2",
           "kind": "chain",
@@ -230,6 +238,7 @@
         }
       ],
       "sa": true,
+      "da": false,
       "course": "MIXED",
       "marks": 7
     },
@@ -255,6 +264,7 @@
             "B2.23"
           ],
           "sa": true,
+          "da": false,
           "course": "SA+DA",
           "ao": "AO1",
           "kind": "standard",
@@ -285,6 +295,7 @@
             "B2.23"
           ],
           "sa": true,
+          "da": false,
           "course": "SA+DA",
           "ao": "AO2",
           "kind": "table-fill",
@@ -343,6 +354,7 @@
             "B2.23"
           ],
           "sa": true,
+          "da": false,
           "course": "SA+DA",
           "ao": "AO3",
           "kind": "evaluate",
@@ -367,6 +379,7 @@
         }
       ],
       "sa": true,
+      "da": false,
       "course": "SA+DA",
       "marks": 6
     },
@@ -388,6 +401,7 @@
             "B2.23"
           ],
           "sa": true,
+          "da": false,
           "course": "SA+DA",
           "ao": "AO3",
           "kind": "corms",
@@ -437,6 +451,7 @@
             "B2.23"
           ],
           "sa": true,
+          "da": false,
           "course": "SA+DA",
           "ao": "AO3",
           "kind": "evaluate",
@@ -461,8 +476,262 @@
         }
       ],
       "sa": true,
+      "da": false,
       "course": "SA+DA",
       "marks": 7
+    },
+    {
+      "id": "B2e1-05",
+      "title": "Mineral ion deficiency investigation: magnesium and nitrate ions",
+      "spec": [
+        "B2.22"
+      ],
+      "level": "core",
+      "stimulus": "A student grows three groups of identical barley seedlings for 4 weeks in aerated hydroponic jars wrapped in black foil. Each jar contains a different mineral solution.",
+      "table": {
+        "headers": [
+          "Mineral solution",
+          "Mean shoot height (cm)",
+          "Leaf appearance",
+          "Mean dry mass (g)"
+        ],
+        "rows": [
+          [
+            "Complete (all minerals)",
+            "26.4",
+            "Dark green, broad",
+            "1.85"
+          ],
+          [
+            "Lacking magnesium ions (Mg²⁺)",
+            "18.1",
+            "Pale yellow",
+            "0.92"
+          ],
+          [
+            "Lacking nitrate ions (NO₃⁻)",
+            "11.2",
+            "Small, pale green",
+            "0.48"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": [
+            "B2.22"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "chain",
+          "marks": 2,
+          "text": "Explain why seedlings lacking <b>magnesium ions (Mg²⁺)</b> developed yellow leaves and had a much lower dry mass than the complete-solution seedlings.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Magnesium ions are required to make <b>chlorophyll</b>, so leaves lack green pigment and turn yellow",
+                "link": "so…"
+              },
+              {
+                "code": "MP2",
+                "text": "Less light energy is absorbed for <b>photosynthesis</b>, producing less glucose / biomass"
+              }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": [
+            "B2.22"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "chain",
+          "marks": 2,
+          "text": "Explain why seedlings lacking <b>nitrate ions (NO₃⁻)</b> showed the most severe reduction in shoot height and dry mass.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Nitrate ions are needed to make <b>amino acids</b>",
+                "link": "which…"
+              },
+              {
+                "code": "MP2",
+                "text": "Are used to build <b>proteins</b> (and enzymes) required for new cells and plant growth"
+              }
+            ],
+            "reject": [
+              "nitrates are needed to make chlorophyll"
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Explain",
+          "spec": [
+            "B2.22"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain why the student wrapped all three glass jars in <b>black foil</b> and kept all seedlings at the same light intensity and temperature.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Black foil blocks light from the solution to prevent <b>algae growing</b> and absorbing / competing for mineral ions"
+              },
+              {
+                "code": "MP2",
+                "text": "Keeping light intensity and temperature constant ensures a <b>fair test</b> so only mineral availability affects growth"
+              }
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 6
+    },
+    {
+      "id": "B2e1-06",
+      "title": "Pondweed oxygen rate data, limiting factors and CO₂ requirement",
+      "spec": [
+        "B2.18",
+        "B2.20",
+        "B2.23"
+      ],
+      "level": "higher",
+      "stimulus": "A student places a shoot of <i>Elodea</i> pondweed in dilute sodium hydrogencarbonate solution at 20 °C and counts oxygen bubbles released per minute as a lamp is moved to different distances.",
+      "table": {
+        "headers": [
+          "Distance of lamp (cm)",
+          "5",
+          "10",
+          "15",
+          "20",
+          "30",
+          "40"
+        ],
+        "rows": [
+          [
+            "Mean rate (bubbles / min)",
+            "48",
+            "48",
+            "34",
+            "22",
+            "12",
+            "6"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": [
+            "B2.20",
+            "B2.23"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 2,
+          "text": "Calculate the <b>percentage decrease</b> in bubble rate when the lamp is moved from <b>10 cm to 30 cm</b>, and explain why moving the lamp closer from 10 cm to 5 cm did not increase the rate further.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "M1",
+                "text": "Percentage decrease = ((48 − 12) ÷ 48) × 100 = <b>75%</b>"
+              },
+              {
+                "code": "M2",
+                "text": "Between 10 cm and 5 cm, light intensity is no longer limiting; another factor (<b>temperature or CO₂ concentration</b>) is now limiting the rate"
+              }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Describe",
+          "spec": [
+            "B2.23"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Describe how you could adapt the starch leaf test using <b>soda lime</b> (which absorbs carbon dioxide) to demonstrate that <b>carbon dioxide is required</b> for photosynthesis.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Destarch a potted plant in the dark, then seal one leaf inside a transparent flask/bag containing <b>soda lime</b> (no CO₂) and a control leaf inside an identical flask with <b>water / normal air</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Leave both leaves in <b>bright light</b> for several hours, then decolourise both in hot ethanol and add <b>iodine solution</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "The control leaf turns <b>blue-black</b> (starch made), whereas the soda-lime leaf stays <b>orange-brown</b> (no starch without CO₂)"
+              }
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "State",
+          "spec": [
+            "B2.18"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 1,
+          "text": "State the energy conversion carried out by chloroplasts during photosynthesis.",
+          "markScheme": {
+            "rule": "1 mark",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>Light energy</b> is converted into <b>chemical energy</b> (stored in glucose)"
+              }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 6
     }
   ]
 }
