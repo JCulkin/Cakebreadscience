@@ -239,14 +239,14 @@ table.st th{background:var(--soft)}
 <script src="questing-engine.js?v=20261217b"></script>
 <script src="adventurer-items.js?v=20261219"></script>
 <script src="adventurer-pixel.js?v=20261219"></script>
-<script src="bland.js?v=20261219"></script>
+<script src="bland.js?v=20261224"></script>
 <script src="exp-sprites.js?v=20261219"></script>
 <script src="exp-world.js?v=20261219"></script>
-<script src="exp-systems.js?v=20261219"></script>
+<script src="exp-systems.js?v=20261224"></script>
 <script src="exp-dungeons.js?v=20261219"></script>
-<script src="exp-endgame.js?v=20261219"></script>
+<script src="exp-endgame.js?v=20261224"></script>
 <script src="adventurer-shell.js?v=20261219"></script>
-<script src="live-extras.js?v=20261219"></script>
+<script src="live-extras.js?v=20261224"></script>
 <script>
 ADV.nav('map');
 const S = ADV.S, icon = ADV.icon, ui = ADV.ui;
@@ -753,8 +753,15 @@ if ($('adminBtn')) $('adminBtn').onclick = () => { sel = null; renderMap(); rend
 /* ===================== spells (mana from flashcards and missions) ===================== */
 function brewRows() {
   const have = Object.entries(BL.BREWS).filter(([id]) => S.brews[id] > 0);
-  return `<h3 style="margin:14px 0 4px">${ui('flask', 18)} Brews</h3>` + (have.length ? have.map(([id, b]) => { const on = b.when === 'night' && S[id];
-    return `<div style="display:flex;gap:10px;align-items:center;border-top:1px solid #ddd;padding:8px 0">${ui(b.px, 28)}<div style="flex:1"><b>${b.name}</b> × ${S.brews[id]}<br><span class="small">${b.what}${on ? ' <i>Already drunk for tonight.</i>' : ''}</span></div><button class="btn green" data-brew="${id}" ${on ? 'disabled' : ''}>Drink</button></div>`; }).join('')
+  const stNow = ADV.stats(), normMv = Math.max(0, (S.moves || 0) - (S.bonus || 0));
+  return `<h3 style="margin:14px 0 4px">${ui('flask', 18)} Brews</h3>` + (have.length ? have.map(([id, b]) => {
+    const whyNo = b.when === 'night' && S[id] ? 'Already drunk for tonight.'
+      : id === 'slushie' && S.health >= stNow.hp ? 'Already at full Health.'
+      : id === 'elixir' && S.health >= stNow.hp && (S.mana || 0) >= stNow.mana ? 'Already at full Health and Mana.'
+      : id === 'rocket' && normMv >= 10 ? 'Already at maximum normal moves (10).'
+      : '';
+    return `<div style="display:flex;gap:10px;align-items:center;border-top:1px solid #ddd;padding:8px 0">${ui(b.px, 28)}<div style="flex:1"><b>${b.name}</b> × ${S.brews[id]}<br><span class="small">${b.what}${whyNo ? ` <i>${whyNo}</i>` : ''}</span></div><button class="btn green" data-brew="${id}" ${whyNo ? 'disabled' : ''}>Drink</button></div>`;
+  }).join('')
     : '<p class="small">None yet. Buy them at the Tuck Shop with coins from missions, flashcards and the map, or find them in dungeons.</p>');
 }
 const patchHeal = () => 5 + Math.floor(ADV.stats().mag / 5) + (FX().heal || 0);
@@ -810,8 +817,8 @@ async function wrestle() {
     let got = [];
     if (win) {
       const coins = coinsX(Math.min(60, 15 + lvl * 2)); S.coins = S.coins + coins; got.push(`${ui('coin', 15)} ${coins} coins`);
-      const bk = Object.keys(BL.BREWS), nb = Math.random() < .35 ? 2 : 1;
-      for (let n = 0; n < nb; n++) { const b = bk[Math.floor(Math.random() * bk.length)]; S.brews[b] = (S.brews[b] || 0) + 1; got.push(`${ui(BL.BREWS[b].px, 15)} ${BL.BREWS[b].name}`); }
+      const nb = Math.random() < .35 ? 2 : 1;
+      for (let n = 0; n < nb; n++) { const b = BL.pickBrew ? BL.pickBrew(0.08) : 'slushie'; S.brews[b] = (S.brews[b] || 0) + 1; got.push(`${ui(BL.BREWS[b].px, 15)} ${BL.BREWS[b].name}`); }
       if (Math.random() < .12) { const items = ADV_ITEMS.filter(i => ['common', 'uncommon'].includes(i.r) && i.from !== 'Starter outfit' && !i.dark && !i.exp && !(QE.game.bag || []).includes(i.id));
         if (items.length) { const it = items[Math.floor(Math.random() * items.length)]; QE.game.bag = (QE.game.bag || []).concat(it.id); QE.game.lastLoot = it.id; got.push(`${ui('chest', 15)} ${esc(it.name)}`); } }
       QE.tally('wrestle_win'); LOG('•', `Beat ${R.name} at arm wrestling: ${got.map(g => g.replace(/<[^>]+>/g, '').trim()).join(', ')}`);
@@ -963,15 +970,20 @@ function showSpells() {
   m.classList.add('on');
   $('spellBody').querySelectorAll('[data-brew]').forEach(b => b.onclick = async () => {
     if (!shared || !isActiveTab() || actionBusy) return;
-    const id = b.dataset.brew, br = BL.BREWS[id]; if (!(S.brews[id] > 0) || (br.when === 'night' && S[id])) return;
+    const id = b.dataset.brew, br = BL.BREWS[id];
+    const stNow = ADV.stats(), normNow = Math.max(0, (S.moves || 0) - (S.bonus || 0));
+    if (!(S.brews[id] > 0) || (br.when === 'night' && S[id])) return;
+    if (id === 'slushie' && S.health >= stNow.hp) return;
+    if (id === 'elixir' && S.health >= stNow.hp && (S.mana || 0) >= stNow.mana) return;
+    if (id === 'rocket' && normNow >= 10) return;
     actionBusy = true; b.disabled = true;
     const prevBrew = S.brews[id], prevHp = S.health, prevMana = S.mana, prevMoves = S.moves, prevAura = S.aura, prevFizz = S.fizz, prevTitan = S.titan, prevFlag = S[id];
     let ok = false, msg = '';
     try {
       S.brews[id]--; let extraOpts = {};
-      if (id === 'slushie') { const b0 = S.health; S.health = ADV.stats().hp; extraOpts = { healthSet: S.health }; msg = `${ui('slushie')} Health refilled (+${S.health - b0}).`; }
-      else if (id === 'elixir') { const st = ADV.stats(); S.health = st.hp; S.mana = st.mana; extraOpts = { healthSet: S.health }; msg = `${ui('slushie')} Gold-Leaf Elixir: Health &amp; Mana refilled to 100%!`; }
-      else if (id === 'rocket') { S.moves = Math.min(10, (S.moves || 0) + 3); msg = `${ui('fizz')} Rocket-Fuel Espresso: +3 Bonus Moves right now!`; }
+      if (id === 'slushie') { const b0 = S.health; S.health = stNow.hp; extraOpts = { healthSet: S.health }; msg = `${ui('slushie')} Health refilled (+${S.health - b0}).`; }
+      else if (id === 'elixir') { S.health = stNow.hp; S.mana = stNow.mana; extraOpts = { healthSet: S.health }; msg = `${ui('slushie')} Gold-Leaf Elixir: Health &amp; Mana refilled to 100%!`; }
+      else if (id === 'rocket') { const nextNorm = Math.min(10, normNow + 3), gainedMv = nextNorm - normNow; S.moves = nextNorm + (S.bonus || 0); msg = `${ui('fizz')} Rocket-Fuel Espresso: +${gainedMv} move${gainedMv === 1 ? '' : 's'} right now!`; }
       else if (id === 'titan') { S.aura = true; S.fizz = true; S.titan = true; msg = `${ui('aura')} Titanium Boss Tonic: +10 Strength &amp; 1.5× damage tonight!`; }
       else { S[id] = true; msg = `${ui(br.px)} ${br.name}: ${br.what}`; }
       ok = await persist(extraOpts);
@@ -1838,7 +1850,7 @@ const hurtMe = h => { if (FX().armour) h = Math.max(1, Math.round(h * (1 - FX().
 const fightStr = sci => {
   const s = ADV.stats();
   const eff = sci === 'b' ? Math.max(s.str, s.hp - 7 - s.l) : sci === 'c' ? Math.max(s.str, ADV.BASE.str + s.l + s.mag) : s.str;
-  return (eff + (S.titan ? 10 : S.aura ? 5 : 0)) * (S.fizz ? 1.5 : 1);
+  return (eff + (S.titan ? 10 : S.aura ? 5 : 0)) * (S.titan || S.fizz ? 1.5 : 1);
 };
 const pause = ms => new Promise(r => setTimeout(r, ms));
 async function walk(steps) {
@@ -1956,7 +1968,7 @@ async function arrive(k, from, mvKind) {
       S.puddleDay = QE.TODAY; QE.tally('puddles');
       const roll = Math.random();
       if (roll < .15) {
-        const bk = Object.keys(BL.BREWS), bid = bk[Math.floor(Math.random() * bk.length)], br = BL.BREWS[bid];
+        const bid = BL.pickBrew ? BL.pickBrew(0) : 'slushie', br = BL.BREWS[bid];
         S.brews[bid] = (S.brews[bid] || 0) + 1;
         LOG('•', `${P.name}: found ${br.name}`);
         toast(isSpring ? `The hot spring burps up a sealed bottle: ${ui(br.px)} <b>${br.name}</b>!` : `You fish a sealed bottle out of the puddle: ${ui(br.px)} <b>${br.name}</b>!`);
@@ -2009,7 +2021,8 @@ function chestLoot(ch) {
   if (!pool.length) { const r = pick(C.rar); pool = ADV_ITEMS.filter(i => i.r === r && ok(i)); }
   if (!pool.length) pool = ADV_ITEMS.filter(i => C.rar.includes(i.r) && ok(i));   // you own everything of that rarity
   const item = pool.length ? pick(pool) : null, coins = C.coins[0] + Math.floor(Math.random() * (C.coins[1] - C.coins[0] + 1));
-  return { coins: coins + (item ? 0 : 20), item, brew: Math.random() < C.brew ? pick(Object.keys(BL.BREWS)) : null };
+  const rareBrewOdds = (ch.t === 'gold' || ch.t === 'cursed') ? 0.15 : 0;
+  return { coins: coins + (item ? 0 : 20), item, brew: Math.random() < C.brew ? (BL.pickBrew ? BL.pickBrew(rareBrewOdds) : pick(['slushie', 'calm', 'aura', 'fizz'])) : null };
 }
 async function openChest(k) {
   if (!shared) return;

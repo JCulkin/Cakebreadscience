@@ -153,23 +153,31 @@ const BL_SYS = (() => {
     try {
       const k = storageKey();
       const raw = JSON.parse(localStorage.getItem(k) || '{}');
+      const toArr = v => Array.isArray(v) ? v : (v && typeof v === 'object' ? Object.values(v) : []);
       s = Object.assign(s, raw);
       s.guilds = Object.assign({ bio: 0, chem: 0, phys: 0, rote: 0 }, raw.guilds || {});
       s.rep = Object.assign({ bio: 0, chem: 0, phys: 0, rote: 0 }, raw.rep || {});
       s.lunchbox = Object.assign({ tested: {}, day: '' }, raw.lunchbox || {});
       s.claimedToday = raw.claimedToday || {};
       s.chains = Object.assign({ mailbag: 0, weights: 0, notes14: 0 }, raw.chains || {});
-      s.bossesDefeated = Array.isArray(raw.bossesDefeated) ? raw.bossesDefeated : [];
+      s.bossesDefeated = toArr(raw.bossesDefeated);
       s.dilemmas = raw.dilemmas || {};
       s.cityGates = raw.cityGates || {};
       s.shopBuffs = raw.shopBuffs || {};
-      s.notesFound = Array.isArray(raw.notesFound) ? raw.notesFound : [];
-      s.keyItems = Array.isArray(raw.keyItems) ? raw.keyItems : [];
-      s.cityVisited = Array.isArray(raw.cityVisited) ? raw.cityVisited : [];
-      s.cornersVisited = Array.isArray(raw.cornersVisited) ? raw.cornersVisited : [];
-      if (!Array.isArray(s.familiars) || !s.familiars.length) s.familiars = ['tardigrade'];
-      if (!Array.isArray(s.charms)) s.charms = [];
-      if (!Array.isArray(s.visited) || !s.visited.length) s.visited = ['20,28'];
+      s.notesFound = toArr(raw.notesFound);
+      s.keyItems = toArr(raw.keyItems);
+      s.cityVisited = toArr(raw.cityVisited);
+      s.cornersVisited = toArr(raw.cornersVisited);
+      s.steeds = toArr(raw.steeds);
+      s.questsDone = toArr(raw.questsDone);
+      s.expBag = toArr(raw.expBag);
+      s.museumDonated = toArr(raw.museumDonated);
+      s.dungeonsCleared = toArr(raw.dungeonsCleared);
+      const rawFam = toArr(raw.familiars);
+      s.familiars = rawFam.length ? rawFam : ['tardigrade'];
+      s.charms = toArr(raw.charms);
+      const rawVis = toArr(raw.visited);
+      s.visited = rawVis.length ? rawVis : ['20,28'];
       // Rescue any invalid/legacy saved position (water, mountain, NaN, or cliff without Pogo Stick) safely onto Broken Bridge (20,28)
       if (typeof BL_EXP !== 'undefined' && BL_EXP.biomeAt && s.at) {
         const [ac, ar] = String(s.at).split(',').map(Number);
@@ -207,7 +215,16 @@ const BL_SYS = (() => {
     // Prune expired daily & weekly keys from claimedToday so RTDB/localStorage never grow unbounded over a school year!
     if (s.claimedToday && typeof s.claimedToday === 'object') {
       const today = todayStr();
-      const curWeek = (typeof BL_EXP !== 'undefined' && BL_EXP.weekKey) ? BL_EXP.weekKey(today) : '';
+      let curWeek = '';
+      if (typeof BL_EXP !== 'undefined' && BL_EXP.weeklyBounties) {
+        try { curWeek = BL_EXP.weeklyBounties(today).week || ''; } catch (e) {}
+      }
+      if (!curWeek) {
+        const dt = new Date(today + 'T12:00:00Z');
+        const jan1 = new Date(Date.UTC(dt.getUTCFullYear(), 0, 1));
+        const wk = Math.ceil((((dt - jan1) / 86400000) + jan1.getUTCDay() + 1) / 7);
+        curWeek = `${dt.getUTCFullYear()}-W${String(wk).padStart(2, '0')}`;
+      }
       for (const ck of Object.keys(s.claimedToday)) {
         const v = s.claimedToday[ck];
         const wm = curWeek && ck.match(/^(?:nb|so):(\d{4}-W\d{2}):/);
@@ -243,20 +260,21 @@ const BL_SYS = (() => {
         const local = load();
         const remoteNewer = (remote.updatedAt || 0) > (local.updatedAt || 0);
         const merged = Object.assign(defaultState(), remoteNewer ? local : remote, remoteNewer ? remote : local);
-        // Never lose monotonic progress or unlocked sets across devices!
-        merged.visited = [...new Set([...(local.visited || []), ...(remote.visited || [])])];
-        merged.steeds = [...new Set([...(local.steeds || []), ...(remote.steeds || [])])];
-        merged.familiars = [...new Set([...(local.familiars || ['tardigrade']), ...(remote.familiars || [])])];
-        merged.charms = [...new Set([...(local.charms || []), ...(remote.charms || [])])];
-        merged.questsDone = [...new Set([...(local.questsDone || []), ...(remote.questsDone || [])])];
-        merged.bossesDefeated = [...new Set([...(local.bossesDefeated || []), ...(remote.bossesDefeated || [])])];
-        merged.notesFound = [...new Set([...(local.notesFound || []), ...(remote.notesFound || [])])];
-        merged.expBag = [...new Set([...(local.expBag || []), ...(remote.expBag || [])])];
-        merged.keyItems = [...new Set([...(local.keyItems || []), ...(remote.keyItems || [])])];
-        merged.cityVisited = [...new Set([...(local.cityVisited || []), ...(remote.cityVisited || [])])];
-        merged.cornersVisited = [...new Set([...(local.cornersVisited || []), ...(remote.cornersVisited || [])])];
-        merged.museumDonated = [...new Set([...(local.museumDonated || []), ...(remote.museumDonated || [])])];
-        merged.dungeonsCleared = [...new Set([...(local.dungeonsCleared || []), ...(remote.dungeonsCleared || [])])];
+        // Never lose monotonic progress or unlocked sets across devices (safe against RTDB object-maps)!
+        const arr = v => Array.isArray(v) ? v : (v && typeof v === 'object' ? Object.values(v) : []);
+        merged.visited = [...new Set([...arr(local.visited), ...arr(remote.visited)])];
+        merged.steeds = [...new Set([...arr(local.steeds), ...arr(remote.steeds)])];
+        merged.familiars = [...new Set([...(arr(local.familiars).length ? arr(local.familiars) : ['tardigrade']), ...arr(remote.familiars)])];
+        merged.charms = [...new Set([...arr(local.charms), ...arr(remote.charms)])];
+        merged.questsDone = [...new Set([...arr(local.questsDone), ...arr(remote.questsDone)])];
+        merged.bossesDefeated = [...new Set([...arr(local.bossesDefeated), ...arr(remote.bossesDefeated)])];
+        merged.notesFound = [...new Set([...arr(local.notesFound), ...arr(remote.notesFound)])];
+        merged.expBag = [...new Set([...arr(local.expBag), ...arr(remote.expBag)])];
+        merged.keyItems = [...new Set([...arr(local.keyItems), ...arr(remote.keyItems)])];
+        merged.cityVisited = [...new Set([...arr(local.cityVisited), ...arr(remote.cityVisited)])];
+        merged.cornersVisited = [...new Set([...arr(local.cornersVisited), ...arr(remote.cornersVisited)])];
+        merged.museumDonated = [...new Set([...arr(local.museumDonated), ...arr(remote.museumDonated)])];
+        merged.dungeonsCleared = [...new Set([...arr(local.dungeonsCleared), ...arr(remote.dungeonsCleared)])];
         if (merged.activeSteed && !merged.steeds.includes(merged.activeSteed)) merged.activeSteed = merged.steeds[0] || null;
         if (merged.activeFamiliar && !merged.familiars.includes(merged.activeFamiliar)) merged.activeFamiliar = merged.familiars[0] || 'tardigrade';
         for (const k of ['bio', 'chem', 'phys', 'rote']) {

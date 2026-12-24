@@ -14,10 +14,11 @@
 .adv{display:grid;grid-template-columns:1fr;margin-top:20px;border:2px solid var(--ink);background:var(--paper);border-left:12px solid #b45309;text-decoration:none;color:inherit}
 @media(min-width:720px){.adv{grid-template-columns:210px 1fr auto}}
 .adv:hover{background:#fff8d6}
-.adv .scene{background:linear-gradient(#9fd3f0 0 58%,#b9d77f 58% 100%);display:flex;align-items:flex-end;justify-content:center;padding-top:10px;min-height:190px;position:relative;border-right:2px solid var(--ink)}
+.adv .scene{position:relative;display:flex;align-items:flex-end;justify-content:center;padding-top:10px;min-height:190px;border-right:2px solid var(--ink);background:#18181b;overflow:hidden}
+.adv .scene::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,15,22,.22) 0%,rgba(15,15,22,.06) 50%,rgba(15,15,22,.58) 100%);pointer-events:none;z-index:1}
 @media(max-width:719px){.adv .scene{border-right:0;border-bottom:2px solid var(--ink)}}
-.adv .scene img{width:150px;display:block}
-.adv .scene .sun{position:absolute;top:12px;right:16px;width:26px;height:26px;background:#fde047;border:2px solid #111;border-radius:50%}
+.adv .scene .sc-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;image-rendering:pixelated;z-index:0}
+.adv .scene img.hero-fig{position:relative;z-index:2;width:142px;display:block;filter:drop-shadow(0 3px 0 rgba(0,0,0,.65))}
 .adv .mid{padding:14px 18px}
 .adv b.t{display:block;font-family:'Barlow Condensed',sans-serif;font-weight:900;text-transform:uppercase;font-size:38px;line-height:1}
 .adv .desc{font-size:15px;color:var(--muted);max-width:620px;margin-top:4px}
@@ -47,7 +48,7 @@ body.new .returning{display:none}body.new .newbie{display:grid}
   <div class="card signin" id="signin" hidden><div><b>Sign in to save your adventure.</b> Your progress, loot and look are kept in your Google account, and you appear on the leaderboards. Without signing in, progress stays in this browser only.</div><button class="btn gold" id="signinBtn" type="button">Sign in with Google</button></div>
 
   <a class="adv returning" href="adventurer-home.html" id="advCard">
-    <div class="scene"><span class="sun"></span><img class="px" id="fig" alt="Your adventurer"></div>
+    <div class="scene"><img class="sc-bg" id="heroBg" src="/img/breadventure/px-ch1-intro-panel.webp?v=20261215" alt=""><img class="px hero-fig" id="fig" alt="Your adventurer"></div>
     <div class="mid">
       <span class="kick">Your adventure</span>
       <b class="t" id="nick">Brave Neutron</b>
@@ -58,7 +59,7 @@ body.new .returning{display:none}body.new .newbie{display:grid}
   </a>
 
   <a class="adv newbie" href="adventurer-wardrobe.html?tab=look&new=1">
-    <div class="scene"><span class="sun"></span><img class="px" id="fig0" alt=""></div>
+    <div class="scene"><img class="sc-bg" src="/img/breadventure/px-ch1-intro-panel.webp?v=20261215" alt=""><img class="px hero-fig" id="fig0" alt=""></div>
     <div class="mid">
       <span class="kick">New</span>
       <b class="t">Start your adventure</b>
@@ -117,6 +118,7 @@ function drawHero() {
   document.body.classList.toggle('new', !ADV.hasLook());
   const sNow = ADV.stats(), secNow = ADV.securedTotal();
   $('fig').src = PIXEL.figure(ADV.eq(), ADV.look());
+  if ($('heroBg')) $('heroBg').src = S.chapter >= 3 ? '/img/breadventure/px-ch2-vance-bridge.webp?v=20261215' : S.chapter >= 2 ? '/img/breadventure/px-ch2-cakelab-panel.webp?v=20261215' : '/img/breadventure/px-ch1-intro-panel.webp?v=20261215';
   $('nick').textContent = ADV.nick();
   $('chips').innerHTML = `<span class="chip">Level ${sNow.l}</span><span class="chip" style="color:var(--str)">${ADV.ui('sword')} ${sNow.str}</span><span class="chip" style="color:var(--hp)">${ADV.ui('heart')} ${sNow.hp}</span><span class="chip" style="color:var(--mag)">${ADV.ui('spark')} ${sNow.mag}</span>`
     + `<span class="chip">${ADV.ui('lock')} ${secNow} spec point${secNow === 1 ? '' : 's'} secured</span>`

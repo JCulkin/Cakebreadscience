@@ -1588,7 +1588,7 @@ const BL_END = (() => {
           const nCnt = (stNow.notesFound || []).length;
           badge = `📚 FIRST-LAB ARCHIVES · ${nCnt}/14 STICKY NOTES CATALOGUED`;
           const missIdx = NOTE_BIOMES.findIndex((_, i) => !(stNow.notesFound || []).includes(i + 1));
-          extraHtml += `<p style="padding:6px 9px;background:#ede9fe;border:1.5px solid #7c3aed;color:#4c1d95"><b>📚 Archivist's Lead:</b> ${missIdx >= 0 ? `Sticky Note #${missIdx + 1} was last sighted in the <b>${NOTE_BIOMES[missIdx].toUpperCase()}</b> biome — explore there to catalog it!` : 'All 14 First-Lab Sticky Notes catalogued!'}</p>`;
+          extraHtml += `<p style="padding:6px 9px;background:#ede9fe;border:1.5px solid #7c3aed;color:#4c1d95"><b>📚 Archivist's Lead:</b> ${missIdx >= 0 ? `Sticky Note #${missIdx + 1} was last sighted in <b>${biomeLabel(NOTE_BIOMES[missIdx])}</b> — explore there to catalog it!` : 'All 14 First-Lab Sticky Notes catalogued!'}</p>`;
         } else if (cb.dailyPerk === 'theatre') {
           const stNow = load();
           const lowGuild = ['bio', 'chem', 'phys'].sort((a, b) => ((stNow.rep && stNow.rep[a]) || 0) - ((stNow.rep && stNow.rep[b]) || 0))[0];
@@ -1602,12 +1602,14 @@ const BL_END = (() => {
         extraHtml = `<p style="padding:6px 9px;background:#fef3c7;border:1.5px solid #d97706;color:#92400e"><b>👣 Step adjacent (${f.c},${f.r})</b> to go inside${ki ? ` and collect <b>${ki.ic} ${esc(ki.name)}</b>` : ' for its daily perk &amp; reopening credit'}!</p>`;
       }
       if (typeof ADV !== 'undefined' && ADV.storyPopup) {
+        const bPanel = cb.art || (f.id === 'city_telegraph' ? '/img/breadventure/px-barnaby-perch.webp?v=20261215b' : (f.id === 'city_apothecary' || f.id === 'city_foundry') ? '/img/breadventure/px-labcity-mall.webp?v=20261215b' : '/img/breadventure/px-labcity-square.webp?v=20261215b');
         ADV.storyPopup({
           kicker: `Lab City District · (${f.c},${f.r})`,
           title: cb.name,
           theme: 'clue',
+          panel: bPanel,
           speaker: cb.speaker,
-          pics: src ? [{ src, w: 88, alt: cb.name }] : [],
+          portrait: src || '',
           badge,
           body: `${extraHtml}<p>${cb.intro}</p>${cb.rumour ? `<p style="font-size:12.5px;color:#52525b"><b>🧭 Local Lead:</b> ${esc(cb.rumour.txt)}</p>` : ''}`,
           btn: cb.rumour && focusHex ? `📍 Show Lead on Map →` : 'Back to Lab City →',

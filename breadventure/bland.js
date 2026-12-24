@@ -209,6 +209,12 @@ function tuckStockToday(dateObj) {
   const rotating = Object.keys(BREWS).filter(k => BREWS[k].rare && Array.isArray(BREWS[k].days) && BREWS[k].days.includes(dow));
   return [...core, ...rotating];
 }
+function pickBrew(rareChance = 0, rnd = Math.random) {
+  const core = Object.keys(BREWS).filter(k => !BREWS[k].rare);
+  const rare = Object.keys(BREWS).filter(k => BREWS[k].rare);
+  const pool = (rareChance > 0 && rare.length && rnd() < rareChance) ? rare : core;
+  return pool[Math.floor(rnd() * pool.length)] || 'slushie';
+}
 /* spells (mana) and dungeon floor coins: the numbers live here so the map and the admin showcase read the same list (17 Nov) */
 const SPELL_INFO = [
   { id: 'heal', px: 'patch', ic: '', name: 'Patch Up', cost: 3, what: '+5 Health now (+1 per 5 Magic).' },
@@ -479,7 +485,7 @@ function resolve(w0, pubs, st0, today) {
   const strOf = (u, sci) => {
     const p = P_(u), l = p.lvl || 1, str = p.str || 10;
     const eff = sci === 'b' ? Math.max(str, (p.hp || 15) - 7 - l) : sci === 'c' ? Math.max(str, 8 + l + (p.mag || 0)) : str;
-    return (eff + (S[u].titan ? 10 : S[u].aura ? 5 : 0)) * (S[u].fizz ? 1.5 : 1);
+    return (eff + (S[u].titan ? 10 : S[u].aura ? 5 : 0)) * (S[u].titan || S[u].fizz ? 1.5 : 1);
   };
   const hurt = (u, h) => { S[u].health = Math.max(S[u].calm ? 1 : 0, S[u].health - h); };
   const give = (u, coins, item) => { const r = rewards[u] = rewards[u] || { coins: 0, items: [] }; r.coins += coins || 0; if (item) r.items.push(item); };
@@ -520,11 +526,15 @@ function resolve(w0, pubs, st0, today) {
         if (CH1.includes(k)) say(u, `<p class="new">You now have <b>${keysFor(S[u], today)}/3</b> key pieces.</p>`); });
       missed.forEach(u => say(u, `<p class="bad">${P.name} fell after you were knocked out. Only the players still standing there get the kill, so in your world it is back at full health tomorrow.</p>`));
       if (!priv) { w.boss[k] = BOSS_MAX[k]; w.hit[k] = {}; }   // back at full health for everyone who didn't get the kill
-      if (!priv) (w.log = w.log || []).push(`${P.name} fell for ${there.length} player${there.length === 1 ? '' : 's'}.`);
+      if (!priv) {
+        w.log = Array.isArray(w.log) ? w.log : Object.values(w.log || {});
+        w.log.push(`${P.name} fell for ${there.length} player${there.length === 1 ? '' : 's'}.`);
+      }
     }
   });
   /* treasure chests: who found what yesterday, then tonight's new ones */
-  const finds = (w0.finds || []).filter(f => f && f.day === w0.day);
+  const rawFinds = Array.isArray(w0.finds) ? w0.finds : Object.values(w0.finds || {});
+  const finds = rawFinds.filter(f => f && f.day === w0.day);
   const newChests = spawnChests(w, S, today, rnd);
   /* chapters move on per player: the cage opens for YOU the night you hold all three key pieces */
   let rescued = false;
@@ -552,7 +562,13 @@ function resolve(w0, pubs, st0, today) {
       const mag = P_(u).mag || 0, maxM = 10 + mag;
       if (curM < maxM) { st.mana = Math.min(maxM, curM + (1 + Math.floor(mag / 10)) * elapsed); manaUp = st.mana - curM; }
     }
-    if (rewards[u]) { const p = st.pending || { coins: 0, items: [] }; p.coins = (p.coins || 0) + rewards[u].coins; p.items = [...(p.items || []), ...rewards[u].items]; st.pending = p; }
+    if (rewards[u]) {
+      const p = st.pending || { coins: 0, items: [] };
+      const curItems = Array.isArray(p.items) ? p.items : Object.values(p.items || {});
+      p.coins = (p.coins || 0) + rewards[u].coins;
+      p.items = [...curItems, ...rewards[u].items];
+      st.pending = p;
+    }
     const others = ids.filter(x => x !== u && fought[x] && fought[x] !== fought[u]).map(x => `<b>${nameOf(x)}</b> fought ${fought[x]}${out[x] ? ' and was knocked out' : ''}`);
     if (others.length) lines[u].push(`<p>Elsewhere last night: ${others.join('; ')}.</p>`);
     if (finds.length) lines[u].push(`<p>Treasure found yesterday: ${finds.map(f => `<b>${esc(f.n)}</b> opened ${f.t === 'gold' ? 'a golden' : f.t === 'silver' ? 'a silver' : f.t === 'cursed' ? 'a cursed' : 'a wooden'} chest${f.it ? ` (${esc(f.it)})` : ''}`).join('; ')}.</p>`);
@@ -940,7 +956,7 @@ async function whiskPlayer(targetUid, toKey, meta = {}) {
 }
 
 return { SURF_ROWS, UNDER0, MINE, LIFT, ROWS_TXT, COLS, ROWS, T_AT, WATER, LAND, WATER_NAME, PLACES, DENS, WILD, HEAL, CRUMBS, CH1, HOME, SIGHT, MOVE_BANK,
-  FIRST_MOVES, DAILY_MOVES, movesOf, CHESTS, CHEST_TARGET, CHEST_UNDER, CHEST_DAYS, MIMIC, isUnder, spawnChests, claimChest, logFind, dropChests, BREWS, tuckStockToday, SPELL_INFO, FLOOR_COINS, dungeonSVG, bossNow, key, unkey, nb, inMap, neighbours, isWater, cube, dist, hash, keysOf, sealedIn, walkableIn, visibleOf,
+  FIRST_MOVES, DAILY_MOVES, movesOf, CHESTS, CHEST_TARGET, CHEST_UNDER, CHEST_DAYS, MIMIC, isUnder, spawnChests, claimChest, logFind, dropChests, BREWS, tuckStockToday, pickBrew, SPELL_INFO, FLOOR_COINS, dungeonSVG, bossNow, key, unkey, nb, inMap, neighbours, isWater, cube, dist, hash, keysOf, sealedIn, walkableIn, visibleOf,
   CH2, MAX_CHAPTER, beatOf, hasBeat, keysFor, chapterOf, bossView, viewOf, ROAMER, roamerAt,
   get TODAY() { return todayNow(); }, dayNum, dstr, safeReport, safeReportLine, BOSS_MAX,
   newWorld, newState, resolve, init, load, join, publish, savePlan, saveMine, takePending, claimPendingRewards, applyRevision, aid, whiskPlayer, runNightIfDue, me, BOSS_STORY, EVENTS, eventOf, RALLY,

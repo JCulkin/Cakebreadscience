@@ -194,9 +194,9 @@ window.BL_LIVE = (() => {
       const coins = coinsX(Math.min(60, 15 + lvl * 2));
       S.coins = S.coins + coins;
       got.push(`${ui('coin', 15)} ${coins} coins`);
-      const bk = Object.keys(BL.BREWS), nb = Math.random() < .35 ? 2 : 1;
+      const nb = Math.random() < .35 ? 2 : 1;
       for (let n = 0; n < nb; n++) {
-        const b = bk[Math.floor(Math.random() * bk.length)];
+        const b = BL.pickBrew ? BL.pickBrew(0.08) : 'slushie';
         S.brews[b] = (S.brews[b] || 0) + 1;
         got.push(`${ui(BL.BREWS[b].px, 15)} ${BL.BREWS[b].name}`);
       }

@@ -778,6 +778,7 @@ window.SC = (() => {
     const zb = e.target.closest('[data-zoom-src]');
     if (zb) {
       $('lbSvg').style.display = 'none'; $('lbSvg').innerHTML = '';
+      $('lbImg').classList.add('wide');
       $('lbImg').style.display = 'block';
       $('lbImg').src = zb.dataset.zoomSrc; $('lbCap').textContent = zb.dataset.zoomCap || ''; $('lb').classList.add('on');
       return;
@@ -1390,6 +1391,7 @@ window.SC = (() => {
     const img = e.target.closest('img[data-zoom]');
     if (!img) return;
     $('lbSvg').style.display = 'none'; $('lbSvg').innerHTML = '';
+    $('lbImg').classList.remove('wide');
     $('lbImg').style.display = 'block';
     $('lbImg').src = img.src; $('lbCap').textContent = img.dataset.zoom; $('lb').classList.add('on');
   });
