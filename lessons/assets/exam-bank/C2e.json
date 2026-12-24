@@ -342,6 +342,80 @@
       "da": false,
       "course": "MIXED",
       "marks": 5
+    },
+    {
+      "id": "C2e-07",
+      "title": "Evaluating indicator choice and neutralisation practical technique",
+      "spec": ["C2.28", "C2.29", "C2.30", "C2.32"],
+      "level": "stretch",
+      "stimulus": "A student investigates the neutralisation of 25.0 cm³ of dilute hydrochloric acid by adding aqueous sodium hydroxide while testing the mixture with acid–base indicators.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Describe",
+          "spec": ["C2.28", "C2.32"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "The student dips strips of blue and red <b>litmus paper</b> into the acid before adding alkali, and again once excess sodium hydroxide has been added. Describe the colours of <b>both</b> papers at the start and at the end, and name the type of reaction occurring.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "<b>Start (acid):</b> blue litmus turns <b>red</b> and red litmus stays red · <b>End (excess alkali):</b> red litmus turns <b>blue</b> and blue litmus stays blue" },
+              { "code": "MP2", "text": "Reaction type: <b>neutralisation</b> (alkali neutralises acid)" }
+            ],
+            "reject": ["litmus turns green at neutralisation"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Compare",
+          "spec": ["C2.28", "C2.32"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "In a second trial, the student repeats the addition of aqueous sodium hydroxide to dilute hydrochloric acid using either <b>methyl orange</b> or <b>phenolphthalein</b> instead of litmus. State the colour change observed at neutralisation for <b>each</b> indicator.",
+          "markScheme": {
+            "rule": "1 mark each (max 2)",
+            "points": [
+              { "code": "MP1", "text": "<b>Methyl orange:</b> changes from <b>red</b> (in acid) to <b>yellow</b> (in alkali; accept orange at exact neutral point)" },
+              { "code": "MP2", "text": "<b>Phenolphthalein:</b> changes from <b>colourless</b> (in acid) to <b>pink</b> (in alkali)" }
+            ],
+            "reject": ["phenolphthalein starts clear / white instead of colourless"]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Evaluate",
+          "spec": ["C2.28", "C2.29", "C2.30", "C2.32"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 3,
+          "text": "A classmate adds aqueous sodium hydroxide in large <b>10 cm³</b> portions to 25.0 cm³ of dilute hydrochloric acid containing <b>universal indicator</b> without swirling the flask, recording pH 1 at 20 cm³ and pH 13 at 30 cm³. Evaluate <b>three</b> weaknesses in the classmate's practical technique and state how each should be improved to find the exact neutralisation volume accurately.",
+          "markScheme": {
+            "rule": "Any 3 from 4 (weakness linked to improvement)",
+            "points": [
+              { "code": "MP1", "text": "<b>10 cm³ step size is too large:</b> overshoots pH 7 (neutralisation lies between 20 and 30 cm³) → add alkali <b>dropwise (or in small 0.5–1 cm³ portions)</b> near neutralisation" },
+              { "code": "MP2", "text": "<b>Not swirling the flask:</b> reactants do not mix evenly, giving inaccurate local pH colours → <b>swirl thoroughly</b> after every addition" },
+              { "code": "MP3", "text": "<b>Universal indicator:</b> changes gradually across many colours making exact pH 7 hard to judge → use a <b>single sharp-change indicator</b> (methyl orange or phenolphthalein) or a calibrated <b>pH meter</b>" },
+              { "code": "MP4", "text": "Place the flask on a <b>white tile</b> to spot the colour change clearly and <b>repeat</b> to obtain concordant volumes" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "MIXED",
+      "marks": 7
     }
   ]
 }

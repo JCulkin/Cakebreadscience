@@ -16,7 +16,13 @@
         "B2.85"
       ],
       "level": "foundation",
-      "stimulus": "All living organisms respond to changes in their environment. A student places a potted cress seedling beside a sunny window so light strikes it from one side only, and lays a second germinating seed horizontally in a dark cupboard.",
+      "stimulus": "All living organisms respond to changes in their environment. The diagram shows a young plant shoot exposed to unilateral light from one side. A student also lays a second germinating seed horizontally in a dark cupboard.",
+      "diagram": {
+        "source": "dg",
+        "maker": "tropism",
+        "hard": false,
+        "seed": 1
+      },
       "parts": [
         {
           "label": "a",
@@ -59,7 +65,7 @@
           "ao": "AO1",
           "kind": "standard",
           "marks": 2,
-          "text": "Name the tropic response shown by (i) the <b>stem</b> growing towards the window light, and (ii) the <b>root</b> of the horizontal seed growing downwards.",
+          "text": "Name the tropic response shown by (i) the <b>shoot</b> growing towards the unilateral light, and (ii) the <b>root</b> of the horizontal seed growing downwards.",
           "markScheme": {
             "rule": "2 marks",
             "points": [
@@ -86,7 +92,7 @@
           "ao": "AO2",
           "kind": "chain",
           "marks": 3,
-          "text": "Explain the role of the plant hormone <b>auxin</b> in causing the cress stem to bend towards one-sided light.",
+          "text": "Using the diagram to help you, explain the role of the plant hormone <b>auxin</b> in causing the young shoot to bend towards the one-sided light.",
           "markScheme": {
             "style": "chain",
             "rule": "3 marks",

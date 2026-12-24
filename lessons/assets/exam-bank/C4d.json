@@ -374,6 +374,87 @@
       "da": false,
       "course": "MIXED",
       "marks": 6
+    },
+    {
+      "id": "C4d-07",
+      "title": "Quantitative bromine-water practical evaluation and alkene addition calculation",
+      "spec": ["C4.24", "C4.26", "C4.27", "C4.28"],
+      "level": "stretch",
+      "stimulus": "A student compares the unsaturation of equal 2.0 cm³ samples of three colourless liquid hydrocarbons (<b>A</b>, <b>B</b> and <b>C</b>) in the dark by adding aqueous bromine water drop-by-drop from a dropping pipette, shaking after each drop until the orange-brown colour just persists.",
+      "table": {
+        "headers": ["Hydrocarbon sample", "Drops of bromine water needed before orange colour persists"],
+        "rows": [
+          ["A (saturated alkane)", "1"],
+          ["B (alkene with one C=C bond)", "18"],
+          ["C (polyunsaturated alkene with two C=C bonds)", "36"]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Evaluate",
+          "spec": ["C4.28"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 3,
+          "text": "Explain why the test is carried out in the <b>dark</b>, explain the contrast between the drop counts for <b>A</b> and <b>B</b>, and state <b>one</b> controlled variable needed to make the comparison fair.",
+          "markScheme": {
+            "rule": "Any 3 from 4",
+            "points": [
+              { "code": "MP1", "text": "<b>Dark / no UV light:</b> prevents saturated alkanes (A) undergoing UV substitution with bromine, avoiding a false positive" },
+              { "code": "MP2", "text": "<b>A vs B:</b> A is saturated (no C=C bond) so the first drop remains orange-brown, whereas B is unsaturated (C=C bond) and <b>decolourises bromine water</b> until all double bonds have reacted" },
+              { "code": "MP3", "text": "<b>Control variable:</b> keep the <b>concentration of bromine water</b>, <b>drop size (same pipette)</b>, or <b>moles/volume of hydrocarbon</b> identical across all samples (and repeat for a mean)" },
+              { "code": "MP4", "text": "Sample C requires twice as many drops (36 vs 18) because each molecule contains <b>two C=C double bonds</b>" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Deduce",
+          "spec": ["C4.24", "C4.26"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 1,
+          "text": "Use the alkene general formula <b>CₙH₂ₙ</b> to write both the <b>molecular formula</b> and the <b>structural formula</b> of the unbranched alkene with 3 carbon atoms.",
+          "markScheme": {
+            "rule": "1 mark (both required)",
+            "points": [
+              { "code": "MP1", "text": "Molecular formula: <b>C₃H₆</b> AND structural formula: <b>CH₂=CHCH₃</b> (accept CH₃CH=CH₂, propene)" }
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Calculate",
+          "spec": ["C4.27"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 3,
+          "text": "When <b>8.4 g</b> of propene (C₃H₆, Mᵣ = 42) reacts completely with excess bromine (Br₂, Mᵣ = 160), 1,2-dibromopropane (C₃H₆Br₂, Mᵣ = 202) forms according to: <b>C₃H₆ + Br₂ → C₃H₆Br₂</b>. Calculate the maximum theoretical mass of 1,2-dibromopropane formed.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "3 marks (M1, M2, A1)",
+            "points": [
+              { "code": "M1", "text": "Moles of propene = 8.4 ÷ 42 = <b>0.20 mol</b>" },
+              { "code": "M2", "text": "1 : 1 molar ratio → moles of C₃H₆Br₂ = 0.20 mol; mass = 0.20 × 202" },
+              { "code": "A1", "text": "Maximum mass = <b>40.4 g</b>" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "MIXED",
+      "marks": 7
     }
   ]
 }

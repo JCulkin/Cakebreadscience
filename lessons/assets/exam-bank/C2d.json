@@ -331,6 +331,88 @@
       "da": true,
       "course": "DA",
       "marks": 6
+    },
+    {
+      "id": "C2d-07",
+      "title": "Displacement calorimetry, redox evaluation and rusting practical control",
+      "spec": ["C2.16", "C2.18", "C2.20", "C2.21"],
+      "level": "stretch",
+      "stimulus": "A student compares the reactivity of iron, zinc and magnesium by adding 0.020 mol of each powdered metal separately to 25.0 cm³ of 0.50 mol/dm³ aqueous copper(II) sulfate in an insulated polystyrene cup and recording the maximum temperature rise.",
+      "table": {
+        "headers": ["Metal added", "Initial temp (°C)", "Maximum temp (°C)", "Temperature rise (°C)"],
+        "rows": [
+          ["Iron", "20.5", "28.0", "+7.5"],
+          ["Zinc", "20.5", "34.5", "+14.0"],
+          ["Magnesium", "20.5", "45.5", "+25.0"]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Evaluate",
+          "spec": ["C2.16", "C2.21"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 3,
+          "text": "Explain how the temperature-rise data confirms the reactivity order <b>magnesium &gt; zinc &gt; iron</b>, and state <b>two</b> controlled variables (other than volume and concentration of copper(II) sulfate) required for a fair comparison.",
+          "markScheme": {
+            "rule": "Any 3 from 4 (1 for order link + 2 controls)",
+            "points": [
+              { "code": "MP1", "text": "A greater reactivity difference between the added metal and copper releases more thermal energy, giving a larger temperature rise (<b>Mg +25.0 °C &gt; Zn +14.0 °C &gt; Fe +7.5 °C</b>)" },
+              { "code": "MP2", "text": "Control 1: use the <b>same surface area / particle size</b> (all fine powders, cleaned of oxide) so reaction speed and cooling time are comparable" },
+              { "code": "MP3", "text": "Control 2: use the <b>same insulated polystyrene cup with lid and consistent stirring</b> to minimise and standardise heat loss to the surroundings" },
+              { "code": "MP4", "text": "Repeat each trial and calculate a <b>mean</b> temperature rise to identify anomalies" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Write",
+          "spec": ["C2.16", "C2.20"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Write the <b>ionic equation</b> for the displacement reaction between zinc and aqueous copper(II) sulfate, and explain in terms of electron transfer which species acts as the <b>reducing agent</b>.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Ionic equation: <b>Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s)</b> (spectator SO₄²⁻ ions omitted)" },
+              { "code": "MP2", "text": "<b>Zinc (Zn)</b> is the reducing agent because each Zn atom <b>loses / donates 2 electrons</b> (is oxidised) to reduce Cu²⁺ ions to Cu atoms" }
+            ],
+            "reject": ["Cu²⁺ is the reducing agent"]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Evaluate",
+          "spec": ["C2.18"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 2,
+          "stimulus": "In a separate practical to prove both oxygen and water are required for iron to rust, a student places an iron nail in freshly boiled tap water inside an open test tube, and a second iron nail in an open test tube containing anhydrous calcium chloride.",
+          "text": "Evaluate both set-ups by identifying the experimental flaw in <b>each</b> tube and stating how to correct it.",
+          "markScheme": {
+            "rule": "2 marks (1 per corrected tube)",
+            "points": [
+              { "code": "MP1", "text": "<b>Boiled-water tube:</b> leaving it open lets <b>oxygen from the air redissolve</b> in the water → add a <b>layer of oil</b> on top of the boiled water (to block air)" },
+              { "code": "MP2", "text": "<b>Anhydrous CaCl₂ tube:</b> leaving it open allows <b>water vapour from the air</b> to enter continuously → seal the tube tightly with a <b>rubber bung</b> so the air stays completely dry" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "MIXED",
+      "marks": 7
     }
   ]
 }

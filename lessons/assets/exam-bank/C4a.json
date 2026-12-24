@@ -414,6 +414,80 @@
       "da": true,
       "course": "DA",
       "marks": 6
+    },
+    {
+      "id": "C4a-07",
+      "title": "Determining empirical and molecular formulae and isomers from composition data",
+      "spec": ["C4.2", "C4.3", "C4.5"],
+      "level": "stretch",
+      "stimulus": "Combustion analysis of a pure hydrocarbon <b>Q</b> shows that it contains <b>85.7% carbon</b> and <b>14.3% hydrogen</b> by mass. A separate experiment determines that the relative molecular mass (Mᵣ) of <b>Q</b> is <b>70</b>. (Relative atomic masses: C = 12, H = 1.)",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": ["C4.2"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 3,
+          "text": "Calculate the <b>empirical formula</b> of hydrocarbon <b>Q</b>, showing all your working clearly.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "3 marks (M1, M2, A1)",
+            "points": [
+              { "code": "M1", "text": "Divide mass percentages by Aᵣ: C = 85.7 ÷ 12 = <b>7.14 mol</b>; H = 14.3 ÷ 1 = <b>14.3 mol</b>" },
+              { "code": "M2", "text": "Divide both by smallest value (7.14): C = 7.14 ÷ 7.14 = <b>1</b>; H = 14.3 ÷ 7.14 = <b>2.00</b>" },
+              { "code": "A1", "text": "Empirical formula = <b>CH₂</b>" }
+            ],
+            "reject": ["dividing by atomic number (6 and 1) instead of relative atomic mass"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Deduce",
+          "spec": ["C4.2"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 2,
+          "text": "Use your empirical formula and the relative molecular mass (Mᵣ = 70) to deduce the <b>molecular formula</b> of <b>Q</b>.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "2 marks (M1, A1)",
+            "points": [
+              { "code": "M1", "text": "Empirical formula mass of CH₂ = 12 + (2 × 1) = <b>14</b>; multiplier = 70 ÷ 14 = <b>5</b>" },
+              { "code": "A1", "text": "Molecular formula = 5 × CH₂ = <b>C₅H₁₀</b>" }
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Write",
+          "spec": ["C4.3", "C4.5"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Hydrocarbon <b>Q</b> rapidly decolourises bromine water and has an unbranched five-carbon chain. Write the <b>structural formulae</b> of the <b>two</b> unbranched structural isomers of <b>Q</b> (C₅H₁₀), and explain why they are classified as structural isomers.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Both unbranched isomers: <b>CH₂=CHCH₂CH₂CH₃</b> (pent-1-ene) AND <b>CH₃CH=CHCH₂CH₃</b> (pent-2-ene)" },
+              { "code": "MP2", "text": "They share the <b>same molecular formula (C₅H₁₀)</b> but have <b>different structural formulae</b> (different position of the C=C double bond)" }
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 7
     }
   ]
 }

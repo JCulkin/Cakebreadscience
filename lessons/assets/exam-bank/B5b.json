@@ -425,6 +425,65 @@
       "da": true,
       "course": "DA",
       "marks": 7
+    },
+    {
+      "id": "B5b-07",
+      "title": "Selective breeding of barley and CORMS multi-generation controlled yield trial",
+      "spec": ["B5.10"],
+      "level": "stretch",
+      "stimulus": "An agricultural research station wants to develop a selectively bred variety of spring barley with significantly higher dry grain yield per plant than an unselected baseline variety.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": ["B5.10"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain why selective breeding for higher barley grain yield requires <b>genetic variation</b> in the starting population and must be repeated over <b>several generations</b>.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Breeders can only choose high-yielding parent plants if <b>alleles for higher grain yield already exist</b> in the starting population (genetic variation)" },
+              { "code": "MP2", "text": "Repeating selection and interbreeding over <b>many generations</b> steadily increases the <b>frequency of high-yield alleles</b> until offspring consistently inherit high yield" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Design",
+          "spec": ["B5.10"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "corms",
+          "marks": 5,
+          "text": "Design a controlled field investigation to test whether <b>5 generations of selective breeding</b> genuinely increase the <b>dry grain yield per plant</b> of barley compared with an unselected control variety.",
+          "markScheme": {
+            "style": "corms",
+            "rule": "Any 5 from 7 (CORMS)",
+            "points": [
+              { "code": "C", "text": "<b>Change:</b> compare <b>selectively bred barley stock</b> (e.g. Generations 1, 3 and 5, or Generation 5) against an <b>unselected baseline control variety</b> (Generation 0) grown side-by-side" },
+              { "code": "O", "text": "<b>Organism:</b> derive both lines from the <b>same original barley species and seed batch</b>, sown at the <b>same planting density / spacing</b> (and bag flowers during breeding to stop unwanted cross-pollination)" },
+              { "code": "R", "text": "<b>Repeat:</b> grow <b>multiple randomised replicate plots</b> (e.g. 5+ plots of 50+ plants per variety) and calculate the <b>mean dry grain mass per plant</b>" },
+              { "code": "M1", "text": "<b>Measure:</b> harvest mature grain heads, dry the grains to constant mass in a drying oven, and weigh the <b>dry grain mass per plant (g)</b> on a calibrated balance" },
+              { "code": "M2", "text": "<b>Time:</b> sow all plots on the <b>same date</b> and harvest after the <b>same fixed growing period</b> (e.g. 120 days to maturity)" },
+              { "code": "S1", "text": "<b>Same 1:</b> keep <b>soil type, soil pH and fertiliser (mineral ion) supply</b> identical across all plots" },
+              { "code": "S2", "text": "<b>Same 2:</b> keep <b>water supply (irrigation), light exposure, temperature/climate</b> (grown in the same field in the same season) and <b>pest/weed control</b> identical so yield gains are genetic rather than environmental" }
+            ],
+            "ignore": ["use the same weighing scale"],
+            "reject": ["comparing Generation 5 grown in a sunny wet year against Generation 0 data from an earlier dry year"]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 7
     }
   ]
 }

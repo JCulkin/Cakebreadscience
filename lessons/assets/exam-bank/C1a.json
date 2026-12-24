@@ -637,6 +637,100 @@
       "sa": false,
       "course": "DA",
       "marks": 6
+    },
+    {
+      "id": "C1a-07",
+      "title": "Evaluating a gas-diffusion practical and determining saturation",
+      "spec": [
+        "C1.3",
+        "C1.4"
+      ],
+      "level": "stretch",
+      "stimulus": "A student investigates how temperature affects the diffusion of brown bromine vapour by placing an inverted gas jar of air on top of a gas jar of bromine gas, sliding out the glass cover plate, and timing how long it takes for the brown colour to spread evenly through both jars at 20 °C and 40 °C.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Evaluate",
+          "spec": [
+            "C1.3"
+          ],
+          "sa": true,
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 3,
+          "text": "During the 40 °C trial, a classmate opens a window next to the bench and tilts the upper gas jar sideways instead of holding it upright. State how the valid result at 40 °C should compare with 20 °C, and evaluate how <b>both</b> mistakes make the comparison invalid.",
+          "markScheme": {
+            "rule": "Any 3 from 4",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "In a valid test, colour spreads evenly <b>faster at 40 °C</b> because particles have <b>more kinetic energy</b> and move/diffuse faster"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Open window:</b> causes <b>draughts / convection currents</b> that mix gases mechanically rather than by random diffusion alone"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Tilted jar:</b> allows denser bromine gas to flow / changes the effective <b>diffusion distance</b>, making the timing unfair"
+              },
+              {
+                "code": "MP4",
+                "text": "Both trials should be carried out inside a <b>draught-free fume cupboard</b> with identical vertical jars and equal starting volumes"
+              }
+            ],
+            "reject": [
+              "bromine does not diffuse upwards against gravity"
+            ]
+          },
+          "course": "SA+DA"
+        },
+        {
+          "label": "b",
+          "command": "Design",
+          "spec": [
+            "C1.4"
+          ],
+          "sa": false,
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 4,
+          "stimulus": "In a separate practical, a student wants to find the maximum mass of solid sodium nitrate that dissolves in 50 g of water at 30 °C to form a saturated solution.",
+          "text": "Describe a valid laboratory method to determine this maximum mass at <b>30 °C</b>, explaining how the student confirms that the solution is <b>saturated</b>.",
+          "markScheme": {
+            "rule": "Any 4 from 5",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Measure exactly <b>50 g (50 cm³) of distilled water</b> and maintain a constant <b>30 °C</b> using a thermostatic <b>water bath</b> (checked with a thermometer)"
+              },
+              {
+                "code": "MP2",
+                "text": "Weigh a sample of dry sodium nitrate on a balance and add small portions while <b>stirring thoroughly</b> at 30 °C"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Saturation check:</b> continue adding until <b>undissolved solid crystals remain</b> at the bottom after stirring (no more solute can dissolve at 30 °C)"
+              },
+              {
+                "code": "MP4",
+                "text": "<b>Filter</b> off the excess solid, dry and weigh it (or weigh remaining dry sodium nitrate in the boat) and <b>subtract</b> from the total mass added (accept evaporating a weighed saturated sample to dryness)"
+              },
+              {
+                "code": "MP5",
+                "text": "<b>Repeat</b> the measurement at 30 °C and calculate a <b>mean</b> to check reliability"
+              }
+            ],
+            "reject": [
+              "heating over a Bunsen flame without controlling temperature at 30 °C"
+            ]
+          },
+          "course": "DA"
+        }
+      ],
+      "sa": true,
+      "course": "MIXED",
+      "marks": 7
     }
   ]
 }

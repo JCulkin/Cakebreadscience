@@ -470,7 +470,14 @@
         "B3.32"
       ],
       "level": "higher",
-      "stimulus": "Human body cells contain 46 chromosomes arranged in 23 pairs. Cells divide by either mitosis or meiosis depending on their function in the body.",
+      "stimulus": "Human body cells contain 46 chromosomes arranged in 23 pairs. The diagram shows two types of cell division, labelled <b>Process A</b> and <b>Process B</b>, starting from a diploid parent cell.",
+      "diagram": {
+        "source": "dg",
+        "maker": "celldiv",
+        "hard": false,
+        "seed": 7,
+        "daOnly": true
+      },
       "parts": [
         {
           "label": "a",
@@ -486,12 +493,12 @@
           "ao": "AO1",
           "kind": "table-fill",
           "marks": 3,
-          "text": "Complete the table to compare <b>mitosis</b> and <b>meiosis</b> in humans.",
+          "text": "Using the diagram (where <b>Process A</b> is mitosis and <b>Process B</b> is meiosis), complete the table to compare <b>mitosis</b> and <b>meiosis</b> in humans.",
           "table": {
             "headers": [
               "Feature",
-              "Mitosis",
-              "Meiosis"
+              "Mitosis (Process A)",
+              "Meiosis (Process B)"
             ],
             "rows": [
               [
@@ -545,7 +552,7 @@
           "ao": "AO1",
           "kind": "standard",
           "marks": 2,
-          "text": "State <b>two</b> biological processes in living organisms that rely on <b>mitosis</b>.",
+          "text": "State <b>two</b> biological processes in living organisms that rely on <b>mitosis (Process A)</b>.",
           "markScheme": {
             "rule": "Any 2 from 4",
             "points": [
@@ -579,6 +586,8 @@
           "ao": "AO1",
           "kind": "standard",
           "marks": 2,
+          "hideDiagram": true,
+          "stimulus": "During human sexual reproduction, a male gamete (sperm) fuses with a female gamete (egg) at fertilisation.",
           "text": "Explain how <b>random fertilisation</b> produces genetic variation among children of the same two parents.",
           "markScheme": {
             "rule": "2 marks",

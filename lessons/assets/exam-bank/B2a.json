@@ -593,6 +593,105 @@
       "sa": true,
       "course": "SA+DA",
       "marks": 5
+    },
+    {
+      "id": "B2a-07",
+      "title": "Leaf tissue organisation and CORMS microscopy investigation of palisade cells",
+      "spec": [
+        "B2.1",
+        "B2.2"
+      ],
+      "level": "stretch",
+      "stimulus": "A green leaf is a plant organ built from several specialised tissues, including upper epidermis, palisade mesophyll and spongy mesophyll. A botanist predicts that leaves grown in bright sunlight develop palisade cells with more chloroplasts than leaves of the same species grown in deep shade.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": [
+            "B2.1",
+            "B2.2"
+          ],
+          "sa": true,
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Using the terms <b>organelle</b>, <b>cell</b>, <b>tissue</b> and <b>organ</b>, explain the structural hierarchy of a leaf, and state <b>two</b> plant cell structures visible under a light microscope that are absent from an animal cheek cell.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>Chloroplasts (organelles)</b> sit inside specialised <b>palisade cells</b>, which group into <b>palisade mesophyll tissue</b>; several different tissues work together as the <b>leaf (organ)</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Any two plant-only cell structures visible by light microscope: <b>cellulose cell wall</b>, <b>chloroplasts</b>, or <b>large permanent vacuole</b>"
+              }
+            ],
+            "reject": [
+              "nucleus or cell membrane (also present in animal cells)"
+            ]
+          },
+          "course": "SA+DA"
+        },
+        {
+          "label": "b",
+          "command": "Design",
+          "spec": [
+            "B2.1",
+            "B2.2"
+          ],
+          "sa": true,
+          "ao": "AO3",
+          "kind": "corms",
+          "marks": 5,
+          "text": "Design a controlled investigation using a <b>light microscope</b> to test how <b>light intensity</b> during growth affects the <b>number of chloroplasts per palisade cell</b> (or thickness of palisade tissue) in leaves of a flowering plant.",
+          "markScheme": {
+            "style": "corms",
+            "rule": "Any 5 from 7 (CORMS)",
+            "points": [
+              {
+                "code": "C",
+                "text": "<b>Change:</b> grow groups of plants under at least <b>4–5 different light intensities</b> (e.g. full sunlight vs shade nets allowing 75%, 50%, 25%, 10% light, or lamps at fixed distances)"
+              },
+              {
+                "code": "O",
+                "text": "<b>Organism:</b> use genetically identical cuttings (clones) or seedlings of the <b>same plant species, age and initial size</b>"
+              },
+              {
+                "code": "R",
+                "text": "<b>Repeat:</b> grow <b>5+ plants per light intensity</b>, sample multiple leaves and count chloroplasts (or measure palisade thickness) in <b>10+ randomly chosen palisade cells</b> per treatment to calculate a <b>mean</b>"
+              },
+              {
+                "code": "M1",
+                "text": "<b>Measure:</b> mount thin transverse leaf sections in water under a coverslip and examine with a <b>light microscope</b> at fixed magnification (e.g. ×400) to count the <b>number of chloroplasts per palisade cell</b> (or measure palisade tissue thickness with an eyepiece graticule)"
+              },
+              {
+                "code": "M2",
+                "text": "<b>Time:</b> grow all plants under their assigned light level for the <b>same fixed duration</b> (e.g. 4 weeks) before taking leaf sections at the same time of day"
+              },
+              {
+                "code": "S1",
+                "text": "<b>Same 1:</b> keep <b>temperature</b>, <b>water volume</b> and <b>soil type / mineral ion supply</b> identical for all plants"
+              },
+              {
+                "code": "S2",
+                "text": "<b>Same 2:</b> keep <b>CO₂ concentration</b> (same greenhouse/room) and <b>leaf position / age</b> sampled (e.g. third fully expanded leaf from the top) constant"
+              }
+            ],
+            "ignore": [
+              "use the same glass slide"
+            ],
+            "reject": [
+              "testing only a single plant or a single cell without repeats"
+            ]
+          },
+          "course": "SA+DA"
+        }
+      ],
+      "sa": true,
+      "course": "SA+DA",
+      "marks": 7
     }
   ]
 }

@@ -9,11 +9,11 @@
       "title": "Living organisms",
       "spec": "B1.1–B1.4",
       "file": "B1.json",
-      "questions": 6,
-      "marks": 32,
-      "saQuestions": 6,
+      "questions": 7,
+      "marks": 39,
+      "saQuestions": 7,
       "daOnlyQuestions": 0,
-      "saMarks": 32,
+      "saMarks": 39,
       "daOnlyMarks": 0
     },
     {
@@ -22,11 +22,11 @@
       "title": "Level of organisation",
       "spec": "B2.1",
       "file": "B2a.json",
-      "questions": 6,
-      "marks": 31,
-      "saQuestions": 6,
+      "questions": 7,
+      "marks": 38,
+      "saQuestions": 7,
       "daOnlyQuestions": 0,
-      "saMarks": 31,
+      "saMarks": 38,
       "daOnlyMarks": 0
     },
     {
@@ -256,12 +256,12 @@
       "title": "Selective breeding",
       "spec": "B5.10–B5.11",
       "file": "B5b.json",
-      "questions": 6,
-      "marks": 38,
+      "questions": 7,
+      "marks": 45,
       "saQuestions": 0,
-      "daOnlyQuestions": 6,
+      "daOnlyQuestions": 7,
       "saMarks": 0,
-      "daOnlyMarks": 38
+      "daOnlyMarks": 45
     },
     {
       "code": "B5c",
@@ -282,12 +282,12 @@
       "title": "States of matter",
       "spec": "C1.1–C1.4",
       "file": "C1a.json",
-      "questions": 6,
-      "marks": 33,
-      "saQuestions": 5,
+      "questions": 7,
+      "marks": 40,
+      "saQuestions": 6,
       "daOnlyQuestions": 1,
-      "saMarks": 25,
-      "daOnlyMarks": 8
+      "saMarks": 28,
+      "daOnlyMarks": 12
     },
     {
       "code": "C1b",
@@ -360,12 +360,12 @@
       "title": "Covalent bonding",
       "spec": "C1.44–C1.51",
       "file": "C1g.json",
-      "questions": 6,
-      "marks": 35,
-      "saQuestions": 3,
+      "questions": 7,
+      "marks": 42,
+      "saQuestions": 4,
       "daOnlyQuestions": 3,
-      "saMarks": 11,
-      "daOnlyMarks": 24
+      "saMarks": 13,
+      "daOnlyMarks": 29
     },
     {
       "code": "C2a",
@@ -412,12 +412,12 @@
       "title": "Reactivity series",
       "spec": "C2.15–C2.21",
       "file": "C2d.json",
-      "questions": 6,
-      "marks": 31,
-      "saQuestions": 2,
+      "questions": 7,
+      "marks": 38,
+      "saQuestions": 3,
       "daOnlyQuestions": 4,
-      "saMarks": 8,
-      "daOnlyMarks": 23
+      "saMarks": 10,
+      "daOnlyMarks": 28
     },
     {
       "code": "C2e",
@@ -425,12 +425,12 @@
       "title": "Acids, alkalis and titrations",
       "spec": "C2.28–C2.32",
       "file": "C2e.json",
-      "questions": 6,
-      "marks": 30,
-      "saQuestions": 6,
+      "questions": 7,
+      "marks": 37,
+      "saQuestions": 7,
       "daOnlyQuestions": 0,
-      "saMarks": 24,
-      "daOnlyMarks": 6
+      "saMarks": 26,
+      "daOnlyMarks": 11
     },
     {
       "code": "C2f",
@@ -438,12 +438,12 @@
       "title": "Acids, bases and salt preparations",
       "spec": "C2.34–C2.42",
       "file": "C2f.json",
-      "questions": 6,
-      "marks": 32,
+      "questions": 7,
+      "marks": 39,
       "saQuestions": 0,
-      "daOnlyQuestions": 6,
+      "daOnlyQuestions": 7,
       "saMarks": 0,
-      "daOnlyMarks": 32
+      "daOnlyMarks": 39
     },
     {
       "code": "C2g",
@@ -503,12 +503,12 @@
       "title": "Organic chemistry: Introduction",
       "spec": "C4.1–C4.6",
       "file": "C4a.json",
-      "questions": 6,
-      "marks": 35,
+      "questions": 7,
+      "marks": 42,
       "saQuestions": 2,
-      "daOnlyQuestions": 4,
+      "daOnlyQuestions": 5,
       "saMarks": 6,
-      "daOnlyMarks": 29
+      "daOnlyMarks": 36
     },
     {
       "code": "C4b",
@@ -516,12 +516,12 @@
       "title": "Crude oil",
       "spec": "C4.7–C4.18",
       "file": "C4b.json",
-      "questions": 6,
-      "marks": 37,
+      "questions": 7,
+      "marks": 44,
       "saQuestions": 4,
-      "daOnlyQuestions": 2,
+      "daOnlyQuestions": 3,
       "saMarks": 23,
-      "daOnlyMarks": 14
+      "daOnlyMarks": 21
     },
     {
       "code": "C4c",
@@ -529,12 +529,12 @@
       "title": "Alkanes",
       "spec": "C4.19–C4.22",
       "file": "C4c.json",
-      "questions": 6,
-      "marks": 34,
-      "saQuestions": 5,
+      "questions": 7,
+      "marks": 41,
+      "saQuestions": 6,
       "daOnlyQuestions": 1,
-      "saMarks": 23,
-      "daOnlyMarks": 11
+      "saMarks": 28,
+      "daOnlyMarks": 13
     },
     {
       "code": "C4d",
@@ -542,12 +542,12 @@
       "title": "Alkenes",
       "spec": "C4.23–C4.28",
       "file": "C4d.json",
-      "questions": 6,
-      "marks": 33,
-      "saQuestions": 5,
+      "questions": 7,
+      "marks": 40,
+      "saQuestions": 6,
       "daOnlyQuestions": 1,
-      "saMarks": 21,
-      "daOnlyMarks": 12
+      "saMarks": 25,
+      "daOnlyMarks": 15
     },
     {
       "code": "C4e",
@@ -555,11 +555,11 @@
       "title": "Synthetic polymers",
       "spec": "C4.44–C4.47",
       "file": "C4e.json",
-      "questions": 6,
-      "marks": 32,
-      "saQuestions": 5,
+      "questions": 7,
+      "marks": 39,
+      "saQuestions": 6,
       "daOnlyQuestions": 1,
-      "saMarks": 21,
+      "saMarks": 28,
       "daOnlyMarks": 11
     },
     {

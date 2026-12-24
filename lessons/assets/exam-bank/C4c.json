@@ -411,6 +411,78 @@
       "da": false,
       "course": "MIXED",
       "marks": 5
+    },
+    {
+      "id": "C4c-07",
+      "title": "Alkane combustion product testing and photochemical bromination of propane",
+      "spec": ["C4.12", "C4.19", "C4.20", "C4.21", "C4.22"],
+      "level": "stretch",
+      "stimulus": "A student burns liquid hexane (an unbranched alkane with 6 carbon atoms) in a spirit burner beneath an inverted glass funnel connected to an ice-cooled U-tube, followed by a boiling tube of limewater, using a suction pump to draw the exhaust gases gently through.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Describe",
+          "spec": ["C4.12", "C4.19"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Use the alkane general formula to state the molecular formula of <b>hexane</b>, and describe the observations and chemical tests in the cooled U-tube and limewater tube that confirm the <b>two products of complete combustion</b>.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Molecular formula of hexane (n = 6, CₙH₂ₙ₊₂): <b>C₆H₁₄</b>" },
+              { "code": "MP2", "text": "<b>Water (U-tube):</b> colourless liquid condenses and turns <b>white anhydrous copper(II) sulfate blue</b> (or blue cobalt chloride paper pink)" },
+              { "code": "MP3", "text": "<b>Carbon dioxide (limewater tube):</b> turns colourless <b>limewater milky / cloudy white</b>" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Evaluate",
+          "spec": ["C4.20", "C4.21"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 2,
+          "text": "When the student turns down the suction pump, a black deposit coats the inside of the glass funnel. Explain why this black deposit forms, and explain why burning <b>propane (C₃H₈)</b> gives a cleaner flame than liquid hexane.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Restricted air/oxygen supply causes <b>incomplete combustion</b>, producing solid black <b>carbon (soot)</b>" },
+              { "code": "MP2", "text": "Shorter-chain propane vaporises/mixes with oxygen more easily and requires less O₂ per molecule than longer-chain hexane, promoting <b>complete combustion</b>" }
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Write",
+          "spec": ["C4.22"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "stimulus": "Propane gas (C₃H₈) is mixed with orange-brown bromine vapour in a sealed glass flask placed under an ultraviolet (UV) lamp.",
+          "text": "Write the balanced symbol equation for the <b>mono-substitution</b> of propane with bromine, and name the acidic gaseous by-product formed.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Balanced equation: <b>C₃H₈ + Br₂ → C₃H₇Br + HBr</b>" },
+              { "code": "MP2", "text": "Acidic gaseous by-product: <b>hydrogen bromide</b> (HBr)" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "MIXED",
+      "marks": 7
     }
   ]
 }

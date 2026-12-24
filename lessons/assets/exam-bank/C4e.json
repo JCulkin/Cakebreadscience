@@ -382,6 +382,85 @@
       "da": false,
       "course": "SA+DA",
       "marks": 5
+    },
+    {
+      "id": "C4e-07",
+      "title": "Addition polymerisation notation, monomer deduction and plastic waste evaluation",
+      "spec": ["C4.44", "C4.45", "C4.46", "C4.47"],
+      "level": "stretch",
+      "stimulus": "Addition polymers are formed from unsaturated monomers. A city's waste authority records how <b>120 000 tonnes</b> of discarded synthetic addition polymers are processed each year.",
+      "table": {
+        "headers": ["Disposal method", "Mass treated per year (tonnes)", "Key environmental data"],
+        "rows": [
+          ["Landfill", "54 000", "Remains undecomposed > 500 years; uses finite land"],
+          ["Incineration (energy recovery)", "36 000", "Generates electricity; emits CO₂ and toxic flue gases"],
+          ["Mechanical recycling", "30 000", "Requires sorting and washing; conserves crude oil"]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Write",
+          "spec": ["C4.44", "C4.45"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Write an equation using repeat-unit notation showing <b>n</b> molecules of <b>ethene</b> forming <b>poly(ethene)</b>, and explain what happens to the carbon–carbon bond during addition polymerisation.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Equation: <b>n CH₂=CH₂ → –[CH₂–CH₂]ₙ–</b> (C–C single bond, four H atoms, continuation bonds passing through brackets with subscript n)" },
+              { "code": "MP2", "text": "The <b>C=C double bond opens up</b> into a <b>C–C single bond</b> so many monomer molecules join end-to-end with no other product formed" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Deduce",
+          "spec": ["C4.46"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "An unfamiliar addition polymer has the repeat unit <b>–[CH₂–CH(Br)]–</b>. Deduce the <b>structural formula</b> of its monomer, and explain how the repeat unit confirms that it formed by <b>addition polymerisation</b>.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Monomer structural formula: <b>CH₂=CHBr</b> (bromoethene; remove brackets/continuation bonds and restore central C=C double bond)" },
+              { "code": "MP2", "text": "Backbone consists solely of <b>C–C single bonds</b> with all four original side atoms (three H and one Br) retained unchanged across the opened double bond" }
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Evaluate",
+          "spec": ["C4.47"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 3,
+          "text": "Calculate the percentage of the city's polymer waste currently sent to <b>landfill</b>, and evaluate why increasing <b>recycling</b> is environmentally preferable to landfill and incineration while stating <b>one</b> practical limitation of recycling.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Landfill percentage = (54 000 ÷ 120 000) × 100 = <b>45%</b>" },
+              { "code": "MP2", "text": "Recycling avoids <b>inert, non-biodegradable</b> waste filling landfill for centuries AND avoids <b>CO₂ and toxic gas emissions</b> from incineration while conserving finite crude oil" },
+              { "code": "MP3", "text": "<b>Limitation:</b> mixed plastics must be <b>sorted by polymer type</b> and washed (energy/cost), and repeated remelting reduces polymer quality" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 7
     }
   ]
 }

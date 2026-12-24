@@ -259,10 +259,18 @@
       "spec": [
         "P7.17",
         "P7.23",
-        "P7.24"
+        "P7.24",
+        "P7.26"
       ],
       "level": "foundation",
-      "stimulus": "Both nuclear fission and nuclear fusion release millions of times more energy per kilogram of fuel than burning fossil fuels.",
+      "stimulus": "Both nuclear fission and nuclear fusion release millions of times more energy per kilogram of fuel than burning fossil fuels. The diagram shows a deuterium–tritium (²H + ³H) nuclear fusion reaction forming helium-4 (⁴He) inside a star's core.",
+      "diagram": {
+        "source": "dg",
+        "maker": "fusion",
+        "hard": true,
+        "seed": 1,
+        "daOnly": true
+      },
       "table": {
         "headers": [
           "Feature",
@@ -273,7 +281,7 @@
           [
             "Starting nuclei",
             "Heavy unstable nucleus (e.g. U-235)",
-            "Light nuclei (e.g. hydrogen isotopes)"
+            "Light nuclei (e.g. ²H and ³H)"
           ],
           [
             "What happens to nuclei",
@@ -292,7 +300,8 @@
           "label": "a",
           "command": "Compare",
           "spec": [
-            "P7.23"
+            "P7.23",
+            "P7.24"
           ],
           "sa": false,
           "da": true,
@@ -300,7 +309,7 @@
           "ao": "AO1",
           "kind": "standard",
           "marks": 2,
-          "text": "Complete the comparison by explaining the fundamental difference between <b>nuclear fission</b> and <b>nuclear fusion</b>.",
+          "text": "Using the table and diagram, complete the comparison by explaining the fundamental difference between <b>nuclear fission</b> and <b>nuclear fusion</b>.",
           "markScheme": {
             "rule": "2 marks",
             "points": [
@@ -310,7 +319,7 @@
               },
               {
                 "code": "MP2",
-                "text": "<b>Fusion</b> is the <b>joining (fusing)</b> of two small, light nuclei to form a larger heavier nucleus"
+                "text": "<b>Fusion</b> is the <b>joining (fusing)</b> of two small, light nuclei (e.g. ²H and ³H) to form a larger heavier nucleus (⁴He), with a small loss of mass converted into energy"
               }
             ]
           }
@@ -327,7 +336,7 @@
           "ao": "AO2",
           "kind": "evaluate",
           "marks": 2,
-          "text": "Suggest <b>two</b> practical engineering reasons why commercial fusion power stations are much harder to build on Earth than fission reactors.",
+          "text": "Referring to the star-core conditions shown in the diagram, suggest <b>two</b> practical engineering reasons why commercial fusion power stations are much harder to build on Earth than fission reactors.",
           "markScheme": {
             "rule": "2 marks",
             "points": [

@@ -330,6 +330,63 @@
       "da": true,
       "course": "DA",
       "marks": 5
+    },
+    {
+      "id": "C2f-07",
+      "title": "Planning and evaluating the preparation of pure, dry zinc nitrate crystals",
+      "spec": ["C2.34", "C2.37", "C2.39"],
+      "level": "stretch",
+      "stimulus": "A laboratory technician needs to prepare a sample of pure, dry soluble <b>zinc nitrate</b> crystals, Zn(NO₃)₂, starting from dilute nitric acid (HNO₃) and insoluble solid zinc oxide (ZnO).",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Describe",
+          "spec": ["C2.37", "C2.39"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "chain",
+          "marks": 5,
+          "text": "Describe a complete step-by-step laboratory method to obtain <b>pure, dry zinc nitrate crystals</b> from dilute nitric acid and solid zinc oxide, justifying the key practical steps.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "Any 5 from 6",
+            "points": [
+              { "code": "MP1", "text": "Gently <b>warm</b> a measured volume of dilute nitric acid in a beaker (increases rate of reaction without boiling off acid fumes)", "link": "then…" },
+              { "code": "MP2", "text": "Stir in <b>excess solid zinc oxide</b> spatula-by-spatula until unreacted white solid remains at the bottom (ensures <b>all the nitric acid has reacted</b>)", "link": "next…" },
+              { "code": "MP3", "text": "<b>Filter</b> the mixture through filter paper in a funnel to remove unreacted zinc oxide residue and collect the colourless <b>zinc nitrate filtrate</b>", "link": "then…" },
+              { "code": "MP4", "text": "Pour the filtrate into an evaporating basin and <b>heat gently</b> (on a water/steam bath) to evaporate water to the <b>crystallisation point</b> (test by dipping a cold glass rod to check for tiny crystals)", "link": "next…" },
+              { "code": "MP5", "text": "Leave the hot concentrated solution to <b>cool slowly</b> so pure zinc nitrate crystals form", "link": "finally…" },
+              { "code": "MP6", "text": "<b>Filter off</b> the crystals and <b>dry</b> them gently by patting between sheets of <b>filter paper</b> (or leaving in a warm dry place / desiccator)" }
+            ],
+            "reject": ["boil the filtrate completely to dryness over a roaring flame", "dry crystals in a very hot oven"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Evaluate",
+          "spec": ["C2.34", "C2.37", "C2.39"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 2,
+          "text": "A student proposes using this exact same excess-reactant and filtration method with soluble <b>sodium hydroxide</b> and dilute nitric acid to make sodium nitrate. Explain why the method fails when both reactants are soluble, and write the <b>balanced symbol equation</b> for zinc oxide reacting with dilute nitric acid.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Sodium hydroxide is <b>soluble in water</b>, so any excess alkali dissolves and <b>passes straight through the filter paper</b>, contaminating the salt solution (cannot be removed by filtration)" },
+              { "code": "MP2", "text": "Balanced equation: <b>ZnO + 2HNO₃ → Zn(NO₃)₂ + H₂O</b>" }
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 7
     }
   ]
 }

@@ -3563,14 +3563,293 @@ const DG = (() => {
       x: 'Hormones are chemical messengers transported in the bloodstream (slower than electrical nerve impulses along neurones), and they stay in the blood for longer until broken down.' };
   };
 
+  /* ---------- blood cells & immune response (B2h: B2.61 / B2.62) ---------- */
+  M.bloodcells = r => {
+    const W = 480, H = 228;
+    const cells = sh([
+      { kind: 'rbc', sub: 'Biconcave disc', sub2: 'No nucleus · haemoglobin' },
+      { kind: 'phag', sub: 'Lobed nucleus', sub2: 'Engulfs & digests pathogens' },
+      { kind: 'lymp', sub: 'Large round nucleus', sub2: 'Releases specific antibodies' }
+    ], r);
+    const labs = ['Cell P', 'Cell Q', 'Cell R'];
+    let g = T(W / 2, 18, 'Three types of cells found in human blood (not to scale)', { size: 12, w: 700 });
+    cells.forEach((c, i) => {
+      c.lab = labs[i];
+      const x = 12 + i * 156, cx = x + 74;
+      g += `<rect x="${x}" y="34" width="148" height="162" rx="8" fill="#fff" stroke="${INK}" stroke-width="1.6"/>`;
+      g += T(cx, 54, labs[i], { size: 12, w: 700 });
+      if (c.kind === 'rbc') {
+        g += `<ellipse cx="${cx}" cy="102" rx="34" ry="22" fill="#fca5a5" stroke="#991b1b" stroke-width="2"/>`;
+        g += `<ellipse cx="${cx}" cy="102" rx="16" ry="9" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.2" stroke-dasharray="3 2"/>`;
+      } else if (c.kind === 'phag') {
+        g += `<path d="M${cx - 32} 96Q${cx - 36} 74 ${cx - 8} 76Q${cx + 22} 72 ${cx + 34} 96Q${cx + 32} 126 ${cx + 4} 124Q${cx - 28} 126 ${cx - 32} 96Z" fill="#e0e7ff" stroke="${INK}" stroke-width="1.8"/>`;
+        g += `<circle cx="${cx - 12}" cy="98" r="8" fill="#4338ca"/><circle cx="${cx + 2}" cy="92" r="7" fill="#4338ca"/><circle cx="${cx + 12}" cy="104" r="8" fill="#4338ca"/>`;
+      } else {
+        g += `<circle cx="${cx}" cy="100" r="26" fill="#dbeafe" stroke="${INK}" stroke-width="1.8"/>`;
+        g += `<circle cx="${cx}" cy="100" r="18" fill="#1d4ed8"/>`;
+      }
+      g += T(cx, 152, c.sub, { size: 10, w: 700 });
+      g += T(cx, 170, c.sub2, { size: 9, fill: '#444' });
+    });
+    g += T(W / 2, 214, 'All three cells are transported suspended in liquid blood plasma', { size: 9.8, fill: '#444' });
+    const svg = wrap(W, H, g);
+    const rbc = cells.find(x => x.kind === 'rbc'), phag = cells.find(x => x.kind === 'phag'), lymp = cells.find(x => x.kind === 'lymp');
+    if (r.hard) return { title: 'Phagocytes vs lymphocytes in immunity', spec: 'B2.62', kind: 'diagram', svg,
+      q: 'Which cells are phagocytes and lymphocytes, and how do they defend the body against pathogens?',
+      o: [
+        `${phag.lab} (phagocyte) engulfs and digests pathogens; ${lymp.lab} (lymphocyte) makes specific antibodies`,
+        `${lymp.lab} (phagocyte) engulfs and digests pathogens; ${phag.lab} (lymphocyte) makes specific antibodies`,
+        `${phag.lab} (phagocyte) secretes antibiotics directly; ${rbc.lab} (lymphocyte) engulfs bacteria using haemoglobin`,
+        `${rbc.lab} (phagocyte) carries antibodies in its nucleus; ${lymp.lab} (lymphocyte) clots wounds with fibrin`
+      ],
+      x: `Phagocytes (${phag.lab}) have a lobed nucleus and engulf/digest pathogens non-specifically, whereas lymphocytes (${lymp.lab}) have a large round nucleus and produce specific complementary antibodies.` };
+    return { title: 'Red blood cell adaptations for oxygen transport', spec: 'B2.61', kind: 'diagram', svg,
+      q: `Which cell is a red blood cell, and why do its biconcave shape and lack of a nucleus help it carry oxygen?`,
+      o: [
+        `${rbc.lab}: biconcave shape gives a large surface area to volume ratio and no nucleus leaves more space for haemoglobin`,
+        `${rbc.lab}: biconcave shape stops oxygen diffusing out and no nucleus allows it to engulf invading bacteria`,
+        `${phag.lab}: lobed shape gives a large surface area and the extra nuclei store dissolved oxygen gas`,
+        `${lymp.lab}: large nucleus stores extra haemoglobin so oxygen diffuses more slowly into body tissues`
+      ],
+      x: `Red blood cells (${rbc.lab}) have a biconcave disc shape (large SA:V ratio and short diffusion distance) and no nucleus so they can pack in more haemoglobin to bind oxygen.` };
+  };
+
+  /* ---------- phototropism & auxin in plant shoots (B2j: B2.85 / B2.84) ---------- */
+  M.tropism = r => {
+    const W = 480, H = 228;
+    let g = T(W / 2, 18, 'Effect of unilateral light on auxin distribution in a young plant shoot', { size: 12, w: 700 });
+    // Sun / light rays from left
+    g += `<circle cx="48" cy="64" r="18" fill="#fef08a" stroke="${INK}" stroke-width="1.6"/>` + T(48, 68, 'Light', { size: 9.5, w: 700 });
+    [54, 72, 90].forEach(y => { g += arrow(74, y, 128, y + 10, '#ca8a04', 1.8); });
+    // Stage 1: Straight shoot with auxin dots concentrated on shaded right side
+    g += `<rect x="136" y="42" width="136" height="154" rx="8" fill="#f8fafc" stroke="${INK}" stroke-width="1.4"/>`;
+    g += T(204, 58, '1. Auxin shifts', { size: 10.5, w: 700 });
+    g += `<path d="M188 176V96Q188 76 204 76Q220 76 220 96V176Z" fill="#dcfce7" stroke="#166534" stroke-width="2"/>`;
+    // Auxin dots: 2 on lit left, 8 on shaded right
+    [[195,112],[196,144],[212,96],[214,108],[212,120],[214,132],[212,144],[214,156],[208,126],[209,150]].forEach(([x,y]) => {
+      g += `<circle cx="${x}" cy="${y}" r="2.6" fill="#166534"/>`;
+    });
+    g += T(168, 128, 'Lit', { size: 9.5, w: 700 }) + T(244, 128, 'Shaded', { size: 9.5, w: 700, fill: '#166534' });
+    g += T(204, 190, 'Dots = auxin hormone', { size: 9, fill: '#444' });
+    // Arrow to stage 2
+    g += arrow(274, 118, 294, 118, INK, 2);
+    // Stage 2: Curved shoot bending left towards light
+    g += `<rect x="298" y="42" width="166" height="154" rx="8" fill="#f8fafc" stroke="${INK}" stroke-width="1.4"/>`;
+    g += T(381, 58, '2. Shoot bends towards light', { size: 10.5, w: 700 });
+    g += `<path d="M368 176Q368 124 334 94Q328 84 342 80Q352 78 358 86Q398 118 398 176Z" fill="#bbf7d0" stroke="#166534" stroke-width="2"/>`;
+    g += T(424, 116, 'Shaded cells', { size: 9.5, w: 700, fill: '#166534' }) + T(424, 130, 'elongate faster', { size: 9, fill: '#166534' });
+    g += T(W / 2, 214, 'Auxin is produced in the shoot tip and diffuses down the stem', { size: 9.8, fill: '#444' });
+    const svg = wrap(W, H, g);
+    if (r.hard) return { title: 'Geotropic and phototropic responses of roots and stems', spec: 'B2.84', kind: 'diagram', svg,
+      q: 'How do a plant’s stem and root respond to gravity (geotropism) and light (phototropism)?',
+      o: [
+        'Stems show positive phototropism and negative geotropism; roots show positive geotropism into the soil',
+        'Stems show negative phototropism and positive geotropism; roots grow upward towards sunlight',
+        'Both stems and roots bend away from gravity so the entire plant grows vertically downwards',
+        'Stems bend towards light using electrical nerve impulses while roots use muscles to anchor in soil'
+      ],
+      x: 'Stems grow towards light (positive phototropism) and away from gravity (negative geotropism) to maximise light for photosynthesis, while roots grow towards gravity (positive geotropism) to absorb water and minerals.' };
+    return { title: 'Role of auxin in phototropism of shoots', spec: 'B2.85', kind: 'diagram', svg,
+      q: 'Why does the shoot bend towards the light source on the left?',
+      o: [
+        'More auxin accumulates on the shaded side, causing cells on the shaded side to elongate faster',
+        'Light destroys all plant cells on the lit side so the shoot collapses towards the light source',
+        'More auxin accumulates on the lit side, stopping cells on the shaded side from absorbing water',
+        'Auxin moves to the tip and pulls the stem towards the Sun using contractile plant muscle fibres'
+      ],
+      x: 'In unilateral light, auxin moves to the shaded side of the shoot; higher auxin concentration stimulates greater cell elongation on the shaded side, curving the shoot towards the light.' };
+  };
+
+  /* ---------- mitosis vs meiosis cell division (B3b: B3.28 / B3.30) ---------- */
+  M.celldiv = r => {
+    const W = 480, H = 228;
+    const rev = r.int(0, 1);
+    const lMit = rev ? 'Process B' : 'Process A', lMei = rev ? 'Process A' : 'Process B';
+    const xMit = rev ? 248 : 16, xMei = rev ? 16 : 248;
+    const n2 = r.pick([46, 24, 16]), n1 = n2 / 2;
+    let g = T(W / 2, 18, `Two types of cell division starting from a diploid parent cell (${n2} chromosomes)`, { size: 11.5, w: 700 });
+    // Mitosis panel
+    g += `<rect x="${xMit}" y="34" width="216" height="162" rx="8" fill="#f8fafc" stroke="${INK}" stroke-width="1.6"/>`;
+    g += T(xMit + 108, 54, lMit, { size: 12, w: 700 });
+    g += `<circle cx="${xMit + 108}" cy="84" r="18" fill="#dbeafe" stroke="${INK}" stroke-width="1.6"/>` + T(xMit + 108, 88, `${n2}`, { size: 11, w: 700 });
+    g += arrow(xMit + 98, 102, xMit + 68, 128, INK, 1.8) + arrow(xMit + 118, 102, xMit + 148, 128, INK, 1.8);
+    g += `<circle cx="${xMit + 62}" cy="146" r="18" fill="#dbeafe" stroke="${INK}" stroke-width="1.6"/>` + T(xMit + 62, 150, `${n2}`, { size: 11, w: 700 });
+    g += `<circle cx="${xMit + 154}" cy="146" r="18" fill="#dbeafe" stroke="${INK}" stroke-width="1.6"/>` + T(xMit + 154, 150, `${n2}`, { size: 11, w: 700 });
+    g += T(xMit + 108, 184, '2 genetically identical diploid cells', { size: 9.5, w: 600, fill: '#1d4ed8' });
+    // Meiosis panel
+    g += `<rect x="${xMei}" y="34" width="216" height="162" rx="8" fill="#f8fafc" stroke="${INK}" stroke-width="1.6"/>`;
+    g += T(xMei + 108, 54, lMei, { size: 12, w: 700 });
+    g += `<circle cx="${xMei + 108}" cy="82" r="16" fill="#fef3c7" stroke="${INK}" stroke-width="1.6"/>` + T(xMei + 108, 86, `${n2}`, { size: 10.5, w: 700 });
+    [34, 84, 134, 184].forEach(dx => {
+      g += arrow(xMei + 108, 98, xMei + dx, 130, INK, 1.4);
+      g += `<circle cx="${xMei + dx}" cy="148" r="15" fill="#dcfce7" stroke="${INK}" stroke-width="1.5"/>` + T(xMei + dx, 152, `${n1}`, { size: 10, w: 700 });
+    });
+    g += T(xMei + 108, 184, '4 genetically different haploid cells', { size: 9.5, w: 600, fill: '#166534' });
+    g += T(W / 2, 214, 'Numbers inside circles show the chromosome count in each nucleus', { size: 9.8, fill: '#444' });
+    const svg = wrap(W, H, g);
+    if (r.hard) return { title: 'Meiosis and haploid gamete formation', spec: 'B3.30', kind: 'diagram', svg,
+      q: `Which process is meiosis, and why must gametes contain ${n1} chromosomes instead of ${n2}?`,
+      o: [
+        `${lMei} is meiosis; halving to ${n1} ensures fertilisation restores the diploid number (${n2}) in the zygote`,
+        `${lMit} is meiosis; keeping ${n2} chromosomes stops the zygote doubling its chromosome count each generation`,
+        `${lMei} is meiosis; it produces 4 genetically identical body cells used to repair damaged skin tissue`,
+        `${lMit} is meiosis; gametes need identical diploid copies so offspring show maximum genetic variation`
+      ],
+      x: `Meiosis (${lMei}) produces four genetically different haploid gametes (${n1} chromosomes) so that when two gametes fuse at fertilisation, the diploid number (${n2}) is restored.` };
+    return { title: 'Mitosis in growth, repair and asexual reproduction', spec: 'B3.28', kind: 'diagram', svg,
+      q: `Which process is mitosis, and where in an organism is it used?`,
+      o: [
+        `${lMit} is mitosis; used for growth, tissue repair, cloning and asexual reproduction`,
+        `${lMei} is mitosis; used inside testes and ovaries to produce genetically different gametes`,
+        `${lMit} is mitosis; used only to halve chromosome numbers when sperm and egg cells form`,
+        `${lMei} is mitosis; used to make four identical skin cells whenever a wound heals over`
+      ],
+      x: `Mitosis (${lMit}) divides a diploid cell (${n2}) into two genetically identical diploid daughter cells (${n2}) for growth, repair, cloning and asexual reproduction.` };
+  };
+
+  /* ---------- ionic lattice vs simple molecular boiling & conduction (C1f/C1g: C1.42 / C1.48) ---------- */
+  M.bondtype = r => {
+    const W = 480, H = 228;
+    const rev = r.int(0, 1);
+    const lIon = rev ? 'Substance Y' : 'Substance X', lMol = rev ? 'Substance X' : 'Substance Y';
+    const xIon = rev ? 248 : 16, xMol = rev ? 16 : 248;
+    let g = T(W / 2, 18, 'Comparing giant ionic and simple molecular structures', { size: 12, w: 700 });
+    // Ionic panel
+    g += `<rect x="${xIon}" y="34" width="216" height="162" rx="8" fill="#f8fafc" stroke="${INK}" stroke-width="1.6"/>`;
+    g += T(xIon + 108, 54, lIon, { size: 12, w: 700 });
+    for (let row = 0; row < 3; row++) for (let col = 0; col < 4; col++) {
+      const cx = xIon + 66 + col * 28, cy = 80 + row * 28, pos = (row + col) % 2 === 0;
+      g += `<circle cx="${cx}" cy="${cy}" r="11" fill="${pos ? '#dbeafe' : '#fee2e2'}" stroke="${INK}" stroke-width="1.5"/>`;
+      g += T(cx, cy + 4, pos ? '+' : '−', { size: 12, w: 700 });
+    }
+    g += T(xIon + 108, 170, 'm.p. 801 °C · conducts when molten', { size: 9.5, w: 600, fill: '#1d4ed8' });
+    g += T(xIon + 108, 186, '3D giant lattice of + and − ions', { size: 9, fill: '#444' });
+    // Simple molecular panel
+    g += `<rect x="${xMol}" y="34" width="216" height="162" rx="8" fill="#f8fafc" stroke="${INK}" stroke-width="1.6"/>`;
+    g += T(xMol + 108, 54, lMol, { size: 12, w: 700 });
+    const mols = [[xMol + 64, 92], [xMol + 150, 88], [xMol + 72, 134], [xMol + 152, 132]];
+    mols.forEach(([mx, my]) => {
+      g += `<line x1="${mx - 12}" y1="${my}" x2="${mx + 12}" y2="${my}" stroke="${INK}" stroke-width="3"/>`;
+      g += `<circle cx="${mx - 12}" cy="${my}" r="9" fill="#fef3c7" stroke="${INK}" stroke-width="1.5"/>`;
+      g += `<circle cx="${mx + 12}" cy="${my}" r="9" fill="#fef3c7" stroke="${INK}" stroke-width="1.5"/>`;
+    });
+    g += `<line x1="${xMol + 86}" y1="90" x2="${xMol + 128}" y2="89" stroke="#64748b" stroke-width="1.6" stroke-dasharray="4 3"/>`;
+    g += `<line x1="${xMol + 68}" y1="104" x2="${xMol + 70}" y2="122" stroke="#64748b" stroke-width="1.6" stroke-dasharray="4 3"/>`;
+    g += T(xMol + 108, 170, 'b.p. −34 °C · poor conductor', { size: 9.5, w: 600, fill: '#991b1b' });
+    g += T(xMol + 108, 186, 'dashed = weak intermolecular forces', { size: 9, fill: '#444' });
+    g += T(W / 2, 214, 'Structure determines melting point, boiling point and electrical conductivity', { size: 9.8, fill: '#444' });
+    const svg = wrap(W, H, g);
+    if (r.hard) return { title: 'Boiling simple molecular substances (intermolecular forces)', spec: 'C1.48', kind: 'diagram', svg,
+      q: `Why does ${lMol} have a very low boiling point (−34 °C) even though the covalent bonds inside each molecule are strong?`,
+      o: [
+        'Boiling only overcomes weak intermolecular forces between molecules, NOT the strong covalent bonds inside them',
+        'Boiling breaks the strong covalent bonds inside each molecule, which requires very little thermal energy',
+        'Its oppositely charged ions repel each other weakly so the giant lattice separates below room temperature',
+        'Delocalised electrons carry heat away immediately so covalent bonds snap apart without absorbing energy'
+      ],
+      x: `Simple molecular substances (${lMol}) have low boiling points because only the weak intermolecular forces (dashed lines) between separate molecules are overcome on boiling — the strong covalent bonds inside molecules stay intact.` };
+    return { title: 'High melting point of giant ionic lattices', spec: 'C1.42', kind: 'diagram', svg,
+      q: `Why does ${lIon} have a high melting point (801 °C) and conduct electricity when molten but NOT when solid?`,
+      o: [
+        'Strong electrostatic attractions between opposite ions need much energy to overcome; ions can only move when molten',
+        'Weak intermolecular forces hold the lattice tightly together; free electrons can only move when solid melts',
+        'Strong covalent bonds link every atom; delocalised electrons flow freely through the solid crystal lattice',
+        'Opposite ions repel each other when heated so neutral atoms carry electrical current through the solid'
+      ],
+      x: `Giant ionic lattices (${lIon}) require large amounts of heat energy to overcome strong electrostatic forces between oppositely charged ions; in solids the ions are fixed in place, but when molten or aqueous they are free to move and carry charge.` };
+  };
+
+  /* ---------- Doppler effect wavefronts from a moving source (P3b: P3.8) ---------- */
+  M.doppler = r => {
+    const W = 480, H = 228;
+    const goRight = r.int(0, 1);
+    const lAhead = goRight ? 'Observer B' : 'Observer A', lBehind = goRight ? 'Observer A' : 'Observer B';
+    const sx = goRight ? 268 : 212, cy = 116;
+    let g = T(W / 2, 18, 'Wavefronts emitted by a moving siren (Doppler effect)', { size: 12, w: 700 });
+    // Shifted concentric wavefront circles (compressed ahead, stretched behind)
+    [1, 2, 3, 4].forEach(k => {
+      const cx = sx + (goRight ? -1 : 1) * k * 10, rad = k * 18;
+      g += `<circle cx="${cx}" cy="${cy}" r="${rad}" fill="none" stroke="#1d4ed8" stroke-width="1.8"/>`;
+    });
+    // Source dot + velocity arrow cleanly outside circles
+    g += `<circle cx="${sx}" cy="${cy}" r="6" fill="#c8001e" stroke="${INK}" stroke-width="1.4"/>`;
+    g += arrow(sx, cy, sx + (goRight ? 44 : -44), cy, '#c8001e', 2.4);
+    g += `<rect x="${(goRight ? sx - 6 : sx - 82)}" y="34" width="88" height="17" rx="4" fill="#fff" opacity=".92"/>`;
+    g += T(goRight ? sx + 38 : sx - 38, 46, 'Source motion →'.replace('→', goRight ? '→' : '←'), { size: 9.8, w: 700, fill: '#c8001e' });
+    // Observers A (left) and B (right)
+    g += `<circle cx="52" cy="${cy}" r="8" fill="#fef3c7" stroke="${INK}" stroke-width="1.8"/>` + T(52, cy + 24, 'Observer A', { size: 11, w: 700 });
+    g += `<circle cx="428" cy="${cy}" r="8" fill="#fef3c7" stroke="${INK}" stroke-width="1.8"/>` + T(428, cy + 24, 'Observer B', { size: 11, w: 700 });
+    g += T(W / 2, 214, 'Wave speed in air stays constant; wavefront spacing changes relative to each observer', { size: 9.8, fill: '#444' });
+    const svg = wrap(W, H, g);
+    if (r.hard) return { title: 'Doppler effect behind a receding wave source', spec: 'P3.8', kind: 'diagram', svg,
+      q: `What does ${lBehind} (behind the moving source) observe compared with a stationary siren, and why?`,
+      o: [
+        'Longer observed wavelength and lower observed frequency because wavefronts are stretched further apart',
+        'Shorter observed wavelength and higher observed frequency because wavefronts bunch closer together',
+        'Longer observed wavelength and higher observed frequency because the wave speed drops behind the siren',
+        'Unchanged wavelength and lower frequency because sound waves always keep identical spacing in air'
+      ],
+      x: `As the source moves away from ${lBehind}, each new wavefront is emitted from further back, stretching the wavelength (longer λ) and reducing the number of wavefronts arriving per second (lower frequency).` };
+    return { title: 'Doppler effect ahead of an approaching wave source', spec: 'P3.8', kind: 'diagram', svg,
+      q: `What does ${lAhead} (ahead of the moving source) observe compared with a stationary siren?`,
+      o: [
+        'Shorter observed wavelength and higher observed frequency (higher pitch) as wavefronts bunch up',
+        'Longer observed wavelength and lower observed frequency (lower pitch) as wavefronts spread out',
+        'Shorter observed wavelength and lower observed frequency because wave speed doubles in front',
+        'Higher observed frequency with unchanged wavelength because only the loudness changes ahead'
+      ],
+      x: `As the source moves towards ${lAhead}, the wavefronts are compressed closer together (shorter observed wavelength λ), so more wavefronts arrive every second (higher observed frequency f).` };
+  };
+
+  /* ---------- nuclear fusion in stars vs fission (P7c: P7.24 / P7.25) ---------- */
+  M.fusion = r => {
+    const W = 480, H = 228;
+    let g = T(W / 2, 18, 'Nuclear fusion of two light hydrogen nuclei inside a star’s core', { size: 12, w: 700 });
+    // Left: two small + nuclei approaching each other
+    g += `<circle cx="62" cy="86" r="18" fill="#dbeafe" stroke="${INK}" stroke-width="1.8"/>` + T(62, 90, '²H (+)', { size: 10.5, w: 700 });
+    g += `<circle cx="62" cy="146" r="18" fill="#dbeafe" stroke="${INK}" stroke-width="1.8"/>` + T(62, 150, '³H (+)', { size: 10.5, w: 700 });
+    g += arrow(84, 92, 140, 110, INK, 2) + arrow(84, 140, 140, 122, INK, 2);
+    // Centre condition box
+    g += `<rect x="148" y="68" width="128" height="96" rx="9" fill="#fef3c7" stroke="${INK}" stroke-width="2" stroke-dasharray="5 3"/>`;
+    g += T(212, 94, 'Star core', { size: 11.5, w: 700 });
+    g += T(212, 114, 'Very high temp.', { size: 10, w: 600, fill: '#b45309' });
+    g += T(212, 130, '& high pressure', { size: 10, w: 600, fill: '#b45309' });
+    g += T(212, 150, '(overcomes +/+ repulsion)', { size: 8.8, fill: '#444' });
+    // Right: larger He nucleus + neutron + Energy
+    g += arrow(278, 116, 326, 116, INK, 2.2);
+    g += `<circle cx="362" cy="94" r="24" fill="#dcfce7" stroke="${INK}" stroke-width="2"/>` + T(362, 98, '⁴He', { size: 12, w: 700 });
+    g += `<circle cx="358" cy="148" r="11" fill="#e2e8f0" stroke="${INK}" stroke-width="1.6"/>` + T(358, 152, 'n', { size: 10, w: 700 });
+    g += `<rect x="396" y="96" width="74" height="36" rx="6" fill="#fee2e2" stroke="#991b1b" stroke-width="1.6"/>` + T(433, 112, '+ Energy', { size: 10.5, w: 700, fill: '#991b1b' }) + T(433, 125, '(mass lost)', { size: 8.8, fill: '#7f1d1d' });
+    g += T(W / 2, 206, 'Total mass of products is slightly LESS than total mass of starting nuclei', { size: 9.8, fill: '#444' });
+    const svg = wrap(W, H, g);
+    if (r.hard) return { title: 'Why fusion requires extreme temperature and pressure', spec: 'P7.25', kind: 'diagram', svg,
+      q: 'Why does nuclear fusion occur naturally inside stars but is extremely difficult to sustain in Earth reactors?',
+      o: [
+        'Positively charged nuclei strongly repel electrostatically, requiring extreme temperature and pressure to collide closely',
+        'Light hydrogen nuclei attract too strongly at room temperature and split instantly by uncontrolled fission',
+        'Fusion requires thick graphite moderators and boron control rods that melt inside every star’s core',
+        'Hydrogen nuclei have no charge so gravity alone must crush them together at temperatures near 0 K'
+      ],
+      x: 'Two positively charged nuclei experience strong electrostatic repulsion; very high temperatures (high kinetic energy) and high pressures are needed to force them close enough to fuse.' };
+    return { title: 'Definition of nuclear fusion and energy source in stars', spec: 'P7.24', kind: 'diagram', svg,
+      q: 'How does nuclear fusion release energy inside a star?',
+      o: [
+        'Two smaller light nuclei join to form a larger nucleus, with a small loss of mass converted into energy',
+        'A heavy uranium-235 nucleus absorbs a slow neutron and splits into two smaller daughter nuclei',
+        'Hydrogen gas burns chemically with oxygen in space to form water vapour and bright starlight',
+        'Electrons jump to lower orbits around helium nuclei, creating extra mass inside the star’s core'
+      ],
+      x: 'Nuclear fusion joins smaller light nuclei (e.g. hydrogen isotopes) into a larger nucleus (helium), resulting in a small loss of mass that is released as huge amounts of energy — the energy source for stars.' };
+  };
+
   const MAKERS = [
     ['vt', 'P1.8'], ['dt', 'P1.3'], ['forces', 'P1.15'], ['stopping', 'P1.19'], ['fe', 'P1.23'], ['scales', 'P5.4'], ['density', 'P5.3'], ['mainsplug', 'P2.2'], ['circuit', 'P2.19'], ['iv', 'P2.9'],
-    ['wave', 'P3.3'], ['longwave', 'P3.23'], ['emspec', 'P3.11'], ['emhazard', 'P3.10'], ['reflect', 'P3.15'], ['ray', 'P3.16'], ['tir', 'P3.21'], ['fibreprism', 'P3.20'], ['sankey', 'P4.4'], ['thermal', 'P4.8'], ['gpeke', 'P4.12'], ['pressure', 'P5.7'], ['gaslaw', 'P5.20'],
-    ['magnet', 'P6.4'], ['wirefield', 'P6.8'], ['motor', 'P6.13'], ['generator', 'P6.15'], ['dynamo', 'P6.16'], ['penetration', 'P7.5'], ['half', 'P7.13'], ['fission', 'P7.18'], ['orbit', 'P8.5'], ['starlife', 'P8.9'],
-    ['particles', 'C1.1'], ['cool', 'C1.1'], ['diffusion', 'C1.3'], ['separation', 'C1.10'], ['chrom', 'C1.12'], ['nucleus', 'C1.16'], ['atom', 'C1.22'], ['crucible', 'C1.36'], ['ionic', 'C1.40'], ['covalent', 'C1.46'], ['allotropes', 'C1.50'],
+    ['wave', 'P3.3'], ['longwave', 'P3.23'], ['doppler', 'P3.8'], ['emspec', 'P3.11'], ['emhazard', 'P3.10'], ['reflect', 'P3.15'], ['ray', 'P3.16'], ['tir', 'P3.21'], ['fibreprism', 'P3.20'], ['sankey', 'P4.4'], ['thermal', 'P4.8'], ['gpeke', 'P4.12'], ['pressure', 'P5.7'], ['gaslaw', 'P5.20'],
+    ['magnet', 'P6.4'], ['wirefield', 'P6.8'], ['motor', 'P6.13'], ['generator', 'P6.15'], ['dynamo', 'P6.16'], ['penetration', 'P7.5'], ['half', 'P7.13'], ['fission', 'P7.18'], ['fusion', 'P7.24'], ['orbit', 'P8.5'], ['starlife', 'P8.9'],
+    ['particles', 'C1.1'], ['cool', 'C1.1'], ['diffusion', 'C1.3'], ['separation', 'C1.10'], ['chrom', 'C1.12'], ['nucleus', 'C1.16'], ['atom', 'C1.22'], ['crucible', 'C1.36'], ['ionic', 'C1.40'], ['bondtype', 'C1.42'], ['covalent', 'C1.46'], ['allotropes', 'C1.50'],
     ['alkali', 'C2.1'], ['halogens', 'C2.5'], ['airO2', 'C2.14'], ['displace', 'C2.16'], ['rusting', 'C2.18'], ['ph', 'C2.29'], ['indicators', 'C2.32'], ['solubility', 'C2.34'], ['saltprep', 'C2.39'], ['iontest', 'C2.47'], ['calorim', 'C3.3'], ['profile', 'C3.1'], ['rate', 'C3.10'], ['table', 'C3.15'], ['reversible', 'C3.17'], ['isomers', 'C4.3'], ['fraccol', 'C4.8'], ['cracking', 'C4.17'], ['displayed', 'C4.21'], ['polymer', 'C4.46'],
-    ['mrsgren', 'B1.1'], ['kingdoms', 'B1.2'], ['orglevel', 'B2.1'], ['cell', 'B2.2'], ['foodtest', 'B2.9'], ['enzyme', 'B2.11'], ['visking', 'B2.17'], ['osmosis', 'B2.17'], ['photo', 'B2.20'], ['leaf', 'B2.21'], ['starchleaf', 'B2.23'], ['gut', 'B2.27'], ['villus', 'B2.32'], ['respiration', 'B2.39'], ['thorax', 'B2.46'], ['alveolus', 'B2.48'], ['xylem', 'B2.54'], ['heart', 'B2.65'], ['excrete', 'B2.70'], ['hormone', 'B2.94'], ['reflex', 'B2.90'], ['eye', 'B2.91'],
-    ['flower', 'B3.3'], ['germinate', 'B3.5'], ['menstrual', 'B3.9'], ['punnett', 'B3.23'], ['pedigree', 'B3.24'], ['quadrat', 'B4.2'], ['foodweb', 'B4.6'], ['pyramid', 'B4.9'], ['carbon', 'B4.10'], ['eutroph', 'B4.17'], ['fermenter', 'B5.8'], ['selbreed', 'B5.10'], ['gmod', 'B5.12'], ['bars', '—']];
+    ['mrsgren', 'B1.1'], ['kingdoms', 'B1.2'], ['orglevel', 'B2.1'], ['cell', 'B2.2'], ['foodtest', 'B2.9'], ['enzyme', 'B2.11'], ['visking', 'B2.17'], ['osmosis', 'B2.17'], ['photo', 'B2.20'], ['leaf', 'B2.21'], ['starchleaf', 'B2.23'], ['gut', 'B2.27'], ['villus', 'B2.32'], ['respiration', 'B2.39'], ['thorax', 'B2.46'], ['alveolus', 'B2.48'], ['xylem', 'B2.54'], ['bloodcells', 'B2.61'], ['heart', 'B2.65'], ['excrete', 'B2.70'], ['tropism', 'B2.85'], ['hormone', 'B2.94'], ['reflex', 'B2.90'], ['eye', 'B2.91'],
+    ['flower', 'B3.3'], ['germinate', 'B3.5'], ['menstrual', 'B3.9'], ['punnett', 'B3.23'], ['pedigree', 'B3.24'], ['celldiv', 'B3.28'], ['quadrat', 'B4.2'], ['foodweb', 'B4.6'], ['pyramid', 'B4.9'], ['carbon', 'B4.10'], ['eutroph', 'B4.17'], ['fermenter', 'B5.8'], ['selbreed', 'B5.10'], ['gmod', 'B5.12'], ['bars', '—']];
   /* DG.make(name, hard, seed): seed (a whole number) picks the drawing and the question; leave it out for a random one. The result carries its seed. */
   const newSeed = () => 1 + Math.floor(Math.random() * 2147483646);
   function make(name, hard, seed) { seed = seed || newSeed(); const r = rnd(seed); r.hard = !!hard; const q = M[name](r); q.o = q.o.slice(0, 4); q.seed = seed; q.maker = name; q.hard = !!hard; return q; }

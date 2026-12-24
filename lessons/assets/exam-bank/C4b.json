@@ -683,6 +683,118 @@
         "hard": false,
         "seed": 1
       }
+    },
+    {
+      "id": "C4b-07",
+      "title": "Evaluating a laboratory catalytic cracking practical and testing the cracked gas",
+      "spec": [
+        "C4.17",
+        "C4.28"
+      ],
+      "level": "stretch",
+      "stimulus": "A student carries out laboratory catalytic cracking of liquid paraffin (represented as hexadecane, <b>C₁₆H₃₄</b>) using the apparatus shown, collecting test tubes of <b>Gas X</b> over water.",
+      "diagram": {
+        "source": "dg",
+        "maker": "cracking",
+        "hard": true,
+        "seed": 1,
+        "daOnly": true
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": [
+            "C4.17"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 3,
+          "text": "Explain <b>three</b> essential practical precautions: (i) why the <b>Al₂O₃ / SiO₂ catalyst</b> is heated strongly before warming the mineral wool gently, (ii) why the <b>first test tube</b> of collected gas is discarded, and (iii) why the delivery tube must be lifted out of the water <b>before</b> turning off the Bunsen burner.",
+          "markScheme": {
+            "rule": "1 mark per precaution (max 3)",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "(i) Ensures paraffin vapour passes over a <b>hot catalyst (600–700 °C)</b> so thermal cracking happens instead of unreacted liquid paraffin distilling straight over"
+              },
+              {
+                "code": "MP2",
+                "text": "(ii) The first tube collected contains mainly <b>displaced air</b> from the boiling tube rather than cracked hydrocarbon gas"
+              },
+              {
+                "code": "MP3",
+                "text": "(iii) Cooling gas contracts, creating lower pressure inside the tube that draws cold water back onto hot glass (<b>suck-back</b>), which <b>cracks / shatters the boiling tube</b>"
+              }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Describe",
+          "spec": [
+            "C4.17",
+            "C4.28"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Describe a chemical test to confirm that <b>Gas X</b> contains unsaturated alkene molecules, stating the reagent used and contrasting the result with the original liquid paraffin.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Add / shake with orange-brown <b>bromine water</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Gas X turns bromine water from orange-brown to colourless</b> (proving C=C alkenes), whereas original liquid paraffin (alkane) leaves bromine water <b>orange-brown</b>"
+              }
+            ],
+            "reject": [
+              "turns clear (must state colourless)"
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Write",
+          "spec": [
+            "C4.17"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "In one cracking reaction, one molecule of hexadecane (<b>C₁₆H₃₄</b>) breaks down into one molecule of <b>decane (C₁₀H₂₂)</b>, one molecule of <b>ethene (C₂H₄)</b> and one molecule of an unknown alkene <b>Y</b>. Write the balanced symbol equation and name alkene <b>Y</b>.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Balanced equation: <b>C₁₆H₃₄ → C₁₀H₂₂ + C₂H₄ + C₄H₈</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Name of alkene Y: <b>butene</b> (accept but-1-ene or but-2-ene)"
+              }
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 7
     }
   ]
 }

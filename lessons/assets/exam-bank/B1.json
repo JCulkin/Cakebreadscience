@@ -670,6 +670,106 @@
       "sa": true,
       "course": "SA+DA",
       "marks": 6
+    },
+    {
+      "id": "B1-07",
+      "title": "Fungal cell features and CORMS investigation of temperature on yeast activity",
+      "spec": [
+        "B1.1",
+        "B1.2"
+      ],
+      "level": "stretch",
+      "stimulus": "Baker's yeast (<i>Saccharomyces cerevisiae</i>) is a single-celled eukaryotic fungus. When supplied with glucose solution, yeast respires and reproduces, releasing carbon dioxide gas.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "State",
+          "spec": [
+            "B1.1",
+            "B1.2"
+          ],
+          "sa": true,
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "State <b>two</b> structural features of a yeast cell that show it is a eukaryotic fungus rather than a bacterium, and name the <b>two</b> characteristics of living organisms shown as yeast breaks down glucose and increases in cell number.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Any two fungal eukaryotic features: membrane-bound <b>nucleus</b>, <b>chitin cell wall</b>, <b>mitochondria</b>, or <b>vacuole</b> (and no chloroplasts)"
+              },
+              {
+                "code": "MP2",
+                "text": "Characteristics of living organisms: <b>respiration</b> (releasing energy from glucose) AND <b>reproduction / growth</b> (increasing cell number)"
+              }
+            ],
+            "reject": [
+              "cellulose cell wall",
+              "chloroplasts"
+            ]
+          },
+          "course": "SA+DA"
+        },
+        {
+          "label": "b",
+          "command": "Design",
+          "spec": [
+            "B1.1",
+            "B1.2"
+          ],
+          "sa": true,
+          "ao": "AO3",
+          "kind": "corms",
+          "marks": 5,
+          "text": "Design an investigation to find how <b>temperature</b> affects the rate of <b>carbon dioxide production</b> by live yeast cells in glucose solution.",
+          "markScheme": {
+            "style": "corms",
+            "rule": "Any 5 from 7 (CORMS)",
+            "points": [
+              {
+                "code": "C",
+                "text": "<b>Change:</b> test yeast suspension across at least <b>5 different temperatures</b> (e.g. 10 °C, 20 °C, 30 °C, 40 °C, 50 °C) using thermostatic <b>water baths</b> (plus optional boiled-yeast control)"
+              },
+              {
+                "code": "O",
+                "text": "<b>Organism:</b> use the <b>same species/strain of yeast</b> from the same fresh batch, with the <b>same mass/volume and concentration</b> of yeast suspension in every tube"
+              },
+              {
+                "code": "R",
+                "text": "<b>Repeat:</b> carry out <b>3+ repeats</b> at each temperature and calculate a <b>mean</b> (excluding anomalies)"
+              },
+              {
+                "code": "M1",
+                "text": "<b>Measure:</b> measure the <b>volume of carbon dioxide gas</b> collected in a <b>gas syringe</b> (or inverted measuring cylinder over water, or count CO₂ bubbles from a delivery tube)"
+              },
+              {
+                "code": "M2",
+                "text": "<b>Time:</b> collect gas over a <b>fixed set time</b> (e.g. 5 minutes) with a stopwatch after allowing tubes to equilibrate to bath temperature, and calculate rate (cm³/min)"
+              },
+              {
+                "code": "S1",
+                "text": "<b>Same 1:</b> keep the <b>volume and concentration of glucose solution</b> identical in every flask/tube"
+              },
+              {
+                "code": "S2",
+                "text": "<b>Same 2:</b> keep <b>pH</b> constant (using a buffer) and control oxygen access identically (e.g. same thin layer of liquid paraffin or identical swirling)"
+              }
+            ],
+            "ignore": [
+              "use the same stopwatch"
+            ],
+            "reject": [
+              "heating yeast over a direct Bunsen flame without temperature control"
+            ]
+          },
+          "course": "SA+DA"
+        }
+      ],
+      "sa": true,
+      "course": "SA+DA",
+      "marks": 7
     }
   ]
 }

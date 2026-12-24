@@ -310,7 +310,13 @@
         "P3.8"
       ],
       "level": "stretch",
-      "stimulus": "An ambulance sounding a constant-frequency 800 Hz siren drives rapidly past a pedestrian standing on the pavement.",
+      "stimulus": "An ambulance sounding a constant-frequency 800 Hz siren moves rapidly to the right between two stationary pedestrians, <b>Observer A</b> and <b>Observer B</b>, as shown in the wavefront diagram.",
+      "diagram": {
+        "source": "dg",
+        "maker": "doppler",
+        "hard": false,
+        "seed": 1
+      },
       "parts": [
         {
           "label": "a",
@@ -323,7 +329,7 @@
           "ao": "AO2",
           "kind": "chain",
           "marks": 4,
-          "text": "Name this effect, and explain why the pedestrian hears a <b>higher pitch</b> as the ambulance approaches and a <b>lower pitch</b> after it passes.",
+          "text": "Name this effect, and use the diagram to explain why <b>Observer B</b> (ahead of the ambulance) hears a <b>higher pitch</b> while <b>Observer A</b> (behind the ambulance) hears a <b>lower pitch</b>.",
           "markScheme": {
             "style": "chain",
             "rule": "4 marks",
@@ -334,15 +340,15 @@
               },
               {
                 "code": "MP2",
-                "text": "Approaching: ambulance moves towards wavefronts it just emitted, <b>bunching wavefronts closer together (shorter λ)</b>"
+                "text": "<b>Observer B</b> (approaching): ambulance moves towards wavefronts it just emitted, <b>bunching wavefronts closer together (shorter λ)</b>"
               },
               {
                 "code": "MP3",
-                "text": "Since wave speed in air is constant (v = fλ), more waves arrive per second → <b>higher observed frequency / pitch</b>"
+                "text": "Since wave speed in air is constant (v = fλ), more wavefronts reach Observer B per second → <b>higher observed frequency / pitch</b>"
               },
               {
                 "code": "MP4",
-                "text": "Receding: wavefronts are <b>stretched further apart (longer λ)</b> → <b>lower observed frequency / pitch</b>"
+                "text": "<b>Observer A</b> (receding): wavefronts are <b>stretched further apart (longer λ)</b> → <b>lower observed frequency / pitch</b>"
               }
             ],
             "reject": [

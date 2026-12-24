@@ -193,7 +193,13 @@
         "B2.62"
       ],
       "level": "core",
-      "stimulus": "Human blood consists of red blood cells, white blood cells and platelets suspended in liquid plasma.",
+      "stimulus": "Human blood consists of cells suspended in liquid plasma. The diagram shows three types of human blood cell, labelled <b>Cell P</b>, <b>Cell Q</b> and <b>Cell R</b>.",
+      "diagram": {
+        "source": "dg",
+        "maker": "bloodcells",
+        "hard": false,
+        "seed": 1
+      },
       "parts": [
         {
           "label": "a",
@@ -236,13 +242,13 @@
           "ao": "AO2",
           "kind": "standard",
           "marks": 2,
-          "text": "Explain how <b>two</b> structural features of a red blood cell adapt it for efficient oxygen transport.",
+          "text": "<b>Cell Q</b> is a red blood cell. Using the diagram, explain how <b>two</b> structural features of <b>Cell Q</b> adapt it for efficient oxygen transport.",
           "markScheme": {
             "rule": "Any 2 linked adaptations (max 2)",
             "points": [
               {
                 "code": "MP1",
-                "text": "<b>Biconcave disc shape</b> gives a large surface area to volume ratio for rapid O₂ diffusion"
+                "text": "<b>Biconcave disc shape</b> gives a large surface area to volume ratio (and short diffusion distance) for rapid O₂ diffusion"
               },
               {
                 "code": "MP2",
@@ -262,17 +268,17 @@
           "ao": "AO1",
           "kind": "standard",
           "marks": 2,
-          "text": "Describe the different ways <b>phagocytes</b> and <b>lymphocytes</b> destroy invading bacterial pathogens.",
+          "text": "<b>Cell R</b> (a phagocyte) and <b>Cell P</b> (a lymphocyte) are white blood cells. Describe the different ways <b>Cell R</b> and <b>Cell P</b> destroy invading bacterial pathogens.",
           "markScheme": {
             "rule": "2 marks",
             "points": [
               {
                 "code": "MP1",
-                "text": "<b>Phagocytes</b> engulf (ingest) pathogens and digest them with enzymes"
+                "text": "<b>Cell R (phagocytes)</b> engulf (ingest) pathogens and digest them with enzymes"
               },
               {
                 "code": "MP2",
-                "text": "<b>Lymphocytes</b> release <b>antibodies</b> complementary (specific) to the pathogen's antigens"
+                "text": "<b>Cell P (lymphocytes)</b> release <b>antibodies</b> complementary (specific) to the pathogen's antigens"
               }
             ],
             "reject": [

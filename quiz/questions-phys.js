@@ -21,7 +21,7 @@ M('P3.3-03', 'What is the <b>frequency</b> of a wave?',
   'Frequency is measured in hertz (Hz). 1 Hz = one wave per second.');
 M('P3.3-04', 'What is the <b>period</b> of a wave?',
   ['The time taken for one complete wave to pass a point', 'The number of waves passing a point each second', 'The length of one complete wave', 'The time for the wave to reach its maximum amplitude'],
-  'The period (T) is measured in seconds.');
+  'Period (T) is the time in seconds for one complete wave to pass a point; do not confuse it with frequency, which is waves per second.');
 M('P3.3-05', 'What is a <b>wavefront</b>?',
   ['A line joining points that are in step, such as all the peaks', 'The leading edge of the very first wave sent out by the source', 'The highest point reached by a wave above its rest position', 'An arrow showing the direction in which the wave is travelling'],
   'On a wavefront diagram each line is a wavefront; the gap between neighbouring wavefronts is one wavelength.');
@@ -34,21 +34,21 @@ M('P3.4-02', 'A cork floating on a pond bobs up and down as ripples pass, but do
   'The water (and cork) only oscillates about a fixed position. The energy moves on; the matter does not.');
 M('P3.5-01', 'A wave has a frequency of 50 Hz and a wavelength of 2 m. What is its speed?',
   ['100 m/s', '25 m/s', '52 m/s', '0.04 m/s'],
-  'v = f × λ = 50 × 2 = <b>100 m/s</b>.');
+  'Wave speed v = f × λ = 50 × 2 = <b>100 m/s</b>. Multiply frequency and wavelength; dividing (25 m/s) or adding (52 m/s) is incorrect.');
 M('P3.5-02', 'A sound wave travels at 340 m/s and has a frequency of 170 Hz. What is its wavelength?',
   ['2 m', '0.5 m', '510 m', '57 800 m'],
-  'λ = v ÷ f = 340 ÷ 170 = <b>2 m</b>.');
+  'Rearranging v = f × λ gives λ = v ÷ f = 340 ÷ 170 = <b>2 m</b>. Dividing f by v gives 0.5 m, and multiplying gives 57 800 m.');
 M('P3.5-03', 'A wave has a speed of 12 m/s and a wavelength of 3 m. What is its frequency?',
   ['4 Hz', '36 Hz', '0.25 Hz', '15 Hz'],
-  'f = v ÷ λ = 12 ÷ 3 = <b>4 Hz</b>.');
+  'Rearranging v = f × λ gives f = v ÷ λ = 12 ÷ 3 = <b>4 Hz</b>. Multiplying gives 36 Hz and inverting the fraction gives 0.25 Hz.');
 T('P3.5-04', 'If the speed of a wave stays the same and its frequency doubles, its wavelength halves.', true,
   'True. v = f × λ, so if v is fixed, doubling f halves λ.');
 M('P3.6-01', 'A wave has a time period of 0.02 s. What is its frequency?',
   ['50 Hz', '0.02 Hz', '5 Hz', '500 Hz'],
-  'f = 1 ÷ T = 1 ÷ 0.02 = <b>50 Hz</b>.');
+  'Frequency f = 1 ÷ T = 1 ÷ 0.02 = <b>50 Hz</b>. Do not leave T unchanged (0.02 Hz) or misplace the decimal point to get 5 Hz or 500 Hz.');
 M('P3.6-02', 'A wave has a frequency of 4 Hz. What is its time period?',
   ['0.25 s', '4 s', '0.4 s', '2.5 s'],
-  'T = 1 ÷ f = 1 ÷ 4 = <b>0.25 s</b>.');
+  'Time period T = 1 ÷ f = 1 ÷ 4 = <b>0.25 s</b>. Period is the reciprocal of frequency, not equal to f (4 s) or 0.4 s.');
 M('P3.7-01', 'A microwave has a frequency of 1.0 × 10¹⁰ Hz and a wavelength of 0.03 m. What is its speed?',
   ['3 × 10⁸ m/s', '3 × 10¹¹ m/s', '3.3 × 10¹¹ m/s', '3 × 10⁻¹² m/s'],
   'v = f × λ = 1.0 × 10¹⁰ × 0.03 = <b>3 × 10⁸ m/s</b>, the speed of all electromagnetic waves in free space.');
@@ -153,7 +153,7 @@ M('P7.4-02', 'Alpha, beta and gamma radiation are emitted from…',
   'They are ionising radiations emitted from unstable nuclei, in a random process.');
 M('P7.5-01', 'What is an <b>alpha particle</b>?',
   ['2 protons and 2 neutrons (a helium nucleus)', 'A fast-moving electron from the nucleus', 'A high-frequency electromagnetic wave', 'A single neutron knocked out of the nucleus'],
-  'α = ⁴₂He: 2 protons + 2 neutrons.');
+  'An alpha particle (⁴₂He) is a helium nucleus of 2 protons and 2 neutrons, not a fast electron (beta) or an electromagnetic wave (gamma).');
 M('P7.5-02', 'What is a <b>beta (β⁻) particle</b>?',
   ['A high-speed electron emitted from the nucleus', 'A helium nucleus of 2 protons and 2 neutrons', 'An electromagnetic wave with no mass or charge', 'A proton that escapes from an unstable nucleus'],
   'A neutron in the nucleus turns into a proton and a fast electron, which is emitted.');
@@ -174,7 +174,7 @@ M('P7.6-01', 'A source gives a high count rate. Placing a sheet of paper in fron
   'Only alpha is stopped by paper. If anything else were emitted, the count would stay above background.');
 M('P7.7-01', 'What happens to a nucleus when it emits an <b>alpha</b> particle?',
   ['Atomic number falls by 2, mass number falls by 4', 'Atomic number rises by 1, mass number unchanged', 'Both numbers unchanged', 'Mass number falls by 1, atomic number unchanged'],
-  'It loses 2 protons and 2 neutrons.');
+  'Emitting an alpha particle removes 2 protons and 2 neutrons, so atomic number drops by 2 and mass number by 4; beta decay raises Z by 1.');
 M('P7.7-02', 'What happens to a nucleus when it emits a <b>beta</b> particle?',
   ['Atomic number rises by 1, mass number unchanged', 'Atomic number falls by 1, mass number unchanged', 'Atomic number falls by 2, mass number falls by 4', 'Both numbers unchanged'],
   'A neutron turns into a proton, so there is one more proton but the same total of nucleons.');
@@ -286,7 +286,7 @@ MH('P7.11-03', 'A source has an activity of 300 Bq. How many nuclei decay in one
   ['18 000', '300', '5', '3000'],
   '300 Bq = 300 decays per second. 300 × 60 = <b>18 000</b>.');
 T('P7.12-03', 'After two half-lives, a quarter of the original unstable nuclei remain.', true,
-  'True. ½ × ½ = ¼.');
+  'True. Each half-life halves the remaining unstable nuclei: ½ × ½ = ¼ left after two half-lives, rather than dropping to zero.');
 MH('P7.13-03', 'A graph shows the count rate of a source falling from 600 counts/min to 150 counts/min in 10 minutes. What is the half-life?',
   ['5 minutes', '10 minutes', '2.5 minutes', '7.5 minutes'],
   '600 → 300 → 150 is 2 half-lives. 10 ÷ 2 = <b>5 minutes</b>.');
@@ -348,7 +348,7 @@ M('P3.18-01', 'A ray enters glass with an angle of incidence of 50° and an angl
   ['1.53', '1.67', '0.65', '20'],
   'n = sin i ÷ sin r = 0.766 ÷ 0.5 = <b>1.53</b>.');
 T('P3.18-02', 'Refractive index has no units.', true,
-  'True. It is a ratio of two sines.');
+  'True. Since n = sin i ÷ sin r is a ratio of two dimensionless sines (or two speeds in m/s), the units cancel out completely.');
 M('P3.19-01', 'In the glass block practical, how can you find the refractive index from several rays?',
   ['Plot sin i against sin r; the gradient is n', 'Measure the thickness of the block', 'Time how long light takes to cross the block', 'Plot i against r; the y-intercept is n'],
   'Using several rays and a graph gives a more reliable value than one ray.');
@@ -439,7 +439,7 @@ MH('P7.22-02', 'Which of these is <b>not</b> a job of the shielding around a rea
   'The rate is controlled by the control rods, not the shielding.');
 M('P7.23-01', 'What is the difference between fission and fusion?',
   ['Fission splits a large nucleus; fusion joins small nuclei', 'Fission joins small nuclei; fusion splits a large nucleus', 'Fission happens in stars; fusion happens in power stations', 'Fission releases energy; fusion takes in energy'],
-  'Both release energy.');
+  'Fission splits a large unstable nucleus (power stations); fusion joins small nuclei (stars). Both processes release nuclear energy.');
 T('P7.23-02', 'Nuclear power stations today use fusion to generate electricity.', false,
   'False. They use fission. Fusion power is still being developed.');
 M('P7.24-01', 'What is nuclear fusion?',
@@ -471,10 +471,10 @@ T('P3.4-05', 'When a sound wave travels across a room, the air particles move fr
   'False. The particles vibrate about fixed positions. Only the energy travels across the room.');
 M('P3.6-04', 'A pendulum swings back and forth 5 times every second. What is its time period?',
   ['0.2 s', '5 s', '0.5 s', '2 s'],
-  'f = 5 Hz, so T = 1 ÷ 5 = <b>0.2 s</b>.');
+  '5 swings per second means f = 5 Hz, so T = 1 ÷ f = 1 ÷ 5 = <b>0.2 s</b>. Confusing frequency with period gives the trap answer 5 s.');
 M('P3.7-04', 'A sound wave has a frequency of 680 Hz in air, where sound travels at 340 m/s. What is its wavelength?',
   ['0.5 m', '2 m', '231 200 m', '1020 m'],
-  'λ = v ÷ f = 340 ÷ 680 = <b>0.5 m</b>.');
+  'Rearranging v = f × λ gives λ = v ÷ f = 340 ÷ 680 = <b>0.5 m</b>. Dividing the larger number by the smaller gives the wrong answer 2 m.');
 M('P3.8-05', 'A car sounds its horn as it drives past you. How does the pitch change?',
   ['Higher as it approaches, then lower as it moves away', 'Lower as it approaches, then higher as it moves away', 'It stays the same the whole time', 'It gets higher the whole time'],
   'Doppler effect: shorter wavelength in front of a moving source, longer behind it.');
@@ -514,7 +514,7 @@ T('P3.18-04', 'A material with a higher refractive index bends light more.', tru
   'True. For the same angle of incidence, the angle of refraction is smaller.');
 M('P3.19-04', 'In the glass block practical, why is a protractor needed?',
   ['To measure the angles of incidence and refraction', 'To measure the thickness and width of the glass block', 'To measure how long the ray takes to cross the block', 'To measure the wavelength of the light from the ray box'],
-  'You then calculate n = sin i ÷ sin r.');
+  'A protractor measures angles i and r from the normal (not the glass surface) so you can find n = sin i ÷ sin r; rulers measure length.');
 MH('P3.19-05', 'A student plots sin i (y-axis) against sin r (x-axis). The line has a gradient of 1.5. What is the refractive index?',
   ['1.5', '0.67', '3.0', '1.0'],
   'sin i = n × sin r, so the gradient is n = <b>1.5</b>.');
@@ -550,7 +550,7 @@ T('P7.4-05', 'Alpha, beta and gamma are all emitted from the nucleus.', true,
   'True. They come from unstable nuclei, not from the electron shells.');
 M('P7.6-04', 'In the penetration practical, why is the background count measured first?',
   ['So it can be subtracted from each reading', 'To check the radioactive source is working', 'To give the Geiger counter time to warm up', 'To find the half-life of the source used'],
-  'Background radiation is always present.');
+  'Background radiation is always present, so you subtract it from every reading to find the count due to the source alone, not to warm up.');
 M('P7.6-05', 'Which safety step is needed in the penetration practical?',
   ['Handle the source with tongs and put it back in its lead box quickly', 'Stand behind the Geiger counter, as it blocks the radiation', 'Hold the source in a gloved hand so the radiation can’t reach you', 'Leave the source out of its box so you can use it again later'],
   'Distance, short time and shielding reduce the dose.');
@@ -589,7 +589,7 @@ M('P7.15-05', 'Radon gas is breathed in and some decays inside the lungs. Is thi
   ['Contamination', 'Irradiation', 'Neither', 'Both'],
   'The radioactive material is inside the body, so it is contamination.');
 T('P7.16-04', 'Ionising radiation can cause mutations in DNA.', true,
-  'True. Mutations can lead to cancer.');
+  'True. Ionising radiation knocks electrons off atoms in living cells, damaging DNA and causing mutations that can lead to cancer.');
 MH('P7.16-05', 'How can the risks from radioactive waste be reduced?',
   ['Seal it in containers and store it securely deep underground', 'Dilute it in a large river so the radiation is spread out', 'Burn it in an incinerator to destroy the radioactivity', 'Bury it in shallow pits near towns so it is easy to check'],
   'Long-lived waste must be isolated from people and the environment for a very long time.');
@@ -614,7 +614,7 @@ T('P7.19-05', 'Fission of U-235 always produces the same two daughter nuclei.', 
   'False. Many different pairs of daughter nuclei are possible.');
 M('P7.20-03', 'Why is a chain reaction possible in uranium-235?',
   ['Each fission releases neutrons that can cause more fissions', 'Uranium-235 has a very short half-life', 'Each fission releases protons that split other nuclei', 'Each fission releases gamma rays that split other nuclei'],
-  'One neutron in, 2–3 neutrons out.');
+  'Absorbing one neutron splits U-235 and releases 2–3 more neutrons that can split further nuclei; protons and gamma rays do not cause fission.');
 T('P7.20-04', 'In a nuclear power station, the chain reaction is controlled so that on average one neutron from each fission causes another fission.', true,
   'True. This keeps the rate of fission (and heat output) steady.');
 MH('P7.20-05', 'What would happen to a chain reaction if most neutrons escaped from the fuel without hitting U-235 nuclei?',
@@ -633,7 +633,7 @@ M('P7.22-05', 'Who does the shielding around a nuclear reactor mainly protect?',
   'It absorbs radiation that would otherwise escape from the core.');
 M('P7.23-03', 'Which process happens in the core of the Sun?',
   ['Fusion', 'Fission', 'Alpha decay', 'Combustion'],
-  'Hydrogen nuclei fuse to make helium.');
+  'Under extreme core temperature and pressure, hydrogen nuclei undergo nuclear fusion to form helium; the Sun is not burning fuel in oxygen.');
 M('P7.23-04', 'Which uses large, heavy nuclei as its fuel?',
   ['Fission', 'Fusion', 'Both', 'Neither'],
   'Fission splits heavy nuclei like U-235. Fusion joins light nuclei like hydrogen.');
@@ -649,7 +649,7 @@ MH('P7.24-05', 'Which statement about the mass in fusion is correct?',
   'A small loss of mass goes with the release of energy.');
 M('P7.25-02', 'Why do stars give out so much light and heat?',
   ['Fusion in their cores releases huge amounts of energy', 'They are burning hydrogen gas in oxygen', 'Fission of uranium in their cores releases energy', 'They reflect light that comes from other, brighter stars'],
-  'Fusion is the energy source for stars.');
+  'Nuclear fusion of light nuclei in a star’s core releases vast energy; stars are not burning gas in oxygen or running uranium fission.');
 T('P7.25-03', 'Stars get their energy from nuclear fission.', false,
   'False. Stars are powered by nuclear fusion.');
 MH('P7.25-04', 'Why can fusion happen in the core of a star?',
@@ -713,7 +713,7 @@ M('P1.7-01', 'On a velocity–time graph, what does a horizontal line above the 
   'Velocity is not changing, so acceleration is zero. (On a distance–time graph a flat line means stationary.)');
 M('P1.7-02', 'On a velocity–time graph, what does a straight line sloping downwards show?',
   ['Constant deceleration', 'Constant velocity', 'The object is stationary', 'Increasing acceleration'],
-  'Velocity is decreasing steadily.');
+  'A straight downward slope has a constant negative gradient, showing constant deceleration; a horizontal line shows constant velocity.');
 T('P1.7-03', 'A velocity–time graph and a distance–time graph of the same journey look the same.', false,
   'False. They show different things: e.g. constant speed is a sloping line on a distance–time graph but a flat line on a velocity–time graph.');
 MH('P1.7-04', 'A velocity–time graph shows a line sloping up, then flat, then sloping down to zero. Describe the motion.',
@@ -726,7 +726,7 @@ M('P1.8-02', 'On a velocity–time graph, the line rises from 2 m/s to 10 m/s ov
   ['2 m/s²', '2.5 m/s²', '3 m/s²', '32 m/s²'],
   'gradient = (10 − 2) ÷ 4 = <b>2 m/s²</b>.');
 T('P1.8-03', 'A steeper line on a velocity–time graph means a greater acceleration.', true,
-  'True. The gradient is the acceleration.');
+  'True. Acceleration equals the gradient (Δv ÷ t) of a velocity–time graph, so a steeper line means velocity changes faster each second.');
 M('P1.9-01', 'How do you find the distance travelled from a velocity–time graph?',
   ['Find the area under the line', 'Calculate the gradient', 'Read the final velocity', 'Multiply the gradient by the time'],
   'Area between the line and the time axis = distance travelled.');
@@ -760,7 +760,7 @@ M('P1.12-01', 'Which force acts between two charged balloons?',
   'Charged objects attract or repel each other with an electrostatic force.');
 M('P1.12-02', 'Which force keeps the Moon in orbit around the Earth?',
   ['Gravitational force', 'Electrostatic force', 'Magnetic force', 'Friction'],
-  'Gravity acts between any two masses.');
+  'Gravity attracts any two masses and pulls the Moon towards Earth to keep it in orbit; electrostatic, magnetic and friction forces do not.');
 T('P1.12-03', 'Gravitational and electrostatic forces can act without the objects touching.', true,
   'True. They are non-contact forces. Friction and air resistance are contact forces.');
 M('P1.13-01', 'What is the difference between a vector and a scalar quantity?',
@@ -787,13 +787,13 @@ M('P1.15-01', 'A box is pushed with 30 N to the right while friction acts with 1
   'Forces in opposite directions subtract: 30 − 10 = <b>20 N</b> in the direction of the bigger force.');
 M('P1.15-02', 'Two people push a car in the same direction with 200 N and 300 N. What is the resultant force?',
   ['500 N', '100 N', '250 N', '60 000 N'],
-  'Forces in the same direction add.');
+  'Forces acting in the same direction add: 200 + 300 = <b>500 N</b>. You only subtract (100 N) when forces act in opposite directions.');
 MH('P1.15-03', 'An object has a resultant force of zero acting on it. It is moving. What happens?',
   ['It carries on at a constant velocity', 'It gradually slows down and stops', 'It speeds up in the direction it moves', 'It changes direction and turns back'],
   'Balanced forces mean no acceleration: it keeps moving at the same speed in the same direction.');
 M('P1.16-01', 'In which direction does friction act on a moving object?',
   ['Opposite to the direction of motion', 'In the same direction as the motion', 'Always straight down, towards the ground', 'Always upwards, away from the ground'],
-  'Friction opposes motion.');
+  'Friction always acts opposite to the direction of motion (or attempted motion) between surfaces, never pushing the object forward or down.');
 T('P1.16-02', 'Air resistance is a type of friction.', true,
   'True. It opposes the motion of objects moving through air.');
 M('P1.16-03', 'Why do car tyres have tread?',
@@ -801,16 +801,16 @@ M('P1.16-03', 'Why do car tyres have tread?',
   'Friction between tyres and road lets a car accelerate, turn and stop.');
 M('P1.17-01', 'What resultant force makes a 1200 kg car accelerate at 2 m/s²?',
   ['2400 N', '600 N', '1202 N', '0.0017 N'],
-  'F = m × a = 1200 × 2 = <b>2400 N</b>.');
+  'Using F = m × a gives 1200 × 2 = <b>2400 N</b>. Dividing mass by acceleration gives 600 N, and adding them (1202 N) is wrong.');
 M('P1.17-02', 'A 5 kg trolley has a resultant force of 20 N on it. What is its acceleration?',
   ['4 m/s²', '100 m/s²', '0.25 m/s²', '15 m/s²'],
-  'a = F ÷ m = 20 ÷ 5 = <b>4 m/s²</b>.');
+  'Rearranging F = m × a gives a = F ÷ m = 20 ÷ 5 = <b>4 m/s²</b>. Multiplying gives 100 m/s² and dividing m by F gives 0.25 m/s².');
 MH('P1.17-03', 'The same force acts on a full trolley and an empty trolley. Which accelerates more, and why?',
   ['The empty one: a smaller mass gives a bigger acceleration', 'The full one: a bigger mass gives a bigger acceleration', 'Both the same: the same force gives the same acceleration', 'The full one: its extra weight pushes it forwards'],
   'a = F ÷ m, so a smaller mass gives a bigger acceleration.');
 M('P1.18-01', 'What is the weight of a 50 kg person on Earth? (g = 10 N/kg)',
   ['500 N', '5 N', '50 N', '60 N'],
-  'W = m × g = 50 × 10 = <b>500 N</b>.');
+  'Weight is a force: W = m × g = 50 × 10 = <b>500 N</b>. Mass (50 kg) is not weight, so 50 N confuses mass with weight and 5 N divides.');
 M('P1.18-02', 'What is the difference between mass and weight?',
   ['Mass is the amount of matter (kg); weight is the force of gravity on it (N)', 'Mass is the force of gravity on it (N); weight is the amount of matter (kg)', 'They are the same quantity, just measured in different units', 'Weight never changes, but mass depends on the gravitational field'],
   'Your mass is the same on the Moon, but your weight is less.');
@@ -906,10 +906,10 @@ MH('P2.3-04', 'Why do the cables for an electric cooker need to be thicker than 
   'A larger current produces more heating in a wire, so cookers need low-resistance, thick cables.');
 M('P2.4-01', 'A kettle runs on 230 V and draws 10 A. What is its power?',
   ['2300 W', '23 W', '240 W', '0.043 W'],
-  'P = I × V = 10 × 230 = <b>2300 W</b>.');
+  'Electrical power P = I × V = 10 × 230 = <b>2300 W</b>. Dividing voltage by current gives 23 (which is resistance in Ω, not power).');
 M('P2.4-02', 'A 920 W microwave runs on 230 V. What current does it draw?',
   ['4 A', '211 600 A', '0.25 A', '690 A'],
-  'I = P ÷ V = 920 ÷ 230 = <b>4 A</b>.');
+  'Rearranging P = I × V gives I = P ÷ V = 920 ÷ 230 = <b>4 A</b>. Multiplying gives 211 600 A and dividing V by P gives 0.25 A.');
 MH('P2.4-03', 'A hair dryer is rated 920 W, 230 V. Fuses of 3 A, 5 A and 13 A are available. Which should be fitted?',
   ['5 A', '3 A', '13 A', 'No fuse is needed'],
   'I = 920 ÷ 230 = 4 A. Choose the fuse just above the normal current: 3 A would blow in normal use, and 13 A would let too big a current flow before blowing.');
@@ -929,7 +929,7 @@ M('P2.6-01', 'What kind of current does a battery supply?',
   'Direct current flows in one direction only.');
 M('P2.6-02', 'What is <b>alternating current</b> (a.c.)?',
   ['Current that keeps changing direction', 'Current that flows in one direction only', 'Current from a battery', 'Current that changes size but not direction'],
-  'Mains electricity is a.c.');
+  'Alternating current (like UK mains) repeatedly reverses direction, whereas direct current (d.c., from a battery) flows one way only.');
 T('P2.6-03', 'Mains electricity is direct current.', false,
   'False. Mains electricity is alternating current (a.c.). Cells and batteries supply direct current (d.c.).');
 MH('P2.6-04', 'On an oscilloscope, which trace shows direct current from a battery?',
@@ -956,7 +956,7 @@ M('P2.8-02', 'More identical bulbs are added in series to a circuit. What happen
   'More resistance in series → smaller current for the same voltage.');
 MH('P2.8-03', 'In a series circuit, a cell is replaced by one with double the voltage. What happens to the current?',
   ['It doubles (if the resistance stays the same)', 'It halves, because the voltage is shared', 'It stays the same, because current is fixed', 'It goes up four times, because it is squared'],
-  'I = V ÷ R, so doubling V doubles I.');
+  'Since I = V ÷ R, doubling voltage V at constant resistance doubles current I; current is not fixed and does not halve or quadruple.');
 T('P2.8-04', 'Current gets used up as it flows through a bulb.', false,
   'False. The current is the same before and after the bulb. It is energy that is transferred, not current used up.');
 M('P2.9-01', 'What does the I–V graph of a resistor at constant temperature look like?',
@@ -973,9 +973,9 @@ MH('P2.9-04', 'To investigate how current varies with voltage, where should the 
   'A variable resistor or variable power supply is used to change the voltage.');
 M('P2.10-01', 'The resistance in a circuit is increased. What happens to the current (if the voltage is unchanged)?',
   ['It decreases', 'It increases', 'It stays the same', 'It reverses direction'],
-  'More resistance → less current.');
+  'From I = V ÷ R, larger resistance opposes charge flow more strongly, so current decreases; it does not stay the same or reverse.');
 T('P2.10-02', 'Adding a resistor in series makes the current in a circuit smaller.', true,
-  'True. The total resistance increases.');
+  'True. Resistors in series add up to increase total resistance, so for the same supply voltage I = V ÷ R gives a smaller current.');
 MH('P2.10-03', 'A variable resistor is used to dim a lamp. How does it work?',
   ['Increasing its resistance reduces the current through the lamp', 'Increasing its resistance increases the voltage of the cell', 'It stores energy so the lamp needs less', 'It changes a.c. into d.c.'],
   'Less current means the lamp transfers energy more slowly, so it is dimmer.');
@@ -1000,33 +1000,33 @@ T('P2.12-03', 'An LED will light up whichever way round it is connected.', false
   'False. An LED is a diode, so current flows (and it lights) in one direction only.');
 M('P2.12-04', 'A lamp in a circuit does not light. Which is a possible reason?',
   ['There is a break in the circuit', 'The current is far too large', 'The cell voltage is too high', 'The wires are too thick'],
-  'No current, no light.');
+  'Charge can only flow around a complete closed loop, so any break stops the current everywhere; thicker wires lower resistance and help.');
 M('P2.13-01', 'A resistor has a current of 2 A through it and a voltage of 12 V across it. What is its resistance?',
   ['6 Ω', '24 Ω', '0.17 Ω', '14 Ω'],
-  'R = V ÷ I = 12 ÷ 2 = <b>6 Ω</b>.');
+  'Rearranging V = I × R gives R = V ÷ I = 12 ÷ 2 = <b>6 Ω</b>. Multiplying V and I gives 24 (power in W), and I ÷ V gives 0.17.');
 M('P2.13-02', 'A 10 Ω resistor has 0.5 A flowing through it. What is the voltage across it?',
   ['5 V', '20 V', '0.05 V', '10.5 V'],
-  'V = I × R = 0.5 × 10 = <b>5 V</b>.');
+  'Using V = I × R gives 0.5 × 10 = <b>5 V</b>. Dividing R by I gives 20 V and dividing I by R gives 0.05 V — always multiply I and R.');
 M('P2.13-03', 'What is the unit of resistance?',
   ['The ohm (Ω)', 'The volt (V)', 'The ampere (A)', 'The watt (W)'],
-  'V = I × R, so 1 Ω = 1 V per A.');
+  'Resistance is measured in ohms (Ω), where 1 Ω = 1 V/A. Volts measure voltage, amperes measure current, and watts measure power.');
 MH('P2.13-04', 'A 230 V supply is connected to a heater of resistance 46 Ω. What current flows?',
   ['5 A', '10 580 A', '0.2 A', '184 A'],
-  'I = V ÷ R = 230 ÷ 46 = <b>5 A</b>.');
+  'Rearranging V = I × R gives I = V ÷ R = 230 ÷ 46 = <b>5 A</b>. Multiplying V and R gives 10 580 A, and dividing R by V gives 0.2 A.');
 M('P2.14-01', 'What is electric current?',
   ['The rate of flow of charge', 'The energy carried by each charge', 'The force that pushes electrons', 'The amount of charge stored in a battery'],
-  'Current = charge ÷ time.');
+  'Current is the rate of flow of charge (I = Q ÷ t), not the energy per charge (which is voltage) or total charge stored in a battery.');
 T('P2.14-02', 'A bigger current means more charge flows past a point each second.', true,
-  'True. 1 A = 1 coulomb per second.');
+  'True. Current is the rate of flow of charge (1 A = 1 C/s), so a larger current transfers more coulombs past a point every second.');
 M('P2.14-03', 'Which unit is the same as one ampere?',
   ['One coulomb per second', 'One joule per coulomb', 'One volt per ohm squared', 'One watt per second'],
-  'I = Q ÷ t, so 1 A = 1 C/s.');
+  'Since I = Q ÷ t, 1 ampere equals 1 coulomb per second (1 C/s). One joule per coulomb is 1 volt, not 1 ampere.');
 M('P2.15-01', 'A current of 3 A flows for 20 s. How much charge flows?',
   ['60 C', '6.7 C', '23 C', '0.15 C'],
-  'Q = I × t = 3 × 20 = <b>60 C</b>.');
+  'Using Q = I × t gives 3 × 20 = <b>60 C</b>. Dividing time by current gives 6.7 C and adding them (23 C) confuses multiplication.');
 M('P2.15-02', 'What is the unit of charge?',
   ['The coulomb (C)', 'The ampere (A)', 'The joule (J)', 'The volt (V)'],
-  'Q = I × t: amps × seconds = coulombs.');
+  'Electric charge is measured in coulombs (C), since Q = I × t (A × s). Amperes measure current, joules energy, and volts voltage.');
 MH('P2.15-03', '1200 C of charge flows through a lamp in 10 minutes. What is the current?',
   ['2 A', '120 A', '12 000 A', '0.5 A'],
   'I = Q ÷ t = 1200 ÷ 600 s = <b>2 A</b>. Convert minutes to seconds first.');
@@ -1045,7 +1045,7 @@ M('P2.17-02', 'Why is current conserved at a junction?',
   ['Charge can’t be created or destroyed, so what flows in must flow out', 'The junction stores some of the charge, then lets it go later', 'Current is used up at junctions, so the branches carry less', 'Electrons speed up at a junction, so the current stays the same'],
   'The total current into a junction equals the total current out.');
 T('P2.17-03', 'The total current entering a junction equals the total current leaving it.', true,
-  'True. Current is conserved.');
+  'True. Charge is conserved and current is never used up in a circuit, so all current entering a junction must leave through the branches.');
 MH('P2.17-04', 'A parallel circuit has two branches carrying 0.4 A and 0.6 A. What does the ammeter next to the battery read?',
   ['1.0 A', '0.2 A', '0.5 A', '0.24 A'],
   'The branch currents add: 0.4 + 0.6 = <b>1.0 A</b>.');
@@ -1075,19 +1075,19 @@ M('P2.20-01', 'What is meant by a voltage of 1 volt?',
   ['1 joule of energy transferred per coulomb of charge', '1 coulomb of charge flowing past each second', '1 joule of energy transferred each second', '1 coulomb of charge per joule of energy'],
   'Voltage is energy transferred per unit charge.');
 T('P2.20-02', 'A volt is a joule per coulomb.', true,
-  'True. Voltage = energy ÷ charge.');
+  'True. Voltage is energy transferred per unit charge (V = E ÷ Q), so 1 V = 1 J/C; do not confuse it with current (1 A = 1 C/s).');
 M('P2.20-03', 'A 9 V battery is used. How much energy does each coulomb of charge carry from the battery?',
   ['9 J', '1 J', '0.11 J', '18 J'],
-  '9 V means 9 J per coulomb.');
+  'Because 1 volt means 1 joule per coulomb, a 9 V battery transfers <b>9 J</b> of energy to every 1 C of charge (not 1 J or 18 J).');
 M('P2.21-01', '50 C of charge passes through a 12 V lamp. How much energy is transferred?',
   ['600 J', '4.2 J', '62 J', '0.24 J'],
-  'E = Q × V = 50 × 12 = <b>600 J</b>.');
+  'Using E = Q × V gives 50 × 12 = <b>600 J</b>. Dividing Q by V gives 4.2 J and adding them gives 62 J — energy is charge × voltage.');
 M('P2.21-02', 'Which equation links energy transferred, charge and voltage?',
   ['E = Q × V', 'E = I × R', 'E = Q ÷ t', 'E = V ÷ Q'],
-  'Energy transferred = charge × voltage.');
+  'Since voltage is energy per unit charge (V = E ÷ Q), rearranging gives E = Q × V. I × R gives voltage and Q ÷ t gives current.');
 MH('P2.21-03', 'A charge of 30 C transfers 360 J of energy as it passes through a motor. What is the voltage across the motor?',
   ['12 V', '10 800 V', '0.083 V', '390 V'],
-  'V = E ÷ Q = 360 ÷ 30 = <b>12 V</b>.');
+  'Rearranging E = Q × V gives V = E ÷ Q = 360 ÷ 30 = <b>12 V</b>. Multiplying gives 10 800 V and dividing Q by E gives 0.083 V.');
 M('P1.8-04', 'A velocity–time graph has a horizontal line. What is the acceleration?',
   ['Zero', 'Constant and positive', 'Constant and negative', 'Increasing'],
   'A flat line has a gradient of zero, so the velocity is not changing.');
@@ -1117,7 +1117,7 @@ M('P2.10-04', 'Two identical lamps are connected one after the other (in series)
   'More resistance in series → smaller current.');
 M('P2.14-04', 'What are the units of current, charge and time?',
   ['Amperes, coulombs and seconds', 'Volts, joules and seconds', 'Amperes, joules and minutes', 'Ohms, coulombs and seconds'],
-  'Current (A) = charge (C) ÷ time (s).');
+  'In Q = I × t, current is in amperes (A), charge in coulombs (C) and time in seconds (s); joules measure energy and ohms resistance.');
 M('P2.16-04', 'Why are copper wires used for electrical cables?',
   ['Abundant delocalised electrons make copper a good conductor', 'High electrical resistance stops copper wires overheating', 'Mobile positive copper ions flow along the wire to carry charge', 'Strong ferromagnetism pulls current smoothly along copper cable'],
   'Free (delocalised) electrons make metals like copper good conductors.');
@@ -1131,15 +1131,15 @@ M('P1.18-05', 'What is the unit of gravitational field strength?',
   ['N/kg', 'kg/N', 'm/s', 'N'],
   'g = W ÷ m, so its unit is newtons per kilogram. On Earth g ≈ 10 N/kg.');
 T('P1.4-04', 'Speed is measured in metres per second (m/s).', true,
-  'True. Speed = distance (m) ÷ time (s).');
+  'True. Average speed = distance ÷ time, so dividing metres by seconds gives the SI unit m/s (whereas m/s² is acceleration).');
 M('P2.4-05', 'What is the unit of power?',
   ['The watt (W)', 'The volt (V)', 'The joule (J)', 'The ampere (A)'],
-  '1 W = 1 joule per second.');
+  'Power is the rate of energy transfer, measured in watts (1 W = 1 J/s). Joules measure total energy, volts voltage, and amps current.');
 T('P2.21-04', 'Energy transferred is measured in watts.', false,
   'False. Energy is measured in joules (J). The watt is the unit of power: joules per second.');
 M('P3.3-08', 'What is the unit of frequency?',
   ['The hertz (Hz)', 'The second (s)', 'The metre (m)', 'The metre per second (m/s)'],
-  '1 Hz = one wave per second.');
+  'Frequency is waves per second, measured in hertz (1 Hz = 1 wave/s). Seconds measure time period, metres wavelength, and m/s speed.');
 T('P3.6-05', 'The time period of a wave is measured in hertz.', false,
   'False. Time period is measured in seconds (s). Frequency is measured in hertz (Hz).');
 M('P3.15-05', 'In what unit are the angles of incidence and reflection measured?',
@@ -1155,7 +1155,7 @@ M('P4.2-01', 'A stretched spring stores energy in which store?',
   'Elastic stores fill when objects are stretched, squashed or bent.');
 M('P4.2-02', 'A battery-powered torch is switched on. What is the main energy transfer?',
   ['Chemical store → electrical work → light + thermal', 'Kinetic store → mechanical work → chemical + light', 'Nuclear store → radiation pathway → kinetic + sound', 'Thermal store → heating pathway → chemical + light'],
-  'The battery\'s chemical store empties.');
+  'The battery’s chemical store transfers energy electrically to the bulb, which emits light and heats its surroundings (thermal store).');
 M('P4.2-03', 'Food and fuels are examples of which energy store?',
   ['Chemical', 'Thermal', 'Kinetic', 'Magnetic'],
   'Energy is released by chemical reactions such as respiration or combustion.');
@@ -1166,7 +1166,7 @@ MH('P4.2-05', 'A ball is thrown straight up. Ignoring air resistance, which stor
   'Kinetic store empties into the gravitational store as it slows.');
 M('P4.3-01', 'What does the principle of conservation of energy say?',
   ['Energy cannot be created or destroyed, only transferred', 'Energy is used up whenever a device does useful work', 'Energy is created when fuels are burned in a power station', 'Energy is always transferred usefully if the device is new'],
-  'Total energy in = total energy out.');
+  'Total energy stays constant: it cannot be created or destroyed, only transferred between stores — wasted energy is dissipated, not destroyed.');
 M('P4.3-02', 'A motor is supplied with 500 J. It transfers 350 J to its kinetic store. How much is wasted?',
   ['150 J', '850 J', '350 J', '500 J'],
   'Total out = total in, so 500 − 350 = <b>150 J</b>, mostly by heating.');
@@ -1180,7 +1180,7 @@ M('P4.4-01', 'A lamp is supplied with 200 J and gives out 40 J of light. What is
   'Efficiency = useful ÷ total = 40 ÷ 200 = <b>0.2</b>.');
 M('P4.4-02', 'Which is the correct equation for efficiency?',
   ['useful energy output ÷ total energy input', 'total energy input ÷ useful energy output', 'useful energy output × total energy input', 'wasted energy ÷ useful energy output'],
-  'Multiply by 100 for a percentage.');
+  'Efficiency = useful output ÷ total input (× 100% for a percentage), so it is always ≤ 1 (100%); inverting it gives values above 100%.');
 T('P4.4-03', 'A device can have an efficiency greater than 100%.', false,
   'False. That would mean energy was created.');
 MH('P4.4-04', 'A motor is 25% efficient and gives 300 J of useful work. How much energy was supplied?',
@@ -1188,13 +1188,13 @@ MH('P4.4-04', 'A motor is 25% efficient and gives 300 J of useful work. How much
   'Total = useful ÷ efficiency = 300 ÷ 0.25 = <b>1200 J</b>.');
 M('P4.5-01', 'In a Sankey diagram, what does the width of each arrow show?',
   ['The amount of energy transferred', 'The speed of the transfer', 'The type of energy store', 'The time the device is used'],
-  'Wide arrows mean lots of energy.');
+  'Arrow width is proportional to the energy transferred (total output width equals input width), not the speed, time or store type.');
 M('P4.5-02', 'What is the main wasted energy in a filament lamp?',
   ['Thermal energy to the surroundings', 'Sound energy to the surroundings', 'Kinetic energy of the filament', 'Chemical energy in the filament'],
   'Filament lamps are very inefficient: most energy heats the surroundings.');
 MH('P4.5-03', 'In a Sankey diagram, the input arrow is 10 squares wide and the useful arrow is 3 squares. What is the efficiency?',
   ['30%', '70%', '3%', '13%'],
-  '3 ÷ 10 = 0.3 = <b>30%</b>.');
+  'Efficiency = useful ÷ total = (3 ÷ 10) × 100% = <b>30%</b>. The remaining 7 squares (70%) represent the wasted energy, not efficiency.');
 T('P4.5-04', 'In an electric kettle, energy transferred to the thermal store of the water is useful.', true,
   'True. Energy heating the kettle body and air is wasted.');
 M('P4.6-01', 'How is thermal energy transferred through a metal spoon?',
@@ -1210,7 +1210,7 @@ MH('P4.6-04', 'Why are metals much better conductors than non-metals?',
   'Free electrons move through the metal and transfer energy.');
 M('P4.7-01', 'Why does warm air rise?',
   ['It expands, becomes less dense and floats up', 'Its particles get bigger, so it gets lighter', 'It contracts, so it becomes much more dense', 'Cold air is attracted downwards by the ground'],
-  'This sets up a convection current.');
+  'Heating makes air molecules move faster and spread further apart, lowering density so it rises; the particles themselves do not grow bigger.');
 M('P4.7-02', 'Why is the heating element in a kettle at the bottom?',
   ['Heated water rises and cooler water sinks, so convection heats all the water', 'Water conducts heat downwards well, so the bottom must be heated first', 'Radiation travels upwards more easily from the bottom of the kettle', 'The element is heavy, so placing it low stops the kettle falling over'],
   'Convection currents circulate the water.');
@@ -1238,7 +1238,7 @@ M('P4.9-02', 'Rods of different metals have wax on one end and are heated at the
   'Energy was conducted along that rod fastest.');
 MH('P4.9-03', 'To compare radiation absorbed by black and silver plates, why must the heater be the same distance from both?',
   ['So both plates receive the same amount of radiation: a fair test', 'So the two plates can conduct heat across to each other', 'So stronger convection currents are set up near the plates', 'So the wax on both plates will melt at exactly the same time'],
-  'Only the surface colour should change.');
+  'Keeping distance equal controls the radiation intensity reaching each plate so only surface colour varies, ensuring a fair comparison.');
 T('P4.9-04', 'A crystal of potassium manganate(VII) in water can be used to show convection currents.', true,
   'True. The purple colour follows the moving water when it is heated.');
 M('P4.10-01', 'Why does loft insulation reduce energy loss from a house?',
@@ -1254,23 +1254,23 @@ T('P4.10-04', 'Cavity wall insulation works by trapping pockets of air.', true,
   'True. Trapped air is a poor conductor and cannot convect.');
 M('P4.11-01', 'A 20 N force pushes a box 3 m. How much work is done?',
   ['60 J', '6.7 J', '23 J', '0.15 J'],
-  'W = F × d = 20 × 3 = <b>60 J</b>.');
+  'Work done W = F × d = 20 × 3 = <b>60 J</b>. Multiply force by distance moved in the force’s direction; dividing gives 6.7 J.');
 M('P4.11-02', 'What is the unit of work done?',
   ['Joule (J)', 'Newton (N)', 'Watt (W)', 'Newton per metre (N/m)'],
-  '1 J = 1 N × 1 m.');
+  'Work done equals energy transferred, so its unit is the joule (1 J = 1 N × 1 m). Newtons measure force and watts measure power.');
 T('P4.11-03', 'If you push hard on a wall and it does not move, you do no work on it.', true,
   'True. Work is only done if the force moves something in its direction.');
 MH('P4.11-04', '450 J of work is done pushing a trolley 15 m. What is the force?',
   ['30 N', '6750 N', '465 N', '0.033 N'],
-  'F = W ÷ d = 450 ÷ 15 = <b>30 N</b>.');
+  'Rearranging W = F × d gives F = W ÷ d = 450 ÷ 15 = <b>30 N</b>. Multiplying gives 6750 N, and dividing d by W gives 0.033 N.');
 M('P4.12-01', 'A person does 500 J of work lifting a box. How much energy is transferred?',
   ['500 J', '250 J', '1000 J', '0 J'],
-  'Work done = energy transferred.');
+  'Work done is always equal to energy transferred, so 500 J of work transfers exactly <b>500 J</b> to the box’s GPE store, not half or double.');
 T('P4.12-02', 'Work done against friction transfers energy to thermal stores.', true,
-  'True. Rubbing surfaces warm up.');
+  'True. Friction opposes motion and transfers energy mechanically into the thermal stores of the rubbing surfaces and air, warming them.');
 M('P4.12-03', 'When a car brakes, work is done by friction. Where does the kinetic energy go?',
   ['Transferred to thermal stores of brake discs and air', 'Converted back into chemical energy inside the fuel tank', 'Stored as gravitational potential energy in the tyres', 'Destroyed completely by friction between pads and discs'],
-  'The brakes get hot.');
+  'Friction transfers the car’s kinetic energy into the thermal stores of the brake discs and air; energy is conserved, never destroyed.');
 MH('P4.12-04', 'A 2 N friction force acts on a sliding block for 5 m. How much does the thermal store increase by?',
   ['10 J', '2.5 J', '7 J', '0.4 J'],
   'Work against friction = 2 × 5 = <b>10 J</b>, all transferred by heating.');
@@ -1284,15 +1284,15 @@ T('P4.13-03', 'Doubling the height an object is lifted makes its gain in GPE fou
   'False. GPE = mgh is proportional to height, so doubling the height doubles the GPE.');
 M('P4.14-01', 'What is the equation for kinetic energy?',
   ['KE = ½ × m × v²', 'KE = m × g × h', 'KE = m × v', 'KE = ½ × m × v'],
-  'Speed is squared.');
+  'Kinetic energy is KE = ½ × m × v² (with speed squared). Note that m × g × h is GPE, while m × v and ½ × m × v omit the v² or ½.');
 M('P4.14-02', 'A 4 kg ball moves at 3 m/s. What is its kinetic energy?',
   ['18 J', '6 J', '12 J', '36 J'],
-  'KE = ½ × 4 × 3² = <b>18 J</b>.');
+  'Using KE = ½ × m × v² gives ½ × 4 × 3² = 2 × 9 = <b>18 J</b>. Forgetting to square v gives 6 J, and forgetting the ½ gives 36 J.');
 TH('P4.14-03', 'Doubling the speed of a car doubles its kinetic energy.', false,
   'False. KE depends on v², so doubling the speed makes the KE four times bigger.');
 M('P4.15-01', 'A ball is dropped from a height. Ignoring air resistance, what happens to its GPE as it falls?',
   ['It is transferred to its kinetic store', 'It stays the same until it lands', 'It is destroyed', 'It is transferred to its chemical store'],
-  'GPE lost = KE gained.');
+  'By conservation of energy, as height falls GPE decreases and transfers to the kinetic store (GPE lost = KE gained); energy is not destroyed.');
 MH('P4.15-02', 'A 1 kg ball falls 5 m. Ignoring air resistance, how fast is it moving just before it lands? (g = 10 N/kg)',
   ['10 m/s', '50 m/s', '5 m/s', '100 m/s'],
   'GPE = 1 × 10 × 5 = 50 J = ½ × 1 × v², so v² = 100 and v = <b>10 m/s</b>.');
@@ -1303,7 +1303,7 @@ M('P4.15-04', 'A roller coaster car rolls down a slope. Why is it slower at the 
   'That work transfers energy to thermal stores.');
 M('P4.16-01', 'What is power?',
   ['The rate of transfer of energy', 'The total energy transferred', 'The force on an object', 'The energy stored in a battery'],
-  'Power = energy transferred ÷ time.');
+  'Power is the rate of energy transfer (P = W ÷ t, in watts), not total energy transferred (joules) or force (newtons).');
 M('P4.16-02', 'One joule of energy transferred per second is equal to one…',
   ['Watt (W)', 'Newton (N)', 'Volt (V)', 'Coulomb (C)'],
   'Power is rate of energy transfer, so 1 W = 1 J/s.');
@@ -1314,10 +1314,10 @@ MH('P4.16-04', 'Two students run up the same stairs. They have the same mass, bu
   'Same mass and height → same work; less time → more power.');
 M('P4.17-01', 'A motor does 600 J of work in 20 s. What is its power?',
   ['30 W', '12 000 W', '580 W', '0.033 W'],
-  'P = W ÷ t = 600 ÷ 20 = <b>30 W</b>.');
+  'Power P = W ÷ t = 600 ÷ 20 = <b>30 W</b>. Multiplying work and time gives 12 000 W, and dividing t by W gives 0.033 W.');
 M('P4.17-02', 'A 60 W lamp is on for 10 s. How much energy does it transfer?',
   ['600 J', '6 J', '70 J', '0.17 J'],
-  'E = P × t = 60 × 10 = <b>600 J</b>.');
+  'Rearranging P = E ÷ t gives E = P × t = 60 × 10 = <b>600 J</b>. Dividing P by t gives 6 J, and adding them (70 J) is incorrect.');
 MH('P4.17-03', 'A 2000 W kettle transfers 300 000 J. How long is it on for?',
   ['150 s', '600 s', '15 s', '1500 s'],
   't = E ÷ P = 300 000 ÷ 2000 = <b>150 s</b>.');
@@ -1330,7 +1330,7 @@ M('P5.3-01', 'What is the equation for density?',
   'Density equals mass divided by volume (ρ = m ÷ V), measured in kg/m³ or g/cm³.');
 M('P5.3-02', 'A block has mass 600 g and volume 200 cm³. What is its density?',
   ['3 g/cm³', '0.33 g/cm³', '120 000 g/cm³', '400 g/cm³'],
-  'ρ = 600 ÷ 200 = <b>3 g/cm³</b>.');
+  'Density ρ = m ÷ V = 600 ÷ 200 = <b>3 g/cm³</b>. Dividing V by m gives 0.33 g/cm³, and multiplying gives 120 000 g/cm³.');
 T('P5.3-03', 'An object will float in water if it is less dense than water.', true,
   'True. Water has a density of about 1 g/cm³ (1000 kg/m³).');
 MH('P5.3-04', 'A metal has density 8000 kg/m³. What is the mass of 0.002 m³ of it?',
@@ -1341,23 +1341,23 @@ M('P5.4-01', 'How can you find the volume of an irregular stone?',
   'The volume of water displaced equals the stone\'s volume.');
 M('P5.4-02', 'Which apparatus is used to measure the mass of an object for a density practical?',
   ['A top-pan (electronic) balance', 'A measuring cylinder with water', 'A newton meter (spring balance)', 'A metre rule and a set square'],
-  'Zero the balance first.');
+  'A zeroed top-pan balance measures mass in g or kg. A newton meter measures weight (force in N), and a measuring cylinder measures volume.');
 MH('P5.4-03', 'Why should you read the measuring cylinder at eye level at the bottom of the meniscus?',
   ['To avoid parallax error and get an accurate volume', 'To make the water level rise up to the next mark', 'To stop the water from evaporating while reading', 'To measure the mass of the object more accurately'],
   'Reading from above or below gives the wrong value.');
 T('P5.4-04', 'The volume of a regular cuboid can be found from length × width × height.', true,
-  'True. Use a ruler or vernier callipers.');
+  'True. Measure all three edges with a ruler or callipers and multiply (V = l × w × h); water displacement is only needed for irregular shapes.');
 M('P5.5-01', 'What is the equation for pressure?',
   ['pressure = force ÷ area', 'pressure = area ÷ force', 'pressure = force × area', 'pressure = mass ÷ volume'],
-  'p = F ÷ A, in pascals (Pa) or N/m².');
+  'Pressure is force per unit area, p = F ÷ A (in Pa or N/m²). Dividing area by force or multiplying them is wrong; mass ÷ volume is density.');
 M('P5.5-02', 'A 600 N person stands on 0.03 m² of floor. What pressure do they exert?',
   ['20 000 Pa', '18 Pa', '0.00005 Pa', '600 Pa'],
-  'p = 600 ÷ 0.03 = <b>20 000 Pa</b>.');
+  'Pressure p = F ÷ A = 600 ÷ 0.03 = <b>20 000 Pa</b>. Dividing by a small decimal gives a larger number; multiplying gives the wrong 18 Pa.');
 T('P5.5-03', 'Snowshoes reduce the pressure on snow by reducing the area in contact.', false,
   'False. They increase the area, so the same force gives a lower pressure.');
 MH('P5.5-04', 'Why does a sharp knife cut better than a blunt one?',
   ['Same force over a tiny edge area creates much higher pressure', 'Sharpening the blade multiplies the downward hand force tenfold', 'A sharp edge has a wider contact area that spreads out force', 'Sharp steel has lower friction, while pressure stays identical'],
-  'p = F ÷ A: smaller A means larger p.');
+  'Because p = F ÷ A, concentrating the same hand force onto a tiny edge area greatly increases pressure; the knife does not multiply your force.');
 M('P5.6-01', 'In a liquid at rest, in which directions does the pressure at a point act?',
   ['Equally in all directions', 'Only downwards, with depth', 'Only upwards, on objects', 'Only sideways, on the walls'],
   'That is why water spurts out sideways from holes in a container.');
@@ -1371,10 +1371,10 @@ MH('P5.6-04', 'Why is the wall of a dam much thicker at the bottom?',
   'Pressure at a point acts in all directions, including sideways against the wall.');
 M('P5.7-01', 'What is the equation for the pressure difference in a liquid?',
   ['pressure difference = height × density × g', 'pressure difference = force × area', 'pressure difference = density ÷ height', 'pressure difference = mass × g'],
-  'p = h × ρ × g.');
+  'Liquid pressure difference is p = h × ρ × g, increasing with depth, fluid density and g; m × g is weight, and F × A is not pressure.');
 M('P5.7-02', 'What is the pressure difference 2 m below the surface of water? (ρ = 1000 kg/m³, g = 10 N/kg)',
   ['20 000 Pa', '2000 Pa', '5000 Pa', '200 Pa'],
-  'p = 2 × 1000 × 10 = <b>20 000 Pa</b>.');
+  'Using p = h × ρ × g gives 2 × 1000 × 10 = <b>20 000 Pa</b>. Forgetting g = 10 gives 2000 Pa, and dividing instead of multiplying gives 5000 Pa.');
 T('P5.7-03', 'The pressure in a liquid increases with depth.', true,
   'True. p = hρg, so it is proportional to depth.');
 MH('P5.7-04', 'A diver goes from 5 m to 15 m deep in sea water (ρ = 1030 kg/m³, g = 10 N/kg). How much does the pressure on her increase?',
@@ -1393,10 +1393,10 @@ MH('P5.15-04', 'More gas is pumped into a rigid container at constant temperatur
   'Same speed, but more frequent collisions.');
 M('P5.16-01', 'What is the value of absolute zero in °C?',
   ['−273 °C', '0 °C', '−100 °C', '−373 °C'],
-  'Absolute zero is 0 K.');
+  'Absolute zero is 0 K = <b>−273 °C</b>, the lowest possible temperature. 0 °C is only the freezing point of water (273 K), not absolute zero.');
 M('P5.16-02', 'What happens to the particles of a substance at absolute zero?',
   ['Particles have minimum kinetic energy', 'Particles vibrate at maximum possible speed', 'All substances sublime directly into gas', 'Atomic nuclei split apart into free quarks'],
-  'You cannot get any colder.');
+  'At 0 K (−273 °C), particles have their minimum possible kinetic energy and exert zero gas pressure; you cannot cool matter any further.');
 T('P5.16-03', 'Nothing can be cooled below absolute zero.', true,
   'True. The particles cannot have less kinetic energy than at absolute zero.');
 MH('P5.16-04', 'Why is there a lowest possible temperature but no highest?',
@@ -1404,15 +1404,15 @@ MH('P5.16-04', 'Why is there a lowest possible temperature but no highest?',
   'Temperature is linked to particle kinetic energy.');
 M('P5.17-01', 'What is 27 °C in kelvin?',
   ['300 K', '246 K', '27 K', '−246 K'],
-  'K = °C + 273 = 27 + 273 = <b>300 K</b>.');
+  'Convert °C to K by adding 273: 27 + 273 = <b>300 K</b>. Subtracting instead gives 246 K or −246 K (kelvin temperatures are never negative).');
 M('P5.17-02', 'What is 373 K in °C?',
   ['100 °C', '646 °C', '0 °C', '−100 °C'],
-  '°C = K − 273 = <b>100 °C</b>.');
+  'Convert K to °C by subtracting 273: 373 − 273 = <b>100 °C</b> (boiling point of water). Adding 273 by mistake gives 646 °C.');
 T('P5.17-03', 'A temperature change of 1 K is the same as a change of 1 °C.', true,
   'True. The two scales only differ in where zero is.');
 MH('P5.17-04', 'What is −73 °C in kelvin?',
   ['200 K', '346 K', '−346 K', '73 K'],
-  '−73 + 273 = <b>200 K</b>.');
+  'Add 273 to convert °C to K: −73 + 273 = <b>200 K</b>. Ignoring the minus sign gives 346 K, and kelvin temperatures can never be negative.');
 M('P5.18-01', 'Why do gas molecules move faster when heated?',
   ['They gain kinetic energy from the heating', 'They become lighter as they warm up', 'They lose energy each time they hit the walls', 'The heating makes each molecule larger'],
   'Heating increases the average kinetic energy, so the average speed rises.');
@@ -1429,15 +1429,15 @@ M('P5.19-01', 'The Kelvin temperature of a gas is proportional to what?',
   'Double the Kelvin temperature → double the average KE.');
 MH('P5.19-02', 'A gas is heated from 200 K to 400 K. What happens to the average kinetic energy of its molecules?',
   ['It doubles', 'It stays the same', 'It halves', 'It increases by 200 times'],
-  'Average KE ∝ Kelvin temperature.');
+  'Average molecular kinetic energy is directly proportional to Kelvin temperature, so doubling T from 200 K to 400 K doubles average KE.');
 T('P5.19-03', 'Heating a gas from 10 °C to 20 °C doubles the average kinetic energy of its molecules.', false,
   'False. Use kelvin: 283 K → 293 K is only about a 3.5% increase.');
 M('P5.19-04', 'At which temperature do gas molecules have the greatest average kinetic energy?',
   ['400 K', '300 K', '100 °C', '0 °C'],
-  '400 K = 127 °C, the hottest of these.');
+  'Convert all to kelvin: 100 °C = 373 K and 0 °C = 273 K, so <b>400 K</b> (= 127 °C) is hottest and gives the greatest average kinetic energy.');
 M('P5.20-01', 'A fixed mass of gas is squashed to a smaller volume at constant temperature. What happens to its pressure?',
   ['It increases', 'It decreases', 'It stays the same', 'It drops to zero'],
-  'Molecules hit the walls more often.');
+  'In a smaller volume at the same speed, molecules hit the container walls more frequently per unit area, so pressure increases (not drops).');
 M('P5.20-02', 'A sealed can of gas is heated (constant volume). What happens to the pressure?',
   ['It increases', 'It decreases', 'It stays the same', 'It first falls, then rises'],
   'This is why aerosol cans must not be heated.');
@@ -1448,21 +1448,21 @@ MH('P5.20-04', 'Why does the pressure of a gas increase when its volume is decre
   'Speed is unchanged because the temperature is unchanged.');
 M('P5.21-01', 'Which equation links pressure and Kelvin temperature of a fixed mass of gas at constant volume?',
   ['p₁ ÷ T₁ = p₂ ÷ T₂', 'p₁ × T₁ = p₂ × T₂', 'p₁ × V₁ = p₂ × V₂', 'p₁ + T₁ = p₂ + T₂'],
-  'T must be in kelvin.');
+  'At constant volume, pressure is directly proportional to Kelvin temperature: p₁ ÷ T₁ = p₂ ÷ T₂ (T in K). p₁V₁ = p₂V₂ is for constant T.');
 M('P5.21-02', 'A gas at 100 kPa and 300 K is heated to 600 K at constant volume. What is the new pressure?',
   ['200 kPa', '50 kPa', '100 kPa', '400 kPa'],
-  'p₂ = 100 × 600 ÷ 300 = <b>200 kPa</b>.');
+  'Using p₁ ÷ T₁ = p₂ ÷ T₂ gives p₂ = 100 × 600 ÷ 300 = <b>200 kPa</b>. Doubling Kelvin temperature doubles pressure; 50 kPa inverts the ratio.');
 TH('P5.21-03', 'Heating a gas at constant volume from 20 °C to 40 °C doubles its pressure.', false,
   'False. In kelvin that is 293 K → 313 K, so the pressure only rises by about 7%.');
 M('P5.22-01', 'Which equation links pressure and volume of a fixed mass of gas at constant temperature?',
   ['p₁ × V₁ = p₂ × V₂', 'p₁ ÷ V₁ = p₂ ÷ V₂', 'p₁ × T₁ = p₂ × T₂', 'p₁ + V₁ = p₂ + V₂'],
-  'This is Boyle\'s law.');
+  'At constant temperature, pressure is inversely proportional to volume (Boyle’s law), so p₁ × V₁ = p₂ × V₂; dividing p by V is incorrect.');
 M('P5.22-02', 'A gas has a volume of 4 m³ at 100 kPa. It is squashed to 2 m³ at constant temperature. What is the new pressure?',
   ['200 kPa', '50 kPa', '400 kPa', '800 kPa'],
-  'p₂ = 100 × 4 ÷ 2 = <b>200 kPa</b>.');
+  'Using p₁V₁ = p₂V₂ gives p₂ = 100 × 4 ÷ 2 = <b>200 kPa</b>. Halving the volume doubles the pressure; getting 50 kPa inverts the relationship.');
 MH('P5.22-03', 'A syringe holds 30 cm³ of air at 100 kPa. The plunger is pushed until the pressure is 150 kPa. What is the new volume?',
   ['20 cm³', '45 cm³', '15 cm³', '25 cm³'],
-  'V₂ = 100 × 30 ÷ 150 = <b>20 cm³</b>.');
+  'Using p₁V₁ = p₂V₂ gives V₂ = 100 × 30 ÷ 150 = <b>20 cm³</b>. Higher pressure compresses the gas to a smaller volume, ruling out 45 cm³.');
 T('P5.22-04', 'For a fixed mass of gas at constant temperature, pressure ÷ volume stays the same.', false,
   'False. It is pressure × volume that stays the same (p₁V₁ = p₂V₂).');
 
@@ -1472,7 +1472,7 @@ M('P6.2-01', 'Which of these is a magnetic material?',
   'Iron, steel, nickel and cobalt are magnetic.');
 M('P6.2-02', 'Two north poles are brought close together. What happens?',
   ['They repel', 'They attract', 'Nothing happens', 'They attract, then repel'],
-  'Like poles repel; unlike poles attract.');
+  'Like magnetic poles (N–N or S–S) always repel each other, while unlike poles (N–S) attract — they never attract first then repel.');
 T('P6.2-03', 'A magnet will attract a piece of copper.', false,
   'False. Copper is not a magnetic material.');
 MH('P6.2-04', 'A bar of metal is attracted to both ends of a magnet. What does this show?',
@@ -1480,7 +1480,7 @@ MH('P6.2-04', 'A bar of metal is attracted to both ends of a magnet. What does t
   'Only repulsion proves something is a magnet.');
 M('P6.3-01', 'Why is soft iron used for the core of an electromagnet?',
   ['It magnetises and demagnetises easily', 'It stays magnetised permanently', 'It conducts electricity better than copper', 'It keeps its magnetism after the current is switched off'],
-  'The magnet can be switched off.');
+  'Soft iron is magnetically soft, so it strengthens the field when current flows and loses magnetism when switched off; steel stays magnetised.');
 M('P6.3-02', 'Which material is magnetically <b>hard</b>?',
   ['Steel', 'Soft iron', 'Copper', 'Plastic'],
   'Hard materials keep their magnetism, so they make permanent magnets.');
@@ -1499,7 +1499,7 @@ T('P6.4-03', 'Magnetic field lines can cross each other.', false,
   'False. They never cross, because the field can only have one direction at each point.');
 MH('P6.4-04', 'What does a magnetic field line show?',
   ['The direction of the force on a north pole placed at that point', 'The path that an electron always follows near a magnet', 'The direction of the force on a south pole at that point', 'The places where the magnet is hottest and most active'],
-  'Arrows go from N to S.');
+  'Magnetic field lines point from N to S, showing the force direction on a north pole placed there (not a south pole or an electron’s path).');
 M('P6.5-01', 'A steel paperclip hangs from a magnet and attracts another paperclip. Why?',
   ['Magnetic induction turns the first clip into a magnet', 'All steel paperclips are manufactured as permanent bar magnets', 'Friction transfers electrostatic charge between the two clips', 'Electric current flows from the bar magnet through both clips'],
   'Magnetism is induced in magnetic materials in a field.');
@@ -1507,7 +1507,7 @@ T('P6.5-02', 'An induced magnet always attracts the permanent magnet that induce
   'True. The near end of the induced magnet becomes the opposite pole.');
 M('P6.5-03', 'What happens to an induced magnet made of soft iron when it is taken out of the field?',
   ['It loses most of its magnetism', 'It becomes a stronger magnet', 'It becomes a permanent magnet', 'It reverses its poles'],
-  'Soft iron is magnetically soft.');
+  'Soft iron is magnetically soft, so it loses almost all its induced magnetism once removed from the field; steel would stay permanent.');
 MH('P6.5-04', 'The north pole of a magnet touches one end of an iron nail. What pole forms at that end of the nail?',
   ['A south pole', 'A north pole', 'No pole', 'Both poles'],
   'Opposite poles form, so the nail is attracted.');
@@ -1543,10 +1543,10 @@ T('P6.8-03', 'Reversing the current in a wire does not change the direction of i
   'False. Reversing the current reverses the field.');
 MH('P6.8-04', 'How can the magnetic field of a coil of wire (solenoid) be made stronger?',
   ['Add more turns, raise current or insert a soft iron core', 'Use fewer wire turns, lower current and widen the coil', 'Insert a solid perspex rod or copper core inside the coil', 'Replace insulated copper wire with shorter nichrome wire'],
-  'This is how an electromagnet works.');
+  'More turns, higher current or a soft iron core all strengthen an electromagnet; non-magnetic cores like copper or perspex do not help.');
 M('P6.12-01', 'Why is there a force on a current-carrying wire in a magnetic field?',
   ['The wire\'s own magnetic field interacts with the magnet\'s field', 'The magnet attracts the copper atoms inside the wire', 'The current in the wire heats the magnet and it expands', 'The electrons are repelled by the north pole of the magnet'],
-  'This is the motor effect.');
+  'The current creates a magnetic field around the wire that interacts with the magnet’s field (motor effect); copper itself is non-magnetic.');
 M('P6.12-02', 'In a loudspeaker, what makes the cone vibrate?',
   ['An alternating current in a coil in a magnetic field', 'A direct current heating the paper cone unevenly', 'A spinning magnet fixed to the middle of the cone', 'Air pressure from a small fan inside the speaker'],
   'The force on the coil keeps changing direction.');
@@ -1563,15 +1563,15 @@ M('P6.13-01', 'In the left-hand rule, what does the first finger represent?',
   'thuMb = Motion, First = Field, seCond = Current.');
 M('P6.13-02', 'In the left-hand rule, what does the thumb represent?',
   ['The force (motion)', 'The magnetic field', 'The current', 'The resistance'],
-  'All three are at right angles.');
+  'In Fleming’s left-hand rule, the thumb shows force (motion), the first finger shows magnetic field (N to S), and the second shows current.');
 T('P6.13-03', 'In the left-hand rule, the second finger shows the direction of the conventional current.', true,
-  'True. Current flows from + to −.');
+  'True. The second finger points in the conventional current direction (+ to −), which is opposite to the direction of electron flow.');
 MH('P6.13-04', 'A wire carries current into the page in a field pointing left to right. Using the left-hand rule, which way is the force?',
   ['Upwards (towards the top of the page)', 'Downwards (towards the bottom of the page)', 'To the left, against the direction of the field', 'Out of the page, opposite to the current'],
   'First finger right, second finger into the page → thumb points up.');
 M('P6.14-01', 'What happens to the force on a wire if the current is doubled?',
   ['It doubles', 'It halves', 'It stays the same', 'It reverses'],
-  'Force increases with current.');
+  'The motor-effect force is directly proportional to current, so doubling the current doubles the force; only reversing current flips direction.');
 M('P6.14-02', 'What happens to the force on a wire if the direction of the magnetic field is reversed?',
   ['The force reverses direction', 'The force becomes twice as big', 'The force disappears', 'Nothing changes'],
   'Reversing both field and current gives the original direction.');
@@ -1579,7 +1579,7 @@ T('P6.14-03', 'Using a stronger magnet decreases the force on a current-carrying
   'False. A stronger field gives a bigger force.');
 MH('P6.14-04', 'Both the current and the magnetic field direction are reversed. What happens to the force?',
   ['It stays in the same direction', 'It reverses its direction', 'It becomes zero straight away', 'It doubles in size but not direction'],
-  'Two reversals cancel out.');
+  'Reversing one factor flips the force direction, so reversing both current and field flips it twice — cancelling out to the same direction.');
 M('P6.15-01', 'When is a voltage induced in a wire?',
   ['When it moves through a magnetic field, cutting field lines', 'When it is held still right next to a strong magnet', 'When a steady current flows through it', 'When it is wound around a soft iron core'],
   'A changing field through a coil also induces a voltage.');
@@ -1593,7 +1593,7 @@ MH('P6.15-04', 'A magnet rests inside a coil. Why does the meter read zero?',
   'Induction needs movement or a changing field.');
 M('P6.16-01', 'In a simple generator, what is rotated to produce electricity?',
   ['A coil in a magnetic field (or a magnet in a coil)', 'A battery connected in a closed circuit', 'A magnet held still inside a coil', 'A soft iron core inside a coil carrying current'],
-  'This induces an alternating voltage.');
+  'Rotating a coil in a magnetic field (or magnet in a coil) cuts field lines and induces an alternating voltage; a stationary magnet induces none.');
 M('P6.16-02', 'Which would increase the output voltage of a generator?',
   ['Rotating the coil faster', 'Using a weaker magnet', 'Using fewer turns of wire', 'Rotating the coil more slowly'],
   'Faster rotation, more turns or a stronger field.');
@@ -1620,7 +1620,7 @@ M('P8.3-01', 'Why does an astronaut weigh less on the Moon than on Earth?',
   'Mass stays the same; weight = m × g changes.');
 M('P8.3-02', 'A 60 kg astronaut is on the Moon (g = 1.6 N/kg). What is their weight?',
   ['96 N', '60 N', '600 N', '37.5 N'],
-  'W = m × g = 60 × 1.6 = <b>96 N</b>.');
+  'Using W = m × g gives 60 × 1.6 = <b>96 N</b>. Mass stays 60 kg, not weight (60 N), and 600 N wrongly uses Earth’s g = 10 N/kg.');
 T('P8.3-03', 'Gravitational field strength is the same on every planet.', false,
   'False. It depends on the planet\'s mass and radius.');
 MH('P8.3-04', 'Why is g bigger on Jupiter than on Earth?',
@@ -1650,15 +1650,15 @@ MH('P8.5-04', 'How does a planet\'s orbit differ from a comet\'s?',
   'A comet\'s distance from the Sun changes greatly.');
 M('P8.6-01', 'Which equation links orbital speed, orbital radius and time period?',
   ['v = 2πr ÷ T', 'v = T ÷ 2πr', 'v = 2πT ÷ r', 'v = r ÷ T'],
-  '2πr is the circumference of the orbit.');
+  'Speed = distance ÷ time, and one circular orbit has circumference 2πr, so v = 2πr ÷ T. Using r ÷ T misses 2π, and T ÷ 2πr is inverted.');
 MH('P8.6-02', 'A satellite orbits at radius 7 000 000 m with a period of 6000 s. What is its orbital speed? (π ≈ 3.14)',
   ['About 7300 m/s', 'About 1170 m/s', 'About 3700 m/s', 'About 44 000 m/s'],
   'v = 2πr ÷ T = 2 × 3.14 × 7 000 000 ÷ 6000 ≈ <b>7300 m/s</b>.');
 T('P8.6-03', 'In the equation v = 2πr ÷ T, T is the time for one complete orbit.', true,
-  'True. T is the time period.');
+  'True. T is the orbital time period (time for one full circumference 2πr), so dividing 2πr by T gives the constant orbital speed v.');
 M('P8.6-04', 'What does 2πr represent for a circular orbit?',
   ['The distance travelled in one orbit', 'The time taken for one orbit', 'The speed of the orbiting object', 'The area inside the orbit'],
-  'The circumference of the circle.');
+  '2πr is the circumference of a circle of radius r — the total distance travelled in one full orbit (not its area πr² or time period T).');
 M('P8.7-01', 'Which colour star is the hottest?',
   ['Blue', 'Red', 'Orange', 'Yellow'],
   'Order, hottest first: blue, white, yellow, orange, red.');
@@ -1669,10 +1669,10 @@ T('P8.7-03', 'Stars can be classified by their colour.', true,
   'True. Colour gives the surface temperature.');
 MH('P8.7-04', 'Which list puts stars in order from hottest to coolest?',
   ['Blue, white, yellow, red', 'Red, yellow, white, blue', 'Yellow, blue, red, white', 'White, blue, red, yellow'],
-  'Our Sun is a yellow star.');
+  'Blue stars are hottest and red stars are coolest (blue → white → yellow → red), opposite to everyday tap colours; our Sun is yellow.');
 M('P8.8-01', 'What does the colour of a star tell us?',
   ['Its surface temperature', 'Its distance from Earth', 'Its age only', 'How fast it is spinning'],
-  'Hotter stars emit more blue light.');
+  'A star’s colour depends on its surface temperature (hotter stars look blue-white, cooler ones red), not its distance, spin speed or age alone.');
 T('P8.8-02', 'A red star is hotter than a blue star.', false,
   'False. Blue stars are the hottest; red stars are the coolest.');
 M('P8.8-03', 'The Sun is yellow. How does its temperature compare with a blue star?',
@@ -1694,7 +1694,7 @@ MH('P8.9-04', 'Why does a main sequence star stay stable for billions of years?'
   'When the hydrogen runs out, the balance changes and it becomes a red giant.');
 M('P8.10-01', 'What happens at the end of the life of a star much more massive than the Sun?',
   ['It explodes as a supernova', 'It quietly becomes a white dwarf', 'It turns back into a nebula', 'It shrinks straight to a black dwarf'],
-  'After the red supergiant stage.');
+  'A massive red supergiant explodes as a supernova, leaving a neutron star or black hole; only Sun-sized stars quietly become white dwarfs.');
 M('P8.10-02', 'What can be left behind after a supernova?',
   ['A neutron star or a black hole', 'A white dwarf and nothing else', 'A red giant like the Sun\'s', 'A new main sequence star'],
   'The most massive stars leave black holes.');
