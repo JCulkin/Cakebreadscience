@@ -1,394 +1,499 @@
 {
   "topic": "biology/3a1",
-  "source": "3 - Reproduction and inheritance (slides).pptx",
-  "total": 55,
-  "origTotal": 210,
-  "slideRange": "2-56",
+  "source": "3a - Reproduction (slides).pptx",
+  "total": 70,
+  "origTotal": 118,
+  "slideRange": "3-72",
   "slides": [
     {
       "num": 1,
-      "origNum": 2,
+      "origNum": 3,
       "img": "/lessons/diff/pptx/biology-3a1/slide-01.webp",
       "title": "Reproduction Sexual and Asexual",
       "text": "Reproduction Sexual and Asexual Topic 3a Reproduction and inheritance"
     },
     {
       "num": 2,
-      "origNum": 3,
+      "origNum": 4,
       "img": "/lessons/diff/pptx/biology-3a1/slide-02.webp",
       "title": "3.1 Understand the differences between sexual and asexual reproduction. 3.2 Understand tha",
-      "text": "3.1 Understand the differences between sexual and asexual reproduction. 3.2 Understand that fertilisation involves the fusion of a male and female gamete to produce a zygote that undergoes cell division and develops into an embryo. 3a – Reproduction – Sexual and Asexual Objectives 3"
+      "text": "3.1 Understand the differences between sexual and asexual reproduction. 3.2 Understand that fertilisation involves the fusion of a male and female gamete to produce a zygote that undergoes cell division and develops into an embryo. 3a – Reproduction – Sexual and Asexual Objectives 4"
     },
     {
       "num": 3,
-      "origNum": 4,
+      "origNum": 5,
       "img": "/lessons/diff/pptx/biology-3a1/slide-03.webp",
-      "title": "As you know reproduction is one of the 8 characteristics of living things! But there is mo",
-      "text": "As you know reproduction is one of the 8 characteristics of living things! But there is more than one way of reproducing. 4 3a – Reproduction – Sexual and Asexual Two types of reproduction ASEXUAL SEXUAL"
+      "title": "5",
+      "text": "5 3a – Reproduction – Sexual and Asexual Two types of reproduction ASEXUAL SEXUAL"
     },
     {
       "num": 4,
-      "origNum": 5,
+      "origNum": 6,
       "img": "/lessons/diff/pptx/biology-3a1/slide-04.webp",
-      "title": "In asexual reproduction usually cells in one part of the body divide by mitosis (explained",
-      "text": "In asexual reproduction usually cells in one part of the body divide by mitosis (explained later in the course) and then break off from the parent to form a new organism. All the offspring are genetically identical . Asexual reproduction happens in all types of organisms: 5 3a – Reproduction – Sexual and Asexual Two types of reproduction - Asexual Fungi (Yeast) Bacteria ( E-Coli ) Animal (Hydra) http://commons.wikimedia.org/wiki/User:Dietzel65 Plant (Strawberry)"
+      "title": "Two types of reproduction",
+      "text": "Two types of reproduction Involves two individuals. Makes a species more varied as the offspring inherit characteristics from both parents. A single individual produces identical clones of itself. Fast, no need to find partners, and offspring have the same characteristics. Amoeba sisters video Sexual reproduction Asexual reproduction"
     },
     {
       "num": 5,
-      "origNum": 6,
+      "origNum": 7,
       "img": "/lessons/diff/pptx/biology-3a1/slide-05.webp",
-      "title": "In sexual reproduction sex cells called gametes are produced. There are two types, a male ",
-      "text": "In sexual reproduction sex cells called gametes are produced. There are two types, a male gamete and a female. The male gamete must move to the female gamete and fuse with it. This is called fertilisation . The new cell formed is called a zygote . 6 3a – Reproduction – Sexual and Asexual Two types of reproduction - Sexual It’s not only animals that do sexual reproduction, flowering plants do as well."
+      "title": "PPTX Slide 7",
+      "text": ""
     },
     {
       "num": 6,
-      "origNum": 7,
+      "origNum": 8,
       "img": "/lessons/diff/pptx/biology-3a1/slide-06.webp",
-      "title": "Once you’ve formed this new zygote cell it divides many times by mitosis to form the new o",
-      "text": "Once you’ve formed this new zygote cell it divides many times by mitosis to form the new organism. 7 3a – Reproduction – Sexual and Asexual Two types of reproduction - Sexual Zygote Embryo Egg Sperm"
+      "title": "PPTX Slide 8",
+      "text": ""
     },
     {
       "num": 7,
-      "origNum": 8,
+      "origNum": 9,
       "img": "/lessons/diff/pptx/biology-3a1/slide-07.webp",
-      "title": "In humans the male gametes, sperm, are produced in the testes . In the female the ova are ",
-      "text": "In humans the male gametes, sperm, are produced in the testes . In the female the ova are produced in the ovaries . The cells inside these organs divide by meiosis (explained later in the course). Meiosis produces cells that are not genetically identical. 8 3a – Reproduction – Sexual and Asexual Two types of reproduction - Sexual"
+      "title": "PPTX Slide 9",
+      "text": ""
     },
     {
       "num": 8,
-      "origNum": 9,
+      "origNum": 10,
       "img": "/lessons/diff/pptx/biology-3a1/slide-08.webp",
-      "title": "Gametes are what we call haploid cells . This means they have half the amount of DNA (23 c",
-      "text": "Gametes are what we call haploid cells . This means they have half the amount of DNA (23 chromosomes) of a normal cell. This is because they are going to fuse with another gamete to form the zygote which needs the full amount of DNA (46 chromosomes) . 9 3a – Reproduction – Sexual and Asexual Two types of reproduction - Sexual 23 23"
+      "title": "In asexual reproduction usually cells in one part of the body divide by mitosis (explained",
+      "text": "In asexual reproduction usually cells in one part of the body divide by mitosis (explained later…) and then break off from the parent to form a new organism. All the offspring are genetically identical . Asexual reproduction happens in all types of organisms: 10 3a – Reproduction – Sexual and Asexual Two types of reproduction - Asexual Fungi (Yeast) Bacteria ( E-Coli ) Animal (Hydra) http://commons.wikimedia.org/wiki/User:Dietzel65 Plant (Strawberry)"
     },
     {
       "num": 9,
-      "origNum": 10,
+      "origNum": 11,
       "img": "/lessons/diff/pptx/biology-3a1/slide-09.webp",
-      "title": "Humans can only reproduce sexually but in the wider world, many animal and plant species u",
-      "text": "Humans can only reproduce sexually but in the wider world, many animal and plant species use both types of reproduction, for example: 10 3a – Reproduction – Sexual and Asexual Two types of reproduction – Sexual or asexual? By MedievalRich , CC BY-SA 3.0, https://commons.wikimedia.org/w/index.php?curid=3467494 By Photographer: CrazyD , 26 Octobre 2005 - Own work, CC BY-SA 3.0, https://commons.wikimedia.org/w/index.php?curid=388454 Aphids Strawberries Devil’s Backbone"
+      "title": "Cloning",
+      "text": "Cloning Cloning is making exact genetic copies of living things Cloning happens naturally in asexual reproduction Humans have begun to artificially clone organisms, including both plants and animals that usually sexually reproduce List of cloned animals"
     },
     {
       "num": 10,
-      "origNum": 11,
+      "origNum": 12,
       "img": "/lessons/diff/pptx/biology-3a1/slide-10.webp",
-      "title": "11",
-      "text": "11 3a – Reproduction – Sexual and Asexual Two types of reproduction – Sexual or asexual?"
+      "title": "Plant cuttings",
+      "text": "Plant cuttings A cutting is a small section of a plant. For some plants, cuttings can be used to make clones The cutting is planted and will grow into a genetically identical new plant. What are the advantages and disadvantages of cloning plants?"
     },
     {
       "num": 11,
-      "origNum": 12,
+      "origNum": 13,
       "img": "/lessons/diff/pptx/biology-3a1/slide-11.webp",
-      "title": "12",
-      "text": "12 3a – Reproduction – Sexual and Asexual CONCEPT CHECK – True or false Asexual reproduction is quick E-Coli reproduce sexually Asexual reproduction uses meiosis Asexual reproduction creates offspring with variation Sexual reproduction can be done with one parent Sexual reproduction uses gametes Gametes are haploid cells The new cell formed in sexual reproduction is a zygote A zygote has 46 chromosomes Some plants can do both sexual and asexual reproduction"
+      "title": "Artificial cloning",
+      "text": "DNA is inserted into empty egg cell. Artificial cloning The DNA from a healthy egg cell is removed DNA from a separate organism is inserted into the egg cell to fertilise it This fertilised egg cell is implanted the womb of a female She will give birth as normal but to an exact copy of the original organism"
     },
     {
       "num": 12,
-      "origNum": 13,
+      "origNum": 14,
       "img": "/lessons/diff/pptx/biology-3a1/slide-12.webp",
-      "title": "13",
-      "text": "13 3a – Reproduction – Sexual and Asexual CONCEPT CHECK – True or false Asexual reproduction is quick E-Coli reproduce sexually Asexual reproduction uses meiosis Asexual reproduction creates offspring with variation Sexual reproduction can be done with one parent Sexual reproduction uses gametes Gametes are haploid cells The new cell formed in sexual reproduction is a zygote A zygote has 46 chromosomes Some plants can do both sexual and asexual reproduction"
+      "title": "Even dead animals can be cloned",
+      "text": "Even dead animals can be cloned"
     },
     {
       "num": 13,
-      "origNum": 14,
+      "origNum": 15,
       "img": "/lessons/diff/pptx/biology-3a1/slide-13.webp",
-      "title": "3a – Reproduction – Sexual and Asexual",
-      "text": "3a – Reproduction – Sexual and Asexual CONCEPT CHECK – Exam style question 14 Q1: What are the advantages of reproducing asexually (2 Marks) Q2: Suggest why gardeners take cuttings (2 Marks)"
+      "title": "Cloning ups and downs",
+      "text": "Cloning ups and downs Sort the following into two lists, for ADVANTAGES and DISADVANTAGES Extinct or endangered species can be repopulated through cloning. Many, even thousands of eggs may be required to generate one viable clone -- a wasteful, expensive process. Cloning is regarded as immoral by many people. Makes it possible to produce a genetically identical copy of an individual for tissue or organ transplantation. We can make many copies of the kind of animal we want quickly (see embryo cloning). Cloned animals have short life spans. We can make copies with the characteristics we want. We"
     },
     {
       "num": 14,
-      "origNum": 15,
+      "origNum": 16,
       "img": "/lessons/diff/pptx/biology-3a1/slide-14.webp",
-      "title": "3a – Reproduction – Sexual and Asexual",
-      "text": "3a – Reproduction – Sexual and Asexual CONCEPT CHECK – Exam style question 15 Q1: What are the advantages of reproducing asexually (2 Marks) Quick; Only need one parent; Produce large numbers; Q2: Suggest why gardeners take cuttings (2 Marks) To clone plants; Easy/simple; No cost; Parent plant has desirable characteristics;"
+      "title": "In sexual reproduction sex cells called gametes are produced. There are two types, a male ",
+      "text": "In sexual reproduction sex cells called gametes are produced. There are two types, a male gamete and a female. Fertilization: hthe male gamete fuses with the female gamete, forming a new single cell, the zygote 16 3a – Reproduction – Sexual and Asexual Two types of reproduction - Sexual It’s not only animals that do sexual reproduction, flowering plants do as well."
     },
     {
       "num": 15,
-      "origNum": 16,
+      "origNum": 17,
       "img": "/lessons/diff/pptx/biology-3a1/slide-15.webp",
+      "title": "PPTX Slide 17",
+      "text": ""
+    },
+    {
+      "num": 16,
+      "origNum": 18,
+      "img": "/lessons/diff/pptx/biology-3a1/slide-16.webp",
+      "title": "The zygote cell then divides many times by mitosis to form the new organism.",
+      "text": "The zygote cell then divides many times by mitosis to form the new organism. 18 3a – Reproduction – Sexual and Asexual Two types of reproduction - Sexual Zygote Embryo Egg Sperm"
+    },
+    {
+      "num": 17,
+      "origNum": 19,
+      "img": "/lessons/diff/pptx/biology-3a1/slide-17.webp",
+      "title": "Cat - 65 days (~2 months) Dog - 62-64 days (~2 months) Pig - 114 days (~4 months) Chimpanz",
+      "text": "Cat - 65 days (~2 months) Dog - 62-64 days (~2 months) Pig - 114 days (~4 months) Chimpanzee - 236 days (~8 months) Gorilla - 270 days (~9 months) Horse - 11 months (~335 days) Camel - 365-400 days (~12-13 months) Giraffe - 425 days (~14 months) Walrus - 450 days (~15 months) Whale - 450 days (~15 months) Rhinoceros - 480 days (~16 months) Elephant - 660 days (~22 months) Greenland shark - 8-18 years ????? Gestation periods"
+    },
+    {
+      "num": 18,
+      "origNum": 20,
+      "img": "/lessons/diff/pptx/biology-3a1/slide-18.webp",
+      "title": "Gametes are haploid cells . They have half the amount of DNA (23 chromosomes) of a normal ",
+      "text": "Gametes are haploid cells . They have half the amount of DNA (23 chromosomes) of a normal cell. They fuse with another gamete to form the zygote which needs the full amount of DNA (46 chromosomes) . 20 3a – Reproduction – Sexual and Asexual Two types of reproduction - Sexual 23 23"
+    },
+    {
+      "num": 19,
+      "origNum": 21,
+      "img": "/lessons/diff/pptx/biology-3a1/slide-19.webp",
+      "title": "Many animal and plant species use both types of reproduction…",
+      "text": "Many animal and plant species use both types of reproduction… 21 3a – Reproduction – Sexual and Asexual Two types of reproduction – Sexual or asexual? By MedievalRich , CC BY-SA 3.0, https://commons.wikimedia.org/w/index.php?curid=3467494 By Photographer: CrazyD , 26 Octobre 2005 - Own work, CC BY-SA 3.0, https://commons.wikimedia.org/w/index.php?curid=388454 Aphids Strawberries Devil’s Backbone"
+    },
+    {
+      "num": 20,
+      "origNum": 22,
+      "img": "/lessons/diff/pptx/biology-3a1/slide-20.webp",
+      "title": "22",
+      "text": "22 3a – Reproduction – Sexual and Asexual Two types of reproduction – Sexual or asexual?"
+    },
+    {
+      "num": 21,
+      "origNum": 23,
+      "img": "/lessons/diff/pptx/biology-3a1/slide-21.webp",
+      "title": "23",
+      "text": "23 3a – Reproduction – Sexual and Asexual CONCEPT CHECK – True or false Asexual reproduction is quick E-Coli reproduce sexually Asexual reproduction uses meiosis Asexual reproduction creates offspring with variation Sexual reproduction can be done with one parent Sexual reproduction uses gametes Gametes are haploid cells The new cell formed in sexual reproduction is a zygote A zygote has 46 chromosomes Some plants can do both sexual and asexual reproduction"
+    },
+    {
+      "num": 22,
+      "origNum": 24,
+      "img": "/lessons/diff/pptx/biology-3a1/slide-22.webp",
+      "title": "24",
+      "text": "24 3a – Reproduction – Sexual and Asexual CONCEPT CHECK – True or false Asexual reproduction is quick E-Coli reproduce sexually Asexual reproduction uses meiosis Asexual reproduction creates offspring with variation Sexual reproduction can be done with one parent Sexual reproduction uses gametes Gametes are haploid cells The new cell formed in sexual reproduction is a zygote A zygote has 46 chromosomes Some plants can do both sexual and asexual reproduction"
+    },
+    {
+      "num": 23,
+      "origNum": 25,
+      "img": "/lessons/diff/pptx/biology-3a1/slide-23.webp",
+      "title": "3a – Reproduction – Sexual and Asexual",
+      "text": "3a – Reproduction – Sexual and Asexual CONCEPT CHECK – Exam style question 25 Q1: What are the advantages of reproducing asexually (2 Marks) Q2: Suggest why gardeners take cuttings (2 Marks)"
+    },
+    {
+      "num": 24,
+      "origNum": 26,
+      "img": "/lessons/diff/pptx/biology-3a1/slide-24.webp",
+      "title": "3a – Reproduction – Sexual and Asexual",
+      "text": "3a – Reproduction – Sexual and Asexual CONCEPT CHECK – Exam style question 26 Q1: What are the advantages of reproducing asexually (2 Marks) Quick; Only need one parent; Produce large numbers; Q2: Suggest why gardeners take cuttings (2 Marks) To clone plants; Easy/simple; No cost; Parent plant has desirable characteristics;"
+    },
+    {
+      "num": 25,
+      "origNum": 27,
+      "img": "/lessons/diff/pptx/biology-3a1/slide-25.webp",
+      "title": "PPTX Slide 27",
+      "text": ""
+    },
+    {
+      "num": 26,
+      "origNum": 28,
+      "img": "/lessons/diff/pptx/biology-3a1/slide-26.webp",
       "title": "Reproduction Flowering Plants",
       "text": "Reproduction Flowering Plants Topic 3a Reproduction and inheritance Water lily"
     },
     {
-      "num": 16,
-      "origNum": 17,
-      "img": "/lessons/diff/pptx/biology-3a1/slide-16.webp",
+      "num": 27,
+      "origNum": 29,
+      "img": "/lessons/diff/pptx/biology-3a1/slide-27.webp",
       "title": "3.3 Describe the structures of an insect-pollinated and a wind-pollinated flower and expla",
       "text": "3.3 Describe the structures of an insect-pollinated and a wind-pollinated flower and explain how each is adapted for pollination. 3.4 Understand that the growth of the pollen tube followed by fertilisation leads to seed and fruit formation. 3.5 Practical: investigate the conditions needed for seed germination. 3.6 Understand how germinating seeds utilise food reserves until the seedling can carry out photosynthesis. 3.7 Understand that plants can reproduce asexually by natural methods (illustrated by runners) and by artificial methods (illustrated by cuttings). 3a – Reproduction – Flowering pl"
     },
     {
-      "num": 17,
-      "origNum": 18,
-      "img": "/lessons/diff/pptx/biology-3a1/slide-17.webp",
-      "title": "3a – Reproduction – Flowering plants",
-      "text": "3a – Reproduction – Flowering plants Sexual or asexual? 18 Plants can reproduce sexually and asexually or both! There are pros and cons to both methods and each species has evolved a method that works best for them Sexual reproduction is more complex but it increase variation and helps the plant adapt to changing environments. Asexual is more simple but is only good in stable environments as there is no variation in offspring."
-    },
-    {
-      "num": 18,
-      "origNum": 19,
-      "img": "/lessons/diff/pptx/biology-3a1/slide-18.webp",
-      "title": "3a – Reproduction – Flowering plants",
-      "text": "3a – Reproduction – Flowering plants Sexual or asexual? 19 Asexual Reproduction Sexual Reproduction"
-    },
-    {
-      "num": 19,
-      "origNum": 20,
-      "img": "/lessons/diff/pptx/biology-3a1/slide-19.webp",
-      "title": "3a – Reproduction – Flowering plants",
-      "text": "3a – Reproduction – Flowering plants Asexual reproduction in plants 20 Plants have adopted many different methods of carrying out asexual reproduction. Most involve some part of the plant growing, and then breaking away from the parent plant to grow into a new plant. For example, strawberry plants produce runners, which come off from the main plant, grow roots and become their own strawberry plant. Runner"
-    },
-    {
-      "num": 20,
-      "origNum": 21,
-      "img": "/lessons/diff/pptx/biology-3a1/slide-20.webp",
-      "title": "3a – Reproduction – Flowering plants",
-      "text": "3a – Reproduction – Flowering plants Asexual reproduction in plants 21 All the new cells that are produced are made by mitosis . Therefore they are all identical and there is no genetic variation. Gardeners can take advantage of this and artificially asexually reproduce their plants by taking cuttings ."
-    },
-    {
-      "num": 21,
-      "origNum": 22,
-      "img": "/lessons/diff/pptx/biology-3a1/slide-21.webp",
-      "title": "3a – Reproduction – Flowering plants",
-      "text": "3a – Reproduction – Flowering plants Sexual or asexual? 22 Asexual Reproduction Sexual Reproduction"
-    },
-    {
-      "num": 22,
-      "origNum": 23,
-      "img": "/lessons/diff/pptx/biology-3a1/slide-22.webp",
-      "title": "Plants produce gametes in their flowers. These are haploid cells . The male sex cells are ",
-      "text": "Plants produce gametes in their flowers. These are haploid cells . The male sex cells are pollen grains . The female sex cells are called ova . 23 3a – Reproduction – Flowering plants Sexual reproduction - Overview Pollen as seen under an electron microscope"
-    },
-    {
-      "num": 23,
-      "origNum": 24,
-      "img": "/lessons/diff/pptx/biology-3a1/slide-23.webp",
-      "title": "The pollen must be transferred to another flower. This is called pollination. Pollination ",
-      "text": "The pollen must be transferred to another flower. This is called pollination. Pollination is normally carried out by wind or insects . 24 3a – Reproduction – Flowering plants Sexual reproduction - Overview"
-    },
-    {
-      "num": 24,
-      "origNum": 25,
-      "img": "/lessons/diff/pptx/biology-3a1/slide-24.webp",
-      "title": "Following pollination, fertilisation occurs and the zygote formed turns into a seed , whic",
-      "text": "Following pollination, fertilisation occurs and the zygote formed turns into a seed , which in turn becomes enclosed in a fruit . 25 3a – Reproduction – Flowering plants Sexual reproduction - Overview"
-    },
-    {
-      "num": 25,
-      "origNum": 26,
-      "img": "/lessons/diff/pptx/biology-3a1/slide-25.webp",
-      "title": "26",
-      "text": "26 3a – Reproduction – Flowering plants Sexual reproduction – Summary Gamete formation Pollination Fertilisation Seed and fruit formation Seed dispersal Germination Pollen and ova formed in flower Pollen transferred from one flower to another by wind or insect Pollen nucleus fuses with ova nucleus Ovule becomes seed, ovary becomes fruit Seed sent as far away from parent plant as possible Seed germinates and grows into an adult plant"
-    },
-    {
-      "num": 26,
-      "origNum": 27,
-      "img": "/lessons/diff/pptx/biology-3a1/slide-26.webp",
-      "title": "27",
-      "text": "27 3a – Reproduction – Flowering plants Sexual reproduction – Flower anatomy Petal Sepal Stigma Style Ovary Anther Filament Stamen Carpel Ovule These are the male parts of the flower These are the female parts of the flower"
-    },
-    {
-      "num": 27,
-      "origNum": 28,
-      "img": "/lessons/diff/pptx/biology-3a1/slide-27.webp",
-      "title": "The male gamete is called pollen and is produced in the anthers of the stamens .",
-      "text": "The male gamete is called pollen and is produced in the anthers of the stamens . 28 3a – Reproduction – Flowering plants Sexual reproduction – Pollen Pollen as seen under an electron microscope"
-    },
-    {
       "num": 28,
-      "origNum": 29,
-      "img": "/lessons/diff/pptx/biology-3a1/slide-28.webp",
-      "title": "The female gamete is an egg cell or ovum which are produced in ovules in the ovaries .",
-      "text": "The female gamete is an egg cell or ovum which are produced in ovules in the ovaries . 29 3a – Reproduction – Flowering plants Sexual reproduction – Pollen \" Ovules in flower \" by Original uploader was Tameeria at en.wikipedia - Transferred from en.wikipedia . License"
-    },
-    {
-      "num": 29,
       "origNum": 30,
-      "img": "/lessons/diff/pptx/biology-3a1/slide-29.webp",
+      "img": "/lessons/diff/pptx/biology-3a1/slide-28.webp",
       "title": "30",
       "text": "30 3a – Reproduction – Flowering plants Sexual reproduction – Summary Gamete formation Pollination Fertilisation Seed and fruit formation Seed dispersal Germination Pollen and ova formed in flower Pollen transferred from one flower to another by wind or insect Pollen nucleus fuses with ova nucleus Ovule becomes seed, ovary becomes fruit Seed sent as far away from parent plant as possible Seed germinates and grows into an adult plant"
     },
     {
-      "num": 30,
+      "num": 29,
       "origNum": 31,
+      "img": "/lessons/diff/pptx/biology-3a1/slide-29.webp",
+      "title": "3a – Reproduction – Flowering plants",
+      "text": "3a – Reproduction – Flowering plants Sexual or asexual? 31 Asexual Reproduction Sexual Reproduction"
+    },
+    {
+      "num": 30,
+      "origNum": 32,
       "img": "/lessons/diff/pptx/biology-3a1/slide-30.webp",
-      "title": "The pollen grains must be transferred from the anthers of a flower to the stigma . If this",
-      "text": "The pollen grains must be transferred from the anthers of a flower to the stigma . If this occurs within the same flower it is called self-pollination . If the pollen grains are transferred to a different flower it is called cross-pollination . Pollination can occur by wind or by insect . 31 3a – Reproduction – Flowering plants Sexual reproduction – Pollination"
+      "title": "32",
+      "text": "32 3a – Reproduction – Flowering plants Sexual reproduction – Flower anatomy Petal Sepal Stigma Style Ovary Anther Filament Stamen Carpel Ovule These are the male parts of the flower These are the female parts of the flower"
     },
     {
       "num": 31,
-      "origNum": 32,
+      "origNum": 33,
       "img": "/lessons/diff/pptx/biology-3a1/slide-31.webp",
-      "title": "32",
-      "text": "32 3a – Reproduction – Flowering plants Sexual reproduction – Pollination INSECT POLINATED FLOWER WIND POLINATED FLOWER The flowers of wind and insect pollinated plants look very different. They are both adapted to make their method of pollination most effective."
+      "title": "Types of plants",
+      "text": "Types of plants"
     },
     {
       "num": 32,
-      "origNum": 33,
+      "origNum": 34,
       "img": "/lessons/diff/pptx/biology-3a1/slide-32.webp",
-      "title": "33",
-      "text": "33 3a – Reproduction – Flowering plants Sexual reproduction – Pollination They have large bright petals to attract pollinating insects. The anthers and the stigma are located inside the flower, this is so the insect rubs against them to pick up or deposit pollen as it crawls in. Sticky stigma for pollen to stick to Nectaries produce nectar as a reward for insects Pollen grains are large and sticky"
+      "title": "PPTX Slide 34",
+      "text": ""
     },
     {
       "num": 33,
-      "origNum": 34,
+      "origNum": 35,
       "img": "/lessons/diff/pptx/biology-3a1/slide-33.webp",
-      "title": "34",
-      "text": "34 3a – Reproduction – Flowering plants Sexual reproduction – Pollination The anthers and the stigma are located outside the flower, this is so the wind takes the pollen away and the stigma can catch pollen in the wind Feathery stigma to catch pollen in the wind Petals small and green as no need to attract insects Pollen grains are inflated and small that can be carried by the wind"
+      "title": "PPTX Slide 35",
+      "text": ""
     },
     {
       "num": 34,
-      "origNum": 35,
+      "origNum": 36,
       "img": "/lessons/diff/pptx/biology-3a1/slide-34.webp",
-      "title": "35",
-      "text": "35 3a – Reproduction – Flowering plants Sexual reproduction – Pollination"
+      "title": "PPTX Slide 36",
+      "text": ""
     },
     {
       "num": 35,
-      "origNum": 36,
+      "origNum": 37,
       "img": "/lessons/diff/pptx/biology-3a1/slide-35.webp",
-      "title": "36",
-      "text": "36 3a – Reproduction – Flowering plants Sexual reproduction – Summary Gamete formation Pollination Fertilisation Seed and fruit formation Seed dispersal Germination Pollen and ova formed in flower Pollen transferred from one flower to another by wind or insect Pollen nucleus fuses with ova nucleus Ovule becomes seed, ovary becomes fruit Seed sent as far away from parent plant as possible Seed germinates and grows into an adult plant"
+      "title": "PPTX Slide 37",
+      "text": ""
     },
     {
       "num": 36,
-      "origNum": 37,
+      "origNum": 38,
       "img": "/lessons/diff/pptx/biology-3a1/slide-36.webp",
-      "title": "The next stage in reproduction is for the nucleus of the pollen grain to fuse with the nuc",
-      "text": "The next stage in reproduction is for the nucleus of the pollen grain to fuse with the nucleus of the ovum. This is called fertilisation . To transfer the nucleus the pollen grain has to grow a pollen growth tube , which digests it’s way through the tissue of the style and into the ovary . 37 3a – Reproduction – Flowering plants Sexual reproduction – Fertilisation"
+      "title": "Plants produce gametes (haploid cells) in their flowers. Pollen grains contain male gamete",
+      "text": "Plants produce gametes (haploid cells) in their flowers. Pollen grains contain male gametes Female gametes are ova . 38 3a – Reproduction – Flowering plants Sexual reproduction - Overview Pollen as seen under an electron microscope"
     },
     {
       "num": 37,
-      "origNum": 38,
+      "origNum": 39,
       "img": "/lessons/diff/pptx/biology-3a1/slide-37.webp",
-      "title": "38",
-      "text": "38 3a – Reproduction – Flowering plants Sexual reproduction – Fertilisation Pollination occurs first Then the pollen grain digests its way down the style forming a pollen growth tube The male pollen nucleus fuses with the female egg nucleus. This is fertilisation."
+      "title": "Bird of Paradise shrub",
+      "text": "Bird of Paradise shrub"
     },
     {
       "num": 38,
-      "origNum": 39,
+      "origNum": 40,
       "img": "/lessons/diff/pptx/biology-3a1/slide-38.webp",
-      "title": "39",
-      "text": "39 3a – Reproduction – Flowering plants Sexual reproduction – Summary Gamete formation Pollination Fertilisation Seed and fruit formation Seed dispersal Germination Pollen and ova formed in flower Pollen transferred from one flower to another by wind or insect Pollen nucleus fuses with ova nucleus Ovule becomes seed, ovary becomes fruit Seed sent as far away from parent plant as possible Seed germinates and grows into an adult plant"
+      "title": "The pollen grain is produced in the anthers of the stamens .",
+      "text": "The pollen grain is produced in the anthers of the stamens . 40 3a – Reproduction – Flowering plants Sexual reproduction – Pollen"
     },
     {
       "num": 39,
-      "origNum": 40,
+      "origNum": 41,
       "img": "/lessons/diff/pptx/biology-3a1/slide-39.webp",
-      "title": "After fertilisation the fertilised ovule becomes a seed and the ovary in which it is found",
-      "text": "After fertilisation the fertilised ovule becomes a seed and the ovary in which it is found becomes a fruit . The ovule wall becomes the seed coat. Inside it is the embryonic plant made up of a small root called a radicle and a small shoot called a plumule . It also contains food for when the plant starts to grow. The ovary wall itself will become the fruit coat . 40 3a – Reproduction – Flowering plants Sexual reproduction – Seed and fruit formation"
+      "title": "The ova are produced in ovules in the ovaries .",
+      "text": "The ova are produced in ovules in the ovaries . 41 3a – Reproduction – Flowering plants Sexual reproduction – Pollen \" Ovules in flower \" by Original uploader was Tameeria at en.wikipedia - Transferred from en.wikipedia . License"
     },
     {
       "num": 40,
-      "origNum": 41,
+      "origNum": 42,
       "img": "/lessons/diff/pptx/biology-3a1/slide-40.webp",
-      "title": "41",
-      "text": "41 3a – Reproduction – Flowering plants Sexual reproduction – Summary Gamete formation Pollination Fertilisation Seed and fruit formation Seed dispersal Germination Pollen and ova formed in flower Pollen transferred from one flower to another by wind or insect Pollen nucleus fuses with ova nucleus Ovule becomes seed, ovary becomes fruit Seed sent as far away from parent plant as possible Seed germinates and grows into an adult plant"
+      "title": "Pollination : the process of the pollen transferring to another flower. Normally carried o",
+      "text": "Pollination : the process of the pollen transferring to another flower. Normally carried out by wind or insects . Fertilization : following pollination, the forming of the zygote from the pollen and ova cells. Zygote → embryo → seed , which in turn becomes enclosed in a fruit . 42 3a – Reproduction – Flowering plants Sexual reproduction - Overview"
     },
     {
       "num": 41,
-      "origNum": 42,
+      "origNum": 43,
       "img": "/lessons/diff/pptx/biology-3a1/slide-41.webp",
-      "title": "For a plant to be successful it doesn't ’ t want it seeds to land next to the parent plant",
-      "text": "For a plant to be successful it doesn't ’ t want it seeds to land next to the parent plant as they will then be in direct competition. Therefore plants have evolved various ways of dispersing their seeds far and wide to increase the chance of germination and the plant growing to full size. 42 3a – Reproduction – Flowering plants Sexual reproduction – Dispersal of fruit and seeds"
+      "title": "PPTX Slide 43",
+      "text": ""
     },
     {
       "num": 42,
-      "origNum": 43,
+      "origNum": 44,
       "img": "/lessons/diff/pptx/biology-3a1/slide-42.webp",
-      "title": "43",
-      "text": "43 3a – Reproduction – Flowering plants Sexual reproduction – Dispersal of fruit and seeds Seeds can be dispersed by animals . The seed has hooks which catch onto animals ’ fur and are transported by the animal until they fall off. E.g. Burdock Seeds can also be eaten by animals along with the fruit. The seeds pass through the animal and are deposited in the droppings elsewhere. E.g. bramble & apples Some plants such as peas and gorse use pods which are explosive to fire the seeds away from the parent. E.g. peas"
+      "title": "Pollen grains must be transferred from the anthers of a flower to a stigma . self-pollinat",
+      "text": "Pollen grains must be transferred from the anthers of a flower to a stigma . self-pollination : the anther and stigma belong to the same flower. cross-pollination: the anther and stigma belong to separate flowers. 44 3a – Reproduction – Flowering plants Sexual reproduction – Pollination"
     },
     {
       "num": 43,
-      "origNum": 44,
+      "origNum": 45,
       "img": "/lessons/diff/pptx/biology-3a1/slide-43.webp",
-      "title": "Ragwort, dandelions, cotton, etc. use the “ parachute ” method. Each seed has a number of ",
-      "text": "Ragwort, dandelions, cotton, etc. use the “ parachute ” method. Each seed has a number of small feather-like structures to help it float in the wind . Some seeds have wings to help them fly in the wind. E.g. maple, ash The poppy uses the “ pepper pot ” method to shake the seeds out when the wind blows. 44 3a – Reproduction – Flowering plants Sexual reproduction – Dispersal of fruit and seeds Dandelion Maple Poppy"
+      "title": "45",
+      "text": "45 3a – Reproduction – Flowering plants Sexual reproduction – Pollination INSECT POLINATED FLOWER WIND POLINATED FLOWER The flowers of wind and insect pollinated plants look very different. They are both adapted to make their method of pollination most effective."
     },
     {
       "num": 44,
-      "origNum": 45,
+      "origNum": 46,
       "img": "/lessons/diff/pptx/biology-3a1/slide-44.webp",
-      "title": "45",
-      "text": "45 3a – Reproduction – Flowering plants Sexual reproduction – Summary Gamete formation Pollination Fertilisation Seed and fruit formation Seed dispersal Germination Pollen and ova formed in flower Pollen transferred from one flower to another by wind or insect Pollen nucleus fuses with ova nucleus Ovule becomes seed, ovary becomes fruit Seed sent as far away from parent plant as possible Seed germinates and grows into an adult plant"
+      "title": "46",
+      "text": "46 3a – Reproduction – Flowering plants INSECT POLINATED FLOWER Large bright petals to attract pollinating insects. Anthers and stigma are located inside the flower, so insects picking up nectar brush against them, collecting or depositing pollen as they crawl in. Sticky stigma for pollen to stick to Nectar as a reward for insects Pollen grains are large and sticky"
     },
     {
       "num": 45,
-      "origNum": 46,
+      "origNum": 47,
       "img": "/lessons/diff/pptx/biology-3a1/slide-45.webp",
-      "title": "46",
-      "text": "46 3a – Reproduction – Flowering plants Sexual reproduction – Germination When a seed is dispersed it is in a dormant state . It must germinate before it can grow into an adult plant."
+      "title": "47",
+      "text": "47 3a – Reproduction – Flowering plants WIND POLINATED FLOWER Anthers and stigma are outside the flower, so the wind takes the pollen away and the stigma can catch pollen easily Feathery stigma to catch pollen in the wind Petals small and green as no need to attract insects Pollen grains are inflated and small that can be carried by the wind"
     },
     {
       "num": 46,
-      "origNum": 47,
+      "origNum": 48,
       "img": "/lessons/diff/pptx/biology-3a1/slide-46.webp",
-      "title": "47",
-      "text": "47 3a – Reproduction – Flowering plants Sexual reproduction – Germination Seeds need certain conditions in order to germinate. In it’s dormant state a seed only contains about 10% water. An increase in water will start the germination process but it also requires oxygen and warm temperatures ."
+      "title": "48",
+      "text": "48 3a – Reproduction – Flowering plants Sexual reproduction – Pollination"
     },
     {
       "num": 47,
-      "origNum": 48,
+      "origNum": 49,
       "img": "/lessons/diff/pptx/biology-3a1/slide-47.webp",
-      "title": "48",
-      "text": "48 3a – Reproduction – Flowering plants Sexual reproduction – Germination A seed contains a plant embryo, consisting of a root shoot and one or two cotyledons . These cotyledons contain a food store . The food store is used for the initial growth until the plant can start to photosynthesise once its leaves are exposed to the sun."
+      "title": "49",
+      "text": "49 3a – Reproduction – Flowering plants Sexual reproduction – Fertilisation Pollination occurs first The pollen grain grows a tube down through the style. The male nucleus from the pollen joins with the egg nucleus. This is fertilisation."
     },
     {
       "num": 48,
-      "origNum": 49,
+      "origNum": 50,
       "img": "/lessons/diff/pptx/biology-3a1/slide-48.webp",
-      "title": "49",
-      "text": "49 3a – Reproduction – Flowering plants Sexual reproduction – Summary Gamete formation Pollination Fertilisation Seed and fruit formation Seed dispersal Germination Pollen and ova formed in flower Pollen transferred from one flower to another by wind or insect Pollen nucleus fuses with ova nucleus Ovule becomes seed, ovary becomes fruit Seed sent as far away from parent plant as possible Seed germinates and grows into an adult plant"
+      "title": "After fertilisation , the ovary becomes a fruit: the ovule becomes a seed outer layer of o",
+      "text": "After fertilisation , the ovary becomes a fruit: the ovule becomes a seed outer layer of ovule becomes the seed coat ovary wall becomes the outer layer of the fruit . 50 3a – Reproduction – Flowering plants Sexual reproduction – Seed and fruit formation"
     },
     {
       "num": 49,
-      "origNum": 50,
+      "origNum": 51,
       "img": "/lessons/diff/pptx/biology-3a1/slide-49.webp",
-      "title": "As you know a seed needs water, oxygen and decent temperature for germination to occur. Yo",
-      "text": "As you know a seed needs water, oxygen and decent temperature for germination to occur. You need to know how to conduct an experiment to investigate this. 50 3a – Reproduction – Flowering plants Investigating conditions for germination PRACTICAL Set up the following 4 test tubes all with the same amount of cotton wool in and 10 cress seeds in each. Put clingfilm over each tube Control all other variables Leave for 3 – 5 days"
+      "title": "Strawberry",
+      "text": "Strawberry Pear"
     },
     {
       "num": 50,
-      "origNum": 51,
+      "origNum": 52,
       "img": "/lessons/diff/pptx/biology-3a1/slide-50.webp",
-      "title": "The results show that only tube 1 seeds have germinated. Tube 2 has no water which is need",
-      "text": "The results show that only tube 1 seeds have germinated. Tube 2 has no water which is needed to break the seed coat and activate enzymes. Tube 3 has no oxygen as it was boiled out of the water and the oil stops the rest. Therefore no aerobic respiration can happen. Tube 4 is too cold for the enzymes to work. 51 3a – Reproduction – Flowering plants Investigating conditions for germination PRACTICAL"
+      "title": "Fruit : ripened plant ovary containing seeds.",
+      "text": "Fruit : ripened plant ovary containing seeds. Are fruits: Tomato Avocado Cucumber Courgette Pepper Aubergine Olive Chilli Walnut Almond Chestnut Aren’t fruits: Apple Pear Banana Strawberry Raspberry Blackberry Rhubarb Fig Pineapple Coconut"
     },
     {
       "num": 51,
-      "origNum": 52,
+      "origNum": 53,
       "img": "/lessons/diff/pptx/biology-3a1/slide-51.webp",
-      "title": "You could also set up a tube like tube 1 but covered in tin foil to block out all light. C",
-      "text": "You could also set up a tube like tube 1 but covered in tin foil to block out all light. Can you predict the result of that experiment? 52 3a – Reproduction – Flowering plants Investigating conditions for germination PRACTICAL You would still expect them to germinate as they don’t need light to germinate. They use up the food stores. However after that they will eventually die as they would need to start photosynthesising and couldn’t do that without the light."
+      "title": "53",
+      "text": "53 3a – Reproduction – Flowering plants Sexual reproduction – Dispersal of fruit and seeds Carried Seeds attach to animals ’ fur and are transported somewhere else. Eaten Seeds are eaten by animals along with fruit. Seeds pass through animal and are deposited in the faeces elsewhere. Exploding Some plants such as peas and gorse use pods which are explosive to fire the seeds away from the parent."
     },
     {
       "num": 52,
-      "origNum": 53,
+      "origNum": 54,
       "img": "/lessons/diff/pptx/biology-3a1/slide-52.webp",
-      "title": "53",
-      "text": "53 3a – Reproduction – Flowering plants CONCEPT CHECK – True or false The male gamete in a flower is the anther A wind pollinated flower has a scent Strawberry plants can reproduce using runners You can artificially clone a plant by taking a cutting Fertilisation involves the growth of an egg tube Germination requires light The ovary becomes a seed Wind and insects can carry out pollination Seeds are dispersed far away from the parent plant Pollen has to land on the ovary for pollination to occur"
+      "title": "Some plants use a “ parachute ” method. Each seed has a number of small feather-like struc",
+      "text": "Some plants use a “ parachute ” method. Each seed has a number of small feather-like structures to help it float in the wind . Some seeds have wings to help them fly in the wind."
     },
     {
       "num": 53,
-      "origNum": 54,
+      "origNum": 55,
       "img": "/lessons/diff/pptx/biology-3a1/slide-53.webp",
-      "title": "54",
-      "text": "54 3a – Reproduction – Flowering plants CONCEPT CHECK – True or false The male gamete in a flower is the anther A wind pollinated flower has a scent Strawberry plants can reproduce using runners You can artificially clone a plant by taking a cutting Fertilisation involves the growth of an egg tube Germination requires light The ovary becomes a seed Wind and insects can carry out pollination Seeds are dispersed far away from the parent plant Pollen has to land on the ovary for pollination to occur"
+      "title": "PPTX Slide 55",
+      "text": ""
     },
     {
       "num": 54,
-      "origNum": 55,
+      "origNum": 56,
       "img": "/lessons/diff/pptx/biology-3a1/slide-54.webp",
-      "title": "3a – Reproduction – Flowering plants",
-      "text": "3a – Reproduction – Flowering plants CONCEPT CHECK – Exam style question 55 Q: Here is a diagram of a flower Which letter is the anther? ……………………………………………………………. b) Which letter is the ovary? ……………………………………………………………. c) How is this flower pollinated? ……………………………………………………………. d) Explain your answer to part C ……………………………………………………………………………………………………………………………………………………………………………………………………………………………… By Original: David CondreyVectorisation : CheChe - This file was derived from: Grassflower.gif :, CC BY-SA 4.0, https://commons.wikimedia.org/w/index.php?curid=64156979 A B C D E"
+      "title": "56",
+      "text": "56 3a – Reproduction – Flowering plants Sexual reproduction – Germination Germination is the process by which a dormant seed begins to grow, developing a root and shoot when conditions are right"
     },
     {
       "num": 55,
-      "origNum": 56,
+      "origNum": 57,
       "img": "/lessons/diff/pptx/biology-3a1/slide-55.webp",
+      "title": "57",
+      "text": "57 3a – Reproduction – Flowering plants Sexual reproduction – Germination Three conditions are necessary for germination: Water to activate enzymes and begin growth Oxygen for respiration to provide energy for the seedling Warmth to speed up enzyme activity Video"
+    },
+    {
+      "num": 56,
+      "origNum": 58,
+      "img": "/lessons/diff/pptx/biology-3a1/slide-56.webp",
+      "title": "Seed coat – tough outer layer that protects the seed Cotyledon –food store, containing sta",
+      "text": "Seed coat – tough outer layer that protects the seed Cotyledon –food store, containing starch, which provides energy for the growing seedling until it can photosynthesise . Embryo – the young plant that will develop into the root and shoot during germination."
+    },
+    {
+      "num": 57,
+      "origNum": 59,
+      "img": "/lessons/diff/pptx/biology-3a1/slide-57.webp",
+      "title": "59",
+      "text": "59 3a – Reproduction – Flowering plants Sexual reproduction – Summary Gamete formation Pollination Fertilisation Seed and fruit formation Seed dispersal Germination Pollen and ova formed in flower Pollen transferred from one flower to another by wind or insect Pollen nucleus fuses with ova nucleus Ovule becomes seed, ovary becomes fruit Seed sent as far away from parent plant as possible Seed germinates and grows into an adult plant"
+    },
+    {
+      "num": 58,
+      "origNum": 60,
+      "img": "/lessons/diff/pptx/biology-3a1/slide-58.webp",
+      "title": "Seeds needs water, oxygen and decent temperature for germination to occur. To investigate ",
+      "text": "Seeds needs water, oxygen and decent temperature for germination to occur. To investigate this: 60 3a – Reproduction – Flowering plants Investigating conditions for germination PRACTICAL Set up the following 4 test tubes all with the same amount of cotton wool in and 10 cress seeds in each. Put clingfilm over each tube Control all other variables Leave for 3 – 5 days"
+    },
+    {
+      "num": 59,
+      "origNum": 61,
+      "img": "/lessons/diff/pptx/biology-3a1/slide-59.webp",
+      "title": "The results show that only tube 1 seeds have germinated. Tube 2 has no water which is need",
+      "text": "The results show that only tube 1 seeds have germinated. Tube 2 has no water which is needed to break the seed coat and activate enzymes. Tube 3 has no oxygen as it was boiled out of the water and the oil stops the rest. Therefore no aerobic respiration can happen. Tube 4 is too cold for the enzymes to work. 61 3a – Reproduction – Flowering plants Investigating conditions for germination PRACTICAL"
+    },
+    {
+      "num": 60,
+      "origNum": 62,
+      "img": "/lessons/diff/pptx/biology-3a1/slide-60.webp",
+      "title": "You could also set up a tube like tube 1 but covered in tin foil to block out all light. C",
+      "text": "You could also set up a tube like tube 1 but covered in tin foil to block out all light. Can you predict the result of that experiment? 62 3a – Reproduction – Flowering plants Investigating conditions for germination PRACTICAL You would still expect them to germinate as they don’t need light to germinate. They use up the food stores. However after that they will eventually die as they would need to start photosynthesising and couldn’t do that without the light."
+    },
+    {
+      "num": 61,
+      "origNum": 63,
+      "img": "/lessons/diff/pptx/biology-3a1/slide-61.webp",
       "title": "3a – Reproduction – Flowering plants",
-      "text": "3a – Reproduction – Flowering plants CONCEPT CHECK – Exam style question 56 Q: Here is a diagram of a flower Which letter is the anther? (1) ………………… A ………………………………………. b) Which letter is the ovary? (1) ………………… E ………………………………………. c) How is this flower pollinated? (1) ……………… The wind ……………………………. d) Explain your answer to part C (2) There are no bright petals; The stigma if feathery; The anthers hang outside the flower; There are no nectaries ; By Original: David CondreyVectorisation : CheChe - This file was derived from: Grassflower.gif :, CC BY-SA 4.0, https://commons.wikimedia.org/w/index.php"
+      "text": "3a – Reproduction – Flowering plants Sexual or asexual? 63 Asexual Reproduction Sexual Reproduction"
+    },
+    {
+      "num": 62,
+      "origNum": 64,
+      "img": "/lessons/diff/pptx/biology-3a1/slide-62.webp",
+      "title": "PPTX Slide 64",
+      "text": ""
+    },
+    {
+      "num": 63,
+      "origNum": 65,
+      "img": "/lessons/diff/pptx/biology-3a1/slide-63.webp",
+      "title": "PPTX Slide 65",
+      "text": ""
+    },
+    {
+      "num": 64,
+      "origNum": 66,
+      "img": "/lessons/diff/pptx/biology-3a1/slide-64.webp",
+      "title": "PPTX Slide 66",
+      "text": ""
+    },
+    {
+      "num": 65,
+      "origNum": 67,
+      "img": "/lessons/diff/pptx/biology-3a1/slide-65.webp",
+      "title": "3a – Reproduction – Flowering plants",
+      "text": "3a – Reproduction – Flowering plants Asexual reproduction in plants 67 Plants have adopted many different methods of carrying out asexual reproduction. Most involve some part of the plant growing, and then breaking away from the parent plant to grow into a new plant. For example, strawberry plants produce runners, which come off from the main plant, grow roots and become their own strawberry plant. Runner"
+    },
+    {
+      "num": 66,
+      "origNum": 68,
+      "img": "/lessons/diff/pptx/biology-3a1/slide-66.webp",
+      "title": "68",
+      "text": "68 3a – Reproduction – Flowering plants CONCEPT CHECK – True or false The male gamete in a flower is the anther A wind pollinated flower has a scent Strawberry plants can reproduce using runners You can artificially clone a plant by taking a cutting Fertilisation involves the growth of an egg tube Germination requires light The ovary becomes a seed Wind and insects can carry out pollination Seeds are dispersed far away from the parent plant Pollen has to land on the ovary for pollination to occur"
+    },
+    {
+      "num": 67,
+      "origNum": 69,
+      "img": "/lessons/diff/pptx/biology-3a1/slide-67.webp",
+      "title": "69",
+      "text": "69 3a – Reproduction – Flowering plants CONCEPT CHECK – True or false The male gamete in a flower is the anther A wind pollinated flower has a scent Strawberry plants can reproduce using runners You can artificially clone a plant by taking a cutting Fertilisation involves the growth of an egg tube Germination requires light The ovary becomes a seed Wind and insects can carry out pollination Seeds are dispersed far away from the parent plant Pollen has to land on the ovary for pollination to occur"
+    },
+    {
+      "num": 68,
+      "origNum": 70,
+      "img": "/lessons/diff/pptx/biology-3a1/slide-68.webp",
+      "title": "3a – Reproduction – Flowering plants",
+      "text": "3a – Reproduction – Flowering plants CONCEPT CHECK – Exam style question 70 Q: Here is a diagram of a flower Which letter is the anther? ……………………………………………………………. b) Which letter is the ovary? ……………………………………………………………. c) How is this flower pollinated? ……………………………………………………………. d) Explain your answer to part C ……………………………………………………………………………………………………………………………………………………………………………………………………………………………… By Original: David CondreyVectorisation : CheChe - This file was derived from: Grassflower.gif :, CC BY-SA 4.0, https://commons.wikimedia.org/w/index.php?curid=64156979 A B C D E"
+    },
+    {
+      "num": 69,
+      "origNum": 71,
+      "img": "/lessons/diff/pptx/biology-3a1/slide-69.webp",
+      "title": "3a – Reproduction – Flowering plants",
+      "text": "3a – Reproduction – Flowering plants CONCEPT CHECK – Exam style question 71 Q: Here is a diagram of a flower Which letter is the anther? (1) ………………… A ………………………………………. b) Which letter is the ovary? (1) ………………… E ………………………………………. c) How is this flower pollinated? (1) ……………… The wind ……………………………. d) Explain your answer to part C (2) There are no bright petals; The stigma if feathery; The anthers hang outside the flower; There are no nectaries ; By Original: David CondreyVectorisation : CheChe - This file was derived from: Grassflower.gif :, CC BY-SA 4.0, https://commons.wikimedia.org/w/index.php"
+    },
+    {
+      "num": 70,
+      "origNum": 72,
+      "img": "/lessons/diff/pptx/biology-3a1/slide-70.webp",
+      "title": "PPTX Slide 72",
+      "text": ""
     }
   ]
 }

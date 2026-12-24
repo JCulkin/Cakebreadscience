@@ -1,598 +1,464 @@
 {
-  "topic": "biology/3b",
-  "source": "3 - Reproduction and inheritance (slides).pptx",
-  "total": 118,
-  "origTotal": 210,
-  "slideRange": "93-210",
+  "topic": "biology/3b1",
+  "source": "3b - Inheritance (slides).pptx",
+  "total": 65,
+  "origTotal": 129,
+  "slideRange": "24-88",
   "slides": [
     {
       "num": 1,
-      "origNum": 93,
+      "origNum": 24,
       "img": "/lessons/diff/pptx/biology-3b1/slide-01.webp",
       "title": "Inheritance DNA and Genes",
       "text": "Inheritance DNA and Genes Topic 3b Reproduction and inheritance"
     },
     {
       "num": 2,
-      "origNum": 94,
+      "origNum": 25,
       "img": "/lessons/diff/pptx/biology-3b1/slide-02.webp",
       "title": "3.14 Understand that the genome is the entire DNA of an organism and that a gene is a sect",
-      "text": "3.14 Understand that the genome is the entire DNA of an organism and that a gene is a section of a molecule of DNA that codes for a specific protein. 3.15 Understand that the nucleus of a cell contains chromosomes on which genes are located. 3.16B Describe a DNA molecule as two strands coiled to form a double helix, the strands being linked by a series of paired bases: adenine (A) with thymine (T), and cytosine (C) with guanine (G). 3.17B Understand that an RNA molecule is single stranded and contains uracil (U) instead of thymine (T). 3.18B Describe the stages of protein synthesis including t"
+      "text": "3.14 Understand that the genome is the entire DNA of an organism and that a gene is a section of a molecule of DNA that codes for a specific protein. 3.15 Understand that the nucleus of a cell contains chromosomes on which genes are located. 3b – Inheritance – DNA and Genes Objectives 25"
     },
     {
       "num": 3,
-      "origNum": 95,
+      "origNum": 26,
       "img": "/lessons/diff/pptx/biology-3b1/slide-03.webp",
       "title": "3b – Inheritance – DNA and Genes",
-      "text": "3b – Inheritance – DNA and Genes What is DNA? 95 What makes you different from everyone else? Why do you have your body, personality, intelligence and looks? It’s all down to your DNA . DNA is a molecule found inside your cells. It is a code to tell your cells what to do and therefore it determines who you are!"
+      "text": "3b – Inheritance – DNA and Genes What is DNA? 26 DNA is a long molecule found inside the nucleus of cells. It’s the set of instructions needed to make that particular organism. All of an organism’s DNA makes up its genome ."
     },
     {
       "num": 4,
-      "origNum": 96,
+      "origNum": 27,
       "img": "/lessons/diff/pptx/biology-3b1/slide-04.webp",
       "title": "3b – Inheritance – DNA and Genes",
-      "text": "3b – Inheritance – DNA and Genes What is DNA? 96 DNA is a long molecule found inside the nucleus of cells. It’s the set of instructions needed to make that particular organism. All of an organism’s DNA makes up its genome ."
+      "text": "3b – Inheritance – DNA and Genes What is DNA? – Chromosomes 27 Because it is very very long, it is supercoiled into chromosomes in order to fit in the nucleus. There are 46 (23 pairs) chromosomes in a typical human cell. Nucleus Chromosome Supercoiled DNA DNA"
     },
     {
       "num": 5,
-      "origNum": 97,
+      "origNum": 28,
       "img": "/lessons/diff/pptx/biology-3b1/slide-05.webp",
-      "title": "3b – Inheritance – DNA and Genes",
-      "text": "3b – Inheritance – DNA and Genes What is DNA? – Chromosomes 97 Because it is very very long, it is supercoiled into chromosomes in order to fit in the nucleus. There are 46 (23 pairs) chromosomes in a typical human cell. Nucleus Chromosome Supercoiled DNA DNA"
+      "title": "PPTX Slide 28",
+      "text": ""
     },
     {
       "num": 6,
-      "origNum": 98,
+      "origNum": 29,
       "img": "/lessons/diff/pptx/biology-3b1/slide-06.webp",
-      "title": "3b – Inheritance – DNA and Genes",
-      "text": "3b – Inheritance – DNA and Genes What is DNA? – Genes 98 Each chromosome can be further divided up into sections of DNA called genes . Each gene is the genetic code to build a particular protein . There are about 1000 genes in each chromosome! By Cancer Research UK - Original email from CRUK, CC BY-SA 4.0, https://commons.wikimedia.org/w/index.php?curid=34332671 1 gene = 1 protein"
+      "title": "PPTX Slide 29",
+      "text": ""
     },
     {
       "num": 7,
-      "origNum": 99,
+      "origNum": 30,
       "img": "/lessons/diff/pptx/biology-3b1/slide-07.webp",
       "title": "3b – Inheritance – DNA and Genes",
-      "text": "3b – Inheritance – DNA and Genes What is DNA? – Genes 99 1 gene = 1 protein Proteins basically control most processes in the body and make up many of the structural components. So it’s really proteins that make you who you are, its just these are decided by your genes. Remember proteins are made up of chains of a hundred or so amino acids . The protein haemoglobin This gene codes to make this protein"
+      "text": "3b – Inheritance – DNA and Genes What is DNA? – Genes 30 Each gene in DNA codes for a particular protein . There are about 1000 genes in each chromosome! By Cancer Research UK - Original email from CRUK, CC BY-SA 4.0, https://commons.wikimedia.org/w/index.php?curid=34332671 1 gene = 1 protein"
     },
     {
       "num": 8,
-      "origNum": 100,
+      "origNum": 31,
       "img": "/lessons/diff/pptx/biology-3b1/slide-08.webp",
-      "title": "DNA is made of two strands twisted together to form a double helix . The two strands are h",
-      "text": "DNA is made of two strands twisted together to form a double helix . The two strands are held together with chemicals called bases . There are four different bases Adenine (A) Thymine (T) Cytosine (C) Guanine (G) They always pair up in the same way (A-T, C-G), we call this complimentary base pairing . 100 3b – Inheritance – DNA and Genes More about DNA"
+      "title": "3b – Inheritance – DNA and Genes",
+      "text": "3b – Inheritance – DNA and Genes What is DNA? – Genes 31 1 gene = 1 protein Genes code for proteins, which control most body processes and make up structural components Proteins are chains of amino acids — your genes determine which proteins you make The protein haemoglobin This gene codes to make this protein"
     },
     {
       "num": 9,
-      "origNum": 101,
+      "origNum": 32,
       "img": "/lessons/diff/pptx/biology-3b1/slide-09.webp",
-      "title": "So the order of these bases in the gene determines what protein is made by the cell. But h",
-      "text": "So the order of these bases in the gene determines what protein is made by the cell. But how does it work? 101 3b – Inheritance – DNA and Genes Building a protein from a gene Firstly, we only need to look at one strand of the DNA molecule to get the code. Then we need some clever molecular machinery in the cell that can read the code and assemble the relevant amino acids to build the protein."
+      "title": "The genetic code is universal — it works the same in all living organisms This means DNA c",
+      "text": "The genetic code is universal — it works the same in all living organisms This means DNA can be swapped between species → genetic modification 32 3b – Inheritance – DNA and Genes DNA"
     },
     {
       "num": 10,
-      "origNum": 102,
+      "origNum": 33,
       "img": "/lessons/diff/pptx/biology-3b1/slide-10.webp",
-      "title": "102",
-      "text": "102 3b – Inheritance – DNA and Genes Building a protein from a gene There are 20 different types of amino acid and they need to be in the right order to make the specific protein. A sequence of three bases ( codon ) codes for one of these amino acids. This is called the triplet code . There are 64 different codons to code for 20 amino acids so some codons code for the same amino acid"
+      "title": "PPTX Slide 33",
+      "text": ""
     },
     {
       "num": 11,
-      "origNum": 103,
+      "origNum": 34,
       "img": "/lessons/diff/pptx/biology-3b1/slide-11.webp",
-      "title": "103",
-      "text": "103 3b – Inheritance – DNA and Genes Building a protein from a gene So this gene has 36 bases and 12 codons which codes to make 12 amino acids for this protein . Unfortunately this process of protein synthesis is a bit more complicated than this as you will find out on the next few slides!!!"
-    },
-    {
-      "num": 12,
-      "origNum": 104,
-      "img": "/lessons/diff/pptx/biology-3b1/slide-12.webp",
-      "title": "The process of protein synthesis is split into two parts",
-      "text": "The process of protein synthesis is split into two parts 104 3b – Inheritance – DNA and Genes Protein synthesis TRANSCRIPTION TRANSLATION The DNA has to stay in the nucleus so the code is first copied onto another molecule called messenger RNA (mRNA) The mRNA then attaches to ribosomes in the cytoplasm. These can read the code and assemble the correct amino acids using molecules called transfer RNA ( tRNA ) By OpenStax - https:// cnx.org /contents/FPtK1zmh@8.25:fEI3C8Ot@10/Preface, CC BY 4.0, https://commons.wikimedia.org/w/index.php?curid=30131214"
-    },
-    {
-      "num": 13,
-      "origNum": 105,
-      "img": "/lessons/diff/pptx/biology-3b1/slide-13.webp",
-      "title": "So you need something called mRNA and also tRNA for protein synthesis, but what is RNA? RN",
-      "text": "So you need something called mRNA and also tRNA for protein synthesis, but what is RNA? RNA is a very similar molecule to DNA just with a couple of differences. RNA is single stranded . RNA uses the base uracil (U) instead of thymine (T). 105 3b – Inheritance – DNA and Genes Protein synthesis – What is RNA?"
-    },
-    {
-      "num": 14,
-      "origNum": 106,
-      "img": "/lessons/diff/pptx/biology-3b1/slide-14.webp",
-      "title": "106",
-      "text": "106 3b – Inheritance – DNA and Genes Protein synthesis – Transcription So the question is how do we get the coded information from here in the nucleus . . . . . . to here in the cytoplasm without moving the DNA? The answer is to make a copy of it using RNA which is smaller and more flexible Proteins are made in the cytoplasm but the genes are in the nucleus."
-    },
-    {
-      "num": 15,
-      "origNum": 107,
-      "img": "/lessons/diff/pptx/biology-3b1/slide-15.webp",
-      "title": "107",
-      "text": "107 3b – Inheritance – DNA and Genes Protein synthesis – Transcription TRANSCRIPTION The RNA strand is made by copying the DNA code. Remember that RNA uses the base uracil instead of thymine! A C G T G G G C C C T T T T T A A C C C C A T G A A T T A G T A C G G G A A A C G T A A T T T A T A G C G C C T A G G C C A T G G C A U U C C U U C G G U U G G A U A A A DNA Code: A A G T T T C A T G C C C A G A A T G A C mRNA Code: U U C A A A G U A C G G G U C U U A C U G"
-    },
-    {
-      "num": 16,
-      "origNum": 108,
-      "img": "/lessons/diff/pptx/biology-3b1/slide-16.webp",
-      "title": "108",
-      "text": "108 3b – Inheritance – DNA and Genes Protein synthesis – Transcription TRANSCRIPTION The mRNA is small enough to pass out of the nucleus into the cytoplasm for the next stage of protein synthesis, translation . U C C U G U G G A A G U C A U U A U G C A U C C U G U G G A A G U C A U U A U G C A"
-    },
-    {
-      "num": 17,
-      "origNum": 109,
-      "img": "/lessons/diff/pptx/biology-3b1/slide-17.webp",
-      "title": "The process of protein synthesis is split into two parts",
-      "text": "The process of protein synthesis is split into two parts 109 3b – Inheritance – DNA and Genes Protein synthesis TRANSCRIPTION TRANSLATION The DNA has to stay in the nucleus so the code is first copied onto another molecule called messenger RNA (mRNA) The mRNA then attaches to ribosomes in the cytoplasm. These can read the code and assemble the correct amino acids using molecules called transfer RNA ( tRNA ) By OpenStax - https:// cnx.org /contents/FPtK1zmh@8.25:fEI3C8Ot@10/Preface, CC BY 4.0, https://commons.wikimedia.org/w/index.php?curid=30131214"
-    },
-    {
-      "num": 18,
-      "origNum": 110,
-      "img": "/lessons/diff/pptx/biology-3b1/slide-18.webp",
-      "title": "110",
-      "text": "110 3b – Inheritance – DNA and Genes Protein synthesis – Translation TRANSLATION The now that the code has been copied and taken to the cytoplasm, it’s now time to translate the code and assemble the amino acids. There are two molecules that are needed to do this: A ribosome tRNA Ribosomes"
-    },
-    {
-      "num": 19,
-      "origNum": 111,
-      "img": "/lessons/diff/pptx/biology-3b1/slide-19.webp",
-      "title": "111",
-      "text": "111 3b – Inheritance – DNA and Genes Protein synthesis – Translation TRANSLATION RIBOSOME Its job is to bind to mRNA and read the code. It reads the mRNA 3 bases at a time, this is called a codon . Ribosome U C C U G U G G A A G U C A U U A U G C A mRNA codon"
-    },
-    {
-      "num": 20,
-      "origNum": 112,
-      "img": "/lessons/diff/pptx/biology-3b1/slide-20.webp",
-      "title": "112",
-      "text": "112 3b – Inheritance – DNA and Genes Protein synthesis – Translation TRANSLATION Transfer RNA (tRNA) Found free in cytoplasm Clover leaf shape There are three complimentary bases at the bottom that can match to the corresponding codon on mRNA This is called the anticodon There is also exposed bases at the opposite end that correspond to a specific amino acid Amino acid binding site Anticodon"
-    },
-    {
-      "num": 21,
-      "origNum": 113,
-      "img": "/lessons/diff/pptx/biology-3b1/slide-21.webp",
-      "title": "113",
-      "text": "113 3b – Inheritance – DNA and Genes Protein synthesis – Translation TRANSLATION So in translation the ribosome moves along the mRNA U C C U G U G G A A G U C A U U A U G C A"
-    },
-    {
-      "num": 22,
-      "origNum": 114,
-      "img": "/lessons/diff/pptx/biology-3b1/slide-22.webp",
-      "title": "114",
-      "text": "114 3b – Inheritance – DNA and Genes Protein synthesis – Translation TRANSLATION It reads a codon at a time and the corresponding anticodon on a tRNA is selected. U C C U G U G G A A G U C A U U A U G C A A A G"
-    },
-    {
-      "num": 23,
-      "origNum": 115,
-      "img": "/lessons/diff/pptx/biology-3b1/slide-23.webp",
-      "title": "115",
-      "text": "115 3b – Inheritance – DNA and Genes Protein synthesis – Translation TRANSLATION This happens with the second codon as well. U C C U G U G G A A G U C A U U A U G C A A A G U U U"
-    },
-    {
-      "num": 24,
-      "origNum": 116,
-      "img": "/lessons/diff/pptx/biology-3b1/slide-24.webp",
-      "title": "116",
-      "text": "116 3b – Inheritance – DNA and Genes Protein synthesis – Translation TRANSLATION The first tRNA can then be released And the mRNA can move along to the next codon. Lys U C C U G U G G A A G U C A U U A U G C A U U U A A G"
-    },
-    {
-      "num": 25,
-      "origNum": 117,
-      "img": "/lessons/diff/pptx/biology-3b1/slide-25.webp",
-      "title": "117",
-      "text": "117 3b – Inheritance – DNA and Genes Protein synthesis – Translation TRANSLATION A U C C U G U G G A A G U A U U A U G C A U U U U A C G C C C A G A A U STOP The process continues until a stop codon is reached."
-    },
-    {
-      "num": 26,
-      "origNum": 118,
-      "img": "/lessons/diff/pptx/biology-3b1/slide-26.webp",
-      "title": "118",
-      "text": "118 3b – Inheritance – DNA and Genes Protein synthesis – Translation TRANSLATION The protein is now formed and can be folded into it’s 3D shape. The mRNA is released by the ribosome and can be reused. The ribosome will also be able to start the process all over again."
-    },
-    {
-      "num": 27,
-      "origNum": 119,
-      "img": "/lessons/diff/pptx/biology-3b1/slide-27.webp",
-      "title": "The process of protein synthesis is split into two parts",
-      "text": "The process of protein synthesis is split into two parts 119 3b – Inheritance – DNA and Genes Protein synthesis TRANSCRIPTION TRANSLATION The DNA has to stay in the nucleus so the code is first copied onto another molecule called messenger RNA (mRNA) The mRNA then attaches to ribosomes in the cytoplasm. These can read the code and assemble the correct amino acids using molecules called transfer RNA ( tRNA ) By OpenStax - https:// cnx.org /contents/FPtK1zmh@8.25:fEI3C8Ot@10/Preface, CC BY 4.0, https://commons.wikimedia.org/w/index.php?curid=30131214"
-    },
-    {
-      "num": 28,
-      "origNum": 120,
-      "img": "/lessons/diff/pptx/biology-3b1/slide-28.webp",
-      "title": "DNA is in all living organisms . The triplet code works the same in all living organisms. ",
-      "text": "DNA is in all living organisms . The triplet code works the same in all living organisms. Therefore it’s universal . That means we can swap DNA between organisms! This is explained in the genetic modification section of the course. 120 3b – Inheritance – DNA and Genes DNA"
-    },
-    {
-      "num": 29,
-      "origNum": 121,
-      "img": "/lessons/diff/pptx/biology-3b1/slide-29.webp",
-      "title": "DNA contains 4 bases DNA is a double helix shape A gene codes for one amino acid There are",
-      "text": "DNA contains 4 bases DNA is a double helix shape A gene codes for one amino acid There are lots of chromosomes on a gene DNA is found in the cell cytoplasm mRNA contains the base thymine A codon is 3 bases long The anticodon is found on the ribosome Transcription happens in the nucleus Cytosine always pairs with adenine 121 3b – Inheritance – DNA and Genes CONCEPT CHECK – True or false?"
-    },
-    {
-      "num": 30,
-      "origNum": 122,
-      "img": "/lessons/diff/pptx/biology-3b1/slide-30.webp",
-      "title": "DNA contains 4 bases DNA is a double helix shape A gene codes for one amino acid There are",
-      "text": "DNA contains 4 bases DNA is a double helix shape A gene codes for one amino acid There are lots of chromosomes on a gene DNA is found in the cell cytoplasm mRNA contains the base thymine A codon is 3 bases long The anticodon is found on the ribosome Transcription happens in the nucleus Cytosine always pairs with adenine 122 3b – Inheritance – DNA and Genes CONCEPT CHECK – True or false?"
-    },
-    {
-      "num": 31,
-      "origNum": 123,
-      "img": "/lessons/diff/pptx/biology-3b1/slide-31.webp",
-      "title": "123",
-      "text": "123 3b – Inheritance – DNA and Genes CONCEPT CHECK – Exam style question Q: Outline the process of protein synthesis (6)"
-    },
-    {
-      "num": 32,
-      "origNum": 124,
-      "img": "/lessons/diff/pptx/biology-3b1/slide-32.webp",
-      "title": "124",
-      "text": "124 3b – Inheritance – DNA and Genes CONCEPT CHECK – Exam style question Q: Outline the process of protein synthesis (6) The DNA code is copied to mRNA; This is called transcription; It happens in the nucleus; The mRNA leaves nucleus and goes to cytoplasm; Ribosome reads mRNA; Reads the codons; tRNA with complimentary anticodon binds; Amino acid selected; Ribosome moves along mRNA; This is called translation;"
-    },
-    {
-      "num": 33,
-      "origNum": 125,
-      "img": "/lessons/diff/pptx/biology-3b1/slide-33.webp",
       "title": "Inheritance Genetics",
       "text": "Inheritance Genetics Topic 3b Reproduction and inheritance"
     },
     {
-      "num": 34,
-      "origNum": 126,
-      "img": "/lessons/diff/pptx/biology-3b1/slide-34.webp",
+      "num": 12,
+      "origNum": 35,
+      "img": "/lessons/diff/pptx/biology-3b1/slide-12.webp",
       "title": "3.19 Understand how genes exist in alternative forms called alleles which give rise to dif",
-      "text": "3.19 Understand how genes exist in alternative forms called alleles which give rise to differences in inherited characteristics. 3.20 Understand the meaning of the terms: dominant, recessive, homozygous, heterozygous, phenotype, and genotype. 3.21B Understand the meaning of the term codominance. 3.22 Understand that most phenotypic features are the result of polygenic inheritance rather than single genes. 3.23 Describe patterns of monohybrid inheritance using a genetic diagram 3.24 Understand how to interpret family pedigrees. 3.25 Predict probabilities of outcomes from monohybrid crosses. 3.2"
+      "text": "3.19 Understand how genes exist in alternative forms called alleles which give rise to differences in inherited characteristics. 3.20 Understand the meaning of the terms: dominant, recessive, homozygous, heterozygous, phenotype, and genotype. 3.22 Understand that most phenotypic features are the result of polygenic inheritance rather than single genes. 3.23 Describe patterns of monohybrid inheritance using a genetic diagram 3.24 Understand how to interpret family pedigrees. 3.25 Predict probabilities of outcomes from monohybrid crosses. 3.26 Understand how the sex of a person is controlled by "
+    },
+    {
+      "num": 13,
+      "origNum": 36,
+      "img": "/lessons/diff/pptx/biology-3b1/slide-13.webp",
+      "title": "Species",
+      "text": "Species A species is a group of organisms that can reproduce together to produce fertile offspring Different species can sometimes reproduce together to produce infertile hybrids"
+    },
+    {
+      "num": 14,
+      "origNum": 37,
+      "img": "/lessons/diff/pptx/biology-3b1/slide-14.webp",
+      "title": "PPTX Slide 37",
+      "text": ""
+    },
+    {
+      "num": 15,
+      "origNum": 38,
+      "img": "/lessons/diff/pptx/biology-3b1/slide-15.webp",
+      "title": "3b – Inheritance – Genetics",
+      "text": "3b – Inheritance – Genetics Alleles 38 Here are a pair of chromosomes, one from the mother and one from the father. Two different alleles are shown Every gene has two alleles — one inherited from mum, one from dad The gene is the instruction; the alleles are the two versions of that instruction you have"
+    },
+    {
+      "num": 16,
+      "origNum": 39,
+      "img": "/lessons/diff/pptx/biology-3b1/slide-16.webp",
+      "title": "Some characteristics are controlled by a single gene Most are actually polygenic (controll",
+      "text": "Some characteristics are controlled by a single gene Most are actually polygenic (controlled by many genes) 3b – Inheritance – Genetics What is inheritance? 39 Four genes shown on each chromosome"
+    },
+    {
+      "num": 17,
+      "origNum": 40,
+      "img": "/lessons/diff/pptx/biology-3b1/slide-17.webp",
+      "title": "3b – Inheritance – Genetics",
+      "text": "3b – Inheritance – Genetics Inheritance key terms 40 In order to understand and explain genetics you need to be able to use various key words. You should know the following: Phenotype Genotype Homozygous Heterozygous Monohybrid cross Codominance (paper 2 only!)"
+    },
+    {
+      "num": 18,
+      "origNum": 41,
+      "img": "/lessons/diff/pptx/biology-3b1/slide-18.webp",
+      "title": "3b – Inheritance – Genetics",
+      "text": "3b – Inheritance – Genetics Inheritance key terms - Phenotype 41 The phenotype is the visible characteristic expressed by the person’s genes. E.g. Harry’s phenotype for hair colour is brown. His phenotype for eye colour is green and his phenotype for nose shape is large straight."
+    },
+    {
+      "num": 19,
+      "origNum": 42,
+      "img": "/lessons/diff/pptx/biology-3b1/slide-19.webp",
+      "title": "3b – Inheritance – Genetics",
+      "text": "3b – Inheritance – Genetics Inheritance key terms - Genotype 42 The genotype is the combination of alleles that a person has that codes for their specific phenotype. The dominant allele gets a capital letter, the recessive gets the lowercase version of the same letter . E.g. Brown hair is dominant (B), blonde is recessive (b), so the genotype in the image on the right is Bb . B b Note: Whatever letter you use for the dominant upper case, you should use the same letter for the recessive. It just so happens here that blonde also begins with a b!"
+    },
+    {
+      "num": 20,
+      "origNum": 43,
+      "img": "/lessons/diff/pptx/biology-3b1/slide-20.webp",
+      "title": "3b – Inheritance – Genetics",
+      "text": "3b – Inheritance – Genetics Inheritance key terms 43 alleles"
+    },
+    {
+      "num": 21,
+      "origNum": 44,
+      "img": "/lessons/diff/pptx/biology-3b1/slide-21.webp",
+      "title": "3b – Inheritance – Genetics",
+      "text": "3b – Inheritance – Genetics Inheritance key terms 44"
+    },
+    {
+      "num": 22,
+      "origNum": 45,
+      "img": "/lessons/diff/pptx/biology-3b1/slide-22.webp",
+      "title": "3b – Inheritance – Genetics",
+      "text": "3b – Inheritance – Genetics Inheritance key terms – Homozygous and Heterozygous 45 If someone has two of the same alleles to make their genotype we say they are homozygous . So you could be homozygous dominant (BB) or homozygous recessive (bb). If you have one of each allele like I do for my hair colour it is called heterozygous (Bb)"
+    },
+    {
+      "num": 23,
+      "origNum": 46,
+      "img": "/lessons/diff/pptx/biology-3b1/slide-23.webp",
+      "title": "46",
+      "text": "46 3b – Inheritance – Genetics Monohybrid Cross – Worked example A man and a woman both have brown eyes, what are the chances that they will have a baby with blue eyes? A monohybrid cross should always be laid out as shown on the following slide. Showing the cross between the parents’ phenotype, genotype and and possible gametes. Then the punnett square and finally the offspring’s genotypes and phenotypes."
+    },
+    {
+      "num": 24,
+      "origNum": 47,
+      "img": "/lessons/diff/pptx/biology-3b1/slide-24.webp",
+      "title": "47",
+      "text": "47 3b – Inheritance – Genetics Monohybrid Cross – Worked example Parents Genotype: Parents Phenotype: Parents gametes: Punnett Square: Offspring’s genotypes: Offspring’s phenotypes: Brown Brown x Bb x Bb Father Mother 1 x BB, 2 x Bb, 1 x bb ¾ Brown ¼ Blue Answer: BB Bb Bb bb B b B b B b B b 25% A man is heterozygous for brown eyes and he mates with a woman who is heterozygous for brown eyes, what percentage of their children will have blue eyes? The allele for brown is dominant and blue is recessive."
+    },
+    {
+      "num": 25,
+      "origNum": 48,
+      "img": "/lessons/diff/pptx/biology-3b1/slide-25.webp",
+      "title": "Always use the same letter for the two alleles but use upper case for the dominant allele ",
+      "text": "Always use the same letter for the two alleles but use upper case for the dominant allele and lower case for the recessive. When you show breeding use a X. Put gametes and genotypes in circles. Show all the possible outcomes. Give answers as a ratio or percentage. 48 3b – Inheritance – Genetics Monohybrid Cross – RULES!"
+    },
+    {
+      "num": 26,
+      "origNum": 49,
+      "img": "/lessons/diff/pptx/biology-3b1/slide-26.webp",
+      "title": "49",
+      "text": "49 3b – Inheritance – Genetics Monohybrid Cross – Practice questions The allele for rolling your tongue is dominant . A man who is homozygous for tongue rolling and a woman who is heterozygous for tongue rolling have children. What percentage will not be able to roll their tongue?"
+    },
+    {
+      "num": 27,
+      "origNum": 50,
+      "img": "/lessons/diff/pptx/biology-3b1/slide-27.webp",
+      "title": "T",
+      "text": "T t T T 50 3b – Inheritance – Genetics Monohybrid Cross – Practice questions Parents Genotype: Parents Phenotype: Parents gametes: Punnett Square: Offspring’s genotypes: Offspring’s phenotypes: Tongue Roller Tongue Roller x TT x Tt Father Mother 2 x TT, 2 x Tt All tongue rollers Answer: TT Tt TT Tt T t T T 0% 1) A man who is homozygous for tongue rolling and a woman who is heterozygous for tongue rolling have children. What percentage will not be able to roll their tongue?"
+    },
+    {
+      "num": 28,
+      "origNum": 51,
+      "img": "/lessons/diff/pptx/biology-3b1/slide-28.webp",
+      "title": "51",
+      "text": "51 3b – Inheritance – Genetics Monohybrid Cross – Practice questions The allele for attached ear lobes is dominant over free hanging ear lobes. A woman who is homozygous for attached ear lobes and a man who is homozygous for free hanging ear lobes have children. What percentage of the offspring will have attached ear lobes."
+    },
+    {
+      "num": 29,
+      "origNum": 52,
+      "img": "/lessons/diff/pptx/biology-3b1/slide-29.webp",
+      "title": "A",
+      "text": "A A a a A A a a 52 3b – Inheritance – Genetics Monohybrid Cross – Practice questions Parents Genotype: Parents Phenotype: Parents gametes: Punnett Square: Offspring’s genotypes: Offspring’s phenotypes: Free hanging Attached x aa x AA Father Mother 4 x Aa All attached ear lobes Answer: Aa Aa Aa Aa 100% A woman who is homozygous for attached ear lobes and a man who is homozygous for free hanging ear lobes have children. What percentage of the offspring will have attached ear lobes."
+    },
+    {
+      "num": 30,
+      "origNum": 53,
+      "img": "/lessons/diff/pptx/biology-3b1/slide-30.webp",
+      "title": "Sex is determined by whole chromosomes . All cells in females have only X chromosomes Sper",
+      "text": "Sex is determined by whole chromosomes . All cells in females have only X chromosomes Sperm in males have either X or Y chromosomes 53 3b – Inheritance – Genetics Male or female?"
+    },
+    {
+      "num": 31,
+      "origNum": 54,
+      "img": "/lessons/diff/pptx/biology-3b1/slide-31.webp",
+      "title": "54",
+      "text": "54 3b – Inheritance – Genetics Male or female? Parents Genotype: Parent Phenotype: Parents gametes: Punnett Square: Offspring’s genotypes: Offspring’s phenotypes: Male x XY x XX 2 x XX, 2 x XY 50% Male, 50% Female XX XX XY XY X X X Y Female Father Mother"
+    },
+    {
+      "num": 32,
+      "origNum": 55,
+      "img": "/lessons/diff/pptx/biology-3b1/slide-32.webp",
+      "title": "A monohybrid cross is when you breed two organisms together and track one characteristic a",
+      "text": "A monohybrid cross is when you breed two organisms together and track one characteristic across generations. 55 3b – Inheritance – Genetics Monohybrid Cross"
+    },
+    {
+      "num": 33,
+      "origNum": 56,
+      "img": "/lessons/diff/pptx/biology-3b1/slide-33.webp",
+      "title": "Family pedigree charts trace the pattern of inheritance of a specific characteristic (usua",
+      "text": "Family pedigree charts trace the pattern of inheritance of a specific characteristic (usually a disease) through generations of a family 56 3b – Inheritance – Genetics Pedigree charts"
+    },
+    {
+      "num": 34,
+      "origNum": 57,
+      "img": "/lessons/diff/pptx/biology-3b1/slide-34.webp",
+      "title": "For example, there are two alleles of a gene that produces a taste receptor on your tongue",
+      "text": "For example, there are two alleles of a gene that produces a taste receptor on your tongue for a chemical called PTC. One allele codes for the receptor for PTC, which tastes very bitter."
     },
     {
       "num": 35,
-      "origNum": 127,
+      "origNum": 58,
       "img": "/lessons/diff/pptx/biology-3b1/slide-35.webp",
-      "title": "Inheritance is all about how characteristics like eye colour etc that get passed on from o",
-      "text": "Inheritance is all about how characteristics like eye colour etc that get passed on from one generation to the next. They get passed down in your genes from your parents. Some characteristics are controlled by a single gene but most are controlled by many genes (polygenic) interacting. 3b – Inheritance – Genetics What is inheritance? 127"
+      "title": "In this diagram… Males are indicated by the square shape and females are represented by ci",
+      "text": "In this diagram… Males are indicated by the square shape and females are represented by circles Affected individuals are red and unaffected are blue 58 3b – Inheritance – Genetics Pedigree charts"
     },
     {
       "num": 36,
-      "origNum": 128,
+      "origNum": 59,
       "img": "/lessons/diff/pptx/biology-3b1/slide-36.webp",
-      "title": "As mentioned already in this course your typical cells have 46 chromosomes in the nucleus.",
-      "text": "As mentioned already in this course your typical cells have 46 chromosomes in the nucleus. They can also be arranged in 23 pairs , with one of each inherited from your mother and father. 3b – Inheritance – Genetics What is inheritance? 128"
+      "title": "PPTX Slide 59",
+      "text": ""
     },
     {
       "num": 37,
-      "origNum": 129,
+      "origNum": 60,
       "img": "/lessons/diff/pptx/biology-3b1/slide-37.webp",
-      "title": "Therefore you actually have two versions of every single gene. One copy from your mother a",
-      "text": "Therefore you actually have two versions of every single gene. One copy from your mother and one from your father. These are called alleles . So the gene may code for hair colour for example but you could have different alleles for that gene from your parents (one for blonde colour and one for brown) 3b – Inheritance – Genetics Alleles 129 Here are a pair of chromosomes, one from the mother and one from the father. Two different alleles are shown"
+      "title": "Polydactyly is caused by a dominant allele . What is the probability Stuart and Liza’s chi",
+      "text": "Polydactyly is caused by a dominant allele . What is the probability Stuart and Liza’s child has it? video Good video"
     },
     {
       "num": 38,
-      "origNum": 130,
+      "origNum": 61,
       "img": "/lessons/diff/pptx/biology-3b1/slide-38.webp",
-      "title": "The question is though, what characteristic will I have if I get one of each allele like t",
-      "text": "The question is though, what characteristic will I have if I get one of each allele like this? Will I get a mixture? To answer that question you need to learn more about how inheritance works! 3b – Inheritance – Genetics Alleles 130 Here are a pair of chromosomes, one from the mother and one from the father. Two different alleles are shown"
+      "title": "PPTX Slide 61",
+      "text": ""
     },
     {
       "num": 39,
-      "origNum": 131,
+      "origNum": 62,
       "img": "/lessons/diff/pptx/biology-3b1/slide-39.webp",
-      "title": "3b – Inheritance – Genetics",
-      "text": "3b – Inheritance – Genetics Alleles 131 Alleles can be dominant or recessive . The allele for brown hair is dominant and the allele for blonde hair is recessive. I inherited both alleles, brown from my father and blonde from my mother, but as brown is dominant I ended up with brown hair. However I am still carrying the blonde allele and can always pass it on to my children."
+      "title": "You can tell the disease tracked in this chart is recessive . If it was dominant than all ",
+      "text": "You can tell the disease tracked in this chart is recessive . If it was dominant than all three children in the 3 rd generation would have been affected. What are the genotypes for children 1,2 and 3? 62 3b – Inheritance – Genetics Pedigree charts Alkaptonuria is a recessive genetic disorder in which amino acids are not properly broken down. Affected individuals may have darkened skin and brown urine, and may suffer joint damage."
     },
     {
       "num": 40,
-      "origNum": 132,
+      "origNum": 63,
       "img": "/lessons/diff/pptx/biology-3b1/slide-40.webp",
-      "title": "3b – Inheritance – Genetics",
-      "text": "3b – Inheritance – Genetics Inheritance key terms 132 In order to understand and explain genetics you need to be able to use various key words. You should know the following: Phenotype Genotype Homozygous Heterozygous Monohybrid cross Codominance (paper 2 only!)"
+      "title": "Has to be aa as they are affected and it is a recessive condition. Has to be Aa as they ha",
+      "text": "Has to be aa as they are affected and it is a recessive condition. Has to be Aa as they have passed on an a but they don’t have the diseases themselves so they must be a carrier. Also has to be an Aa for the same reason. 63 3b – Inheritance – Genetics Pedigree charts Alkaptonuria is a recessive genetic disorder in which amino acids are not properly broken down. Affected individuals may have darkened skin and brown urine, and may suffer joint damage."
     },
     {
       "num": 41,
-      "origNum": 133,
+      "origNum": 64,
       "img": "/lessons/diff/pptx/biology-3b1/slide-41.webp",
-      "title": "3b – Inheritance – Genetics",
-      "text": "3b – Inheritance – Genetics Inheritance key terms 133 alleles"
+      "title": "An allele is a version of a gene There are 23 pairs of chromosomes in a human cell Dominan",
+      "text": "An allele is a version of a gene There are 23 pairs of chromosomes in a human cell Dominant alleles have a capital letter Homozygous individuals have different alleles for a gene The genotype is the characteristic expressed The phenotype is the combination of alleles Males have an X and Y chromosome You use a Punnett square to combine alleles in a diagram Pedigree charts show the family history of a characteristic Most characteristics are coded for by one gene 64 3b – Inheritance – Genetics CONCEPT CHECK – True or false?"
     },
     {
       "num": 42,
-      "origNum": 134,
+      "origNum": 65,
       "img": "/lessons/diff/pptx/biology-3b1/slide-42.webp",
-      "title": "3b – Inheritance – Genetics",
-      "text": "3b – Inheritance – Genetics Inheritance key terms 134"
+      "title": "An allele is a version of a gene There are 23 pairs of chromosomes in a human cell Dominan",
+      "text": "An allele is a version of a gene There are 23 pairs of chromosomes in a human cell Dominant alleles have a capital letter Homozygous individuals have different alleles for a gene The genotype is the characteristic expressed The phenotype is the combination of alleles Males have an X and Y chromosome You use a Punnett square to combine alleles in a diagram Pedigree charts show the family history of a characteristic Most characteristics are coded for by one gene 65 3b – Inheritance – Genetics CONCEPT CHECK – True or false?"
     },
     {
       "num": 43,
-      "origNum": 135,
+      "origNum": 66,
       "img": "/lessons/diff/pptx/biology-3b1/slide-43.webp",
-      "title": "3b – Inheritance – Genetics",
-      "text": "3b – Inheritance – Genetics Inheritance key terms - Phenotype 135 The phenotype is the actual characteristic expressed by the person’s genes. So Harry’s phenotype for hair is brown. His phenotype for eye colour is green and his phenotype for nose shape is large straight."
+      "title": "66",
+      "text": "66 3b – Inheritance – Genetics CONCEPT CHECK – Exam style question Q: Complete the following paragraph about inheritance (5) A typical human cell has . . . . . . . . . . pairs of chromosomes. Therefore there are two copies of every gene. A version of a gene is called an . . . . . . . . . . . . . If you have two different versions of a gene you would be described as . . . . . . . . . . . . . . . . Most characteristics in humans are coded for by many genes, we say they are . . . . . . . . . . . The characteristic that is expressed is your . . . . . . . . . ."
     },
     {
       "num": 44,
-      "origNum": 136,
+      "origNum": 67,
       "img": "/lessons/diff/pptx/biology-3b1/slide-44.webp",
-      "title": "3b – Inheritance – Genetics",
-      "text": "3b – Inheritance – Genetics Inheritance key terms - Genotype 136 The genotype is the combination of alleles that a person has that codes for their specific phenotype. The dominant allele always has a capital letter and you use the lower case version of the same letter to show the recessive allele. So I have one allele for brown hair which is dominant so I give it a capital B , and one for blonde which is recessive so it gets a small b , so my genotype is Bb . B b Note: Whatever letter you use for the dominant upper case, you should use the same letter for the recessive. It just so happens here"
+      "title": "67",
+      "text": "67 3b – Inheritance – Genetics CONCEPT CHECK – Exam style question Q: Complete the following paragraph about inheritance (5) A typical human cell has . . . 23 . . . . pairs of chromosomes. Therefore there are two copies of every gene. A version of a gene is called an . . allele . . If you have two different versions of a gene you would be described as homozygous . . . . . Most characteristics in humans are coded for by many genes, we say they are . polygenic . The characteristic that is expressed is your . phenotype . . . . . . . ."
     },
     {
       "num": 45,
-      "origNum": 137,
+      "origNum": 68,
       "img": "/lessons/diff/pptx/biology-3b1/slide-45.webp",
-      "title": "3b – Inheritance – Genetics",
-      "text": "3b – Inheritance – Genetics Inheritance key terms – Homozygous and Heterozygous 137 If someone has two of the same alleles to make their genotype we say they are homozygous . So you could be homozygous dominant (BB) or homozygous recessive (bb). If you have one of each allele like I do for my hair colour it is called heterozygous (Bb)"
+      "title": "PPTX Slide 68",
+      "text": ""
     },
     {
       "num": 46,
-      "origNum": 138,
+      "origNum": 69,
       "img": "/lessons/diff/pptx/biology-3b1/slide-46.webp",
-      "title": "Some characteristics are caused by codominant alleles . Neither allele is recessive, so yo",
-      "text": "Some characteristics are caused by codominant alleles . Neither allele is recessive, so you end up showing a combination of each in your phenotype. For example you can be blood group AB, not A or B but both if you inherit both alleles. 138 3b – Inheritance – Genetics Inheritance key terms – Codominance"
-    },
-    {
-      "num": 47,
-      "origNum": 139,
-      "img": "/lessons/diff/pptx/biology-3b1/slide-47.webp",
-      "title": "When you breed two organisms together and look at one trait it is called a monohybrid cros",
-      "text": "When you breed two organisms together and look at one trait it is called a monohybrid cross. You need to be able to draw genetic diagrams and predict the probability of certain phenotypes in the offspring. Remember that a man and a women both have two alleles each and can pass either one to their offspring in either their sperm or egg cell (gametes). We use a diagram called a punnett square to show this. 139 3b – Inheritance – Genetics Monohybrid Cross"
-    },
-    {
-      "num": 48,
-      "origNum": 140,
-      "img": "/lessons/diff/pptx/biology-3b1/slide-48.webp",
-      "title": "140",
-      "text": "140 3b – Inheritance – Genetics Monohybrid Cross – Worked example A man and a woman both have brown eyes, what are the chances that they will have a baby with blue eyes? A monohybrid cross should always be laid out as shown on the following slide. Showing the cross between the parents’ phenotype, genotype and and possible gametes. Then the punnett square and finally the offspring’s genotypes and phenotypes."
-    },
-    {
-      "num": 49,
-      "origNum": 141,
-      "img": "/lessons/diff/pptx/biology-3b1/slide-49.webp",
-      "title": "141",
-      "text": "141 3b – Inheritance – Genetics Monohybrid Cross – Worked example Parents Genotype: Parents Phenotype: Parents gametes: Punnett Square: Offspring’s genotypes: Offspring’s phenotypes: Brown Brown x Bb x Bb Father Mother 1 x BB, 2 x Bb, 1 x bb ¾ Brown ¼ Blue Answer: BB Bb Bb bb B b B b B b B b 25% A man is heterozygous for brown eyes and he mates with a woman who is heterozygous for brown eyes, what percentage of their children will have blue eyes? The allele for brown is dominant and blue is recessive."
-    },
-    {
-      "num": 50,
-      "origNum": 142,
-      "img": "/lessons/diff/pptx/biology-3b1/slide-50.webp",
-      "title": "Always use the same letter for the two alleles but use upper case for the dominant allele ",
-      "text": "Always use the same letter for the two alleles but use upper case for the dominant allele and lower case for the recessive. When you show breeding use a X. Put gametes and genotypes in circles. Show all the possible outcomes. Give answers as a ratio or percentage. 142 3b – Inheritance – Genetics Monohybrid Cross – RULES!"
-    },
-    {
-      "num": 51,
-      "origNum": 143,
-      "img": "/lessons/diff/pptx/biology-3b1/slide-51.webp",
-      "title": "143",
-      "text": "143 3b – Inheritance – Genetics Monohybrid Cross – Practice questions The allele for rolling your tongue is dominant over the allele for not being able to roll your tongue. A man who is homozygous for tongue rolling and a woman who is heterozygous for tongue rolling have children. What percentage will not be able to roll their tongue?"
-    },
-    {
-      "num": 52,
-      "origNum": 144,
-      "img": "/lessons/diff/pptx/biology-3b1/slide-52.webp",
-      "title": "T",
-      "text": "T t T T 144 3b – Inheritance – Genetics Monohybrid Cross – Practice questions Parents Genotype: Parents Phenotype: Parents gametes: Punnett Square: Offspring’s genotypes: Offspring’s phenotypes: Tongue Roller Tongue Roller x TT x Tt Father Mother 2 x TT, 2 x Tt All tongue rollers Answer: TT Tt TT Tt T t T T 0% A man who is homozygous for tongue rolling and a woman who is heterozygous for tongue rolling have children. What percentage will not be able to roll their tongue?"
-    },
-    {
-      "num": 53,
-      "origNum": 145,
-      "img": "/lessons/diff/pptx/biology-3b1/slide-53.webp",
-      "title": "145",
-      "text": "145 3b – Inheritance – Genetics Monohybrid Cross – Practice questions The allele for attached ear lobes is dominant over free hanging ear lobes. A woman who is homozygous for attached ear lobes and a man who is homozygous for free hanging ear lobes have children. What percentage of the offspring will have attached ear lobes."
-    },
-    {
-      "num": 54,
-      "origNum": 146,
-      "img": "/lessons/diff/pptx/biology-3b1/slide-54.webp",
-      "title": "A",
-      "text": "A A a a A A a a 146 3b – Inheritance – Genetics Monohybrid Cross – Practice questions Parents Genotype: Parents Phenotype: Parents gametes: Punnett Square: Offspring’s genotypes: Offspring’s phenotypes: Free hanging Attached x aa x AA Father Mother 4 x Aa All attached ear lobes Answer: Aa Aa Aa Aa 100% A woman who is homozygous for attached ear lobes and a man who is homozygous for free hanging ear lobes have children. What percentage of the offspring will have attached ear lobes."
-    },
-    {
-      "num": 55,
-      "origNum": 147,
-      "img": "/lessons/diff/pptx/biology-3b1/slide-55.webp",
-      "title": "As already mentioned it’s not always the case that one allele is dominant over the other. ",
-      "text": "As already mentioned it’s not always the case that one allele is dominant over the other. Sometimes both alleles contribute to the phenotype. They are called codominant alleles . An example is the colour of snapdragon flowers. 147 3b – Inheritance – Genetics Monohybrid Cross – Practice questions"
-    },
-    {
-      "num": 56,
-      "origNum": 148,
-      "img": "/lessons/diff/pptx/biology-3b1/slide-56.webp",
-      "title": "148",
-      "text": "148 3b – Inheritance – Genetics Monohybrid Cross – Practice questions Parents Genotype: Parent Plant Phenotype: Parents gametes: Punnett Square: Offspring’s genotypes: Offspring’s phenotypes: Red x RR x WW 4 x RW All pink flowers RW RW RW RW W W R R White Because they are both dominant both alleles have a capital letter."
-    },
-    {
-      "num": 57,
-      "origNum": 149,
-      "img": "/lessons/diff/pptx/biology-3b1/slide-57.webp",
-      "title": "Most characteristics are determined by a few genes but your sex is determined by whole chr",
-      "text": "Most characteristics are determined by a few genes but your sex is determined by whole chromosomes . 149 3b – Inheritance – Genetics Male or female? XY XX Men have and X and a Y chromosome. Women have two X chromosomes."
-    },
-    {
-      "num": 58,
-      "origNum": 150,
-      "img": "/lessons/diff/pptx/biology-3b1/slide-58.webp",
-      "title": "All females are have two X chromosomes and can therefore only pass on an X in their eggs. ",
-      "text": "All females are have two X chromosomes and can therefore only pass on an X in their eggs. Males have an X and a Y chromosome and therefore can pass on either X or Y in their sperm. Therefore depending on which sperm meets the egg, there is a 50/50 chance of having a boy or girl. 150 3b – Inheritance – Genetics Male or female?"
-    },
-    {
-      "num": 59,
-      "origNum": 151,
-      "img": "/lessons/diff/pptx/biology-3b1/slide-59.webp",
-      "title": "151",
-      "text": "151 3b – Inheritance – Genetics Male or female? Parents Genotype: Parent Phenotype: Parents gametes: Punnett Square: Offspring’s genotypes: Offspring’s phenotypes: Male x XY x XX 2 x XX, 2 x XY 50% Male, 50% Female XX XX XY XY X X X Y Female Father Mother"
-    },
-    {
-      "num": 60,
-      "origNum": 152,
-      "img": "/lessons/diff/pptx/biology-3b1/slide-60.webp",
-      "title": "Knowing how inheritance works allows you to inherit special family tree diagrams showing g",
-      "text": "Knowing how inheritance works allows you to inherit special family tree diagrams showing genetic disorders. These are called family pedigree charts . 152 3b – Inheritance – Genetics Pedigree charts"
-    },
-    {
-      "num": 61,
-      "origNum": 153,
-      "img": "/lessons/diff/pptx/biology-3b1/slide-61.webp",
-      "title": "Knowing how inheritance works allows you to inherit special family tree diagrams showing g",
-      "text": "Knowing how inheritance works allows you to inherit special family tree diagrams showing genetic disorders. These are called family pedigree charts . 153 3b – Inheritance – Genetics Pedigree charts"
-    },
-    {
-      "num": 62,
-      "origNum": 154,
-      "img": "/lessons/diff/pptx/biology-3b1/slide-62.webp",
-      "title": "You can tell it is recessive from the information in the pedigree. If it was dominant than",
-      "text": "You can tell it is recessive from the information in the pedigree. If it was dominant than all three children in the 3 rd generation would have been affected. Can you work out what the genotypes would be for 1,2 and 3? 154 3b – Inheritance – Genetics Pedigree charts Alkaptonuria is a recessive genetic disorder in which amino acids are not properly broken down. Affected individuals may have darkened skin and brown urine, and may suffer joint damage."
-    },
-    {
-      "num": 63,
-      "origNum": 155,
-      "img": "/lessons/diff/pptx/biology-3b1/slide-63.webp",
-      "title": "Has to be aa as they are affected and it is a recessive condition. Has to be Aa as they ha",
-      "text": "Has to be aa as they are affected and it is a recessive condition. Has to be Aa as they have passed on an a but they don’t have the diseases themselves so they must be a carrier. Also has to be an Aa for the same reason. 155 3b – Inheritance – Genetics Pedigree charts Alkaptonuria is a recessive genetic disorder in which amino acids are not properly broken down. Affected individuals may have darkened skin and brown urine, and may suffer joint damage."
-    },
-    {
-      "num": 64,
-      "origNum": 156,
-      "img": "/lessons/diff/pptx/biology-3b1/slide-64.webp",
-      "title": "An allele is a version of a gene There are 23 pairs of chromosomes in a human cell Dominan",
-      "text": "An allele is a version of a gene There are 23 pairs of chromosomes in a human cell Dominant alleles have a capital letter Homozygous individuals have different alleles for a gene The genotype is the characteristic expressed The phenotype is the combination of alleles Males have an X and Y chromosome You use a Punnett square to combine alleles in a diagram Pedigree charts show the family history of a characteristic Most characteristics are coded for by one gene 156 3b – Inheritance – Genetics CONCEPT CHECK – True or false?"
-    },
-    {
-      "num": 65,
-      "origNum": 157,
-      "img": "/lessons/diff/pptx/biology-3b1/slide-65.webp",
-      "title": "An allele is a version of a gene There are 23 pairs of chromosomes in a human cell Dominan",
-      "text": "An allele is a version of a gene There are 23 pairs of chromosomes in a human cell Dominant alleles have a capital letter Homozygous individuals have different alleles for a gene The genotype is the characteristic expressed The phenotype is the combination of alleles Males have an X and Y chromosome You use a Punnett square to combine alleles in a diagram Pedigree charts show the family history of a characteristic Most characteristics are coded for by one gene 157 3b – Inheritance – Genetics CONCEPT CHECK – True or false?"
-    },
-    {
-      "num": 66,
-      "origNum": 158,
-      "img": "/lessons/diff/pptx/biology-3b1/slide-66.webp",
-      "title": "158",
-      "text": "158 3b – Inheritance – Genetics CONCEPT CHECK – Exam style question Q: Complete the following paragraph about inheritance (5) A typical human cell has . . . . . . . . . . pairs of chromosomes. Therefore there are two copies of every gene. A version of a gene is called an . . . . . . . . . . . . . If you have two different versions of a gene you would be described as . . . . . . . . . . . . . . . . Most characteristics in humans are coded for by many genes, we say they are . . . . . . . . . . . The characteristic that is expressed is your . . . . . . . . . ."
-    },
-    {
-      "num": 67,
-      "origNum": 159,
-      "img": "/lessons/diff/pptx/biology-3b1/slide-67.webp",
-      "title": "159",
-      "text": "159 3b – Inheritance – Genetics CONCEPT CHECK – Exam style question Q: Complete the following paragraph about inheritance (5) A typical human cell has . . . 23 . . . . pairs of chromosomes. Therefore there are two copies of every gene. A version of a gene is called an . . allele . . If you have two different versions of a gene you would be described as homozygous . . . . . Most characteristics in humans are coded for by many genes, we say they are . polygenic . The characteristic that is expressed is your . phenotype . . . . . . . ."
-    },
-    {
-      "num": 68,
-      "origNum": 160,
-      "img": "/lessons/diff/pptx/biology-3b1/slide-68.webp",
       "title": "Inheritance Cell Division",
       "text": "Inheritance Cell Division Topic 3b Reproduction and inheritance"
     },
     {
-      "num": 69,
-      "origNum": 161,
-      "img": "/lessons/diff/pptx/biology-3b1/slide-69.webp",
+      "num": 47,
+      "origNum": 70,
+      "img": "/lessons/diff/pptx/biology-3b1/slide-47.webp",
       "title": "3.28 Understand how division of a diploid cell by mitosis produces two cells that contain ",
       "text": "3.28 Understand how division of a diploid cell by mitosis produces two cells that contain identical sets of chromosomes. 3.29 Understand that mitosis occurs during growth, repair, cloning and asexual reproduction. 3.30 Understand how division of a cell by meiosis produces four cells, each with half the number of chromosomes, and that this results in the formation of genetically different haploid gametes. 3.31 Understand how random fertilisation produces genetic variation of offspring. 3.32 Know that in human cells the diploid number of chromosomes is 46 and the haploid number is 23. 3b – Inher"
     },
     {
-      "num": 70,
-      "origNum": 162,
-      "img": "/lessons/diff/pptx/biology-3b1/slide-70.webp",
+      "num": 48,
+      "origNum": 71,
+      "img": "/lessons/diff/pptx/biology-3b1/slide-48.webp",
+      "title": "Mitosis video Meiosis video",
+      "text": "Mitosis video Meiosis video"
+    },
+    {
+      "num": 49,
+      "origNum": 72,
+      "img": "/lessons/diff/pptx/biology-3b1/slide-49.webp",
+      "title": "IVF video Delete this",
+      "text": "IVF video Delete this"
+    },
+    {
+      "num": 50,
+      "origNum": 73,
+      "img": "/lessons/diff/pptx/biology-3b1/slide-50.webp",
       "title": "3b – Inheritance – Cell Division",
-      "text": "3b – Inheritance – Cell Division How to make more cells 162 We all started life as one cell! So how do we go from one to billions of cells?"
+      "text": "3b – Inheritance – Cell Division How to make more cells 73 We all started life as one cell."
     },
     {
-      "num": 71,
-      "origNum": 163,
-      "img": "/lessons/diff/pptx/biology-3b1/slide-71.webp",
+      "num": 51,
+      "origNum": 74,
+      "img": "/lessons/diff/pptx/biology-3b1/slide-51.webp",
+      "title": "Salamander cell dividing video Human cell dividing video",
+      "text": "Salamander cell dividing video Human cell dividing video"
+    },
+    {
+      "num": 52,
+      "origNum": 75,
+      "img": "/lessons/diff/pptx/biology-3b1/slide-52.webp",
       "title": "3b – Inheritance – Cell Division",
-      "text": "3b – Inheritance – Cell Division How to make more cells 163 Multicellular organisms begin life as a single fertilised egg cell called a zygote . It then divides over and over again by mitosis ."
+      "text": "3b – Inheritance – Cell Division How to make more cells 75 Multicellular organisms begin life as a single fertilised egg cell called a zygote . It then divides over and over again by mitosis ."
     },
     {
-      "num": 72,
-      "origNum": 164,
-      "img": "/lessons/diff/pptx/biology-3b1/slide-72.webp",
+      "num": 53,
+      "origNum": 76,
+      "img": "/lessons/diff/pptx/biology-3b1/slide-53.webp",
+      "title": "76",
+      "text": "76 3b – Inheritance – Cell Division Summary Two methods of cell division: mitosis and meiosis . Both begin with a diploid cell with 46 chromosomes. Mitosis produces two genetically identical diploid cells. Meiosis four genetically varied haploid cells 46 Mitosis Meiosis 23 46 46 23 23 23 46"
+    },
+    {
+      "num": 54,
+      "origNum": 77,
+      "img": "/lessons/diff/pptx/biology-3b1/slide-54.webp",
       "title": "3b – Inheritance – Cell Division",
-      "text": "3b – Inheritance – Cell Division Mitosis 164 All cells in the human body (apart from gametes and red blood cells) have 46 chromosomes in. We call them diploid cells . In mitosis this cell simply divides in two to make two genetically identical diploid cells. 46 46 46"
+      "text": "3b – Inheritance – Cell Division Mitosis 77 In mitosis a cell divides in two to make two genetically identical diploid cells. Diploid cells: all normal human cells with 46 chromosomes . (except gametes and red blood cells) 46 46 46"
     },
     {
-      "num": 73,
-      "origNum": 165,
-      "img": "/lessons/diff/pptx/biology-3b1/slide-73.webp",
+      "num": 55,
+      "origNum": 78,
+      "img": "/lessons/diff/pptx/biology-3b1/slide-55.webp",
       "title": "3b – Inheritance – Cell Division",
-      "text": "3b – Inheritance – Cell Division Mitosis 165 The only issue you may have spotted is that you start with 46 chromosomes in one cell and then have 46 in each of the daughter cells. How do get the extra chromosomes? Well all the chromosomes are copied first before the cell itself divides. 46 46 46 Single chromosome Replicated chromosome"
+      "text": "3b – Inheritance – Cell Division Mitosis 78 All the chromosomes are copied first before the cell divides. 46 46 46 Single chromosome Replicated chromosome"
     },
     {
-      "num": 74,
-      "origNum": 166,
-      "img": "/lessons/diff/pptx/biology-3b1/slide-74.webp",
+      "num": 56,
+      "origNum": 79,
+      "img": "/lessons/diff/pptx/biology-3b1/slide-56.webp",
       "title": "3b – Inheritance – Cell Division",
-      "text": "3b – Inheritance – Cell Division Mitosis 166 Here is a cell with 4 chromosomes Before you copy a cell you need to copy all the DNA. Therefore all the chromosomes double. The chromosomes then all line up down the middle of the cell Then the two copies of the chromosomes split apart to opposite ends of the cell. The cell then splits down the middle. There are now two identical copies of the original cell."
+      "text": "3b – Inheritance – Cell Division Mitosis 79 Here is a cell with 4 chromosomes Before you copy a cell you need to copy all the DNA. Therefore all the chromosomes double. The chromosomes then all line up down the middle of the cell Then the two copies of the chromosomes split apart to opposite ends of the cell. The cell then splits down the middle. There are now two identical copies of the original cell."
     },
     {
-      "num": 75,
-      "origNum": 167,
-      "img": "/lessons/diff/pptx/biology-3b1/slide-75.webp",
-      "title": "Mitosis doesn't ’ t stop when you finish growing! It’s occurring all the time around our b",
-      "text": "Mitosis doesn't ’ t stop when you finish growing! It’s occurring all the time around our bodies in order to replace lost cells. Mitosis is actually used for all of the following: Growth Repair Asexual reproduction Cloning 167 3b – Inheritance – Cell Division Mitosis بواسطة Doc. RNDr . Josef Reischig , CSc . - Author's archive وCC BY-SA 3.0 وhttps :// commons.wikimedia.org /w/ index.php?curid =31556274 Some actual cells in various stages of mitosis"
+      "num": 57,
+      "origNum": 80,
+      "img": "/lessons/diff/pptx/biology-3b1/slide-57.webp",
+      "title": "Mitosis happens all the time for growth AND to replace lost cells. Mitosis is actually use",
+      "text": "Mitosis happens all the time for growth AND to replace lost cells. Mitosis is actually used for all of the following: Growth Repair Asexual reproduction Cloning 80 3b – Inheritance – Cell Division Mitosis بواسطة Doc. RNDr . Josef Reischig , CSc . - Author's archive وCC BY-SA 3.0 وhttps :// commons.wikimedia.org /w/ index.php?curid =31556274 Some actual cells in various stages of mitosis"
     },
     {
-      "num": 76,
-      "origNum": 168,
-      "img": "/lessons/diff/pptx/biology-3b1/slide-76.webp",
-      "title": "Some simple organisms can just reproduce by splitting in two by mitosis, like bacteria, bu",
-      "text": "Some simple organisms can just reproduce by splitting in two by mitosis, like bacteria, but humans are more complicated. We combine sex cells ( gametes ) in fertilisation to form a zygote . 168 3b – Inheritance – Cell Division Cell division for sexual reproduction Egg Cell Sperm"
+      "num": 58,
+      "origNum": 81,
+      "img": "/lessons/diff/pptx/biology-3b1/slide-58.webp",
+      "title": "Some simple organisms (e.g. bacteria) reproduce by splitting in two by mitosis Humans comb",
+      "text": "Some simple organisms (e.g. bacteria) reproduce by splitting in two by mitosis Humans combine sex cells ( gametes ) in fertilisation to form a zygote . 81 3b – Inheritance – Cell Division Cell division for sexual reproduction Egg Cell Sperm"
     },
     {
-      "num": 77,
-      "origNum": 169,
-      "img": "/lessons/diff/pptx/biology-3b1/slide-77.webp",
+      "num": 59,
+      "origNum": 82,
+      "img": "/lessons/diff/pptx/biology-3b1/slide-59.webp",
       "title": "Because you are adding two cells together, they need to have half the normal number of chr",
-      "text": "Because you are adding two cells together, they need to have half the normal number of chromosomes so that when they combine they have 46 in total. Therefore gametes have 23 chromosomes and are called haploid cells. The type of cell division to make gametes is called meiosis . 169 3b – Inheritance – Cell Division Cell division for sexual reproduction 23 23 46"
+      "text": "Because you are adding two cells together, they need to have half the normal number of chromosomes so that when they combine they have 46 in total. Therefore gametes have 23 chromosomes and are called haploid cells. The type of cell division to make gametes is called meiosis . 82 3b – Inheritance – Cell Division Cell division for sexual reproduction 23 23 46"
     },
     {
-      "num": 78,
-      "origNum": 170,
-      "img": "/lessons/diff/pptx/biology-3b1/slide-78.webp",
-      "title": "170",
-      "text": "170 3b – Inheritance – Cell Division Meiosis Here is a cell with 4 chromosomes Before you copy a cell you need to copy all the DNA. Therefore all the chromosomes double. However this time, you end up with 4 cells each with 2 chromosomes in, which is half the original number. So 1 diploid cell makes 4 haploid cells in Meiosis"
+      "num": 60,
+      "origNum": 83,
+      "img": "/lessons/diff/pptx/biology-3b1/slide-60.webp",
+      "title": "83",
+      "text": "83 3b – Inheritance – Cell Division Meiosis Here is a cell with 4 chromosomes Before you copy a cell you need to copy all the DNA. Therefore all the chromosomes double. However this time, you end up with 4 cells each with 2 chromosomes in, which is half the original number. So 1 diploid cell makes 4 haploid cells in Meiosis"
     },
     {
-      "num": 79,
-      "origNum": 171,
-      "img": "/lessons/diff/pptx/biology-3b1/slide-79.webp",
-      "title": "The offspring from sexual reproduction vary genetically . This is because each sperm and e",
-      "text": "The offspring from sexual reproduction vary genetically . This is because each sperm and egg are genetically different due to the mothers and fathers chromosomes getting mixed up when the cells are created by meiosis . Also the fertilisation of gametes is random , any one of billions of sperm can fertilise any egg. That ’ s why you look different from your brother or sister! 171 3b – Inheritance – Cell Division Meiosis"
-    },
-    {
-      "num": 80,
-      "origNum": 172,
-      "img": "/lessons/diff/pptx/biology-3b1/slide-80.webp",
-      "title": "172",
-      "text": "172 3b – Inheritance – Cell Division Summary There are actually two methods of cell division, mitosis and meiosis. This diagram shows the main difference between the two, they both begin with a diploid cell with 46 chromosomes in. 46 Mitosis Meiosis 23 In mitosis you produce two genetically identical diploid cells. But in meiosis you produce four genetically varied haploid cells or gametes. 46 46 23 23 23 46"
-    },
-    {
-      "num": 81,
-      "origNum": 173,
-      "img": "/lessons/diff/pptx/biology-3b1/slide-81.webp",
+      "num": 61,
+      "origNum": 84,
+      "img": "/lessons/diff/pptx/biology-3b1/slide-61.webp",
       "title": "Mitosis make genetically varied cells A diploid human cell has 48 chromosomes In order for",
-      "text": "Mitosis make genetically varied cells A diploid human cell has 48 chromosomes In order for a cell to divide the DNA must replicate first Fertilisation is random Meiosis produces diploid cells Meiosis produces four cells from one Mitosis is used for asexual reproduction A zygote is a haploid cell Sperm have 23 chromosomes Both mitosis and meiosis start with diploid cells 173 3b – Inheritance – Cell division CONCEPT CHECK – True or false?"
+      "text": "Mitosis make genetically varied cells A diploid human cell has 48 chromosomes In order for a cell to divide the DNA must replicate first Fertilisation is random Meiosis produces diploid cells Meiosis produces four cells from one Mitosis is used for asexual reproduction A zygote is a haploid cell Sperm have 23 chromosomes Both mitosis and meiosis start with diploid cells 84 3b – Inheritance – Cell division CONCEPT CHECK – True or false?"
     },
     {
-      "num": 82,
-      "origNum": 174,
-      "img": "/lessons/diff/pptx/biology-3b1/slide-82.webp",
+      "num": 62,
+      "origNum": 85,
+      "img": "/lessons/diff/pptx/biology-3b1/slide-62.webp",
       "title": "Mitosis make genetically varied cells A diploid human cell has 48 chromosomes In order for",
-      "text": "Mitosis make genetically varied cells A diploid human cell has 48 chromosomes In order for a cell to divide the DNA must replicate first Fertilisation is random Meiosis produces diploid cells Meiosis produces four cells from one Mitosis is used for asexual reproduction A zygote is a haploid cell Sperm have 23 chromosomes Both mitosis and meiosis start with diploid cells 174 3b – Inheritance – Cell division CONCEPT CHECK – True or false?"
+      "text": "Mitosis make genetically varied cells A diploid human cell has 48 chromosomes In order for a cell to divide the DNA must replicate first Fertilisation is random Meiosis produces diploid cells Meiosis produces four cells from one Mitosis is used for asexual reproduction A zygote is a haploid cell Sperm have 23 chromosomes Both mitosis and meiosis start with diploid cells 85 3b – Inheritance – Cell division CONCEPT CHECK – True or false?"
     },
     {
-      "num": 83,
-      "origNum": 175,
-      "img": "/lessons/diff/pptx/biology-3b1/slide-83.webp",
-      "title": "175",
-      "text": "175 3b – Inheritance – Cell division CONCEPT CHECK – Exam style question Q1a) Is this cell haploid or diploid? (1) b) Explain your answer (2)"
+      "num": 63,
+      "origNum": 86,
+      "img": "/lessons/diff/pptx/biology-3b1/slide-63.webp",
+      "title": "86",
+      "text": "86 3b – Inheritance – Cell division CONCEPT CHECK – Exam style question Q1a) Is this cell haploid or diploid? (1) b) Explain your answer (2)"
     },
     {
-      "num": 84,
-      "origNum": 176,
-      "img": "/lessons/diff/pptx/biology-3b1/slide-84.webp",
-      "title": "176",
-      "text": "176 3b – Inheritance – Cell division CONCEPT CHECK – Exam style question Q1a) Is this cell haploid or diploid? (1) Haploid; b) Explain your answer (2) Diploid cells have pairs of chromosomes; This has 4 different chromosomes; Can not be put into obvious pairs;"
+      "num": 64,
+      "origNum": 87,
+      "img": "/lessons/diff/pptx/biology-3b1/slide-64.webp",
+      "title": "87",
+      "text": "87 3b – Inheritance – Cell division CONCEPT CHECK – Exam style question Q1a) Is this cell haploid or diploid? (1) Haploid; b) Explain your answer (2) Diploid cells have pairs of chromosomes; This has 4 different chromosomes; Can not be put into obvious pairs;"
+    },
+    {
+      "num": 65,
+      "origNum": 88,
+      "img": "/lessons/diff/pptx/biology-3b1/slide-65.webp",
+      "title": "PPTX Slide 88",
+      "text": ""
     }
-  ],
-  "lesson": "biology/3b1"
+  ]
 }

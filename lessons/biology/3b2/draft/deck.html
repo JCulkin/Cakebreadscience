@@ -4,20 +4,37 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>Biology 3b2 · Variation, mutations &amp; natural selection · Class Slides · Cakebread Science</title>
+<title>Biology 3b2 · Variation, mutation &amp; natural selection · Class Slides · Cakebread Science</title>
 <link rel="icon" type="image/png" href="/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/lessons/assets/lesson.css">
 <link rel="stylesheet" href="/lessons/tags.css">
 <link rel="stylesheet" href="/lessons/assets/exam-bank.css">
+<style>
+.photo-bare{width:100%;object-fit:cover;border-radius:16px;box-shadow:0 8px 22px rgba(0,0,0,.15);display:block}
+.photo-cut{display:block;max-width:100%;object-fit:contain;mix-blend-mode:multiply;background:transparent;box-shadow:none;border-radius:0}
+.ps .cap-txt{font:700 28px/1.2 'Barlow',sans-serif;color:#475569;text-align:center}
+.ps .int-row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.ps .int-b{padding:14px 24px;border-radius:14px;border:3px solid #cbd5e1;background:#fff;font:800 28px/1.1 'Barlow',sans-serif;cursor:pointer;color:#0f172a}
+.ps .int-b.on{background:#111;color:#fff;border-color:#111}
+.ps .int-panel{width:100%;max-width:1180px;background:#fff;border:3px solid #15803d;border-radius:18px;padding:28px 34px;text-align:center;display:flex;flex-direction:column;gap:14px}
+.ps .ebq-wrap{align-items:flex-start!important}
+.ps .ebq-text{justify-content:flex-start!important;gap:8px!important}
+.ps .ebq-text.ebq-3 .ebq-qs{gap:6px!important}
+.ps .ebq-text.ebq-3 .ebq-stim,.ps .ebq-text.ebq-3 .ebq-part{font-size:32px!important;line-height:1.14!important}
+.ps .eba-wrap.has-top-ref{gap:4px!important}
+.ps .eba-wrap.has-top-ref .eba-qbar{padding-bottom:4px!important}
+.ps .eba-spine{justify-content:flex-start!important;gap:2px!important}
+.ps .eba-wrap.has-top-ref .eba-conn{height:14px!important}
+.ps .eba-wrap.has-top-ref .eba-txt{font-size:32px!important;line-height:1.13!important}
+.ps .eba-wrap.has-top-ref .eba-trap{padding:4px 12px!important;font-size:28px!important;line-height:1.14!important}
+</style>
 </head>
-<body class="subj-biology" data-status="draft" data-updated="2026-12-21" data-topic="biology/3b2" data-deck-ui="v2">
-<div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:#111"></i></div>
+<body class="subj-biology" data-status="draft" data-updated="2026-12-24" data-topic="biology/3b2" data-deck-ui="v2">
+<div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
 <header class="lhead">
-  <div class="kick">IGCSE Biology · 3 Reproduction and inheritance · Class Slides</div>
-  <h1>3b2 <span>Variation, mutations &amp; natural selection</span></h1>
+  <div class="kick">IGCSE Biology · 3 Reproduction &amp; inheritance · Class Slides</div>
+  <h1>3b2 <span>Variation, mutation &amp; natural selection</span></h1>
   <div class="navrow"><a href="/lessons/">← All lessons</a><a href="index.html">📖 Revision Notes</a></div>
 </header>
 <div class="stripes"><i style="height:3px;background:var(--acc)"></i><i style="height:8px;background:var(--paper)"></i><i style="height:2px;background:#111"></i></div>
@@ -25,7 +42,7 @@
 <main class="launcher-wrap">
   <div class="launcher">
     <h2>Class Slides</h2>
-    <p>Genetic, environmental and combined variation, rare random mutations in DNA, Darwin’s theory of evolution by natural selection (peppered moths &amp; finches), and antibiotic resistance in bacteria (Edexcel IGCSE specification 3.33–3.39). Click <b>Start presentation</b> below, or press <b>F</b> once presenting for full screen.</p>
+    <p>Genetic vs environmental variation, random DNA mutations and mutagens, Darwin’s theory of evolution by natural selection, peppered moths, and antibiotic-resistant bacteria (superbugs). Click <b>Start presentation</b> below, or press <b>F</b> once presenting for full screen.</p>
     <div class="l-acts">
       <button type="button" class="l-btn main" id="launchPresent">▶ Start presentation</button>
       <button type="button" class="l-btn" id="launchOverview">▦ All slides</button>
@@ -36,197 +53,213 @@
 </main>
 
 <div id="qsrc">
-<div class="q" data-type="mc" data-a="2" data-why="Height and body mass depend on BOTH inherited genes AND environmental factors like diet and exercise."><p>Which characteristic is caused by a <b>combination of genetic and environmental variation</b>?</p><ol><li>ABO blood group</li><li>A scar from falling off a bike</li><li>Human adult height and body mass</li><li>Language spoken</li></ol></div>
-<div class="q" data-type="mc" data-a="1" data-da="1" data-why="A mutation is a rare, random change in DNA (genetic material) that can be inherited — most have no effect, some are harmful, very rarely one gives a survival advantage."><p>What is a <b>mutation</b>?</p><ol><li>A deliberate change an animal makes so it can survive better</li><li>A rare, random change in genetic material (DNA) that can be inherited</li><li>A change in diet during an organism’s lifetime</li><li>Mitosis producing identical skin cells</li></ol></div>
-<div class="q" data-type="mc" data-a="0" data-why="Natural selection works on EXISTING variation: better-adapted individuals survive, reproduce, and pass advantageous alleles to offspring so allele frequency rises over generations."><p>Which statement accurately describes <b>Darwin’s theory of natural selection</b>?</p><ol><li>Individuals with advantageous alleles survive, reproduce, and pass those alleles to offspring</li><li>Organisms decide to grow better adaptations when the climate changes</li><li>Weak organisms mutate on purpose to become stronger</li><li>All offspring inherit scars and muscles gained by their parents</li></ol></div>
-<div class="q" data-type="mc" data-a="3" data-da="1" data-why="Antibiotics do NOT cause mutations — a random mutation already made some bacteria resistant; antibiotics kill non-resistant bacteria, leaving resistant ones to survive and reproduce rapidly!"><p>How do bacteria evolve <b>antibiotic resistance</b>?</p><ol><li>Antibiotics train bacteria to fight back</li><li>Bacteria choose to mutate when they sense penicillin</li><li>People become immune to the antibiotic</li><li>A random mutation gives resistance; antibiotics kill non-resistant bacteria so resistant ones survive and multiply</li></ol></div>
+  <div class="q" data-type="mc" data-a="2" data-why="Mutations happen RANDOMLY before the antibiotic is used — the antibiotic acts as a selection pressure that kills non-resistant bacteria so resistant mutants survive and reproduce."><p>How do bacteria become <b>resistant to an antibiotic</b>?</p><ol><li>Bacteria decide to mutate because they sense the antibiotic</li><li>The antibiotic trains bacteria to become immune</li><li>A random mutation gives resistance; the antibiotic kills non-resistant bacteria so mutants survive &amp; reproduce</li><li>Viruses pass resistance to antibiotics directly</li></ol></div>
+  <div class="q" data-type="mc" data-a="1" data-why="A mutation is a rare, random change in DNA. Most mutations have no effect on phenotype, some are harmful, and a few are beneficial."><p>Which statement about <b>DNA mutations</b> is correct?</p><ol><li>Every mutation is harmful and kills the organism</li><li>Mutations are rare, random changes in DNA — most have no effect, some are harmful, a few beneficial</li><li>Mutations only happen when an organism needs a new trait</li><li>Mutations can never be inherited</li></ol></div>
 </div>
 
 <div id="deck-src">
-  <!-- S1: TITLE -->
+  <!-- S1: HERO TITLE SLIDE -->
   <section class="ps tslide" data-nomatch>
-    <img class="tbg" src="img/b3b2-hero.webp" alt="Galapagos finches illustrating variation and evolution by natural selection" style="object-position:center;object-fit:cover">
-    <div class="tbox" style="left:56px;right:auto;max-width:640px">
-      <div class="tkick">IGCSE Biology · Topic 3b2</div>
-      <h1 style="font-size:80px">Variation, Mutations<br><span class="em">&amp; Natural Selection</span></h1>
+    <img class="tbg" src="img/b3b2-hero.webp" alt="Camouflaged moths resting on dark and pale tree bark">
+    <div class="tbox">
+      <div class="tkick">IGCSE Biology · Topic 3b · Part 2</div>
+      <h1>Variation &amp;<br><span class="em">natural selection</span></h1>
     </div>
   </section>
 
-  <!-- S2: THREE CAUSES OF VARIATION -->
+  <!-- S2: GENETIC VS ENVIRONMENTAL VARIATION (2026 GD FOXES!) -->
   <section class="ps" data-nomatch>
-    <h2>Why are we all <span class="em">different</span>?</h2>
-    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px;flex:1;align-items:center">
-      <div class="pt-item" style="--pc:#15803d">
-        <div class="pt-h">1. Genetic only</div>
-        <div class="pt-b">Inherited purely from alleles in DNA.<br><br><b>Examples:</b> blood group, eye colour, attached earlobes.</div>
+    <h2>Causes of <span class="em">variation</span></h2>
+    <div style="display:flex;gap:30px;align-items:center;flex:1;min-height:0">
+      <div style="flex:0.88;display:flex;flex-direction:column;gap:10px;align-items:center">
+        <img class="photo-cut" src="img/pptx-arctic-fox.webp" alt="White Arctic fox adapted to snow" style="max-height:200px;margin:0 auto">
+        <img class="photo-cut" src="img/pptx-red-fox.webp" alt="Red fox adapted to woodland" style="max-height:200px;margin:0 auto">
       </div>
-      <div class="pt-item" style="--pc:#0284c7" data-s="1">
-        <div class="pt-h">2. Environmental only</div>
-        <div class="pt-b">Caused purely by surroundings &amp; lifestyle.<br><br><b>Examples:</b> scars, accents, tattoos, dyed hair.</div>
-      </div>
-      <div class="pt-item" style="--pc:#d97706" data-s="2">
-        <div class="pt-h">3. Both combined!</div>
-        <div class="pt-b">Genes set potential; environment shapes outcome.<br><br><b>Examples:</b> height, body mass, skin tan, intelligence.</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- S3: MUTATIONS — THE SOURCE OF NEW ALLELES (DA) -->
-  <section class="ps" data-nomatch>
-    <i class="stag da"></i>
-    <h2><span class="em">Mutations</span> in DNA</h2>
-    <div class="pt-stack" style="flex:1;justify-content:center;gap:22px">
-      <div class="pt-item" style="--pc:#7c3aed"><div class="pt-b"><b>Definition:</b> a <b>rare, random change</b> in genetic material (DNA) that can be inherited (if in gametes!).</div></div>
-      <div class="pt-item" style="--pc:#475569" data-s="1"><div class="pt-b"><b>Most mutations</b> have <b>no effect</b> on phenotype; some are harmful; very rarely one creates a <b>helpful new allele</b>!</div></div>
-      <div class="pt-item" style="--pc:#dc2626" data-s="2"><div class="pt-b"><b>Mutagens</b> (ionising radiation, UV light, tar chemicals) increase the rate of mutation.</div></div>
-    </div>
-  </section>
-
-  <!-- S4: PEPPERED MOTHS — NATURAL SELECTION IN ACTION (PHOTO-LED) -->
-  <section class="ps" data-nomatch>
-    <h2>Spot the moth: <span class="em">natural selection</span></h2>
-    <div style="display:flex;gap:36px;align-items:center;flex:1;min-height:0">
-      <div style="flex:1.18">
-        <img src="img/b3b2-moths.webp" alt="Pale speckled peppered moth camouflaged on pale lichen-covered birch bark beside a dark black peppered moth" style="width:100%;max-height:515px;object-fit:cover;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.18)">
-      </div>
-      <div class="pt-stack" style="flex:0.82;gap:20px">
-        <div class="pt-item" style="--pc:#15803d"><div class="pt-b"><b>Clean woodland (pale bark):</b> pale moths camouflage; birds spot and eat dark moths!</div></div>
-        <div class="pt-item" style="--pc:#334155" data-s="1"><div class="pt-b"><b>Industrial soot (blackened bark):</b> suddenly <b>dark moths</b> survive &amp; reproduce more!</div></div>
-        <div class="pt-item" style="--pc:#d97706" data-s="2"><div class="pt-b">Over generations, the dark allele became dominant — <b>evolution in real time</b>!</div></div>
+      <div class="pt-stack" style="flex:1.12;gap:18px">
+        <div class="pt-item" style="--pc:#15803d"><div class="pt-b"><b style="color:var(--pc)">Genetic only:</b> inherited via alleles (blood group, eye colour, sex).</div></div>
+        <div class="pt-item" style="--pc:#d97706" data-s="1"><div class="pt-b"><b style="color:var(--pc)">Environmental only:</b> scars, accents, tattoos (NOT inherited!).</div></div>
+        <div class="pt-item" style="--pc:#0284c7" data-s="2"><div class="pt-b"><b style="color:var(--pc)">Both:</b> height, body mass, skin colour (and light/water in plants!).</div></div>
       </div>
     </div>
   </section>
 
-  <!-- S5: DARWIN'S 5-STEP EXAM FRAMEWORK -->
+  <!-- S3: MUTATIONS (2026 GD DNA MUTATION!) -->
   <section class="ps" data-nomatch>
-    <h2>Darwin’s <span class="em">5 steps</span> (memorise this!)</h2>
-    <div style="flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:14px">
-      <svg viewBox="0 0 1440 310" style="width:100%;height:auto;display:block" role="img" aria-label="Five steps of natural selection: 1 Variation via mutation, 2 Selection pressure, 3 Better adapted survive, 4 Reproduce and pass alleles, 5 Allele frequency rises over generations" font-family="Barlow,Arial,sans-serif">
-        <defs><marker id="nsA" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
-        <circle cx="120" cy="86" r="44" fill="#15803d"/><text x="120" y="100" text-anchor="middle" font-size="42" font-weight="900" fill="#fff">1</text>
-        <text x="120" y="172" text-anchor="middle" font-size="30" font-weight="900" fill="#15803d">VARIATION</text>
-        <text x="120" y="210" text-anchor="middle" font-size="25" font-weight="700" fill="#222">random mutation</text>
-        <text x="120" y="242" text-anchor="middle" font-size="25" font-weight="700" fill="#222">creates alleles</text>
-        <line x1="176" y1="86" x2="345" y2="86" stroke="#15803d" stroke-width="7" marker-end="url(#nsA)"/>
-
-        <circle cx="420" cy="86" r="44" fill="#d97706"/><text x="420" y="100" text-anchor="middle" font-size="42" font-weight="900" fill="#fff">2</text>
-        <text x="420" y="172" text-anchor="middle" font-size="30" font-weight="900" fill="#b45309">COMPETITION</text>
-        <text x="420" y="210" text-anchor="middle" font-size="25" font-weight="700" fill="#222">selection pressure</text>
-        <text x="420" y="242" text-anchor="middle" font-size="25" font-weight="700" fill="#222">(predators / food)</text>
-        <line x1="476" y1="86" x2="645" y2="86" stroke="#15803d" stroke-width="7" marker-end="url(#nsA)"/>
-
-        <circle cx="720" cy="86" r="44" fill="#0284c7"/><text x="720" y="100" text-anchor="middle" font-size="42" font-weight="900" fill="#fff">3</text>
-        <text x="720" y="172" text-anchor="middle" font-size="30" font-weight="900" fill="#0284c7">SURVIVAL</text>
-        <text x="720" y="210" text-anchor="middle" font-size="25" font-weight="700" fill="#222">better-adapted</text>
-        <text x="720" y="242" text-anchor="middle" font-size="25" font-weight="700" fill="#222">individuals survive</text>
-        <line x1="776" y1="86" x2="945" y2="86" stroke="#15803d" stroke-width="7" marker-end="url(#nsA)"/>
-
-        <circle cx="1020" cy="86" r="44" fill="#7c3aed"/><text x="1020" y="100" text-anchor="middle" font-size="42" font-weight="900" fill="#fff">4</text>
-        <text x="1020" y="172" text-anchor="middle" font-size="30" font-weight="900" fill="#7c3aed">REPRODUCE</text>
-        <text x="1020" y="210" text-anchor="middle" font-size="25" font-weight="700" fill="#222">pass advantageous</text>
-        <text x="1020" y="242" text-anchor="middle" font-size="25" font-weight="700" fill="#222">alleles to offspring</text>
-        <line x1="1076" y1="86" x2="1245" y2="86" stroke="#15803d" stroke-width="7" marker-end="url(#nsA)"/>
-
-        <circle cx="1320" cy="86" r="44" fill="#dc2626"/><text x="1320" y="100" text-anchor="middle" font-size="42" font-weight="900" fill="#fff">5</text>
-        <text x="1320" y="172" text-anchor="middle" font-size="30" font-weight="900" fill="#dc2626">GENERATIONS</text>
-        <text x="1320" y="210" text-anchor="middle" font-size="25" font-weight="700" fill="#222">allele becomes</text>
-        <text x="1320" y="242" text-anchor="middle" font-size="25" font-weight="700" fill="#222">more common!</text>
-      </svg>
-      <div class="trap-box" data-s="1"><div><b>⚠ EXAMINER TRAP:</b> NEVER say animals “chose to adapt” or “mutated in order to survive” — mutations happen <b>randomly first</b>!</div></div>
-    </div>
-  </section>
-
-  <!-- S6: ANTIBIOTIC RESISTANCE IN BACTERIA (PHOTO-LED, DA) -->
-  <section class="ps" data-nomatch>
-    <i class="stag da"></i>
-    <h2><span class="em">Antibiotic</span> resistance</h2>
-    <div style="display:flex;gap:36px;align-items:center;flex:1;min-height:0">
-      <div style="flex:1.05">
-        <img src="img/b3b2-petri.webp" alt="Agar Petri dish showing three clear bacteria-free inhibition zones around effective antibiotic discs and one disc on the right with resistant bacteria growing right up to its edge" style="width:100%;max-height:500px;object-fit:cover;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.18)">
+    <h2><span class="em">Mutations</span>: random DNA changes</h2>
+    <div style="display:flex;gap:32px;align-items:center;flex:1;min-height:0">
+      <div style="flex:0.75;text-align:center">
+        <img class="photo-bare" src="img/pptx-dna-mutation.webp" alt="Diagram showing deletion, insertion, and substitution mutations in DNA bases" style="max-height:430px;width:auto;margin:0 auto">
       </div>
-      <div class="pt-stack" style="flex:0.95;gap:20px">
-        <div class="pt-item" style="--pc:#7c3aed"><div class="pt-b"><b>1. Random mutation</b> gives one bacterium a <b>resistance allele</b>.</div></div>
-        <div class="pt-item" style="--pc:#dc2626" data-s="1"><div class="pt-b"><b>2. Antibiotic applied:</b> kills non-resistant bacteria — resistant ones <b>survive</b>!</div></div>
-        <div class="pt-item" style="--pc:#15803d" data-s="2"><div class="pt-b"><b>3. Rapid reproduction:</b> resistant bacteria divide with no competition → resistant population (e.g. <b>MRSA</b>)!</div></div>
+      <div class="pt-stack" style="flex:1.25;gap:16px">
+        <div class="pt-item" style="--pc:#dc2626"><div class="pt-b">A <b>mutation</b> is a <b>rare, random change in DNA</b> that can be inherited!</div></div>
+        <div class="pt-item" style="--pc:#0284c7" data-s="1"><div class="pt-b">Most mutations have <b>no effect</b> on phenotype; some are harmful; a few are <b>beneficial</b>!</div></div>
+        <div class="pt-item" style="--pc:#7c3aed" data-s="2"><div class="pt-b"><b>Increased by mutagens:</b> <b>ionising radiation</b> (UV, X-rays, γ) &amp; <b>chemicals</b> (cigarette tar)!</div></div>
       </div>
     </div>
   </section>
 
-  <!-- S7: HOW RESISTANCE SPREADS & HOW WE SLOW IT (DA) -->
+  <!-- S4: DARWIN & THE GALAPAGOS (2026 GD DARWIN + FINCHES + FOSSIL!) -->
   <section class="ps" data-nomatch>
-    <i class="stag da"></i>
-    <h2>Why <span class="em">superbugs</span> are dangerous</h2>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:34px;flex:1;align-items:center">
-      <div class="pt-item" style="--pc:#dc2626">
-        <div class="pt-h">Why it’s a global threat</div>
-        <ul>
-          <li>— Bacteria divide every <b>20 minutes</b> → evolve ultra-fast!</li>
-          <li>— Common infections become <b>untreatable</b></li>
-          <li>— Developing brand-new antibiotics is slow &amp; costly</li>
-        </ul>
+    <h2>Darwin &amp; <span class="em">evolution</span></h2>
+    <div style="display:flex;gap:30px;align-items:center;flex:1;min-height:0">
+      <div style="flex:0.9;display:flex;gap:14px;align-items:center;justify-content:center">
+        <img class="photo-bare" src="img/pptx-darwin.webp" alt="Portrait of Charles Darwin" style="max-height:280px;width:48%">
+        <img class="photo-cut" src="img/pptx-galapagos-finches.webp" alt="Darwin's Galapagos finches with different beak shapes adapted to food" style="max-height:280px;width:48%">
       </div>
-      <div class="pt-item" style="--pc:#15803d" data-s="1">
-        <div class="pt-h">How to slow resistance</div>
-        <ul>
-          <li>— <b>Finish the full course</b> of antibiotics!</li>
-          <li>— Never take antibiotics for <b>viruses</b> (colds / flu)</li>
-          <li>— Reduce unnecessary antibiotic use in farming</li>
-        </ul>
+      <div class="pt-stack" style="flex:1.1;gap:18px">
+        <div class="pt-item" style="--pc:#15803d"><div class="pt-b"><b>Charles Darwin (1859):</b> proposed evolution by <b>natural selection</b>.</div></div>
+        <div class="pt-item" style="--pc:#d97706" data-s="1"><div class="pt-b">Galápagos finches evolved distinct <b>beak shapes</b> suited to local seeds &amp; insects!</div></div>
+        <div class="pt-item" style="--pc:#0284c7" data-s="2"><div class="pt-b">Fossils &amp; DNA show species change gradually over millions of years.</div></div>
       </div>
     </div>
   </section>
 
-  <!-- S8: QUICK CHECK 1 — NATURAL SELECTION HINGE -->
+  <!-- S5: NATURAL SELECTION — THE 5-MARK CHAIN (2026 GD INDUSTRIAL SMOKE!) -->
   <section class="ps" data-nomatch>
-    <i class="sico qc"></i>
-    <h2>Check: <span class="em">how evolution works</span></h2>
-    <div class="mid" style="font-size:32px;margin-bottom:8px">Why do giraffes today have long necks according to Darwin’s theory?</div>
-    <div class="opts hinge" style="grid-template-columns:1fr;gap:10px;font-size:31px">
-      <div class="opt"><b>A</b> <span>Ancestors stretched their necks every day and passed stretched necks to calves</span></div>
-      <div class="opt"><b>B</b> <span>Giraffes decided to mutate longer necks when trees grew taller</span></div>
-      <div class="opt correct" data-s="1"><b>C</b> <span>Random genetic variation gave some longer necks; they reached more food, survived, and passed those alleles on</span></div>
-      <div class="opt"><b>D</b> <span>Farmers selectively bred only the tallest giraffes</span></div>
+    <h2>Natural selection: <span class="em">5-mark chain</span></h2>
+    <div style="display:flex;gap:30px;align-items:center;flex:1;min-height:0">
+      <div style="flex:0.86;text-align:center">
+        <img class="photo-bare" src="img/pptx-industrial-smoke.webp" alt="Industrial Revolution factory chimneys coating trees in dark soot" style="max-height:330px">
+        <div class="cap-txt" style="margin-top:8px">Environment changes = selection pressure!</div>
+      </div>
+      <div class="pt-stack" style="flex:1.14;gap:13px">
+        <div class="pt-item" style="--pc:#7c3aed"><div class="pt-b"><b>1. Variation:</b> individuals differ due to random <b>mutations</b>.</div></div>
+        <div class="pt-item" style="--pc:#d97706" data-s="1"><div class="pt-b"><b>2. Competition / selection pressure</b> (predators, food, antibiotics).</div></div>
+        <div class="pt-item" style="--pc:#15803d" data-s="2"><div class="pt-b"><b>3. Best-adapted survive</b> and <b>reproduce</b>!</div></div>
+        <div class="pt-item" style="--pc:#0284c7" data-s="3"><div class="pt-b"><b>4. Pass advantageous alleles</b> to offspring → allele increases over generations!</div></div>
+      </div>
     </div>
-    <div class="rule-strip" data-s="1">✓ Option A is Lamarck (wrong!) · Option C is <b>Darwin’s natural selection</b>!</div>
   </section>
 
-  <!-- S9: TRUE OR FALSE -->
+  <!-- S6: CASE STUDY — PEPPERED MOTHS (2026 GD MOTHS ON BARK!) -->
   <section class="ps" data-nomatch>
-    <h2>True or false: <span class="em">evolution &amp; resistance</span></h2>
+    <h2>Case study: <span class="em">peppered moths</span></h2>
+    <div style="display:flex;gap:30px;align-items:center;flex:1;min-height:0">
+      <div style="flex:0.92;display:flex;flex-direction:column;gap:12px">
+        <img class="photo-bare" src="img/b3b2-moths.webp" alt="Pale and dark peppered moths contrasting on pale vs soot-darkened tree bark" style="max-height:225px">
+        <img class="photo-bare" src="img/pptx-moths-bark.webp" alt="Camouflaged moths blending into textured bark" style="max-height:185px">
+      </div>
+      <div class="pt-stack" style="flex:1.08;gap:18px">
+        <div class="pt-item" style="--pc:#334155"><div class="pt-b">Soot darkened tree bark → <b>dark mutant moths</b> were better camouflaged from birds!</div></div>
+        <div class="pt-item" style="--pc:#15803d" data-s="1"><div class="pt-b">Dark moths <b>survived, reproduced &amp; passed on</b> the dark allele!</div></div>
+        <div class="pt-item" style="--pc:#0284c7" data-s="2"><div class="pt-b">When clean-air laws cleared soot, pale moths recovered again!</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S7: ANTIBIOTIC RESISTANCE — SUPERBUGS (2026 GD MRSA SEM!) -->
+  <section class="ps" data-nomatch>
+    <h2><span class="em">Antibiotic resistance</span> (superbugs)</h2>
+    <div style="display:flex;gap:30px;align-items:center;flex:1;min-height:0">
+      <div style="flex:0.86;display:flex;gap:14px;align-items:center;justify-content:center">
+        <img class="photo-bare" src="img/pptx-mrsa-sem.webp" alt="Colourised SEM of antibiotic-resistant MRSA bacteria" style="max-height:360px;width:44%">
+        <img class="photo-cut" src="img/b3b-bacteria.webp" alt="Natural selection of resistant bacteria after antibiotic treatment" style="max-height:360px;width:54%">
+      </div>
+      <div class="pt-stack" style="flex:1.14;gap:14px">
+        <div class="pt-item" style="--pc:#7c3aed"><div class="pt-b"><b>1.</b> A <b>random mutation</b> gives one bacterium antibiotic resistance.</div></div>
+        <div class="pt-item" style="--pc:#dc2626" data-s="1"><div class="pt-b"><b>2.</b> Antibiotic kills non-resistant bacteria → resistant mutant <b>survives</b> (less competition)!</div></div>
+        <div class="pt-item" style="--pc:#15803d" data-s="2"><div class="pt-b"><b>3.</b> Reproduces rapidly → passes resistant allele on → <b>resistant strain (MRSA)</b>!</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S8: PREVENTING RESISTANCE (AGAR PETRI DISH!) -->
+  <section class="ps" data-nomatch>
+    <h2>Slowing <span class="em">superbugs</span> down</h2>
+    <div style="display:flex;gap:32px;align-items:center;flex:1;min-height:0">
+      <div style="flex:0.88;text-align:center">
+        <img class="photo-bare" src="img/b3b2-petri.webp" alt="Agar plate showing clear zones of inhibition around effective antibiotic discs and no zone around resistant discs" style="max-height:380px">
+        <div class="cap-txt" style="margin-top:8px">No clear zone = resistant bacteria!</div>
+      </div>
+      <div class="pt-stack" style="flex:1.12;gap:16px">
+        <div class="pt-item" style="--pc:#15803d"><div class="pt-b"><b>Always finish the full course</b> — kills all bacteria so partially resistant ones don’t survive!</div></div>
+        <div class="pt-item" style="--pc:#dc2626" data-s="1"><div class="pt-b"><b>NEVER use antibiotics for viruses</b> (colds/flu) — they ONLY kill bacteria!</div></div>
+        <div class="pt-item" style="--pc:#0284c7" data-s="2"><div class="pt-b">Reduce routine antibiotic use in farming &amp; strict hospital hygiene!</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S9: INTERACTIVE — BUILD THE 5-MARK ANSWER -->
+  <section class="ps" data-nomatch>
+    <h2>Try it: <span class="em">5-mark selection chain</span></h2>
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:22px">
+      <div class="int-row nonav" id="r3b2Btns">
+        <button type="button" class="int-b on" data-k="s1">1. Mutation</button>
+        <button type="button" class="int-b" data-k="s2">2. Selection</button>
+        <button type="button" class="int-b" data-k="s3">3. Survive</button>
+        <button type="button" class="int-b" data-k="s4">4. Pass alleles</button>
+      </div>
+      <div class="int-panel">
+        <div id="r3b2Head" style="font:900 40px/1.1 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;color:#7c3aed">STEP 1 — RANDOM MUTATION CREATES VARIATION</div>
+        <div id="r3b2Msg" style="font:700 30px/1.3 'Barlow',sans-serif;color:#334155">Always start with: “There is genetic variation in the population caused by a RANDOM MUTATION!”</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S10: TRUE OR FALSE -->
+  <section class="ps" data-nomatch>
+    <h2>True or false: <span class="em">evolution &amp; superbugs</span></h2>
     <div class="tfmid">
       <div data-comp="tf">
-        <div class="tfi" data-a="f" data-why="Blood group is 100% genetic; height and body mass depend on BOTH genes and environment.">Human height is controlled by genes alone, with no environmental effect.</div>
-        <div class="tfi" data-a="t" data-why="Most DNA mutations are neutral, some are harmful, and only rarely does one give a survival advantage.">Most random mutations have no effect or are harmful; very rarely one is advantageous.</div>
-        <div class="tfi" data-a="f" data-why="Antibiotics only kill BACTERIA — they have zero effect on viruses like colds or flu!">Antibiotics should be used to cure viral infections like the common cold.</div>
-        <div class="tfi" data-a="f" data-why="The bacteria become resistant, NOT the human! Never write 'the person becomes immune to antibiotics'.">When antibiotic resistance evolves, the human body has become resistant to the drug.</div>
-        <div class="tfi" data-a="t" data-why="Stopping early leaves partially resistant survivors alive to multiply into a resistant strain.">Finishing the entire prescribed course of antibiotics helps slow resistance.</div>
+        <div class="tfi" data-a="f" data-why="Mutations happen RANDOMLY — bacteria NEVER choose to mutate because of an antibiotic!">Bacteria mutate on purpose when they sense an antibiotic.</div>
+        <div class="tfi" data-a="t" data-why="UV light, X-rays, gamma rays, and chemicals like cigarette tar increase the rate of DNA mutations.">Ionising radiation and chemical mutagens increase the rate of mutation.</div>
+        <div class="tfi" data-a="f" data-why="Antibiotics ONLY kill bacteria — they have zero effect on viruses!">Antibiotics cure viral infections like the common cold.</div>
+        <div class="tfi" data-a="t" data-why="Height depends on inherited alleles AND environmental factors like nutrition.">Human height is caused by both genetic and environmental variation.</div>
+        <div class="tfi" data-a="t" data-why="Finishing the full course kills all target bacteria so resistant mutants cannot multiply.">Finishing a full course of antibiotics helps slow antibiotic resistance.</div>
       </div>
     </div>
   </section>
 
-  <!-- S10: EXAM QUESTION -->
+  <!-- S11: QUICK CHECK -->
   <section class="ps" data-nomatch>
-    <h2>Exam Q: <span class="em">natural selection</span></h2>
-    <div class="pt-stack" style="flex:1;justify-content:center;gap:22px">
-      <div class="pt-item" style="--pc:#15803d"><div class="pt-b"><b>(a)</b> State one characteristic caused by <b>genes only</b>, one by <b>environment only</b>, and one by <b>both</b>. <b>[3 marks]</b></div></div>
-      <div class="pt-item" style="--pc:#dc2626"><div class="pt-b"><b>(b) [DA]</b> Explain how a population of bacteria can evolve resistance to an antibiotic over time. <b>[5 marks]</b></div></div>
+    <i class="sico qc"></i>
+    <h2>Check: <span class="em">bust the mutation trap!</span></h2>
+    <div class="col" style="flex:1;justify-content:center;gap:16px">
+      <div class="mid" style="font-size:33px">Which sentence scores <b>FULL marks</b> for explaining how antibiotic resistance evolves?</div>
+      <div class="opts hinge" style="grid-template-columns:1fr;font-size:31px;gap:10px">
+        <div class="opt"><b>A</b><span>The antibiotic makes bacteria mutate so they can survive</span></div>
+        <div class="opt correct" data-s="1"><b>B</b><span>A <b>random mutation</b> gives resistance; antibiotic kills non-resistant cells; mutants <b>survive &amp; pass on the allele</b></span></div>
+        <div class="opt"><b>C</b><span>Bacteria get used to the antibiotic and become immune</span></div>
+        <div class="opt"><b>D</b><span>The patient's body becomes resistant to the antibiotic</span></div>
+      </div>
+      <div class="rule-strip" data-s="1">✓ NEVER write “the antibiotic caused the mutation” or “the person became immune”!</div>
     </div>
   </section>
 
-  <!-- S11: MARK SCHEME -->
-  <section class="ps" data-nomatch>
-    <h2>Mark scheme: <span class="em">natural selection</span></h2>
-    <div class="pt-stack" style="flex:1;justify-content:center;gap:22px">
-      <div class="pt-item" style="--pc:#15803d"><div class="pt-b"><b>(a)</b> Genes only: blood group / eye colour (1) · Environment only: scars / language (1) · Both: height / body mass (1).</div></div>
-      <div class="pt-item" style="--pc:#dc2626" data-s="1"><div class="pt-b"><b>(b)</b> <b>Random mutation</b> produces a resistant allele (1) · genetic <b>variation</b> in bacterial population (1) · antibiotic kills non-resistant bacteria (selection pressure) (1) · resistant bacteria <b>survive &amp; reproduce</b> (1) · pass resistant allele on so frequency increases over generations (1).</div></div>
-    </div>
-  </section>
+  <!-- S12–S18: LIVE EXAM BANK (B3b-04, B3b-06) -->
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Exam Q1: <span class="em">family pedigree</span></h2><div data-comp="examq" data-id="B3b-04" data-view="question" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: <span class="em">recessive (a)</span></h2><div data-comp="examq" data-id="B3b-04" data-part="a" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: <span class="em">carriers (b)</span></h2><div data-comp="examq" data-id="B3b-04" data-part="b" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: <span class="em">chance (c)</span></h2><div data-comp="examq" data-id="B3b-04" data-part="c" data-view="answer" data-nohd="1"></div></section>
+
+  <section class="ps" data-nomatch><h2>Exam Q2: <span class="em">natural selection</span></h2><div data-comp="examq" data-id="B3b-06" data-view="question" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: <span class="em">mutation (a)</span></h2><div data-comp="examq" data-id="B3b-06" data-part="a" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: <span class="em">selection (b)</span></h2><div data-comp="examq" data-id="B3b-06" data-part="b" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: <span class="em">superbugs (c)</span></h2><div data-comp="examq" data-id="B3b-06" data-part="c" data-view="answer" data-nohd="1"></div></section>
 </div>
 
 <script src="/js/diagrams.js"></script>
 <script src="/js/diagq.js"></script>
-<script src="/lessons/assets/bio.js"></script>
 <script src="/lessons/assets/exam-bank.js"></script>
 <script src="/lessons/assets/lesson.js"></script>
+<script>
+(function(){
+  var data={
+    s1:{h:'STEP 1 — RANDOM MUTATION CREATES VARIATION',c:'#7c3aed',m:'Always start with: “There is genetic variation in the population caused by a RANDOM MUTATION!”'},
+    s2:{h:'STEP 2 — SELECTION PRESSURE & COMPETITION',c:'#d97706',m:'Predators, scarce food, or antibiotics create competition — poorly adapted individuals die.'},
+    s3:{h:'STEP 3 — BEST-ADAPTED SURVIVE & REPRODUCE',c:'#15803d',m:'Individuals with the advantageous characteristic survive longer and are more likely to reproduce!'},
+    s4:{h:'STEP 4 — PASS ADVANTAGEOUS ALLELES ON',c:'#0284c7',m:'Offspring inherit the advantageous allele — over many generations it becomes common in the population!'}
+  };
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('#r3b2Btns .int-b'); if(!b) return;
+    var r=b.closest('section');
+    r.querySelectorAll('#r3b2Btns .int-b').forEach(function(x){x.classList.toggle('on',x===b);});
+    var d=data[b.dataset.k]; if(!d) return;
+    var h=r.querySelector('#r3b2Head'), m=r.querySelector('#r3b2Msg');
+    if(h){h.textContent=d.h;h.style.color=d.c;}
+    if(m) m.textContent=d.m;
+  });
+})();
+</script>
 </body>
 </html>
