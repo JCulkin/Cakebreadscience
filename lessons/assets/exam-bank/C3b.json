@@ -326,6 +326,89 @@
       "da": false,
       "course": "MIXED",
       "marks": 4
+    },
+    {
+      "id": "C3b-07",
+      "title": "Gas-collection rate data, anomalous results and collision theory evaluation",
+      "spec": ["C3.9", "C3.10", "C3.11", "C3.15"],
+      "level": "stretch",
+      "stimulus": "A student investigates how temperature affects the rate of reaction between excess marble chips (CaCO₃) and 25 cm³ of 1.0 mol/dm³ hydrochloric acid by timing how long it takes to collect <b>40 cm³</b> of carbon dioxide gas in a gas syringe.",
+      "table": {
+        "headers": ["Temperature (°C)", "Trial 1 (s)", "Trial 2 (s)", "Trial 3 (s)", "Mean time (s)"],
+        "rows": [
+          ["20", "64", "62", "66", "64"],
+          ["30", "32", "49", "34", "?"],
+          ["40", "16", "15", "17", "16"]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": ["C3.9", "C3.15"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 3,
+          "text": "Identify the <b>anomalous result</b> at 30 °C, calculate the accurate <b>mean time</b> at 30 °C, and calculate the <b>mean rate of gas production</b> at 40 °C in <b>cm³/s</b>.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "3 marks (MP1, M2, A1)",
+            "points": [
+              { "code": "MP1", "text": "Anomalous result = <b>49 s</b> (Trial 2 at 30 °C); exclude it → mean time = <span class=\"eb-frac\"><span>32 + 34</span><span>2</span></span> = <b>33 s</b>" },
+              { "code": "M2", "text": "Mean rate at 40 °C = <span class=\"eb-frac\"><span>volume of gas</span><span>time</span></span> = <span class=\"eb-frac\"><span>40</span><span>16</span></span>" },
+              { "code": "A1", "text": "= <b>2.5 cm³/s</b>" }
+            ],
+            "reject": ["mean time 38.3 s (including the 49 s anomaly)"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["C3.11"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "chain",
+          "marks": 2,
+          "text": "Explain, in terms of <b>particle collision theory</b>, why raising the temperature from 20 °C to 40 °C makes the reaction four times faster.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "At higher temperature, acid particles have <b>more kinetic energy</b> and move faster, causing <b>more frequent collisions</b>", "link": "and crucially…" },
+              { "code": "MP2", "text": "A much <b>greater proportion of collisions have energy ≥ activation energy</b>, so there are far more <b>successful collisions per second</b>" }
+            ],
+            "reject": ["particles collide harder without mentioning activation energy or successful collisions"]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Evaluate",
+          "spec": ["C3.9", "C3.10", "C3.15"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 2,
+          "text": "State <b>two</b> control variables the student must keep constant across all temperatures, and explain why the <b>final total volume</b> of CO₂ produced (if allowed to react to completion) would be identical at 20 °C and 40 °C.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Control any two: <b>concentration of HCl</b>, <b>volume of HCl (25 cm³)</b>, <b>mass of marble chips</b>, or <b>chip size / surface area</b>" },
+              { "code": "MP2", "text": "Both temperatures contain the <b>exact same amount (moles) of limiting reactant (HCl)</b>, so the same total volume of CO₂ is formed when the reaction finishes" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "MIXED",
+      "marks": 7
     }
   ]
 }

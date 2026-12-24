@@ -308,6 +308,86 @@
       "sa": false,
       "course": "DA",
       "marks": 5
+    },
+    {
+      "id": "C1d-07",
+      "title": "Classifying four unknown elements by electronic configuration, conductivity and oxides",
+      "spec": ["C1.19", "C1.20", "C1.22", "C1.23", "C1.24"],
+      "level": "stretch",
+      "stimulus": "The table shows the electronic configurations and experimental properties of four elements (<b>P</b>, <b>Q</b>, <b>R</b> and <b>S</b>) from the first 20 elements of the Periodic Table.",
+      "table": {
+        "headers": ["Element", "Electronic configuration", "Electrical conductivity", "pH of oxide in water"],
+        "rows": [
+          ["P", "2,8,1", "High (solid)", "13 (alkaline)"],
+          ["Q", "2,8,6", "Very low (insulator)", "2 (acidic)"],
+          ["R", "2,8,8", "None (gas)", "Does not form oxide"],
+          ["S", "2,1", "High (solid)", "13 (alkaline)"]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Deduce",
+          "spec": ["C1.19", "C1.22"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Deduce the <b>group</b> and <b>period</b> of element <b>Q</b> in the Periodic Table, explaining how its electronic configuration gives each value.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "<b>Group 6:</b> it has <b>6 electrons in its outer shell</b>" },
+              { "code": "MP2", "text": "<b>Period 3:</b> its electrons occupy <b>3 shells</b> (2, 8, 6)" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["C1.20", "C1.23", "C1.24"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Using the table: (i) explain how the experimental data classifies <b>P</b> as a metal and <b>Q</b> as a non-metal; (ii) explain why <b>P</b> and <b>S</b> have very similar chemical properties; and (iii) explain why <b>R</b> does not form an oxide.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "<b>P</b> conducts electricity and forms an <b>alkaline/basic oxide</b> (pH 13) → metal; <b>Q</b> is an electrical insulator and forms an <b>acidic oxide</b> (pH 2) → non-metal" },
+              { "code": "MP2", "text": "<b>P</b> (2,8,1) and <b>S</b> (2,1) both have <b>1 electron in their outer shell</b> (same group), so they react in the same way by losing 1 electron" },
+              { "code": "MP3", "text": "<b>R</b> (2,8,8; Group 0 noble gas) has a <b>full outer shell of 8 electrons</b>, making it stable and unreactive (does not easily gain, lose or share electrons)" }
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Evaluate",
+          "spec": ["C1.20"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 2,
+          "text": "Carbon in the form of graphite conducts electricity well as a solid. Evaluate why testing electrical conductivity <b>alone</b> is not enough to classify an unknown solid element as a metal, and state the chemical test that confirms carbon is a non-metal.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Graphite is a non-metal that conducts electricity (via delocalised electrons), so conductivity alone would <b>misclassify carbon as a metal</b>" },
+              { "code": "MP2", "text": "Burn the element in oxygen and dissolve its oxide (CO₂) in water with universal indicator → forms an <b>acidic solution (pH < 7)</b>, confirming it is a non-metal" }
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 7
     }
   ]
 }

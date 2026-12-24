@@ -332,6 +332,86 @@
       "da": false,
       "course": "MIXED",
       "marks": 4
+    },
+    {
+      "id": "C2c-07",
+      "title": "Evaluating errors in oxygen-in-air syringe trials and carbonate decomposition",
+      "spec": ["C2.10", "C2.12", "C2.14"],
+      "level": "stretch",
+      "stimulus": "Three students carry out the heated-copper gas-syringe experiment (2Cu(s) + O₂(g) → 2CuO(s)) to determine the percentage of oxygen in <b>100.0 cm³</b> of dry air. Their final syringe readings and notes are shown in the table.",
+      "table": {
+        "headers": ["Trial", "Initial air volume (cm³)", "Final gas volume (cm³)", "Method note"],
+        "rows": [
+          ["Trial 1", "100.0", "79.0", "Excess copper; cooled to room temperature"],
+          ["Trial 2", "100.0", "86.0", "Excess copper; volume read while tube still hot"],
+          ["Trial 3", "100.0", "88.0", "Small mass of copper; cooled to room temperature"]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": ["C2.10", "C2.14"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 2,
+          "text": "Use <b>Trial 1</b> to calculate the percentage of oxygen in the air sample, and state the colour change observed on the heated copper turnings.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "2 marks",
+            "points": [
+              { "code": "M1", "text": "Volume of O₂ used = 100.0 − 79.0 = 21.0 cm³ → % O₂ = <span class=\"eb-frac\"><span>21.0</span><span>100.0</span></span> × 100 = <b>21%</b>" },
+              { "code": "MP2", "text": "Copper changes from <b>pink-brown / orange-brown</b> solid to <b>black</b> (copper(II) oxide)" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Evaluate",
+          "spec": ["C2.10", "C2.14"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 3,
+          "text": "Explain why <b>Trial 2</b> and <b>Trial 3</b> both produced percentage values for oxygen that are <b>too low</b>, and state <b>one</b> additional precaution needed to ensure Trial 1 is accurate.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "<b>Trial 2:</b> reading the syringe while hot means the remaining gas is <b>thermally expanded</b> (larger volume), making the apparent volume of oxygen removed too small" },
+              { "code": "MP2", "text": "<b>Trial 3:</b> copper was <b>not in excess</b>, so it ran out before reacting with all of the oxygen in the air sample" },
+              { "code": "MP3", "text": "Additional precaution: ensure all joints are <b>airtight</b> (no gas leaks), OR pass air back and forth until <b>no further decrease in volume</b> occurs, OR include the dead-space air in the glass tube in the starting volume" }
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Calculate",
+          "spec": ["C2.12"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 2,
+          "text": "In a separate experiment, <b>6.20 g</b> of green copper(II) carbonate (CuCO₃) is heated strongly until thermal decomposition is complete (CuCO₃(s) → CuO(s) + CO₂(g)), leaving <b>4.00 g</b> of black copper(II) oxide. Calculate the mass of carbon dioxide released and state the chemical test that confirms this gas is carbon dioxide.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Mass of CO₂ = 6.20 − 4.00 = <b>2.20 g</b> (by conservation of mass)" },
+              { "code": "MP2", "text": "Bubble the gas through <b>limewater</b> (aqueous calcium hydroxide) → turns <b>cloudy / milky</b>" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "MIXED",
+      "marks": 7
     }
   ]
 }

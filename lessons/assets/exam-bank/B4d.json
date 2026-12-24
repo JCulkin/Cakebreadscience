@@ -127,7 +127,13 @@
       "title": "Enhanced greenhouse effect and global warming",
       "spec": ["B4.13", "B4.15"],
       "level": "core",
-      "stimulus": "Between 1960 and 2024, atmospheric carbon dioxide rose from 317 ppm to 424 ppm, while the global mean surface temperature increased by approximately 1.2 °C.",
+      "stimulus": "Between 1960 and 2024, atmospheric carbon dioxide rose from 317 ppm to 424 ppm, while the global mean surface temperature increased by approximately 1.2 °C. The diagram shows how greenhouse gases in Earth's atmosphere interact with incoming solar radiation and outgoing infrared radiation (<b>Ray X</b>).",
+      "diagram": {
+        "source": "dg",
+        "maker": "eutroph",
+        "hard": true,
+        "seed": 1
+      },
       "parts": [
         {
           "label": "a",
@@ -139,14 +145,14 @@
           "ao": "AO1",
           "kind": "chain",
           "marks": 3,
-          "text": "Explain how an increase in greenhouse gases leads to the <b>enhanced greenhouse effect</b> and global warming.",
+          "text": "Using the diagram (including <b>Ray X</b>), explain how an increase in greenhouse gases leads to the <b>enhanced greenhouse effect</b> and global warming.",
           "markScheme": {
             "style": "chain",
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "Short-wavelength radiation from the Sun passes through the atmosphere and <b>warms the Earth's surface</b>", "link": "which then…" },
-              { "code": "MP2", "text": "Earth's surface re-emits longer-wavelength <b>infrared (heat) radiation</b> back towards space", "link": "which is…" },
-              { "code": "MP3", "text": "Higher concentrations of greenhouse gases <b>absorb and re-radiate more infrared radiation back towards Earth</b>, trapping extra heat and raising mean global temperatures" }
+              { "code": "MP1", "text": "Short-wavelength solar radiation passes through the atmosphere and <b>warms the Earth's surface</b>", "link": "which then…" },
+              { "code": "MP2", "text": "Earth's surface emits longer-wavelength <b>infrared (heat) radiation</b> back towards space", "link": "which is…" },
+              { "code": "MP3", "text": "Higher concentrations of greenhouse gases <b>absorb and re-emit more infrared radiation back towards Earth (Ray X)</b>, trapping extra heat and raising mean global temperatures" }
             ],
             "reject": ["hole in the ozone layer lets more heat in", "greenhouse gases block sunlight from entering"]
           }
@@ -285,7 +291,13 @@
       "title": "Eutrophication from leached fertiliser minerals",
       "spec": ["B4.17"],
       "level": "higher",
-      "stimulus": "After a farmer spreads excess nitrate fertiliser on a sloping wheat field, heavy rain washes mineral ions into a slow-moving freshwater lake. Within two weeks, a thick green mat covers the water surface and dead fish begin washing ashore.",
+      "stimulus": "After a farmer spreads excess nitrate fertiliser on a sloping wheat field, heavy rain washes mineral ions into a slow-moving freshwater river. Within two weeks, a thick green mat covers the water surface and dead fish begin washing ashore. The diagram summarises the four main stages of eutrophication, with <b>Stage X</b> left incomplete.",
+      "diagram": {
+        "source": "dg",
+        "maker": "eutroph",
+        "hard": false,
+        "seed": 1
+      },
       "parts": [
         {
           "label": "a",
@@ -297,15 +309,15 @@
           "ao": "AO1",
           "kind": "chain",
           "marks": 5,
-          "text": "Explain the full biological sequence of <b>eutrophication</b> that links excess nitrate fertiliser on farmland to the death of fish in the lake.",
+          "text": "Use the diagram — including what occurs at <b>Stage X</b> — to explain the full biological sequence of <b>eutrophication</b> linking excess nitrate fertiliser on farmland to the death of fish in the river.",
           "markScheme": {
             "style": "chain",
             "rule": "5 marks",
             "points": [
-              { "code": "MP1", "text": "Rainwater <b>leaches excess nitrate (and phosphate) ions</b> from the soil into the lake", "link": "stimulating…" },
+              { "code": "MP1", "text": "Rainwater <b>leaches excess nitrate (and phosphate) ions</b> from the soil into the river", "link": "stimulating…" },
               { "code": "MP2", "text": "Rapid growth of surface algae forming an <b>algal bloom</b>", "link": "which…" },
               { "code": "MP3", "text": "Algal bloom <b>blocks sunlight</b> from reaching submerged aquatic plants, so they <b>cannot photosynthesise and die</b> (and surface algae later die too)", "link": "providing…" },
-              { "code": "MP4", "text": "<b>Aerobic decomposer bacteria</b> multiply rapidly as they feed on the dead plant/algal biomass and use up <b>dissolved oxygen</b> in aerobic respiration", "link": "causing…" },
+              { "code": "MP4", "text": "At <b>Stage X</b>, <b>aerobic decomposer bacteria</b> multiply rapidly as they feed on the dead plant/algal biomass and use up <b>dissolved oxygen</b> in aerobic respiration", "link": "causing…" },
               { "code": "MP5", "text": "Water becomes <b>anoxic / oxygen-depleted</b>, so fish and other aquatic animals <b>suffocate and die</b>" }
             ],
             "reject": ["nitrates directly poison the fish"]

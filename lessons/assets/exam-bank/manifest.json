@@ -37,10 +37,10 @@
       "file": "B2b.json",
       "questions": 6,
       "marks": 33,
-      "saQuestions": 6,
-      "daOnlyQuestions": 0,
-      "saMarks": 33,
-      "daOnlyMarks": 0
+      "saQuestions": 5,
+      "daOnlyQuestions": 1,
+      "saMarks": 22,
+      "daOnlyMarks": 11
     },
     {
       "code": "B2c",
@@ -63,10 +63,10 @@
       "file": "B2d.json",
       "questions": 6,
       "marks": 35,
-      "saQuestions": 6,
-      "daOnlyQuestions": 0,
-      "saMarks": 35,
-      "daOnlyMarks": 0
+      "saQuestions": 3,
+      "daOnlyQuestions": 3,
+      "saMarks": 17,
+      "daOnlyMarks": 18
     },
     {
       "code": "B2e1",
@@ -102,10 +102,10 @@
       "file": "B2f.json",
       "questions": 6,
       "marks": 31,
-      "saQuestions": 6,
-      "daOnlyQuestions": 0,
-      "saMarks": 31,
-      "daOnlyMarks": 0
+      "saQuestions": 4,
+      "daOnlyQuestions": 2,
+      "saMarks": 20,
+      "daOnlyMarks": 11
     },
     {
       "code": "B2g",
@@ -115,10 +115,10 @@
       "file": "B2g.json",
       "questions": 6,
       "marks": 37,
-      "saQuestions": 6,
-      "daOnlyQuestions": 0,
-      "saMarks": 37,
-      "daOnlyMarks": 0
+      "saQuestions": 3,
+      "daOnlyQuestions": 3,
+      "saMarks": 18,
+      "daOnlyMarks": 19
     },
     {
       "code": "B2h",
@@ -128,10 +128,10 @@
       "file": "B2h.json",
       "questions": 6,
       "marks": 34,
-      "saQuestions": 6,
-      "daOnlyQuestions": 0,
-      "saMarks": 34,
-      "daOnlyMarks": 0
+      "saQuestions": 4,
+      "daOnlyQuestions": 2,
+      "saMarks": 22,
+      "daOnlyMarks": 12
     },
     {
       "code": "B2i",
@@ -284,10 +284,10 @@
       "file": "C1a.json",
       "questions": 6,
       "marks": 33,
-      "saQuestions": 6,
-      "daOnlyQuestions": 0,
-      "saMarks": 33,
-      "daOnlyMarks": 0
+      "saQuestions": 5,
+      "daOnlyQuestions": 1,
+      "saMarks": 25,
+      "daOnlyMarks": 8
     },
     {
       "code": "C1b",
@@ -308,11 +308,11 @@
       "title": "Atomic structure",
       "spec": "C1.14–C1.17",
       "file": "C1c.json",
-      "questions": 6,
-      "marks": 29,
-      "saQuestions": 6,
+      "questions": 7,
+      "marks": 36,
+      "saQuestions": 7,
       "daOnlyQuestions": 0,
-      "saMarks": 29,
+      "saMarks": 36,
       "daOnlyMarks": 0
     },
     {
@@ -321,12 +321,12 @@
       "title": "The Periodic Table",
       "spec": "C1.18–C1.24",
       "file": "C1d.json",
-      "questions": 6,
-      "marks": 29,
-      "saQuestions": 6,
-      "daOnlyQuestions": 0,
-      "saMarks": 29,
-      "daOnlyMarks": 0
+      "questions": 7,
+      "marks": 36,
+      "saQuestions": 2,
+      "daOnlyQuestions": 5,
+      "saMarks": 6,
+      "daOnlyMarks": 30
     },
     {
       "code": "C1e",
@@ -334,12 +334,12 @@
       "title": "Chemical formulae, equations and calculations",
       "spec": "C1.25–C1.36",
       "file": "C1e.json",
-      "questions": 6,
-      "marks": 34,
-      "saQuestions": 6,
-      "daOnlyQuestions": 0,
-      "saMarks": 34,
-      "daOnlyMarks": 0
+      "questions": 7,
+      "marks": 40,
+      "saQuestions": 1,
+      "daOnlyQuestions": 6,
+      "saMarks": 5,
+      "daOnlyMarks": 35
     },
     {
       "code": "C1f",
@@ -349,10 +349,10 @@
       "file": "C1f.json",
       "questions": 6,
       "marks": 32,
-      "saQuestions": 6,
-      "daOnlyQuestions": 0,
-      "saMarks": 32,
-      "daOnlyMarks": 0
+      "saQuestions": 5,
+      "daOnlyQuestions": 1,
+      "saMarks": 16,
+      "daOnlyMarks": 16
     },
     {
       "code": "C1g",
@@ -362,10 +362,10 @@
       "file": "C1g.json",
       "questions": 6,
       "marks": 35,
-      "saQuestions": 6,
-      "daOnlyQuestions": 0,
-      "saMarks": 35,
-      "daOnlyMarks": 0
+      "saQuestions": 3,
+      "daOnlyQuestions": 3,
+      "saMarks": 11,
+      "daOnlyMarks": 24
     },
     {
       "code": "C2a",
@@ -373,11 +373,11 @@
       "title": "Group 1 (alkali metals)",
       "spec": "C2.1–C2.3",
       "file": "C2a.json",
-      "questions": 6,
-      "marks": 29,
-      "saQuestions": 6,
+      "questions": 7,
+      "marks": 36,
+      "saQuestions": 7,
       "daOnlyQuestions": 0,
-      "saMarks": 26,
+      "saMarks": 33,
       "daOnlyMarks": 3
     },
     {
@@ -386,12 +386,12 @@
       "title": "Group 7 (halogens)",
       "spec": "C2.5–C2.7",
       "file": "C2b.json",
-      "questions": 6,
-      "marks": 28,
-      "saQuestions": 5,
+      "questions": 7,
+      "marks": 35,
+      "saQuestions": 6,
       "daOnlyQuestions": 1,
-      "saMarks": 15,
-      "daOnlyMarks": 13
+      "saMarks": 17,
+      "daOnlyMarks": 18
     },
     {
       "code": "C2c",
@@ -399,12 +399,12 @@
       "title": "Gases in the atmosphere",
       "spec": "C2.9–C2.14",
       "file": "C2c.json",
-      "questions": 6,
-      "marks": 28,
-      "saQuestions": 5,
+      "questions": 7,
+      "marks": 35,
+      "saQuestions": 6,
       "daOnlyQuestions": 1,
-      "saMarks": 22,
-      "daOnlyMarks": 6
+      "saMarks": 27,
+      "daOnlyMarks": 8
     },
     {
       "code": "C2d",
@@ -451,12 +451,12 @@
       "title": "Chemical tests",
       "spec": "C2.44–C2.50",
       "file": "C2g.json",
-      "questions": 6,
-      "marks": 29,
+      "questions": 7,
+      "marks": 36,
       "saQuestions": 4,
-      "daOnlyQuestions": 2,
+      "daOnlyQuestions": 3,
       "saMarks": 14,
-      "daOnlyMarks": 15
+      "daOnlyMarks": 22
     },
     {
       "code": "C3a",
@@ -464,12 +464,12 @@
       "title": "Energetics",
       "spec": "C3.1–C3.8",
       "file": "C3a.json",
-      "questions": 6,
-      "marks": 28,
-      "saQuestions": 6,
+      "questions": 7,
+      "marks": 35,
+      "saQuestions": 7,
       "daOnlyQuestions": 0,
-      "saMarks": 20,
-      "daOnlyMarks": 8
+      "saMarks": 24,
+      "daOnlyMarks": 11
     },
     {
       "code": "C3b",
@@ -477,12 +477,12 @@
       "title": "Rates of reaction",
       "spec": "C3.9–C3.16",
       "file": "C3b.json",
-      "questions": 6,
-      "marks": 28,
-      "saQuestions": 5,
+      "questions": 7,
+      "marks": 35,
+      "saQuestions": 6,
       "daOnlyQuestions": 1,
-      "saMarks": 15,
-      "daOnlyMarks": 13
+      "saMarks": 20,
+      "daOnlyMarks": 15
     },
     {
       "code": "C3c",
@@ -490,12 +490,12 @@
       "title": "Reversible reactions and equilibria",
       "spec": "C3.17–C3.18",
       "file": "C3c.json",
-      "questions": 6,
-      "marks": 24,
+      "questions": 7,
+      "marks": 34,
       "saQuestions": 0,
-      "daOnlyQuestions": 6,
+      "daOnlyQuestions": 7,
       "saMarks": 0,
-      "daOnlyMarks": 24
+      "daOnlyMarks": 34
     },
     {
       "code": "C4a",
@@ -572,8 +572,8 @@
       "marks": 32,
       "saQuestions": 6,
       "daOnlyQuestions": 0,
-      "saMarks": 32,
-      "daOnlyMarks": 0
+      "saMarks": 26,
+      "daOnlyMarks": 6
     },
     {
       "code": "P1c",
@@ -583,10 +583,10 @@
       "file": "P1c.json",
       "questions": 6,
       "marks": 32,
-      "saQuestions": 6,
-      "daOnlyQuestions": 0,
-      "saMarks": 32,
-      "daOnlyMarks": 0
+      "saQuestions": 2,
+      "daOnlyQuestions": 4,
+      "saMarks": 10,
+      "daOnlyMarks": 22
     },
     {
       "code": "P2b",
@@ -594,12 +594,12 @@
       "title": "Mains electricity",
       "spec": "P2.2–P2.6",
       "file": "P2b.json",
-      "questions": 6,
-      "marks": 29,
-      "saQuestions": 6,
-      "daOnlyQuestions": 0,
-      "saMarks": 29,
-      "daOnlyMarks": 0
+      "questions": 7,
+      "marks": 36,
+      "saQuestions": 3,
+      "daOnlyQuestions": 4,
+      "saMarks": 10,
+      "daOnlyMarks": 26
     },
     {
       "code": "P2c",
@@ -609,10 +609,10 @@
       "file": "P2c.json",
       "questions": 6,
       "marks": 32,
-      "saQuestions": 6,
-      "daOnlyQuestions": 0,
-      "saMarks": 32,
-      "daOnlyMarks": 0
+      "saQuestions": 4,
+      "daOnlyQuestions": 2,
+      "saMarks": 14,
+      "daOnlyMarks": 18
     },
     {
       "code": "P3b",
@@ -620,12 +620,12 @@
       "title": "Properties of waves",
       "spec": "P3.2–P3.9",
       "file": "P3b.json",
-      "questions": 6,
-      "marks": 29,
-      "saQuestions": 6,
-      "daOnlyQuestions": 0,
-      "saMarks": 29,
-      "daOnlyMarks": 0
+      "questions": 7,
+      "marks": 36,
+      "saQuestions": 5,
+      "daOnlyQuestions": 2,
+      "saMarks": 21,
+      "daOnlyMarks": 15
     },
     {
       "code": "P3c",
@@ -661,10 +661,10 @@
       "file": "P4b.json",
       "questions": 6,
       "marks": 31,
-      "saQuestions": 6,
-      "daOnlyQuestions": 0,
-      "saMarks": 31,
-      "daOnlyMarks": 0
+      "saQuestions": 3,
+      "daOnlyQuestions": 3,
+      "saMarks": 12,
+      "daOnlyMarks": 19
     },
     {
       "code": "P4c",
@@ -672,11 +672,11 @@
       "title": "Work and power",
       "spec": "P4.11–P4.17",
       "file": "P4c.json",
-      "questions": 6,
-      "marks": 31,
-      "saQuestions": 6,
+      "questions": 7,
+      "marks": 38,
+      "saQuestions": 7,
       "daOnlyQuestions": 0,
-      "saMarks": 31,
+      "saMarks": 38,
       "daOnlyMarks": 0
     },
     {
@@ -711,12 +711,12 @@
       "title": "Magnetism",
       "spec": "P6.2–P6.7",
       "file": "P6b.json",
-      "questions": 6,
-      "marks": 26,
-      "saQuestions": 4,
+      "questions": 7,
+      "marks": 34,
+      "saQuestions": 5,
       "daOnlyQuestions": 2,
-      "saMarks": 14,
-      "daOnlyMarks": 12
+      "saMarks": 17,
+      "daOnlyMarks": 17
     },
     {
       "code": "P6c",
@@ -724,11 +724,11 @@
       "title": "Electromagnetism",
       "spec": "P6.8–P6.14",
       "file": "P6c.json",
-      "questions": 6,
-      "marks": 27,
-      "saQuestions": 6,
+      "questions": 7,
+      "marks": 34,
+      "saQuestions": 7,
       "daOnlyQuestions": 0,
-      "saMarks": 27,
+      "saMarks": 34,
       "daOnlyMarks": 0
     },
     {
@@ -737,12 +737,12 @@
       "title": "Electromagnetic induction",
       "spec": "P6.15–P6.16",
       "file": "P6d.json",
-      "questions": 6,
-      "marks": 29,
+      "questions": 7,
+      "marks": 36,
       "saQuestions": 0,
-      "daOnlyQuestions": 6,
+      "daOnlyQuestions": 7,
       "saMarks": 0,
-      "daOnlyMarks": 29
+      "daOnlyMarks": 36
     },
     {
       "code": "P7b",
@@ -763,12 +763,12 @@
       "title": "Fission and fusion",
       "spec": "P7.17–P7.26",
       "file": "P7c.json",
-      "questions": 6,
-      "marks": 27,
-      "saQuestions": 5,
+      "questions": 7,
+      "marks": 34,
+      "saQuestions": 6,
       "daOnlyQuestions": 1,
-      "saMarks": 13,
-      "daOnlyMarks": 14
+      "saMarks": 15,
+      "daOnlyMarks": 19
     },
     {
       "code": "P8",
@@ -778,10 +778,10 @@
       "file": "P8.json",
       "questions": 7,
       "marks": 41,
-      "saQuestions": 7,
-      "daOnlyQuestions": 0,
-      "saMarks": 41,
-      "daOnlyMarks": 0
+      "saQuestions": 5,
+      "daOnlyQuestions": 2,
+      "saMarks": 25,
+      "daOnlyMarks": 16
     }
   ]
 }

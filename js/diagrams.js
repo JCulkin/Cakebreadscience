@@ -3055,14 +3055,186 @@ const DG = (() => {
       x: 'The empirical formula is the simplest whole-number ratio of atoms of each element in a compound: dividing C₄H₁₀ by 2 gives C₂H₅.' };
   };
 
+  /* ---------- characteristics of living organisms: MRS C GREN (B1a: B1.1) ---------- */
+  M.mrsgren = r => {
+    const W = 480, H = 232;
+    if (r.hard) {
+      const pairs = sh([
+        { tag: 'Process P', desc: 'CO₂ + urea removed from cells', kind: 'Excretion' },
+        { tag: 'Process Q', desc: 'Undigested food leaves rectum', kind: 'Egestion (NOT excretion)' },
+        { tag: 'Process R', desc: 'Glucose broken down releasing ATP', kind: 'Respiration' },
+        { tag: 'Process S', desc: 'Ribcage moves air in and out', kind: 'Ventilation (breathing)' }
+      ], r);
+      const labs = ['Box A', 'Box B', 'Box C', 'Box D'];
+      let g = T(W / 2, 18, 'Comparing true cellular life processes with common exam traps', { size: 12, w: 700 });
+      pairs.forEach((p, i) => {
+        p.box = labs[i];
+        const col = i % 2, row = Math.floor(i / 2);
+        const x = 14 + col * 232, y = 36 + row * 82;
+        g += `<rect x="${x}" y="${y}" width="220" height="70" rx="8" fill="#f8fafc" stroke="${INK}" stroke-width="1.6"/>`;
+        g += T(x + 110, y + 22, labs[i], { size: 11.5, w: 700 });
+        g += T(x + 110, y + 48, p.desc, { size: 10, fill: '#222' });
+      });
+      g += T(W / 2, 218, 'Living organisms carry out all eight MRS C GREN characteristics', { size: 10, fill: '#444' });
+      const svg = wrap(W, H, g);
+      const bExc = pairs.find(x => x.kind === 'Excretion').box;
+      const bEge = pairs.find(x => x.kind.startsWith('Egestion')).box;
+      const bRes = pairs.find(x => x.kind === 'Respiration').box;
+      const bVen = pairs.find(x => x.kind.startsWith('Ventilation')).box;
+      return { title: 'Respiration vs breathing and excretion vs egestion', spec: 'B1.1', kind: 'diagram', svg,
+        q: 'Which two boxes show the true MRS C GREN characteristics of excretion and respiration?',
+        o: [
+          `${bExc} (excretion) and ${bRes} (respiration) because both involve cellular metabolic reactions`,
+          `${bEge} (excretion) and ${bVen} (respiration) because both push material out of the body`,
+          `${bExc} (excretion) and ${bVen} (respiration) because breathing releases ATP inside lung cells`,
+          `${bEge} (excretion) and ${bRes} (respiration) because undigested faeces is a metabolic waste`
+        ],
+        x: `Excretion (${bExc}) removes metabolic waste made by cells (faeces in ${bEge} is egestion), and respiration (${bRes}) releases energy from glucose inside cells (moving air in ${bVen} is breathing/ventilation).` };
+    }
+    const items = [
+      ['M', 'Movement', 'Changing position'],
+      ['R', 'Respiration', 'Releasing energy'],
+      ['S', 'Sensitivity', 'Detecting stimuli'],
+      ['C', 'Control', 'Internal conditions'],
+      ['G', 'Growth', 'Increasing dry mass'],
+      ['R', 'Reproduction', 'Making offspring'],
+      ['E', 'Excretion', 'Metabolic waste out'],
+      ['N', 'Nutrition', 'Obtaining nutrients']
+    ];
+    const hideIdx = r.pick([2, 3, 6]);
+    let g = T(W / 2, 18, 'Eight shared characteristics of living organisms (MRS C GREN)', { size: 12, w: 700 });
+    items.forEach(([lettr, nm, sub], i) => {
+      const col = i % 4, row = Math.floor(i / 4);
+      const x = 12 + col * 116, y = 36 + row * 86, hi = i === hideIdx;
+      g += `<rect x="${x}" y="${y}" width="108" height="74" rx="7" fill="${hi ? '#fef3c7' : '#f8fafc'}" stroke="${INK}" stroke-width="${hi ? 2.4 : 1.5}"${hi ? ' stroke-dasharray="5 3"' : ''}/>`;
+      g += T(x + 54, y + 20, hi ? '?' : lettr, { size: 14, w: 700 });
+      g += T(x + 54, y + 40, hi ? 'Characteristic X' : nm, { size: 10.5, w: 700 });
+      g += T(x + 54, y + 58, sub, { size: 9, fill: '#444' });
+    });
+    g += T(W / 2, 220, 'Plants and animals both carry out all eight characteristics', { size: 10, fill: '#444' });
+    const svg = wrap(W, H, g);
+    const ans = items[hideIdx][1];
+    const pool = ['Sensitivity', 'Control', 'Excretion', 'Photosynthesis', 'Breathing', 'Egestion'];
+    return { title: 'Characteristics of living organisms', spec: 'B1.1', kind: 'diagram', svg,
+      q: `Which characteristic of living organisms belongs in box X ("${items[hideIdx][2]}")?`,
+      o: [ans, ...others(ans, pool, r)],
+      x: `The eight characteristics are Movement, Respiration, Sensitivity, Control of internal conditions, Growth, Reproduction, Excretion and Nutrition. "${items[hideIdx][2]}" describes ${ans}.` };
+  };
+
+  /* ---------- selective breeding over generations (B5b: B5.10 / B5.11) ---------- */
+  M.selbreed = r => {
+    const W = 480, H = 228;
+    const isPlant = r.int(0, 1);
+    const titleTxt = isPlant ? 'Selective breeding of wheat for high grain yield' : 'Selective breeding of dairy cattle for high milk yield';
+    const parentTxt = isPlant ? 'Select wheat plants\nwith highest grain yield' : 'Select bull & cow from\nhighest milk-yield lines';
+    const crossTxt = isPlant ? 'Cross-pollinate\nselected parents' : 'Breed selected\nmale and female';
+    const offTxt = isPlant ? 'Grow seeds & pick\nbest offspring' : 'Raise calves & pick\nbest offspring';
+    let g = T(W / 2, 18, titleTxt, { size: 12, w: 700 });
+    const boxes = [
+      ['Step 1', parentTxt, '#f8fafc'],
+      ['Step 2', crossTxt, '#f8fafc'],
+      ['Step 3', offTxt, '#fef3c7'],
+      ['Step 4', 'Repeat over many\ngenerations', '#dcfce7']
+    ];
+    boxes.forEach(([hd, bd, fill], i) => {
+      const x = 10 + i * 118;
+      g += `<rect x="${x}" y="44" width="106" height="106" rx="8" fill="${fill}" stroke="${INK}" stroke-width="${i === 3 ? 2 : 1.5}"/>`;
+      g += T(x + 53, 66, hd, { size: 11, w: 700 });
+      bd.split('\n').forEach((ln, k) => { g += T(x + 53, 98 + k * 17, ln, { size: 9.5, fill: '#222' }); });
+      if (i < 3) g += arrow(x + 106, 97, x + 118, 97, INK, 2);
+    });
+    // Loopback arrow from Step 4 back to Step 1
+    g += `<path d="M417 150V178H63V156" fill="none" stroke="${INK}" stroke-width="1.8" stroke-dasharray="5 3"/>` + arrowHead(63, 150, -90, INK, 8);
+    g += T(W / 2, 194, 'Selection loop repeated across many generations', { size: 10, w: 600, fill: '#333' });
+    g += T(W / 2, 214, 'All individuals remain the same species (no foreign DNA inserted)', { size: 9.8, fill: '#444' });
+    const svg = wrap(W, H, g);
+    if (r.hard) return { title: 'Risks and limits of selective breeding', spec: 'B5.11', kind: 'diagram', svg,
+      q: 'Why does repeating this selective breeding loop over many generations increase the risk of inherited disease?',
+      o: [
+        'Breeding closely related individuals reduces genetic variation and increases homozygous recessive alleles',
+        'Repeating the loop inserts bacterial plasmids that mutate every dominant allele into a recessive one',
+        'Selecting high-yield parents removes all chromosomes so offspring cannot repair damaged body cells',
+        'Crossing parents over many generations always creates a brand-new sterile species unable to reproduce'
+      ],
+      x: 'Inbreeding closely related parents narrows the gene pool (reduces genetic variation), making offspring more likely to inherit two copies of harmful recessive alleles and leaving the population vulnerable to new diseases.' };
+    return { title: 'Process of selective breeding', spec: 'B5.10', kind: 'diagram', svg,
+      q: 'Why must Step 4 (repeating selection across many generations) be carried out rather than stopping after one cross?',
+      o: [
+        'Desired alleles gradually increase in frequency until most offspring inherit the desired characteristic',
+        'One cross produces clones with zero variation, so extra crosses are needed to create new mutations',
+        'Animals and plants only pass on acquired characteristics after five generations of training',
+        'The first generation never inherits any alleles from the male parent in selective breeding'
+      ],
+      x: 'Desired characteristics are controlled by alleles; repeatedly selecting and breeding the best offspring increases the frequency of those desirable alleles in the population over generations.' };
+  };
+
+  /* ---------- crucible combustion practical: empirical formula of MgO (C1e: C1.36 / C1.33) ---------- */
+  M.crucible = r => {
+    const W = 480, H = 228;
+    const mCruc = r.pick([24.00, 25.20, 26.50]);
+    const mult = r.pick([1, 2]);
+    const mMg = +(0.24 * mult).toFixed(2), mO = +(0.16 * mult).toFixed(2);
+    const mStart = +(mCruc + mMg).toFixed(2), mEnd = +(mCruc + mMg + mO).toFixed(2);
+    let g = T(W / 2, 18, 'Determining the empirical formula of magnesium oxide by combustion', { size: 12, w: 700 });
+    // Crucible + lid on pipe-clay triangle + tripod (left side)
+    g += `<line x1="68" y1="154" x2="188" y2="154" stroke="${INK}" stroke-width="2.4"/>`; // tripod top
+    g += `<line x1="80" y1="154" x2="66" y2="206" stroke="${INK}" stroke-width="2.2"/>`;
+    g += `<line x1="176" y1="154" x2="190" y2="206" stroke="${INK}" stroke-width="2.2"/>`;
+    // Crucible body
+    g += `<path d="M98 98H158L148 152H108Z" fill="#f1f5f9" stroke="${INK}" stroke-width="2"/>`;
+    // Mg ribbon inside
+    g += `<path d="M112 140Q128 130 144 140" fill="none" stroke="#475569" stroke-width="3"/>`;
+    // Slightly lifted lid
+    g += `<path d="M94 90L156 80" stroke="${INK}" stroke-width="2.6"/>` + `<circle cx="125" cy="80" r="4" fill="${INK}"/>`;
+    // Bunsen flame below
+    g += `<path d="M128 156Q118 176 128 194Q138 176 128 156Z" fill="#fde047" stroke="#b45309" stroke-width="1.4"/>` + T(128, 212, 'Bunsen heat', { size: 9.5, w: 600 });
+    // Labels on apparatus
+    g += `<line x1="158" y1="84" x2="196" y2="70" stroke="#555" stroke-dasharray="3 2"/>` + T(200, 73, 'Lid lifted briefly', { size: 9.5, w: 700, a: 'start' });
+    g += `<line x1="154" y1="126" x2="196" y2="126" stroke="#555" stroke-dasharray="3 2"/>` + T(200, 129, 'Crucible + Mg', { size: 9.5, w: 600, a: 'start' });
+    // Mass results table (right side)
+    g += `<rect x="292" y="44" width="176" height="150" rx="7" fill="#fff" stroke="${INK}" stroke-width="1.5"/>`;
+    g += T(380, 64, 'Balance readings', { size: 11, w: 700 });
+    g += `<line x1="292" y1="74" x2="468" y2="74" stroke="#cbd5e1"/>`;
+    const rows = [
+      ['Crucible + lid', `${mCruc.toFixed(2)} g`],
+      ['+ Mg (before)', `${mStart.toFixed(2)} g`],
+      ['+ MgO (after)', `${mEnd.toFixed(2)} g`]
+    ];
+    rows.forEach(([k, v], i) => {
+      const y = 98 + i * 30;
+      g += T(302, y, k, { size: 10, a: 'start', fill: '#333' }) + T(458, y, v, { size: 10.5, w: 700, a: 'end' });
+      if (i < 2) g += `<line x1="300" y1="${y + 10}" x2="460" y2="${y + 10}" stroke="#e2e8f0"/>`;
+    });
+    g += T(380, 184, 'Ar: Mg = 24, O = 16', { size: 9.5, fill: '#444' });
+    const svg = wrap(W, H, g);
+    if (r.hard) return { title: 'Calculating mass of oxygen combined in crucible practical', spec: 'C1.33', kind: 'diagram', svg,
+      q: 'From the balance readings, what mass of oxygen combined with magnesium, and what is the Mg : O mole ratio?',
+      o: [
+        `${mO.toFixed(2)} g of oxygen; mole ratio is 1 : 1 (formula MgO)`,
+        `${mMg.toFixed(2)} g of oxygen; mole ratio is 2 : 1 (formula Mg₂O)`,
+        `${(mMg + mO).toFixed(2)} g of oxygen; mole ratio is 1 : 2 (formula MgO₂)`,
+        `${mO.toFixed(2)} g of oxygen; mole ratio is 3 : 2 (formula Mg₃O₂)`
+      ],
+      x: `Mass of Mg = ${mStart.toFixed(2)} − ${mCruc.toFixed(2)} = ${mMg.toFixed(2)} g (${n(mMg / 24)} mol). Mass of O = ${mEnd.toFixed(2)} − ${mStart.toFixed(2)} = ${mO.toFixed(2)} g (${n(mO / 16)} mol). Equal moles give 1 : 1 → MgO.` };
+    return { title: 'Crucible combustion practical technique', spec: 'C1.36', kind: 'diagram', svg,
+      q: 'Why is the crucible lid lifted briefly during heating and then replaced quickly?',
+      o: [
+        'To let oxygen enter so all magnesium reacts, while stopping white magnesium oxide smoke escaping',
+        'To let toxic magnesium gas escape into the air while keeping nitrogen sealed inside the crucible',
+        'To cool the magnesium down rapidly so it stops reacting with carbon dioxide from the Bunsen flame',
+        'To allow water vapour from the flame to condense inside and dissolve the magnesium oxide product'
+      ],
+      x: 'Lifting the lid briefly lets oxygen in for complete combustion; replacing it quickly prevents solid white MgO smoke escaping, which would make the measured mass of product too low.' };
+  };
+
   const MAKERS = [
     ['vt', 'P1.8'], ['dt', 'P1.3'], ['forces', 'P1.15'], ['stopping', 'P1.19'], ['fe', 'P1.23'], ['scales', 'P5.4'], ['density', 'P5.3'], ['mainsplug', 'P2.2'], ['circuit', 'P2.19'], ['iv', 'P2.9'],
     ['wave', 'P3.3'], ['emspec', 'P3.11'], ['emhazard', 'P3.10'], ['reflect', 'P3.15'], ['ray', 'P3.16'], ['tir', 'P3.21'], ['fibreprism', 'P3.20'], ['sankey', 'P4.4'], ['thermal', 'P4.8'], ['gpeke', 'P4.12'], ['pressure', 'P5.7'], ['gaslaw', 'P5.20'],
     ['magnet', 'P6.4'], ['motor', 'P6.13'], ['generator', 'P6.15'], ['dynamo', 'P6.16'], ['penetration', 'P7.5'], ['half', 'P7.13'], ['fission', 'P7.18'], ['orbit', 'P8.5'], ['starlife', 'P8.9'],
-    ['particles', 'C1.1'], ['cool', 'C1.1'], ['diffusion', 'C1.3'], ['separation', 'C1.10'], ['chrom', 'C1.12'], ['nucleus', 'C1.16'], ['atom', 'C1.22'], ['ionic', 'C1.40'], ['covalent', 'C1.46'], ['allotropes', 'C1.50'],
+    ['particles', 'C1.1'], ['cool', 'C1.1'], ['diffusion', 'C1.3'], ['separation', 'C1.10'], ['chrom', 'C1.12'], ['nucleus', 'C1.16'], ['atom', 'C1.22'], ['crucible', 'C1.36'], ['ionic', 'C1.40'], ['covalent', 'C1.46'], ['allotropes', 'C1.50'],
     ['alkali', 'C2.1'], ['halogens', 'C2.5'], ['airO2', 'C2.14'], ['displace', 'C2.16'], ['rusting', 'C2.18'], ['ph', 'C2.29'], ['indicators', 'C2.32'], ['solubility', 'C2.34'], ['saltprep', 'C2.39'], ['iontest', 'C2.47'], ['calorim', 'C3.3'], ['profile', 'C3.1'], ['rate', 'C3.10'], ['table', 'C3.15'], ['reversible', 'C3.17'], ['isomers', 'C4.3'], ['fraccol', 'C4.8'], ['displayed', 'C4.21'], ['polymer', 'C4.46'],
-    ['kingdoms', 'B1.2'], ['orglevel', 'B2.1'], ['cell', 'B2.2'], ['foodtest', 'B2.9'], ['enzyme', 'B2.11'], ['visking', 'B2.17'], ['osmosis', 'B2.17'], ['photo', 'B2.20'], ['leaf', 'B2.21'], ['starchleaf', 'B2.23'], ['gut', 'B2.27'], ['respiration', 'B2.39'], ['thorax', 'B2.46'], ['heart', 'B2.65'], ['excrete', 'B2.70'], ['reflex', 'B2.90'], ['eye', 'B2.91'],
-    ['flower', 'B3.3'], ['germinate', 'B3.5'], ['menstrual', 'B3.9'], ['punnett', 'B3.23'], ['pedigree', 'B3.24'], ['quadrat', 'B4.2'], ['foodweb', 'B4.6'], ['pyramid', 'B4.9'], ['carbon', 'B4.10'], ['eutroph', 'B4.17'], ['fermenter', 'B5.8'], ['gmod', 'B5.12'], ['bars', '—']];
+    ['mrsgren', 'B1.1'], ['kingdoms', 'B1.2'], ['orglevel', 'B2.1'], ['cell', 'B2.2'], ['foodtest', 'B2.9'], ['enzyme', 'B2.11'], ['visking', 'B2.17'], ['osmosis', 'B2.17'], ['photo', 'B2.20'], ['leaf', 'B2.21'], ['starchleaf', 'B2.23'], ['gut', 'B2.27'], ['respiration', 'B2.39'], ['thorax', 'B2.46'], ['heart', 'B2.65'], ['excrete', 'B2.70'], ['reflex', 'B2.90'], ['eye', 'B2.91'],
+    ['flower', 'B3.3'], ['germinate', 'B3.5'], ['menstrual', 'B3.9'], ['punnett', 'B3.23'], ['pedigree', 'B3.24'], ['quadrat', 'B4.2'], ['foodweb', 'B4.6'], ['pyramid', 'B4.9'], ['carbon', 'B4.10'], ['eutroph', 'B4.17'], ['fermenter', 'B5.8'], ['selbreed', 'B5.10'], ['gmod', 'B5.12'], ['bars', '—']];
   /* DG.make(name, hard, seed): seed (a whole number) picks the drawing and the question; leave it out for a random one. The result carries its seed. */
   const newSeed = () => 1 + Math.floor(Math.random() * 2147483646);
   function make(name, hard, seed) { seed = seed || newSeed(); const r = rnd(seed); r.hard = !!hard; const q = M[name](r); q.o = q.o.slice(0, 4); q.seed = seed; q.maker = name; q.hard = !!hard; return q; }

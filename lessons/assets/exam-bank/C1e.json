@@ -303,6 +303,67 @@
       "sa": false,
       "course": "DA",
       "marks": 6
+    },
+    {
+      "id": "C1e-07",
+      "title": "Crucible practical calculation and error analysis for magnesium oxide",
+      "spec": ["C1.33", "C1.36"],
+      "level": "stretch",
+      "stimulus": "A student determines the empirical formula of magnesium oxide by burning coiled magnesium ribbon inside a porcelain crucible with a lid, lifting the lid briefly during heating and reheating to constant mass. The diagram shows the apparatus and the three balance readings recorded (A<sub>r</sub>: Mg = 24, O = 16).",
+      "diagram": {
+        "source": "dg",
+        "maker": "crucible",
+        "hard": true,
+        "seed": 1
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": ["C1.33", "C1.36"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 4,
+          "text": "Use the balance readings in the diagram to calculate the mass of magnesium reacted, the mass of oxygen combined, and hence deduce the <b>empirical formula</b> of magnesium oxide.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "4 marks (M1, M2, M3, A1)",
+            "points": [
+              { "code": "M1", "text": "Mass of Mg = 25.44 − 25.20 = <b>0.24 g</b>; mass of O = 25.60 − 25.44 = <b>0.16 g</b>" },
+              { "code": "M2", "text": "Moles of Mg = <span class=\"eb-frac\"><span>0.24</span><span>24</span></span> = <b>0.010 mol</b>" },
+              { "code": "M3", "text": "Moles of O = <span class=\"eb-frac\"><span>0.16</span><span>16</span></span> = <b>0.010 mol</b>" },
+              { "code": "A1", "text": "Simplest whole-number mole ratio Mg : O = 1 : 1 → empirical formula <b>MgO</b>" }
+            ],
+            "reject": ["dividing oxygen mass by 32 instead of 16", "using 25.60 − 25.20 = 0.40 g as the mass of oxygen"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Evaluate",
+          "spec": ["C1.36"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 2,
+          "text": "A second student leaves the crucible lid open too long while lifting it, allowing thick white smoke to escape. Predict and explain how this error affects their calculated mass of oxygen and deduced <b>O : Mg ratio</b>.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Escaping white magnesium oxide smoke lowers the final balance reading (+ MgO after), making the calculated <b>mass of oxygen too small</b>" },
+              { "code": "MP2", "text": "Therefore the calculated <b>O : Mg mole ratio is too low</b> (less than 1 : 1, e.g. appearing closer to Mg₂O than MgO)" }
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 6
     }
   ]
 }

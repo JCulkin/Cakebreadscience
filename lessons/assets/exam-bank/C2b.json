@@ -328,6 +328,95 @@
       "da": false,
       "course": "MIXED",
       "marks": 5
+    },
+    {
+      "id": "C2b-07",
+      "title": "Predicting astatine properties and evaluating halogen–halide redox displacement",
+      "spec": ["C2.5", "C2.6", "C2.7"],
+      "level": "stretch",
+      "stimulus": "The table shows the boiling points and room-temperature appearance of three Group 7 halogens.",
+      "table": {
+        "headers": ["Halogen", "Boiling point (°C)", "State and colour at 20 °C"],
+        "rows": [
+          ["Chlorine, Cl₂", "−34", "Pale green gas"],
+          ["Bromine, Br₂", "+59", "Red-brown liquid"],
+          ["Iodine, I₂", "+184", "Dark grey solid"],
+          ["Astatine, At₂", "?", "?"]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Predict",
+          "spec": ["C2.5", "C2.6"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Use the trends in the table to predict the <b>state and colour at 20 °C</b> and an approximate <b>boiling point</b> for <b>astatine (At₂)</b>.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "<b>Black / very dark grey solid</b> at 20 °C" },
+              { "code": "MP2", "text": "Boiling point <b>above 184 °C</b> (accept any sensible estimate in the range <b>250 °C – 400 °C</b>, e.g. ~330 °C)" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["C2.7"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "chain",
+          "marks": 3,
+          "text": "A student tests aqueous halogens with three potassium halide solutions, recording the observations in the table below. Write the <b>balanced chemical equation</b> for the reaction between chlorine water and potassium iodide solution, and explain in terms of <b>electrons</b> why it is a <b>redox</b> reaction.",
+          "table": {
+            "headers": ["Halogen added", "KCl(aq)", "KBr(aq)", "KI(aq)"],
+            "rows": [
+              ["Cl₂(aq)", "—", "Turns orange", "Turns brown"],
+              ["Br₂(aq)", "No reaction", "—", "Turns brown"],
+              ["I₂(aq)", "No reaction", "No reaction", "—"]
+            ]
+          },
+          "markScheme": {
+            "style": "chain",
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "<b>Cl₂(aq) + 2KI(aq) → 2KCl(aq) + I₂(aq)</b> (accept ionic equation Cl₂ + 2I⁻ → 2Cl⁻ + I₂)", "link": "where…" },
+              { "code": "MP2", "text": "Each chlorine atom <b>gains 1 electron</b> to form Cl⁻, so chlorine is <b>reduced</b> (Cl₂ + 2e⁻ → 2Cl⁻)", "link": "while…" },
+              { "code": "MP3", "text": "Each iodide ion <b>loses 1 electron</b> to form I₂, so iodide is <b>oxidised</b> (2I⁻ → I₂ + 2e⁻) — both oxidation and reduction occur simultaneously" }
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Evaluate",
+          "spec": ["C2.7"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 2,
+          "text": "A student mixes aqueous bromine with aqueous sodium astatide (NaAt) and predicts no reaction will occur because bromine is a liquid while astatine is a solid. Evaluate the student's prediction.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "The student is <b>incorrect:</b> reactivity <b>decreases down Group 7</b>, so bromine is <b>more reactive</b> than astatine (physical state does not control displacement)" },
+              { "code": "MP2", "text": "Therefore bromine <b>will displace astatine</b> from sodium astatide solution (Br₂ + 2NaAt → 2NaBr + At₂)" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "MIXED",
+      "marks": 7
     }
   ]
 }

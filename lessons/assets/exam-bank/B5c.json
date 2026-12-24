@@ -72,7 +72,13 @@
       "title": "Manufacturing human insulin using genetically modified bacteria",
       "spec": ["B5.12", "B5.13", "B5.14"],
       "level": "core",
-      "stimulus": "People with type 1 diabetes require regular injections of insulin. Today, almost all medical insulin is manufactured using genetically modified bacteria rather than extracted from the pancreases of pigs or cows.",
+      "stimulus": "People with type 1 diabetes require regular injections of insulin. Today, almost all medical insulin is manufactured using genetically modified bacteria rather than extracted from the pancreases of pigs or cows. The diagram summarises the four steps used to produce recombinant DNA using <b>Enzyme P</b> and <b>Enzyme Q</b>.",
+      "diagram": {
+        "source": "dg",
+        "maker": "gmod",
+        "hard": false,
+        "seed": 1
+      },
       "parts": [
         {
           "label": "a",
@@ -84,15 +90,15 @@
           "ao": "AO1",
           "kind": "chain",
           "marks": 4,
-          "text": "Describe how genetically modified bacteria containing the <b>human insulin gene</b> are produced.",
+          "text": "Using the diagram, identify <b>Enzyme P</b> and <b>Enzyme Q</b> and describe how genetically modified bacteria containing the <b>human insulin gene</b> are produced.",
           "markScheme": {
             "style": "chain",
             "rule": "4 marks",
             "points": [
-              { "code": "MP1", "text": "A <b>restriction enzyme</b> cuts out the <b>human insulin gene</b> from human DNA", "link": "and…" },
-              { "code": "MP2", "text": "The same <b>restriction enzyme</b> cuts open a bacterial <b>plasmid</b> (vector)", "link": "then…" },
-              { "code": "MP3", "text": "<b>DNA ligase</b> joins the human insulin gene into the open plasmid to form a <b>recombinant plasmid (recombinant DNA)</b>", "link": "finally…" },
-              { "code": "MP4", "text": "The recombinant plasmid is <b>inserted back into host bacteria</b>, which multiply and express the gene to synthesise human insulin" }
+              { "code": "MP1", "text": "<b>Enzyme P = restriction enzyme</b>, which cuts out the <b>human insulin gene</b> from human DNA", "link": "and…" },
+              { "code": "MP2", "text": "The same <b>restriction enzyme (Enzyme P)</b> cuts open a circular bacterial <b>plasmid</b> (vector)", "link": "then…" },
+              { "code": "MP3", "text": "<b>Enzyme Q = DNA ligase</b>, which joins the human insulin gene into the open plasmid to form a <b>recombinant plasmid (recombinant DNA)</b>", "link": "finally…" },
+              { "code": "MP4", "text": "The recombinant plasmid is <b>inserted back into host bacteria</b>, forming transgenic bacteria that multiply and express the gene to synthesise human insulin" }
             ],
             "reject": ["ligase cuts the DNA", "restriction enzyme glues the gene in"]
           }

@@ -715,6 +715,260 @@ eqGen('P8.6-g2', r => {
     x: `Convert r = ${R.n(rM)} m. T = 2πr ÷ v = 2 × π × ${R.n(rM)} ÷ ${R.n(vR)} = <b>${R.n(T)} s</b>.` };
 }, true);
 
+/* ---------- Wave 5 expansion: 18 Level 3 calculation, data-table & practical generators ---------- */
+G('B2.19-g1', r => {
+  const mode = r.int(0, 2);
+  if (mode === 0) {
+    const gMol = r.pick([0.5, 1.5, 2, 2.5, 3, 4, 5]), o2 = gMol * 6;
+    return { q: `The balanced equation for photosynthesis is 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂. How many moles of oxygen (O₂) are produced when ${R.n(gMol)} mol of glucose (C₆H₁₂O₆) is made?`,
+      o: R.opts(o2, [gMol, gMol * 12, gMol * 3, gMol * 2], 'mol'),
+      x: `The balanced ratio of glucose to O₂ is 1 : 6, so ${R.n(gMol)} × 6 = <b>${R.n(o2)} mol</b>.` };
+  }
+  if (mode === 1) {
+    const gMol = r.pick([0.5, 1, 1.5, 2, 2.5, 3, 4]), co2 = gMol * 6;
+    return { q: `The balanced equation for photosynthesis is 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂. How many moles of glucose (C₆H₁₂O₆) are made from ${R.n(co2)} mol of carbon dioxide (CO₂) with excess water?`,
+      o: R.opts(gMol, [co2, co2 * 6, gMol * 2, gMol / 2], 'mol'),
+      x: `6 mol of CO₂ produce 1 mol of glucose, so ${R.n(co2)} ÷ 6 = <b>${R.n(gMol)} mol</b>.` };
+  }
+  const resp = r.pick([2, 3, 4, 5, 6]), net = r.pick([8, 10, 12, 14, 15, 18, 20]), gross = net + resp;
+  return { q: `In the dark, a pondweed shoot takes up ${resp} cm³/h of oxygen for respiration. In bright light at the same temperature, it has a net release of ${net} cm³/h of oxygen. What is the total rate of oxygen production by photosynthesis?`,
+    o: R.opts(gross, [net - resp, net, net + 2 * resp, resp, net * 2], 'cm³/h'),
+    x: `Plants respire in the light too, so photosynthesis must replace the ${resp} cm³/h used in respiration plus the ${net} cm³/h net release: ${net} + ${resp} = <b>${gross} cm³/h</b>.` };
+}, true);
+G('B2.20-g1', r => {
+  if (r.int(0, 1)) {
+    const [d1, d2, k] = r.pick([[10, 20, 4], [10, 30, 9], [15, 30, 4], [20, 40, 4], [10, 40, 16], [15, 45, 9], [20, 60, 9]]);
+    const r2 = r.pick([4, 5, 6, 8, 10]), r1 = r2 * k, fac = d2 / d1;
+    return { q: `A lamp ${d1} cm from pondweed gives ${r1} bubbles/min. Assuming light intensity is limiting and obeys the inverse-square law (I ∝ 1/d²), what rate is expected when the lamp is moved to ${d2} cm?`,
+      o: R.opts(r2, [r1 / fac, r2 / 2, r1 * fac, r2 * 3], 'bubbles/min'),
+      x: `Distance multiplies by ${fac}, so light intensity falls by ${fac}² = ${k} times. Expected rate = ${r1} ÷ ${k} = <b>${r2} bubbles/min</b> (not linear ÷ ${fac}).` };
+  }
+  const [tLab, mins] = r.pick([['1.5 minutes', 1.5], ['2.5 minutes', 2.5], ['3 minutes', 3], ['90 seconds', 1.5], ['150 seconds', 2.5], ['180 seconds', 3]]);
+  const rate = r.pick([12, 16, 20, 24, 28, 32, 36, 40]), tot = Math.round(rate * mins);
+  return { q: `At a fixed light intensity, submerged pondweed releases ${tot} oxygen bubbles in ${tLab}. What is the mean rate of photosynthesis in bubbles per minute?`,
+    o: R.opts(rate, [tot * mins, tot, +(tot / (mins * 60)).toFixed(2), rate * 2], 'bubbles/min'),
+    x: `${tLab.includes('seconds') ? `Convert time to minutes: ${mins * 60} s ÷ 60 = ${mins} min. ` : ''}Mean rate = ${tot} ÷ ${mins} = <b>${rate} bubbles/min</b>.` };
+}, true);
+eqGen('B2.37-g1', r => {
+  if (r.int(0, 1)) {
+    const gMol = r.pick([0.25, 0.5, 1.5, 2, 2.5, 3, 4, 5]), o2 = gMol * 6;
+    const [gas, verb] = r.pick([['oxygen (O₂)', 'required'], ['carbon dioxide (CO₂)', 'produced'], ['water (H₂O)', 'produced']]);
+    return { q: `Aerobic respiration follows C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O. How many moles of ${gas} are ${verb} when ${R.n(gMol)} mol of glucose is completely respired?`,
+      ans: o2, wrong: [gMol, gMol * 12, gMol * 3, gMol * 2], unit: 'mol',
+      x: `From the balanced equation, the ratio of glucose to ${gas} is 1 : 6, so ${R.n(gMol)} × 6 = <b>${R.n(o2)} mol</b>.` };
+  }
+  const gMol = r.pick([0.1, 0.2, 0.25, 0.5, 1, 2]), mGluc = +(gMol * 180).toFixed(1), o2 = gMol * 6;
+  return { q: `Aerobic respiration is C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O. A tissue respires ${R.n(mGluc)} g of glucose (Mr = 180). How many moles of oxygen (O₂) are used?`,
+    ans: o2, wrong: [gMol, gMol * 12, mGluc * 6, gMol * 3], unit: 'mol',
+    x: `Moles of glucose = ${R.n(mGluc)} ÷ 180 = ${R.n(gMol)} mol. By the 1 : 6 ratio, moles of O₂ = ${R.n(gMol)} × 6 = <b>${R.n(o2)} mol</b>.` };
+}, true);
+G('B2.66-g2', r => {
+  if (r.int(0, 1)) {
+    const [rest, peak, pct, rec] = r.pick([[60, 135, 125, 90], [60, 150, 150, 96], [64, 144, 125, 92], [64, 160, 150, 100], [70, 154, 120, 98], [72, 162, 125, 104], [75, 165, 120, 105], [80, 180, 125, 110], [80, 200, 150, 116], [50, 120, 140, 75], [50, 130, 160, 80]]);
+    const inc = peak - rest;
+    return { q: `An athlete's heart rate is ${rest} bpm at rest, rises to ${peak} bpm at peak exercise, and drops to ${rec} bpm after 2 minutes of recovery. What is the percentage increase from rest to peak exercise?`,
+      o: R.opts(pct, [+((inc / peak) * 100).toFixed(1), inc, Math.round((peak / rest) * 100), +(((rec - rest) / rest) * 100).toFixed(1)], '%').map(v => v.replace(' %', '%')),
+      x: `Increase = ${peak} − ${rest} = ${inc} bpm. Percentage increase = (${inc} ÷ ${rest}) × 100 = <b>${pct}%</b> (divide by resting rate, not peak rate).` };
+  }
+  const [rest, peak, rec, pct] = r.pick([[60, 160, 96, 40], [64, 160, 112, 30], [60, 150, 90, 40], [65, 150, 105, 30], [70, 180, 108, 40], [72, 180, 126, 30], [70, 200, 110, 45], [75, 200, 130, 35], [68, 160, 104, 35], [62, 140, 84, 40], [66, 140, 98, 30]]);
+  const drop = peak - rec;
+  return { q: `After sprinting, a student's heart rate peaks at ${peak} bpm (resting rate ${rest} bpm) and falls to ${rec} bpm after 3 minutes of recovery. What is the percentage decrease from peak to recovery?`,
+    o: R.opts(pct, [drop, +((drop / rec) * 100).toFixed(1), 100 - pct, +(((peak - rest) / peak) * 100).toFixed(1)], '%').map(v => v.replace(' %', '%')),
+    x: `Drop = ${peak} − ${rec} = ${drop} bpm. Percentage decrease = (${drop} ÷ ${peak}) × 100 = <b>${pct}%</b> (always divide by the starting peak value).` };
+}, true);
+G('B5.2-g1', r => {
+  const crop = r.pick(['tomatoes', 'cucumbers', 'peppers', 'lettuce', 'strawberries']);
+  if (r.int(0, 1)) {
+    const [oldY, pct] = r.pick([[40, 25], [40, 35], [50, 24], [50, 36], [60, 25], [60, 35], [80, 15], [80, 25], [80, 35], [120, 25], [160, 15], [200, 18], [200, 27]]);
+    const newY = Math.round(oldY * (1 + pct / 100)), factor = r.pick(['increasing carbon dioxide concentration', 'raising the temperature towards the optimum', 'using paraffin heaters to raise temperature and CO₂']);
+    return { q: `A grower increases the yield of glasshouse ${crop} from ${oldY} kg to ${newY} kg by ${factor}. What is the percentage increase in crop yield?`,
+      o: R.opts(pct, [+(((newY - oldY) / newY) * 100).toFixed(1), newY - oldY, Math.round((newY / oldY) * 100), +(pct / 2).toFixed(1)], '%').map(v => v.replace(' %', '%')),
+      x: `Increase = ${newY} − ${oldY} = ${newY - oldY} kg. Percentage increase = (${newY - oldY} ÷ ${oldY}) × 100 = <b>${pct}%</b> (divide by the original yield).` };
+  }
+  const [oldY, pct] = r.pick([[40, 25], [50, 20], [50, 40], [60, 25], [80, 25], [80, 50], [100, 25], [120, 25], [150, 20], [200, 25]]);
+  const newY = Math.round(oldY * (1 + pct / 100)), mult = 1 + pct / 100;
+  return { q: `Enriching a glasshouse with carbon dioxide increases the ${crop} harvest by ${pct}% to a new yield of ${newY} kg. What was the original yield before CO₂ enrichment?`,
+    o: R.opts(oldY, [+(newY * (1 - pct / 100)).toFixed(1), newY - pct, +(newY * mult).toFixed(1), +(newY / (pct / 100)).toFixed(1)], 'kg'),
+    x: `The new yield is ${100 + pct}% of the original, so original yield = ${newY} ÷ ${R.n(mult)} = <b>${oldY} kg</b> (do not subtract ${pct}% of ${newY} kg).` };
+}, true);
+
+eqGen('C1.30-g2', r => {
+  if (r.int(0, 1)) {
+    const [th, pct] = r.pick([[15, 60], [16, 75], [20, 65], [24, 75], [25, 68], [30, 70], [40, 65], [40, 85], [50, 72], [60, 85], [80, 65], [80, 75], [120, 85]]);
+    const act = +(th * pct / 100).toFixed(1);
+    return { q: `A chemical reaction has a theoretical yield of ${th} g and achieves a percentage yield of ${pct}%. What actual mass of product is collected?`,
+      ans: act, wrong: [+(th * 100 / pct).toFixed(1), +(th - act).toFixed(1), +(th * pct).toFixed(1), +(act * 2).toFixed(1)], unit: 'g',
+      x: `Actual yield = theoretical yield × (% yield ÷ 100) = ${th} × ${R.n(pct / 100)} = <b>${R.n(act)} g</b>.` };
+  }
+  const [th, pct] = r.pick([[20, 60], [20, 75], [24, 75], [25, 80], [30, 60], [40, 65], [40, 75], [40, 80], [50, 64], [50, 72], [60, 75], [80, 60], [80, 75], [100, 64]]);
+  const act = Math.round(th * pct / 100);
+  return { q: `A student collects ${act} g of pure salt, representing a ${pct}% percentage yield. What was the theoretical yield of the reaction?`,
+    ans: th, wrong: [+(act * pct / 100).toFixed(1), +(act + (100 - pct)).toFixed(1), +(act * (2 - pct / 100)).toFixed(1), +(act * 100).toFixed(1)], unit: 'g',
+    x: `Theoretical yield = (actual yield ÷ % yield) × 100 = (${act} ÷ ${pct}) × 100 = <b>${th} g</b> (theoretical yield must exceed actual yield).` };
+}, true);
+G('C1.32-g1', r => {
+  const items = [
+    ['CH₂', 'C = 12, H = 1', 14, 4, 'C₄H₈', ['C₂H₄', 'C₃H₆', 'C₄H₁₀']],
+    ['CH₂', 'C = 12, H = 1', 14, 5, 'C₅H₁₀', ['C₄H₈', 'C₅H₁₂', 'C₂H₄']],
+    ['CH₂O', 'C = 12, H = 1, O = 16', 30, 6, 'C₆H₁₂O₆', ['C₃H₆O₃', 'C₆H₆O₆', 'C₂H₄O₂']],
+    ['CH₂O', 'C = 12, H = 1, O = 16', 30, 3, 'C₃H₆O₃', ['C₂H₄O₂', 'C₃H₃O₃', 'C₆H₁₂O₆']],
+    ['CH₃', 'C = 12, H = 1', 15, 2, 'C₂H₆', ['CH₄', 'C₂H₄', 'C₃H₉']],
+    ['C₂H₅', 'C = 12, H = 1', 29, 2, 'C₄H₁₀', ['C₂H₁₀', 'C₄H₈', 'C₃H₈']],
+    ['C₃H₇', 'C = 12, H = 1', 43, 2, 'C₆H₁₄', ['C₃H₁₄', 'C₆H₁₂', 'C₄H₁₀']],
+    ['NO₂', 'N = 14, O = 16', 46, 2, 'N₂O₄', ['N₂O₂', 'NO₄', 'N₃O₆']],
+    ['CH', 'C = 12, H = 1', 13, 6, 'C₆H₆', ['C₃H₃', 'C₆H₁₂', 'C₄H₄']]
+  ];
+  const [emp, arStr, emr, mult, right, wr] = r.pick(items), mrVal = emr * mult;
+  return { q: `A compound has empirical formula ${emp} and relative molecular mass Mr = ${mrVal}. What is its molecular formula? (${arStr})`,
+    o: [right, ...wr],
+    x: `Empirical formula mass of ${emp} = ${emr}. Multiplier = ${mrVal} ÷ ${emr} = ${mult}. Multiply every subscript in ${emp} by ${mult} → <b>${right}</b>.` };
+}, true);
+eqGen('C1.36-g2', r => {
+  const molMg = r.pick([0.05, 0.1, 0.15, 0.2, 0.25]), mCruc = r.pick([18.4, 19.6, 21.2, 22.5, 24.8]);
+  const mMg = +(molMg * 24).toFixed(2), mO = +(molMg * 16).toFixed(2), m1 = +(mCruc + mMg).toFixed(2), m2 = +(m1 + mO).toFixed(2);
+  if (r.int(0, 1)) return { q: `Magnesium is heated in a crucible to form MgO. Masses: empty crucible = ${mCruc.toFixed(2)} g; crucible + Mg = ${m1.toFixed(2)} g; crucible + MgO = ${m2.toFixed(2)} g. What mass of oxygen combined with the magnesium?`,
+    ans: mO, wrong: [+(mMg + mO).toFixed(2), mMg, +(mO * 2).toFixed(2), m2], unit: 'g',
+    x: `Mass of oxygen gained = (crucible + MgO) − (crucible + Mg) = ${m2.toFixed(2)} − ${m1.toFixed(2)} = <b>${R.n(mO)} g</b> (do not subtract the empty crucible mass).` };
+  return { q: `Magnesium is heated in a crucible to form MgO. Masses: empty crucible = ${mCruc.toFixed(2)} g; crucible + Mg = ${m1.toFixed(2)} g; crucible + MgO = ${m2.toFixed(2)} g. How many moles of oxygen atoms (O) reacted? (Ar: Mg = 24, O = 16)`,
+    ans: molMg, wrong: [+(molMg / 2).toFixed(4), +(mMg / 16).toFixed(4), +((mMg + mO) / 16).toFixed(4), +(mO * 16).toFixed(2)], unit: 'mol',
+    x: `Mass of O = ${m2.toFixed(2)} − ${m1.toFixed(2)} = ${R.n(mO)} g. Moles of O atoms = ${R.n(mO)} ÷ 16 = <b>${R.n(molMg)} mol</b> (divide by Ar = 16 for O atoms, not 32).` };
+}, true);
+G('C2.14-g1', r => {
+  if (r.int(0, 1)) {
+    const method = r.pick(['damp iron filings left to rust in a sealed gas syringe', 'heated copper turnings passed between two gas syringes until cooled']);
+    const [v1, pct] = r.pick([[60, 20], [75, 20], [80, 20], [80, 17.5], [120, 20], [125, 20], [150, 20], [160, 17.5], [200, 19.5], [200, 21], [250, 20], [100, 19], [100, 21]]);
+    const v2 = Math.round(v1 * (1 - pct / 100)), diff = v1 - v2;
+    return { q: `In a practical using ${method}, the initial air volume is ${v1} cm³ and the final cooled volume is ${v2} cm³. What percentage of the air reacted as oxygen?`,
+      o: R.opts(pct, [+(100 - pct).toFixed(1), +((diff / v2) * 100).toFixed(1), diff, +(pct / 2).toFixed(1)], '%').map(v => v.replace(' %', '%')),
+      x: `Volume of O₂ used = ${v1} − ${v2} = ${diff} cm³. Percentage O₂ = (${diff} ÷ ${v1}) × 100 = <b>${R.n(pct)}%</b> (always divide by the initial volume).` };
+  }
+  const [v1, pct] = r.pick([[50, 20], [60, 20], [75, 20], [80, 20], [100, 21], [120, 20], [150, 20], [200, 21], [250, 20]]);
+  const used = +(v1 * pct / 100).toFixed(1), v2 = +(v1 - used).toFixed(1);
+  return { q: `A student traps ${v1} cm³ of dry air in a gas syringe connected to excess heated copper. If dry air contains ${pct}% oxygen by volume, what volume of gas remains after complete reaction and cooling?`,
+    o: R.opts(v2, [used, +(v1 - pct).toFixed(1), +(v1 + used).toFixed(1), +(v2 / 2).toFixed(1), +(v1 / 2).toFixed(1)], 'cm³'),
+    x: `Oxygen reacted = ${pct}% of ${v1} = ${R.n(used)} cm³. Remaining gas = ${v1} − ${R.n(used)} = <b>${R.n(v2)} cm³</b>.` };
+}, true);
+eqGen('C3.10-g1', r => {
+  if (r.int(0, 1)) {
+    const mins = r.pick([1.5, 2, 2.5, 3, 4, 5]), sec = mins * 60, rate = r.pick([0.2, 0.4, 0.5, 0.6, 0.8, 1.2, 1.5]), vol = Math.round(rate * sec);
+    return { q: `Marble chips react with dilute hydrochloric acid, producing ${vol} cm³ of carbon dioxide in ${mins} minutes. What is the mean rate of reaction in cm³/s?`,
+      ans: rate, wrong: [+(vol / mins).toFixed(2), +(sec / vol).toFixed(2), +(vol * sec).toFixed(1), +(rate * 10).toFixed(2)], unit: 'cm³/s',
+      x: `Convert time to seconds: ${mins} × 60 = ${sec} s. Mean rate = ${vol} ÷ ${sec} = <b>${R.n(rate)} cm³/s</b>.` };
+  }
+  const mins = r.pick([1, 1.5, 2, 2.5, 3, 4]), sec = mins * 60, rate = r.pick([0.01, 0.02, 0.03, 0.04, 0.05]);
+  const dm = +(rate * sec).toFixed(2), mStart = r.pick([140, 150, 160, 180]), mEnd = +(mStart - dm).toFixed(2);
+  return { q: `A conical flask of acid and calcium carbonate on a balance drops in mass from ${mStart.toFixed(2)} g to ${mEnd.toFixed(2)} g in ${mins} ${mins === 1 ? 'minute' : 'minutes'}. What is the mean rate of reaction in g/s?`,
+    ans: rate, wrong: [+(dm / mins).toFixed(3), +(mEnd / sec).toFixed(2), +(dm * sec).toFixed(1), +(rate * 10).toFixed(3), +(rate * 2).toFixed(3)], unit: 'g/s',
+    x: `Mass lost = ${mStart.toFixed(2)} − ${mEnd.toFixed(2)} = ${R.n(dm)} g; time = ${mins} × 60 = ${sec} s. Mean rate = ${R.n(dm)} ÷ ${sec} = <b>${R.n(rate)} g/s</b>.` };
+}, true);
+G('C3.4-g2', r => {
+  const [mw, dT, mol, canEndo] = r.pick([[50, 8, 0.04, true], [50, 8, 0.02, true], [50, 10, 0.05, true], [50, 10, 0.025, true], [100, 5, 0.05, true], [100, 5, 0.1, true], [100, 10, 0.05, true], [100, 10, 0.1, true], [100, 15, 0.05, false], [100, 20, 0.04, false], [200, 10, 0.05, true], [200, 10, 0.2, true]]);
+  const ex = canEndo ? r.int(0, 1) === 1 : true, t1 = r.pick([18, 20, 21, 22]), t2 = ex ? t1 + dT : t1 - dT;
+  const Q = Math.round(mw * 4.2 * dT), qKJ = +(Q / 1000).toFixed(2), dHmag = +(Q / 1000 / mol).toFixed(1);
+  const sg = v => (v > 0 ? '+' : '−') + R.n(Math.abs(v)) + ' kJ/mol', c = ex ? -dHmag : dHmag;
+  return { q: `When ${mol} mol of a substance reacts in ${mw} g of water, the temperature ${ex ? 'rises' : 'falls'} from ${t1} °C to ${t2} °C (c = 4.2 J/g °C). What is the molar enthalpy change, ΔH?`,
+    o: [sg(c), sg(-c), sg(c * 1000), sg(ex ? -qKJ : qKJ)],
+    x: `ΔT = ${dT} °C, so Q = ${mw} × 4.2 × ${dT} = ${R.n(Q)} J = ${R.n(qKJ)} kJ. Dividing by ${mol} mol gives ${R.n(dHmag)} kJ/mol; since temperature ${ex ? 'rose (exothermic)' : 'fell (endothermic)'}, ΔH = <b>${sg(c)}</b>.` };
+}, true);
+
+eqGen('P1.8-g1', r => {
+  if (r.int(0, 1)) {
+    const t1 = r.pick([2, 3, 4, 5, 6]), dt = r.pick([2, 4, 5, 8, 10]), t2 = t1 + dt;
+    const a = r.pick([0.5, 1.5, 2, 2.5, 3, 4]), v1 = r.pick([2, 4, 5, 6, 8, 10]), v2 = v1 + a * dt;
+    return { q: `A straight section of a velocity–time graph passes through (${t1} s, ${v1} m/s) and (${t2} s, ${R.n(v2)} m/s). What is the acceleration during this section?`,
+      ans: a, wrong: [+(v2 / t2).toFixed(2), +((v2 - v1) / t2).toFixed(2), +((v2 + v1) / dt).toFixed(2), +(dt / (v2 - v1)).toFixed(2), a * 2], unit: 'm/s²',
+      x: `Acceleration = gradient = (v₂ − v₁) ÷ (t₂ − t₁) = (${R.n(v2)} − ${v1}) ÷ (${t2} − ${t1}) = ${R.n(v2 - v1)} ÷ ${dt} = <b>${R.n(a)} m/s²</b>.` };
+  }
+  const dt = r.pick([4, 6, 8, 10, 12]), v1 = r.pick([4, 6, 8, 10, 12]), dv = r.pick([4, 6, 8, 10, 12]), v2 = v1 + dv;
+  const t1 = r.pick([0, 2, 4, 5]), t2 = t1 + dt, dist = Math.round(0.5 * (v1 + v2) * dt);
+  return { q: `On a velocity–time graph, a car accelerates uniformly from ${v1} m/s at t = ${t1} s to ${v2} m/s at t = ${t2} s. What distance does it travel during this interval?`,
+    ans: dist, wrong: [v2 * dt, Math.round(0.5 * dv * dt), v1 * dt, (v1 + v2) * dt, Math.round(0.5 * v2 * dt)], unit: 'm',
+    x: `Distance = area of trapezium = ½ × (v₁ + v₂) × Δt = ½ × (${v1} + ${v2}) × ${dt} = <b>${R.n(dist)} m</b>.` };
+}, true);
+eqGen('P2.10-g1', r => {
+  if (r.int(0, 1)) {
+    const i0 = r.pick([0.4, 0.5, 0.6, 0.8, 1.2, 1.5, 2, 2.4]);
+    const [desc, mult, wr, why] = r.pick([
+      ['the supply voltage is doubled and the resistance is halved', 4, [1, 2, 0.5, 8], 'Doubling V doubles I, and halving R doubles I again (×4)'],
+      ['the supply voltage is halved and the resistance is doubled', 0.25, [1, 0.5, 2, 4], 'Halving V halves I, and doubling R halves I again (÷4)'],
+      ['the supply voltage is tripled and the resistance is halved', 6, [1.5, 3, 2, 12], 'Tripling V multiplies I by 3, and halving R doubles it (×6)'],
+      ['the supply voltage is doubled and the resistance is quadrupled', 0.5, [2, 8, 0.25, 1], 'Doubling V multiplies I by 2, while quadrupling R divides I by 4 (×0.5)'],
+      ['the supply voltage is tripled and the resistance is tripled', 1, [3, 9, 0.5, 2], 'Since I = V ÷ R, multiplying both V and R by 3 cancels out']
+    ]);
+    const ans = +(i0 * mult).toFixed(3);
+    return { q: `A circuit with a fixed resistor carries a current of ${R.n(i0)} A. If ${desc}, what is the new current?`,
+      ans, wrong: wr.map(m => +(i0 * m).toFixed(3)), unit: 'A',
+      x: `${why}. New current = ${R.n(i0)} × ${mult} = <b>${R.n(ans)} A</b>.` };
+  }
+  const i0 = r.pick([0.6, 0.9, 1.2, 1.5, 1.8, 2.4, 3, 3.6]), nAdd = r.pick([1, 2]), nTot = nAdd + 1, ans = +(i0 / nTot).toFixed(2);
+  return { q: `A resistor connected to a constant-voltage battery carries a current of ${R.n(i0)} A. ${nAdd === 1 ? 'A second identical resistor is' : 'Two more identical resistors are'} added in series with it. What is the new current?`,
+    ans, wrong: [i0, +(i0 * nTot).toFixed(2), +(i0 / (nTot * 2)).toFixed(2), +(i0 + nAdd).toFixed(2)], unit: 'A',
+    x: `Adding identical resistors in series multiplies total resistance by ${nTot} at constant V, so current divides by ${nTot}: ${R.n(i0)} ÷ ${nTot} = <b>${R.n(ans)} A</b>.` };
+}, true);
+eqGen('P3.5-g2', r => {
+  const mode = r.int(0, 2);
+  if (mode === 0) {
+    const fKhz = r.pick([0.5, 1.5, 2, 2.5, 4, 5, 8, 10]), lCm = r.pick([2, 4, 5, 8, 10, 20, 25, 50]);
+    const f = fKhz * 1000, l = lCm / 100, v = +(f * l).toFixed(2);
+    return { q: `A wave has a frequency of ${R.n(fKhz)} kHz and a wavelength of ${lCm} cm. What is its speed in m/s?`,
+      ans: v, wrong: [fKhz * lCm, f * lCm, fKhz * l, v / 100], unit: 'm/s',
+      x: `Convert units: f = ${R.n(fKhz)} kHz = ${R.n(f)} Hz and λ = ${lCm} cm = ${R.n(l)} m. v = f × λ = ${R.n(f)} × ${R.n(l)} = <b>${R.n(v)} m/s</b>.` };
+  }
+  if (mode === 1) {
+    const fMhz = r.pick([2, 3, 5, 6, 10, 15, 20, 30, 50, 60, 100, 150]), f = fMhz * 1e6, l = 3e8 / f;
+    return { q: `A radio wave of frequency ${fMhz} MHz travels at 3 × 10⁸ m/s. What is its wavelength?`,
+      ans: l, wrong: [l * 1e6, l * 1000, f / 3e8, l / 10], unit: 'm',
+      x: `Convert frequency: ${fMhz} MHz = ${R.n(f)} Hz. λ = v ÷ f = 3 × 10⁸ ÷ ${R.n(f)} = <b>${R.n(l)} m</b>.` };
+  }
+  const f = r.pick([20, 25, 40, 50, 100, 200, 250, 500]), lMm = r.pick([4, 5, 8, 10, 20, 25, 40, 50]), l = lMm / 1000, v = +(f * l).toFixed(3);
+  return { q: `Water waves in a ripple tank have a frequency of ${f} Hz and a wavelength of ${lMm} mm. What is their wave speed in m/s?`,
+    ans: v, wrong: [f * lMm, v * 10, v * 100, f / lMm], unit: 'm/s',
+    x: `Convert wavelength: ${lMm} mm = ${R.n(l)} m. v = f × λ = ${f} × ${R.n(l)} = <b>${R.n(v)} m/s</b>.` };
+}, true);
+G('P3.19-g1', r => {
+  const deg = Math.PI / 180;
+  const [i, rr, mat] = r.pick([[30, 19, 'glass'], [30, 22, 'water'], [37, 24, 'perspex'], [40, 25, 'glass'], [50, 30, 'glass'], [53, 30, 'flint glass'], [55, 33, 'glass'], [60, 35, 'glass']]);
+  const surf = 90 - i, sI = Math.sin(i * deg), sR = Math.sin(rr * deg), sSurf = Math.sin(surf * deg), ans = sI / sR;
+  const cands = [ans, sSurf / sR, sR / sI, i / rr, ans + 0.25, ans - 0.2].map(v => v.toFixed(2));
+  return { q: `In a refraction practical, a ray hits a ${mat} block at ${surf}° to the surface and refracts at ${rr}° to the normal. Calculate the refractive index to 2 decimal places. (sin ${surf}° = ${sSurf.toFixed(3)}, sin ${i}° = ${sI.toFixed(3)}, sin ${rr}° = ${sR.toFixed(3)})`,
+    o: [...new Set(cands)].slice(0, 4),
+    x: `Always measure from the normal: i = 90° − ${surf}° = ${i}°. Then n = sin i ÷ sin r = ${sI.toFixed(3)} ÷ ${sR.toFixed(3)} = <b>${ans.toFixed(2)}</b>.` };
+}, true);
+eqGen('P4.12-g1', r => {
+  if (r.int(0, 1)) {
+    const fKn = r.pick([0.5, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6]), d = r.pick([4, 5, 8, 10, 12, 15, 20]), fN = fKn * 1000, wJ = fN * d;
+    return { q: `A winch pulls a crate ${d} m along the ground with a constant horizontal force of ${R.n(fKn)} kN. How much energy is transferred by mechanical work?`,
+      ans: wJ, wrong: [fKn * d, wJ / 10, +(fN / d).toFixed(1), wJ * 10], unit: 'J',
+      x: `Work done equals energy transferred. Convert force: ${R.n(fKn)} kN = ${R.n(fN)} N. E = W = F × d = ${R.n(fN)} × ${d} = <b>${R.n(wJ)} J</b>.` };
+  }
+  const F = r.pick([20, 40, 60, 80, 120, 160, 200]), dCm = r.pick([20, 25, 40, 50, 60, 75, 80]), dM = dCm / 100, W = Math.round(F * dM);
+  return { q: `A student pushes a trolley ${dCm} cm in the direction of a steady ${F} N force. How much energy is transferred mechanically (work done)?`,
+    ans: W, wrong: [F * dCm, +(W * 10).toFixed(2), +(F / dM).toFixed(2), +(W / 10).toFixed(2)], unit: 'J',
+    x: `Work done equals energy transferred. Convert distance: ${dCm} cm = ${dM} m. W = F × d = ${F} × ${dM} = <b>${R.n(W)} J</b>.` };
+}, true);
+eqGen('P4.16-g1', r => {
+  if (r.int(0, 1)) {
+    const mins = r.pick([2, 3, 4, 5, 10]), t = mins * 60, P = r.pick([50, 100, 150, 200, 250, 400, 500, 600, 750, 1000]);
+    const eJ = P * t, eKj = eJ / 1000;
+    return { q: `An electric motor transfers ${R.n(eKj)} kJ of energy in ${mins} minutes. What is its power output in watts (W)?`,
+      ans: P, wrong: [+(eKj / mins).toFixed(2), +(eJ / mins).toFixed(1), +(eKj / t).toFixed(3), P * 10], unit: 'W',
+      x: `Convert units: E = ${R.n(eKj)} kJ = ${R.n(eJ)} J and t = ${mins} × 60 = ${t} s. Power = E ÷ t = ${R.n(eJ)} ÷ ${t} = <b>${R.n(P)} W</b>.` };
+  }
+  const pKw = r.pick([0.5, 1.2, 1.5, 2, 2.4, 2.5, 3]), mins = r.pick([2, 3, 4, 5, 10]), t = mins * 60, eKj = Math.round(pKw * t);
+  return { q: `A ${R.n(pKw)} kW electric heater operates for ${mins} minutes. How much energy does it transfer, in kilojoules (kJ)?`,
+    ans: eKj, wrong: [+(pKw * mins).toFixed(1), eKj * 1000, +(eKj / 10).toFixed(1), +(pKw * 60).toFixed(1)], unit: 'kJ',
+    x: `1 kW = 1 kJ/s and t = ${mins} × 60 = ${t} s. Energy = P × t = ${R.n(pKw)} × ${t} = <b>${R.n(eKj)} kJ</b>.` };
+}, true);
+eqGen('P7.12-g1', r => {
+  const bg = r.pick([12, 15, 20, 24, 25, 30, 40]), k = r.pick([2, 3, 4]), cEnd = r.pick([20, 25, 30, 40, 50, 60]);
+  const cStart = cEnd * (2 ** k), obsStart = cStart + bg, obsEnd = cEnd + bg;
+  const hl = r.pick([2, 3, 4, 5, 6, 8, 10, 12, 15, 20]), unit = r.pick(['minutes', 'hours', 'days']), totT = hl * k;
+  const seq = [...Array(k + 1)].map((_, i) => cStart / (2 ** i)).join(' → ');
+  return { q: `The background count rate in a lab is ${bg} counts/min. A detector reads ${obsStart} counts/min next to a radioactive source, and ${totT} ${unit} later it reads ${obsEnd} counts/min. What is the half-life of the source?`,
+    ans: hl, wrong: [+(totT / (k === 2 ? 1 : k - 1)).toFixed(1), +(totT / (k + 1)).toFixed(1), totT, hl / 2, hl * 3], unit,
+    x: `Subtract background first: ${obsStart} − ${bg} = ${cStart} and ${obsEnd} − ${bg} = ${cEnd} counts/min. ${seq} is ${k} half-lives, so half-life = ${totT} ÷ ${k} = <b>${hl} ${unit}</b>.` };
+}, true);
+
 const CALC_IDS = new Set(['P3.5-01', 'P3.5-02', 'P3.5-03', 'P3.6-01', 'P3.6-02', 'P3.6-03', 'P3.6-04', 'P3.7-01', 'P3.7-02', 'P3.7-03', 'P3.7-04',
   'P7.11-03', 'P7.13-01', 'P7.13-02', 'P7.13-03', 'P3.18-01', 'P3.19-02', 'P3.22-01', 'P3.22-02',
   'C1.12-01', 'C1.17-01', 'C1.17-03', 'C1.26-01', 'C1.26-02', 'C1.26-03', 'C1.26-04', 'C1.28-01', 'C1.28-02', 'C1.28-04',
@@ -731,5 +985,6 @@ const CALC_IDS = new Set(['P3.5-01', 'P3.5-02', 'P3.5-03', 'P3.6-01', 'P3.6-02',
   'P1.19-g1', 'P1.23-g1', 'P2.4-g2', 'P3.7-g2', 'P4.3-g1', 'P4.15-g1', 'P7.8-g1', 'P7.13-g2',
   'B2.17-07', 'C1.29-05', 'C1.30-05', 'C2.9-06', 'C3.3-04', 'C3.4-05', 'P1.4-03', 'P1.4-05', 'P1.5-05', 'P1.8-05', 'P1.9-05', 'P1.10-05', 'P1.23-04', 'P2.5-04', 'P2.14-07', 'P2.15-04', 'P2.20-06', 'P2.21-05', 'P3.3-07', 'P4.12-06', 'P4.13-04', 'P4.13-05', 'P4.14-04', 'P4.16-05', 'P5.21-04',
   'B2.16-g2', 'B2.24-g1', 'B3.25-g2', 'B4.9-g2', 'C1.17-g2', 'C1.26-g2', 'C1.28-g2', 'C4.17-g2', 'C4.24-g2', 'P1.6-g2', 'P1.17-g2', 'P2.5-g2', 'P2.15-g2', 'P5.17-g2', 'P8.6-g2',
-  'C1.17-06', 'C1.26-05', 'C1.26-06', 'C1.28-05', 'C1.28-06', 'P1.6-05', 'P1.6-06', 'P1.17-05', 'P2.5-05', 'P2.5-06', 'P2.15-05']);
+  'C1.17-06', 'C1.26-05', 'C1.26-06', 'C1.28-05', 'C1.28-06', 'P1.6-05', 'P1.6-06', 'P1.17-05', 'P2.5-05', 'P2.5-06', 'P2.15-05',
+  'B2.19-g1', 'B2.20-g1', 'B2.37-g1', 'B2.66-g2', 'B5.2-g1', 'C1.30-g2', 'C1.32-g1', 'C1.36-g2', 'C2.14-g1', 'C3.10-g1', 'C3.4-g2', 'P1.8-g1', 'P2.10-g1', 'P3.5-g2', 'P3.19-g1', 'P4.12-g1', 'P4.16-g1', 'P7.12-g1']);
 QUESTIONS.forEach(q => { if (CALC_IDS.has(q.id)) q.calc = true; });

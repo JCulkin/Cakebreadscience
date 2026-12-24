@@ -325,6 +325,84 @@
       "da": false,
       "course": "MIXED",
       "marks": 5
+    },
+    {
+      "id": "C2g-07",
+      "title": "Identifying halide ions, evaluating acid errors and confirming ammonium sulfate",
+      "spec": ["C2.47", "C2.48"],
+      "level": "stretch",
+      "stimulus": "A chemist tests four unlabelled aqueous salt solutions (<b>Tube P</b>, <b>Tube Q</b>, <b>Tube R</b> and <b>Tube S</b>) by adding dilute nitric acid (HNO₃) followed by aqueous silver nitrate (AgNO₃). The observations are shown in the diagram.",
+      "diagram": {
+        "source": "dg",
+        "maker": "iontest",
+        "hard": true,
+        "seed": 1
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Deduce",
+          "spec": ["C2.48"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Identify the halide ion present in <b>Tube Q</b>, <b>Tube R</b> and <b>Tube S</b>, and write the <b>ionic equation</b> (with state symbols) for the yellow precipitate formed in <b>Tube S</b>.",
+          "markScheme": {
+            "rule": "2 marks for all 3 ions (1 mark for any 2) + 1 mark ionic equation",
+            "points": [
+              { "code": "MP1", "text": "<b>Tube Q = chloride (Cl⁻)</b> (white AgCl precipitate) and <b>Tube R = bromide (Br⁻)</b> (cream AgBr precipitate)" },
+              { "code": "MP2", "text": "<b>Tube S = iodide (I⁻)</b> (yellow AgI precipitate)" },
+              { "code": "MP3", "text": "Ionic equation: <b>Ag⁺(aq) + I⁻(aq) → AgI(s)</b>" }
+            ],
+            "reject": ["confusing cream (Br⁻) and yellow (I⁻)", "including spectator nitrate ions in the ionic equation"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Evaluate",
+          "spec": ["C2.48"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 2,
+          "text": "Explain why <b>dilute nitric acid (HNO₃)</b> is added before silver nitrate in Tubes P–S, and predict what false observation would occur in <b>Tube P</b> if a student accidentally used <b>dilute hydrochloric acid (HCl)</b> instead.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Dilute nitric acid reacts with and removes any interfering <b>carbonate ions (CO₃²⁻)</b> (which would otherwise form a false white precipitate of silver carbonate)" },
+              { "code": "MP2", "text": "Using HCl introduces <b>chloride ions (Cl⁻)</b>, producing a <b>false white precipitate (AgCl)</b> in Tube P even though no halide is present" }
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Design",
+          "spec": ["C2.47", "C2.48"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "standard",
+          "marks": 2,
+          "text": "<b>Tube P</b> is known to contain aqueous <b>ammonium sulfate, (NH₄)₂SO₄</b>. Describe the two separate chemical tests and positive observations that confirm <b>both</b> ions present in Tube P.",
+          "markScheme": {
+            "rule": "2 marks (1 per ion: reagent + positive result)",
+            "points": [
+              { "code": "MP1", "text": "<b>Ammonium ion (NH₄⁺):</b> add aqueous <b>sodium hydroxide (NaOH)</b> and warm gently → releases ammonia gas that turns <b>damp red litmus paper blue</b>" },
+              { "code": "MP2", "text": "<b>Sulfate ion (SO₄²⁻):</b> add <b>dilute hydrochloric acid (HCl)</b> followed by <b>barium chloride solution (BaCl₂)</b> → forms a <b>white precipitate</b> (barium sulfate, BaSO₄)" }
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 7
     }
   ]
 }

@@ -9,7 +9,13 @@
       "title": "Understanding the reversible symbol ⇌ and hydrated copper(II) sulfate",
       "spec": ["C3.17", "C3.18"],
       "level": "foundation",
-      "stimulus": "When blue crystals of hydrated copper(II) sulfate are heated gently in a boiling tube, steam condenses near the mouth of the tube and a white powder remains:<br><b>CuSO₄·5H₂O(s) ⇌ CuSO₄(s) + 5H₂O(l)</b>",
+      "stimulus": "When blue crystals of hydrated copper(II) sulfate are heated gently in a boiling tube, steam condenses near the mouth of the tube and a white powder remains:<br><b>CuSO₄·5H₂O(s) ⇌ CuSO₄(s) + 5H₂O(l)</b><br>The diagram summarises this reversible change, with the reverse addition of water labelled <b>Step Y</b>.",
+      "diagram": {
+        "source": "dg",
+        "maker": "reversible",
+        "hard": false,
+        "seed": 1
+      },
       "parts": [
         {
           "label": "a",
@@ -40,7 +46,7 @@
           "ao": "AO1",
           "kind": "standard",
           "marks": 2,
-          "text": "Describe <b>two</b> observations when a few drops of cold water are added back to the cool white anhydrous copper(II) sulfate powder.",
+          "text": "Describe <b>two</b> observations during <b>Step Y</b> when a few drops of cold water are added back to the cool white anhydrous copper(II) sulfate powder.",
           "markScheme": {
             "rule": "2 marks",
             "points": [
@@ -163,7 +169,13 @@
       "title": "Damp litmus test at the mouth of a heated ammonium chloride tube",
       "spec": ["C3.18"],
       "level": "higher",
-      "stimulus": "A teacher places a strip of damp universal indicator (or damp red and blue litmus) paper at the open top of a boiling tube while heating solid ammonium chloride at the bottom. Relative molecular masses: <b>NH₃ = 17</b>, <b>HCl = 36.5</b>.",
+      "stimulus": "The diagram shows solid ammonium chloride heated at the bottom of a boiling tube. A teacher places a strip of damp universal indicator (or damp red and blue litmus) paper at the open top of the boiling tube while heating. Relative molecular masses: <b>NH₃ = 17</b>, <b>HCl = 36.5</b>.",
+      "diagram": {
+        "source": "dg",
+        "maker": "reversible",
+        "hard": true,
+        "seed": 1
+      },
       "parts": [
         {
           "label": "a",
@@ -303,6 +315,109 @@
       "da": true,
       "course": "DA",
       "marks": 5
+    },
+    {
+      "id": "C3c-07",
+      "title": "Quantitative reversible dehydration and experimental error analysis",
+      "spec": ["C1.28", "C3.17", "C3.18"],
+      "level": "stretch",
+      "stimulus": "A student investigates the reversible dehydration of blue hydrated copper(II) sulfate crystals (CuSO₄·5H₂O) by heating a weighed sample gently in a boiling tube, cooling in a dry desiccator, and reweighing after each heating cycle. Relative formula masses: <b>CuSO₄ = 160</b>, <b>H₂O = 18</b>.",
+      "table": {
+        "headers": ["Stage of experiment", "Total mass (g)"],
+        "rows": [
+          ["Empty boiling tube", "24.00"],
+          ["Boiling tube + blue CuSO₄·5H₂O before heating", "29.00"],
+          ["After 1st heating and cooling", "27.60"],
+          ["After 2nd heating and cooling", "27.20"],
+          ["After 3rd heating and cooling", "27.20"]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Show that",
+          "spec": ["C1.28", "C3.18"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "show-that",
+          "marks": 3,
+          "text": "Use the data in the table to show that heating to constant mass leaves <b>3.20 g</b> of anhydrous CuSO₄ and drives off <b>1.80 g</b> of water, confirming a <b>1 : 5</b> mole ratio of CuSO₄ : H₂O.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "3 marks (M1, M2, A1)",
+            "points": [
+              { "code": "M1", "text": "Mass of anhydrous CuSO₄ = 27.20 − 24.00 = <b>3.20 g</b>; mass of H₂O lost = 29.00 − 27.20 = <b>1.80 g</b>" },
+              { "code": "M2", "text": "Moles of CuSO₄ = <span class=\"eb-frac\"><span>3.20</span><span>160</span></span> = <b>0.020 mol</b>; moles of H₂O = <span class=\"eb-frac\"><span>1.80</span><span>18</span></span> = <b>0.100 mol</b>" },
+              { "code": "A1", "text": "Mole ratio H₂O : CuSO₄ = <span class=\"eb-frac\"><span>0.100</span><span>0.020</span></span> = <b>5</b> → ratio <b>1 : 5</b> (CuSO₄·5H₂O)" }
+            ],
+            "reject": ["using 27.60 g instead of constant mass 27.20 g"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["C3.18"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain why the student carried out a third heating even though the solid looked white after the first heating, and what the two identical readings of <b>27.20 g</b> prove.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "After the 1st heating (27.60 g), <b>0.40 g of water</b> was still trapped inside the crystals (dehydration was incomplete)" },
+              { "code": "MP2", "text": "Two consecutive identical readings at 27.20 g demonstrate <b>heating to constant mass</b>, proving all water of crystallisation has been removed" }
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Evaluate",
+          "spec": ["C3.17", "C3.18"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 3,
+          "text": "Another student makes two separate mistakes: (i) leaving the white anhydrous CuSO₄ uncovered on a damp bench for 2 hours before reweighing, and (ii) heating a fresh sample fiercely until it begins to turn black. Explain how <b>each</b> mistake affects the recorded mass and appearance.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "(i) Exposure to damp air triggers the <b>reverse hydration reaction</b> — absorbing water vapour so the solid turns <b>pale blue</b> and the recorded final mass is <b>too high</b>" },
+              { "code": "MP2", "text": "(ii) Fierce overheating causes <b>thermal decomposition</b> of CuSO₄ into <b>black copper(II) oxide (CuO)</b> (and sulfur trioxide gas)" },
+              { "code": "MP3", "text": "Loss of extra gas makes the recorded final mass <b>too low</b>, and the chemical change is no longer simple reversible dehydration" }
+            ]
+          }
+        },
+        {
+          "label": "d",
+          "command": "Explain",
+          "spec": ["C3.17", "C3.18"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "When solid ammonium chloride is heated (NH₄Cl(s) ⇌ NH₃(g) + HCl(g)), state whether the reformation of white solid NH₄Cl at the cooler top of the tube is <b>exothermic</b> or <b>endothermic</b>, and explain your answer.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "The reverse reformation of solid NH₄Cl(s) is <b>exothermic</b> (releases heat energy)" },
+              { "code": "MP2", "text": "Because the forward decomposition requires continuous heating (is <b>endothermic</b>), and in any reversible reaction the reverse direction has the opposite energy change of equal magnitude" }
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 10
     }
   ]
 }

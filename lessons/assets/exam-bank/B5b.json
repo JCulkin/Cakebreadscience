@@ -9,7 +9,13 @@
       "title": "Selective breeding in crop plants for higher wheat yield",
       "spec": ["B5.10"],
       "level": "foundation",
-      "stimulus": "Wild ancestral wheat produced small, sparse grains on tall stems that easily snapped in strong winds. Over centuries, farmers developed modern bread wheat with heavy grain heads on short, sturdy stalks.",
+      "stimulus": "Wild ancestral wheat produced small, sparse grains on tall stems that easily snapped in strong winds. Over centuries, farmers developed modern bread wheat with heavy grain heads on short, sturdy stalks. The diagram outlines the selective breeding cycle used to improve wheat grain yield.",
+      "diagram": {
+        "source": "dg",
+        "maker": "selbreed",
+        "hard": false,
+        "seed": 1
+      },
       "parts": [
         {
           "label": "a",
@@ -21,7 +27,7 @@
           "ao": "AO1",
           "kind": "chain",
           "marks": 4,
-          "text": "Describe the step-by-step process of <b>selective breeding</b> used to develop wheat plants with larger grains and shorter stems.",
+          "text": "Using the diagram to help you, describe how farmers apply the step-by-step process of <b>selective breeding</b> to develop wheat plants with <b>both</b> larger grains and shorter stems.",
           "markScheme": {
             "style": "chain",
             "rule": "4 marks",

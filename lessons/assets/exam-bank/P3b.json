@@ -302,6 +302,86 @@
       "sa": true,
       "course": "SA+DA",
       "marks": 5
+    },
+    {
+      "id": "P3b-07",
+      "title": "Wave graph analysis, multi-step wave equation and shallow-water refraction",
+      "spec": ["P3.3", "P3.5", "P3.6", "P3.7", "P3.9"],
+      "level": "stretch",
+      "stimulus": "An anchored ocean buoy bobs vertically up and down as regular water waves pass it. The displacement–time graph shows the vertical motion of the buoy over 3 seconds. The waves travel towards the coast at a speed of <b>6.0 m/s</b>.",
+      "diagram": {
+        "source": "dg",
+        "maker": "wave",
+        "hard": true,
+        "seed": 1
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Determine",
+          "spec": ["P3.3"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Use the graph to state the <b>amplitude</b> and the <b>time period (<i>T</i>)</b> of the water wave, including units.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Amplitude = <b>3.0 m</b> (maximum displacement from equilibrium 0 to crest +3 m)" },
+              { "code": "MP2", "text": "Time period <i>T</i> = <b>2.0 s</b> (time for one complete wave cycle)" }
+            ],
+            "reject": ["amplitude = 6.0 m (peak-to-trough height instead of equilibrium-to-peak)"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Calculate",
+          "spec": ["P3.5", "P3.6", "P3.7"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 3,
+          "text": "Calculate the <b>frequency (<i>f</i>)</b> of the water waves, and hence calculate their <b>wavelength (<i>λ</i>)</b> while travelling at <b>6.0 m/s</b>.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "3 marks (M1, M2, A1)",
+            "points": [
+              { "code": "M1", "text": "<i>f</i> = <span class=\"eb-frac\"><span>1</span><span><i>T</i></span></span> = <span class=\"eb-frac\"><span>1</span><span>2.0</span></span> = <b>0.50 Hz</b>" },
+              { "code": "M2", "text": "<i>v</i> = <i>f</i> × <i>λ</i> → rearrange: <i>λ</i> = <span class=\"eb-frac\"><span><i>v</i></span><span><i>f</i></span></span> = <span class=\"eb-frac\"><span>6.0</span><span>0.50</span></span>" },
+              { "code": "A1", "text": "<i>λ</i> = <b>12 m</b>" }
+            ],
+            "ecf": "Allow ECF from student's T in part (a)"
+          }
+        },
+        {
+          "label": "c",
+          "command": "Evaluate",
+          "spec": ["P3.5", "P3.9"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 2,
+          "text": "As the waves enter shallow water near the beach, their speed drops to <b>3.6 m/s</b> while their frequency remains constant at <b>0.50 Hz</b>. Calculate the new wavelength in shallow water, and explain why a student claiming <i>\"the frequency must drop when the waves slow down\"</i> is incorrect.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "<i>v</i> = <i>f</i> × <i>λ</i> → <i>λ</i> = <span class=\"eb-frac\"><span>3.6</span><span>0.50</span></span> = <b>7.2 m</b>" },
+              { "code": "MP2", "text": "Frequency is set solely by the <b>wave source</b> and does not change during refraction, so slowing down causes the <b>wavelength</b> (not the frequency) to decrease" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "MIXED",
+      "marks": 7
     }
   ]
 }
