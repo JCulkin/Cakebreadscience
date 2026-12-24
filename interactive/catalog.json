@@ -70,10 +70,10 @@
       "status": "live",
       "gate": "log",
       "leaderboard": false,
-      "mobileReady": false,
-      "touchReady": false,
-      "issues": ["Zero @media mobile CSS (broken at 390px)", "Mouse-only canvas (no touch)", "Off-brand dark purple Segoe UI"],
-      "summary": "Breeding & Punnett-square inheritance game. Candidate for mobile rescue or clean Edexcel B3b Punnett & Pedigree Lab rebuild."
+      "mobileReady": true,
+      "touchReady": true,
+      "issues": [],
+      "summary": "Rebuilt bright Cakebread Biology genetics studio (B3.22–3.27): HiDPI animated creature habitat mirroring all 20 autosomal + 2 Y-linked Mendelian traits, touch/pointer selection, interactive 2x2 Punnett predictor with Quiz mode & Breed Litter (4), SVG multi-generation Family Pedigree chart with carrier shading, Wild/Board modes, breeding challenges, and ?embed=1 projector fit."
     },
     {
       "id": "organisms",
