@@ -11,22 +11,24 @@
 <link rel="stylesheet" href="/lessons/tags.css">
 <link rel="stylesheet" href="/lessons/assets/exam-bank.css">
 <style>
+.ps .photo-bare{border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.14);border:0;display:block}
+.ps .photo-cut{border:0;box-shadow:none;mix-blend-mode:multiply;display:block}
 .ps .acid-trio{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;flex:1;min-height:0}
-.ps .acid-card{background:transparent;border:0;border-top:8px solid var(--ac,#c8001e);border-radius:0;padding:16px 14px 8px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;min-height:0}
+.ps .acid-card{background:transparent;border:0;border-top:8px solid var(--ac,#c8001e);padding:16px 14px 8px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;min-height:0}
 .ps .acid-card img{width:100%;max-height:160px;object-fit:contain}
 .ps .acid-name{font:900 35px/1.08 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;color:var(--ac,#c8001e)}
 .ps .acid-form{font:800 34px/1.15 'Barlow',Arial,sans-serif;color:#111}
 .ps .acid-salt{font:800 32px/1.2 'Barlow',Arial,sans-serif;color:#111;border-top:2.5px solid #d5cfc0;padding-top:10px;width:100%}
 .ps .sol-zones{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;flex:1;min-height:0;align-items:stretch}
-.ps .sol-zone{background:rgba(255,255,255,.55);border:0;border-top:10px solid var(--zc,#005e22);border-radius:12px;padding:18px 20px;display:flex;flex-direction:column;gap:16px}
+.ps .sol-zone{background:rgba(255,255,255,.55);border:0;border-top:10px solid var(--zc,#005e22);border-radius:12px;padding:18px 20px;display:flex;flex-direction:column;gap:14px}
 .ps .sol-zh{font:900 37px/1.05 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;color:var(--zc,#005e22)}
-.ps .sol-zb{font:600 32px/1.26 'Barlow',Arial,sans-serif;color:#111;display:flex;flex-direction:column;gap:14px}
-.ps .rx-map{display:grid;grid-template-columns:1fr 1fr;gap:16px 32px;margin-top:12px}
-.ps .rx-strip{border-left:9px solid var(--rc,#c8001e);padding:4px 0 4px 18px;font:700 32px/1.22 'Barlow',Arial,sans-serif;color:#111}
+.ps .sol-zb{font:600 32px/1.25 'Barlow',Arial,sans-serif;color:#111;display:flex;flex-direction:column;gap:12px}
+.ps .rx-map{display:grid;grid-template-columns:1fr 1fr;gap:22px 32px;margin-top:10px}
+.ps .rx-strip{border-left:9px solid var(--rc,#c8001e);padding:6px 0 6px 18px;font:700 33px/1.22 'Barlow',Arial,sans-serif;color:#111}
 .ps .swatch-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;width:100%}
 .ps .swatch{border:3px solid #111;border-radius:12px;padding:10px 8px;text-align:center;font:800 28px/1.15 'Barlow',Arial,sans-serif}
 .ps .rx-pills{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:nowrap;margin:0}
-.ps .rp{display:inline-flex;align-items:center;padding:9px 18px;border-radius:12px;font:900 32px/1.08 'Barlow',Arial,sans-serif;letter-spacing:0;border:3.5px solid #111;box-shadow:0 4px 0 rgba(17,17,17,.12);white-space:nowrap}
+.ps .rp{display:inline-flex;align-items:center;padding:9px 18px;border-radius:12px;font:900 32px/1.08 'Barlow',Arial,sans-serif;border:3.5px solid #111;box-shadow:0 4px 0 rgba(17,17,17,.12);white-space:nowrap}
 .ps .rp-op{font:900 34px/1 'Barlow',Arial,sans-serif;color:#111}
 .ps .rp-acid{background:#fee2e2;color:#b91c1c;border-color:#b91c1c}
 .ps .rp-metal{background:#e2e8f0;color:#1e293b;border-color:#334155}
@@ -42,9 +44,24 @@
 .ps .rx-btn{position:absolute;right:0;top:50%;transform:translateY(-50%);font:700 28px/1 'Barlow',Arial,sans-serif;padding:8px 14px;border-radius:10px;border:2px dashed #cbd5e1;background:transparent;color:#64748b;cursor:pointer;opacity:.68;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;transition:opacity .15s,border-color .15s,color .15s,background .15s}
 .ps .rx-btn:hover{opacity:1;border-color:#94a3b8;color:#1e293b;background:rgba(255,255,255,.7)}
 .ps .rx-btn small{font:700 28px/1 'Barlow',Arial,sans-serif;color:inherit}
+.ps .ebq-wrap{align-items:flex-start!important;gap:22px!important}
+.ps .ebq-vis{flex:0.80!important}
+.ps .ebq-text{justify-content:flex-start!important;gap:6px!important}
+.ps .ebq-text.ebq-2 .ebq-qs,.ps .ebq-text.ebq-3 .ebq-qs{gap:5px!important}
+.ps .ebq-text.ebq-2 .ebq-stim,.ps .ebq-text.ebq-2 .ebq-part,.ps .ebq-text.ebq-3 .ebq-stim,.ps .ebq-text.ebq-3 .ebq-part{font-size:32px!important;line-height:1.12!important}
+.ps .ebq-ptbl{margin-top:4px!important}
+.ps .ebq-ptbl .eb-slide-tbl td,.ps .ebq-ptbl .eb-slide-tbl th{padding:4px 10px!important;line-height:1.12!important}
+.ps .eba-side,.ps .eba-side.eba-ref-dg{flex:0 0 340px!important}
+.ps .eba-qbar{padding-bottom:4px!important}
+.ps .eba-wrap{gap:4px!important}
+.ps .eba-spine{justify-content:flex-start!important;gap:2px!important}
+.ps .eba-step{padding:0!important}
+.ps .eba-txt{font-size:32px!important;line-height:1.12!important}
+.ps .eba-conn{height:12px!important;font-size:28px!important}
+.ps .eba-trap{padding:4px 12px!important;font-size:28px!important;line-height:1.12!important}
 </style>
 </head>
-<body class="subj-chemistry" data-status="draft" data-updated="2026-12-19" data-topic="chemistry/2f" data-deck-ui="v2">
+<body class="subj-chemistry" data-status="draft" data-updated="2026-12-24" data-topic="chemistry/2f" data-deck-ui="v2">
 <div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
 <header class="lhead">
   <div class="kick">IGCSE Chemistry · 2 Inorganic chemistry · Double Award · Class Slides</div>
@@ -56,7 +73,7 @@
 <main class="launcher-wrap">
   <div class="launcher">
     <h2>Class Slides</h2>
-    <p>1600×900 interactive presentation for the board (Double Award spec 2.34–2.39, 2.42). Click <b>Start presentation</b> below, or press <b>F</b> once presenting for full screen.</p>
+    <p>1600×900 interactive presentation for the board. Click <b>Start presentation</b> below, or press <b>F</b> once presenting for full screen.</p>
     <div class="l-acts">
       <button type="button" class="l-btn main" id="launchPresent">▶ Start presentation</button>
       <button type="button" class="l-btn" id="launchOverview">▦ All slides</button>
@@ -78,82 +95,27 @@
 </div>
 
 <div id="deck-src">
-  <!-- S1: HERO TITLE SLIDE (PPTX S1) -->
+  <!-- S1: HERO TITLE SLIDE — REAL BLUE CuSO4 CRYSTALS -->
   <section class="ps tslide">
-    <svg class="tbg" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1600 900" role="img" aria-label="Glowing blue hydrated copper(II) sulfate crystals and proton transfer graphic on dark slate canvas" font-family="Barlow,Arial,sans-serif">
-      <defs>
-        <radialGradient id="c2fBg" cx="70%" cy="52%" r="72%">
-          <stop offset="0%" stop-color="#0c2d48"/>
-          <stop offset="55%" stop-color="#091a2e"/>
-          <stop offset="100%" stop-color="#040b14"/>
-        </radialGradient>
-        <radialGradient id="c2fGlow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#38bdf8" stop-opacity=".38"/>
-          <stop offset="52%" stop-color="#0284c7" stop-opacity=".14"/>
-          <stop offset="100%" stop-color="#040b14" stop-opacity="0"/>
-        </radialGradient>
-        <linearGradient id="xtal1" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#7dd3fc"/>
-          <stop offset="48%" stop-color="#0284c7"/>
-          <stop offset="100%" stop-color="#1e3a8a"/>
-        </linearGradient>
-        <linearGradient id="xtal2" x1="1" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#bae6fd"/>
-          <stop offset="50%" stop-color="#0ea5e9"/>
-          <stop offset="100%" stop-color="#1d4ed8"/>
-        </linearGradient>
-        <linearGradient id="xtal3" x1="0" y1="1" x2="1" y2="0">
-          <stop offset="0%" stop-color="#38bdf8"/>
-          <stop offset="100%" stop-color="#172554"/>
-        </linearGradient>
-      </defs>
-      <rect width="1600" height="900" fill="url(#c2fBg)"/>
-      <circle cx="1160" cy="480" r="440" fill="url(#c2fGlow)"/>
-      <!-- Subtle background chemical grid & ion badges -->
-      <g opacity=".15" fill="#bae6fd" font-weight="900" font-size="34">
-        <text x="920" y="130">H⁺ + OH⁻ → H₂O</text>
-        <text x="1290" y="170">CuSO₄·5H₂O</text>
-        <text x="860" y="810">CuO(s) + H₂SO₄(aq)</text>
-        <text x="1220" y="800">NH₃ + H⁺ → NH₄⁺</text>
-      </g>
-      <!-- Stylised triclinic hydrated copper(II) sulfate crystal cluster -->
-      <g transform="translate(1225,515)" stroke="#bae6fd" stroke-opacity=".55" stroke-width="2.5" stroke-linejoin="round">
-        <!-- Left crystal spire -->
-        <polygon points="-240,90 -180,-125 -75,-155 -95,70" fill="url(#xtal2)" opacity=".92"/>
-        <polygon points="-75,-155 -20,-95 -35,95 -95,70" fill="url(#xtal3)" opacity=".92"/>
-        <!-- Tall centre triclinic crystal -->
-        <polygon points="-95,105 -35,-245 95,-285 55,95" fill="url(#xtal1)"/>
-        <polygon points="95,-285 165,-195 125,115 55,95" fill="url(#xtal3)"/>
-        <polygon points="-35,-245 95,-285 165,-195 35,-160" fill="#e0f2fe" opacity=".5"/>
-        <!-- Right crystal -->
-        <polygon points="85,115 165,-110 275,-85 215,130" fill="url(#xtal2)" opacity=".94"/>
-        <polygon points="275,-85 315,-10 255,145 215,130" fill="url(#xtal3)" opacity=".94"/>
-        <!-- Foreground crystal facet -->
-        <polygon points="-165,135 -60,-35 90,-15 35,155" fill="url(#xtal2)" opacity=".96"/>
-        <polygon points="90,-15 155,45 105,165 35,155" fill="url(#xtal1)" opacity=".92"/>
-        <!-- Ceramic evaporating dish rim underneath -->
-        <path d="M-345,120 Q0,215 345,120 Q305,235 0,245 Q-305,235 -345,120 Z" fill="#e2e8f0" fill-opacity=".22" stroke="#94a3b8" stroke-width="3"/>
-      </g>
-    </svg>
-    <div class="tbox">
-      <div class="tkick">IGCSE Chemistry · Topic 2f · Double Award</div>
-      <h1>Acids, bases<br>&amp; <span class="em">salt<br>preparations</span></h1>
+    <img class="tbg" src="img/wm-cuso4-hero.webp" alt="Deep blue crystalline hydrated copper(II) sulfate cluster on a dark background" style="object-position:center">
+    <div class="tbox" style="top:auto;bottom:56px;transform:none">
+      <div class="tkick">IGCSE Chemistry · Double Award</div>
+      <h1>Acids, bases &amp; <span class="em">salts</span></h1>
     </div>
   </section>
 
-  <!-- S2: THREE DEFINITIONS OF ACIDS & BASES -> PROTON TRANSFER (2.35, 2.36; PPTX S6, S7, S34) -->
+  <!-- S2: PROTON TRANSFER -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <h2>Proton transfer: <span class="em nt">H⁺</span> ions</h2>
     <div class="row" style="gap:42px;align-items:center">
-      <div class="fig" style="flex:1.04">
-        <svg viewBox="0 0 680 510" style="width:100%;height:100%;max-height:580px;display:block" role="img" aria-label="Hydrogen atom losing its single electron to become a bare proton H+, then transferring from acid HA to base B" font-family="Barlow,Arial,sans-serif">
+      <div style="flex:1.04">
+        <svg viewBox="0 0 680 510" style="width:100%;height:100%;max-height:580px;display:block" role="img" aria-label="Hydrogen atom losing its electron to become a bare proton H+, transferring from acid to base" font-family="Barlow,Arial,sans-serif">
           <defs>
             <marker id="ptArr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c8001e"/></marker>
             <radialGradient id="pRed" cx="32%" cy="28%" r="70%"><stop offset="0%" stop-color="#ff8a95"/><stop offset="55%" stop-color="#dc2626"/><stop offset="100%" stop-color="#7f1d1d"/></radialGradient>
           </defs>
-          <!-- Top: Why H+ IS a proton -->
-          <text x="340" y="36" text-anchor="middle" font-size="27" font-weight="900" fill="#334155">Why do chemists call an H⁺ ion a “proton”?</text>
+          <text x="340" y="36" text-anchor="middle" font-size="27" font-weight="900" fill="#334155">Why is an H⁺ ion called a “proton”?</text>
           <g transform="translate(155,128)">
             <circle r="66" fill="none" stroke="#64748b" stroke-width="3.5" stroke-dasharray="10 7"/>
             <circle r="24" fill="url(#pRed)" stroke="#111" stroke-width="3"/><text y="9" text-anchor="middle" font-size="26" font-weight="900" fill="#fff">+</text>
@@ -167,186 +129,168 @@
             <text y="10" text-anchor="middle" font-size="28" font-weight="900" fill="#fff">H⁺</text>
             <text y="98" text-anchor="middle" font-size="24" font-weight="900" fill="#c8001e">= 1 bare PROTON!</text>
           </g>
-
           <line x1="40" y1="262" x2="640" y2="262" stroke="#d5cfc0" stroke-width="3"/>
-
-          <!-- Bottom: Acid donates H+ to Base -->
           <g transform="translate(0,285)">
             <rect x="46" y="54" width="196" height="112" rx="18" fill="#fef2f2" stroke="#c8001e" stroke-width="4"/>
             <text x="144" y="104" text-anchor="middle" font-size="34" font-weight="900" fill="#c8001e">ACID</text>
             <text x="144" y="144" text-anchor="middle" font-size="25" font-weight="800" fill="#111">Proton donor</text>
-
             <rect x="438" y="54" width="196" height="112" rx="18" fill="#eff6ff" stroke="#1d4ed8" stroke-width="4"/>
             <text x="536" y="104" text-anchor="middle" font-size="34" font-weight="900" fill="#1d4ed8">BASE</text>
             <text x="536" y="144" text-anchor="middle" font-size="25" font-weight="800" fill="#111">Proton acceptor</text>
-
-            <!-- Curved H+ transfer arc (painted LAST in DOM!) -->
             <path d="M210,54 Q340,-34 464,48" fill="none" stroke="#c8001e" stroke-width="7" stroke-linecap="round" marker-end="url(#ptArr)"/>
             <circle cx="340" cy="12" r="28" fill="url(#pRed)" stroke="#111" stroke-width="3.5"/>
             <text x="340" y="22" text-anchor="middle" font-size="26" font-weight="900" fill="#fff">H⁺</text>
-            <text x="340" y="198" text-anchor="middle" font-size="25" font-weight="800" fill="#334155">Acid–base reaction = H⁺ (proton) transfer</text>
+            <text x="340" y="198" text-anchor="middle" font-size="25" font-weight="800" fill="#334155">Acid–base reaction = proton transfer</text>
           </g>
         </svg>
       </div>
       <div class="pt-stack" style="flex:.98;gap:26px">
         <div class="pt-item" style="--pc:#c8001e">
-          <div class="pt-b"><b style="color:var(--pc,var(--acc))">Acid = proton (<span class="nt">H⁺</span>) donor</b> — gives away <b>H<sup>+</sup></b> ions (e.g. <b>HCl</b>, <b>H<sub>2</sub>SO<sub>4</sub></b>, <b>HNO<sub>3</sub></b>).</div>
+          <div class="pt-b"><b style="color:var(--pc)">Acid = proton (<span class="nt">H⁺</span>) donor</b> — gives away <b>H<sup>+</sup></b>.</div>
         </div>
         <div class="pt-item" style="--pc:#1d4ed8" data-s="1">
-          <div class="pt-b"><b style="color:var(--pc,var(--acc))">Base = proton (<span class="nt">H⁺</span>) acceptor</b> — accepts <b>H<sup>+</sup></b> ions from an acid.</div>
+          <div class="pt-b"><b style="color:var(--pc)">Base = proton (<span class="nt">H⁺</span>) acceptor</b> — accepts <b>H<sup>+</sup></b>.</div>
         </div>
         <div class="pt-item" style="--pc:#475569" data-s="2">
-          <div class="pt-b"><b style="color:var(--pc,var(--acc))">Works without water too</b> — solid bases and gases (like NH<sub>3</sub>) neutralise acids by accepting <b>H<sup>+</sup></b>.</div>
+          <div class="pt-b"><b style="color:var(--pc)">No water needed</b> — dry solids and gases (NH<sub>3</sub>) act as bases too.</div>
         </div>
       </div>
     </div>
-    <aside class="t-note">
-      <h4>Brønsted–Lowry definition at IGCSE</h4>
-      <p>Students do not need the name <i>“Brønsted–Lowry”</i>, only the exact 4-word definitions: <b>acid = proton donor</b>, <b>base = proton acceptor</b>. Walking through <code>¹₁H → H⁺ + e⁻</code> stops students confusing a chemical proton (<code>H⁺</code> ion transferred between molecules) with nuclear fission!</p>
-    </aside>
   </section>
 
-  <!-- S3: BASES VS ALKALIS VENN DIAGRAM (2.38; PPTX S8 & S9) -->
+  <!-- S3: BASES VS ALKALIS -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <h2>Bases vs <span class="em">alkalis</span></h2>
     <div class="row" style="gap:40px;align-items:center">
-      <div class="fig" style="flex:1.06">
-        <svg viewBox="0 0 700 500" style="width:100%;height:100%;max-height:575px;display:block" role="img" aria-label="Venn diagram showing Alkalis (soluble bases: NaOH, KOH, NH3, Ca(OH)2) as a subset inside Bases (all proton acceptors including insoluble CuO, MgO, ZnO, Fe2O3, Cu(OH)2)" font-family="Barlow,Arial,sans-serif">
-          <!-- Outer oval: ALL BASES -->
+      <div style="flex:1.06">
+        <svg viewBox="0 0 700 500" style="width:100%;height:100%;max-height:575px;display:block" role="img" aria-label="Venn diagram showing Alkalis as soluble bases inside all Bases" font-family="Barlow,Arial,sans-serif">
           <ellipse cx="350" cy="252" rx="332" ry="228" fill="#eff6ff" stroke="#1e3a8a" stroke-width="5"/>
-          <text x="350" y="76" text-anchor="middle" font-size="34" font-weight="900" fill="#1e3a8a">BASES — accept H⁺ (neutralise acids)</text>
+          <text x="350" y="76" text-anchor="middle" font-size="34" font-weight="900" fill="#1e3a8a">BASES — accept H⁺</text>
           <text x="150" y="156" text-anchor="middle" font-size="25" font-weight="800" fill="#334155">Insoluble bases:</text>
           <text x="148" y="204" text-anchor="middle" font-size="29" font-weight="900" fill="#111">CuO (black)</text>
           <text x="136" y="256" text-anchor="middle" font-size="29" font-weight="900" fill="#111">MgO, ZnO</text>
           <text x="146" y="308" text-anchor="middle" font-size="29" font-weight="900" fill="#b45309">Fe₂O₃ (rust)</text>
           <text x="166" y="362" text-anchor="middle" font-size="28" font-weight="900" fill="#0284c7">Cu(OH)₂ (blue)</text>
-
-          <!-- Inner oval: ALKALIS -->
           <ellipse cx="456" cy="276" rx="198" ry="146" fill="#dcfce7" stroke="#005e22" stroke-width="5"/>
           <text x="456" y="182" text-anchor="middle" font-size="33" font-weight="900" fill="#005e22">ALKALIS</text>
-          <text x="456" y="216" text-anchor="middle" font-size="23" font-weight="800" fill="#14532d">(Bases SOLUBLE in water → OH⁻)</text>
+          <text x="456" y="216" text-anchor="middle" font-size="23" font-weight="800" fill="#14532d">(Soluble in water → OH⁻)</text>
           <text x="386" y="274" text-anchor="middle" font-size="30" font-weight="900" fill="#111">NaOH</text>
           <text x="530" y="274" text-anchor="middle" font-size="30" font-weight="900" fill="#111">KOH</text>
           <text x="386" y="332" text-anchor="middle" font-size="30" font-weight="900" fill="#1d4ed8">NH₃(aq)</text>
-          <text x="524" y="332" text-anchor="middle" font-size="26" font-weight="800" fill="#111">Ca(OH)₂ (slightly)</text>
+          <text x="524" y="332" text-anchor="middle" font-size="26" font-weight="800" fill="#111">Ca(OH)₂</text>
         </svg>
       </div>
-      <div class="pt-stack" style="flex:.96;gap:26px">
+      <div class="pt-stack" style="flex:.96;gap:22px">
         <div class="pt-item" style="--pc:#1e3a8a">
-          <div class="pt-b"><b style="color:var(--pc,var(--acc))">Three families of bases</b>: <b>Metal oxides</b> (CuO, MgO), <b>metal hydroxides</b> (NaOH, Cu(OH)<sub>2</sub>), and <b>ammonia (NH<sub>3</sub>)</b>.</div>
+          <div class="pt-b"><b style="color:var(--pc)">Bases</b>: Metal oxides, metal hydroxides, and <b>NH<sub>3</sub></b>.</div>
         </div>
         <div class="pt-item" style="--pc:#005e22" data-s="1">
-          <div class="pt-b"><b style="color:var(--pc,var(--acc))">Alkali = soluble base</b>: Dissolves in water to release <b>OH<sup>−</sup>(aq)</b> — <i>all alkalis are bases, not all bases are alkalis!</i></div>
+          <div class="pt-b"><b style="color:var(--pc)">Alkalis</b>: Soluble bases — release <b>OH<sup>−</sup>(aq)</b>.</div>
         </div>
         <div class="pt-item" style="--pc:#c8001e" data-s="2">
-          <div class="pt-b"><b style="color:var(--pc,var(--acc))">Pure metals are NOT bases</b> — Mg and Zn react with acids, yet metals themselves are not bases.</div>
+          <div class="pt-b"><b style="color:var(--pc)">Pure metals are NOT bases</b> (Mg, Zn react, yet are not bases).</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- S4: AMMONIA AS A BASE (2.35, 2.36, 2.38; PPTX S33) -->
+  <!-- S4: AMMONIA AS A BASE -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <h2>Ammonia (<span class="em nt">NH₃</span>) as a base</h2>
     <div class="row" style="gap:42px;align-items:center">
       <div style="flex:.96;display:flex;flex-direction:column;gap:18px;align-items:center">
-        <img src="/lessons/assets/molecules/svg/nh3.svg" alt="3D ball-and-stick model of pyramidal ammonia molecule NH3" style="width:100%;max-height:215px;object-fit:contain">
+        <img src="/lessons/assets/molecules/svg/nh3.svg" alt="Ball-and-stick model of pyramidal ammonia molecule NH3" style="width:100%;max-height:215px;object-fit:contain">
         <svg viewBox="0 0 640 245" style="width:100%;max-height:255px;display:block" role="img" aria-label="Ammonia NH3 accepting a proton H+ to become an ammonium ion NH4+" font-family="Barlow,Arial,sans-serif">
           <text x="320" y="38" text-anchor="middle" font-size="27" font-weight="900" fill="#1d4ed8">In water → weak alkali:</text>
           <text x="320" y="92" text-anchor="middle" font-size="30" font-weight="800" fill="#111"><tspan fill="#1d4ed8" font-weight="900">NH₃(g)</tspan> + H₂O(l) ⇌ <tspan fill="#005e22" font-weight="900">NH₄⁺(aq)</tspan> + <tspan fill="#7c3aed" font-weight="900">OH⁻(aq)</tspan></text>
           <line x1="48" y1="126" x2="592" y2="126" stroke="#d5cfc0" stroke-width="3"/>
-          <text x="320" y="170" text-anchor="middle" font-size="27" font-weight="900" fill="#c8001e">With acids → ammonium salt ONLY (no H₂O!):</text>
+          <text x="320" y="170" text-anchor="middle" font-size="27" font-weight="900" fill="#c8001e">With acids → ammonium salt ONLY:</text>
           <text x="320" y="218" text-anchor="middle" font-size="31" font-weight="900" fill="#111">NH₃(aq) + HNO₃(aq) → <tspan fill="#005e22">NH₄NO₃(aq)</tspan></text>
         </svg>
       </div>
       <div class="pt-stack" style="flex:1.04;gap:26px">
         <div class="pt-item" style="--pc:#1d4ed8">
-          <div class="pt-b"><b style="color:var(--pc,var(--acc))">Accepts <span class="nt">H⁺</span> → <span class="nt">NH₄⁺</span></b>: Ammonia gas acts as a <b>base</b> by accepting a proton to form the <b>ammonium ion</b>.</div>
+          <div class="pt-b"><b style="color:var(--pc)">Accepts <span class="nt">H⁺</span> → <span class="nt">NH₄⁺</span></b>: Ammonia acts as a base.</div>
         </div>
         <div class="pt-item" style="--pc:#7c3aed" data-s="1">
-          <div class="pt-b"><b style="color:var(--pc,var(--acc))">Soluble in water → alkali</b>: Pulls H<sup>+</sup> from water, leaving <b>OH<sup>−</sup>(aq)</b> ions.</div>
+          <div class="pt-b"><b style="color:var(--pc)">Soluble in water</b>: Leaves <b>OH<sup>−</sup>(aq)</b> → weak alkali.</div>
         </div>
         <div class="pt-item" style="--pc:#005e22" data-s="2">
-          <div class="pt-b"><b style="color:var(--pc,var(--acc))">Salt only (no water!)</b>: <b>NH<sub>3</sub> + HCl → NH<sub>4</sub>Cl</b> · <b>2NH<sub>3</sub> + H<sub>2</sub>SO<sub>4</sub> → (NH<sub>4</sub>)<sub>2</sub>SO<sub>4</sub></b></div>
+          <div class="pt-b"><b style="color:var(--pc)">No water formed!</b> <b>NH<sub>3</sub> + HCl → NH<sub>4</sub>Cl</b>.</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- S5: HINGE 1 — PROTON TRANSFER IN NH3 + HCl (2.35, 2.36, 2.38) -->
+  <!-- S5: HINGE 1 — NH3 + HCl GAS -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <i class="sico qc"></i>
     <h2>Check: <span class="em nt">NH₃</span> + <span class="nt">HCl</span> gas</h2>
     <div class="row" style="gap:34px;align-items:center">
-      <div class="fig" style="flex:.62;height:100%">
-        <svg viewBox="0 0 430 480" style="width:100%;height:100%;display:block" role="img" aria-label="Hydrogen chloride gas and ammonia gas meeting to form a dense white ring of solid ammonium chloride NH4Cl" font-family="Barlow,Arial,sans-serif">
+      <div style="flex:.62;height:100%">
+        <svg viewBox="0 0 430 480" style="width:100%;height:100%;display:block" role="img" aria-label="Hydrogen chloride gas and ammonia gas meeting to form white solid NH4Cl smoke" font-family="Barlow,Arial,sans-serif">
           <text x="215" y="72" text-anchor="middle" font-size="28" font-weight="900" fill="#111">Dry gas reaction (no water)</text>
-          <!-- Glass diffusion tube -->
           <rect x="44" y="138" width="342" height="92" rx="18" fill="#f8fafc" stroke="#334155" stroke-width="4"/>
           <rect x="48" y="146" width="44" height="76" rx="10" fill="#fde68a" stroke="#b45309" stroke-width="2.5"/>
           <text x="70" y="193" text-anchor="middle" font-size="24" font-weight="900" fill="#78350f">NH₃</text>
           <rect x="338" y="146" width="44" height="76" rx="10" fill="#fecdd3" stroke="#c8001e" stroke-width="2.5"/>
           <text x="360" y="193" text-anchor="middle" font-size="24" font-weight="900" fill="#881337">HCl</text>
-          <!-- White NH4Cl smoke ring -->
           <ellipse cx="242" cy="184" rx="22" ry="40" fill="#cbd5e1" stroke="#475569" stroke-width="3" stroke-dasharray="6 4"/>
           <text x="242" y="274" text-anchor="middle" font-size="26" font-weight="900" fill="#334155">White NH₄Cl(s) smoke</text>
           <text x="215" y="352" text-anchor="middle" font-size="29" font-weight="900" fill="#111">NH₃(g) + HCl(g) → NH₄Cl(s)</text>
-          <text x="215" y="402" text-anchor="middle" font-size="24" font-weight="700" fill="#64748b">(composed of NH₄⁺ and Cl⁻ ions)</text>
         </svg>
       </div>
       <div class="col" style="flex:1.38;display:flex;flex-direction:column;gap:14px">
-        <div class="mid" style="font-size:36px">Does <b>ammonia (NH<sub>3</sub>)</b> act as a base in this dry gas reaction — and why?</div>
+        <div class="mid" style="font-size:36px">Does <b>NH<sub>3</sub></b> act as a base in this dry gas reaction — and why?</div>
         <div class="opts hinge">
-          <div class="opt"><b>A</b><span><b>No</b> — there is no water or OH<sup>−</sup> ion anywhere in the equation</span></div>
-          <div class="opt correct" data-s="1"><b>B</b><span><b>Yes</b> — NH<sub>3</sub> <b>accepts a proton (H<sup>+</sup>)</b> donated by HCl to form NH<sub>4</sub><sup>+</sup></span></div>
-          <div class="opt"><b>C</b><span><b>Yes</b> — NH<sub>3</sub> <b>donates three protons (H<sup>+</sup>)</b> to the chloride ion</span></div>
-          <div class="opt"><b>D</b><span><b>No</b> — bases must be solid metal oxides or metal hydroxides</span></div>
+          <div class="opt"><b>A</b><span><b>No</b> — there is no water or OH<sup>−</sup> ion</span></div>
+          <div class="opt correct" data-s="1"><b>B</b><span><b>Yes</b> — NH<sub>3</sub> <b>accepts a proton (H<sup>+</sup>)</b> from HCl to form NH<sub>4</sub><sup>+</sup></span></div>
+          <div class="opt"><b>C</b><span><b>Yes</b> — NH<sub>3</sub> donates protons to Cl<sup>−</sup></span></div>
+          <div class="opt"><b>D</b><span><b>No</b> — bases must be solid metal oxides</span></div>
         </div>
-        <div class="pt-item" style="--pc:#005e22;margin-top:4px" data-s="1">
-          <div class="pt-b" style="font-size:30px;font-weight:700">✓ HCl donates <b>H<sup>+</sup></b> (acid) and NH<sub>3</sub> accepts <b>H<sup>+</sup></b> (base) — even with zero water present!</div>
-        </div>
+        <div class="rule-strip" data-s="1">✓ HCl donates H⁺ (acid) and NH₃ accepts H⁺ (base) — even with zero water!</div>
       </div>
     </div>
   </section>
 
-  <!-- S6: WHAT IS A SALT? NAMING SALTS FROM THREE ACIDS (2.37; PPTX S10 & S11) -->
+  <!-- S6: WHAT IS A SALT? -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <h2>What is a <span class="em">salt</span>?</h2>
     <div class="row" style="gap:34px;align-items:stretch;flex:1;min-height:0">
       <div style="flex:.72;display:flex;flex-direction:column;gap:14px;justify-content:center">
-        <img src="img/sp-salts-dishes.webp" alt="Five watch glasses holding colourful crystalline ionic salts including white sodium chloride, blue copper(II) sulfate, amber iron(III) chloride, pale green iron(II) sulfate and deep green nickel(II) sulfate" style="width:100%;max-height:380px;object-fit:cover;border-radius:16px;border:0;box-shadow:0 6px 18px rgba(0,0,0,.14)">
+        <img class="photo-bare" src="img/sp-salts-dishes.webp" alt="Five watch glasses holding colourful crystalline ionic salts" style="width:100%;max-height:380px;object-fit:cover">
         <div class="pt-item" style="--pc:#c8001e">
-          <div class="pt-b" style="font-size:30px">A <b>salt</b> is <i>any</i> ionic compound formed when an acid’s <b>H<sup>+</sup></b> is replaced by a <b>metal ion</b> (or <b>NH<sub>4</sub><sup>+</sup></b>).</div>
+          <div class="pt-b" style="font-size:30px"><b>Salt</b> = acid’s <b>H<sup>+</sup></b> replaced by a <b>metal ion</b> (or <b>NH<sub>4</sub><sup>+</sup></b>).</div>
         </div>
       </div>
       <div class="acid-trio" style="flex:1.45">
         <div class="acid-card" style="--ac:#005e22">
-          <div class="acid-name">Hydrochloric acid</div>
+          <div class="acid-name">Hydrochloric</div>
           <img src="/lessons/assets/molecules/svg/hcl.svg" alt="HCl molecule">
           <div class="acid-form">HCl(aq)</div>
-          <div class="acid-salt" data-s="1">Forms <b style="color:#005e22">chlorides</b><br><span style="font-size:29px">(Cl<sup>−</sup>, e.g. ZnCl<sub>2</sub>)</span></div>
+          <div class="acid-salt" data-s="1"><b style="color:#005e22">Chlorides</b><br><span style="font-size:29px">ZnCl<sub>2</sub></span></div>
         </div>
         <div class="acid-card" style="--ac:#d97706">
-          <div class="acid-name">Sulfuric acid</div>
+          <div class="acid-name">Sulfuric</div>
           <img src="/lessons/assets/molecules/svg/h2so4.svg" alt="H2SO4 molecule">
           <div class="acid-form">H<sub>2</sub>SO<sub>4</sub>(aq)</div>
-          <div class="acid-salt" data-s="1">Forms <b style="color:#b45309">sulfates</b><br><span style="font-size:29px">(SO<sub>4</sub><sup>2−</sup>, e.g. CuSO<sub>4</sub>)</span></div>
+          <div class="acid-salt" data-s="1"><b style="color:#b45309">Sulfates</b><br><span style="font-size:29px">CuSO<sub>4</sub></span></div>
         </div>
         <div class="acid-card" style="--ac:#1d4ed8">
-          <div class="acid-name">Nitric acid</div>
+          <div class="acid-name">Nitric</div>
           <img src="/lessons/assets/molecules/svg/hno3.svg" alt="HNO3 molecule">
           <div class="acid-form">HNO<sub>3</sub>(aq)</div>
-          <div class="acid-salt" data-s="1">Forms <b style="color:#1d4ed8">nitrates</b><br><span style="font-size:29px">(NO<sub>3</sub><sup>−</sup>, e.g. Mg(NO<sub>3</sub>)<sub>2</sub>)</span></div>
+          <div class="acid-salt" data-s="1"><b style="color:#1d4ed8">Nitrates</b><br><span style="font-size:29px">Mg(NO<sub>3</sub>)<sub>2</sub></span></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- S7: REACTION 1 — ACIDS + METALS (2.37; PPTX S10, S12, S14) -->
+  <!-- S7: REACTION 1 — ACIDS + METALS -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <h2>Reaction 1: Acids + <span class="em">metals</span></h2>
@@ -360,102 +304,81 @@
         </div>
         <button type="button" class="rx-btn nonav" data-rx-cycle="metal" title="Cycle example">↻ Example</button>
       </div>
-      <div class="rx-formula"><span class="note">Click <b>↻ Example</b> to swap in real acid + metal equations.</span></div>
+      <div class="rx-formula"><span class="note">Click <b>↻ Example</b> to swap real equations.</span></div>
     </div>
     <div class="row" style="gap:42px;align-items:center">
-      <div style="flex:.72;display:flex;flex-direction:column;align-items:center;gap:12px">
-        <img src="img/sp-zinc-acid.webp" alt="Zinc metal granules fizzing rapidly with hydrogen gas bubbles inside dilute hydrochloric acid" style="width:100%;max-height:390px;object-fit:cover;border-radius:18px;border:0;box-shadow:0 6px 18px rgba(0,0,0,.14)">
+      <div style="flex:.72;display:flex;justify-content:center">
+        <img class="photo-bare" src="img/sp-zinc-acid.webp" alt="Zinc metal granules fizzing rapidly with hydrogen gas bubbles in dilute hydrochloric acid" style="width:100%;max-height:390px;object-fit:cover">
       </div>
       <div class="pt-stack" style="flex:1.28;gap:24px">
         <div class="pt-item" style="--pc:#005e22">
-          <div class="pt-b"><b style="color:var(--pc,var(--acc))">Observations</b>: Fizzing (squeaky-pop <b>H<sub>2</sub></b> gas), metal disappears, and mixture warms up.</div>
+          <div class="pt-b"><b style="color:var(--pc)">Observations</b>: Fizzing (<b>H<sub>2</sub></b> squeaky pop), metal dissolves, warms up.</div>
         </div>
         <div class="pt-item" style="--pc:#1d4ed8" data-s="1">
-          <div class="pt-b"><b style="color:var(--pc,var(--acc))">Only metals above hydrogen</b>: <b>Mg, Al, Zn, Fe</b> react — <b>Cu, Ag, Au</b> give <b>NO reaction</b>!</div>
+          <div class="pt-b"><b style="color:var(--pc)">Above hydrogen only</b>: <b>Mg, Zn, Fe</b> react — <b>Cu, Ag, Au</b> do NOT!</div>
         </div>
         <div class="pt-item" style="--pc:#c8001e" data-s="2">
-          <div class="pt-b"><b style="color:var(--pc,var(--acc))">Use <span class="nt">HCl</span> or <span class="nt">H₂SO₄</span></b> — exclude nitric acid (HNO<sub>3</sub>) with metals.</div>
+          <div class="pt-b"><b style="color:var(--pc)">Use <span class="nt">HCl</span> or <span class="nt">H₂SO₄</span></b> (avoid dilute HNO<sub>3</sub> with metals).</div>
         </div>
       </div>
     </div>
-    <aside class="t-note">
-      <h4>Safety &amp; specification notes (C2.37)</h4>
-      <ul>
-        <li><b>Group 1 alkali metals (K, Na, Li):</b> Although <code>2Na + H₂SO₄ → Na₂SO₄ + H₂</code> balances on paper, Group 1 metals react <b>explosively</b> with dilute acids in the lab — always use <b>Mg, Zn, or Fe</b> for safe practical examples!</li>
-        <li><b>Copper + dilute acid = NO REACTION:</b> Anchor this right now — it is the exact reason we must start from <b>copper(II) oxide (CuO)</b> or <b>copper(II) carbonate (CuCO₃)</b> instead of copper metal in Required Practical 2.42!</li>
-      </ul>
-    </aside>
   </section>
 
-  <!-- S8: WHITEBOARD DRILL — METALS + ACIDS EQUATIONS (2.37; PPTX S13) -->
+  <!-- S8: WHITEBOARD DRILL — METALS + ACIDS -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <i class="sico wb"></i>
     <h2>Metals + acids <span class="em">equations</span></h2>
     <div class="ep-pair">
       <div class="ep-ex">
-        <div class="ep-h">Worked model — Magnesium + <span class="nt">H₂SO₄</span></div>
-        <div class="ep-step"><b>1. Word equation:</b><br>magnesium + sulfuric acid → <b>magnesium sulfate + hydrogen</b></div>
-        <div class="ep-step"><b>2. Check ion charges for the salt:</b><br>Group 2 <b>Mg<sup>2+</sup></b> and sulfate <b>SO<sub>4</sub><sup>2−</sup></b> balance 1 : 1 → <b>MgSO<sub>4</sub></b></div>
-        <div class="ep-ans">Mg(s) + H<sub>2</sub>SO<sub>4</sub>(aq) → MgSO<sub>4</sub>(aq) + H<sub>2</sub>(g)</div>
+        <div class="ep-h">Worked: Mg + <span class="nt">H₂SO₄</span></div>
+        <div class="ep-ans">Mg + H<sub>2</sub>SO<sub>4</sub> → MgSO<sub>4</sub> + H<sub>2</sub></div>
+        <img class="photo-bare" src="img/sp-effervescence.webp" alt="Rapid effervescence of gas bubbles rising through acid" style="width:100%;height:220px;object-fit:cover;margin-top:8px">
       </div>
       <div class="ep-try">
-        <div class="ep-h">Your turn (whiteboards — word &amp; symbol)</div>
+        <div class="ep-h">Your turn</div>
         <div class="ep-step">
-          <b>1.</b> <span class="ep-chg">Magnesium + hydrochloric acid</span> <span style="font-size:28px;color:#555">(Mg<sup>2+</sup> and Cl<sup>−</sup>!)</span>
-          <div style="color:#005e22;font-weight:800;margin-top:4px" data-s="1">→ Mg(s) + <b>2</b>HCl(aq) → <b>MgCl<sub>2</sub></b>(aq) + H<sub>2</sub>(g)</div>
+          <b>1.</b> <span class="ep-chg">Mg + HCl</span>
+          <div style="color:#005e22;font-weight:800;margin-top:4px" data-s="1">→ Mg + <b>2</b>HCl → <b>MgCl<sub>2</sub></b> + H<sub>2</sub></div>
         </div>
         <div class="ep-step">
-          <b>2.</b> <span class="ep-chg">Iron + dilute sulfuric acid</span> <span style="font-size:28px;color:#555">(forms Fe<sup>2+</sup>)</span>
-          <div style="color:#005e22;font-weight:800;margin-top:4px" data-s="2">→ Fe(s) + H<sub>2</sub>SO<sub>4</sub>(aq) → <b>FeSO<sub>4</sub></b>(aq) + H<sub>2</sub>(g)</div>
-        </div>
-        <div class="ep-step">
-          <b>3.</b> <span class="ep-chg">Copper turnings + dilute sulfuric acid</span>
-          <div style="color:#c8001e;font-weight:800;margin-top:4px" data-s="3">→ <b>No reaction!</b> (Copper sits below hydrogen)</div>
+          <b>2.</b> <span class="ep-chg">Cu + H<sub>2</sub>SO<sub>4</sub></span>
+          <div style="color:#c8001e;font-weight:800;margin-top:4px" data-s="2">→ <b>No reaction!</b> (below H)</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- S9: NEUTRALISATION & IONIC EQUATION (2.35–2.37; PPTX S15, S16, S17) -->
+  <!-- S9: IONIC NEUTRALISATION -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <h2>Ionic <span class="em">neutralisation</span></h2>
-    <div class="fig" style="flex:1;min-height:0">
-      <svg viewBox="0 0 1440 430" style="width:100%;height:100%;display:block" role="img" aria-label="Particle beaker equation: HCl(aq) containing H+ and Cl- ions plus NaOH(aq) containing Na+ and OH- ions forms NaCl(aq) spectator ions plus covalent H2O molecules" font-family="Barlow,Arial,sans-serif">
-        <!-- Beaker 1: HCl(aq) -->
+    <div style="flex:1;min-height:0">
+      <svg viewBox="0 0 1440 430" style="width:100%;height:100%;display:block" role="img" aria-label="HCl(aq) plus NaOH(aq) forms dissolved NaCl(aq) spectator ions plus covalent H2O molecules" font-family="Barlow,Arial,sans-serif">
         <g transform="translate(40,30)">
           <text x="130" y="24" text-anchor="middle" font-size="31" font-weight="900" fill="#c8001e">Acid: HCl(aq)</text>
           <path d="M20,52 V305 Q20,330 45,330 H215 Q240,330 240,305 V52" fill="#fff1f2" stroke="#111" stroke-width="4.5"/>
           <rect x="24" y="106" width="212" height="220" rx="18" fill="#fecdd3"/>
           <circle cx="88" cy="185" r="34" fill="#dc2626" stroke="#111" stroke-width="3.2"/><text x="88" y="196" text-anchor="middle" font-size="30" font-weight="900" fill="#fff">H⁺</text>
           <circle cx="172" cy="245" r="40" fill="#16a34a" stroke="#111" stroke-width="3.2"/><text x="172" y="256" text-anchor="middle" font-size="30" font-weight="900" fill="#fff">Cl⁻</text>
-          <text x="130" y="376" text-anchor="middle" font-size="26" font-weight="800" fill="#881337">pH &lt; 7 (proton donor)</text>
+          <text x="130" y="376" text-anchor="middle" font-size="26" font-weight="800" fill="#881337">proton donor</text>
         </g>
-
         <text x="342" y="220" text-anchor="middle" font-size="64" font-weight="900" fill="#111">+</text>
-
-        <!-- Beaker 2: NaOH(aq) -->
         <g transform="translate(385,30)">
           <text x="130" y="24" text-anchor="middle" font-size="31" font-weight="900" fill="#1d4ed8">Alkali: NaOH(aq)</text>
           <path d="M20,52 V305 Q20,330 45,330 H215 Q240,330 240,305 V52" fill="#eff6ff" stroke="#111" stroke-width="4.5"/>
           <rect x="24" y="106" width="212" height="220" rx="18" fill="#bfdbfe"/>
           <circle cx="86" cy="248" r="35" fill="#7c3aed" stroke="#111" stroke-width="3.2"/><text x="86" y="258" text-anchor="middle" font-size="27" font-weight="900" fill="#fff">Na⁺</text>
           <circle cx="168" cy="180" r="42" fill="#1d4ed8" stroke="#111" stroke-width="3.2"/><text x="168" y="191" text-anchor="middle" font-size="28" font-weight="900" fill="#fff">OH⁻</text>
-          <text x="130" y="376" text-anchor="middle" font-size="26" font-weight="800" fill="#1e3a8a">pH &gt; 7 (proton acceptor)</text>
+          <text x="130" y="376" text-anchor="middle" font-size="26" font-weight="800" fill="#1e3a8a">proton acceptor</text>
         </g>
-
         <text x="720" y="218" text-anchor="middle" font-size="64" font-weight="900" fill="#111">→</text>
-
-        <!-- Beaker 3: Neutral NaCl(aq) + covalent H2O(l) -->
         <g transform="translate(790,30)">
-          <text x="305" y="24" text-anchor="middle" font-size="31" font-weight="900" fill="#005e22">Neutral solution: NaCl(aq) + covalent H₂O(l)</text>
+          <text x="305" y="24" text-anchor="middle" font-size="31" font-weight="900" fill="#005e22">Neutral: NaCl(aq) + H₂O(l)</text>
           <path d="M30,52 V305 Q30,330 55,330 H555 Q580,330 580,305 V52" fill="#f0fdf4" stroke="#111" stroke-width="4.5"/>
           <rect x="34" y="106" width="542" height="220" rx="18" fill="#dcfce7"/>
-          <!-- Dissolved salt ions Na+ and Cl- -->
           <circle cx="118" cy="215" r="35" fill="#7c3aed" stroke="#111" stroke-width="3.2"/><text x="118" y="225" text-anchor="middle" font-size="27" font-weight="900" fill="#fff">Na⁺</text>
           <circle cx="224" cy="235" r="40" fill="#16a34a" stroke="#111" stroke-width="3.2"/><text x="224" y="246" text-anchor="middle" font-size="30" font-weight="900" fill="#fff">Cl⁻</text>
-          <!-- Covalent H2O molecule (bonded O with two H atoms — NEVER ions!) -->
           <g transform="translate(432,195)">
             <rect x="-108" y="-64" width="216" height="148" rx="16" fill="#ffffff" fill-opacity=".75" stroke="#005e22" stroke-width="3" stroke-dasharray="7 5"/>
             <line x1="0" y1="-10" x2="-46" y2="30" stroke="#111" stroke-width="10" stroke-linecap="round"/>
@@ -465,16 +388,16 @@
             <circle cx="48" cy="32" r="21" fill="#fff" stroke="#111" stroke-width="3"/><text x="48" y="40" text-anchor="middle" font-size="21" font-weight="900" fill="#111">H</text>
             <text x="0" y="74" text-anchor="middle" font-size="22" font-weight="900" fill="#005e22">covalent H₂O(l)</text>
           </g>
-          <text x="305" y="376" text-anchor="middle" font-size="26" font-weight="800" fill="#14532d">pH moves to 7 · exothermic (releases heat)</text>
+          <text x="305" y="376" text-anchor="middle" font-size="26" font-weight="800" fill="#14532d">pH 7 · exothermic</text>
         </g>
       </svg>
     </div>
     <div class="pt-item" style="--pc:#005e22;margin-top:8px" data-s="1">
-      <div class="pt-b" style="font-size:33px"><b>Na<sup>+</sup></b> and <b>Cl<sup>−</sup></b> stay dissolved as spectator ions — <b>OH<sup>−</sup> accepts H<sup>+</sup></b> to form neutral water molecules: <b>H<sup>+</sup>(aq) + OH<sup>−</sup>(aq) → H<sub>2</sub>O(l)</b>.</div>
+      <div class="pt-b" style="font-size:33px">Ionic equation: <b>H<sup>+</sup>(aq) + OH<sup>−</sup>(aq) → H<sub>2</sub>O(l)</b> (<b>Na<sup>+</sup></b> and <b>Cl<sup>−</sup></b> are spectator ions).</div>
     </div>
   </section>
 
-  <!-- S10: REACTION 2 — METAL OXIDES & METAL HYDROXIDES (2.37, 2.38; PPTX S18, S19, S20, S23) -->
+  <!-- S10: REACTION 2 — METAL OXIDES & HYDROXIDES -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <h2>Metal <span class="em">oxides &amp; hydroxides</span></h2>
@@ -488,80 +411,58 @@
         </div>
         <button type="button" class="rx-btn nonav" data-rx-cycle="base" title="Cycle example">↻ Example</button>
       </div>
-      <div class="rx-formula"><span class="note">Neutralisation: salt + water only — no gas produced.</span></div>
+      <div class="rx-formula"><span class="note">Salt + water only — no gas produced.</span></div>
     </div>
     <div class="row" style="gap:38px;align-items:center">
       <div style="flex:.92;display:flex;flex-direction:column;gap:14px">
-        <img src="img/sp-hydroxide-precipitates.webp" alt="Four test tubes containing colourful insoluble transition-metal hydroxide precipitates in water: green iron(II), orange-brown iron(III), blue copper(II), and pale green nickel(II)" style="width:100%;max-height:310px;object-fit:cover;border-radius:16px;border:0;box-shadow:0 6px 18px rgba(0,0,0,.14)">
+        <img class="photo-bare" src="img/sp-hydroxide-precipitates.webp" alt="Four test tubes containing colourful insoluble transition-metal hydroxide precipitates" style="width:100%;max-height:310px;object-fit:cover">
         <div class="swatch-row">
-          <div class="swatch" style="background:#1e293b;color:#fff">CuO<br><span style="font-size:28px;font-weight:700">black (s)</span></div>
-          <div class="swatch" style="background:#9a3412;color:#fff">Fe<sub>2</sub>O<sub>3</sub><br><span style="font-size:28px;font-weight:700">red (s)</span></div>
-          <div class="swatch" style="background:#ffffff;color:#111">NaOH<br><span style="font-size:28px;font-weight:700;color:#005e22">white (aq)</span></div>
-          <div class="swatch" style="background:#dbeafe;color:#1e3a8a">Cu(OH)<sub>2</sub><br><span style="font-size:28px;font-weight:700">blue (s)</span></div>
+          <div class="swatch" style="background:#1e293b;color:#fff">CuO<br><span style="font-size:28px;font-weight:700">black</span></div>
+          <div class="swatch" style="background:#9a3412;color:#fff">Fe<sub>2</sub>O<sub>3</sub><br><span style="font-size:28px;font-weight:700">red</span></div>
+          <div class="swatch" style="background:#ffffff;color:#111">NaOH<br><span style="font-size:28px;font-weight:700;color:#005e22">(aq)</span></div>
+          <div class="swatch" style="background:#dbeafe;color:#1e3a8a">Cu(OH)<sub>2</sub><br><span style="font-size:28px;font-weight:700">blue</span></div>
         </div>
       </div>
       <div class="pt-stack" style="flex:1.08;gap:24px">
         <div class="pt-item" style="--pc:#c8001e">
-          <div class="pt-b"><b style="color:var(--pc,var(--acc))">Zero gas / zero bubbles</b> — neutralisation makes <b>salt + water only</b> (exothermic).</div>
+          <div class="pt-b"><b style="color:var(--pc)">No gas</b> — salt + water only.</div>
         </div>
         <div class="pt-item" style="--pc:#b45309" data-s="1">
-          <div class="pt-b"><b style="color:var(--pc,var(--acc))">Metal oxides</b>: Insoluble solids like black <b>CuO</b> — <b>warm</b> the acid to speed up the reaction.</div>
+          <div class="pt-b"><b style="color:var(--pc)">Oxides</b>: Warm acid with insoluble <b>CuO</b>.</div>
         </div>
         <div class="pt-item" style="--pc:#1d4ed8" data-s="2">
-          <div class="pt-b"><b style="color:var(--pc,var(--acc))">Metal hydroxides</b>: <b>NaOH / KOH</b> are soluble alkalis; transition hydroxides (<b>Cu(OH)<sub>2</sub></b>) are colourful precipitates.</div>
+          <div class="pt-b"><b style="color:var(--pc)">Hydroxides</b>: <b>NaOH</b> soluble; <b>Cu(OH)<sub>2</sub></b> blue solid.</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- S11: BALANCED EQUATIONS TABLE — OXIDES & HYDROXIDES (2.37; PPTX S24) -->
+  <!-- S11: OXIDE & HYDROXIDE EQUATIONS -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <h2>Oxide &amp; hydroxide <span class="em">equations</span></h2>
-    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:20px">
-      <table class="cmp" style="font-size:32px;margin-top:0">
-        <thead>
-          <tr>
-            <th>Dilute acid</th>
-            <th>Base</th>
-            <th>Balanced chemical equation</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th>Hydrochloric (<span class="nt">HCl</span>)</th>
-            <td>Copper(II) oxide</td>
-            <td><b>2HCl(aq) + CuO(s) → <span class="em" data-s="1">CuCl<sub>2</sub>(aq) + H<sub>2</sub>O(l)</span></b></td>
-          </tr>
-          <tr>
-            <th>Hydrochloric (<span class="nt">HCl</span>)</th>
-            <td>Sodium hydroxide</td>
-            <td><b>HCl(aq) + NaOH(aq) → <span class="em" data-s="1">NaCl(aq) + H<sub>2</sub>O(l)</span></b></td>
-          </tr>
-          <tr>
-            <th>Sulfuric (<span class="nt">H₂SO₄</span>)</th>
-            <td>Zinc oxide</td>
-            <td><b>H<sub>2</sub>SO<sub>4</sub>(aq) + ZnO(s) → <span class="em" data-s="2">ZnSO<sub>4</sub>(aq) + H<sub>2</sub>O(l)</span></b></td>
-          </tr>
-          <tr>
-            <th>Sulfuric (<span class="nt">H₂SO₄</span>)</th>
-            <td>Potassium hydroxide</td>
-            <td><b>H<sub>2</sub>SO<sub>4</sub>(aq) + 2KOH(aq) → <span class="em" data-s="2">K<sub>2</sub>SO<sub>4</sub>(aq) + 2H<sub>2</sub>O(l)</span></b></td>
-          </tr>
-          <tr>
-            <th>Nitric (<span class="nt">HNO₃</span>)</th>
-            <td>Magnesium oxide</td>
-            <td><b>2HNO<sub>3</sub>(aq) + MgO(s) → <span class="em" data-s="3">Mg(NO<sub>3</sub>)<sub>2</sub>(aq) + H<sub>2</sub>O(l)</span></b></td>
-          </tr>
-        </tbody>
-      </table>
-      <div class="pt-item" style="--pc:#1d4ed8" data-s="3">
-        <div class="pt-b" style="font-size:32px"><b>Balancing shortcut:</b> each <b>O<sup>2−</sup></b> ion needs <b>2 H<sup>+</sup></b> ions to make <b>H<sub>2</sub>O</b> (which is why <b>CuO</b> needs <b>2HCl</b> and <b>MgO</b> needs <b>2HNO<sub>3</sub></b>!).</div>
+    <div class="row" style="gap:34px;align-items:center">
+      <div style="flex:1.45;display:flex;flex-direction:column;gap:18px">
+        <table class="cmp" style="font-size:32px;margin-top:0">
+          <thead><tr><th>Oxide / hydroxide</th><th>Balanced equation</th></tr></thead>
+          <tbody>
+            <tr><th>CuO + HCl</th><td><b>2HCl + CuO → <span class="em" data-s="1">CuCl₂ + H₂O</span></b></td></tr>
+            <tr><th>KOH + H₂SO₄</th><td><b>H₂SO₄ + 2KOH → <span class="em" data-s="2">K₂SO₄ + 2H₂O</span></b></td></tr>
+            <tr><th>MgO + HNO₃</th><td><b>2HNO₃ + MgO → <span class="em" data-s="3">Mg(NO₃)₂ + H₂O</span></b></td></tr>
+          </tbody>
+        </table>
+        <div class="pt-item" style="--pc:#1d4ed8" data-s="3">
+          <div class="pt-b" style="font-size:32px">O²⁻ + 2H⁺ → H₂O</div>
+        </div>
+      </div>
+      <div style="flex:.55;display:flex;flex-direction:column;align-items:center;gap:12px">
+        <img class="photo-bare" src="img/wm-cuo-powder.webp" alt="Black copper(II) oxide powder on a watch glass" style="width:100%;max-height:310px;object-fit:cover">
+        <div style="font:800 30px/1.2 'Barlow',sans-serif;text-align:center;color:#111">Black <b>CuO(s)</b></div>
       </div>
     </div>
   </section>
 
-  <!-- S12: REACTION 3 — METAL CARBONATES + ACIDS (2.37; PPTX S21, S25, S27, S28) -->
+  <!-- S12: REACTION 3 — METAL CARBONATES + ACIDS -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <h2>Metal <span class="em">carbonates</span> + acids</h2>
@@ -576,515 +477,340 @@
         </div>
         <button type="button" class="rx-btn nonav" data-rx-cycle="carb" title="Cycle example">↻ Example</button>
       </div>
-      <div class="rx-formula"><span class="note">Effervescence — CO<sub>2</sub> turns limewater cloudy!</span></div>
+      <div class="rx-formula"><span class="note">CO<sub>2</sub> turns limewater cloudy!</span></div>
     </div>
     <div class="row" style="gap:38px;align-items:center">
       <div style="flex:.92;display:flex;flex-direction:column;gap:14px">
-        <img src="img/sp-carbonate-minerals.webp" alt="Carbonate minerals including white calcite CaCO3, magnesite MgCO3, brown siderite FeCO3, blue azurite and green malachite" style="width:100%;max-height:230px;object-fit:contain;mix-blend-mode:multiply;border:0">
+        <img class="photo-cut" src="img/sp-carbonate-minerals.webp" alt="Carbonate minerals including white calcite, blue azurite and green malachite" style="width:100%;max-height:220px;object-fit:contain">
         <div style="display:flex;gap:14px;align-items:center">
-          <img src="img/sp-limewater-co2.webp" alt="Three test tubes showing clear limewater turning cloudy milky white as carbon dioxide gas bubbles through it" style="width:52%;height:195px;object-fit:cover;border-radius:14px;border:0;box-shadow:0 6px 18px rgba(0,0,0,.14)">
-          <div style="flex:1;font:700 29px/1.25 'Barlow',Arial,sans-serif;color:#111"><b>CO<sub>2</sub> test:</b> bubbles through <b>limewater</b> → turns <b>cloudy / milky</b>!</div>
+          <img class="photo-bare" src="img/sp-limewater-co2.webp" alt="Test tubes showing clear limewater turning cloudy white with carbon dioxide" style="width:52%;height:195px;object-fit:cover">
+          <div style="flex:1;font:700 29px/1.25 'Barlow',Arial,sans-serif;color:#111"><b>CO<sub>2</sub> test:</b> limewater turns <b>cloudy</b>!</div>
         </div>
       </div>
       <div class="pt-stack" style="flex:1.08;gap:24px">
         <div class="pt-item" style="--pc:#005e22">
-          <div class="pt-b"><b style="color:var(--pc,var(--acc))">Fast at room temperature</b> — no warming needed!</div>
+          <div class="pt-b"><b style="color:var(--pc)">Fast when cold</b> — no heat needed.</div>
         </div>
         <div class="pt-item" style="--pc:#c8001e" data-s="1">
-          <div class="pt-b"><b style="color:var(--pc,var(--acc))">Vigorous fizzing (<span class="nt">CO₂</span>)</b>: e.g. green <b>CuCO<sub>3</sub>(s)</b> + HNO<sub>3</sub> → fizzing + blue <b>Cu(NO<sub>3</sub>)<sub>2</sub>(aq)</b>.</div>
+          <div class="pt-b"><b style="color:var(--pc)">Fizzing</b>: Green <b>CuCO<sub>3</sub></b> → blue salt + CO<sub>2</sub>.</div>
         </div>
         <div class="pt-item" style="--pc:#1d4ed8" data-s="2">
-          <div class="pt-b"><b style="color:var(--pc,var(--acc))">Works with all 3 acids</b>: <b>HCl</b>, <b>H<sub>2</sub>SO<sub>4</sub></b> and <b>HNO<sub>3</sub></b> cleanly.</div>
+          <div class="pt-b"><b style="color:var(--pc)">All 3 acids</b>: HCl, H<sub>2</sub>SO<sub>4</sub>, HNO<sub>3</sub>.</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- S13: CARBONATE EQUATIONS & COMPLETE 4-REACTION SUMMARY MAP (2.37; PPTX S29 & S26) -->
+  <!-- S13: FOUR ACID REACTIONS SUMMARY MAP -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
-    <h2>Carbonates &amp; <span class="em">reaction map</span></h2>
-    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px">
-      <table class="cmp" style="font-size:32px;margin-top:0">
-        <thead>
-          <tr>
-            <th>Reactants</th>
-            <th>Balanced chemical equation</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th>Green <span class="nt">CuCO₃</span> + <span class="nt">HCl</span></th>
-            <td><b>CuCO<sub>3</sub>(s) + 2HCl(aq) → <span class="em" data-s="1">CuCl<sub>2</sub>(aq) + H<sub>2</sub>O(l) + CO<sub>2</sub>(g)</span></b></td>
-          </tr>
-          <tr>
-            <th>White <span class="nt">ZnCO₃</span> + <span class="nt">H₂SO₄</span></th>
-            <td><b>ZnCO<sub>3</sub>(s) + H<sub>2</sub>SO<sub>4</sub>(aq) → <span class="em" data-s="1">ZnSO<sub>4</sub>(aq) + H<sub>2</sub>O(l) + CO<sub>2</sub>(g)</span></b></td>
-          </tr>
-          <tr>
-            <th>White <span class="nt">MgCO₃</span> + <span class="nt">HNO₃</span></th>
-            <td><b>MgCO<sub>3</sub>(s) + 2HNO<sub>3</sub>(aq) → <span class="em" data-s="2">Mg(NO<sub>3</sub>)<sub>2</sub>(aq) + H<sub>2</sub>O(l) + CO<sub>2</sub>(g)</span></b></td>
-          </tr>
-        </tbody>
-      </table>
-
-      <div class="rx-map" data-s="3">
-        <div class="rx-strip" style="--rc:#005e22"><b>Acid + Metal</b> → Salt + <b>Hydrogen (H<sub>2</sub>)</b></div>
-        <div class="rx-strip" style="--rc:#1d4ed8"><b>Acid + Metal oxide / hydroxide</b> → Salt + <b>Water</b></div>
-        <div class="rx-strip" style="--rc:#c8001e"><b>Acid + Carbonate</b> → Salt + <b>Water + CO<sub>2</sub></b></div>
-        <div class="rx-strip" style="--rc:#7c3aed"><b>Acid + Ammonia (NH<sub>3</sub>)</b> → <b>Ammonium salt</b> only</div>
+    <h2>Four acid <span class="em">reactions</span></h2>
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:26px">
+      <div class="rx-map">
+        <div class="rx-strip" style="--rc:#005e22"><b>Acid + Metal</b> → Salt + <b>H<sub>2</sub></b></div>
+        <div class="rx-strip" style="--rc:#1d4ed8" data-s="1"><b>Acid + Oxide / Hydroxide</b> → Salt + <b>H<sub>2</sub>O</b></div>
+        <div class="rx-strip" style="--rc:#c8001e" data-s="2"><b>Acid + Carbonate</b> → Salt + <b>H<sub>2</sub>O + CO<sub>2</sub></b></div>
+        <div class="rx-strip" style="--rc:#7c3aed" data-s="3"><b>Acid + Ammonia (NH<sub>3</sub>)</b> → <b>Ammonium salt</b></div>
+      </div>
+      <div style="display:flex;gap:26px;align-items:center;justify-content:center" data-s="3">
+        <img class="photo-bare" src="img/sp-zinc-acid.webp" alt="Zinc fizzing in acid" style="height:220px;width:28%;object-fit:cover">
+        <img class="photo-bare" src="img/pptx-h2so4-bottle.webp" alt="Sulfuric acid reagent bottle" style="height:220px;width:24%;object-fit:cover">
+        <img class="photo-bare" src="img/sp-limewater-co2.webp" alt="Limewater turning cloudy with carbon dioxide" style="height:220px;width:28%;object-fit:cover">
       </div>
     </div>
   </section>
 
-  <!-- S14: SOLUBLE SOLUTIONS VS INSOLUBLE PRECIPITATES (2.34; PPTX S22) -->
+  <!-- S14: SOLUTIONS VS PRECIPITATES -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <h2>Solutions vs <span class="em">precipitates</span></h2>
     <div class="row" style="gap:42px;align-items:center">
-      <div class="fig" style="flex:1.05">
-        <svg viewBox="0 0 680 490" style="width:100%;height:100%;max-height:570px;display:block" role="img" aria-label="Three test tubes comparing a clear see-through blue CuSO4(aq) solution, a cloudy white suspension of newly formed AgCl(s), and a settled white AgCl(s) precipitate underneath clear supernatant liquid" font-family="Barlow,Arial,sans-serif">
-          <!-- Tube 1: Soluble salt solution -->
-          <g transform="translate(55,48)">
-            <text x="72" y="0" text-anchor="middle" font-size="27" font-weight="900" fill="#0284c7">1. Solution (aq)</text>
-            <path d="M24,26 V310 A48,48 0 0 0 120,310 V26" fill="#fff" stroke="#111" stroke-width="4.5"/>
-            <path d="M28,105 V310 A44,44 0 0 0 116,310 V105 Z" fill="#38bdf8" fill-opacity=".48"/>
-            <text x="72" y="392" text-anchor="middle" font-size="25" font-weight="900" fill="#0284c7">SOLUBLE</text>
-            <text x="72" y="424" text-anchor="middle" font-size="22" font-weight="700" fill="#334155">See-through (clear)</text>
-          </g>
-
-          <!-- Tube 2: Cloudy suspension -->
-          <g transform="translate(268,48)">
-            <text x="72" y="0" text-anchor="middle" font-size="27" font-weight="900" fill="#b45309">2. Suspension</text>
-            <path d="M24,26 V310 A48,48 0 0 0 120,310 V26" fill="#fff" stroke="#111" stroke-width="4.5"/>
-            <path d="M28,105 V310 A44,44 0 0 0 116,310 V105 Z" fill="#cbd5e1"/>
-            <g fill="#fff" stroke="#475569" stroke-width="1.8">
-              <circle cx="52" cy="138" r="6"/><circle cx="88" cy="152" r="6"/><circle cx="64" cy="182" r="6"/>
-              <circle cx="96" cy="204" r="6"/><circle cx="48" cy="226" r="6"/><circle cx="78" cy="248" r="6"/>
-              <circle cx="58" cy="284" r="6"/><circle cx="92" cy="296" r="6"/><circle cx="72" cy="326" r="6"/>
-            </g>
-            <text x="72" y="392" text-anchor="middle" font-size="25" font-weight="900" fill="#b45309">INSOLUBLE (s)</text>
-            <text x="72" y="424" text-anchor="middle" font-size="22" font-weight="700" fill="#334155">Cloudy / opaque</text>
-          </g>
-
-          <!-- Tube 3: Settled precipitate -->
-          <g transform="translate(481,48)">
-            <text x="72" y="0" text-anchor="middle" font-size="27" font-weight="900" fill="#c8001e">3. Precipitate (s)</text>
-            <path d="M24,26 V310 A48,48 0 0 0 120,310 V26" fill="#fff" stroke="#111" stroke-width="4.5"/>
-            <path d="M28,105 V310 A44,44 0 0 0 116,310 V105 Z" fill="#e0f2fe" fill-opacity=".55"/>
-            <!-- Dense solid layer at bottom -->
-            <path d="M28,284 V310 A44,44 0 0 0 116,310 V284 Z" fill="#f1f5f9" stroke="#475569" stroke-width="3"/>
-            <text x="72" y="392" text-anchor="middle" font-size="25" font-weight="900" fill="#c8001e">SETTLED SOLID</text>
-            <text x="72" y="424" text-anchor="middle" font-size="22" font-weight="700" fill="#334155">Sinks to bottom</text>
-          </g>
-        </svg>
+      <div style="flex:1.02;display:flex;flex-direction:column;align-items:center;gap:14px">
+        <img class="photo-bare" src="img/pptx-precipitate-tubes.webp" alt="Comparison of clear solution, cloudy suspension, and settled yellow precipitate" style="width:100%;max-height:460px;object-fit:contain;background:#000">
       </div>
-      <div class="pt-stack" style="flex:.95;gap:26px">
+      <div class="pt-stack" style="flex:.98;gap:26px">
         <div class="pt-item" style="--pc:#0284c7">
-          <div class="pt-b"><b style="color:var(--pc,var(--acc))">Clear ≠ colourless!</b> A soluble salt forms a transparent (<b>clear</b>) solution <b>(aq)</b> — e.g. <b>clear blue CuSO<sub>4</sub>(aq)</b>.</div>
+          <div class="pt-b"><b style="color:var(--pc)">Clear ≠ colourless!</b> Soluble salts make transparent solutions <b>(aq)</b>, e.g. clear blue CuSO<sub>4</sub>(aq).</div>
         </div>
         <div class="pt-item" style="--pc:#c8001e" data-s="1">
-          <div class="pt-b"><b style="color:var(--pc,var(--acc))">Precipitate <span class="nt">(s)</span></b>: An insoluble solid formed from two solutions — looks <b>cloudy</b>, then settles.</div>
+          <div class="pt-b"><b style="color:var(--pc)">Precipitate <span class="nt">(s)</span></b>: Insoluble solid formed from two solutions — cloudy, then settles.</div>
         </div>
         <div class="pt-item" style="--pc:#005e22" data-s="2">
-          <div class="pt-b"><b style="color:var(--pc,var(--acc))">Why learn solubility?</b> Predicts state symbols <b>(aq)</b> vs <b>(s)</b> and picks your salt-making method!</div>
+          <div class="pt-b"><b style="color:var(--pc)">Solubility rules</b> predict <b>(aq)</b> vs <b>(s)</b>.</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- S15: SOLUBILITY RULES (2.34; PPTX S32) — THE 3-ZONE VISUAL PATTERN -->
+  <!-- S15: SOLUBILITY RULES (3-ZONE PATTERN) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <h2>Solubility: <span class="em">3-zone pattern</span></h2>
     <div class="sol-zones">
-      <!-- Zone 1: VIP Always Soluble -->
       <div class="sol-zone" style="--zc:#005e22">
-        <div class="sol-zh">1. Always soluble (“SNAP”)</div>
+        <div class="sol-zh">1. Always (“SNAP”)</div>
         <div class="sol-zb">
-          <div><b>Zero exceptions — ALWAYS (aq):</b></div>
-          <div>- All <b>Sodium (Na<sup>+</sup>)</b> salts</div>
-          <div>- All <b>Nitrate (NO<sub>3</sub><sup>−</sup>)</b> salts</div>
-          <div>- All <b>Ammonium (NH<sub>4</sub><sup>+</sup>)</b> salts</div>
-          <div>- All <b>Potassium (K<sup>+</sup>)</b> salts</div>
+          <div><b>S</b>odium · <b>N</b>itrate</div>
+          <div><b>A</b>mmonium · <b>P</b>otassium</div>
         </div>
       </div>
-
-      <!-- Zone 2: Mostly Soluble (Cl- & SO4 2-) -->
       <div class="sol-zone" style="--zc:#1d4ed8" data-s="1">
         <div class="sol-zh">2. Mostly soluble</div>
         <div class="sol-zb">
-          <div><b>Chlorides (Cl<sup>−</sup>)</b> are soluble<br><b style="color:#c8001e">EXCEPT:</b> <b>AgCl</b> &amp; <b>PbCl<sub>2</sub></b><br><span style="font-size:29px;color:#475569">(silver &amp; lead(II))</span></div>
-          <div style="border-top:2.5px solid #e5e0d2;padding-top:12px"><b>Sulfates (SO<sub>4</sub><sup>2−</sup>)</b> are soluble<br><b style="color:#c8001e">EXCEPT:</b> <b>BaSO<sub>4</sub></b>, <b>CaSO<sub>4</sub></b>, <b>PbSO<sub>4</sub></b><br><span style="font-size:29px;color:#475569">(barium, calcium &amp; lead(II))</span></div>
+          <div><b>Cl<sup>−</sup></b> <b style="color:#c8001e">EXCEPT</b> Ag, Pb</div>
+          <div style="border-top:2.5px solid #e5e0d2;padding-top:12px"><b>SO<sub>4</sub><sup>2−</sup></b> <b style="color:#c8001e">EXCEPT</b> Ba, Ca, Pb</div>
         </div>
       </div>
-
-      <!-- Zone 3: Mostly Insoluble (CO3 2- & OH-) -->
       <div class="sol-zone" style="--zc:#c8001e" data-s="2">
         <div class="sol-zh">3. Mostly insoluble</div>
         <div class="sol-zb">
-          <div><b>Carbonates (CO<sub>3</sub><sup>2−</sup>)</b> are insoluble<br><b style="color:#005e22">EXCEPT:</b> <b>Na<sup>+</sup>, K<sup>+</sup>, NH<sub>4</sub><sup>+</sup></b></div>
-          <div style="border-top:2.5px solid #e5e0d2;padding-top:12px"><b>Hydroxides (OH<sup>−</sup>)</b> are insoluble<br><b style="color:#005e22">EXCEPT:</b> <b>Na<sup>+</sup>, K<sup>+</sup></b> &amp; <b>Ca<sup>2+</sup></b><br><span style="font-size:29px;color:#475569">(Ca(OH)<sub>2</sub> is <i>slightly</i> soluble = limewater!)</span></div>
+          <div><b>CO<sub>3</sub><sup>2−</sup></b> <b style="color:#005e22">EXCEPT</b> Na, K, NH<sub>4</sub></div>
+          <div style="border-top:2.5px solid #e5e0d2;padding-top:12px"><b>OH<sup>−</sup></b> <b style="color:#005e22">EXCEPT</b> Na, K, Ca*</div>
         </div>
       </div>
     </div>
+    <aside class="t-note">*Calcium hydroxide, Ca(OH)₂, is slightly soluble in water (limewater).</aside>
   </section>
 
-  <!-- S16: WHITEBOARD DRILL — APPLYING SOLUBILITY RULES (2.34) -->
+  <!-- S16: WHITEBOARD DRILL — SOLUBILITY -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <i class="sico wb"></i>
     <h2>Drill: <span class="em">soluble or not?</span></h2>
     <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:20px">
       <table class="cmp" style="font-size:34px;margin-top:0">
-        <thead>
-          <tr>
-            <th>Ionic compound</th>
-            <th>Rule check (Zone 1 → 2 → 3)</th>
-            <th>State in water</th>
-          </tr>
-        </thead>
+        <thead><tr><th>Compound</th><th>Rule</th><th>State</th></tr></thead>
         <tbody>
-          <tr>
-            <th>Lead(II) nitrate, <span class="nt">Pb(NO₃)₂</span></th>
-            <td>Zone 1 VIP: <b>all nitrates</b> are soluble (even lead!)</td>
-            <td><b style="color:#005e22" data-s="1">Soluble (aq)</b></td>
-          </tr>
-          <tr>
-            <th>Silver chloride, <span class="nt">AgCl</span></th>
-            <td>Zone 2 exception: chloride of <b>silver</b></td>
-            <td><b style="color:#c8001e" data-s="1">Insoluble (s)</b></td>
-          </tr>
-          <tr>
-            <th>Ammonium carbonate, <span class="nt">(NH₄)₂CO₃</span></th>
-            <td>Zone 1 VIP: all <b>ammonium</b> compounds are soluble</td>
-            <td><b style="color:#005e22" data-s="2">Soluble (aq)</b></td>
-          </tr>
-          <tr>
-            <th>Barium sulfate, <span class="nt">BaSO₄</span></th>
-            <td>Zone 2 exception: sulfate of <b>barium</b></td>
-            <td><b style="color:#c8001e" data-s="2">Insoluble (s)</b></td>
-          </tr>
-          <tr>
-            <th>Copper(II) oxide / hydroxide</th>
-            <td>Zone 3: not Na<sup>+</sup>, K<sup>+</sup> or Ca<sup>2+</sup></td>
-            <td><b style="color:#c8001e" data-s="3">Insoluble (s)</b></td>
-          </tr>
+          <tr><th>Pb(NO<sub>3</sub>)<sub>2</sub></th><td>All nitrates</td><td><b style="color:#005e22" data-s="1">Soluble (aq)</b></td></tr>
+          <tr><th>AgCl</th><td>Cl<sup>−</sup> exception</td><td><b style="color:#c8001e" data-s="1">Insoluble (s)</b></td></tr>
+          <tr><th>(NH<sub>4</sub>)<sub>2</sub>CO<sub>3</sub></th><td>All NH<sub>4</sub><sup>+</sup></td><td><b style="color:#005e22" data-s="2">Soluble (aq)</b></td></tr>
+          <tr><th>BaSO<sub>4</sub></th><td>SO<sub>4</sub><sup>2−</sup> exception</td><td><b style="color:#c8001e" data-s="2">Insoluble (s)</b></td></tr>
         </tbody>
       </table>
       <div class="pt-item" style="--pc:#005e22" data-s="3">
-        <div class="pt-b" style="font-size:32px"><b>Always check “SNAP” (Na<sup>+</sup>, NO<sub>3</sub><sup>−</sup>, NH<sub>4</sub><sup>+</sup>, K<sup>+</sup>) FIRST</b> — if any one of those four ions is present, it is guaranteed <b>soluble (aq)</b>!</div>
+        <div class="pt-b" style="font-size:32px"><b>Check “SNAP” first</b> — always <b>soluble (aq)</b>!</div>
       </div>
     </div>
   </section>
 
-  <!-- S17: STRATEGY — SOLUBLE SALT FROM AN INSOLUBLE REACTANT (2.39; PPTX S30) -->
+  <!-- S17: EXCESS INSOLUBLE SOLID STRATEGY -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <h2>Excess <span class="em">insoluble solid</span></h2>
     <div class="row" style="gap:40px;align-items:center">
-      <div class="fig" style="flex:.96">
-        <svg viewBox="0 0 640 480" style="width:100%;height:100%;max-height:560px;display:block" role="img" aria-label="Purification logic: dilute acid plus excess insoluble base gives pure aqueous salt plus leftover solid base, which is removed cleanly by filtration" font-family="Barlow,Arial,sans-serif">
+      <div style="flex:.96">
+        <svg viewBox="0 0 640 480" style="width:100%;height:100%;max-height:560px;display:block" role="img" aria-label="Add excess insoluble solid to acid so all acid reacts, then filter to get pure salt solution" font-family="Barlow,Arial,sans-serif">
           <defs><marker id="spArr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs>
-          <!-- Box 1: Problem -->
           <rect x="24" y="22" width="592" height="118" rx="16" fill="#fef2f2" stroke="#c8001e" stroke-width="4"/>
           <text x="320" y="64" text-anchor="middle" font-size="28" font-weight="900" fill="#c8001e">THE PURITY PROBLEM</text>
-          <text x="320" y="108" text-anchor="middle" font-size="25" font-weight="700" fill="#111">Leftover acid stays dissolved in water and contaminates your crystals!</text>
-
+          <text x="320" y="108" text-anchor="middle" font-size="25" font-weight="700" fill="#111">Leftover acid contaminates crystals!</text>
           <line x1="320" y1="146" x2="320" y2="192" stroke="#111" stroke-width="6" marker-end="url(#spArr)"/>
-
-          <!-- Box 2: Excess insoluble solid -->
           <rect x="24" y="202" width="592" height="120" rx="16" fill="#eff6ff" stroke="#1d4ed8" stroke-width="4"/>
-          <text x="320" y="244" text-anchor="middle" font-size="28" font-weight="900" fill="#1d4ed8">THE CLEVER FIX: ADD EXCESS INSOLUBLE SOLID</text>
-          <text x="320" y="288" text-anchor="middle" font-size="25" font-weight="800" fill="#111">Insoluble oxide / carbonate / metal uses up 100% of the acid</text>
-
+          <text x="320" y="244" text-anchor="middle" font-size="28" font-weight="900" fill="#1d4ed8">ADD EXCESS INSOLUBLE SOLID</text>
+          <text x="320" y="288" text-anchor="middle" font-size="25" font-weight="800" fill="#111">Uses up 100% of the acid</text>
           <line x1="320" y1="328" x2="320" y2="374" stroke="#111" stroke-width="6" marker-end="url(#spArr)"/>
-
-          <!-- Box 3: Filter -->
           <rect x="24" y="384" width="592" height="82" rx="16" fill="#dcfce7" stroke="#005e22" stroke-width="4"/>
-          <text x="320" y="436" text-anchor="middle" font-size="28" font-weight="900" fill="#005e22">FILTER → solid stays on paper; filtrate is PURE salt + water!</text>
+          <text x="320" y="436" text-anchor="middle" font-size="28" font-weight="900" fill="#005e22">FILTER → pure salt solution!</text>
         </svg>
       </div>
-      <div class="pt-stack" style="flex:1.04;gap:26px">
+      <div class="pt-stack" style="flex:1.04;gap:24px">
         <div class="pt-item" style="--pc:#1d4ed8">
-          <div class="pt-b"><b style="color:var(--pc,var(--acc))">Pick an insoluble solid + acid</b>: e.g. <b>MgO</b>, <b>MgCO<sub>3</sub></b>, or <b>Mg</b> + dilute H<sub>2</sub>SO<sub>4</sub> → MgSO<sub>4</sub>(aq).</div>
+          <div class="pt-b"><b style="color:var(--pc)">Copper won’t react</b> with dilute H<sub>2</sub>SO<sub>4</sub> — use black <b>CuO</b> instead!</div>
         </div>
-        <div class="pt-item" style="--pc:#c8001e" data-s="1">
-          <div class="pt-b"><b style="color:var(--pc,var(--acc))">Making <span class="nt">CuSO₄</span>?</b> Copper won't react with dilute H<sub>2</sub>SO<sub>4</sub> — use insoluble black <b>CuO</b> (or green <b>CuCO<sub>3</sub></b>)!</div>
+        <div class="pt-item" style="--pc:#005e22" data-s="1">
+          <div class="pt-b"><b>CuO(s) + H<sub>2</sub>SO<sub>4</sub>(aq) → CuSO<sub>4</sub>(aq) + H<sub>2</sub>O(l)</b></div>
         </div>
-        <div class="pt-item" style="--pc:#005e22" data-s="2">
-          <div class="pt-b"><b>CuO(s) + H<sub>2</sub>SO<sub>4</sub>(aq) → CuSO<sub>4</sub>(aq) + H<sub>2</sub>O(l)</b><br><span style="color:#334155">Black solid + colourless acid → clear blue solution</span></div>
-        </div>
+        <img class="photo-bare" src="img/wm-cuo-powder.webp" alt="Black copper(II) oxide powder on watch glass" style="width:240px;height:185px;object-fit:cover">
       </div>
     </div>
   </section>
 
-  <!-- S18: REQUIRED PRACTICAL 2.42 — 5-STAGE APPARATUS DIAGRAM (2.39, 2.42; PPTX S30 & S31) -->
+  <!-- S18: PRACTICAL — 5-STAGE APPARATUS -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <h2>Making <span class="em nt">CuSO₄·5H₂O</span> crystals</h2>
-    <div class="fig" style="flex:1;min-height:0">
-      <svg viewBox="0 0 1440 520" style="width:100%;height:100%;display:block" role="img" aria-label="Five stepped laboratory diagrams for Required Practical 2.42: 1 Warm acid and add excess black CuO, 2 Filter off excess CuO residue, 3 Heat blue filtrate gently on a water bath to crystallisation point, 4 Cool slowly to crystallise, 5 Filter crystals and pat dry between filter papers" font-family="Barlow,Arial,sans-serif">
-        <!-- Card 1: Warm & excess CuO -->
+    <div style="flex:1;min-height:0">
+      <svg viewBox="0 0 1440 520" style="width:100%;height:100%;display:block" role="img" aria-label="Five stepped stages to make pure dry copper(II) sulfate crystals" font-family="Barlow,Arial,sans-serif">
         <g transform="translate(20,16)">
           <rect width="264" height="488" rx="18" fill="#fff" stroke="#111" stroke-width="4"/>
           <rect width="264" height="58" rx="16" fill="#1e3a8a"/>
-          <text x="132" y="40" text-anchor="middle" font-size="27" font-weight="900" fill="#fff">1. REACT (EXCESS)</text>
-          <!-- Stirring rod + spatula + beaker on warm bath -->
+          <text x="132" y="40" text-anchor="middle" font-size="27" font-weight="900" fill="#fff">1. EXCESS CuO</text>
           <line x1="95" y1="88" x2="155" y2="256" stroke="#475569" stroke-width="6" stroke-linecap="round"/>
           <path d="M68,136 V268 Q68,284 84,284 H180 Q196,284 196,268 V136" fill="none" stroke="#111" stroke-width="4"/>
           <path d="M72,174 V266 Q72,280 84,280 H180 Q192,280 192,266 V174 Z" fill="#60a5fa" fill-opacity=".65"/>
-          <!-- Excess black CuO grains at bottom -->
-          <g fill="#111">
-            <circle cx="96" cy="272" r="6"/><circle cx="114" cy="274" r="6.5"/><circle cx="134" cy="271" r="6"/>
-            <circle cx="152" cy="274" r="6"/><circle cx="170" cy="271" r="5.5"/><circle cx="124" cy="264" r="5"/>
-          </g>
-          <!-- Gentle heat arrows -->
-          <text x="132" y="320" text-anchor="middle" font-size="23" font-weight="900" fill="#c8001e">↑ ↑ warm (water bath)</text>
-          <text x="132" y="374" text-anchor="middle" font-size="24" font-weight="800" fill="#111">Warm dilute H₂SO₄;</text>
-          <text x="132" y="406" text-anchor="middle" font-size="24" font-weight="800" fill="#111">stir in <tspan fill="#c8001e" font-weight="900">excess CuO</tspan></text>
-          <text x="132" y="438" text-anchor="middle" font-size="22" font-weight="700" fill="#334155">until black solid</text>
-          <text x="132" y="466" text-anchor="middle" font-size="22" font-weight="700" fill="#334155">stays at bottom</text>
+          <g fill="#111"><circle cx="96" cy="272" r="6"/><circle cx="114" cy="274" r="6.5"/><circle cx="134" cy="271" r="6"/><circle cx="152" cy="274" r="6"/><circle cx="170" cy="271" r="5.5"/></g>
+          <text x="132" y="320" text-anchor="middle" font-size="23" font-weight="900" fill="#c8001e">↑ warm acid</text>
+          <text x="132" y="382" text-anchor="middle" font-size="24" font-weight="800" fill="#111">Stir in excess CuO</text>
+          <text x="132" y="416" text-anchor="middle" font-size="24" font-weight="800" fill="#111">until black solid</text>
+          <text x="132" y="450" text-anchor="middle" font-size="24" font-weight="800" fill="#111">stays at bottom</text>
         </g>
-
-        <!-- Card 2: Filter excess CuO -->
         <g transform="translate(304,16)" data-s="1">
           <rect width="264" height="488" rx="18" fill="#fff" stroke="#111" stroke-width="4"/>
           <rect width="264" height="58" rx="16" fill="#0284c7"/>
-          <text x="132" y="40" text-anchor="middle" font-size="27" font-weight="900" fill="#fff">2. FILTER EXCESS</text>
-          <!-- Filter funnel + paper + black residue + conical flask -->
+          <text x="132" y="40" text-anchor="middle" font-size="27" font-weight="900" fill="#fff">2. FILTER</text>
           <polygon points="74,104 190,104 140,178 140,222 124,222 124,178" fill="#f8fafc" stroke="#111" stroke-width="3.8"/>
-          <polyline points="84,108 132,172 180,108" fill="none" stroke="#64748b" stroke-width="3" stroke-dasharray="6 4"/>
-          <!-- Black CuO residue -->
           <path d="M112,146 Q132,168 152,146 Z" fill="#111"/>
-          <text x="206" y="142" font-size="20" font-weight="900" fill="#111">CuO</text>
-          <!-- Conical flask with blue CuSO4 filtrate -->
           <path d="M114,216 H150 L192,308 Q196,320 182,320 H82 Q68,320 72,308 Z" fill="none" stroke="#111" stroke-width="4"/>
           <path d="M84,282 H180 L190,308 Q193,316 182,316 H82 Q71,316 74,308 Z" fill="#38bdf8" fill-opacity=".8"/>
-          <circle cx="132" cy="248" r="5" fill="#0284c7"/>
-          <text x="132" y="374" text-anchor="middle" font-size="24" font-weight="800" fill="#111">Black CuO residue</text>
-          <text x="132" y="406" text-anchor="middle" font-size="24" font-weight="800" fill="#111">trapped on paper;</text>
-          <text x="132" y="438" text-anchor="middle" font-size="23" font-weight="900" fill="#0284c7">clear blue CuSO₄(aq)</text>
-          <text x="132" y="466" text-anchor="middle" font-size="22" font-weight="700" fill="#334155">filtrate collected</text>
+          <text x="132" y="382" text-anchor="middle" font-size="24" font-weight="800" fill="#111">Remove excess CuO;</text>
+          <text x="132" y="416" text-anchor="middle" font-size="24" font-weight="900" fill="#0284c7">collect blue filtrate</text>
         </g>
-
-        <!-- Card 3: Evaporate gently on water bath -->
         <g transform="translate(588,16)" data-s="2">
           <rect width="264" height="488" rx="18" fill="#fff" stroke="#111" stroke-width="4"/>
           <rect width="264" height="58" rx="16" fill="#d97706"/>
-          <text x="132" y="40" text-anchor="middle" font-size="27" font-weight="900" fill="#fff">3. CONCENTRATE</text>
-          <!-- Glass rod test -->
+          <text x="132" y="40" text-anchor="middle" font-size="27" font-weight="900" fill="#fff">3. EVAPORATE</text>
           <line x1="162" y1="80" x2="192" y2="132" stroke="#0284c7" stroke-width="5" stroke-linecap="round"/>
-          <text x="98" y="102" text-anchor="middle" font-size="20" font-weight="800" fill="#0369a1">glass-rod test</text>
-          <!-- Evaporating basin sitting on beaker water bath -->
           <path d="M58,142 Q132,196 206,142" fill="#38bdf8" stroke="#111" stroke-width="4"/>
           <path d="M80,174 V276 H184 V174" fill="#e0f2fe" fill-opacity=".55" stroke="#111" stroke-width="3.8"/>
-          <text x="132" y="242" text-anchor="middle" font-size="19" font-weight="800" fill="#334155">water bath</text>
-          <text x="132" y="316" text-anchor="middle" font-size="23" font-weight="900" fill="#d97706">↑ ↑ gentle heat</text>
-          <text x="132" y="374" text-anchor="middle" font-size="24" font-weight="800" fill="#111">Evaporate some H₂O</text>
-          <text x="132" y="406" text-anchor="middle" font-size="24" font-weight="800" fill="#111">until <tspan fill="#b45309" font-weight="900">crystallisation</tspan></text>
-          <text x="132" y="438" text-anchor="middle" font-size="24" font-weight="900" fill="#b45309">point</text>
-          <text x="132" y="466" text-anchor="middle" font-size="22" font-weight="900" fill="#c8001e">(NEVER boil dry!)</text>
+          <text x="132" y="316" text-anchor="middle" font-size="23" font-weight="900" fill="#d97706">↑ water bath</text>
+          <text x="132" y="382" text-anchor="middle" font-size="24" font-weight="800" fill="#111">Heat gently to</text>
+          <text x="132" y="416" text-anchor="middle" font-size="24" font-weight="900" fill="#b45309">crystallisation point</text>
+          <text x="132" y="450" text-anchor="middle" font-size="23" font-weight="900" fill="#c8001e">(NEVER boil dry!)</text>
         </g>
-
-        <!-- Card 4: Cool slowly to crystallise -->
         <g transform="translate(872,16)" data-s="3">
           <rect width="264" height="488" rx="18" fill="#fff" stroke="#111" stroke-width="4"/>
           <rect width="264" height="58" rx="16" fill="#1d4ed8"/>
-          <text x="132" y="40" text-anchor="middle" font-size="27" font-weight="900" fill="#fff">4. CRYSTALLISE</text>
-          <!-- Evaporating basin cooling with growing blue crystals -->
+          <text x="132" y="40" text-anchor="middle" font-size="27" font-weight="900" fill="#fff">4. COOL</text>
           <path d="M52,196 Q132,268 212,196 Z" fill="#bae6fd" stroke="#111" stroke-width="4"/>
           <polygon points="94,224 114,198 132,226" fill="#0284c7" stroke="#1e3a8a" stroke-width="2.5"/>
           <polygon points="124,232 148,196 170,228" fill="#0ea5e9" stroke="#1e3a8a" stroke-width="2.5"/>
-          <polygon points="154,226 172,204 186,222" fill="#0284c7" stroke="#1e3a8a" stroke-width="2.5"/>
-          <text x="132" y="316" text-anchor="middle" font-size="23" font-weight="900" fill="#1d4ed8">leave to cool slowly</text>
-          <text x="132" y="374" text-anchor="middle" font-size="24" font-weight="800" fill="#111">Solubility drops as</text>
-          <text x="132" y="406" text-anchor="middle" font-size="24" font-weight="800" fill="#111">solution cools →</text>
-          <text x="132" y="438" text-anchor="middle" font-size="23" font-weight="900" fill="#1d4ed8">blue CuSO₄·5H₂O</text>
-          <text x="132" y="466" text-anchor="middle" font-size="22" font-weight="700" fill="#334155">crystals grow</text>
+          <text x="132" y="382" text-anchor="middle" font-size="24" font-weight="800" fill="#111">Cool slowly →</text>
+          <text x="132" y="416" text-anchor="middle" font-size="24" font-weight="900" fill="#1d4ed8">blue crystals grow</text>
         </g>
-
-        <!-- Card 5: Filter & pat dry -->
         <g transform="translate(1156,16)" data-s="4">
           <rect width="264" height="488" rx="18" fill="#fff" stroke="#111" stroke-width="4"/>
           <rect width="264" height="58" rx="16" fill="#005e22"/>
-          <text x="132" y="40" text-anchor="middle" font-size="27" font-weight="900" fill="#fff">5. FILTER &amp; DRY</text>
-          <!-- Two filter papers pressing dry blue crystals -->
+          <text x="132" y="40" text-anchor="middle" font-size="27" font-weight="900" fill="#fff">5. DRY</text>
           <rect x="52" y="218" width="160" height="16" rx="6" fill="#f1f5f9" stroke="#475569" stroke-width="3"/>
           <polygon points="96,218 114,190 132,218" fill="#0284c7" stroke="#1e3a8a" stroke-width="2.5"/>
           <polygon points="124,218 146,184 168,218" fill="#0ea5e9" stroke="#1e3a8a" stroke-width="2.5"/>
           <rect x="52" y="162" width="160" height="16" rx="6" fill="#f1f5f9" stroke="#475569" stroke-width="3"/>
-          <text x="132" y="316" text-anchor="middle" font-size="23" font-weight="900" fill="#005e22">pat between papers</text>
-          <text x="132" y="374" text-anchor="middle" font-size="24" font-weight="800" fill="#111">Filter off crystals &amp;</text>
-          <text x="132" y="406" text-anchor="middle" font-size="24" font-weight="900" fill="#005e22">pat dry between</text>
-          <text x="132" y="438" text-anchor="middle" font-size="24" font-weight="900" fill="#005e22">filter papers</text>
-          <text x="132" y="466" text-anchor="middle" font-size="22" font-weight="700" fill="#334155">(pure, dry crystals ✓)</text>
+          <text x="132" y="382" text-anchor="middle" font-size="24" font-weight="800" fill="#111">Filter &amp; pat dry</text>
+          <text x="132" y="416" text-anchor="middle" font-size="24" font-weight="900" fill="#005e22">between filter papers</text>
         </g>
       </svg>
     </div>
   </section>
 
-  <!-- S19: PRACTICAL — EXAMINER CONTROLS & WATER OF CRYSTALLISATION (2.39, 2.42; PPTX S30 & S31) -->
+  <!-- S19: PRACTICAL KEY CONTROLS -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <h2><span class="nt">CuSO₄</span> crystals: <span class="em">key steps</span></h2>
     <div class="row" style="gap:38px;align-items:center">
       <div style="flex:.82;display:flex;flex-direction:column;gap:16px;align-items:center">
-        <img src="img/sp-cuso4-crystals.webp" alt="Large bright-blue hydrated copper(II) sulfate crystal cluster CuSO4.5H2O" style="width:74%;max-height:220px;object-fit:contain">
-        <img src="img/sp-anhydrous-hydrated.webp" alt="Watch glass showing white anhydrous CuSO4 powder turning bright blue hydrated CuSO4.5H2O where water touches the centre" style="width:100%;max-height:275px;object-fit:cover;border-radius:16px;border:0;box-shadow:0 6px 18px rgba(0,0,0,.14)">
+        <img src="img/sp-cuso4-crystals.webp" alt="Bright-blue hydrated copper(II) sulfate crystal cluster" style="width:74%;max-height:220px;object-fit:contain;border:0">
+        <img class="photo-bare" src="img/sp-anhydrous-hydrated.webp" alt="White anhydrous CuSO4 powder turning bright blue hydrated CuSO4.5H2O with water" style="width:100%;max-height:275px;object-fit:cover">
       </div>
       <div class="pt-stack" style="flex:1.18;gap:24px">
         <div class="pt-item" style="--pc:#1d4ed8">
-          <div class="pt-b"><b style="color:var(--pc,var(--acc))">1. Warm acid + excess <span class="nt">CuO</span></b>: Warming speeds up the reaction; excess CuO uses up <b>all the acid</b> (black solid stays at bottom).</div>
+          <div class="pt-b"><b style="color:var(--pc)">1. Warm + excess <span class="nt">CuO</span></b>: Speeds reaction &amp; uses up <b>all the acid</b>.</div>
         </div>
         <div class="pt-item" style="--pc:#d97706" data-s="1">
-          <div class="pt-b"><b style="color:var(--pc,var(--acc))">2. Crystallisation point</b>: Heat gently on a <b>water bath</b> until tiny crystals form on a dipped <b>cold glass rod</b>, then stop!</div>
+          <div class="pt-b"><b style="color:var(--pc)">2. Crystallisation point</b>: Water bath until crystals form on a cold glass rod.</div>
         </div>
         <div class="pt-item" style="--pc:#c8001e" data-s="2">
-          <div class="pt-b"><b style="color:var(--pc,var(--acc))">3. Never boil dry</b>: Strong heat drives off <b>water of crystallisation</b> — blue <b>CuSO<sub>4</sub>·5H<sub>2</sub>O</b> turns into white <b>anhydrous CuSO<sub>4</sub></b>!</div>
+          <div class="pt-b"><b style="color:var(--pc)">3. Never boil dry</b>: Strong heat leaves white <b>anhydrous CuSO<sub>4</sub></b> powder!</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- S20: HINGE 2 — WHY ADD EXCESS CuO? (2.39, 2.42) -->
+  <!-- S20: HINGE 2 — WHY ADD EXCESS CuO? -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <i class="sico qc"></i>
     <h2>Check: why add <span class="em">excess</span> <span class="nt">CuO</span>?</h2>
     <div class="row" style="gap:34px;align-items:center">
-      <div class="fig" style="flex:.60;height:100%">
-        <svg viewBox="0 0 400 470" style="width:100%;height:100%;display:block" role="img" aria-label="Beaker of warm dilute sulfuric acid after adding spatulas of black copper(II) oxide until unreacted black powder sits on the bottom" font-family="Barlow,Arial,sans-serif">
+      <div style="flex:.60;height:100%">
+        <svg viewBox="0 0 400 470" style="width:100%;height:100%;display:block" role="img" aria-label="Beaker with unreacted black CuO sitting at bottom of blue CuSO4 solution" font-family="Barlow,Arial,sans-serif">
           <text x="200" y="68" text-anchor="middle" font-size="28" font-weight="900" fill="#1e3a8a">Stage 1: Reacting mixture</text>
-          <!-- Stirring rod -->
           <line x1="138" y1="104" x2="226" y2="338" stroke="#64748b" stroke-width="8" stroke-linecap="round"/>
-          <!-- Beaker -->
           <path d="M92,148 V338 Q92,362 116,362 H284 Q308,362 308,338 V148" fill="none" stroke="#111" stroke-width="5"/>
           <path d="M97,196 V336 Q97,357 116,357 H284 Q303,357 303,336 V196 Z" fill="#38bdf8" fill-opacity=".65"/>
-          <!-- Pile of black CuO at base -->
-          <g fill="#111">
-            <circle cx="136" cy="346" r="8"/><circle cx="158" cy="348" r="9"/><circle cx="182" cy="345" r="8.5"/>
-            <circle cx="206" cy="348" r="9"/><circle cx="230" cy="345" r="8"/><circle cx="254" cy="347" r="7.5"/>
-            <circle cx="170" cy="334" r="7.5"/><circle cx="194" cy="333" r="8"/><circle cx="218" cy="335" r="7.5"/>
-          </g>
-          <text x="200" y="412" text-anchor="middle" font-size="25" font-weight="800" fill="#111">Unreacted black CuO(s) at base</text>
+          <g fill="#111"><circle cx="136" cy="346" r="8"/><circle cx="158" cy="348" r="9"/><circle cx="182" cy="345" r="8.5"/><circle cx="206" cy="348" r="9"/><circle cx="230" cy="345" r="8"/><circle cx="254" cy="347" r="7.5"/></g>
+          <text x="200" y="412" text-anchor="middle" font-size="25" font-weight="800" fill="#111">Unreacted black CuO(s)</text>
         </svg>
       </div>
       <div class="col" style="flex:1.40;display:flex;flex-direction:column;gap:14px">
-        <div class="mid" style="font-size:35px">Why do we add <b>excess</b> insoluble CuO rather than excess dilute sulfuric acid?</div>
+        <div class="mid" style="font-size:35px">Why add <b>excess</b> insoluble CuO rather than excess sulfuric acid?</div>
         <div class="opts hinge">
-          <div class="opt"><b>A</b><span>To make the reaction faster — excess solid acts as a surface catalyst</span></div>
-          <div class="opt"><b>B</b><span>Either works — any leftover H<sub>2</sub>SO<sub>4</sub> evaporates cleanly before water</span></div>
-          <div class="opt correct" data-s="1"><b>C</b><span>To use up <b>all the acid</b> — leftover solid CuO is easily filtered off</span></div>
-          <div class="opt"><b>D</b><span>To turn the crystals deeper blue by trapping black CuO inside them</span></div>
+          <div class="opt"><b>A</b><span>Excess solid acts as a catalyst</span></div>
+          <div class="opt"><b>B</b><span>Leftover H<sub>2</sub>SO<sub>4</sub> evaporates cleanly before water</span></div>
+          <div class="opt correct" data-s="1"><b>C</b><span>To use up <b>all the acid</b> — leftover solid CuO filters off cleanly</span></div>
+          <div class="opt"><b>D</b><span>To turn the crystals deeper blue</span></div>
         </div>
-        <div class="pt-item" style="--pc:#005e22;margin-top:4px" data-s="1">
-          <div class="pt-b" style="font-size:30px;font-weight:700">✓ Sulfuric acid does NOT evaporate away — leftover acid would contaminate the crystals, whereas solid CuO filters out in seconds!</div>
-        </div>
+        <div class="rule-strip" data-s="1">✓ Leftover acid would contaminate the crystals; excess solid CuO filters out cleanly!</div>
       </div>
     </div>
   </section>
 
-  <!-- S21: HINGE 3 — WHY NOT BOIL CuSO4(aq) TO DRYNESS? (2.39, 2.42) -->
+  <!-- S21: HINGE 3 — WHY NOT BOIL DRY? -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <i class="sico qc"></i>
     <h2>Check: why <span class="em">not</span> boil dry?</h2>
     <div class="row" style="gap:34px;align-items:center">
-      <div class="fig" style="flex:.60;height:100%">
-        <svg viewBox="0 0 400 470" style="width:100%;height:100%;display:block" role="img" aria-label="Ceramic evaporating basin holding clear blue copper(II) sulfate filtrate being heated over a roaring flame" font-family="Barlow,Arial,sans-serif">
-          <text x="200" y="68" text-anchor="middle" font-size="28" font-weight="900" fill="#c8001e">Student mistake in Stage 3</text>
-          <!-- Evaporating basin -->
-          <path d="M68,184 Q200,274 332,184" fill="#38bdf8" stroke="#111" stroke-width="5"/>
-          <line x1="56" y1="242" x2="344" y2="242" stroke="#475569" stroke-width="6"/>
-          <!-- Roaring flame -->
-          <path d="M200,250 C168,288 166,338 200,358 C234,338 232,288 200,250 Z" fill="#f97316"/>
-          <path d="M200,278 C184,304 184,336 200,352 C216,336 216,304 200,278 Z" fill="#38bdf8"/>
-          <rect x="186" y="356" width="28" height="42" fill="#64748b" stroke="#111" stroke-width="3"/>
-          <text x="200" y="426" text-anchor="middle" font-size="25" font-weight="900" fill="#c8001e">Heated strongly until completely dry</text>
-        </svg>
+      <div style="flex:.62;display:flex;justify-content:center">
+        <img class="photo-bare" src="img/sp-anhydrous-hydrated.webp" alt="White anhydrous copper(II) sulfate turning blue when hydrated" style="width:100%;max-height:420px;object-fit:cover">
       </div>
-      <div class="col" style="flex:1.40;display:flex;flex-direction:column;gap:14px">
-        <div class="mid" style="font-size:35px">A student boils the blue filtrate <b>completely dry</b> over a roaring Bunsen flame. What happens — and why?</div>
+      <div class="col" style="flex:1.38;display:flex;flex-direction:column;gap:14px">
+        <div class="mid" style="font-size:35px">A student boils blue CuSO<sub>4</sub>(aq) <b>completely dry</b>. What happens?</div>
         <div class="opts hinge">
-          <div class="opt"><b>A</b><span>Large blue CuSO<sub>4</sub>·5H<sub>2</sub>O crystals form much faster as all water boils off</span></div>
-          <div class="opt correct" data-s="1"><b>B</b><span><b>White anhydrous CuSO<sub>4</sub> powder</b> forms — strong heat drives off water of crystallisation</span></div>
-          <div class="opt"><b>C</b><span><b>Black CuO powder</b> reforms — boiling reverses neutralisation</span></div>
-          <div class="opt"><b>D</b><span><b>White powder</b> forms because sulfate ions decompose into SO<sub>2</sub> gas</span></div>
+          <div class="opt"><b>A</b><span>Large blue crystals form faster</span></div>
+          <div class="opt correct" data-s="1"><b>B</b><span><b>White anhydrous CuSO<sub>4</sub> powder</b> forms (loses water of crystallisation)</span></div>
+          <div class="opt"><b>C</b><span>Black CuO powder reforms</span></div>
+          <div class="opt"><b>D</b><span>Sulfate ions decompose into SO<sub>2</sub></span></div>
         </div>
-        <div class="pt-item" style="--pc:#c8001e;margin-top:4px" data-s="1">
-          <div class="pt-b" style="font-size:30px;font-weight:700">✓ Heat gently on a <b>water bath</b> to the <b>crystallisation point</b>, leave to cool, filter, and pat dry with filter paper!</div>
-        </div>
+        <div class="rule-strip" data-s="1">✓ Heat gently on a water bath, leave to cool, filter, and pat dry between filter papers!</div>
       </div>
     </div>
   </section>
 
-  <!-- S22: BEYOND IGCSE — SOLUBLE ALKALIS (TITRATION) & INSOLUBLE SALTS (PRECIPITATION) -->
+  <!-- S22: BEYOND IGCSE — OTHER SALT ROUTES -->
   <section class="ps" data-nomatch>
     <i class="stag beyond"></i>
     <h2>Other <span class="em">salt-making</span> routes</h2>
     <div class="sol-zones">
       <div class="sol-zone" style="--zc:#005e22">
-        <div class="sol-zh">1. Soluble + insoluble base</div>
+        <div class="sol-zh">1. Insoluble base</div>
         <div class="sol-zb">
-          <div><b>e.g. CuSO<sub>4</sub> from CuO(s)</b></div>
-          <div>Excess solid → <b>filter</b> → evaporate gently, cool &amp; pat dry.</div>
-          <div style="margin-top:auto;font-weight:800;color:#005e22">(Core IGCSE method ✓)</div>
+          <div><b>CuSO<sub>4</sub> from CuO</b></div>
+          <div>Excess solid → filter → crystallise.</div>
         </div>
       </div>
-
       <div class="sol-zone" style="--zc:#7c3aed" data-s="1">
-        <div class="sol-zh">2. Soluble + soluble alkali</div>
+        <div class="sol-zh">2. Soluble alkali</div>
         <div class="sol-zb">
-          <div><b>e.g. NaCl from NaOH + HCl</b></div>
-          <div><b>Titrate</b> with indicator → repeat <b>without indicator</b> → crystallise.</div>
+          <div><b>NaCl from NaOH + HCl</b></div>
+          <div>Titrate → repeat without indicator → crystallise.</div>
         </div>
       </div>
-
       <div class="sol-zone" style="--zc:#c8001e" data-s="2">
-        <div class="sol-zh">3. Insoluble salt (precipitate)</div>
+        <div class="sol-zh">3. Insoluble salt</div>
         <div class="sol-zb">
-          <div><b>e.g. AgCl(s) or BaSO<sub>4</sub>(s)</b></div>
-          <div>Mix <b>2 soluble solutions</b> → <b>filter</b> → wash with distilled water → dry.</div>
+          <div><b>AgCl or BaSO<sub>4</sub></b></div>
+          <div>Mix 2 solutions → filter → wash → dry.</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- S24–S28: 5 INTERACTIVE DIAGRAM QUESTIONS (C2.34-d1, C2.37-d1, C2.39-d1, C2.39-d2, C2.42-d1) -->
+  <!-- S23–S25: INTERACTIVE DIAGRAM CHECKS -->
   <section class="ps"><i class="stag da"></i><h2>Diagram check 1: <span class="em">solubility</span></h2><div data-comp="dq" data-id="C2.34-d1" data-seed="104729"></div></section>
-  <section class="ps"><i class="stag da"></i><h2>Diagram check 2: <span class="em">reactions</span></h2><div data-comp="dq" data-id="C2.37-d1" data-seed="224737"></div></section>
-  <section class="ps"><i class="stag da"></i><h2>Diagram check 3: <span class="em">excess</span> <span class="nt">CuO</span></h2><div data-comp="dq" data-id="C2.39-d1" data-seed="350377"></div></section>
-  <section class="ps"><i class="stag da"></i><h2>Diagram check 4: <span class="em">filtration</span></h2><div data-comp="dq" data-id="C2.39-d2" data-seed="479909"></div></section>
-  <section class="ps"><i class="stag da"></i><h2>Diagram check 5: <span class="em">crystals</span></h2><div data-comp="dq" data-id="C2.42-d1" data-seed="611953"></div></section>
+  <section class="ps"><i class="stag da"></i><h2>Diagram check 2: <span class="em">excess</span> <span class="nt">CuO</span></h2><div data-comp="dq" data-id="C2.39-d1" data-seed="350377"></div></section>
+  <section class="ps"><i class="stag da"></i><h2>Diagram check 3: <span class="em">crystals</span></h2><div data-comp="dq" data-id="C2.42-d1" data-seed="611953"></div></section>
 
-  <!-- S29–S47: EXAM QUESTIONS (C2f-01..C2f-06) & CLEANLY SPLIT MARK SCHEMES WITH VISUAL CONTINUITY -->
-  <section class="ps" data-nomatch><i class="stag da"></i><h2>Exam Q1: solubility (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C2f-01" data-part="a" data-view="question" data-nohd="1"></div></section>
-  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: Q1 (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C2f-01" data-part="a" data-view="answer" data-nohd="1"></div></section>
-  <section class="ps" data-nomatch><i class="stag da"></i><h2>Exam Q1: chlorides (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C2f-01" data-part="b" data-view="question" data-nohd="1" data-img="img/sp-hydroxide-precipitates.webp" data-cap="Insoluble ionic precipitates suspended in water"></div></section>
-  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: Q1 (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C2f-01" data-part="b" data-view="answer" data-nohd="1" data-img="img/sp-hydroxide-precipitates.webp" data-cap="Insoluble ionic precipitates suspended in water"></div></section>
+  <!-- S26–S31: EXAM QUESTIONS -->
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Exam Q1: <span class="em">chlorides</span></h2><div data-comp="examq" data-id="C2f-01" data-part="b" data-view="question" data-nohd="1" data-img="img/sp-hydroxide-precipitates.webp" data-cap="Insoluble ionic precipitates"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme 1: <span class="em">chlorides</span></h2><div data-comp="examq" data-id="C2f-01" data-part="b" data-view="answer" data-nohd="1" data-img="img/sp-hydroxide-precipitates.webp" data-cap="Insoluble ionic precipitates"></div></section>
 
-  <section class="ps" data-nomatch><i class="stag da"></i><h2>Exam Q2: proton transfer</h2><div data-comp="examq" data-id="C2f-02" data-view="question" data-nohd="1" data-img="/lessons/assets/molecules/svg/nh3.svg" data-fit="contain" data-bg="#ffffff" data-cap="Ammonia (NH₃) — proton acceptor"></div></section>
-  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: Q2 (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C2f-02" data-part="a" data-view="answer" data-nohd="1" data-img="/lessons/assets/molecules/svg/nh3.svg" data-fit="contain" data-bg="#ffffff" data-cap="Ammonia (NH₃) — proton acceptor"></div></section>
-  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: Q2 (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C2f-02" data-part="b" data-view="answer" data-nohd="1" data-img="/lessons/assets/molecules/svg/nh3.svg" data-fit="contain" data-bg="#ffffff" data-cap="Ammonia (NH₃) — proton acceptor"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Exam Q2: <span class="nt">CuSO₄</span> <span class="em">practical</span></h2><div data-comp="examq" data-id="C2f-04" data-view="question" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme 2<span class="nt">(a)</span></h2><div data-comp="examq" data-id="C2f-04" data-part="a" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme 2<span class="nt">(b)</span></h2><div data-comp="examq" data-id="C2f-04" data-part="b" data-view="answer" data-nohd="1"></div></section>
 
-  <section class="ps" data-nomatch><i class="stag da"></i><h2>Exam Q3: acid reactions</h2><div data-comp="examq" data-id="C2f-03" data-view="question" data-nohd="1" data-img="img/sp-zinc-acid.webp" data-cap="Effervescence in dilute acid"></div></section>
-  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: Q3 (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C2f-03" data-part="a" data-view="answer" data-nohd="1" data-img="img/sp-zinc-acid.webp" data-cap="Effervescence in dilute acid"></div></section>
-  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: Q3 (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C2f-03" data-part="b" data-view="answer" data-nohd="1" data-img="img/sp-zinc-acid.webp" data-cap="Effervescence in dilute acid"></div></section>
-
-  <section class="ps" data-nomatch><i class="stag da"></i><h2>Exam Q4: <span class="nt">CuSO₄</span> practical</h2><div data-comp="examq" data-id="C2f-04" data-view="question" data-nohd="1"></div></section>
-  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: Q4 (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C2f-04" data-part="a" data-view="answer" data-nohd="1"></div></section>
-  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: Q4 (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C2f-04" data-part="b" data-view="answer" data-nohd="1"></div></section>
-
-  <section class="ps" data-nomatch><i class="stag da"></i><h2>Exam Q5: practical traps</h2><div data-comp="examq" data-id="C2f-05" data-view="question" data-nohd="1" data-img="img/sp-anhydrous-hydrated.webp" data-cap="White anhydrous CuSO₄ vs blue hydrated CuSO₄·5H₂O"></div></section>
-  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: Q5 (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C2f-05" data-part="a" data-view="answer" data-nohd="1" data-img="img/sp-anhydrous-hydrated.webp" data-cap="White anhydrous CuSO₄ vs blue hydrated CuSO₄·5H₂O"></div></section>
-  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: Q5 (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C2f-05" data-part="b" data-view="answer" data-nohd="1" data-img="img/sp-anhydrous-hydrated.webp" data-cap="White anhydrous CuSO₄ vs blue hydrated CuSO₄·5H₂O"></div></section>
-
-  <section class="ps" data-nomatch><i class="stag da"></i><h2>Exam Q6: <span class="nt">MgSO₄</span> method</h2><div data-comp="examq" data-id="C2f-06" data-view="question" data-nohd="1" data-img="img/sp-effervescence.webp" data-cap="Effervescence stops once all acid has reacted"></div></section>
-  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: Q6 (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C2f-06" data-part="a" data-view="answer" data-nohd="1" data-img="img/sp-effervescence.webp" data-cap="Effervescence stops once all acid has reacted"></div></section>
-  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: Q6 (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C2f-06" data-part="b" data-view="answer" data-nohd="1" data-img="img/sp-effervescence.webp" data-cap="Effervescence stops once all acid has reacted"></div></section>
-
-  <section class="ps" data-auto="quiz"></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Exam Q3: <span class="em">practical traps</span></h2><div data-comp="examq" data-id="C2f-05" data-view="question" data-nohd="1" data-img="img/sp-anhydrous-hydrated.webp" data-cap="Anhydrous vs hydrated CuSO₄"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme 3<span class="nt">(a)</span></h2><div data-comp="examq" data-id="C2f-05" data-part="a" data-view="answer" data-nohd="1" data-img="img/sp-anhydrous-hydrated.webp" data-cap="Anhydrous vs hydrated CuSO₄"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme 3<span class="nt">(b)</span></h2><div data-comp="examq" data-id="C2f-05" data-part="b" data-view="answer" data-nohd="1" data-img="img/sp-anhydrous-hydrated.webp" data-cap="Anhydrous vs hydrated CuSO₄"></div></section>
 </div>
 
 <script src="/js/diagrams.js"></script>
@@ -1096,19 +822,19 @@
 (function(){
   const EX = {
     metal: [
-      { a:'acid', b:'metal', c:'salt', d:'hydrogen', f:'<span class="note">Click <b>↻ Example</b> to swap in real acid + metal equations.</span>', btn:'↻ Example' },
+      { a:'acid', b:'metal', c:'salt', d:'hydrogen', f:'<span class="note">Click <b>↻ Example</b> to swap real equations.</span>', btn:'↻ Example' },
       { a:'hydrochloric acid', b:'zinc', c:'zinc chloride', d:'hydrogen', f:'<b>2HCl(aq) + Zn(s) → ZnCl<sub>2</sub>(aq) + H<sub>2</sub>(g)</b>', btn:'↻ <small>1/3</small>' },
       { a:'sulfuric acid', b:'magnesium', c:'magnesium sulfate', d:'hydrogen', f:'<b>H<sub>2</sub>SO<sub>4</sub>(aq) + Mg(s) → MgSO<sub>4</sub>(aq) + H<sub>2</sub>(g)</b>', btn:'↻ <small>2/3</small>' },
       { a:'hydrochloric acid', b:'iron', c:'iron(II) chloride', d:'hydrogen', f:'<b>2HCl(aq) + Fe(s) → FeCl<sub>2</sub>(aq) + H<sub>2</sub>(g)</b>', btn:'↻ <small>3/3</small>' }
     ],
     base: [
-      { a:'acid', b:'metal oxide / hydroxide', c:'salt', d:'water', f:'<span class="note">Neutralisation: salt + water only — no gas produced.</span>', btn:'↻ Example' },
+      { a:'acid', b:'metal oxide / hydroxide', c:'salt', d:'water', f:'<span class="note">Salt + water only — no gas produced.</span>', btn:'↻ Example' },
       { a:'hydrochloric acid', b:'copper(II) oxide', c:'copper(II) chloride', d:'water', f:'<b>2HCl(aq) + CuO(s) → CuCl<sub>2</sub>(aq) + H<sub>2</sub>O(l)</b>', btn:'↻ <small>1/3</small>' },
       { a:'sulfuric acid', b:'copper(II) oxide', c:'copper(II) sulfate', d:'water', f:'<b>H<sub>2</sub>SO<sub>4</sub>(aq) + CuO(s) → CuSO<sub>4</sub>(aq) + H<sub>2</sub>O(l)</b>', btn:'↻ <small>2/3</small>' },
       { a:'hydrochloric acid', b:'sodium hydroxide', c:'sodium chloride', d:'water', f:'<b>HCl(aq) + NaOH(aq) → NaCl(aq) + H<sub>2</sub>O(l)</b>', btn:'↻ <small>3/3</small>' }
     ],
     carb: [
-      { a:'acid', b:'carbonate', c:'salt', d:'water', e:'CO₂', f:'<span class="note">Effervescence — CO<sub>2</sub> turns limewater cloudy!</span>', btn:'↻ Example' },
+      { a:'acid', b:'carbonate', c:'salt', d:'water', e:'CO₂', f:'<span class="note">CO<sub>2</sub> turns limewater cloudy!</span>', btn:'↻ Example' },
       { a:'HCl', b:'copper(II) carbonate', c:'copper(II) chloride', d:'water', e:'CO₂', f:'<b>2HCl(aq) + CuCO<sub>3</sub>(s) → CuCl<sub>2</sub>(aq) + H<sub>2</sub>O(l) + CO<sub>2</sub>(g)</b>', btn:'↻ <small>1/3</small>' },
       { a:'H₂SO₄', b:'zinc carbonate', c:'zinc sulfate', d:'water', e:'CO₂', f:'<b>H<sub>2</sub>SO<sub>4</sub>(aq) + ZnCO<sub>3</sub>(s) → ZnSO<sub>4</sub>(aq) + H<sub>2</sub>O(l) + CO<sub>2</sub>(g)</b>', btn:'↻ <small>2/3</small>' },
       { a:'HNO₃', b:'magnesium carbonate', c:'magnesium nitrate', d:'water', e:'CO₂', f:'<b>2HNO<sub>3</sub>(aq) + MgCO<sub>3</sub>(s) → Mg(NO<sub>3</sub>)<sub>2</sub>(aq) + H<sub>2</sub>O(l) + CO<sub>2</sub>(g)</b>', btn:'↻ <small>3/3</small>' }
