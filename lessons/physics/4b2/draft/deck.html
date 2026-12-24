@@ -13,21 +13,21 @@
 <link rel="stylesheet" href="/lessons/tags.css">
 <link rel="stylesheet" href="/lessons/assets/exam-bank.css">
 <style>
-.t3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;flex:1;align-content:center}
-.tcard{background:#fff;border-top:7px solid var(--tc,#0284c7);border-radius:16px;padding:18px 22px;box-shadow:0 5px 14px rgba(0,0,0,.06);display:flex;flex-direction:column;gap:10px}
-.tcard h3{margin:0;font:900 34px/1.05 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;color:var(--tc,#0284c7)}
-.tcard p{margin:0;font:600 30px/1.26 'Barlow',Arial,sans-serif;color:#222}
-.dual2{display:grid;grid-template-columns:1fr 1fr;gap:24px;flex:1;align-items:stretch}
-.dcard{background:#fff;border-top:7px solid var(--dc,#0284c7);border-radius:16px;padding:20px 24px;display:flex;flex-direction:column;gap:10px;box-shadow:0 5px 14px rgba(0,0,0,.06)}
-.dcard h3{margin:0;font:900 34px/1.08 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;color:var(--dc,#0284c7)}
-.dcard ul{margin:0;padding-left:24px;font:600 30px/1.28 'Barlow',Arial,sans-serif;color:#222;display:flex;flex-direction:column;gap:8px}
+.photo-bare{width:100%;object-fit:cover;border-radius:16px;box-shadow:0 8px 22px rgba(0,0,0,.15);display:block}
+.photo-cut{display:block;max-width:100%;object-fit:contain;mix-blend-mode:multiply;background:transparent;box-shadow:none;border-radius:0}
+.ps .cap-txt{font:700 28px/1.2 'Barlow',sans-serif;color:#475569;text-align:center}
+.ps .p3-row{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;flex:1;align-items:center}
+.ps .p3-col{display:flex;flex-direction:column;gap:10px;text-align:center}
+.ps .p3-col img{width:100%;height:310px;object-fit:cover;border-radius:16px;box-shadow:0 6px 18px rgba(0,0,0,.14)}
+.ps .p3-col b{font:900 32px/1.05 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;color:var(--tc,#0284c7)}
+.ps .p3-col span{font:600 28px/1.18 'Barlow',sans-serif;color:#334155}
 .ps .ir-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 .ps .ir-b{font:800 28px/1 'Barlow',Arial,sans-serif;padding:12px 20px;border-radius:12px;border:3px solid #cbd5e1;background:#fff;color:#1e293b;cursor:pointer}
 .ps .ir-b.on{background:#111;color:#fff;border-color:#111}
 .ps .ir-panel{background:#fff;border:4px solid #111;border-radius:18px;padding:26px 36px;width:100%;max-width:1160px;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.07)}
 </style>
 </head>
-<body class="subj-physics" data-status="draft" data-updated="2026-12-21" data-topic="physics/4b2" data-deck-ui="v2">
+<body class="subj-physics" data-status="draft" data-updated="2026-12-24" data-topic="physics/4b2" data-deck-ui="v2">
 <div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
 <header class="lhead">
   <div class="kick">IGCSE Physics · 4 Energy resources and energy transfers · Class Slides</div>
@@ -39,7 +39,7 @@
 <main class="launcher-wrap">
   <div class="launcher">
     <h2>Class Slides</h2>
-    <p>Conduction, convection and infrared radiation, matt black vs shiny silver surfaces, thermal transfer practicals, home insulation and vacuum flasks (Double Award only). (Edexcel IGCSE specification 4.6–4.10). Click <b>Start presentation</b> below, or press <b>F</b> once presenting for full screen.</p>
+    <p>Conduction, convection and infrared radiation, matt black vs shiny silver surfaces, thermal transfer practicals, home insulation and vacuum flasks (Double Award only). Click <b>Start presentation</b> below, or press <b>F</b> once presenting for full screen.</p>
     <div class="l-acts">
       <button type="button" class="l-btn main" id="launchPresent">▶ Start presentation</button>
       <button type="button" class="l-btn" id="launchOverview">▦ All slides</button>
@@ -72,37 +72,51 @@
     <h2>Where does a <span class="em">house lose heat</span>?</h2>
     <div style="display:flex;gap:34px;align-items:center;flex:1;min-height:0">
       <div style="flex:1.12">
-        <img src="img/p4b2-thermal.webp" alt="Infrared thermographic image of a winter brick house showing bright orange-yellow heat loss from windows, roof eaves and chimney against cool purple insulated walls" style="width:100%;max-height:500px;object-fit:cover;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.18)">
+        <img class="photo-bare" src="img/p4b2-thermal.webp" alt="Infrared thermographic image of a winter brick house showing bright orange-yellow heat loss from windows and roof against cool purple insulated walls" style="max-height:500px">
       </div>
       <div class="pt-stack" style="flex:0.88;gap:22px">
-        <div class="pt-item" style="--pc:#ea580c"><div class="pt-b">Bright <b>yellow &amp; orange</b> shows rapid thermal energy leaking through windows, eaves &amp; roof!</div></div>
-        <div class="pt-item" style="--pc:#7c3aed" data-s="1"><div class="pt-b">Cool <b>purple walls</b> are losing far less energy thanks to insulation.</div></div>
-        <div class="pt-item" style="--pc:#0284c7" data-s="2"><div class="pt-b">To stop heat loss, we must block <b>conduction, convection &amp; radiation</b>!</div></div>
+        <div class="pt-item" style="--pc:#ea580c"><div class="pt-b"><b>Yellow &amp; orange:</b> rapid heat leaking out of windows &amp; roof!</div></div>
+        <div class="pt-item" style="--pc:#7c3aed" data-s="1"><div class="pt-b"><b>Cool purple walls:</b> insulated to slow energy loss.</div></div>
+        <div class="pt-item" style="--pc:#0284c7" data-s="2"><div class="pt-b">We must block <b>conduction, convection &amp; radiation</b>!</div></div>
       </div>
     </div>
   </section>
 
-  <!-- S3: THREE MECHANISMS OVERVIEW -->
+  <!-- S3: THREE MECHANISMS OVERVIEW (2026 GD PHOTO!) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <h2>Three ways <span class="em">heat transfers</span></h2>
-    <div class="t3">
-      <div class="tcard" style="--tc:#dc2626">
-        <h3>1. Conduction</h3>
-        <p>Mainly in <b>solids</b>. Vibrating particles pass energy to neighbours. <b>Metals</b> conduct fastest via <b>free electrons</b>!</p>
+    <div style="display:flex;gap:34px;align-items:center;flex:1;min-height:0">
+      <div style="flex:1.05;display:flex;justify-content:center">
+        <img class="photo-cut" src="img/pptx-pan-3ways.webp" alt="Metal pan boiling water over a glowing burner demonstrating conduction, convection and radiation together" style="max-height:470px">
       </div>
-      <div class="tcard" style="--tc:#0284c7" data-s="1">
-        <h3>2. Convection</h3>
-        <p><b>Fluids ONLY</b> (liquids &amp; gases). Hot fluid <b>expands → less dense → rises</b>; cooler fluid sinks → loop!</p>
-      </div>
-      <div class="tcard" style="--tc:#d97706" data-s="2">
-        <h3>3. Radiation</h3>
-        <p><b>Infrared EM waves</b>. Needs <b>NO particles</b> — travels through the <b>vacuum</b> of space (how the Sun warms Earth)!</p>
+      <div class="pt-stack" style="flex:0.95;gap:22px">
+        <div class="pt-item" style="--pc:#dc2626"><div class="pt-b"><b>1. Conduction:</b> mainly <b>solids</b> (metals fastest).</div></div>
+        <div class="pt-item" style="--pc:#0284c7" data-s="1"><div class="pt-b"><b>2. Convection:</b> <b>fluids only</b> (liquids &amp; gases).</div></div>
+        <div class="pt-item" style="--pc:#d97706" data-s="2"><div class="pt-b"><b>3. Radiation:</b> <b>infrared EM waves</b> (needs no particles).</div></div>
       </div>
     </div>
   </section>
 
-  <!-- S4: CONDUCTION MECHANISM (SVG) -->
+  <!-- S4: CONDUCTION IN EVERYDAY LIFE (2026 GD REAL PHOTOS!) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2>Conductors vs <span class="em">insulators</span></h2>
+    <div style="display:flex;gap:34px;align-items:center;flex:1;min-height:0">
+      <div style="flex:0.62;text-align:center">
+        <img class="photo-bare" src="img/pptx-glowing-rod.webp" alt="Metal rod glowing white-hot at the heated end showing thermal conduction" style="max-height:470px;width:auto;margin:0 auto">
+      </div>
+      <div style="flex:1.25;display:flex;flex-direction:column;gap:18px">
+        <img class="photo-cut" src="img/pptx-pan-handles.webp" alt="Cooking pans with metal bases for fast conduction and wooden handles for insulation" style="max-height:255px;margin:0 auto">
+        <div class="pt-stack" style="gap:14px">
+          <div class="pt-item" style="--pc:#dc2626"><div class="pt-b"><b>Metal pan base:</b> great thermal conductor — heats food fast!</div></div>
+          <div class="pt-item" style="--pc:#15803d" data-s="1"><div class="pt-b"><b>Wood / plastic handle:</b> thermal insulator — keeps hands safe!</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S5: CONDUCTION MECHANISM (SVG) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <h2><span class="em">Conduction</span> in solids &amp; metals</h2>
@@ -117,47 +131,39 @@
         <rect x="130" y="65" width="1180" height="140" rx="18" fill="url(#barG)" stroke="#475569" stroke-width="5"/>
         <text x="65" y="142" text-anchor="middle" font-size="30" font-weight="900" fill="#dc2626">HOT</text>
         <text x="1375" y="142" text-anchor="middle" font-size="30" font-weight="900" fill="#0284c7">COOL</text>
-        <!-- Metal ions -->
         <g stroke="#9a3412" stroke-width="4" fill="#fdba74">
           <circle cx="245" cy="135" r="32"/><circle cx="435" cy="135" r="32"/><circle cx="625" cy="135" r="32"/>
           <circle cx="815" cy="135" r="32"/><circle cx="1005" cy="135" r="32"/><circle cx="1195" cy="135" r="32"/>
         </g>
-        <!-- Vibration arcs on hot end -->
         <path d="M200,115 Q190,135 200,155 M290,115 Q300,135 290,155" fill="none" stroke="#dc2626" stroke-width="5"/>
         <path d="M392,118 Q384,135 392,152 M478,118 Q486,135 478,152" fill="none" stroke="#ea580c" stroke-width="4"/>
-        <!-- Fast free electron zipping through -->
         <path d="M295,88 Q520,82 740,164 Q935,204 1135,96" fill="none" stroke="#0284c7" stroke-width="6" stroke-dasharray="14 8" marker-end="url(#elA)"/>
         <circle cx="510" cy="100" r="16" fill="#0284c7"/><text x="510" y="100" text-anchor="middle" dominant-baseline="central" font-size="22" font-weight="900" fill="#fff">e⁻</text>
         <circle cx="910" cy="176" r="16" fill="#0284c7"/><text x="910" y="176" text-anchor="middle" dominant-baseline="central" font-size="22" font-weight="900" fill="#fff">e⁻</text>
         <text x="720" y="40" text-anchor="middle" font-size="28" font-weight="900" fill="#0284c7">Delocalised free electrons transfer KE rapidly through metals!</text>
-        <text x="720" y="250" text-anchor="middle" font-size="26" font-weight="800" fill="#475569">Non-metals (wood, plastic, air) lack free electrons → poor conductors (insulators)</text>
+        <text x="720" y="250" text-anchor="middle" font-size="26" font-weight="800" fill="#475569">Non-metals (wood, plastic, air) lack free electrons → poor conductors</text>
       </svg>
     </div>
   </section>
 
-  <!-- S5: CONDUCTION PRACTICAL (SVG) -->
+  <!-- S6: CONDUCTION PRACTICAL (SVG) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <h2>Practical: <span class="em">conductors</span></h2>
     <div style="display:flex;gap:32px;align-items:center;flex:1">
       <div style="flex:1.08">
         <svg viewBox="0 0 680 390" style="width:100%;height:auto;display:block" role="img" aria-label="Three equal metal rods (copper, aluminium, iron) heated equally at the left end with wax pins at the right end; copper pin drops first" font-family="Barlow,Arial,sans-serif">
-          <!-- Flame left -->
           <path d="M55,260 Q25,190 65,120 Q105,190 75,260 Z" fill="#f97316"/>
           <path d="M60,250 Q45,200 65,158 Q85,200 70,250 Z" fill="#fde047"/>
           <text x="65" y="302" text-anchor="middle" font-size="24" font-weight="900" fill="#dc2626">Heat</text>
-          <!-- Copper rod -->
           <rect x="115" y="88" width="440" height="32" rx="6" fill="#ea580c" stroke="#9a3412" stroke-width="3"/>
           <text x="335" y="112" text-anchor="middle" font-size="22" font-weight="900" fill="#fff">COPPER (fastest)</text>
-          <!-- Dropped pin -->
           <circle cx="535" cy="146" r="8" fill="#dc2626"/><line x1="535" y1="154" x2="535" y2="178" stroke="#334155" stroke-width="4"/>
           <text x="612" y="112" text-anchor="middle" font-size="22" font-weight="900" fill="#dc2626">1st!</text>
-          <!-- Aluminium rod -->
           <rect x="115" y="185" width="440" height="32" rx="6" fill="#94a3b8" stroke="#475569" stroke-width="3"/>
           <text x="335" y="209" text-anchor="middle" font-size="22" font-weight="900" fill="#fff">ALUMINIUM</text>
           <circle cx="535" cy="222" r="8" fill="#f59e0b"/><line x1="535" y1="230" x2="535" y2="254" stroke="#334155" stroke-width="4"/>
           <text x="612" y="209" text-anchor="middle" font-size="22" font-weight="900" fill="#475569">2nd</text>
-          <!-- Iron rod -->
           <rect x="115" y="282" width="440" height="32" rx="6" fill="#475569" stroke="#1e293b" stroke-width="3"/>
           <text x="335" y="306" text-anchor="middle" font-size="22" font-weight="900" fill="#fff">IRON (slowest)</text>
           <circle cx="535" cy="319" r="8" fill="#f59e0b"/><line x1="535" y1="327" x2="535" y2="351" stroke="#334155" stroke-width="4"/>
@@ -165,14 +171,14 @@
         </svg>
       </div>
       <div class="pt-stack" style="flex:0.92;gap:20px">
-        <div class="pt-item" style="--pc:#ea580c"><div class="pt-b">Stick drawing pins onto equal metal rods with petroleum jelly / wax and heat one end.</div></div>
-        <div class="pt-item" style="--pc:#15803d" data-s="1"><div class="pt-b"><b>Result:</b> the <b>copper</b> pin drops first → best thermal conductor!</div></div>
-        <div class="pt-item" style="--pc:#0284c7" data-s="2"><div class="pt-b"><b>Fair test:</b> same rod length, thickness, wax amount &amp; distance from flame!</div></div>
+        <div class="pt-item" style="--pc:#ea580c"><div class="pt-b">Stick drawing pins onto equal metal rods with wax and heat one end.</div></div>
+        <div class="pt-item" style="--pc:#15803d" data-s="1"><div class="pt-b"><b>Result:</b> <b>copper</b> drops first → best thermal conductor!</div></div>
+        <div class="pt-item" style="--pc:#0284c7" data-s="2"><div class="pt-b"><b>Fair test:</b> same length, thickness, wax &amp; flame distance!</div></div>
       </div>
     </div>
   </section>
 
-  <!-- S6: CONVECTION CURRENTS (SVG) -->
+  <!-- S7: CONVECTION CURRENTS (SVG) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <h2><span class="em">Convection</span> in fluids</h2>
@@ -183,20 +189,38 @@
           <marker id="dnB" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0284c7"/></marker>
         </defs>
         <rect x="60" y="20" width="1320" height="255" rx="18" fill="#f8fafc" stroke="#94a3b8" stroke-width="5"/>
-        <!-- Radiator left -->
         <rect x="86" y="150" width="112" height="105" rx="10" fill="#dc2626"/>
         <text x="142" y="210" text-anchor="middle" font-size="22" font-weight="900" fill="#fff">HEATER</text>
-        <!-- Convection loop arrows -->
         <path d="M206,142 Q242,55 460,55 L920,55" fill="none" stroke="#dc2626" stroke-width="9" marker-end="url(#upR)"/>
         <path d="M1020,65 Q1280,75 1280,165 Q1280,238 960,238 L310,238" fill="none" stroke="#0284c7" stroke-width="9" marker-end="url(#dnB)"/>
         <text x="645" y="108" text-anchor="middle" font-size="29" font-weight="900" fill="#dc2626">1. Heated air EXPANDS → LESS DENSE → RISES</text>
         <text x="760" y="210" text-anchor="middle" font-size="29" font-weight="900" fill="#0284c7">2. Cools → CONTRACTS → MORE DENSE → SINKS</text>
       </svg>
-      <div class="trap-box" data-s="1"><div><b>⚠ EXAMINER TRAP:</b> NEVER write <s>"heat rises"</s> or <s>"particles get lighter"</s>! Always write: <b>expands → less dense → rises</b>!</div></div>
+      <div class="trap-box" data-s="1"><div><b>⚠ EXAMINER TRAP:</b> NEVER write <s>"heat rises"</s>! Always write: <b>expands → less dense → rises</b>!</div></div>
     </div>
   </section>
 
-  <!-- S7: CONVECTION PRACTICAL (PURPLE CRYSTAL) -->
+  <!-- S8: CONVECTION IN REAL LIFE (2026 GD PHOTOS!) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2>Convection in <span class="em">real life</span></h2>
+    <div class="p3-row">
+      <div class="p3-col" style="--tc:#7c3aed">
+        <img src="img/pptx-lava-lamps.webp" alt="Glowing lava lamps showing warm blobs rising and cool blobs sinking">
+        <b>Lava lamps</b><span>Warm wax rises, cools &amp; sinks</span>
+      </div>
+      <div class="p3-col" style="--tc:#0284c7" data-s="1">
+        <img src="img/pptx-boiling-pot.webp" alt="Boiling pan of water circulating heat by convection">
+        <b>Boiling pan</b><span>Heated from the bottom</span>
+      </div>
+      <div class="p3-col" style="--tc:#dc2626" data-s="2">
+        <img src="img/pptx-home-radiator.webp" alt="Wall-mounted home radiator warming room air by convection">
+        <b>Home radiator</b><span>Warms whole room air!</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- S9: CONVECTION PRACTICAL (PURPLE CRYSTAL) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <h2>Practical: <span class="em">convection in water</span></h2>
@@ -204,55 +228,97 @@
       <div style="flex:0.95">
         <svg viewBox="0 0 560 400" style="width:100%;height:auto;display:block" role="img" aria-label="Glass beaker of water heated at bottom-left corner with a purple potassium manganate(VII) crystal tracing a rising and looping convection current" font-family="Barlow,Arial,sans-serif">
           <defs><marker id="pA" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7c3aed"/></marker></defs>
-          <!-- Water -->
           <rect x="110" y="88" width="340" height="232" fill="#e0f2fe"/>
-          <!-- Beaker walls -->
           <polyline points="110,40 110,320 450,320 450,40" fill="none" stroke="#334155" stroke-width="7"/>
-          <!-- Purple crystal -->
           <circle cx="155" cy="306" r="12" fill="#7c3aed"/>
-          <!-- Purple convection loop -->
           <path d="M155,292 C155,140 175,112 280,112 C385,112 405,155 405,235 C405,295 360,305 225,305" fill="none" stroke="#7c3aed" stroke-width="8" marker-end="url(#pA)"/>
-          <!-- Flame under left corner -->
           <path d="M138,390 Q122,354 155,326 Q188,354 172,390 Z" fill="#f97316"/>
           <text x="280" y="196" text-anchor="middle" font-size="26" font-weight="900" fill="#6d28d9">Purple dye loop!</text>
           <text x="330" y="370" text-anchor="middle" font-size="24" font-weight="800" fill="#475569">Bunsen flame at one edge</text>
         </svg>
       </div>
       <div class="pt-stack" style="flex:1.05;gap:22px">
-        <div class="pt-item" style="--pc:#7c3aed"><div class="pt-b">Drop one crystal of purple <b>potassium manganate(VII)</b> at the edge of a beaker of water.</div></div>
-        <div class="pt-item" style="--pc:#dc2626" data-s="1"><div class="pt-b">Gently heat directly beneath the crystal → a <b>purple plume rises</b> straight to the surface!</div></div>
-        <div class="pt-item" style="--pc:#0284c7" data-s="2"><div class="pt-b">At the cool far side, the purple stream <b>sinks back down</b> — making the convection current visible!</div></div>
+        <div class="pt-item" style="--pc:#7c3aed"><div class="pt-b">Drop a crystal of purple <b>potassium manganate(VII)</b> at one edge.</div></div>
+        <div class="pt-item" style="--pc:#dc2626" data-s="1"><div class="pt-b">Heat directly beneath it → a <b>purple plume rises</b>!</div></div>
+        <div class="pt-item" style="--pc:#0284c7" data-s="2"><div class="pt-b">At the cool side it <b>sinks back down</b>, tracing the loop!</div></div>
       </div>
     </div>
   </section>
 
-  <!-- S8: INFRARED RADIATION & SURFACES -->
+  <!-- S10: INFRARED RADIATION — NO PARTICLES NEEDED (2026 GD PHOTOS!) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2><span class="em">Infrared</span> radiation</h2>
+    <div style="display:flex;gap:34px;align-items:center;flex:1;min-height:0">
+      <div style="flex:1.05;display:flex;flex-direction:column;gap:16px">
+        <img class="photo-bare" src="img/pptx-sun-earth.webp" alt="The Sun radiating energy across the vacuum of space to Earth" style="max-height:230px">
+        <img class="photo-bare" src="img/pptx-ir-grill.webp" alt="Glowing red-orange electric grill emitting intense infrared radiation" style="max-height:230px">
+      </div>
+      <div class="pt-stack" style="flex:0.95;gap:22px">
+        <div class="pt-item" style="--pc:#d97706"><div class="pt-b">Transferred by <b>infrared electromagnetic waves</b>.</div></div>
+        <div class="pt-item" style="--pc:#0284c7" data-s="1"><div class="pt-b">Needs <b>NO particles</b> — travels through the <b>vacuum</b> of space!</div></div>
+        <div class="pt-item" style="--pc:#dc2626" data-s="2"><div class="pt-b">Every object emits IR — <b>hotter objects emit more</b>!</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S11: SEEING INFRARED (2026 GD REAL THERMAL CAMERA PHOTOS!) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2>Seeing <span class="em">infrared</span></h2>
+    <div class="p3-row">
+      <div class="p3-col" style="--tc:#ea580c">
+        <img src="img/pptx-ir-cat.webp" alt="Thermal infrared image of a warm cat glowing bright yellow-orange at its eyes and ears">
+        <b>Warm bodies</b><span>Emit IR continuously</span>
+      </div>
+      <div class="p3-col" style="--tc:#dc2626" data-s="1">
+        <img src="img/pptx-ir-tyre.webp" alt="Infrared thermal camera showing a race car tyre glowing white-hot">
+        <b>Hot friction</b><span>Brighter = hotter!</span>
+      </div>
+      <div class="p3-col" style="--tc:#b45309" data-s="2">
+        <img src="img/pptx-hot-iron.webp" alt="Glowing orange-hot iron bar resting on an anvil">
+        <b>Very hot metal</b><span>Emits IR + visible light!</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- S12: SURFACES & INFRARED RADIATION (2026 GD REAL PHOTOS, DE-BOXED!) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <h2>Surfaces &amp; <span class="em">infrared radiation</span></h2>
-    <div class="dual2">
-      <div class="dcard" style="--dc:#111">
-        <h3>Matt (dull) black</h3>
-        <ul>
-          <li><b>BEST absorber</b> of infrared radiation</li>
-          <li><b>BEST emitter</b> of infrared radiation</li>
-          <li><b>Poorest reflector</b></li>
-          <li><b>Practical:</b> black hot-water tube cools <b>fastest</b>!</li>
-        </ul>
+    <div style="display:flex;gap:36px;align-items:center;flex:1;min-height:0">
+      <div style="flex:1;text-align:center">
+        <img class="photo-bare" src="img/pptx-black-white-cars.webp" alt="Black car parked beside a white car in bright sunshine" style="height:260px">
+        <div style="display:flex;justify-content:center;gap:28px;margin-top:14px">
+          <img class="photo-bare" src="img/pptx-black-rad.webp" alt="Matt black radiator" style="height:170px;width:auto">
+          <img class="photo-bare" src="img/pptx-white-rad.webp" alt="Gloss white radiator" style="height:170px;width:auto">
+        </div>
       </div>
-      <div class="dcard" style="--dc:#64748b" data-s="1">
-        <h3>Shiny silver / white</h3>
-        <ul>
-          <li><b>BEST reflector</b> of infrared radiation</li>
-          <li><b>POOREST absorber</b> of infrared</li>
-          <li><b>POOREST emitter</b> of infrared</li>
-          <li><b>Practical:</b> shiny silver tube cools <b>slowest</b>!</li>
-        </ul>
+      <div class="pt-stack" style="flex:1;gap:22px">
+        <div class="pt-item" style="--pc:#111"><div class="pt-b"><b>Matt (dull) black:</b> <b>BEST absorber</b> &amp; <b>BEST emitter</b> of IR!</div></div>
+        <div class="pt-item" style="--pc:#64748b" data-s="1"><div class="pt-b"><b>Shiny silver / white:</b> <b>BEST reflector</b>, poorest absorber &amp; emitter!</div></div>
+        <div class="pt-item" style="--pc:#dc2626" data-s="2"><div class="pt-b">In sun, a <b>black car</b> heats up much faster than a white one!</div></div>
       </div>
     </div>
   </section>
 
-  <!-- S9: INTERACTIVE SURFACE SELECTOR -->
+  <!-- S13: PRACTICAL — SHINY VS MATT BLACK TUBES (2026 GD REAL LAB PHOTO!) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2>Practical: <span class="em">emitting infrared</span></h2>
+    <div style="display:flex;gap:34px;align-items:center;flex:1;min-height:0">
+      <div style="flex:1.1;display:flex;justify-content:center">
+        <img class="photo-cut" src="img/pptx-ir-tubes.webp" alt="Real lab setup comparing cooling of hot water in a matt black tube and a shiny silver tube" style="max-height:460px">
+      </div>
+      <div class="pt-stack" style="flex:0.9;gap:22px">
+        <div class="pt-item" style="--pc:#0284c7"><div class="pt-b">Fill identical <b>matt black</b> and <b>shiny silver</b> tubes with equal hot water.</div></div>
+        <div class="pt-item" style="--pc:#dc2626" data-s="1"><div class="pt-b"><b>Matt black cools fastest</b> → best emitter of IR!</div></div>
+        <div class="pt-item" style="--pc:#15803d" data-s="2"><div class="pt-b"><b>Shiny silver cools slowest</b> → poorest emitter of IR!</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S14: INTERACTIVE SURFACE SELECTOR -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <h2>Try it: <span class="em">pick the best surface</span></h2>
@@ -265,41 +331,47 @@
       </div>
       <div class="ir-panel" id="irPanel">
         <div id="irHead" style="font:900 40px/1.1 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;color:#111">MATT BLACK — BEST ABSORBER OF INFRARED</div>
-        <div id="irMsg" style="font:700 31px/1.3 'Barlow',sans-serif;color:#334155;margin-top:14px">Solar water panels are painted <b>matt black</b> so they absorb the maximum infrared radiation from the Sun!</div>
+        <div id="irMsg" style="font:700 31px/1.3 'Barlow',sans-serif;color:#334155;margin-top:14px">Solar water panels are painted <b>matt black</b> so they absorb maximum infrared from the Sun!</div>
       </div>
     </div>
   </section>
 
-  <!-- S10: VACUUM FLASK (PHOTO-LED) -->
+  <!-- S15: VACUUM FLASK (PHOTO-LED) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <h2>How a <span class="em">vacuum flask</span> works</h2>
     <div style="display:flex;gap:34px;align-items:center;flex:1;min-height:0">
       <div style="flex:0.95">
-        <img src="img/p4b2-flask.webp" alt="Brushed stainless steel vacuum flask with lid removed beside a steaming ceramic mug of tea" style="width:100%;max-height:500px;object-fit:cover;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.16)">
+        <img class="photo-bare" src="img/p4b2-flask.webp" alt="Brushed stainless steel vacuum flask with lid removed beside a steaming ceramic mug of tea" style="max-height:500px">
       </div>
       <div class="pt-stack" style="flex:1.05;gap:18px">
-        <div class="pt-item" style="--pc:#7c3aed"><div class="pt-b"><b>Vacuum between double walls:</b> ZERO particles → stops <b>conduction &amp; convection</b>!</div></div>
-        <div class="pt-item" style="--pc:#64748b" data-s="1"><div class="pt-b"><b>Silvered inner surfaces:</b> poor emitters &amp; good reflectors → cuts <b>infrared radiation</b>!</div></div>
-        <div class="pt-item" style="--pc:#0284c7" data-s="2"><div class="pt-b"><b>Plastic stopper / lid:</b> poor conductor &amp; blocks <b>convection + evaporation</b>!</div></div>
+        <div class="pt-item" style="--pc:#7c3aed"><div class="pt-b"><b>Vacuum wall:</b> zero particles → stops <b>conduction &amp; convection</b>!</div></div>
+        <div class="pt-item" style="--pc:#64748b" data-s="1"><div class="pt-b"><b>Silvered walls:</b> poor emitters &amp; reflectors → cuts <b>radiation</b>!</div></div>
+        <div class="pt-item" style="--pc:#0284c7" data-s="2"><div class="pt-b"><b>Plastic lid:</b> insulator &amp; blocks <b>convection + evaporation</b>!</div></div>
       </div>
     </div>
   </section>
 
-  <!-- S11: HOME INSULATION TABLE -->
+  <!-- S16: HOME INSULATION (2026 GD PHOTO + TABLE) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <h2>Reducing <span class="em">heat loss</span> at home</h2>
-    <table class="cmp" style="font-size:29px;flex:1">
-      <tr><th>Method</th><th>How it works</th><th>Blocks</th></tr>
-      <tr><td><b>Loft fibreglass</b></td><td>Traps tiny pockets of air (poor conductor)</td><td>Conduction &amp; convection</td></tr>
-      <tr data-s="1"><td><b>Cavity wall foam</b></td><td>Fills brick gap with air-trapping foam</td><td>Convection &amp; conduction</td></tr>
-      <tr data-s="2"><td><b>Double glazing</b></td><td>Sealed air / argon gap between glass panes</td><td>Conduction &amp; convection</td></tr>
-      <tr data-s="3"><td><b>Shiny foil behind rad</b></td><td>Reflects infrared back into the room</td><td>Infrared radiation</td></tr>
-    </table>
+    <div style="display:flex;gap:28px;align-items:center;flex:1;min-height:0">
+      <div style="flex:0.42;display:flex;flex-direction:column;gap:14px;align-items:center">
+        <img class="photo-cut" src="img/pptx-foil-reflector.webp" alt="Shiny silver foil radiator reflector roll" style="max-height:220px">
+        <img class="photo-bare" src="img/pptx-snowy-house.webp" alt="Insulated house in winter snow keeping warmth inside" style="max-height:220px">
+      </div>
+      <table class="cmp" style="font-size:28px;flex:1">
+        <tr><th>Method</th><th>How it works</th><th>Blocks</th></tr>
+        <tr><td><b>Loft wool</b></td><td>Traps tiny air pockets</td><td>Conduction &amp; convection</td></tr>
+        <tr data-s="1"><td><b>Cavity foam</b></td><td>Traps air between bricks</td><td>Convection &amp; conduction</td></tr>
+        <tr data-s="2"><td><b>Double glazing</b></td><td>Sealed air / argon gap</td><td>Conduction &amp; convection</td></tr>
+        <tr data-s="3"><td><b>Shiny foil</b></td><td>Reflects IR back in</td><td>Infrared radiation</td></tr>
+      </table>
+    </div>
   </section>
 
-  <!-- S12: TRUE OR FALSE -->
+  <!-- S17: TRUE OR FALSE -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <h2>True or false: <span class="em">heat</span></h2>
@@ -314,7 +386,7 @@
     </div>
   </section>
 
-  <!-- S13: HINGE CHECK -->
+  <!-- S18: HINGE CHECK -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i><i class="sico qc"></i>
     <h2>Check: <span class="em">convection currents</span></h2>
@@ -328,7 +400,7 @@
     <div class="rule-strip" data-s="1">✓ Never write "heat rises" or "particles get lighter"! Always write: <b>expands → less dense → rises</b>!</div>
   </section>
 
-  <!-- S14–S22: LIVE EXAM BANK (P4b-03, P4b-04, P4b-05) -->
+  <!-- S19–S27: LIVE EXAM BANK (P4b-03, P4b-04, P4b-05) -->
   <section class="ps" data-nomatch><i class="stag da"></i><h2>Exam Q1: <span class="em">thermal transfer</span></h2><div data-comp="examq" data-id="P4b-03" data-view="question" data-nohd="1"></div></section>
   <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: <span class="em">thermal (a)</span></h2><div data-comp="examq" data-id="P4b-03" data-part="a" data-view="answer" data-nohd="1"></div></section>
   <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: <span class="em">thermal (b)</span></h2><div data-comp="examq" data-id="P4b-03" data-part="b" data-view="answer" data-nohd="1"></div></section>
@@ -350,10 +422,10 @@
 <script>
 (function(){
   const S = {
-    solar: { h:'MATT BLACK — BEST ABSORBER OF INFRARED', c:'#111', m:'Solar water panels are painted <b>matt black</b> so they absorb the maximum infrared radiation from the Sun!' },
-    foil:  { h:'SHINY SILVER — POOREST EMITTER & BEST REFLECTOR', c:'#64748b', m:'Marathon foil blankets reflect body infrared <b>back inwards</b> and emit almost no radiation outwards — keeping runners warm!' },
-    sink:  { h:'MATT BLACK — BEST EMITTER OF INFRARED', c:'#dc2626', m:'Computer heat sinks and car cooling fins are often <b>matt black</b> so they radiate thermal energy away as rapidly as possible!' },
-    house: { h:'SHINY / WHITE — BEST REFLECTOR & POOR ABSORBER', c:'#0284c7', m:'Mediterranean houses are painted <b>white</b> to reflect intense sunlight and absorb far less infrared — staying cool inside!' }
+    solar: { h:'MATT BLACK — BEST ABSORBER OF INFRARED', c:'#111', m:'Solar water panels are painted <b>matt black</b> so they absorb maximum infrared from the Sun!' },
+    foil:  { h:'SHINY SILVER — POOREST EMITTER & BEST REFLECTOR', c:'#64748b', m:'Marathon foil blankets reflect body infrared <b>back inwards</b> and emit almost none outwards!' },
+    sink:  { h:'MATT BLACK — BEST EMITTER OF INFRARED', c:'#dc2626', m:'Computer heat sinks and cooling fins are <b>matt black</b> so they radiate thermal energy rapidly!' },
+    house: { h:'SHINY / WHITE — BEST REFLECTOR & POOR ABSORBER', c:'#0284c7', m:'Mediterranean houses are painted <b>white</b> to reflect intense sunlight and stay cool inside!' }
   };
   document.addEventListener('click', e => {
     const b = e.target.closest && e.target.closest('#irBtns .ir-b');

@@ -13,24 +13,28 @@
 <link rel="stylesheet" href="/lessons/tags.css">
 <link rel="stylesheet" href="/lessons/assets/exam-bank.css">
 <style>
-.sgrid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.scard{background:#fff;border-top:7px solid var(--sc,#0284c7);border-radius:14px;padding:16px 14px;text-align:center;box-shadow:0 4px 10px rgba(0,0,0,.06)}
-.scard b{display:block;font:900 32px/1.1 'Barlow Condensed',Arial Narrow,sans-serif;color:var(--sc,#0284c7);text-transform:uppercase;margin-bottom:4px}
-.scard span{font:600 28px/1.18 'Barlow',Arial,sans-serif;color:#333}
-.pgrid2{display:grid;grid-template-columns:1fr 1fr;gap:22px;flex:1;align-content:center}
-.pcard{background:#fff;border-top:7px solid var(--pc,#0284c7);border-radius:16px;padding:20px 24px;box-shadow:0 5px 14px rgba(0,0,0,.06);display:flex;flex-direction:column;gap:8px}
-.pcard h3{margin:0;font:900 34px/1.05 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;color:var(--pc,#0284c7)}
-.pcard p{margin:0;font:600 30px/1.26 'Barlow',Arial,sans-serif;color:#222}
+.photo-bare{width:100%;object-fit:cover;border-radius:16px;box-shadow:0 8px 22px rgba(0,0,0,.15);display:block}
+.photo-cut{display:block;max-width:100%;object-fit:contain;mix-blend-mode:multiply;background:transparent;box-shadow:none;border-radius:0}
+.ps .cap-txt{font:700 28px/1.2 'Barlow',sans-serif;color:#475569;text-align:center}
+.ps .ep-ex{background:#fff;border-top:7px solid #15803d;border-radius:16px;padding:22px 28px;box-shadow:0 5px 16px rgba(0,0,0,.07);display:flex;flex-direction:column;gap:14px}
+.ps .ep-ex .ep-h{font:900 34px/1.1 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;color:#15803d}
+.ps .ep-ex .ep-step{font:600 32px/1.28 'Barlow',Arial,sans-serif;color:#1e293b}
+.ps .ep-ex .ep-ans{font:900 36px/1.15 'Barlow',Arial,sans-serif;color:#15803d;background:#f0fdf4;padding:10px 18px;border-radius:12px;align-self:flex-start}
+.ps .p4-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;flex:1;align-items:center}
+.ps .p4-col{display:flex;flex-direction:column;gap:10px;text-align:center}
+.ps .p4-col img{width:100%;height:260px;object-fit:cover;border-radius:16px;box-shadow:0 6px 18px rgba(0,0,0,.14)}
+.ps .p4-col b{font:900 34px/1.05 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;color:var(--sc,#0284c7)}
+.ps .p4-col span{font:600 28px/1.15 'Barlow',sans-serif;color:#334155}
 .ps .ef-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 .ps .ef-b{font:800 28px/1 'Barlow',Arial,sans-serif;padding:12px 20px;border-radius:12px;border:3px solid #cbd5e1;background:#fff;color:#1e293b;cursor:pointer}
 .ps .ef-b.on{background:#111;color:#fff;border-color:#111}
-.ps .ef-panel{background:#fff;border:4px solid #15803d;border-radius:18px;padding:24px 36px;width:100%;max-width:1160px;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.07)}
+.ps .ef-panel{background:#fff;border:4px solid #dc2626;border-radius:18px;padding:24px 36px;width:100%;max-width:1160px;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.07)}
 .ps .ef-bar{height:48px;background:#fee2e2;border-radius:12px;overflow:hidden;margin:16px 0;display:flex}
 .ps .ef-use{background:#15803d;color:#fff;font:900 28px/48px 'Barlow',sans-serif;transition:width .45s ease;overflow:hidden;white-space:nowrap}
 .ps .ef-wst{background:#dc2626;color:#fff;font:900 28px/48px 'Barlow',sans-serif;flex:1;overflow:hidden;white-space:nowrap}
 </style>
 </head>
-<body class="subj-physics" data-status="draft" data-updated="2026-12-21" data-topic="physics/4b1" data-deck-ui="v2">
+<body class="subj-physics" data-status="draft" data-updated="2026-12-24" data-topic="physics/4b1" data-deck-ui="v2">
 <div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
 <header class="lhead">
   <div class="kick">IGCSE Physics · 4 Energy resources and energy transfers · Class Slides</div>
@@ -42,7 +46,7 @@
 <main class="launcher-wrap">
   <div class="launcher">
     <h2>Class Slides</h2>
-    <p>The 8 energy stores, 4 energy transfer pathways, principle of conservation of energy, calculating percentage efficiency, and interpreting Sankey diagrams (100% Single &amp; Double Award). (Edexcel IGCSE specification 4.2–4.5). Click <b>Start presentation</b> below, or press <b>F</b> once presenting for full screen.</p>
+    <p>The 8 energy stores, 4 energy transfer pathways, principle of conservation of energy, calculating percentage efficiency, and interpreting Sankey diagrams. Click <b>Start presentation</b> below, or press <b>F</b> once presenting for full screen.</p>
     <div class="l-acts">
       <button type="button" class="l-btn main" id="launchPresent">▶ Start presentation</button>
       <button type="button" class="l-btn" id="launchOverview">▦ All slides</button>
@@ -60,72 +64,113 @@
 </div>
 
 <div id="deck-src">
-  <!-- S1: TITLE -->
+  <!-- S1: TITLE (2026 GD REAL VOLCANIC LIGHTNING HERO!) -->
   <section class="ps tslide" data-nomatch>
-    <img class="tbg" src="img/p4b-hero.webp" alt="Stylised luminous energy transfer flows and thermal radiation waves">
+    <img class="tbg" src="img/pptx-lightning-hero.webp" alt="Dramatic volcanic lightning bolt arcing beside an erupting volcano at night" style="object-position:70% center">
     <div class="tbox" style="max-width:780px">
       <div class="tkick">IGCSE Physics · Topic 4b1</div>
       <h1>Energy Stores<br><span class="em">&amp; Efficiency</span></h1>
     </div>
   </section>
 
-  <!-- S2: PHOTO OPENER — ROLLERCOASTER -->
+  <!-- S2: PHOTO OPENER — ROLLERCOASTER (2026 GD PHOTO) -->
   <section class="ps" data-nomatch>
     <h2>Energy in action: <span class="em">rollercoaster</span></h2>
     <div style="display:flex;gap:34px;align-items:center;flex:1;min-height:0">
       <div style="flex:1.1">
-        <img src="img/p4b1-coaster.webp" alt="Red rollercoaster train cresting the peak of a tall steel hill against a blue sky" style="width:100%;max-height:500px;object-fit:cover;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.16)">
+        <img class="photo-bare" src="img/pptx-coaster.webp" alt="Silhouette of a towering steel rollercoaster against a glowing sunset sky" style="max-height:500px">
       </div>
       <div class="pt-stack" style="flex:0.9;gap:22px">
-        <div class="pt-item" style="--pc:#15803d"><div class="pt-b">At the peak, the train holds maximum <b>gravitational potential energy (GPE)</b>.</div></div>
-        <div class="pt-item" style="--pc:#0284c7" data-s="1"><div class="pt-b">Plunging downhill transfers energy <b>mechanically</b> into its <b>kinetic store</b>!</div></div>
-        <div class="pt-item" style="--pc:#dc2626" data-s="2"><div class="pt-b">Friction &amp; air resistance warm the track and air — energy <b>dissipates thermally</b>!</div></div>
+        <div class="pt-item" style="--pc:#15803d"><div class="pt-b">At the peak: maximum <b>gravitational potential (GPE)</b>.</div></div>
+        <div class="pt-item" style="--pc:#0284c7" data-s="1"><div class="pt-b">Plunging downhill: transfers into the <b>kinetic store</b>!</div></div>
+        <div class="pt-item" style="--pc:#dc2626" data-s="2"><div class="pt-b">Friction warms the rails — energy <b>dissipates thermally</b>!</div></div>
       </div>
     </div>
   </section>
 
-  <!-- S3: THE 8 ENERGY STORES -->
+  <!-- S3: ENERGY STORES PART 1 — MOTION, HEIGHT, SHAPE & HEAT (2026 GD PHOTOS) -->
   <section class="ps" data-nomatch>
-    <h2>The <span class="em">8 energy stores</span></h2>
-    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:22px">
-      <div class="sgrid4">
-        <div class="scard" style="--sc:#0284c7"><b>Kinetic</b><span>Moving objects</span></div>
-        <div class="scard" style="--sc:#15803d"><b>Gravitational</b><span>Raised height</span></div>
-        <div class="scard" style="--sc:#7c3aed"><b>Elastic</b><span>Stretched / squashed</span></div>
-        <div class="scard" style="--sc:#d97706"><b>Chemical</b><span>Fuel, food, cells</span></div>
-        <div class="scard" style="--sc:#dc2626"><b>Thermal</b><span>Hot objects</span></div>
-        <div class="scard" style="--sc:#0d9488"><b>Nuclear</b><span>Atomic nuclei</span></div>
-        <div class="scard" style="--sc:#475569"><b>Magnetic</b><span>Magnets</span></div>
-        <div class="scard" style="--sc:#db2777"><b>Electrostatic</b><span>Electric charges</span></div>
+    <h2>Energy stores: <span class="em">everyday stores</span></h2>
+    <div class="p4-grid">
+      <div class="p4-col" style="--sc:#0284c7">
+        <img src="img/pptx-car-kinetic.webp" alt="Fast moving sports car on a track">
+        <b>Kinetic</b><span>Moving objects</span>
       </div>
-      <div class="rule-strip" data-s="1">In exams, ALWAYS name the <b>exact store</b> (e.g. "chemical store → kinetic store"), never just "movement energy"!</div>
+      <div class="p4-col" style="--sc:#15803d" data-s="1">
+        <img src="img/pptx-dam-gpe.webp" alt="Water held high behind a tall dam">
+        <b>Gravitational</b><span>Raised height</span>
+      </div>
+      <div class="p4-col" style="--sc:#7c3aed" data-s="2">
+        <img src="img/pptx-slingshot-elastic.webp" alt="Stretched rubber band on a slingshot">
+        <b>Elastic</b><span>Stretched / squashed</span>
+      </div>
+      <div class="p4-col" style="--sc:#dc2626" data-s="3">
+        <img src="img/pptx-boiling-pot.webp" alt="Steaming pot of boiling water on a stove">
+        <b>Thermal</b><span>Hot objects</span>
+      </div>
     </div>
   </section>
 
-  <!-- S4: THE 4 TRANSFER PATHWAYS -->
+  <!-- S4: ENERGY STORES PART 2 — CHEMICAL, NUCLEAR & FIELDS (2026 GD PHOTOS) -->
+  <section class="ps" data-nomatch>
+    <h2>Energy stores: <span class="em">chemical &amp; fields</span></h2>
+    <div style="display:flex;gap:34px;align-items:center;flex:1;min-height:0">
+      <div style="flex:1.05;display:flex;gap:24px;align-items:center">
+        <div style="flex:0.85;text-align:center">
+          <img class="photo-cut" src="img/pptx-battery-chem.webp" alt="Charged chemical battery cell" style="max-height:290px;margin:0 auto">
+          <div style="font:900 32px/1.1 'Barlow Condensed',sans-serif;color:#d97706;text-transform:uppercase;margin-top:8px">Chemical</div>
+          <div class="cap-txt">Food, fuel &amp; cells</div>
+        </div>
+        <div style="flex:1.15;text-align:center">
+          <img class="photo-bare" src="img/pptx-nuclear-station.webp" alt="Nuclear power station cooling towers" style="height:290px">
+          <div style="font:900 32px/1.1 'Barlow Condensed',sans-serif;color:#0d9488;text-transform:uppercase;margin-top:8px">Nuclear</div>
+          <div class="cap-txt">Atomic nuclei</div>
+        </div>
+      </div>
+      <div class="pt-stack" style="flex:0.9;gap:20px">
+        <div class="pt-item" style="--pc:#475569" data-s="1"><div class="pt-b"><b>Magnetic store:</b> repelling or attracting magnets.</div></div>
+        <div class="pt-item" style="--pc:#db2777" data-s="2"><div class="pt-b"><b>Electrostatic store:</b> separated electric charges.</div></div>
+        <div class="pt-item" style="--pc:#15803d" data-s="3"><div class="pt-b">In exams, ALWAYS name the <b>exact store</b>!</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S5: FOUR TRANSFER PATHWAYS (2026 GD PHOTOS, DE-BOXED) -->
   <section class="ps" data-nomatch>
     <h2>Four <span class="em">transfer pathways</span></h2>
-    <div class="pgrid2">
-      <div class="pcard" style="--pc:#0284c7">
-        <h3>1. Mechanically</h3>
-        <p>A <b>force</b> moves an object through a distance (e.g. gravity pulling a falling ball, engine pushing a car).</p>
+    <div style="display:flex;gap:34px;align-items:center;flex:1;min-height:0">
+      <div style="flex:0.9;display:flex;flex-direction:column;gap:16px">
+        <img class="photo-bare" src="img/pptx-athlete-kick.webp" alt="Footballer kicking a ball, transferring energy mechanically by force" style="max-height:230px;object-position:center 20%">
+        <img class="photo-bare" src="img/pptx-firepit.webp" alt="Glowing campfire radiating light and heating surrounding air" style="max-height:230px">
       </div>
-      <div class="pcard" style="--pc:#d97706" data-s="1">
-        <h3>2. Electrically</h3>
-        <p>An <b>electric current</b> flows through a circuit (e.g. battery powering a motor or kettle element).</p>
-      </div>
-      <div class="pcard" style="--pc:#dc2626" data-s="2">
-        <h3>3. By heating</h3>
-        <p>Transferred because of a <b>temperature difference</b> (conduction, convection, or infrared).</p>
-      </div>
-      <div class="pcard" style="--pc:#7c3aed" data-s="3">
-        <h3>4. By radiation</h3>
-        <p>Carried by <b>waves</b> such as <b>light, infrared, or sound</b> (e.g. sunlight warming Earth).</p>
+      <div class="pt-stack" style="flex:1.1;gap:18px">
+        <div class="pt-item" style="--pc:#0284c7"><div class="pt-b"><b>1. Mechanically:</b> a <b>force</b> moves an object.</div></div>
+        <div class="pt-item" style="--pc:#d97706" data-s="1"><div class="pt-b"><b>2. Electrically:</b> an <b>electric current</b> flows.</div></div>
+        <div class="pt-item" style="--pc:#dc2626" data-s="2"><div class="pt-b"><b>3. By heating:</b> due to a <b>temperature difference</b>.</div></div>
+        <div class="pt-item" style="--pc:#7c3aed" data-s="3"><div class="pt-b"><b>4. By radiation:</b> carried by <b>light, IR or sound waves</b>.</div></div>
       </div>
     </div>
   </section>
 
-  <!-- S5: CONSERVATION OF ENERGY -->
+  <!-- S6: MEASURING ENERGY — JOULES (2026 GD PHOTOS) -->
+  <section class="ps" data-nomatch>
+    <h2>Measuring energy: <span class="em">joules (J)</span></h2>
+    <div style="display:flex;gap:34px;align-items:center;flex:1;min-height:0">
+      <div style="flex:0.6;text-align:center">
+        <img class="photo-bare" src="img/pptx-james-joule.webp" alt="Historical portrait of physicist James Prescott Joule" style="max-height:440px;width:auto;margin:0 auto">
+        <div class="cap-txt" style="margin-top:8px">James Joule (1818–1889)</div>
+      </div>
+      <div style="flex:1.25;display:flex;flex-direction:column;gap:20px;justify-content:center">
+        <img class="photo-bare" src="img/pptx-balloon-burst.webp" alt="High-speed photo of a water balloon bursting, transferring elastic energy into kinetic and sound" style="max-height:230px">
+        <div class="pt-stack" style="gap:14px">
+          <div class="pt-item" style="--pc:#0284c7"><div class="pt-b">Energy is measured in <b>joules (J)</b> — lifting an apple 1 m takes <b>~1 J</b>.</div></div>
+          <div class="pt-item" style="--pc:#a85d00" data-s="1"><div class="pt-b"><b>1 kilojoule (1 kJ) = 1000 J</b> · <b>1 MJ = 1,000,000 J</b>.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S7: CONSERVATION OF ENERGY (SVG) -->
   <section class="ps" data-nomatch>
     <h2><span class="em">Conservation</span> of energy</h2>
     <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:22px">
@@ -134,26 +179,37 @@
         <rect x="30" y="45" width="380" height="170" rx="18" fill="#fffbeb" stroke="#d97706" stroke-width="5"/>
         <text x="220" y="108" text-anchor="middle" font-size="36" font-weight="900" fill="#b45309">1000 J INPUT</text>
         <text x="220" y="156" text-anchor="middle" font-size="27" font-weight="700" fill="#334155">Chemical store (petrol)</text>
-
         <line x1="422" y1="130" x2="532" y2="130" stroke="#334155" stroke-width="8" marker-end="url(#ceA)"/>
-
         <rect x="550" y="18" width="400" height="100" rx="16" fill="#f0fdf4" stroke="#15803d" stroke-width="5"/>
         <text x="750" y="62" text-anchor="middle" font-size="31" font-weight="900" fill="#15803d">300 J USEFUL</text>
         <text x="750" y="98" text-anchor="middle" font-size="25" font-weight="700" fill="#334155">Kinetic store (moving car)</text>
-
         <rect x="550" y="142" width="400" height="100" rx="16" fill="#fef2f2" stroke="#dc2626" stroke-width="5"/>
         <text x="750" y="186" text-anchor="middle" font-size="31" font-weight="900" fill="#dc2626">700 J WASTED</text>
         <text x="750" y="222" text-anchor="middle" font-size="25" font-weight="700" fill="#334155">Thermal store of surroundings</text>
-
         <rect x="1005" y="45" width="405" height="170" rx="18" fill="#eff6ff" stroke="#0284c7" stroke-width="5"/>
         <text x="1207" y="108" text-anchor="middle" font-size="36" font-weight="900" fill="#0284c7">TOTAL = 1000 J</text>
         <text x="1207" y="156" text-anchor="middle" font-size="27" font-weight="700" fill="#334155">300 J + 700 J = 1000 J ✓</text>
       </svg>
-      <div class="rule-strip" data-s="1"><b>Energy cannot be created or destroyed</b> — "wasted" energy simply <b>dissipates</b> into the surroundings’ thermal store!</div>
+      <div class="rule-strip" data-s="1"><b>Energy cannot be created or destroyed</b> — only transferred between stores!</div>
     </div>
   </section>
 
-  <!-- S6: SANKEY DIAGRAMS -->
+  <!-- S8: WHERE DOES WASTED ENERGY GO? (2026 GD GLOWING BRAKE DISC!) -->
+  <section class="ps" data-nomatch>
+    <h2>Where does <span class="em">wasted energy</span> go?</h2>
+    <div style="display:flex;gap:34px;align-items:center;flex:1;min-height:0">
+      <div style="flex:1.1">
+        <img class="photo-bare" src="img/pptx-hot-brake-disc.webp" alt="Glowing red-hot race car brake disc dissipating kinetic energy into thermal energy by friction" style="max-height:490px">
+      </div>
+      <div class="pt-stack" style="flex:0.9;gap:22px">
+        <div class="pt-item" style="--pc:#dc2626"><div class="pt-b">Wasted energy is <b>NEVER destroyed</b>!</div></div>
+        <div class="pt-item" style="--pc:#d97706" data-s="1"><div class="pt-b">It <b>dissipates</b> (spreads out) into the <b>thermal store of the surroundings</b>.</div></div>
+        <div class="pt-item" style="--pc:#0284c7" data-s="2"><div class="pt-b">Spread-out heat is much harder to use again.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S9: SANKEY DIAGRAMS -->
   <section class="ps" data-nomatch>
     <h2>Reading a <span class="em">Sankey diagram</span></h2>
     <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px">
@@ -167,30 +223,69 @@
           <text x="558" y="220" fill="#dc2626">75 J Wasted heat (75%)</text>
         </g>
       </svg>
-      <div class="trap-box" data-s="1"><div><b>⚠ SCALE RULE:</b> The <b>WIDTH</b> of each arrow is drawn strictly to scale (useful goes straight ahead; wasted bends downwards)!</div></div>
+      <div class="trap-box" data-s="1"><div><b>⚠ SCALE RULE:</b> The <b>WIDTH</b> of each arrow is drawn to scale — useful goes straight ahead; wasted bends down!</div></div>
     </div>
   </section>
 
-  <!-- S7: EFFICIENCY EQUATION -->
+  <!-- S10: USEFUL VS WASTED — FILAMENT VS LED (2026 GD PHOTOS) -->
   <section class="ps" data-nomatch>
-    <h2>Calculating <span class="em">efficiency</span></h2>
-    <div class="mid" style="font-size:33px;margin-bottom:14px">Efficiency tells us what fraction (or percentage) of the total input energy is transferred <b>usefully</b>:</div>
-    <div class="eq-card learn" style="margin-bottom:18px">
-      <div class="eq-words">
-        <span>efficiency =</span>
-        <span class="eq-frac"><span>useful energy output (J)</span><span>total energy input (J)</span></span>
-        <span>× 100%</span>
+    <h2>Filament lamp vs <span class="em">LED</span></h2>
+    <div style="display:flex;gap:40px;align-items:center;flex:1;min-height:0">
+      <div style="flex:1;text-align:center">
+        <img class="photo-bare" src="img/pptx-tungsten-bulbs.webp" alt="Glowing hot tungsten filament bulbs" style="height:320px">
+        <div style="font:900 36px/1.1 'Barlow Condensed',sans-serif;color:#dc2626;text-transform:uppercase;margin-top:14px">Filament bulb · ~10% efficient</div>
+        <div class="cap-txt">90% wasted warming the glass &amp; air!</div>
+      </div>
+      <div style="flex:1;text-align:center" data-s="1">
+        <img class="photo-cut" src="img/pptx-led-bulb.webp" alt="Modern energy-efficient LED light bulb" style="height:320px;margin:0 auto">
+        <div style="font:900 36px/1.1 'Barlow Condensed',sans-serif;color:#15803d;text-transform:uppercase;margin-top:14px">LED bulb · ~85% efficient</div>
+        <div class="cap-txt">Stays cool — far less energy wasted!</div>
       </div>
     </div>
-    <div class="eq-vars" data-s="1" style="grid-template-columns:1fr 1fr">
-      <div style="--vc:#005e22"><b>Two valid forms:</b> percentage (<b>25%</b>) OR decimal (<b>0.25</b>) — NO units!</div>
-      <div style="--vc:#1565c0"><b>Rearranged:</b> <b>useful = eff × input</b> &nbsp;|&nbsp; <b>input = useful ÷ eff</b></div>
-      <div style="--vc:#a85d00"><b>Unit trap:</b> match both in <b>J</b> (or both in <b>kJ</b>) before dividing!</div>
-      <div style="--vc:#c62828"><b>Sanity check:</b> efficiency can <b>NEVER exceed 100%</b> (or 1.0)!</div>
+  </section>
+
+  <!-- S11: EFFICIENCY EQUATION -->
+  <section class="ps" data-nomatch>
+    <h2>Calculating <span class="em">efficiency</span></h2>
+    <div style="display:flex;gap:34px;align-items:center;flex:1;min-height:0">
+      <div style="flex:1.3;display:flex;flex-direction:column;gap:18px">
+        <div class="eq-card learn">
+          <div class="eq-words">
+            <span>efficiency =</span>
+            <span class="eq-frac"><span>useful energy output (J)</span><span>total energy input (J)</span></span>
+            <span>× 100%</span>
+          </div>
+        </div>
+        <div class="eq-vars" data-s="1" style="grid-template-columns:1fr 1fr">
+          <div style="--vc:#005e22"><b>NO units:</b> write as <b>%</b> (25%) or <b>decimal</b> (0.25)</div>
+          <div style="--vc:#c62828"><b>Sanity check:</b> NEVER exceeds <b>100%</b> (or 1.0)!</div>
+        </div>
+      </div>
+      <div style="flex:0.6;text-align:center">
+        <img class="photo-cut" src="img/pptx-led-bulb.webp" alt="LED bulb" style="max-height:330px;margin:0 auto">
+        <div class="cap-txt">Match J with J (or kJ with kJ)!</div>
+      </div>
     </div>
   </section>
 
-  <!-- S8: INTERACTIVE DEVICE EFFICIENCY COMPARATOR -->
+  <!-- S12: IMPROVING EFFICIENCY (2026 GD REAL PHOTOS) -->
+  <section class="ps" data-nomatch>
+    <h2>Reducing <span class="em">wasted energy</span></h2>
+    <div style="display:flex;gap:36px;align-items:center;flex:1;min-height:0">
+      <div style="flex:1;text-align:center">
+        <img class="photo-bare" src="img/pptx-oiling-gears.webp" alt="Adding lubricating oil to metal machine gears to reduce friction" style="height:310px">
+        <div style="font:900 34px/1.1 'Barlow Condensed',sans-serif;color:#0284c7;text-transform:uppercase;margin-top:12px">Lubrication</div>
+        <div class="cap-txt">Reduces <b>friction</b> → less unwanted heating</div>
+      </div>
+      <div style="flex:1;text-align:center" data-s="1">
+        <img class="photo-cut" src="img/pptx-cavity-wall.webp" alt="House brick cavity wall filled with thermal insulation" style="height:310px;margin:0 auto">
+        <div style="font:900 34px/1.1 'Barlow Condensed',sans-serif;color:#15803d;text-transform:uppercase;margin-top:12px">Thermal insulation</div>
+        <div class="cap-txt">Slows <b>heat transfer</b> to the surroundings</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S13: INTERACTIVE DEVICE EFFICIENCY COMPARATOR -->
   <section class="ps" data-nomatch>
     <h2>Try it: <span class="em">compare efficiency</span></h2>
     <div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:22px">
@@ -211,52 +306,56 @@
     </div>
   </section>
 
-  <!-- S9: YOUR TURN (.ep-pair) -->
+  <!-- S14: WORKED EXAMPLE (SPLIT FROM OLD S9) -->
   <section class="ps" data-nomatch>
-    <i class="sico wb"></i>
-    <h2>Efficiency: <span class="em">your turn</span></h2>
-    <div class="ep-pair">
-      <div class="ep-ex">
-        <div class="ep-h">Worked example <span class="nt">(motor)</span></div>
-        <div class="ep-step">A motor receives <b>800 J</b> electrically and lifts a load by <b>520 J</b>. Find its efficiency.</div>
-        <div class="ep-step">Efficiency = (520 ÷ 800) × 100%</div>
-        <div class="ep-step">Wasted thermal energy = 800 − 520 = <b>280 J</b></div>
-        <div class="ep-ans">Efficiency = 65% (or 0.65)</div>
+    <h2>Worked example: <span class="em">efficiency</span></h2>
+    <div style="display:flex;gap:34px;align-items:center;flex:1;min-height:0">
+      <div class="ep-ex" style="flex:1.25">
+        <div class="ep-h">Electric motor lifting a load</div>
+        <div class="ep-step">Input = <b>800 J</b> · Useful lift = <b>520 J</b>. Find efficiency.</div>
+        <div class="ep-step" data-s="1">Efficiency = (520 ÷ 800) × 100%</div>
+        <div class="ep-step" data-s="2">Wasted heat = 800 − 520 = <b>280 J</b></div>
+        <div class="ep-ans" data-s="3">Efficiency = 65% (or 0.65)</div>
       </div>
-      <div class="ep-try">
-        <div class="ep-h">Your turn (whiteboards)</div>
-        <div class="ep-step"><b>1.</b> A lamp receives <span class="ep-chg">200 J</span> and outputs <span class="ep-chg">50 J</span> light. Find efficiency.<div data-s="1" style="color:#005e22;font-weight:800;margin-top:4px">→ (50 ÷ 200) × 100% = <b>25%</b></div></div>
-        <div class="ep-step"><b>2.</b> A kettle uses <span class="ep-chg">400 J</span> and wastes <span class="ep-chg">60 J</span> to air. Find efficiency.<div data-s="2" style="color:#005e22;font-weight:800;margin-top:4px">→ Useful = 340 J → (340 ÷ 400) × 100% = <b>85%</b></div></div>
-        <div class="ep-step"><b>3.</b> A <span class="ep-chg">40%</span> engine gets <span class="ep-chg">500 J</span> fuel. Find useful output.<div data-s="3" style="color:#005e22;font-weight:800;margin-top:4px">→ 0.40 × 500 = <b>200 J</b></div></div>
+      <div style="flex:0.75">
+        <img class="photo-bare" src="img/pptx-oiling-gears.webp" alt="Oiled gears inside an electric motor mechanism" style="max-height:360px">
       </div>
     </div>
   </section>
 
-  <!-- S10: WHITEBOARDS DRILL -->
+  <!-- S15: YOUR TURN 1 — DIRECT & WASTED SUBTRACTION (SPLIT FROM OLD S9) -->
   <section class="ps" data-nomatch>
     <i class="sico wb"></i>
-    <h2>Whiteboards: <span class="em">efficiency</span></h2>
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:16px">
-      <div style="font:700 31px/1.25 'Barlow',sans-serif;color:#222">Solve <b>1 → 3</b> on your whiteboard — efficiency can NEVER exceed <b>100%</b>!</div>
-      <span class="eq-pill learn">Eff = Useful ÷ Input</span>
-    </div>
-    <div class="calc-drill">
-      <div class="calc-drill-row" style="--pc:#1565c0">
-        <div class="calc-drill-q"><b>1. Direct SI:</b> A wind turbine receives <b>600 J</b> of wind KE and outputs <b>240 J</b> electrically. Find efficiency.</div>
-        <div class="calc-drill-a" data-s="1">(240 ÷ 600) × 100% = <b>40%</b> (or 0.40)</div>
+    <h2>Your turn: <span class="em">efficiency</span></h2>
+    <div class="calc-drill" style="flex:1;justify-content:center;gap:24px">
+      <div class="calc-drill-row" style="--pc:#0284c7">
+        <div class="calc-drill-q"><b>1.</b> A lamp receives <b>200 J</b> and outputs <b>50 J</b> light. Find efficiency.</div>
+        <div class="calc-drill-a" data-s="1">(50 ÷ 200) × 100% = <b>25%</b> (or 0.25)</div>
       </div>
+      <div class="calc-drill-row" style="--pc:#15803d">
+        <div class="calc-drill-q"><b>2.</b> A kettle uses <b>400 J</b> and wastes <b>60 J</b>. Find efficiency.</div>
+        <div class="calc-drill-a" data-s="2">Useful = 340 J → (340 ÷ 400) × 100% = <b>85%</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S16: YOUR TURN 2 — UNIT TRAP & REARRANGE (SPLIT FROM OLD S10) -->
+  <section class="ps" data-nomatch>
+    <i class="sico wb"></i>
+    <h2>Unit traps &amp; <span class="em">rearranging</span></h2>
+    <div class="calc-drill" style="flex:1;justify-content:center;gap:24px">
       <div class="calc-drill-row" style="--pc:#a85d00">
-        <div class="calc-drill-q"><b>2. Unit trap:</b> A drill takes in <b>2.0 kJ</b> and outputs <b>1400 J</b> usefully. Calculate efficiency.</div>
-        <div class="calc-drill-a" data-s="2">Input = 2000 J → (1400 ÷ 2000) × 100% = <b>70%</b></div>
+        <div class="calc-drill-q"><b>1. Unit trap:</b> A drill takes in <b>2.0 kJ</b> and outputs <b>1400 J</b> usefully. Efficiency?</div>
+        <div class="calc-drill-a" data-s="1">Input = 2000 J → (1400 ÷ 2000) × 100% = <b>70%</b></div>
       </div>
       <div class="calc-drill-row" style="--pc:#6a1b9a">
-        <div class="calc-drill-q"><b>3. Rearrange:</b> A crane is <b>60%</b> efficient and does <b>1800 J</b> useful work. Find total input energy.</div>
-        <div class="calc-drill-a" data-s="3">Input = 1800 ÷ 0.60 = <b>3000 J</b> (3.0 kJ)</div>
+        <div class="calc-drill-q"><b>2. Rearrange:</b> A <b>60%</b> crane does <b>1800 J</b> useful work. Find total input.</div>
+        <div class="calc-drill-a" data-s="2">Input = 1800 ÷ 0.60 = <b>3000 J</b> (3.0 kJ)</div>
       </div>
     </div>
   </section>
 
-  <!-- S11: TRUE OR FALSE -->
+  <!-- S17: TRUE OR FALSE -->
   <section class="ps" data-nomatch>
     <h2>True or false: <span class="em">energy</span></h2>
     <div class="tfmid">
@@ -270,7 +369,7 @@
     </div>
   </section>
 
-  <!-- S12: HINGE CHECK -->
+  <!-- S18: HINGE CHECK -->
   <section class="ps" data-nomatch>
     <i class="sico qc"></i>
     <h2>Check: <span class="em">efficiency</span></h2>
@@ -284,7 +383,7 @@
     <div class="rule-strip" data-s="1">✓ Energy is NEVER destroyed (400 J dissipated thermally), and efficiency is ALWAYS useful ÷ total (≤ 100%)!</div>
   </section>
 
-  <!-- S13–S21: LIVE EXAM BANK (P4b-01, P4b-02, P4b-06) -->
+  <!-- S19–S27: LIVE EXAM BANK (P4b-01, P4b-02, P4b-06) -->
   <section class="ps" data-nomatch><h2>Exam Q1: <span class="em">stores &amp; Sankey</span></h2><div data-comp="examq" data-id="P4b-01" data-view="question" data-nohd="1"></div></section>
   <section class="ps" data-nomatch><h2>Mark scheme: <span class="em">Sankey (a)</span></h2><div data-comp="examq" data-id="P4b-01" data-part="a" data-view="answer" data-nohd="1"></div></section>
   <section class="ps" data-nomatch><h2>Mark scheme: <span class="em">Sankey (b)</span></h2><div data-comp="examq" data-id="P4b-01" data-part="b" data-view="answer" data-nohd="1"></div></section>

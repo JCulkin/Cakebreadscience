@@ -1,451 +1,464 @@
 {
-  "topic": "physics/2c",
-  "source": "4 - Electric Circuits.pptx",
-  "total": 120,
-  "origTotal": 120,
-  "slideRange": "1-120",
+  "topic": "physics/2c2",
+  "source": "2c - Electric Circuits (slides).pptx",
+  "total": 65,
+  "origTotal": 129,
+  "slideRange": "65-130",
   "slides": [
     {
       "num": 1,
-      "origNum": 58,
+      "origNum": 65,
       "img": "/lessons/diff/pptx/physics-2c2/slide-01.webp",
-      "title": "4.4 Series & parallel circuits",
-      "text": "4.4 Series & parallel circuits Why are half the Christmas lights not working? 2.7 – 2.8"
+      "title": "2c.4 Series & parallel circuits",
+      "text": "2c.4 Series & parallel circuits Why are half the Christmas lights not working? 2.7 – 2.8"
     },
     {
       "num": 2,
-      "origNum": 59,
+      "origNum": 66,
       "img": "/lessons/diff/pptx/physics-2c2/slide-02.webp",
-      "title": "Circuits",
-      "text": "Circuits A circuit consists of wires (shown by straight lines) components (shown by symbols) junctions (where lines meet)"
-    },
-    {
-      "num": 3,
-      "origNum": 60,
-      "img": "/lessons/diff/pptx/physics-2c2/slide-03.webp",
-      "title": "Series vs Parallel",
-      "text": "Series vs Parallel Series circuits : All components connected in a single line The same current flows through every component If one component breaks, the circuit is broken Parallel circuits : Components connected across multiple paths The voltage across each component is the same. If one component breaks, the others still work."
-    },
-    {
-      "num": 4,
-      "origNum": 61,
-      "img": "/lessons/diff/pptx/physics-2c2/slide-04.webp",
       "title": "Components",
       "text": "Components Fuse Melts under high current, breaking a circuit safely."
     },
     {
+      "num": 3,
+      "origNum": 67,
+      "img": "/lessons/diff/pptx/physics-2c2/slide-03.webp",
+      "title": "Circuits",
+      "text": "Circuits A circuit consists of wires (shown by straight lines) components (shown by symbols) junctions (where lines meet)"
+    },
+    {
+      "num": 4,
+      "origNum": 68,
+      "img": "/lessons/diff/pptx/physics-2c2/slide-04.webp",
+      "title": "Series vs Parallel",
+      "text": "Series vs Parallel Series circuits : All components connected in a single line The same current flows through every component If one component breaks, the circuit is broken Parallel circuits : Components connected across multiple paths The voltage across each component is the same If one component breaks, the others still work."
+    },
+    {
       "num": 5,
-      "origNum": 62,
+      "origNum": 69,
       "img": "/lessons/diff/pptx/physics-2c2/slide-05.webp",
-      "title": "PPTX Slide 62",
+      "title": "PPTX Slide 69",
       "text": ""
     },
     {
       "num": 6,
-      "origNum": 63,
+      "origNum": 70,
       "img": "/lessons/diff/pptx/physics-2c2/slide-06.webp",
-      "title": "PPTX Slide 63",
+      "title": "PPTX Slide 70",
       "text": ""
     },
     {
       "num": 7,
-      "origNum": 64,
+      "origNum": 71,
       "img": "/lessons/diff/pptx/physics-2c2/slide-07.webp",
-      "title": "Series Circuit a circuit where there is only one path for the current from the source thro",
-      "text": "Series Circuit a circuit where there is only one path for the current from the source through all of the components and back to the source. Parallel Circuit a circuit where there is more than one path for current to take before returning back to the source."
-    },
-    {
-      "num": 8,
-      "origNum": 65,
-      "img": "/lessons/diff/pptx/physics-2c2/slide-08.webp",
-      "title": "PPTX Slide 65",
+      "title": "PPTX Slide 71",
       "text": ""
     },
     {
-      "num": 9,
-      "origNum": 66,
-      "img": "/lessons/diff/pptx/physics-2c2/slide-09.webp",
+      "num": 8,
+      "origNum": 72,
+      "img": "/lessons/diff/pptx/physics-2c2/slide-08.webp",
       "title": "Current",
       "text": "Current Potential difference Resistance"
     },
     {
-      "num": 10,
-      "origNum": 67,
-      "img": "/lessons/diff/pptx/physics-2c2/slide-10.webp",
+      "num": 9,
+      "origNum": 73,
+      "img": "/lessons/diff/pptx/physics-2c2/slide-09.webp",
       "title": "Current (measured in amps - A) The amount of electric charge that flows per second.",
-      "text": "Current (measured in amps - A) The amount of electric charge that flows per second. Resistance (measured in ohms - Ω ) The difficulty to pass an electric current through a conductor/component/circuit-branch. Potential Difference (measured in volts - V) The difference in (electric) potential energy between two points. The amount of energy required/gained to move 1 coulomb between two points. Not a proper definition: the ‘electric pressure’ on electrons in a circuit. REMINDER REMINDER"
+      "text": "Current (measured in amps - A) The amount of electric charge that flows per second. Resistance (measured in ohms - Ω ) The difficulty to pass an electric current through a conductor, component or part of a circuit. Potential Difference (measured in volts - V) The amount of energy transferred by each coulomb of charge REMINDER REMINDER"
     },
     {
-      "num": 11,
-      "origNum": 68,
-      "img": "/lessons/diff/pptx/physics-2c2/slide-11.webp",
+      "num": 10,
+      "origNum": 74,
+      "img": "/lessons/diff/pptx/physics-2c2/slide-10.webp",
       "title": "Current in a series circuit",
       "text": "Current in a series circuit If the current here is 2 amps… The current here will be… And the current here will be… ?A ?A ?A The current in a series circuit is THE SAME at any point"
     },
     {
-      "num": 12,
-      "origNum": 69,
-      "img": "/lessons/diff/pptx/physics-2c2/slide-12.webp",
+      "num": 11,
+      "origNum": 75,
+      "img": "/lessons/diff/pptx/physics-2c2/slide-11.webp",
       "title": "Current in a parallel circuit",
       "text": "Current in a parallel circuit A PARALLEL circuit is one where the current has a “choice of routes” Here comes the current… And the rest will go down here… Half of the current will go down here (assuming the bulbs are the same)… ?A ?A ?A The current in a parallel circuit SPLITS UP through each junction"
     },
     {
-      "num": 13,
-      "origNum": 70,
-      "img": "/lessons/diff/pptx/physics-2c2/slide-13.webp",
+      "num": 12,
+      "origNum": 76,
+      "img": "/lessons/diff/pptx/physics-2c2/slide-12.webp",
       "title": "Some example questions…",
       "text": "Some example questions… 3A ?A ?A ?A ?A ?A 6A 1A each 4A 2A"
     },
     {
-      "num": 14,
-      "origNum": 71,
-      "img": "/lessons/diff/pptx/physics-2c2/slide-14.webp",
+      "num": 13,
+      "origNum": 77,
+      "img": "/lessons/diff/pptx/physics-2c2/slide-13.webp",
       "title": "Work out the current at points a and b in each circuit",
       "text": "Work out the current at points a and b in each circuit"
     },
     {
-      "num": 15,
-      "origNum": 72,
-      "img": "/lessons/diff/pptx/physics-2c2/slide-15.webp",
+      "num": 14,
+      "origNum": 78,
+      "img": "/lessons/diff/pptx/physics-2c2/slide-14.webp",
       "title": "Potential difference in a series circuit",
       "text": "Potential difference in a series circuit V V V If the voltage across the battery is 4.5V… …and these bulbs are all identical… …what will the voltage across each bulb be? 1.5V Potential difference in a series circuit “SPLITS UP” over each component"
     },
     {
-      "num": 16,
-      "origNum": 73,
-      "img": "/lessons/diff/pptx/physics-2c2/slide-16.webp",
+      "num": 15,
+      "origNum": 79,
+      "img": "/lessons/diff/pptx/physics-2c2/slide-15.webp",
       "title": "Potential difference in a series circuit",
       "text": "Potential difference in a series circuit V V If the voltage across the battery is 4.5V… …what will the voltage across two bulbs be? 3V"
     },
     {
-      "num": 17,
-      "origNum": 74,
-      "img": "/lessons/diff/pptx/physics-2c2/slide-17.webp",
+      "num": 16,
+      "origNum": 80,
+      "img": "/lessons/diff/pptx/physics-2c2/slide-16.webp",
       "title": "Potential difference in a parallel circuit",
       "text": "Potential difference in a parallel circuit If the voltage across the batteries is 4V… What is the voltage here? And here? V V 4V 4V Potential difference in a parallel circuit STAYS THE SAME across each “route”"
     },
     {
-      "num": 18,
-      "origNum": 75,
-      "img": "/lessons/diff/pptx/physics-2c2/slide-18.webp",
+      "num": 17,
+      "origNum": 81,
+      "img": "/lessons/diff/pptx/physics-2c2/slide-17.webp",
       "title": "Summary",
       "text": "Summary In a SERIES circuit: Current is THE SAME at any point Potential difference SPLITS UP over each component In a PARALLEL circuit: Current SPLITS UP down each “route” Potential difference is THE SAME across each ”route”"
     },
     {
-      "num": 19,
-      "origNum": 76,
-      "img": "/lessons/diff/pptx/physics-2c2/slide-19.webp",
+      "num": 18,
+      "origNum": 82,
+      "img": "/lessons/diff/pptx/physics-2c2/slide-18.webp",
       "title": "Resistance",
       "text": "Resistance In series circuits it simply adds up . E.g. If circuit 1 has resistance 40 Ω , circuit 2 has 80 Ω In parallel circuits, resistance decreases with additional branches because there’s more pathways for current to flow Not usually calculated in GCSE! 1 2"
     },
     {
-      "num": 20,
-      "origNum": 77,
-      "img": "/lessons/diff/pptx/physics-2c2/slide-20.webp",
+      "num": 19,
+      "origNum": 83,
+      "img": "/lessons/diff/pptx/physics-2c2/slide-19.webp",
       "title": "V 1 = A 1 = A 2 = A 3 =",
       "text": "V 1 = A 1 = A 2 = A 3 ="
     },
     {
+      "num": 20,
+      "origNum": 84,
+      "img": "/lessons/diff/pptx/physics-2c2/slide-20.webp",
+      "title": "WS1",
+      "text": "WS1"
+    },
+    {
       "num": 21,
-      "origNum": 78,
+      "origNum": 85,
       "img": "/lessons/diff/pptx/physics-2c2/slide-21.webp",
       "title": "WS1",
       "text": "WS1"
     },
     {
       "num": 22,
-      "origNum": 79,
+      "origNum": 86,
       "img": "/lessons/diff/pptx/physics-2c2/slide-22.webp",
       "title": "WS1",
       "text": "WS1"
     },
     {
       "num": 23,
-      "origNum": 80,
+      "origNum": 87,
       "img": "/lessons/diff/pptx/physics-2c2/slide-23.webp",
-      "title": "WS1",
-      "text": "WS1"
+      "title": "WS2",
+      "text": "WS2"
     },
     {
       "num": 24,
-      "origNum": 81,
+      "origNum": 88,
       "img": "/lessons/diff/pptx/physics-2c2/slide-24.webp",
       "title": "WS2",
       "text": "WS2"
     },
     {
       "num": 25,
-      "origNum": 82,
+      "origNum": 89,
       "img": "/lessons/diff/pptx/physics-2c2/slide-25.webp",
-      "title": "WS2",
-      "text": "WS2"
+      "title": "PPTX Slide 89",
+      "text": ""
     },
     {
       "num": 26,
-      "origNum": 83,
+      "origNum": 90,
       "img": "/lessons/diff/pptx/physics-2c2/slide-26.webp",
-      "title": "PPTX Slide 83",
+      "title": "PPTX Slide 90",
       "text": ""
     },
     {
       "num": 27,
-      "origNum": 84,
+      "origNum": 91,
       "img": "/lessons/diff/pptx/physics-2c2/slide-27.webp",
-      "title": "PPTX Slide 84",
-      "text": ""
-    },
-    {
-      "num": 28,
-      "origNum": 85,
-      "img": "/lessons/diff/pptx/physics-2c2/slide-28.webp",
       "title": "1",
       "text": "1 2 3 4"
     },
     {
+      "num": 28,
+      "origNum": 92,
+      "img": "/lessons/diff/pptx/physics-2c2/slide-28.webp",
+      "title": "2c.5 Circuit problems",
+      "text": "2c.5 Circuit problems Why are ammeters in series and voltmeters in parallel?"
+    },
+    {
       "num": 29,
-      "origNum": 86,
+      "origNum": 93,
       "img": "/lessons/diff/pptx/physics-2c2/slide-29.webp",
-      "title": "4.5 Circuit problems",
-      "text": "4.5 Circuit problems Why are ammeters in series and voltmeters in parallel?"
+      "title": "In a SERIES circuit: Current is THE SAME at any point Potential difference SPLITS UP over ",
+      "text": "In a SERIES circuit: Current is THE SAME at any point Potential difference SPLITS UP over each component In a PARALLEL circuit: Current SPLITS UP down each “route” Potential difference is THE SAME across each ”route”"
     },
     {
       "num": 30,
-      "origNum": 87,
+      "origNum": 94,
       "img": "/lessons/diff/pptx/physics-2c2/slide-30.webp",
+      "title": "PHET circuits",
+      "text": "PHET circuits"
+    },
+    {
+      "num": 31,
+      "origNum": 95,
+      "img": "/lessons/diff/pptx/physics-2c2/slide-31.webp",
       "title": "V",
       "text": "V A C B Where will we find a voltage? V"
     },
     {
-      "num": 31,
-      "origNum": 88,
-      "img": "/lessons/diff/pptx/physics-2c2/slide-31.webp",
+      "num": 32,
+      "origNum": 96,
+      "img": "/lessons/diff/pptx/physics-2c2/slide-32.webp",
+      "title": "PPTX Slide 96",
+      "text": ""
+    },
+    {
+      "num": 33,
+      "origNum": 97,
+      "img": "/lessons/diff/pptx/physics-2c2/slide-33.webp",
+      "title": "Find A 1 A 2 A 3 A 4 A 5",
+      "text": "Find A 1 A 2 A 3 A 4 A 5"
+    },
+    {
+      "num": 34,
+      "origNum": 98,
+      "img": "/lessons/diff/pptx/physics-2c2/slide-34.webp",
+      "title": "Find A 1 A 2 V 1 V 2",
+      "text": "Find A 1 A 2 V 1 V 2 1. When R 1 = 2 Ohms R 2 = 10 Ohms"
+    },
+    {
+      "num": 35,
+      "origNum": 99,
+      "img": "/lessons/diff/pptx/physics-2c2/slide-35.webp",
       "title": "V 1 = A 1 = A 2 = A 3 =",
       "text": "V 1 = A 1 = A 2 = A 3 ="
     },
     {
-      "num": 32,
-      "origNum": 89,
-      "img": "/lessons/diff/pptx/physics-2c2/slide-32.webp",
-      "title": "Find A 1 A 2 V 1",
-      "text": "Find A 1 A 2 V 1 1. When R 1 = 1 Ohms R 2 = 2 Ohms R 3 = 3 Ohms 2. When R 1 = 200 Ohms R 2 = 70 Ohms R 3 = 650 Ohms"
-    },
-    {
-      "num": 33,
-      "origNum": 90,
-      "img": "/lessons/diff/pptx/physics-2c2/slide-33.webp",
-      "title": "Find A 1 A 2 V 1 V 2",
-      "text": "Find A 1 A 2 V 1 V 2 1. When R 1 = 2 Ohms R 2 = 10 Ohms 2. When R 1 = 15 Ohms R 2 = 5 Ohms 3. When R 1 = 40 Ohms R 2 = 20 Ohms http://www.matter.org.uk/schools/Content/Resistors/Default.htm"
-    },
-    {
-      "num": 34,
-      "origNum": 91,
-      "img": "/lessons/diff/pptx/physics-2c2/slide-34.webp",
-      "title": "Find: A 1 A 2 A 3 A 4 A 5 V 1 V 2",
-      "text": "Find: A 1 A 2 A 3 A 4 A 5 V 1 V 2 1. When R 1 = 6 Ohms R 2 = 3 Ohms 2. When R 1 = 20 Ohms R 2 = 30 Ohms 3. When R 1 = 400 Ohms R 2 = 600 Ohms"
-    },
-    {
-      "num": 35,
-      "origNum": 92,
-      "img": "/lessons/diff/pptx/physics-2c2/slide-35.webp",
-      "title": "Find A 1 A 2 V 1",
-      "text": "Find A 1 A 2 V 1 1. When R 1 = 5 Ohms R 2 = 2 Ohms R 3 = 2 Ohms 2. When R 1 = 200 Ohms R 2 = 300 Ohms R 3 = 150 Ohms"
-    },
-    {
       "num": 36,
-      "origNum": 93,
+      "origNum": 100,
       "img": "/lessons/diff/pptx/physics-2c2/slide-36.webp",
-      "title": "PPTX Slide 93",
-      "text": ""
+      "title": "Find: A 1 A 2 A 3 A 4 A 5 V 1 V 2",
+      "text": "Find: A 1 A 2 A 3 A 4 A 5 V 1 V 2 1. When R 1 = 6 Ohms R 2 = 3 Ohms"
     },
     {
       "num": 37,
-      "origNum": 94,
+      "origNum": 101,
       "img": "/lessons/diff/pptx/physics-2c2/slide-37.webp",
+      "title": "Find A 1 A 2 V 1",
+      "text": "Find A 1 A 2 V 1 1. When R 1 = 5 Ohms R 2 = 2 Ohms R 3 = 2 Ohms A 2 = 0.5 Amps"
+    },
+    {
+      "num": 38,
+      "origNum": 102,
+      "img": "/lessons/diff/pptx/physics-2c2/slide-38.webp",
+      "title": "PPTX Slide 102",
+      "text": ""
+    },
+    {
+      "num": 39,
+      "origNum": 103,
+      "img": "/lessons/diff/pptx/physics-2c2/slide-39.webp",
       "title": "Increase the voltage over the range of the powerpack. Record the current (measured in Amps",
       "text": "Increase the voltage over the range of the powerpack. Record the current (measured in Amps) for each voltage value in a neat table . Do this for the following: Series circuit with 1 lamp Series circuit with two lamps Parallel circuit with two lamps Plot all three sets of values on a single scatter graph Add a line of best fit to each. Measure the gradient of each. What does it tell you? hint: Write a short conclusion about Introductory C ircuits P ractical A A A The ammeter should be next to the battery"
     },
     {
-      "num": 38,
-      "origNum": 95,
-      "img": "/lessons/diff/pptx/physics-2c2/slide-38.webp",
+      "num": 40,
+      "origNum": 104,
+      "img": "/lessons/diff/pptx/physics-2c2/slide-40.webp",
       "title": "Increase the voltage over the range of the powerpack. Record the current (measured in Amps",
       "text": "Increase the voltage over the range of the powerpack. Record the current (measured in Amps) for each voltage value in a neat table . Do this for the following: Series circuit with 1 lamp Series circuit with two lamps Parallel circuit with two lamps Plot all three sets of values on a single scatter graph Introductory C ircuits P ractical A A A The ammeter should be next to the battery"
     },
     {
-      "num": 39,
-      "origNum": 96,
-      "img": "/lessons/diff/pptx/physics-2c2/slide-39.webp",
+      "num": 41,
+      "origNum": 105,
+      "img": "/lessons/diff/pptx/physics-2c2/slide-41.webp",
       "title": "Conclusions The circuit with the least resistance is… because… As the voltage increases… (",
       "text": "Conclusions The circuit with the least resistance is… because… As the voltage increases… (say two things)"
     },
     {
-      "num": 40,
-      "origNum": 97,
-      "img": "/lessons/diff/pptx/physics-2c2/slide-40.webp",
-      "title": "PPTX Slide 97",
-      "text": ""
-    },
-    {
-      "num": 41,
-      "origNum": 98,
-      "img": "/lessons/diff/pptx/physics-2c2/slide-41.webp",
-      "title": "4.6 Special components",
-      "text": "4.6 Special components 2.9 What’s the difference between charge and current ?"
-    },
-    {
       "num": 42,
-      "origNum": 99,
-      "img": "/lessons/diff/pptx/physics-2c2/slide-42.webp",
-      "title": "Filament inside a lightbulb",
-      "text": "Filament inside a lightbulb"
-    },
-    {
-      "num": 43,
-      "origNum": 100,
-      "img": "/lessons/diff/pptx/physics-2c2/slide-43.webp",
-      "title": "As the p.d . (voltage) going through the bulb increases the resistance of the bulb increas",
-      "text": "As the p.d . (voltage) going through the bulb increases the resistance of the bulb increases (the gradient of the line gets less steep) This is because the temperature of the filament wire increases, this causes the lattice atoms to vibrate more and more collisions with the electrons carrying the current."
-    },
-    {
-      "num": 44,
-      "origNum": 101,
-      "img": "/lessons/diff/pptx/physics-2c2/slide-44.webp",
-      "title": "PPTX Slide 101",
-      "text": ""
-    },
-    {
-      "num": 45,
-      "origNum": 102,
-      "img": "/lessons/diff/pptx/physics-2c2/slide-45.webp",
-      "title": "Circuit components",
-      "text": "Circuit components"
-    },
-    {
-      "num": 46,
-      "origNum": 103,
-      "img": "/lessons/diff/pptx/physics-2c2/slide-46.webp",
-      "title": "Bulbs for testing circuits",
-      "text": "Bulbs for testing circuits Sometimes you can’t be sure if a circuit is working or not – e.g. when varying the voltage on a resistor or diode A testing bulb can be inserted in series, clearly glowing if the circuit is working"
-    },
-    {
-      "num": 47,
-      "origNum": 104,
-      "img": "/lessons/diff/pptx/physics-2c2/slide-47.webp",
-      "title": "Resistor Directly proportional (V=IR) Diode Resistance depends on direction of current. Pr",
-      "text": "Resistor Directly proportional (V=IR) Diode Resistance depends on direction of current. Practically infinite in one direction. Allows a great current above a certain voltage Filament lamp Large current causes heating. Heating causes resistance increase. …therefore current not directly proportional to voltage"
-    },
-    {
-      "num": 48,
-      "origNum": 105,
-      "img": "/lessons/diff/pptx/physics-2c2/slide-48.webp",
-      "title": "How are the pictures linked?",
-      "text": "How are the pictures linked?"
-    },
-    {
-      "num": 49,
       "origNum": 106,
-      "img": "/lessons/diff/pptx/physics-2c2/slide-49.webp",
+      "img": "/lessons/diff/pptx/physics-2c2/slide-42.webp",
       "title": "PPTX Slide 106",
       "text": ""
     },
     {
-      "num": 50,
+      "num": 43,
       "origNum": 107,
+      "img": "/lessons/diff/pptx/physics-2c2/slide-43.webp",
+      "title": "2c.6 Special components",
+      "text": "2c.6 Special components 2.9 What’s the difference between charge and current ?"
+    },
+    {
+      "num": 44,
+      "origNum": 108,
+      "img": "/lessons/diff/pptx/physics-2c2/slide-44.webp",
+      "title": "Filament inside a lightbulb",
+      "text": "Filament inside a lightbulb"
+    },
+    {
+      "num": 45,
+      "origNum": 109,
+      "img": "/lessons/diff/pptx/physics-2c2/slide-45.webp",
+      "title": "As the p.d . (voltage) going through the bulb increases the resistance of the bulb increas",
+      "text": "As the p.d . (voltage) going through the bulb increases the resistance of the bulb increases (the gradient of the line gets less steep) This is because the temperature of the filament wire increases, this causes the lattice atoms to vibrate more and more collisions with the electrons carrying the current."
+    },
+    {
+      "num": 46,
+      "origNum": 110,
+      "img": "/lessons/diff/pptx/physics-2c2/slide-46.webp",
+      "title": "PPTX Slide 110",
+      "text": ""
+    },
+    {
+      "num": 47,
+      "origNum": 111,
+      "img": "/lessons/diff/pptx/physics-2c2/slide-47.webp",
+      "title": "Circuit components",
+      "text": "Circuit components"
+    },
+    {
+      "num": 48,
+      "origNum": 112,
+      "img": "/lessons/diff/pptx/physics-2c2/slide-48.webp",
+      "title": "Bulbs for testing circuits",
+      "text": "Bulbs for testing circuits Sometimes you can’t be sure if a circuit is working or not – e.g. when varying the voltage on a resistor or diode A testing bulb can be inserted in series, clearly glowing if the circuit is working"
+    },
+    {
+      "num": 49,
+      "origNum": 113,
+      "img": "/lessons/diff/pptx/physics-2c2/slide-49.webp",
+      "title": "Resistor Directly proportional (V=IR) Diode Resistance depends on direction of current. Pr",
+      "text": "Resistor Directly proportional (V=IR) Diode Resistance depends on direction of current. Practically infinite in one direction. Allows a great current above a certain voltage Filament lamp Large current causes heating. Heating causes resistance increase. …therefore current not directly proportional to voltage"
+    },
+    {
+      "num": 50,
+      "origNum": 114,
       "img": "/lessons/diff/pptx/physics-2c2/slide-50.webp",
+      "title": "How are the pictures linked?",
+      "text": "How are the pictures linked?"
+    },
+    {
+      "num": 51,
+      "origNum": 115,
+      "img": "/lessons/diff/pptx/physics-2c2/slide-51.webp",
+      "title": "PPTX Slide 115",
+      "text": ""
+    },
+    {
+      "num": 52,
+      "origNum": 116,
+      "img": "/lessons/diff/pptx/physics-2c2/slide-52.webp",
       "title": "Thermistors and LDRs",
       "text": "Thermistors and LDRs Negative Positive"
     },
     {
-      "num": 51,
-      "origNum": 108,
-      "img": "/lessons/diff/pptx/physics-2c2/slide-51.webp",
+      "num": 53,
+      "origNum": 117,
+      "img": "/lessons/diff/pptx/physics-2c2/slide-53.webp",
       "title": "Resistance of LDR/thermistor HIGH IN BASEMENTS",
       "text": "Resistance of LDR/thermistor HIGH IN BASEMENTS Dark Low"
     },
     {
-      "num": 52,
-      "origNum": 109,
-      "img": "/lessons/diff/pptx/physics-2c2/slide-52.webp",
+      "num": 54,
+      "origNum": 118,
+      "img": "/lessons/diff/pptx/physics-2c2/slide-54.webp",
       "title": "Thermistors and LDRs",
       "text": "Thermistors and LDRs Thermistors LDR Heat / light provides energy to free more electrons from the lattice More electrons – greater current Resistance lowers"
     },
     {
-      "num": 53,
-      "origNum": 110,
-      "img": "/lessons/diff/pptx/physics-2c2/slide-53.webp",
+      "num": 55,
+      "origNum": 119,
+      "img": "/lessons/diff/pptx/physics-2c2/slide-55.webp",
       "title": "Example Qs",
       "text": "Example Qs What happens to resistance as temperature of thermistor increases? Describe what happens to the current in a circuit as light intensity on a LDR decreases."
     },
     {
-      "num": 54,
-      "origNum": 111,
-      "img": "/lessons/diff/pptx/physics-2c2/slide-54.webp",
-      "title": "PPTX Slide 111",
+      "num": 56,
+      "origNum": 120,
+      "img": "/lessons/diff/pptx/physics-2c2/slide-56.webp",
+      "title": "PPTX Slide 120",
       "text": ""
     },
     {
-      "num": 55,
-      "origNum": 112,
-      "img": "/lessons/diff/pptx/physics-2c2/slide-55.webp",
+      "num": 57,
+      "origNum": 121,
+      "img": "/lessons/diff/pptx/physics-2c2/slide-57.webp",
       "title": "Thermistors and LDRs",
       "text": "Thermistor Light Dependent Resistor (LDR) LDR’s are used in circuits which automatically switch on lights when it gets dark, for example street lighting Thermistors can be used as thermostats in circuits which monitor &control the temperature of rooms, freezers & etc. Thermistors and LDRs"
     },
     {
-      "num": 56,
-      "origNum": 113,
-      "img": "/lessons/diff/pptx/physics-2c2/slide-56.webp",
+      "num": 58,
+      "origNum": 122,
+      "img": "/lessons/diff/pptx/physics-2c2/slide-58.webp",
       "title": "Graphs – potential difference vs. current",
       "text": "Graphs – potential difference vs. current Write on your graph: Why does the current stop increasing as the voltage increases? Hints: Think about collisions of electrons and ions, about resistance and about energy."
     },
     {
-      "num": 57,
-      "origNum": 114,
-      "img": "/lessons/diff/pptx/physics-2c2/slide-57.webp",
-      "title": "PPTX Slide 114",
+      "num": 59,
+      "origNum": 123,
+      "img": "/lessons/diff/pptx/physics-2c2/slide-59.webp",
+      "title": "PPTX Slide 123",
       "text": ""
     },
     {
-      "num": 58,
-      "origNum": 115,
-      "img": "/lessons/diff/pptx/physics-2c2/slide-58.webp",
+      "num": 60,
+      "origNum": 124,
+      "img": "/lessons/diff/pptx/physics-2c2/slide-60.webp",
       "title": "Variable resistor",
       "text": "Variable resistor In variable resistors there is a slide or dial used to manually change the resistance. It is made of a long piece of resistant wire wrapped around many times. The further the dial is moved, the move of the wire the current passes through, and so the greater the resistance"
     },
     {
-      "num": 59,
-      "origNum": 116,
-      "img": "/lessons/diff/pptx/physics-2c2/slide-59.webp",
+      "num": 61,
+      "origNum": 125,
+      "img": "/lessons/diff/pptx/physics-2c2/slide-61.webp",
       "title": "Variable resistor",
       "text": "Variable resistor"
     },
     {
-      "num": 60,
-      "origNum": 117,
-      "img": "/lessons/diff/pptx/physics-2c2/slide-60.webp",
-      "title": "PPTX Slide 117",
+      "num": 62,
+      "origNum": 126,
+      "img": "/lessons/diff/pptx/physics-2c2/slide-62.webp",
+      "title": "PPTX Slide 126",
       "text": ""
     },
     {
-      "num": 61,
-      "origNum": 118,
-      "img": "/lessons/diff/pptx/physics-2c2/slide-61.webp",
+      "num": 63,
+      "origNum": 127,
+      "img": "/lessons/diff/pptx/physics-2c2/slide-63.webp",
       "title": "In a SERIES circuit: Current is THE SAME at any point Potential difference SPLITS UP over ",
       "text": "In a SERIES circuit: Current is THE SAME at any point Potential difference SPLITS UP over each component In a PARALLEL circuit: Current SPLITS UP down each “route” Potential difference is THE SAME across each ”route” Summary"
     },
     {
-      "num": 62,
-      "origNum": 119,
-      "img": "/lessons/diff/pptx/physics-2c2/slide-62.webp",
+      "num": 64,
+      "origNum": 128,
+      "img": "/lessons/diff/pptx/physics-2c2/slide-64.webp",
       "title": "Potential Difference ( V ) is measured in Volts Current ( I ) is measured in Amps ( A ) Re",
       "text": "Potential Difference ( V ) is measured in Volts Current ( I ) is measured in Amps ( A ) Resistance ( R ) is measured in Ohms ( Ω ) A circuit consists of wires (shown by straight lines) components (shown by symbols) junctions (where lines meet) Two types of circuit: Series (one route) Parallel (multiple routes) Summary"
     },
     {
-      "num": 63,
-      "origNum": 120,
-      "img": "/lessons/diff/pptx/physics-2c2/slide-63.webp",
+      "num": 65,
+      "origNum": 129,
+      "img": "/lessons/diff/pptx/physics-2c2/slide-65.webp",
       "title": "Current (amps) The amount of electric charge that flows per second. 1 Amp = 1 Coulomb / se",
       "text": "Current (amps) The amount of electric charge that flows per second. 1 Amp = 1 Coulomb / second 1 Coulomb of charge is equivalent to 6.25 x 10 18 electrons Resistance (ohms) The difficulty to pass an electric current through a conductor/component/circuit-branch. The higher the resistance, the more electrical energy is converted into heat and radiation. Voltage / Potential Difference (volts) The difference in (electric) potential energy between two points. The amount of energy required/gained to move 1 coulomb between two points. Not a proper definition: the ‘electric pressure’ on electrons in a"
     }
-  ],
-  "lesson": "physics/2c2"
+  ]
 }

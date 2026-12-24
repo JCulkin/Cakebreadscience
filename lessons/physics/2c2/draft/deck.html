@@ -13,15 +13,22 @@
 <link rel="stylesheet" href="/lessons/tags.css">
 <link rel="stylesheet" href="/lessons/assets/exam-bank.css">
 <style>
+.photo-bare{width:100%;object-fit:cover;border-radius:16px;box-shadow:0 8px 22px rgba(0,0,0,.15);display:block}
+.photo-cut{display:block;max-width:100%;object-fit:contain;mix-blend-mode:multiply;background:transparent;box-shadow:none;border-radius:0}
+.ps .cap-txt{font:700 28px/1.2 'Barlow',sans-serif;color:#475569;text-align:center}
+.ps .ep-ex{background:#fff;border-top:7px solid #15803d;border-radius:16px;padding:22px 28px;box-shadow:0 5px 16px rgba(0,0,0,.07);display:flex;flex-direction:column;gap:14px}
+.ps .ep-ex .ep-h{font:900 34px/1.1 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;color:#15803d}
+.ps .ep-ex .ep-step{font:600 32px/1.28 'Barlow',Arial,sans-serif;color:#1e293b}
+.ps .ep-ex .ep-ans{font:900 36px/1.15 'Barlow',Arial,sans-serif;color:#15803d;background:#f0fdf4;padding:10px 18px;border-radius:12px;align-self:flex-start}
 .ps .sp-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 .ps .sp-b{font:800 28px/1 'Barlow',Arial,sans-serif;padding:12px 20px;border-radius:12px;border:3px solid #cbd5e1;background:#fff;color:#1e293b;cursor:pointer}
 .ps .sp-b.on{background:#111;color:#fff;border-color:#111}
-.ps .sp-panel{background:#fff;border:4px solid #0284c7;border-radius:18px;padding:24px 36px;width:100%;max-width:1160px;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.07)}
+.ps .sp-panel{background:#fff;border:4px solid #d97706;border-radius:18px;padding:24px 36px;width:100%;max-width:1160px;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.07)}
 .ps .sp-bulbs{display:flex;justify-content:center;gap:64px;margin:16px 0}
-.ps .sp-bulb{width:230px;padding:14px 16px;border-radius:14px;border:3px solid #cbd5e1;font:800 28px/1.2 'Barlow',sans-serif}
+.ps .sp-bulb{width:240px;padding:14px 16px;border-radius:14px;border:3px solid #cbd5e1;font:800 28px/1.2 'Barlow',sans-serif}
 </style>
 </head>
-<body class="subj-physics" data-status="draft" data-updated="2026-12-21" data-topic="physics/2c2" data-deck-ui="v2">
+<body class="subj-physics" data-status="draft" data-updated="2026-12-24" data-topic="physics/2c2" data-deck-ui="v2">
 <div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
 <header class="lhead">
   <div class="kick">IGCSE Physics · 2 Electricity · Class Slides</div>
@@ -33,7 +40,7 @@
 <main class="launcher-wrap">
   <div class="launcher">
     <h2>Class Slides</h2>
-    <p>Series circuit rules (same current, shared voltage, R_total = R₁ + R₂), parallel circuit rules (same voltage, current conserved at junctions) and domestic lighting. (Edexcel IGCSE specification 2.7–2.8, 2.17–2.20). Click <b>Start presentation</b> below, or press <b>F</b> once presenting for full screen.</p>
+    <p>Series circuit rules (same current, shared voltage, R_total = R₁ + R₂), parallel circuit rules (same voltage, current conserved at junctions) and domestic lighting. Click <b>Start presentation</b> below, or press <b>F</b> once presenting for full screen.</p>
     <div class="l-acts">
       <button type="button" class="l-btn main" id="launchPresent">▶ Start presentation</button>
       <button type="button" class="l-btn" id="launchOverview">▦ All slides</button>
@@ -60,23 +67,38 @@
     </div>
   </section>
 
-  <!-- S2: PHOTO OPENER — DOMESTIC LIGHTING (DA) -->
+  <!-- S2: REAL HOOK — CHRISTMAS LIGHTS (2026 GD PHOTO) -->
+  <section class="ps" data-nomatch>
+    <h2>The <span class="em">Christmas lights</span> disaster</h2>
+    <div style="display:flex;gap:36px;align-items:center;flex:1;min-height:0">
+      <div style="flex:0.85;display:flex;justify-content:center">
+        <img class="photo-bare" src="img/pptx-xmas-series.webp" alt="A lit Christmas tree where the entire middle section of series lights has gone dark" style="max-height:510px;width:auto">
+      </div>
+      <div class="pt-stack" style="flex:1.15;gap:22px">
+        <div class="pt-item" style="--pc:#dc2626"><div class="pt-b">Old fairy lights were wired in <b>series</b> — one single loop!</div></div>
+        <div class="pt-item" style="--pc:#d97706" data-s="1"><div class="pt-b">If <b>one tiny bulb breaks</b>, the whole string goes dark.</div></div>
+        <div class="pt-item" style="--pc:#15803d" data-s="2"><div class="pt-b">How do we wire circuits so other bulbs <b>stay lit</b>?</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S3: PHOTO OPENER — DOMESTIC LIGHTING (DA) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <h2>Why <span class="em">home lights</span> stay on</h2>
     <div style="display:flex;gap:34px;align-items:center;flex:1;min-height:0">
       <div style="flex:1.1">
-        <img src="img/p2c2-lights.webp" alt="Modern home interior with ceiling spotlights and table lamp illuminated independently in parallel" style="width:100%;max-height:500px;object-fit:cover;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.16)">
+        <img class="photo-bare" src="img/p2c2-lights.webp" alt="Modern home interior with ceiling spotlights and table lamp illuminated independently in parallel" style="max-height:500px">
       </div>
       <div class="pt-stack" style="flex:0.9;gap:22px">
-        <div class="pt-item" style="--pc:#0284c7"><div class="pt-b">Every ceiling light and lamp in your house is wired in <b>parallel</b>.</div></div>
-        <div class="pt-item" style="--pc:#15803d" data-s="1"><div class="pt-b">Each lamp gets the <b>full 230 V</b> and has its own <b>independent switch</b>!</div></div>
+        <div class="pt-item" style="--pc:#0284c7"><div class="pt-b">Every home ceiling light is wired in <b>parallel</b>.</div></div>
+        <div class="pt-item" style="--pc:#15803d" data-s="1"><div class="pt-b">Each gets <b>full 230 V</b> and its own <b>independent switch</b>!</div></div>
         <div class="pt-item" style="--pc:#dc2626" data-s="2"><div class="pt-b">If <b>one bulb blows</b>, every other room stays brightly lit!</div></div>
       </div>
     </div>
   </section>
 
-  <!-- S3: SERIES CIRCUIT RULES (SVG) -->
+  <!-- S4: SERIES CIRCUIT RULES (SVG) -->
   <section class="ps" data-nomatch>
     <h2><span class="em">Series</span> circuits: one loop</h2>
     <div style="display:flex;gap:30px;align-items:center;flex:1">
@@ -84,14 +106,10 @@
         <svg viewBox="0 0 680 410" style="width:100%;height:auto;display:block" role="img" aria-label="Series circuit with 12 V battery, ammeter reading 2.0 A, 4 ohm resistor with 8 V, and 2 ohm resistor with 4 V" font-family="Barlow,Arial,sans-serif">
           <g stroke="#1e293b" stroke-width="6" fill="none">
             <polyline points="322,75 75,75 75,335 605,335 605,75 354,75"/>
-            <!-- Battery top -->
             <line x1="322" y1="38" x2="322" y2="112"/>
             <line x1="354" y1="56" x2="354" y2="94" stroke-width="11"/>
-            <!-- Ammeter left -->
             <circle cx="75" cy="205" r="36" fill="#fef2f2" stroke="#dc2626"/>
-            <!-- Ammeter right -->
             <circle cx="605" cy="205" r="36" fill="#fef2f2" stroke="#dc2626"/>
-            <!-- Resistors bottom -->
             <rect x="165" y="308" width="135" height="54" fill="#eff6ff" stroke="#0284c7"/>
             <rect x="380" y="308" width="135" height="54" fill="#f0fdf4" stroke="#15803d"/>
           </g>
@@ -106,24 +124,31 @@
       </div>
       <div class="pt-stack" style="flex:0.95;gap:20px">
         <div class="pt-item" style="--pc:#dc2626"><div class="pt-b"><b>Current is SAME everywhere:</b> <i>I</i><sub>1</sub> = <i>I</i><sub>2</sub> = <i>I</i><sub>total</sub></div></div>
-        <div class="pt-item" style="--pc:#15803d" data-s="1"><div class="pt-b"><b>Voltage is SHARED:</b> <i>V</i><sub>total</sub> = <i>V</i><sub>1</sub> + <i>V</i><sub>2</sub> (8 V + 4 V = 12 V)</div></div>
+        <div class="pt-item" style="--pc:#15803d" data-s="1"><div class="pt-b"><b>Voltage is SHARED:</b> <i>V</i><sub>total</sub> = <i>V</i><sub>1</sub> + <i>V</i><sub>2</sub> (8 + 4 = 12 V)</div></div>
         <div class="pt-item" style="--pc:#0284c7" data-s="2"><div class="pt-b"><b>Resistance ADDS UP:</b> <i>R</i><sub>total</sub> = <i>R</i><sub>1</sub> + <i>R</i><sub>2</sub> (4 + 2 = 6 Ω)</div></div>
       </div>
     </div>
   </section>
 
-  <!-- S4: ADDING RESISTORS IN SERIES -->
+  <!-- S5: SERIES WIRING IN REAL LIFE (2026 GD PHOTO) -->
+  <section class="ps" data-nomatch>
+    <h2>One loop: <span class="em">all or nothing</span></h2>
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:24px">
+      <img class="photo-bare" src="img/pptx-lights-series.webp" alt="String of mini-bulbs wired end-to-end in a single series loop" style="max-height:280px;width:auto">
+      <div class="rule-strip" data-s="1">In <b>series</b>, there is only <b>one path</b> for electrons — break the wire anywhere and current drops to <b>0 A</b>!</div>
+    </div>
+  </section>
+
+  <!-- S6: ADDING RESISTORS IN SERIES (SVG) -->
   <section class="ps" data-nomatch>
     <h2>Adding components in <span class="em">series</span></h2>
     <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:22px">
       <svg viewBox="0 0 1440 270" style="width:100%;height:auto;display:block" role="img" aria-label="Comparing one bulb in series (bright, high current) versus two identical bulbs in series (dim, half current)" font-family="Barlow,Arial,sans-serif">
-        <!-- Left card -->
         <rect x="40" y="20" width="620" height="230" rx="18" fill="#fffbeb" stroke="#d97706" stroke-width="4"/>
         <text x="350" y="68" text-anchor="middle" font-size="31" font-weight="900" fill="#b45309">1 BULB (6 Ω) ON 12 V</text>
         <circle cx="350" cy="142" r="38" fill="#fde047" stroke="#d97706" stroke-width="5"/>
         <text x="350" y="144" text-anchor="middle" dominant-baseline="central" font-size="24" font-weight="900" fill="#92400e">12 V</text>
         <text x="350" y="220" text-anchor="middle" font-size="29" font-weight="800" fill="#1e293b">I = 12 ÷ 6 = 2.0 A · BRIGHT</text>
-        <!-- Right card -->
         <rect x="780" y="20" width="620" height="230" rx="18" fill="#f8fafc" stroke="#64748b" stroke-width="4"/>
         <text x="1090" y="68" text-anchor="middle" font-size="31" font-weight="900" fill="#334155">2 BULBS (6 Ω + 6 Ω = 12 Ω)</text>
         <circle cx="995" cy="142" r="34" fill="#fef9c3" stroke="#94a3b8" stroke-width="4"/>
@@ -132,11 +157,29 @@
         <text x="1185" y="144" text-anchor="middle" dominant-baseline="central" font-size="23" font-weight="900" fill="#475569">6 V</text>
         <text x="1090" y="220" text-anchor="middle" font-size="29" font-weight="800" fill="#1e293b">I = 12 ÷ 12 = 1.0 A · DIMMER!</text>
       </svg>
-      <div class="rule-strip" data-s="1">Adding more components in series <b>increases total resistance</b> → current drops → every bulb gets dimmer!</div>
+      <div class="rule-strip" data-s="1">Adding components in series <b>increases total resistance</b> → current drops → bulbs get dimmer!</div>
     </div>
   </section>
 
-  <!-- S5: PARALLEL CIRCUIT RULES (SVG, DA) -->
+  <!-- S7: SERIES RESISTANCE EQUATION (2026 GD PHOTO) -->
+  <section class="ps" data-nomatch>
+    <h2>Total resistance in <span class="em">series</span></h2>
+    <div style="display:flex;gap:34px;align-items:center;flex:1;min-height:0">
+      <div style="flex:1.2;display:flex;flex-direction:column;gap:18px">
+        <div class="eq-card learn">
+          <div class="eq-words"><span>total resistance = sum of resistances</span></div>
+          <div class="eq-sym"><i>R</i><sub>total</sub> = <i>R</i><sub>1</sub> + <i>R</i><sub>2</sub></div>
+        </div>
+        <div class="rule-strip" data-s="1">The <b>bigger resistor</b> takes the <b>bigger share of the voltage</b>!</div>
+      </div>
+      <div style="flex:0.75;display:flex;flex-direction:column;align-items:center;gap:10px">
+        <img class="photo-cut" src="img/pptx-resistors.webp" alt="Colour-coded fixed resistors" style="max-height:300px">
+        <div class="cap-txt">Every resistor adds opposition</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S8: PARALLEL CIRCUIT RULES (SVG, DA) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <h2><span class="em">Parallel</span> circuits: branches</h2>
@@ -144,16 +187,12 @@
       <div style="flex:1.05">
         <svg viewBox="0 0 680 410" style="width:100%;height:auto;display:block" role="img" aria-label="Parallel circuit with 12 V supply, 3.0 A main current splitting into 2.0 A branch (12 V) and 1.0 A branch (12 V)" font-family="Barlow,Arial,sans-serif">
           <g stroke="#1e293b" stroke-width="6" fill="none">
-            <!-- Outer rails -->
             <polyline points="295,68 80,68 80,350 600,350 600,68 385,68"/>
             <line x1="80" y1="215" x2="600" y2="215"/>
-            <!-- Battery top -->
             <line x1="322" y1="34" x2="322" y2="102"/>
             <line x1="354" y1="50" x2="354" y2="86" stroke-width="11"/>
-            <!-- Junction dots -->
             <circle cx="80" cy="215" r="9" fill="#dc2626" stroke="none"/>
             <circle cx="600" cy="215" r="9" fill="#dc2626" stroke="none"/>
-            <!-- Resistors -->
             <rect x="265" y="188" width="150" height="54" fill="#eff6ff" stroke="#0284c7"/>
             <rect x="265" y="323" width="150" height="54" fill="#f0fdf4" stroke="#15803d"/>
           </g>
@@ -166,14 +205,46 @@
         </svg>
       </div>
       <div class="pt-stack" style="flex:0.95;gap:20px">
-        <div class="pt-item" style="--pc:#15803d"><div class="pt-b"><b>Voltage is SAME across every branch:</b> <i>V</i><sub>1</sub> = <i>V</i><sub>2</sub> = <i>V</i><sub>supply</sub> (12 V each!)</div></div>
-        <div class="pt-item" style="--pc:#dc2626" data-s="1"><div class="pt-b"><b>Current SPLITS at junctions:</b> <i>I</i><sub>total</sub> = <i>I</i><sub>1</sub> + <i>I</i><sub>2</sub> (2.0 + 1.0 = 3.0 A)</div></div>
-        <div class="pt-item" style="--pc:#0284c7" data-s="2"><div class="pt-b">Lower-resistance branch draws the <b>bigger share of current</b>!</div></div>
+        <div class="pt-item" style="--pc:#15803d"><div class="pt-b"><b>Voltage is SAME across every branch:</b> <i>V</i><sub>1</sub> = <i>V</i><sub>2</sub> = 12 V</div></div>
+        <div class="pt-item" style="--pc:#dc2626" data-s="1"><div class="pt-b"><b>Current SPLITS at junctions:</b> <i>I</i><sub>total</sub> = <i>I</i><sub>1</sub> + <i>I</i><sub>2</sub></div></div>
+        <div class="pt-item" style="--pc:#0284c7" data-s="2"><div class="pt-b">Lower-resistance branch takes the <b>larger current</b>!</div></div>
       </div>
     </div>
   </section>
 
-  <!-- S6: CONSERVATION OF CURRENT AT JUNCTIONS (DA) -->
+  <!-- S9: PARALLEL WIRING IN REAL LIFE (2026 GD PHOTOS, DA) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2>Parallel &amp; <span class="em">combined</span> lights</h2>
+    <div style="display:flex;gap:34px;align-items:center;flex:1;min-height:0">
+      <div style="flex:1;text-align:center">
+        <img class="photo-bare" src="img/pptx-lights-parallel.webp" alt="Mini-bulbs wired across two parallel rails so each bulb has its own branch" style="max-height:240px;width:auto;margin:0 auto">
+        <div class="cap-txt" style="margin-top:12px"><b>Pure parallel:</b> each bulb has its own loop</div>
+      </div>
+      <div style="flex:1;text-align:center" data-s="1">
+        <img class="photo-bare" src="img/pptx-lights-both.webp" alt="Modern fairy lights wired as parallel blocks of series bulbs" style="max-height:270px;width:auto;margin:0 auto">
+        <div class="cap-txt" style="margin-top:12px"><b>Modern fairy lights:</b> parallel blocks of series strings!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S10: WHY EXTRA BRANCHES LOWER RESISTANCE (2026 GD TOLLWAY ANALOGY, DA) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2>More branches = <span class="em">more current</span></h2>
+    <div style="display:flex;gap:34px;align-items:center;flex:1;min-height:0">
+      <div style="flex:1.1;display:flex;justify-content:center">
+        <img class="photo-cut" src="img/pptx-tollway-parallel.webp" alt="Cars flowing through multiple parallel highway toll booths simultaneously" style="max-height:470px">
+      </div>
+      <div class="pt-stack" style="flex:0.9;gap:22px">
+        <div class="pt-item" style="--pc:#0284c7"><div class="pt-b">Opening extra toll lanes lets <b>more cars pass per second</b>.</div></div>
+        <div class="pt-item" style="--pc:#15803d" data-s="1"><div class="pt-b">Adding a parallel branch opens an <b>extra path for charge</b>!</div></div>
+        <div class="pt-item" style="--pc:#dc2626" data-s="2"><div class="pt-b">Total resistance <b>decreases</b> → total battery current <b>increases</b>!</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S11: CONSERVATION OF CURRENT AT JUNCTIONS (DA) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <h2><span class="em">Current</span> at junctions</h2>
@@ -188,11 +259,27 @@
         <text x="1030" y="42" text-anchor="middle" font-size="34" font-weight="900" fill="#0284c7">→ 3.2 A leaving</text>
         <text x="1030" y="256" text-anchor="middle" font-size="34" font-weight="900" fill="#15803d">→ 1.8 A leaving</text>
       </svg>
-      <div class="rule-strip" data-s="1"><b>Total current entering a junction = total current leaving!</b> (5.0 A = 3.2 A + 1.8 A — charge cannot vanish!)</div>
+      <div class="rule-strip" data-s="1"><b>Total current entering a junction = total current leaving!</b> (5.0 A = 3.2 A + 1.8 A)</div>
     </div>
   </section>
 
-  <!-- S7: INTERACTIVE SERIES VS PARALLEL TESTER (DA) -->
+  <!-- S12: REAL-WORLD CIRCUITS — PCBs (2026 GD PHOTO, DA) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2>Real <span class="em">electronic circuits</span></h2>
+    <div style="display:flex;gap:34px;align-items:center;flex:1;min-height:0">
+      <div style="flex:1.05">
+        <img class="photo-bare" src="img/pptx-pcb-board.webp" alt="Close-up of a real blue printed circuit board with microchips, resistors and copper tracks" style="max-height:480px">
+      </div>
+      <div class="pt-stack" style="flex:0.95;gap:22px">
+        <div class="pt-item" style="--pc:#dc2626"><div class="pt-b"><b>Switches &amp; fuses</b> go in <b>series</b> so they cut current completely.</div></div>
+        <div class="pt-item" style="--pc:#0284c7" data-s="1"><div class="pt-b"><b>Independent sub-circuits</b> sit in <b>parallel</b> on the same supply.</div></div>
+        <div class="pt-item" style="--pc:#15803d" data-s="2"><div class="pt-b">Every phone &amp; computer blends <b>both</b> rules!</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S13: INTERACTIVE SERIES VS PARALLEL TESTER (DA) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <h2>Try it: <span class="em">what if a bulb blows</span>?</h2>
@@ -204,86 +291,92 @@
         <button type="button" class="sp-b" data-k="pfail">Parallel: Bulb 1 blows!</button>
       </div>
       <div class="sp-panel" id="spPanel">
-        <div id="spHead" style="font:900 38px/1.1 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;color:#d97706">SERIES CIRCUIT (12 V SUPPLY) — BOTH DIM</div>
+        <div id="spHead" style="font:900 38px/1.1 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;color:#d97706">SERIES (12 V) — BOTH DIM</div>
         <div class="sp-bulbs">
           <div class="sp-bulb" id="spB1" style="background:#fef9c3;border-color:#d97706;color:#92400e">Bulb 1: 6 V<br>Dim</div>
           <div class="sp-bulb" id="spB2" style="background:#fef9c3;border-color:#d97706;color:#92400e">Bulb 2: 6 V<br>Dim</div>
         </div>
-        <div id="spMsg" style="font:700 30px/1.3 'Barlow',sans-serif;color:#334155">Voltage is shared (6 V each) and total resistance is doubled — both lamps glow dimly.</div>
+        <div id="spMsg" style="font:700 30px/1.3 'Barlow',sans-serif;color:#334155">Voltage is shared (6 V each) and total resistance doubles.</div>
       </div>
     </div>
   </section>
 
-  <!-- S8: SERIES VS PARALLEL COMPARISON TABLE (DA) -->
+  <!-- S14: SERIES VS PARALLEL COMPARISON TABLE (DA, TIGHT) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <h2><span class="em">Series</span> vs <span class="em">parallel</span></h2>
     <table class="cmp" style="font-size:30px;flex:1">
-      <tr><th>Property</th><th>Series circuit</th><th>Parallel circuit</th></tr>
-      <tr><td><b>Current (I)</b></td><td><b>Same</b> everywhere (<i>I</i><sub>1</sub> = <i>I</i><sub>2</sub>)</td><td><b>Splits</b> at junctions (<i>I</i><sub>tot</sub> = <i>I</i><sub>1</sub> + <i>I</i><sub>2</sub>)</td></tr>
-      <tr data-s="1"><td><b>Voltage (V)</b></td><td><b>Shared</b> (<i>V</i><sub>tot</sub> = <i>V</i><sub>1</sub> + <i>V</i><sub>2</sub>)</td><td><b>Same</b> across every branch</td></tr>
-      <tr data-s="2"><td><b>If 1 bulb blows</b></td><td><b>All</b> bulbs go out (loop broken)</td><td>Other bulbs stay lit at <b>same brightness</b></td></tr>
-      <tr data-s="3"><td><b>Switches</b></td><td>One switch controls everything</td><td>Each branch has its <b>own switch</b></td></tr>
+      <tr><th>Rule</th><th>Series</th><th>Parallel</th></tr>
+      <tr><td><b>Current</b></td><td><b>Same</b> everywhere</td><td><b>Splits</b> at junctions</td></tr>
+      <tr data-s="1"><td><b>Voltage</b></td><td><b>Shared</b> (<i>V</i><sub>1</sub> + <i>V</i><sub>2</sub>)</td><td><b>Same</b> on every branch</td></tr>
+      <tr data-s="2"><td><b>1 bulb blows</b></td><td><b>All</b> go out</td><td>Others stay <b>full brightness</b></td></tr>
+      <tr data-s="3"><td><b>Switches</b></td><td>One controls all</td><td>Own switch per branch</td></tr>
     </table>
   </section>
 
-  <!-- S9: WORKED EXAMPLE — SERIES CIRCUIT -->
+  <!-- S15: WORKED EXAMPLE — SERIES CIRCUIT (2026 GD PHOTO) -->
   <section class="ps" data-nomatch>
     <h2>Worked example: <span class="em">series circuit</span></h2>
-    <div class="pt-stack" style="flex:1;justify-content:center;gap:20px">
-      <div class="pt-item" style="--pc:#0284c7"><div class="pt-b">A <b>12 V</b> battery is connected in series with a <b>4 Ω</b> resistor and a <b>2 Ω</b> resistor.</div></div>
-      <div class="pt-item" style="--pc:#15803d" data-s="1"><div class="pt-b"><b>Step 1 — Total resistance:</b> <i>R</i><sub>total</sub> = 4 + 2 = <b>6 Ω</b></div></div>
-      <div class="pt-item" style="--pc:#dc2626" data-s="2"><div class="pt-b"><b>Step 2 — Current:</b> <i>I</i> = <i>V</i> ÷ <i>R</i> = 12 ÷ 6 = <b>2.0 A</b> (same everywhere!)</div></div>
-      <div class="pt-item" style="--pc:#7c3aed" data-s="3"><div class="pt-b"><b>Step 3 — Voltages:</b> <i>V</i><sub>4Ω</sub> = 2 × 4 = <b>8 V</b> · <i>V</i><sub>2Ω</sub> = 2 × 2 = <b>4 V</b> · Check: 8 + 4 = <b>12 V ✓</b></div></div>
+    <div style="display:flex;gap:34px;align-items:center;flex:1;min-height:0">
+      <div class="ep-ex" style="flex:1.25">
+        <div class="ep-h">4 Ω &amp; 2 Ω in series (12 V)</div>
+        <div class="ep-step" data-s="1"><b>1.</b> <i>R</i><sub>tot</sub> = 4 + 2 = <b>6 Ω</b></div>
+        <div class="ep-step" data-s="2"><b>2.</b> <i>I</i> = 12 ÷ 6 = <b>2.0 A</b></div>
+        <div class="ep-step" data-s="3"><b>3.</b> <i>V</i><sub>4Ω</sub> = <b>8 V</b> · <i>V</i><sub>2Ω</sub> = <b>4 V</b></div>
+        <div class="ep-ans" data-s="3">8 V + 4 V = 12 V ✓</div>
+      </div>
+      <div style="flex:0.75;display:flex;flex-direction:column;align-items:center;gap:12px">
+        <img class="photo-cut" src="img/pptx-power-supply.webp" alt="School lab power supply" style="max-height:330px">
+        <div class="cap-txt">Always find <i>R</i><sub>tot</sub> first!</div>
+      </div>
     </div>
   </section>
 
-  <!-- S10: YOUR TURN -->
+  <!-- S16: YOUR TURN — SERIES CIRCUITS (SPLIT FROM OLD S10) -->
   <section class="ps" data-nomatch>
     <i class="sico wb"></i>
-    <h2>Series &amp; parallel: <span class="em">your turn</span></h2>
-    <div class="ep-pair">
-      <div class="ep-ex">
-        <div class="ep-h">Worked example <span class="nt">(series loop)</span></div>
-        <div class="ep-step"><b>4 Ω</b> &amp; <b>2 Ω</b> resistors in series across a <b>12 V</b> battery.</div>
-        <div class="ep-step"><i>R</i><sub>tot</sub> = 4 + 2 = <b>6 Ω</b> → <i>I</i> = 12 ÷ 6 = <b>2.0 A</b></div>
-        <div class="ep-step"><i>V</i><sub>4Ω</sub> = 2 × 4 = <b>8 V</b> · <i>V</i><sub>2Ω</sub> = 2 × 2 = <b>4 V</b></div>
-        <div class="ep-ans">Check: 8 V + 4 V = 12 V ✓</div>
+    <h2>Your turn: <span class="em">series circuits</span></h2>
+    <div style="display:flex;gap:32px;align-items:center;flex:1;min-height:0">
+      <div class="calc-drill" style="flex:1.3;justify-content:center;gap:24px">
+        <div class="calc-drill-row" style="--pc:#0284c7">
+          <div class="calc-drill-q"><b>1.</b> <b>10 Ω</b> &amp; <b>5 Ω</b> in series on <b>15 V</b>. Find <b><i>I</i></b>.</div>
+          <div class="calc-drill-a" data-s="1"><i>R</i><sub>tot</sub> = 15 Ω → <i>I</i> = <b>1.0 A</b></div>
+        </div>
+        <div class="calc-drill-row" style="--pc:#15803d">
+          <div class="calc-drill-q"><b>2.</b> Find <b><i>V</i></b> across the <b>10 Ω</b> resistor.</div>
+          <div class="calc-drill-a" data-s="2"><i>V</i> = 1.0 × 10 = <b>10 V</b></div>
+        </div>
       </div>
-      <div class="ep-try">
-        <div class="ep-h">Your turn (whiteboards)</div>
-        <div class="ep-step"><b>1.</b> <span class="ep-chg">10 Ω</span> &amp; <span class="ep-chg">5 Ω</span> in series on <b>15 V</b>. Find <b><i>I</i></b>.<div data-s="1" style="color:#005e22;font-weight:800;margin-top:4px">→ <i>R</i><sub>tot</sub> = 15 Ω → <i>I</i> = 15 ÷ 15 = <b>1.0 A</b></div></div>
-        <div class="ep-step"><b>2.</b> Same loop: find <b><i>V</i></b> across the <span class="ep-chg">10 Ω</span> resistor.<div data-s="2" style="color:#005e22;font-weight:800;margin-top:4px">→ <i>V</i> = 1.0 × 10 = <b>10 V</b> (and 5 V on 5 Ω)</div></div>
-        <div class="ep-step"><b>3.</b> Parallel junction (DA): <span class="ep-chg">3.0 A</span> enters, <span class="ep-chg">1.2 A</span> takes branch 1. Branch 2?<div data-s="3" style="color:#005e22;font-weight:800;margin-top:4px">→ 3.0 − 1.2 = <b>1.8 A</b> (current conserved!)</div></div>
+      <div style="flex:0.65;display:flex;flex-direction:column;align-items:center;gap:10px">
+        <img class="photo-bare" src="img/pptx-bulb-battery.webp" alt="Real glowing bulb connected in series with a 9 V battery" style="max-height:310px">
+        <div class="cap-txt">Same <i>I</i> everywhere!</div>
       </div>
     </div>
   </section>
 
-  <!-- S11: WHITEBOARDS DRILL -->
+  <!-- S17: YOUR TURN — PARALLEL CIRCUITS (DA, SPLIT FROM OLD S11) -->
   <section class="ps" data-nomatch>
-    <i class="sico wb"></i>
-    <h2>Whiteboards: <span class="em">circuits drill</span></h2>
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:16px">
-      <div style="font:700 31px/1.25 'Barlow',sans-serif;color:#222">Solve <b>1 → 3</b> on your whiteboard — check whether it is <b>series</b> or <b>parallel</b>!</div>
-      <span class="eq-pill learn"><i>R</i><sub>tot</sub> = <i>R</i><sub>1</sub> + <i>R</i><sub>2</sub></span>
-    </div>
-    <div class="calc-drill">
-      <div class="calc-drill-row" style="--pc:#1565c0">
-        <div class="calc-drill-q"><b>1. Series loop:</b> A <b>3 Ω</b> and a <b>9 Ω</b> resistor in series on <b>24 V</b>. Find current <b><i>I</i></b>.</div>
-        <div class="calc-drill-a" data-s="1"><i>R</i><sub>tot</sub> = 3 + 9 = 12 Ω → <i>I</i> = 24 ÷ 12 = <b>2.0 A</b></div>
+    <i class="stag da"></i><i class="sico wb"></i>
+    <h2>Your turn: <span class="em">parallel circuits</span></h2>
+    <div style="display:flex;gap:32px;align-items:center;flex:1;min-height:0">
+      <div class="calc-drill" style="flex:1.3;justify-content:center;gap:24px">
+        <div class="calc-drill-row" style="--pc:#dc2626">
+          <div class="calc-drill-q"><b>1.</b> <b>3.0 A</b> enters a junction; <b>1.2 A</b> takes branch 1. Branch 2?</div>
+          <div class="calc-drill-a" data-s="1"><i>I</i><sub>2</sub> = 3.0 − 1.2 = <b>1.8 A</b></div>
+        </div>
+        <div class="calc-drill-row" style="--pc:#7c3aed">
+          <div class="calc-drill-q"><b>2.</b> Parallel lamps draw <b>0.8 A</b> &amp; <b>1.4 A</b> on <b>12 V</b>. Total <i>I</i> &amp; each <i>V</i>?</div>
+          <div class="calc-drill-a" data-s="2"><i>I</i><sub>tot</sub> = <b>2.2 A</b> · <b>12 V</b> each!</div>
+        </div>
       </div>
-      <div class="calc-drill-row" style="--pc:#a85d00">
-        <div class="calc-drill-q"><b>2. Voltage share:</b> In Q1, find the voltage across the <b>9 Ω</b> resistor.</div>
-        <div class="calc-drill-a" data-s="2"><i>V</i> = <i>I</i> × <i>R</i> = 2.0 × 9 = <b>18 V</b> (and 6 V across 3 Ω)</div>
-      </div>
-      <div class="calc-drill-row" style="--pc:#6a1b9a">
-        <div class="calc-drill-q"><b>3. Parallel (DA):</b> Two lamps draw <b>0.8 A</b> and <b>1.4 A</b> in parallel on <b>12 V</b>. Find supply current &amp; voltage on each.</div>
-        <div class="calc-drill-a" data-s="3"><i>I</i><sub>tot</sub> = 0.8 + 1.4 = <b>2.2 A</b> · Voltage = <b>12 V</b> across each!</div>
+      <div style="flex:0.62;display:flex;flex-direction:column;align-items:center;gap:10px">
+        <img class="photo-cut" src="img/pptx-batteries.webp" alt="Batteries supplying parallel branches" style="max-height:240px">
+        <div class="cap-txt">Full supply <i>V</i> per branch!</div>
       </div>
     </div>
   </section>
 
-  <!-- S12: TRUE OR FALSE -->
+  <!-- S18: TRUE OR FALSE -->
   <section class="ps" data-nomatch>
     <h2>True or false: <span class="em">circuits</span></h2>
     <div class="tfmid">
@@ -297,7 +390,7 @@
     </div>
   </section>
 
-  <!-- S13: HINGE CHECK -->
+  <!-- S19: HINGE CHECK -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i><i class="sico qc"></i>
     <h2>Check: <span class="em">parallel branches</span></h2>
@@ -311,7 +404,7 @@
     <div class="rule-strip" data-s="1">✓ Each parallel branch has its own direct path across the <b>12 V</b> supply — independent brightness &amp; switches!</div>
   </section>
 
-  <!-- S14–S22: LIVE EXAM BANK (P2c-01, P2c-03, P2c-06) -->
+  <!-- S20–S28: LIVE EXAM BANK (P2c-01, P2c-03, P2c-06) -->
   <section class="ps" data-nomatch><h2>Exam Q1: <span class="em">Ohm’s law &amp; series</span></h2><div data-comp="examq" data-id="P2c-01" data-view="question" data-nohd="1"></div></section>
   <section class="ps" data-nomatch><h2>Mark scheme: <span class="em">series (a)</span></h2><div data-comp="examq" data-id="P2c-01" data-part="a" data-view="answer" data-nohd="1"></div></section>
   <section class="ps" data-nomatch><h2>Mark scheme: <span class="em">series (b)</span></h2><div data-comp="examq" data-id="P2c-01" data-part="b" data-view="answer" data-nohd="1"></div></section>
@@ -333,10 +426,10 @@
 <script>
 (function(){
   const S = {
-    sok:   { h:'SERIES CIRCUIT (12 V SUPPLY) — BOTH DIM', c:'#d97706', b1:['Bulb 1: 6 V<br>Dim','#fef9c3','#d97706','#92400e'], b2:['Bulb 2: 6 V<br>Dim','#fef9c3','#d97706','#92400e'], m:'Voltage is shared (6 V each) and total resistance is doubled — both lamps glow dimly.' },
-    sfail: { h:'SERIES CIRCUIT — ENTIRE LOOP BROKEN!', c:'#dc2626', b1:['Bulb 1: BLOWN<br>OFF','#fee2e2','#dc2626','#991b1b'], b2:['Bulb 2: 0 A<br>OFF!','#f1f5f9','#94a3b8','#475569'], m:'Only ONE loop exists — when Bulb 1 breaks, current drops to <b>0 A everywhere</b> and Bulb 2 goes out!' },
-    pok:   { h:'PARALLEL CIRCUIT (12 V SUPPLY) — BOTH BRIGHT', c:'#15803d', b1:['Bulb 1: 12 V<br>BRIGHT','#fde047','#ca8a04','#713f12'], b2:['Bulb 2: 12 V<br>BRIGHT','#fde047','#ca8a04','#713f12'], m:'Each branch sits directly across 12 V — both bulbs get full voltage and shine at full brightness!' },
-    pfail: { h:'PARALLEL CIRCUIT — BULB 2 STAYS BRIGHT!', c:'#0284c7', b1:['Bulb 1: BLOWN<br>OFF','#fee2e2','#dc2626','#991b1b'], b2:['Bulb 2: 12 V<br>SAME BRIGHT!','#fde047','#15803d','#14532d'], m:'Bulb 2 still has its own complete path across <b>12 V</b> — it stays lit at the exact same brightness!' }
+    sok:   { h:'SERIES (12 V) — BOTH DIM', c:'#d97706', b1:['Bulb 1: 6 V<br>Dim','#fef9c3','#d97706','#92400e'], b2:['Bulb 2: 6 V<br>Dim','#fef9c3','#d97706','#92400e'], m:'Voltage is shared (6 V each) and total resistance doubles.' },
+    sfail: { h:'SERIES — ENTIRE LOOP BROKEN!', c:'#dc2626', b1:['Bulb 1: BLOWN<br>OFF','#fee2e2','#dc2626','#991b1b'], b2:['Bulb 2: 0 A<br>OFF!','#f1f5f9','#94a3b8','#475569'], m:'Only ONE loop exists — current drops to <b>0 A everywhere</b>!' },
+    pok:   { h:'PARALLEL (12 V) — BOTH BRIGHT', c:'#15803d', b1:['Bulb 1: 12 V<br>BRIGHT','#fde047','#ca8a04','#713f12'], b2:['Bulb 2: 12 V<br>BRIGHT','#fde047','#ca8a04','#713f12'], m:'Each branch sits directly across <b>12 V</b> — full brightness!' },
+    pfail: { h:'PARALLEL — BULB 2 STAYS BRIGHT!', c:'#0284c7', b1:['Bulb 1: BLOWN<br>OFF','#fee2e2','#dc2626','#991b1b'], b2:['Bulb 2: 12 V<br>SAME BRIGHT!','#fde047','#15803d','#14532d'], m:'Bulb 2 keeps its own loop across <b>12 V</b> — exact same brightness!' }
   };
   document.addEventListener('click', e => {
     const b = e.target.closest && e.target.closest('#spBtns .sp-b');
