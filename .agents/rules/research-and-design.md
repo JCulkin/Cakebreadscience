@@ -1,6 +1,6 @@
 ---
-trigger: always_on
-description: Evidence-informed pedagogy, cognitive/visual/print design, game psychology, and family learning standards for Cakebread Science. Loaded automatically by all agents.
+trigger: model_decision
+description: Evidence-informed pedagogy, cognitive/visual/print design, game psychology, and family learning standards for Cakebread Science. Load when designing or reviewing lessons, printables, UI, games, or student/family features.
 ---
 # Research, Pedagogy & Design Standards (Site-Wide)
 
@@ -37,7 +37,7 @@ All content, UI, print sheets, games, and teacher/family features on **cakebread
   - Use **bold** for emphasis; avoid long blocks of ALL CAPS, heavy italics, or non-link underlining. Reserve `Barlow Condensed` uppercase strictly for short headings/buttons.
   - Warm cream `#eeeae0` + dark `#111` ink reduces harsh glare while maintaining AAA/AA contrast. Never convey status by colour alone — always pair with text labels, icons, or patterns.
   - Keep interactive touch targets comfortable (`≥36–44px` on mobile) and test at `390px` width with zero hover-only controls.
-- **Functional colour & copy discipline:** Keep subject colours consistent everywhere (`Biology #005e22`, `Chemistry #c8001e`, `Physics #d08000`) — never swap them between pages. Always write **IGCSE** (never bare `GCSE`) on student/site copy. **Never put an inline "What's new" banner at the top of the homepage** — announce notable new features via obvious dismiss-once tutorial-style popups (`CBSAnnounce.show(...)` in `/js/whats-new.js`).
+- **Functional colour & copy discipline:** Keep subject colours consistent everywhere (`Biology #005e22`, `Chemistry #c8001e`, `Physics #d08000`) — never swap them between pages. Always write **IGCSE** (never bare `GCSE`) on student/site copy. **Never put an inline "What's new" banner at the top of the homepage.**
 
 ## 5. Cognitively Clear Printed Material (Worksheets, Booklets, Study Guides)
 - **Caviglioli Dual Coding & Mayer Coherence:** Every diagram must teach or structure information (comparison table, process flow, hierarchy, labelled apparatus) — zero decorative clipart, background watermarks, or seductive details.
@@ -54,7 +54,7 @@ All content, UI, print sheets, games, and teacher/family features on **cakebread
   - *Healthy competition:* Prefer rolling 7-day windows, cooperative bosses, and personal-best stats over demoralising permanent all-time leaderboards.
 
 ## 7. Families & Home Learning (EEF *Working with Parents*; Harris & Goodall)
-- **Engagement over policing:** What matters most in secondary school is parents valuing learning, protecting a calm routine, and encouraging independence — *not* policing homework or acting as GCSE tutors (20–22% of secondary parents report lacking subject confidence).
+- **Engagement over policing:** What matters most in secondary school is parents valuing learning, protecting a calm routine, and encouraging independence — *not* policing homework or acting as IGCSE tutors (20–22% of secondary parents report lacking subject confidence).
 - **Zero-content-barrier design:** Any student/family-facing revision aid (Study Guides `/guide/`, Flashcards, Key Words, `/research/#families`) must work without parents needing to know IGCSE science: clear questions with bolded mark-scheme terms, short 5-minute routines, and transparent upcoming-test summaries.
 
 ## 8. Staging Review Hub Scope

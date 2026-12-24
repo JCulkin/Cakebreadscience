@@ -74,11 +74,17 @@
 #cbs-account .sim{background:#4c1d95;color:#fff;border:2px solid #facc15;padding:4px 10px;font:800 13px Barlow,Arial,sans-serif;border-radius:6px}
 #cbs-account .sim:hover{background:#5b21b6}
 #cbs-account.light .hlp{color:#444;border-color:#999}#cbs-account.light .hlp:hover{color:#111;border-color:#111}
+#cbs-account .hlp,#cbs-account .adm,#cbs-account .tq,#cbs-account .sim{display:inline-flex;align-items:center;gap:4px}
+#cbs-account .hlp svg,#cbs-account .adm svg,#cbs-account .tq svg,#cbs-account .sim svg{width:13px;height:13px;flex:none}
 #cbs-account .day.due{background:#dc2626;color:#fff;display:inline-flex;align-items:center;gap:6px}
 #cbs-account .day .bang{background:#fff;color:#dc2626;border-radius:50%;width:18px;height:18px;display:inline-grid;place-items:center;font-size:14px;line-height:1;animation:cbsbang 1.2s ease-in-out infinite alternate}
 @keyframes cbsbang{to{transform:scale(1.18)}}@media(prefers-reduced-motion:reduce){#cbs-account .day .bang{animation:none}}`;
   document.head.appendChild(css);
   const G = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
+  const IC_HLP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 1 1 3.7 2.4c-.8.4-1.2.9-1.2 1.9"/><circle cx="12" cy="17" r=".8" fill="currentColor"/></svg>';
+  const IC_SIM = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-4.5L21 10l-9 4.5z"/><path d="M7 12.2v4.3c0 1.4 2.2 2.5 5 2.5s5-1.1 5-2.5v-4.3"/></svg>';
+  const IC_ADM = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.4M12 18.8v2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M2.8 12h2.4M18.8 12h2.4M4.9 19.1l1.7-1.7M17.4 6.6l1.7-1.7"/></svg>';
+  const IC_TQ = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c0-2.8 2.5-4.8 5.5-4.8s5.5 2 5.5 4.8"/><circle cx="17" cy="9.5" r="2.4"/><path d="M16.5 14.5c2.2.3 4 1.8 4 4.2"/></svg>';
   let auth = null;
   try {
     if (!window.firebase || !window.firebaseConfig) throw new Error('no firebase');
@@ -87,10 +93,10 @@
   } catch (e) { box.innerHTML = ''; return; }
   const first = u => ((u.displayName || u.email || 'Student').trim().split(/\s+/)[0]);
   function draw(u) {
-    const hlp = location.pathname.startsWith('/how-to-use') ? '' : '<a class="hlp" href="/how-to-use/" title="How to use Cakebread Science &amp; replay page tours">❓ Help</a>';
+    const hlp = location.pathname.startsWith('/how-to-use') ? '' : `<a class="hlp" href="/how-to-use/" title="How to use Cakebread Science &amp; replay page tours">${IC_HLP}Help</a>`;
     const isStaging = !/^(www\.)?cakebreadscience\.com$/i.test(location.hostname) && !/^\/admin(\/|$)/.test(location.pathname || '');
     const simActive = isStaging && (() => { try { return localStorage.getItem('cbs.sim.y10') === '1'; } catch (e) { return false; } })();
-    const simBtn = isStaging && !simActive ? '<button type="button" class="sim" title="Staging only: simulate signing in as a Year 10 student with homework, tests and progress">🧑‍🎓 Sim Y10</button>' : '';
+    const simBtn = isStaging && !simActive ? `<button type="button" class="sim" title="Staging only: simulate signing in as a Year 10 student with homework, tests and progress">${IC_SIM}Sim Y10</button>` : '';
     const wireSim = () => {
       const sb = box.querySelector('.sim');
       if (!sb) return;
@@ -103,7 +109,7 @@
     if (u) {
       try { localStorage.setItem('cbs.questing.uid', JSON.stringify(u.uid)); } catch (e) {}
       const admin = (window.ADMIN_EMAILS || ['culkincakebread@gmail.com', 'stem@elevenschool.com']).includes(u.email);
-      box.innerHTML = `${simBtn}${admin ? '<a class="adm" href="/admin/" title="Admin console">⚙️ Admin</a><a class="tq" href="/quiz/quiz.html?team" title="Team quiz for the board">👥 Team quiz</a>' : ''}${location.pathname.startsWith('/today') ? '' : '<a class="day" href="/today/">Student Home</a>'}${hlp}<span class="who"><small>Signed in</small>${first(u).replace(/[<>&"]/g, '')}</span><button type="button" class="out">Sign out</button>`;
+      box.innerHTML = `${simBtn}${admin ? `<a class="adm" href="/admin/" title="Admin console">${IC_ADM}Admin</a><a class="tq" href="/quiz/quiz.html?team" title="Team quiz for the board">${IC_TQ}Team quiz</a>` : ''}${location.pathname.startsWith('/today') ? '' : '<a class="day" href="/today/">Student Home</a>'}${hlp}<span class="who"><small>Signed in</small>${first(u).replace(/[<>&"]/g, '')}</span><button type="button" class="out">Sign out</button>`;
       box.querySelector('.out').onclick = () => {
         if (window.CBSNet && CBSNet.clearSession) CBSNet.clearSession();
         else { try { ['cbs.adventurer.nick', 'cbs.adventurer.base', 'cbs.adventurer.eq', 'cbs.adventurer.state', 'cbs.plain', 'cbs.course', 'cbs.year.cache', 'cbs.questing.uid', 'cbs.tour.v1', 'cbs.games.ok', 'cbs.games.ok2', 'specquiz.reportQueue'].forEach(k => localStorage.removeItem(k)); } catch (e) {} }

@@ -51,8 +51,8 @@ button{font:inherit;cursor:pointer;color:inherit}
 <div class="stripes"><i style="height:3px;background:#005e22"></i><i style="height:8px;background:#eeeae0"></i><i style="height:2px;background:#111"></i></div>
 <main class="wrap">
   <h1>Leaderboards</h1>
-  <p class="lede">Every game’s leaderboard in one place. Sign in with your Google account to put your scores on them; your name shows as first name and last initial.</p>
-  <div class="bar" id="bar">Loading…</div>
+  <p class="lede">Every game’s leaderboard in one place. Sign in with your Google account (top right) to put your scores on them; your name shows as first name and last initial.</p>
+  <div class="bar" id="bar" hidden></div>
   <nav class="games" id="games"></nav>
   <div id="boards"></div>
   <div id="list"></div>
@@ -71,9 +71,7 @@ const $=id=>document.getElementById(id),esc=s=>String(s==null?'':s).replace(/[&<
 const COL={elements:'#c8001e',cell:'#005e22',typing:'#c2185b',quiz:'#005e22'};
 const TABS=Object.assign({},window.LB?LB.GAMES:{},{quiz:{name:'Breadventure Land',url:'/breadventure/',boards:{quiz_week:'Correct answers, last 7 days',quiz_xp:'XP (all time)'}}});
 let game=(location.hash||'#elements').slice(1);if(!TABS[game])game='elements';let board=null;
-function bar(){const el=$('bar');if(!window.LB||!LB.online()){el.textContent='Leaderboards need an internet connection.';return;}
-  const u=LB.user;el.innerHTML=u?`Signed in as <b>${esc(LB.nameOf(u))}</b> <button class="linkbtn" id="out">Sign out</button>`:`<button class="gsign" id="in">Sign in with Google</button><span>to put your scores on the leaderboards.</span>`;
-  if($('in'))$('in').onclick=()=>LB.signIn().catch(()=>{});if($('out'))$('out').onclick=()=>LB.signOut();}
+function bar(){const el=$('bar');if(!window.LB||!LB.online()){el.hidden=false;el.textContent='Leaderboards need an internet connection.';return;}el.hidden=true;}
 function draw(){const G=TABS[game];const keys=Object.keys(G.boards);if(!keys.includes(board))board=keys[0];
   $('games').innerHTML=Object.entries(TABS).map(([k,g])=>`<button class="${k===game?'on':''}" style="--c:${COL[k]}" data-g="${k}">${esc(g.name)}</button>`).join('');
   $('games').querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{game=b.dataset.g;board=null;history.replaceState(null,'','#'+game);draw();});

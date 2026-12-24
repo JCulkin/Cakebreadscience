@@ -76,7 +76,7 @@
             appId: "1:431199775636:web:4bd24fabc5b9fe84b70d63"
         };
 
-        firebase.initializeApp(firebaseConfig);
+        if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
         const database = firebase.database();
 
         /**

@@ -2650,13 +2650,13 @@ const DG = (() => {
     const hideIdx = r.hard ? r.pick([2, 3]) : r.pick([1, 2, 3]);
     let g = T(W / 2, 18, `Levels of organisation in a ${isPlant ? 'flowering plant' : 'mammal'} (smallest → largest)`, { size: 12, w: 700 });
     tiers.forEach(([lvl, ex], i) => {
-      const x = 12 + i * 92, y = 128 - i * 16, h = 58 + i * 16;
+      const x = 11 + i * 94, y = 128 - i * 16, h = 58 + i * 16;
       const hidden = i === hideIdx;
-      g += `<rect x="${x}" y="${y}" width="84" height="${h}" rx="6" fill="${hidden ? '#fef3c7' : '#f8fafc'}" stroke="${INK}" stroke-width="${hidden ? 2.4 : 1.5}"${hidden ? ' stroke-dasharray="5 3"' : ''}/>`;
-      g += T(x + 42, y + 20, hidden ? 'Level X' : lvl, { size: 11, w: 700 });
-      g += T(x + 42, y + 38, ex.split(' ')[0], { size: 9.5, fill: '#333' });
-      if (ex.includes(' ')) g += T(x + 42, y + 51, ex.split(' ')[1], { size: 9.5, fill: '#333' });
-      if (i < 4) g += arrow(x + 84, y + 26, x + 92, y + 18, INK, 1.8);
+      g += `<rect x="${x}" y="${y}" width="78" height="${h}" rx="6" fill="${hidden ? '#fef3c7' : '#f8fafc'}" stroke="${INK}" stroke-width="${hidden ? 2.4 : 1.5}"${hidden ? ' stroke-dasharray="5 3"' : ''}/>`;
+      g += T(x + 39, y + 20, hidden ? 'Level X' : lvl, { size: 10.5, w: 700 });
+      g += T(x + 39, y + 38, ex.split(' ')[0], { size: 9.2, fill: '#333' });
+      if (ex.includes(' ')) g += T(x + 39, y + 51, ex.split(' ')[1], { size: 9.2, fill: '#333' });
+      if (i < 4) g += arrow(x + 79, y + 25, x + 93, y + 18, INK, 1.7);
     });
     g += T(W / 2, 204, 'Increasing scale and structural complexity →', { size: 10, fill: '#444' });
     const svg = wrap(W, H, g);
@@ -2695,9 +2695,9 @@ const DG = (() => {
       g += `<rect x="14" y="168" width="452" height="36" fill="#d1fae5" stroke="${INK}" stroke-width="1.6"/>` + T(240, 191, 'Earth’s surface (warms up)', { size: 11.5, w: 700 });
       g += `<rect x="14" y="66" width="452" height="36" fill="#e2e8f0" stroke="${INK}" stroke-width="1.4" stroke-dasharray="6 4"/>` + T(268, 88, 'Greenhouse gases (CO₂, CH₄, N₂O, CFCs, H₂O)', { size: 10.5, w: 700 });
       g += `<circle cx="56" cy="36" r="16" fill="#fef08a" stroke="${INK}" stroke-width="1.6"/>` + T(56, 40, 'Sun', { size: 10, w: 700 });
-      g += arrow(64, 52, 92, 166, INK, 2.2) + T(102, 128, 'Short-λ solar', { size: 9.5, w: 600, a: 'start' }) + T(102, 140, 'radiation', { size: 9.5, w: 600, a: 'start' });
-      g += arrow(220, 166, 266, 102, '#c8001e', 2.2) + T(265, 140, 'Long-λ IR', { size: 9.5, w: 700, a: 'start', fill: '#c8001e' });
-      g += arrow(280, 102, 344, 166, '#c8001e', 2.2) + T(362, 134, 'Ray X', { size: 11, w: 700, a: 'start', fill: '#c8001e' });
+      g += arrow(64, 52, 92, 166, INK, 2.2) + T(100, 128, 'Short-λ solar', { size: 9.5, w: 600, a: 'start' }) + T(100, 140, 'radiation', { size: 9.5, w: 600, a: 'start' });
+      g += arrow(238, 166, 274, 102, '#c8001e', 2.2) + T(232, 136, 'Long-λ IR', { size: 9.5, w: 700, a: 'end', fill: '#c8001e' });
+      g += arrow(292, 102, 348, 166, '#c8001e', 2.2) + T(354, 134, 'Ray X', { size: 11, w: 700, a: 'start', fill: '#c8001e' });
       g += arrow(394, 102, 434, 36, '#64748b', 1.5) + T(436, 48, 'Escapes', { size: 9, a: 'start', fill: '#444' });
       const svg = wrap(W, H, g);
       return { title: 'Enhanced greenhouse effect', spec: 'B4.14', kind: 'diagram', svg,
@@ -2742,16 +2742,16 @@ const DG = (() => {
   M.gmod = r => {
     const W = 480, H = 224;
     let g = T(W / 2, 18, 'Making recombinant DNA to produce human insulin in bacteria', { size: 12, w: 700 });
-    const box = (x, title, body) => `<rect x="${x}" y="34" width="106" height="154" rx="7" fill="#fff" stroke="${INK}" stroke-width="1.6"/>` + T(x + 53, 52, title, { size: 10.5, w: 700 }) + body;
+    const box = (x, title, body) => `<rect x="${x}" y="34" width="102" height="154" rx="7" fill="#fff" stroke="${INK}" stroke-width="1.6"/>` + T(x + 51, 52, title, { size: 10.5, w: 700 }) + body;
     // Step 1: Human DNA cut
-    g += box(10, '1. Cut gene', `<line x1="28" y1="88" x2="98" y2="88" stroke="${INK}" stroke-width="2.5"/><line x1="28" y1="98" x2="98" y2="98" stroke="${INK}" stroke-width="2.5"/><rect x="48" y="83" width="30" height="20" fill="#fef08a" stroke="${INK}"/><line x1="48" y1="74" x2="48" y2="112" stroke="#c8001e" stroke-dasharray="3 2"/><line x1="78" y1="74" x2="78" y2="112" stroke="#c8001e" stroke-dasharray="3 2"/>` + T(63, 134, 'Enzyme P', { size: 10.5, w: 700, fill: '#c8001e' }) + T(63, 150, 'cuts insulin gene', { size: 9 }));
+    g += box(8, '1. Cut gene', `<line x1="24" y1="88" x2="94" y2="88" stroke="${INK}" stroke-width="2.5"/><line x1="24" y1="98" x2="94" y2="98" stroke="${INK}" stroke-width="2.5"/><rect x="44" y="83" width="30" height="20" fill="#fef08a" stroke="${INK}"/><line x1="44" y1="74" x2="44" y2="112" stroke="#c8001e" stroke-dasharray="3 2"/><line x1="74" y1="74" x2="74" y2="112" stroke="#c8001e" stroke-dasharray="3 2"/>` + T(59, 134, 'Enzyme P', { size: 10.5, w: 700, fill: '#c8001e' }) + T(59, 150, 'cuts insulin gene', { size: 9 }));
     // Step 2: Plasmid cut
-    g += box(128, '2. Cut plasmid', `<path d="M196 84A26 26 0 1 0 196 112" fill="none" stroke="${INK}" stroke-width="2.6"/>` + T(181, 134, 'Same Enzyme P', { size: 10, w: 700, fill: '#c8001e' }) + T(181, 150, 'opens ring', { size: 9 }));
-    // Step 3: Splice with ligase
-    g += box(246, '3. Join DNA', `<circle cx="299" cy="98" r="26" fill="none" stroke="${INK}" stroke-width="2.6"/><path d="M318 80A26 26 0 0 1 318 116" fill="none" stroke="#16a34a" stroke-width="5"/>` + T(299, 134, 'Enzyme Q', { size: 10.5, w: 700, fill: '#166534' }) + T(299, 150, 'joins gene in', { size: 9 }));
+    g += box(126, '2. Cut plasmid', `<path d="M194 84A26 26 0 1 0 194 112" fill="none" stroke="${INK}" stroke-width="2.6"/>` + T(177, 134, 'Same Enzyme P', { size: 10, w: 700, fill: '#c8001e' }) + T(177, 150, 'opens ring', { size: 9 }));
+    // Step 3: Splice with ligase (double-cased + dashed inner stroke so gene segment reads clearly in greyscale print)
+    g += box(244, '3. Join DNA', `<circle cx="295" cy="98" r="26" fill="none" stroke="${INK}" stroke-width="2.4"/><path d="M314 80A26 26 0 0 1 314 116" fill="none" stroke="#fff" stroke-width="7.5"/><path d="M314 80A26 26 0 0 1 314 116" fill="none" stroke="#16a34a" stroke-width="5.5"/><path d="M314 80A26 26 0 0 1 314 116" fill="none" stroke="${INK}" stroke-width="1.8" stroke-dasharray="3 2.5"/><line x1="310" y1="77" x2="318" y2="83" stroke="${INK}" stroke-width="1.6"/><line x1="310" y1="119" x2="318" y2="113" stroke="${INK}" stroke-width="1.6"/>` + T(295, 134, 'Enzyme Q', { size: 10.5, w: 700, fill: '#166534' }) + T(295, 150, 'joins gene in', { size: 9 }));
     // Step 4: Bacterium
-    g += box(364, '4. Insert', `<rect x="380" y="76" width="74" height="44" rx="22" fill="#e2e8f0" stroke="${INK}" stroke-width="2"/><circle cx="417" cy="98" r="13" fill="#fff" stroke="${INK}" stroke-width="2"/><path d="M427 89A13 13 0 0 1 427 107" fill="none" stroke="#16a34a" stroke-width="3.5"/>` + T(417, 136, 'Transgenic', { size: 10, w: 700 }) + T(417, 150, 'bacterium', { size: 9.5 }));
-    [116, 234, 352].forEach(x => { g += arrow(x, 110, x + 12, 110, INK, 1.8); });
+    g += box(362, '4. Insert', `<rect x="376" y="76" width="74" height="44" rx="22" fill="#e2e8f0" stroke="${INK}" stroke-width="2"/><circle cx="413" cy="98" r="13" fill="#fff" stroke="${INK}" stroke-width="2"/><path d="M423 89A13 13 0 0 1 423 107" fill="none" stroke="#fff" stroke-width="5.5"/><path d="M423 89A13 13 0 0 1 423 107" fill="none" stroke="#16a34a" stroke-width="4"/><path d="M423 89A13 13 0 0 1 423 107" fill="none" stroke="${INK}" stroke-width="1.5" stroke-dasharray="2.5 2"/>` + T(413, 136, 'Transgenic', { size: 10, w: 700 }) + T(413, 150, 'bacterium', { size: 9.5 }));
+    [110, 228, 346].forEach(x => { g += arrow(x + 1, 110, x + 15, 110, INK, 1.7); });
     g += T(W / 2, 210, 'Recombinant plasmid carries the human insulin gene into the bacterial host', { size: 10, fill: '#444' });
     const svg = wrap(W, H, g);
     if (r.hard) return { title: 'Plasmid vector in genetic modification', spec: 'B5.13', kind: 'diagram', svg,
@@ -3010,30 +3010,43 @@ const DG = (() => {
 
   /* ---------- structural isomers of C4H10 / C4H8 (C4a: C4.3 / C4.5) ---------- */
   M.isomers = r => {
-    const W = 480, H = 224;
+    const W = 480, H = 248;
     const isAlkene = r.hard;
-    let g = T(W / 2, 18, `Two hydrocarbon molecules, P and Q (both formula ${isAlkene ? 'C₄H₈' : 'C₄H₁₀'})`, { size: 12, w: 700 });
-    g += `<rect x="14" y="34" width="218" height="156" rx="8" fill="#fff" stroke="${INK}" stroke-width="1.6"/>` + T(123, 52, 'Molecule P', { size: 11.5, w: 700 });
-    g += `<rect x="248" y="34" width="218" height="156" rx="8" fill="#fff" stroke="${INK}" stroke-width="1.6"/>` + T(357, 52, 'Molecule Q', { size: 11.5, w: 700 });
+    let g = T(W / 2, 18, `Displayed formulae of two hydrocarbons, P and Q (both ${isAlkene ? 'C₄H₈' : 'C₄H₁₀'})`, { size: 12, w: 700 });
+    g += `<rect x="14" y="32" width="218" height="184" rx="8" fill="#fff" stroke="${INK}" stroke-width="1.6"/>` + T(123, 49, 'Molecule P', { size: 11.5, w: 700 });
+    g += `<rect x="248" y="32" width="218" height="184" rx="8" fill="#fff" stroke="${INK}" stroke-width="1.6"/>` + T(357, 49, 'Molecule Q', { size: 11.5, w: 700 });
+    const hUp = (x, y) => `<line x1="${x}" y1="${y - 9}" x2="${x}" y2="${y - 19}" stroke="${INK}" stroke-width="1.5"/>` + T(x, y - 22, 'H', { size: 10.5, w: 600 });
+    const hDn = (x, y) => `<line x1="${x}" y1="${y + 8}" x2="${x}" y2="${y + 18}" stroke="${INK}" stroke-width="1.5"/>` + T(x, y + 29, 'H', { size: 10.5, w: 600 });
+    const hLt = (x, y) => `<line x1="${x - 8}" y1="${y}" x2="${x - 18}" y2="${y}" stroke="${INK}" stroke-width="1.5"/>` + T(x - 24, y + 4, 'H', { size: 10.5, w: 600 });
+    const hRt = (x, y) => `<line x1="${x + 8}" y1="${y}" x2="${x + 18}" y2="${y}" stroke="${INK}" stroke-width="1.5"/>` + T(x + 24, y + 4, 'H', { size: 10.5, w: 600 });
     const cChain = (xs, y, dblIdx) => {
       let s = '';
       for (let i = 0; i < xs.length - 1; i++) {
-        if (i === dblIdx) s += `<line x1="${xs[i] + 9}" y1="${y - 3}" x2="${xs[i + 1] - 9}" y2="${y - 3}" stroke="${INK}" stroke-width="2"/><line x1="${xs[i] + 9}" y1="${y + 3}" x2="${xs[i + 1] - 9}" y2="${y + 3}" stroke="${INK}" stroke-width="2"/>`;
-        else s += `<line x1="${xs[i] + 9}" y1="${y}" x2="${xs[i + 1] - 9}" y2="${y}" stroke="${INK}" stroke-width="2"/>`;
+        if (i === dblIdx) s += `<line x1="${xs[i] + 8}" y1="${y - 2.6}" x2="${xs[i + 1] - 8}" y2="${y - 2.6}" stroke="${INK}" stroke-width="1.8"/><line x1="${xs[i] + 8}" y1="${y + 2.6}" x2="${xs[i + 1] - 8}" y2="${y + 2.6}" stroke="${INK}" stroke-width="1.8"/>`;
+        else s += `<line x1="${xs[i] + 8}" y1="${y}" x2="${xs[i + 1] - 8}" y2="${y}" stroke="${INK}" stroke-width="1.8"/>`;
       }
-      xs.forEach(x => { s += T(x, y + 5, 'C', { size: 14, w: 700 }); });
+      xs.forEach(x => { s += T(x, y + 4.5, 'C', { size: 12.5, w: 700 }); });
       return s;
     };
     if (!isAlkene) {
-      // Butane (straight 4-C chain) vs Methylpropane (branched 3-C + branch)
-      g += cChain([54, 100, 146, 192], 112, -1) + T(123, 152, 'CH₃–CH₂–CH₂–CH₃', { size: 11, w: 600 }) + T(123, 174, 'straight 4-carbon chain', { size: 9.5, fill: '#444' });
-      g += cChain([298, 357, 416], 102, -1) + `<line x1="357" y1="112" x2="357" y2="132" stroke="${INK}" stroke-width="2"/>` + T(357, 146, 'C', { size: 14, w: 700 }) + T(357, 174, 'branched 3-carbon chain', { size: 9.5, fill: '#444' });
+      // Butane (straight 4-C chain) vs Methylpropane (branched 3-C + branch) — complete C–H displayed formulae
+      const pXs = [68, 105, 142, 179], py = 100;
+      g += cChain(pXs, py, -1) + hLt(68, py) + hRt(179, py) + pXs.map(x => hUp(x, py) + hDn(x, py)).join('');
+      g += T(123, 186, 'CH₃CH₂CH₂CH₃', { size: 10.5, w: 700 }) + T(123, 203, 'straight 4-carbon chain', { size: 9.5, fill: '#444' });
+      const qXs = [315, 357, 399], qy = 84, by = 126;
+      g += cChain(qXs, qy, -1) + hLt(315, qy) + hUp(315, qy) + hDn(315, qy) + hUp(357, qy) + hRt(399, qy) + hUp(399, qy) + hDn(399, qy);
+      g += `<line x1="357" y1="${qy + 8}" x2="357" y2="${by - 9}" stroke="${INK}" stroke-width="1.8"/>` + T(357, by + 4.5, 'C', { size: 12.5, w: 700 }) + hLt(357, by) + hRt(357, by) + hDn(357, by);
+      g += T(357, 186, 'CH₃CH(CH₃)CH₃', { size: 10.5, w: 700 }) + T(357, 203, 'branched 3-carbon chain', { size: 9.5, fill: '#444' });
     } else {
-      // But-1-ene vs But-2-ene
-      g += cChain([54, 100, 146, 192], 112, 0) + T(123, 152, 'CH₂=CH–CH₂–CH₃', { size: 11, w: 600 }) + T(123, 174, 'C=C between C1 and C2', { size: 9.5, fill: '#444' });
-      g += cChain([288, 334, 380, 426], 112, 1) + T(357, 152, 'CH₃–CH=CH–CH₃', { size: 11, w: 600 }) + T(357, 174, 'C=C between C2 and C3', { size: 9.5, fill: '#444' });
+      // But-1-ene vs But-2-ene — complete C–H displayed formulae (exact 4 bonds per C)
+      const pXs = [68, 105, 142, 179], py = 100;
+      g += cChain(pXs, py, 0) + hLt(68, py) + hUp(68, py) + hDn(105, py) + hUp(142, py) + hDn(142, py) + hRt(179, py) + hUp(179, py) + hDn(179, py);
+      g += T(123, 186, 'CH₂=CHCH₂CH₃', { size: 10.5, w: 700 }) + T(123, 203, 'C=C between C1 and C2', { size: 9.5, fill: '#444' });
+      const qXs = [302, 339, 376, 413], qy = 100;
+      g += cChain(qXs, qy, 1) + hLt(302, qy) + hUp(302, qy) + hDn(302, qy) + hUp(339, qy) + hDn(376, qy) + hRt(413, qy) + hUp(413, qy) + hDn(413, qy);
+      g += T(357, 186, 'CH₃CH=CHCH₃', { size: 10.5, w: 700 }) + T(357, 203, 'C=C between C2 and C3', { size: 9.5, fill: '#444' });
     }
-    g += T(W / 2, 210, 'Both molecules contain only carbon and hydrogen atoms', { size: 10, fill: '#444' });
+    g += T(W / 2, 234, 'Both molecules contain only carbon and hydrogen atoms (4 covalent bonds per C)', { size: 10, fill: '#444' });
     const svg = wrap(W, H, g);
     if (isAlkene) return { title: 'Position isomers of butene (C₄H₈)', spec: 'C4.5', kind: 'diagram', svg,
       q: 'Why are Molecule P (but-1-ene) and Molecule Q (but-2-ene) classified as isomers?',

@@ -82,9 +82,22 @@ const QE = (() => {
     return { B: 0, C: 0, P: 0, t: 0 };
   }
 
-  /* ranks only for the leaderboard record (Questing shows levels instead) */
+  /* ranks only for the leaderboard record (Questing shows levels instead); single-source level curve shared by ADV & Admin */
   const RANK_XP = [0, 60, 150, 300, 500, 800, 1200, 1700, 2300, 3000, 4000, 5200, 6600, 8200, 10000];
   const rankIndex = xp => { let i = 0; RANK_XP.forEach((x, k) => { if (xp >= x) i = k; }); return i; };
+  const CAP_BASE = 5;
+  const xpFor = l => 100 * l * (l - 1) / 2;
+  const capForPts = (l, course) => {
+    if (l <= CAP_BASE) return 0;
+    const sa = course === 'SA' || (course === undefined && typeof CBSCourse !== 'undefined' && CBSCourse.sa);
+    const early = sa ? [2, 5] : [3, 7], step = sa ? 4 : 5, k = l - CAP_BASE;
+    return k <= early.length ? early[k - 1] : early[early.length - 1] + (k - early.length) * step;
+  };
+  const levelOf = (xp, pts, course) => {
+    let l = 1; while (xpFor(l + 1) <= (xp || 0)) l++;
+    let cap = CAP_BASE; while ((pts || 0) >= capForPts(cap + 1, course)) cap++;
+    return Math.min(l, cap);
+  };
 
   /* ---------- local stores ---------- */
   const ls = {
@@ -110,12 +123,15 @@ const QE = (() => {
       const x = (a.cards || {})[id], y = (b.cards || {})[id];
       o.cards[id] = !x ? y : !y ? x : ((y.n || 0) > (x.n || 0) ? y : x);
     }
-    for (const src of [a.weak || {}, b.weak || {}]) for (const k in src) if (!o.weak[k] || o.weak[k] < src[k]) o.weak[k] = src[k];
+    const tNum = dayNum(TODAY);
+    for (const src of [a.weak || {}, b.weak || {}]) for (const k in src) if (src[k] && tNum - dayNum(src[k]) <= 14 && (!o.weak[k] || o.weak[k] < src[k])) o.weak[k] = src[k];
     for (const k of ['xp', 'correct', 'hard', 'missions', 'unrusted', 'updatedAt']) o[k] = Math.max(a[k] || 0, b[k] || 0);
     for (const k in o.subj) o.subj[k] = Math.max((a.subj || {})[k] || 0, (b.subj || {})[k] || 0);
     for (const src of [a.weeks || {}, b.weeks || {}]) for (const k in src) o.weeks[k] = Math.max(o.weeks[k] || 0, src[k]);
+    { const kw = new Set(Object.keys(o.weeks).sort().slice(-8)); for (const k in o.weeks) if (!kw.has(k)) delete o.weeks[k]; }
     for (const src of [a.ws || {}, b.ws || {}]) for (const w in src) { o.ws[w] = o.ws[w] || {}; for (const k in src[w]) o.ws[w][k] = Math.max(o.ws[w][k] || 0, src[w][k]); }
-    o.dc = {}; for (const src of [a.dc || {}, b.dc || {}]) for (const d in src) { o.dc[d] = o.dc[d] || {}; for (const k in src[d]) o.dc[d][k] = Math.max(o.dc[d][k] || 0, src[d][k]); }
+    { const kw = new Set(Object.keys(o.ws).sort().slice(-8)); for (const w in o.ws) if (!kw.has(w)) delete o.ws[w]; }
+    o.dc = {}; for (const src of [a.dc || {}, b.dc || {}]) for (const d in src) if (tNum - dayNum(d) <= 21) { o.dc[d] = o.dc[d] || {}; for (const k in src[d]) o.dc[d][k] = Math.max(o.dc[d][k] || 0, src[d][k]); }
     for (const src of [a.earned || {}, b.earned || {}]) for (const k in src) o.earned[k] = o.earned[k] && o.earned[k] < src[k] ? o.earned[k] : src[k];
     o.hide = !!(a.hide || b.hide);
     return o;
@@ -128,7 +144,8 @@ const QE = (() => {
     /* coins: follow the newer copy so spending isn't undone across devices; only add anonymous pre-sign-in coins */
     o.coins = addAnon ? (a.coins || 0) + (b.coins || 0) : (newer.coins || 0);
     o.moveDay = (a.moveDay || '') >= (b.moveDay || '') ? (a.moveDay || null) : b.moveDay;
-    o.cd = {}; for (const src of [a.cd || {}, b.cd || {}]) for (const k in src) if (!o.cd[k] || (src[k].n || 0) > (o.cd[k].n || 0)) o.cd[k] = src[k];
+    o.cd = {}; for (const src of [a.cd || {}, b.cd || {}]) for (const k in src) if (!o.cd[k] || (src[k].n || 0) > (o.cd[k].n || 0)) o.cd[k] = Object.assign({}, src[k]);
+    { const keepCd = new Set(Object.keys(o.cd).sort().slice(-14)); for (const k in o.cd) { if (!keepCd.has(k)) delete o.cd[k]; else if (k < TODAY && o.cd[k].seen) delete o.cd[k].seen; } }
     o.best = {}; for (const src of [a.best || {}, b.best || {}]) for (const k in src) { const x = o.best[k] || { r: 0, w: 0 }; o.best[k] = { r: Math.max(x.r, src[k].r || 0), w: x.w || src[k].w ? 1 : 0 }; }   // best score and 'busted' per mission (17 Nov)
     o.tally = {}; for (const src of [a.tally || {}, b.tally || {}]) for (const k in src) o.tally[k] = Math.max(o.tally[k] || 0, src[k] || 0);   // stats counters (17 Nov)
     o.seen = {}; for (const src of [a.seen || {}, b.seen || {}]) for (const k in src) if (!o.seen[k] || src[k] < o.seen[k]) o.seen[k] = src[k];   // firsts: 'm:<den>', 'd:<dungeon>' … → first date
@@ -574,7 +591,7 @@ const QE = (() => {
   function cardDay() {
     refreshClock();
     GAME.cd = GAME.cd || {};
-    const keep = Object.keys(GAME.cd).sort().slice(-14); for (const k in GAME.cd) if (!keep.includes(k)) delete GAME.cd[k];
+    const keep = Object.keys(GAME.cd).sort().slice(-14); for (const k in GAME.cd) { if (!keep.includes(k)) delete GAME.cd[k]; else if (k < TODAY && GAME.cd[k] && GAME.cd[k].seen) delete GAME.cd[k].seen; }
     return GAME.cd[TODAY] = GAME.cd[TODAY] || { n: 0, xp: 0, coins: 0, due: null, done: false, seen: [] };
   }
   /* called once when Flashcards opens: how many cards are due today (only the first call of the day counts) */
@@ -763,6 +780,6 @@ const QE = (() => {
     signIn, signOut, save, reloadRemote, reconcileLocal, within, rtGet, setHide, gameChanged, syncLook: () => { if (syncLookIntoGame()) save(); },
     qState, pointState, subState, allSubs, suggestion, picks, readySummary, stats, securedBySci,
     recordAnswer, buildMission, finishMission, missionsToday, board, report, REPORT_REASONS, shuffle,
-    inst, analyse, isoWeek, last7, boardLast7, dayCounts, recordCard, importCards, cardsDue, cardsToday, cardsTarget, revisedToday, weakPoints, earn, takePool, CARD, HEAL_MISSION, CARDS_ON,
+    inst, analyse, isoWeek, last7, boardLast7, dayCounts, recordCard, importCards, cardsDue, cardsToday, cardsTarget, revisedToday, weakPoints, earn, takePool, CARD, HEAL_MISSION, CARDS_ON, CAP_BASE, xpFor, capForPts, levelOf,
   };
 })();

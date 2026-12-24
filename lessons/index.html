@@ -9,6 +9,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/lessons/assets/lesson.css">
 <style>
+.site-top{background:#111;padding:10px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;border-bottom:1px solid #26262a}
+.site-top .brand{display:inline-flex;align-items:center;gap:9px;font:900 clamp(22px,4.2vw,30px)/1 'Barlow Condensed',Arial,sans-serif;text-transform:uppercase;letter-spacing:-.3px;color:#eeeae0;text-decoration:none}
+.site-top .brand img{width:34px;height:34px;object-fit:contain;display:block}
+.site-top .brand span{color:#00a03a}
+.site-top .sub{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:#9a968c}
+.site-top #cbs-account{margin-left:auto}
 .tabs{display:flex;gap:6px;margin-top:16px;flex-wrap:wrap}
 .tabs button{font:700 15px 'Barlow',Arial,sans-serif;text-transform:uppercase;letter-spacing:1px;padding:7px 14px;border:2px solid #555;background:transparent;color:#eeeae0;cursor:pointer}
 .tabs button.on{background:var(--acc);border-color:var(--acc)}
@@ -34,6 +40,16 @@ body.cbs-approved .lock-chip{display:none}
 </style>
 </head>
 <body class="subj-chemistry">
+<div class="site-top">
+  <a class="brand" href="/" title="Cakebread Science home"><img src="/img/mascot/head-pixel-hd.webp" alt="">Cakebread <span>Science</span></a>
+  <span class="sub">Lessons</span>
+  <div id="cbs-account"></div>
+</div>
+<script src="/js/firebase-config.js"></script>
+<script src="/js/admin-config.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+<script src="/js/account.js"></script>
 <script src="/js/auth-gate.js"></script>
 <script src="/js/course.js"></script>
 <script src="/js/notes-read.js"></script>
@@ -61,7 +77,11 @@ body.cbs-approved .lock-chip{display:none}
   document.body.classList.add('subj-' + subj.id);
   document.querySelectorAll('#tabs [data-s]').forEach(b => { b.classList.toggle('on', b.dataset.s === subj.id); b.onclick = () => { try{localStorage.setItem('cbs.lessons.subj', b.dataset.s);}catch(e){} location.hash = b.dataset.s; location.reload(); }; });
   const isLive = /^(www\.)?cakebreadscience\.com$/i.test(location.hostname);
-  const html = subj.sections.map(sec => `<div class="sec"><h2>${sec.code} · ${sec.name}</h2>` + sec.topics.map(t => {
+  const saCourse = !!(window.CBSCourse && CBSCourse.sa);
+  const html = subj.sections.map(sec => {
+    const visibleTopics = sec.topics.filter(t => !(saCourse && t.daOnly));
+    if (!visibleTopics.length) return '';
+    return `<div class="sec"><h2>${sec.code} · ${sec.name}</h2>` + visibleTopics.map(t => {
     const v = (t.versions||[]).slice().sort().reverse(), latest = v[0], url = base + t.code + '/';
     if(!t.status || (isLive && !latest)) return `<div class="topic none"><div class="code">${t.code}</div><div class="t">${t.title}<small>Spec ${t.spec} · Coming soon</small></div></div>`;
     const needsReview = t.status === 'draft' || (t.split && t.studentStatus === 'draft');
@@ -79,7 +99,7 @@ body.cbs-approved .lock-chip{display:none}
     const chip = isFree ? '' : `<span class="lock-chip locked">🔒 Sign in</span>`;
     const hasNotes = !latest || !!liveNotes;
     return `<div class="topic" data-free="${isFree ? '1' : '0'}"${hasNotes ? ` data-nkey="${subj.id}_${t.code}"` : ''}><div class="code">${t.code}</div><div class="t">${t.title}<span class="nr-slot"></span>${chip}<small>Spec ${t.spec} &nbsp;${draftNote}</small></div><div class="links">${links}</div></div>`;
-  }).join('') + '</div>').join('');
+  }).join('') + '</div>'; }).join('');
   document.getElementById('list').innerHTML = `<div id="nrSummary"></div>` + html;
   const paintRead = () => {
     if (!window.CBSNotesRead) return;
@@ -106,6 +126,5 @@ body.cbs-approved .lock-chip{display:none}
   }
 })();
 </script>
-<script src="/js/home-link.js" data-section="Lessons"></script>
 </body>
 </html>

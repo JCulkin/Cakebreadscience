@@ -99,6 +99,17 @@
     return out;
   }
 
+  const SG_IC = {
+    cal: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2" fill="#dbeafe"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg>',
+    guide: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h8.5L18.5 7.5V20.5H6z" fill="#fef3c7"/><path d="M14.5 3.5V7.5h4M9 12h6M9 15.5h4.5"/></svg>',
+    sword: '<svg width="14" height="14" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M9 1h2v2L5 9H3V7z" fill="#38bdf8"/><path d="M2 8h2v2H2zM1 10h2v1H1z" fill="#d97706"/></svg>',
+    cards: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="6.5" y="3.5" width="13" height="15" rx="2" fill="#fff"/><rect x="4" y="6" width="13" height="15" rx="2" fill="#fef08a"/></svg>',
+    pract: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3z"/></svg>',
+    lesson: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v16H6.5A2.5 2.5 0 0 0 4 21.5z" fill="#dcfce7"/><path d="M8.5 8h7M8.5 11.5h5"/></svg>',
+    booklet: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h9l4 4V20.5H6z" fill="#fff"/><path d="M15 3.5v4h4M9 12h6M9 15.5h6"/></svg>',
+    key: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="15.5" r="4.5" fill="#fef08a"/><path d="M12 12l8-8M17 7l3 3"/></svg>'
+  };
+
   /* the guide document. mode 'print' (A4 handout) or 'online' (with Revise buttons) */
   function render(g, mode = 'online') {
     const plain = !!(window.CBSMode && CBSMode.isPlain());
@@ -111,10 +122,10 @@
     const dd = daysTo(g.date), T = g.title || 'Study guide';
     const allPts = list.flatMap(x => x.pts), hasCardsAll = cardCount(allPts, course) > 0;
     const head = `<header class="sg-head"><div class="sg-hl"><h1>${esc(T)}</h1>
-      ${g.date ? `<p class="sg-date">📅 ${esc(fmtDate(g.date))}${mode === 'online' && dd !== null ? (dd > 1 ? ` · in ${dd} days` : dd === 1 ? ' · tomorrow' : dd === 0 ? ' · today' : '') : ''}</p>` : ''}</div>
+      ${g.date ? `<p class="sg-date">${SG_IC.cal} ${esc(fmtDate(g.date))}${mode === 'online' && dd !== null ? (dd > 1 ? ` · in ${dd} days` : dd === 1 ? ' · tomorrow' : dd === 0 ? ' · today' : '') : ''}</p>` : ''}</div>
       <div class="sg-course">${label}</div></header>
       ${mode === 'online' && keys.length ? `<div class="sg-rev big"><span style="flex:1 1 100%"><b>Revise all of it:</b> ${N} questions at a time on exactly these points, or drill their flashcards.</span>
-        <a class="sg-btn" href="${reviseUrl('plain', keys, T)}">📝 Revise</a>${plain ? '' : `<a class="sg-btn q" href="${reviseUrl('quest', keys, T)}">⚔️ Revise in Breadventure Land</a>`}${hasCardsAll ? `<a class="sg-btn f" href="${flashcardsUrl(keys, T)}">🃏 Flashcards</a>` : ''}</div>` : ''}`;
+        <a class="sg-btn" href="${reviseUrl('plain', keys, T)}">${SG_IC.pract} Revise</a>${plain ? '' : `<a class="sg-btn q" href="${reviseUrl('quest', keys, T)}">${SG_IC.sword} Revise in Breadventure Land</a>`}${hasCardsAll ? `<a class="sg-btn f" href="${flashcardsUrl(keys, T)}">${SG_IC.cards} Flashcards</a>` : ''}</div>` : ''}`;
     let lastTopic = '';
     const body = list.map(x => {
       const sb = x.sb, code = sb.topic + sb.l, subToks = tokens([x]), subCards = cardCount(x.pts, course) > 0, subLessons = mode === 'online' ? lessonsFor(x.pts) : [], subBooklets = mode === 'online' && course !== 'SA' ? bookletsFor(x.pts) : [];
@@ -123,11 +134,11 @@
       return th + `<section class="sg-sub" style="--c:${COL[sb.L]}">
         <h3><span>${code}</span> ${esc(sb.name)}</h3>
         <table class="sg-pts"><tbody>${x.pts.map(p => `<tr><td class="sg-code">${esc(p.id)}</td><td class="sg-txt">${window.SPECPT ? SPECPT.heading(p) : ''}${esc(p.text)}${p.bullets ? `<ul>${p.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}${window.SPECPT ? SPECPT.extras(p) : ''}</td></tr>`).join('')}</tbody></table>
-        ${mode === 'online' ? `<div class="sg-rev">Revise ${code}: <a class="sg-btn sm" href="${reviseUrl('plain', subToks, `${T} · ${code}`)}">📝 ${N} questions</a>${plain ? '' : `<a class="sg-btn sm q" href="${reviseUrl('quest', subToks, `${T} · ${code}`)}">⚔️ Questing</a>`}${subCards ? `<a class="sg-btn sm f" href="${flashcardsUrl(subToks, `${T} · ${code}`)}">🃏 Flashcards</a>` : ''}${subLessons.map(r => `<a class="sg-btn sm l" href="${esc(r[2])}">🎓 Lesson</a>`).join('')}${subBooklets.map(r => `<a class="sg-btn sm f" href="${esc(r[2])}">📚 Booklet</a>`).join('')}</div>` : ''}
+        ${mode === 'online' ? `<div class="sg-rev">Revise ${code}: <a class="sg-btn sm" href="${reviseUrl('plain', subToks, `${T} · ${code}`)}">${SG_IC.pract} ${N} questions</a>${plain ? '' : `<a class="sg-btn sm q" href="${reviseUrl('quest', subToks, `${T} · ${code}`)}">${SG_IC.sword} Questing</a>`}${subCards ? `<a class="sg-btn sm f" href="${flashcardsUrl(subToks, `${T} · ${code}`)}">${SG_IC.cards} Flashcards</a>` : ''}${subLessons.map(r => `<a class="sg-btn sm l" href="${esc(r[2])}">${SG_IC.lesson} Lesson</a>`).join('')}${subBooklets.map(r => `<a class="sg-btn sm f" href="${esc(r[2])}">${SG_IC.booklet} Booklet</a>`).join('')}</div>` : ''}
       </section>`;
     }).join('');
     const kwSec = kwGroups.length ? `<section class="sg-kws"><h2 class="sg-topic" style="--c:#111">Key words</h2>
-      ${mode === 'online' && keys.length ? `<div class="sg-rev"><a class="sg-btn sm f" href="${flashcardsUrl(keys, T)}&deck=keywords">🔑 Practise these key words as flashcards</a></div>` : ''}
+      ${mode === 'online' && keys.length ? `<div class="sg-rev"><a class="sg-btn sm f" href="${flashcardsUrl(keys, T)}&deck=keywords">${SG_IC.key} Practise these key words as flashcards</a></div>` : ''}
       ${kwGroups.map(({ x, kw }) => `<div class="sg-kwg" style="--c:${COL[x.sb.L]}"><span class="sg-kwc">${x.sb.topic}${x.sb.l}</span><ul>${kw.map(([w, m]) => `<li><b>${esc(w)}</b>: ${esc(m)}</li>`).join('')}</ul></div>`).join('')}</section>` : '';
     const advice = `<section class="sg-adv"><h2 class="sg-topic" style="--c:#111">Exam advice</h2><ul>${ADVICE.map(([h, t]) => `<li><b>${h}:</b> ${t}</li>`).join('')}</ul><p class="sg-fam"><b>At home (for families):</b> You don't need to know IGCSE science to help — ask 5 quick questions from the Key Words list above and check whether they use the <b>bold words</b> in their answer.</p></section>`;
     return `<article class="sg sg-${mode}">${head}${list.length ? body : '<p>No spec points chosen yet.</p>'}${kwSec}${advice}</article>`;
@@ -156,7 +167,8 @@
 .sg-fam{margin-top:8px;padding:6px 10px;border-left:4px solid #005e22;background:#f6f4ee;font-size:13px;line-height:1.38}
 .sg-rev{margin:6px 0 4px;font-size:14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .sg-rev.big{background:#f6f4ee;border:2px solid #111;padding:8px 10px;margin:0 0 8px}
-.sg-btn{display:inline-block;font:800 14px 'Barlow',Arial;background:#facc15;color:#111;border:2px solid #111;padding:5px 12px;text-decoration:none;border-radius:4px}
+.sg-btn{display:inline-flex;align-items:center;gap:4px;font:800 14px 'Barlow',Arial;background:#facc15;color:#111;border:2px solid #111;padding:5px 12px;text-decoration:none;border-radius:4px}
+.sg-date svg{vertical-align:-2px;margin-right:2px}
 .sg-btn.q{background:#111;color:#fff}
 .sg-btn.f{background:#fff;color:#111}
 .sg-btn.l{background:#e8f5e9;color:#005e22;border-color:#005e22}
@@ -216,12 +228,6 @@
     return { n: keys.length, sec, started };
   }
   const fmtShort = d => { if (!d) return ''; try { return new Date(d + 'T12:00:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }); } catch (e) { return d; } };
-  const SG_IC = {
-    guide: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h8.5L18.5 7.5V20.5H6z" fill="#fef3c7"/><path d="M14.5 3.5V7.5h4M9 12h6M9 15.5h4.5"/></svg>',
-    sword: '<svg width="14" height="14" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M9 1h2v2L5 9H3V7z" fill="#38bdf8"/><path d="M2 8h2v2H2zM1 10h2v1H1z" fill="#d97706"/></svg>',
-    cards: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="6.5" y="3.5" width="13" height="15" rx="2" fill="#fff"/><rect x="4" y="6" width="13" height="15" rx="2" fill="#fef08a"/></svg>',
-    pract: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3z"/></svg>'
-  };
   function todoRowsHtml(mine) {
     const plain = !!(window.CBSMode && CBSMode.isPlain());
     return mine.map(g => { const d = daysTo(g.date), ch = chosen(g), k = tokens(ch), pr = progress(g), hasCards = cardCount(ch.flatMap(x => x.pts), g.course) > 0;

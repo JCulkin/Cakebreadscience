@@ -90,6 +90,3 @@ description: Breadventure Land (breadventure/) — the revision game, its engine
 - `/admin/quest-tree.html` = live teacher Quest Progress Tree (`showCounts: true` default in `admin/quest-tree-widget.js`), showing student completion counts & clickable student rosters routed through `CBSNet`.
 - Admin → Breadventure Land tab: players, bosses, give extra moves, drop/remove chests, run tonight's night now.
 - Admin → Students → a student → "Their character" (gear, bag, map state, last night's report, activity log `users/{uid}.questing.log`).
-
-## Pre-Release Check Status (14 Dec 2026)
-- MAIN's 14 Dec pre-release checklist is completed and verified on `staging`: all `breadventure/` writes align with hardened Firestore/RTDB rules (`name <= 40`, `xp/coins` caps, `specQuiz.hide` anti-tamper & admin-unhide sync, UTC+2 `dayNum` guard, zero bare `school` reads), every sign-out scrubs `CBSNet.clearSession()` + Breadventure local/session keys, `admin/quest-tree.html` uses `CBSNet`, bare `GCSE` copy fixed to `IGCSE`, dead helpers removed, and static/link/Playwright suites pass locally.

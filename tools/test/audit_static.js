@@ -19,7 +19,7 @@ function rel(p) {
 
 function walk(dir, out = []) {
   for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (SKIP_DIRS.has(ent.name)) continue;
+    if (SKIP_DIRS.has(ent.name) || ent.name.startsWith('_tmp_')) continue;
     const full = path.join(dir, ent.name);
     if (ent.isDirectory()) walk(full, out);
     else out.push(full);

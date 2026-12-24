@@ -66,9 +66,10 @@ table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{border:1px solid var(--line);padding:6px 10px;text-align:left}
 th{background:var(--soft);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.5px}
 td.sym{font-weight:700;font-size:17px;width:56px;text-align:center}
-.tri{width:190px}
-.tri svg{width:100%;height:auto;display:block}
-.tri p{font-size:12px;color:var(--muted);text-align:center;margin-top:4px}
+.rearr-box{min-width:195px;background:var(--soft);border:1.5px solid var(--ink);padding:10px 12px}
+.rearr-box h4{margin:0 0 6px;font:700 12px/1.2 Barlow,sans-serif;text-transform:uppercase;letter-spacing:.7px;color:var(--muted)}
+.rearr-row{font:700 16px/1.45 'Barlow Condensed',sans-serif;letter-spacing:.2px;padding:3px 7px;border-left:3px solid transparent;margin:2px 0}
+.rearr-row.on{background:#e3f1e6;border-left-color:var(--green);color:#064e3b}
 .calc{margin-top:18px;border-top:2px solid var(--ink);padding-top:14px}
 .solvefor{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
 .solvefor button{background:var(--paper);border:2px solid var(--ink);padding:5px 12px;font-weight:700;font-size:15px;min-width:44px}
@@ -286,10 +287,10 @@ const EQ=[
   gen:()=>{const r=pick([7e6,8e6,4.2e7,3.8e8]),T=pick([5400,6000,86400,2.36e6]);return {r,T,v:sig(2*Math.PI*r/T)};},ctx:'A satellite or moon moves in a circular orbit.'}
 ];
 EQ.forEach(e=>{e.V=Object.fromEntries(e.vars.map(v=>[v[0],{k:v[0],s:v[1],n:v[2],u:v[3]}]));e.targets=e.targets||e.vars.map(v=>v[0]);
-  // simple = three quantities linked by one × or ÷ (works for equation triangle + generic rearranging)
+  // mul3 = three quantities linked by one × or ÷ (used to build algebraic rearrangement distractors in Quiz mode)
   if(e.vars.length===3&&!e.wrong&&!['refr','crit','eff'].includes(e.id)){
     const o=e.gen();const ks=e.vars.map(v=>v[0]);
-    for(const top of ks){const [b1,b2]=ks.filter(k=>k!==top);if(Math.abs(o[top]-o[b1]*o[b2])/Math.abs(o[top])<0.02){e.tri=[top,b1,b2];break;}}
+    for(const top of ks){const [b1,b2]=ks.filter(k=>k!==top);if(Math.abs(o[top]-o[b1]*o[b2])/Math.abs(o[top])<0.02){e.mul3=[top,b1,b2];break;}}
   }
 });
 
@@ -313,12 +314,10 @@ function renderList(){
   $('eqList').innerHTML=h;
   $('eqList').querySelectorAll('.item').forEach(b=>b.onclick=()=>{cur=EQ_ACTIVE.find(e=>e.id===b.dataset.id);solveFor=null;inputVals={};curEx=cur.gen();renderList();renderPanel();if(window.innerWidth<820)$('eqPanel').scrollIntoView({behavior:'smooth',block:'start'});});
 }
-function triSVG(e){
-  const [t,b1,b2]=e.tri.map(k=>e.V[k].s);
-  return `<svg viewBox="0 0 200 175" role="img" aria-label="Equation triangle"><polygon points="100,6 194,168 6,168" fill="#f6f4ee" stroke="#111" stroke-width="3"/><line x1="52" y1="88" x2="148" y2="88" stroke="#111" stroke-width="3"/><line x1="100" y1="88" x2="100" y2="168" stroke="#111" stroke-width="3"/>
-  <text x="100" y="72" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="${t.length>2?24:34}">${t}</text>
-  <text x="62" y="142" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="${b1.length>2?22:32}">${b1}</text>
-  <text x="138" y="142" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="${b2.length>2?22:32}">${b2}</text></svg><p>Cover the one you want. Side by side = multiply; one above the other = divide.</p>`;
+function rearrCard(e,activeKey){
+  if(!e.rearr)return '';
+  const rows=e.targets.filter(k=>e.rearr[k]).map(k=>`<div class="rearr-row ${k===activeKey?'on':''}">${e.rearr[k]}</div>`).join('');
+  return rows?`<div class="rearr-box"><h4>Rearrangements</h4>${rows}</div>`:'';
 }
 function renderPanel(){
   const e=cur;if(!solveFor)solveFor=e.vars[0][0];
@@ -331,7 +330,7 @@ function renderPanel(){
     ${e.note?`<p class="note">${e.note}</p>`:''}
     <div class="cols">
       <table><tr><th>Symbol</th><th>Quantity</th><th>Unit</th></tr>${e.vars.map(v=>`<tr><td class="sym">${v[1]}</td><td>${v[2]}</td><td>${v[3]}</td></tr>`).join('')}</table>
-      ${e.tri?`<div class="tri">${triSVG(e)}</div>`:''}
+      ${rearrCard(e,solveFor)}
     </div>
     <div class="calc">
       <h3>Calculator: what do you want to find?</h3>
@@ -386,10 +385,10 @@ function makeQ(type,e){
     return {type,e,text:`In the exam, is the equation <b>${e.sym}</b> given to you, or do you have to remember it?`,opts:[{t:'I must memorise it',ok:e.learn},{t:'It is given on the paper',ok:!e.learn}],explain:e.learn?`Spec ${e.spec} says <i>"know and use"</i>: learn it by heart.`:`Spec ${e.spec} only says <i>"use"</i>, so it's printed on the exam paper. You still need to know how to use it.`};
   }
   if(type==='rearrange'){
-    const cand=e.targets.filter(k=>k!==e.vars[0][0]&&((e.wrong&&e.wrong[k])||e.tri));if(!cand.length)return null;const tk=pick(cand);
+    const cand=e.targets.filter(k=>k!==e.vars[0][0]&&((e.wrong&&e.wrong[k])||e.mul3));if(!cand.length)return null;const tk=pick(cand);
     let wrongs;
     if(e.wrong&&e.wrong[tk])wrongs=e.wrong[tk];
-    else if(e.tri){const [a,b]=e.vars.map(v=>v[0]).filter(k=>k!==tk),S=k=>e.V[k].s,T=S(tk);
+    else if(e.mul3){const [a,b]=e.vars.map(v=>v[0]).filter(k=>k!==tk),S=k=>e.V[k].s,T=S(tk);
       const cands=[`${T} = ${S(a)} × ${S(b)}`,`${T} = ${S(a)} ÷ ${S(b)}`,`${T} = ${S(b)} ÷ ${S(a)}`,`${T} = ${S(a)} + ${S(b)}`];
       const o=e.gen(),val=[o[a]*o[b],o[a]/o[b],o[b]/o[a],NaN],correct=e.solve[tk](o);
       wrongs=cands.filter((c,i)=>!(Math.abs(val[i]-correct)<=Math.abs(correct)*0.02));

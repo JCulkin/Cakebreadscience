@@ -589,7 +589,7 @@ function renderPanel(){
     const losers=PRED[id].filter(p=>!demo.removed.has(p));
     removedBlock = `<div class="note" style="color:var(--bad)"><b>Removed.</b> ${
       losers.length ? losers.map(l=>BY[l].name).join(', ')+' lose a food source.' : 'Nothing here fed on it directly.'
-    } Ask the class: what happens to its prey now, and on up the web?</div>`;
+    } Predict what happens to its prey next, and trace the knock-on effect up the web.</div>`;
   }
 
   const trophic = o.role==='producer' ? 'Trophic level 1'

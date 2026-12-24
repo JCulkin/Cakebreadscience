@@ -120,16 +120,9 @@ const ADV = (() => {
      Level 6+ is capped by secured spec points on a gentle graduated curve:
        Double Award: Lv 6 → 3, Lv 7 → 7, Lv 8 → 12, then +5 per level
        Single Award: Lv 6 → 2, Lv 7 → 5, Lv 8 → 9,  then +4 per level */
-  const CAP_BASE = 5;
+  const CAP_BASE = QE.CAP_BASE || 5;
   const CAP_STEP = () => (typeof CBSCourse !== 'undefined' && CBSCourse.sa ? 4 : 5);
-  const capFor = l => {
-    if (l <= CAP_BASE) return 0;
-    const sa = typeof CBSCourse !== 'undefined' && CBSCourse.sa;
-    const early = sa ? [2, 5] : [3, 7];
-    const idx = l - CAP_BASE - 1;
-    if (idx < early.length) return early[idx];
-    return early[early.length - 1] + (idx - early.length + 1) * CAP_STEP();
-  };
+  const capFor = l => QE.capForPts ? QE.capForPts(l) : 0;
   const levelCap = () => {
     const tot = securedTotal();
     let cap = CAP_BASE;
@@ -137,7 +130,7 @@ const ADV = (() => {
     return cap;
   };
   const toNextCap = () => Math.max(0, capFor(levelCap() + 1) - securedTotal());
-  const xpFor = l => 100 * l * (l - 1) / 2;
+  const xpFor = l => QE.xpFor ? QE.xpFor(l) : 100 * l * (l - 1) / 2;
   const rawLevel = () => { let l = 1; while (xpFor(l + 1) <= S.xp) l++; return l; };
   const level = () => { const ov = +adminOpts().lv; return ov >= 1 ? Math.min(99, Math.round(ov)) : Math.min(rawLevel(), levelCap()); };
   /* ---------- unlocks (17 Nov, user: "the game should look simpler at first"): features open as you level up.

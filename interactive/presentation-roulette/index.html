@@ -581,7 +581,8 @@ button { font-family: inherit; color: inherit; }
 <header class="topbar">
   <a class="home-btn" href="/" title="Cakebread Science Home" aria-label="Cakebread Science Home"><img src="/favicon.png" alt="Home"></a>
   <div class="top-right">
-    <a class="subtle-link" href="gallery.html">Photos ↗</a>
+    <a class="subtle-link" id="btn-photo-gallery" href="gallery.html">Photos ↗</a>
+    <script>if(/^(www\.)?cakebreadscience\.com$/i.test(location.hostname)){var g=document.getElementById('btn-photo-gallery');if(g)g.remove();}</script>
   </div>
 </header>
 

@@ -16,8 +16,8 @@ description: Games and interactives (interactive/cell-game, elements-game, typin
 - **`Elevenstudents/`** are student-made reward games — keep them clearly separate from core curriculum tools and gated behind `/js/game-gate.js`.
 
 ## Game access
-- Games need a signed-in, teacher-approved account: `<script src="/js/game-gate.js"></script>` **first in `<head>`**
-  (`data-mode="log"` = log only, never blocks). Approval at `/play/`; the teacher approves in Admin → Games.
+- **Curriculum interactives (`/interactive/*`):** open to everyone without sign-in; games with play logging load `<script src="/js/game-gate.js" data-mode="log"></script>` (`data-mode="log"` logs plays when signed in and never blocks).
+- **`Elevenstudents/` reward games (`Games/*`, `Extras/*`):** require Google sign-in + explicit opt-in teacher approval (`gameAccess/{uid}.games === 'approved'`) via `<script src="/js/game-gate.js"></script>` **first in `<head>`**. Approval requests route to `/play/`; the teacher approves in Admin → Games (`Elevenstudents/{index,highscores}.html` and `Simulations/*` stay open).
 - Full-screen games load `<script src="/js/home-link.js" data-mode="float"></script>` before `</body>` (keep the top-left 48 px clear,
   or `data-pos="bottom"`).
 
@@ -49,8 +49,3 @@ description: Games and interactives (interactive/cell-game, elements-game, typin
 - p5.js gotchas: a phone tap fires `mousePressed` twice (ignore presses within 400 ms of a state change); scale movement by `deltaTime`
   (120 Hz screens); `touchMoved(){return false}` + `touch-action:none` to stop dragging scrolling the page.
 - Test on desktop and a phone size with real taps: no page errors, no sideways overflow, and wait 3 s untouched (games that end on their own).
-
-## Pre-Release Check Notes (from MAIN — 14 Dec 2026)
-MAIN applied these fixes in `interactive/` (`0eb1f7b`) — please verify and run a pre-release audit across `/interactive/*` and `lessons/assets/{bio,chem,phys}.js`:
-1. **What MAIN updated:** added Single Award filtering (`/js/course.js`) to `physics-long-answer/{index,learned}.html`, `physics-equations/index.html` (also now selects Topic 8 by default), and `waves/index.html` (hides DA-only Doppler & `f = 1/T`); hardened `physics-long-answer/tracker.js` (`authSeq`, `loadFailed` write gate, `CBSNet.fsSetMerge` with dotted `mergeMaps`, `CBSNet.fsList`); fixed lactic acid isomer connectivity (`CH₃-CH(OH)-COOH`) in `respiration-lab/sim.js`; fixed pluralisation (`foxes`/`mice`) in `food-webs/index.html`; reconciled `interactive/catalog.json` (`elements-game` & `typing-game` `gate: "log"`, cleared resolved `physics-long-answer` note).
-2. **Checks to run before release:** visually verify `respiration-lab` anaerobic animal mode (`CH₃-CH(OH)-COOH`) and Single Award view on `physics-long-answer`, `physics-equations`, and `waves`; check all other `/interactive/*` sims & `bio.js`/`chem.js`/`phys.js` widgets for Single Award leaks, 390 px phone overflow/HUD overlap, shared-PC sign-out (`CBSNet.clearSession()`), duplicate helpers (`esc`/`within`), and unused assets/dead code; ensure `/interactive/catalog.json` matches every HTML page; run `node tools/test/audit_static.js`, `python tools/test/links.py .`, and local Playwright `e2e_journeys.py` + `smoke.py`.

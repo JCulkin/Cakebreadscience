@@ -25,12 +25,19 @@ header #cbs-account{margin-left:auto}
 h1{font-family:'Barlow Condensed',sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(36px,7vw,54px);line-height:.96}
 .lede{font-size:18px;color:#333;margin-top:8px;max-width:660px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:24px}
-.card{display:flex;flex-direction:column;background:var(--paper);border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink);text-decoration:none;color:var(--ink);transition:transform .1s,box-shadow .1s}
+.card{position:relative;overflow:hidden;display:flex;flex-direction:column;background:var(--paper);border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink);text-decoration:none;color:var(--ink);transition:transform .1s,box-shadow .1s}
 .card:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--ink)}
 .bar{display:flex;height:8px}.bar i{display:block}
-.in{padding:18px 20px 20px;flex:1;display:flex;flex-direction:column}
+.in{position:relative;z-index:1;padding:18px 20px 20px;flex:1;display:flex;flex-direction:column}
+.chead{display:flex;align-items:center;gap:12px}
+.cstamp{width:42px;height:42px;border:2px solid #111;border-radius:8px;background:#fef3c7;display:grid;place-items:center;flex:none;box-shadow:2px 2px 0 #111}
+.cstamp svg{width:26px;height:26px;display:block}
+.cpeek{position:absolute;right:10px;bottom:-8px;width:118px;background:#faf8f2;border:1.5px solid #111;border-radius:6px 6px 0 0;padding:7px 9px 14px;font:700 10.5px/1.25 Barlow,Arial,sans-serif;color:#333;opacity:.34;pointer-events:none;transform:rotate(-3deg);transition:opacity .15s,transform .15s}
+.card:hover .cpeek{opacity:.58;transform:rotate(-1deg) translateY(-2px)}
+.cpeek b{display:block;font:900 12px/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#111;margin-bottom:3px}
+.cpeek i{display:block;height:2px;background:#ccc;margin:4px 0}
 .card h2{font-family:'Barlow Condensed',sans-serif;font-weight:900;text-transform:uppercase;font-size:28px;line-height:1}
-.card p{margin-top:8px;font-size:15.5px;color:#333}
+.card p{margin-top:10px;font-size:15.5px;color:#333;max-width:34ch}
 .go{margin-top:auto;padding-top:14px;font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:19px;text-transform:uppercase;color:var(--green)}
 </style>
 </head>
@@ -51,19 +58,21 @@ h1{font-family:'Barlow Condensed',sans-serif;font-weight:900;text-transform:uppe
     <a class="card" href="/printables/worksheets/science.html">
       <div class="bar"><i style="flex:1;background:#005e22"></i><i style="flex:1;background:#c8001e"></i><i style="flex:1;background:#d08000"></i></div>
       <div class="in">
-        <h2>Science Worksheets</h2>
+        <div class="chead"><span class="cstamp" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M7 4h13l5 5v19H7z" fill="#fff" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/><path d="M20 4v5h5" stroke="#111" stroke-width="2" stroke-linejoin="round"/><rect x="10.5" y="12" width="11" height="5" rx="1" fill="#bbf7d0" stroke="#005e22" stroke-width="1.5"/><path d="M10.5 20.5h11M10.5 24h7" stroke="#111" stroke-width="1.8" stroke-linecap="round"/></svg></span><h2>Science Worksheets</h2></div>
         <p>KS4 Double Award, Single Award and KS3 topic sheets for Biology, Chemistry and Physics — each paired with a full mark scheme.</p>
         <span class="go">Open Science Worksheets →</span>
       </div>
+      <div class="cpeek" aria-hidden="true"><b>2c · Enzymes [4m]</b>1(a) Explain why…<i></i><i></i></div>
     </a>
 
     <a class="card" href="/printables/booklets/">
       <div class="bar"><i style="flex:1;background:#111"></i><i style="flex:1;background:#c8001e"></i><i style="flex:1;background:#d08000"></i></div>
       <div class="in">
-        <h2>Exam Booklets &amp; 6-Markers</h2>
+        <div class="chead"><span class="cstamp" style="background:#fee2e2" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><rect x="8" y="4" width="17" height="23" rx="2" fill="#fca5a5" stroke="#111" stroke-width="2"/><rect x="5" y="6" width="17" height="23" rx="2" fill="#fff" stroke="#111" stroke-width="2.2"/><path d="M9 12h9M9 16.5h9M9 21h6" stroke="#111" stroke-width="1.9" stroke-linecap="round"/></svg></span><h2>Exam Booklets &amp; 6-Markers</h2></div>
         <p>Whole-topic workbooks (10–14 A4 pages) and 4–6 mark long-answer booklets with structured mark schemes.</p>
         <span class="go">Open Exam Booklets →</span>
       </div>
+      <div class="cpeek" aria-hidden="true"><b>Topic Booklet · 12 pp</b>Q4 Evaluate… [6m]<i></i><i></i></div>
     </a>
   </div>
 </main>

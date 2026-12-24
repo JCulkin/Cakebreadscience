@@ -423,10 +423,10 @@ function renderQuestion(q, i, t) {
 
     <div class="answers">
       <label class="alabel">Your first answer <span class="lock">· locked when you revealed the mark scheme</span></label>
-      <textarea class="first" placeholder="Write your answer here…"></textarea>
+      <textarea class="first" maxlength="2500" placeholder="Write your answer here…"></textarea>
       <div class="addwrap">
         <label class="alabel add">What I've learned <span>· additional answer, added after seeing the mark scheme</span></label>
-        <textarea class="add" placeholder="Add the points you missed, in your own words…"></textarea>
+        <textarea class="add" maxlength="2500" placeholder="Add the points you missed, in your own words…"></textarea>
       </div>
     </div>
     <button class="reveal" type="button">Reveal mark scheme</button>

@@ -47,7 +47,7 @@ service cloud.firestore {
       allow delete: if isAdmin();
 
       match /{sub=**} {
-        allow read, write: if isOwner(uid) || isAdmin();
+        allow read, write: if isAdmin();
       }
     }
 

@@ -28,7 +28,7 @@ if tracked_mode:
         else:
             s = open(os.path.join(root, p), encoding='utf-8', errors='ignore').read()
         dp = posixpath.dirname(p)
-        for m in re.finditer(r'''(?:href|src)=["']([^"'#?]+)''', s):
+        for m in re.finditer(r'''(?<![\w-])(?:href|src)=["']([^"'#?]+)''', s):
             u = m.group(1)
             if re.match(r'^(https?:|mailto:|data:|javascript:|tel:|//)', u) or '${' in u or '{' in u or u.strip() == '':
                 continue
@@ -50,7 +50,7 @@ else:
             p = os.path.join(dp, f)
             pages += 1
             s = open(p, encoding='utf-8', errors='ignore').read()
-            for m in re.finditer(r'''(?:href|src)=["']([^"'#?]+)''', s):
+            for m in re.finditer(r'''(?<![\w-])(?:href|src)=["']([^"'#?]+)''', s):
                 u = m.group(1)
                 if re.match(r'^(https?:|mailto:|data:|javascript:|tel:|//)', u) or '${' in u or '{' in u or u.strip() == '':
                     continue

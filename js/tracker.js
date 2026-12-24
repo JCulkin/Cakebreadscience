@@ -43,6 +43,21 @@
   const lsKey = () => 'cbs.tracker.conf.' + (uid || 'anon');
   const readLocal = k => { try { return JSON.parse(localStorage.getItem(k) || '{}') || {}; } catch (e) { return {}; } };
   const writeLocal = () => { try { localStorage.setItem(lsKey(), JSON.stringify(CONF)); } catch (e) {} };
+  let legacyProm = null;
+  function ensureLegacy() {
+    if (window.SPEC_LEGACY || typeof document === 'undefined') return Promise.resolve();
+    if (legacyProm) return legacyProm;
+    legacyProm = new Promise(resolve => {
+      const s = document.createElement('script');
+      const done = () => { clearTimeout(t); resolve(); };
+      const t = setTimeout(done, 5000);
+      s.src = '/js/spec-legacy.js';
+      s.onload = done;
+      s.onerror = done;
+      (document.head || document.documentElement).appendChild(s);
+    });
+    return legacyProm;
+  }
   function migrate(subjects) {
     const out = {}, map = window.SPEC_LEGACY || {};
     Object.values(subjects || {}).forEach(sub => Object.entries((sub && sub.items) || {}).forEach(([id, e]) => {
@@ -67,7 +82,12 @@
       if (uid !== reqUid) return;
       const d = (snap && snap.exists && snap.data()) || {};
       let remote = d.conf || null, fresh = false;
-      if (!remote) { remote = migrate(d.subjects); fresh = true; }
+      if (!remote) {
+        if (d.subjects && Object.keys(d.subjects).length) await ensureLegacy();
+        if (uid !== reqUid) return;
+        remote = migrate(d.subjects);
+        fresh = true;
+      }
       CONF = Object.assign({}, remote, uns, anon);          // unsaved ratings from this browser win, then the account
       writeLocal();
       const push = Object.assign({}, fresh ? CONF : {}, uns, anon);
@@ -161,18 +181,28 @@
       if (t) setTimeout(() => { t.scrollIntoView({ block: 'center' }); t.classList.add('flash'); }, 300);
     }
   }
+  const TR_IC = {
+    sword: '<svg width="13" height="13" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M9 1h2v2L5 9H3V7z" fill="#38bdf8"/><path d="M2 8h2v2H2zM1 10h2v1H1z" fill="#d97706"/></svg>',
+    cards: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="margin-right:3px"><rect x="6.5" y="3.5" width="13" height="15" rx="2" fill="#fff"/><rect x="4" y="6" width="13" height="15" rx="2" fill="#fef08a"/></svg>',
+    res: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" aria-hidden="true" style="margin-right:3px"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v16H6.5A2.5 2.5 0 0 0 4 21.5z" fill="#fef3c7"/><path d="M8.5 8h7M8.5 11.5h5"/></svg>',
+    key: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px"><circle cx="8.5" cy="15.5" r="4.5" fill="#fef08a"/><path d="M12 12l8-8M17 7l3 3"/></svg>',
+    biology: '<svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M7 25C7 13 15 6 26 6c0 11-7 19-19 19z" fill="#bbf7d0" stroke="#005e22" stroke-width="2.2" stroke-linejoin="round"/><path d="M7 25C13 19 18 14 25 7" stroke="#005e22" stroke-width="2" stroke-linecap="round"/></svg>',
+    chemistry: '<svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M12 5h8M14 5v7l-7 12a2 2 0 0 0 1.7 3h14.6a2 2 0 0 0 1.7-3l-7-12V5" fill="#fee2e2" stroke="#c8001e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.5 21h13" stroke="#c8001e" stroke-width="1.8"/></svg>',
+    physics: '<svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="2.6" fill="#d08000"/><ellipse cx="16" cy="16" rx="12" ry="5" transform="rotate(-30 16 16)" stroke="#d08000" stroke-width="2"/><ellipse cx="16" cy="16" rx="12" ry="5" transform="rotate(30 16 16)" stroke="#d08000" stroke-width="2"/></svg>',
+    maths: '<svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true"><polygon points="6,25 26,25 26,7" fill="#dbeafe" stroke="#2563eb" stroke-width="2.2" stroke-linejoin="round"/><rect x="21" y="20" width="5" height="5" stroke="#2563eb" stroke-width="1.8"/></svg>'
+  };
   function row(p, sk) {
     const k = p.key, res = resOf(k), nc = cardsOf(k), kws = kwOf(k), hasQ = QEx() && QEx().POINT_QS[k];
     const groups = {}; res.forEach(([kind, title, url]) => (groups[kind] = groups[kind] || []).push(`<a href="${esc(url)}">${esc(title)}</a>`));
     const hasDrawer = res.length || kws.length;
-    const kwHtml = kws.length ? `<div><b>🔑 Key words</b> ${kws.map(([w, m]) => `<span title="${esc(m)}"><b>${esc(w)}</b> (${esc(m)})</span>`).join(' · ')} · <a href="/Flashcards/?spec=${k}&deck=keywords">Practise as flashcards →</a></div>` : '';
+    const kwHtml = kws.length ? `<div><b>${TR_IC.key} Key words</b> ${kws.map(([w, m]) => `<span title="${esc(m)}"><b>${esc(w)}</b> (${esc(m)})</span>`).join(' · ')} · <a href="/Flashcards/?spec=${k}&deck=keywords">Practise as flashcards →</a></div>` : '';
     return `<div class="tr-pt" id="${k}" data-k="${k}" data-sub="${sk}">
       <div class="tr-main"><a class="code" href="#${k}" title="Link to this spec point">${k.slice(1)}</a>
         <div class="txt">${esc(p.text)}${p.bullets ? `<ul>${p.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}${window.SPECPT ? SPECPT.extras(p) : ''}</div></div>
       <div class="tr-side">
         <span class="pill" data-pill></span>
         <div class="conf" role="group" aria-label="How sure do you feel?"><button type="button" data-conf="1" title="Not yet">Not yet</button><button type="button" data-conf="2" title="Unsure">Unsure</button><button type="button" data-conf="3" title="Confident">Confident</button></div>
-        <div class="acts">${hasQ ? `<a class="go" href="${Q}practice.html?point=${k}" title="Questions on this point, no game">Prove it →</a>${window.CBSMode && CBSMode.isPlain() ? '' : `<a href="${BV}adventurer-mission.html?point=${k}" title="A Breadventure Land mission on this point">⚔️</a>`}` : ''}${nc ? `<a href="/Flashcards/?spec=${k}" title="Flashcards on this point">🃏 ${nc}</a>` : ''}${hasDrawer ? `<button type="button" data-res aria-expanded="false" title="Resources and key words">📚 ${res.length}${kws.length ? ` · 🔑${kws.length}` : ''}</button>` : ''}</div>
+        <div class="acts">${hasQ ? `<a class="go" href="${Q}practice.html?point=${k}" title="Questions on this point, no game">Prove it →</a>${window.CBSMode && CBSMode.isPlain() ? '' : `<a href="${BV}adventurer-mission.html?point=${k}" title="A Breadventure Land mission on this point">${TR_IC.sword}</a>`}` : ''}${nc ? `<a href="/Flashcards/?spec=${k}" title="Flashcards on this point">${TR_IC.cards}${nc}</a>` : ''}${hasDrawer ? `<button type="button" data-res aria-expanded="false" title="Resources and key words">${TR_IC.res}${res.length}${kws.length ? ` · +${kws.length} kw` : ''}</button>` : ''}</div>
       </div>
       ${hasDrawer ? `<div class="tr-res" hidden>${kwHtml}${Object.entries(groups).map(([kind, links]) => `<div><b>${KIND[kind] || kind}</b> ${links.join(' · ')}</div>`).join('')}</div>` : ''}
     </div>`;
@@ -220,9 +250,9 @@
     root.innerHTML = `<div class="tr-head"><div class="tr-kick">Edexcel International GCSE · ${window.CBSCourse ? CBSCourse.label : 'Science (Double Award)'} and Maths</div><h1>Spec Trackers</h1>
       <p class="tr-lede">Every spec point in one place, with how much you've proved, how sure you feel, and everything on the site that teaches it.${window.CBSCourse && CBSCourse.sa ? ` Your course is <b>Science (Single Award)</b>: only its spec points are shown. The exam is ${CBSCourse.exam}.` : ''}</p></div>
       <div class="ov">${['biology', 'chemistry', 'physics'].map(s => { const c = counts(LET[s]), q = c.total - c.na;
-        return `<a class="ovc s-${s}" href="${s}.html"><h2>${SUBJ[s]}</h2>${bar(c)}<p><b>${c.secured}</b> of ${q} secured · ${c.learning} learning${c.rusty ? ` · ${c.rusty} rusty` : ''}</p>
+        return `<a class="ovc s-${s}" href="${s}.html"><h2 style="display:flex;align-items:center;gap:8px">${TR_IC[s]}${SUBJ[s]}</h2>${bar(c)}<p><b>${c.secured}</b> of ${q} secured · ${c.learning} learning${c.rusty ? ` · ${c.rusty} rusty` : ''}</p>
           <p class="muted">${c.conf} rated confident${c.check ? ` · <b>${c.check} to check</b>` : ''}</p><span class="go">Open ${SUBJ[s]} →</span></a>`; }).join('')}
-        <a class="ovc s-maths" href="maths.html"><h2>Maths</h2><p class="muted">The maths specification with worksheets for each topic.</p><span class="go">Open Maths →</span></a></div>
+        <a class="ovc s-maths" href="maths.html"><h2 style="display:flex;align-items:center;gap:8px">${TR_IC.maths}Maths</h2><p class="muted">Every section of the Edexcel IGCSE Mathematics specification with linked topic worksheets.</p><span class="go">Open Maths →</span></a></div>
       <p class="tr-lede" style="margin-top:14px">${uid ? '' : '<b>Not signed in:</b> progress shown is this browser only. '}Points turn green when proved in <a href="${Q}practice.html">Practice Questions</a> or Breadventure Land (<a href="/Flashcards/">Flashcards</a> count for up to half).</p>`;
   }
 

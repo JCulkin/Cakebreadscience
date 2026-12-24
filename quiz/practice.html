@@ -42,9 +42,11 @@ h2{font:900 22px/1 'Barlow Condensed',Arial,sans-serif;text-transform:uppercase;
 .setw .pbw{height:8px;border:1.5px solid #111;background:#fff;margin-top:5px;max-width:320px}.setw .pbw i{display:block;height:100%;background:#facc15}
 .rowbtn .tag{font:700 11px Barlow,Arial;text-transform:uppercase;letter-spacing:.5px;color:var(--sc);min-width:96px}
 .rowbtn .go{margin-left:auto;font-weight:700;white-space:nowrap}
-.scitabs{display:flex;gap:6px;flex-wrap:wrap}
+.scitabs{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .scitabs button{font:700 16px Barlow,Arial,sans-serif;padding:6px 14px;border:1.5px solid #111;background:#fff;cursor:pointer;color:var(--sc)}
 .scitabs button.on{background:var(--sc);color:#fff}
+.scitabs button.cic-btn{margin-left:auto;font-size:14px;color:#1e3a8a;border-color:#1e3a8a;background:#eff6ff}
+.scitabs button.cic-btn.on{background:#1e3a8a;color:#fff}
 .topic{margin-top:12px;background:#fff;border:1.5px solid #bbb}
 .topic>b{display:flex;justify-content:space-between;gap:10px;padding:8px 10px;border-bottom:1.5px solid #ddd;font-size:16px}
 .topic>b span{color:var(--muted);font-weight:400;font-size:13px;white-space:nowrap}
@@ -149,7 +151,7 @@ h2{font:900 22px/1 'Barlow Condensed',Arial,sans-serif;text-transform:uppercase;
 <script src="/js/diagq.js"></script>
 <script src="/js/course.js"></script>
 <script src="cards.js"></script>
-<script src="/breadventure/questing-engine.js"></script>
+<script src="/breadventure/questing-engine.js?v=20261224"></script>
 <script src="/js/year.js"></script>
 <script src="/js/admin-config.js"></script>
 <script src="/js/account.js"></script>
@@ -161,8 +163,7 @@ h2{font:900 22px/1 'Barlow Condensed',Arial,sans-serif;text-transform:uppercase;
    same saved progress (users/{uid}.specQuiz); no adventurer, monsters or loot on screen. */
 const $ = id => document.getElementById(id);
 const COL = { B: '#15803d', C: '#c8001e', P: '#b45309' }, NAME = { B: 'Biology', C: 'Chemistry', P: 'Physics' };
-const { esc, strip } = CBSUI;
-const nuc = h => String(h || '').replace(/<span class="nuc"><sup>(.*?)<\/sup><sub>(.*?)<\/sub>/g, '<span class="nuc"><span class="ns"><i>$1</i><i>$2</i></span>');
+const { esc, strip, shuffle, nuc } = CBSUI;
 /* L2/L3 calculation misses: format generator explanations into a scannable 3-step worked card (Formula → Substitute → Answer) */
 function calcFbHtml(q, ok) {
   const raw = nuc(q.x || '');
@@ -176,9 +177,18 @@ function calcFbHtml(q, ok) {
     <div><b style="color:#005e22;text-transform:uppercase;font-size:12px;letter-spacing:.5px">3. Answer:</b> = ${ans}</div>
   </div>`;
 }
-const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const PLAIN = 'cbs.plain';
-let SUBS = [], SCI = 'B', OPEN = new Set(), PS = null;
+let SUBS = [], SCI = 'B', OPEN = new Set(), PS = null, TAUGHT = null, ONLY_TAUGHT = false;
+async function loadTaughtForPractice() {
+  const yr = window.CBSYear && CBSYear.year;
+  if (!yr || (!window.CBSNet && (!window.firebase || !firebase.database))) { TAUGHT = null; ONLY_TAUGHT = false; drawPick(); return; }
+  try {
+    const v = window.CBSNet ? await CBSNet.rtGet('school/taught/Y' + yr, 10000) : (await firebase.database().ref('school/taught/Y' + yr).once('value')).val();
+    TAUGHT = v && Object.keys(v).some(k => v[k]) ? v : null;
+  } catch (e) { TAUGHT = null; }
+  if (!TAUGHT) ONLY_TAUGHT = false;
+  drawPick();
+}
 const HW_ID = new URLSearchParams(location.search).get('hw') || '';
 const HW = { id: HW_ID, a: null, spaced: null, loading: false, spacedUid: null };
 async function loadHw() {
@@ -237,19 +247,27 @@ function drawPick() {
   $('sum').innerHTML = ['B', 'C', 'P'].map(L => `<div style="--sc:${COL[L]}"><b>${NAME[L]}</b>${sec[L.toLowerCase()]} of ${tot[L]} spec points secured<div class="pb"><i style="width:${sec[L.toLowerCase()] / tot[L] * 100}%"></i></div></div>`).join('');
   const picks = QE.picks().filter(p => subBy(p.sub.key));
   $('sugg').innerHTML = picks.map(({ sub, tag, why }) => { const s = subBy(sub.key); return `<button class="rowbtn" data-sub="${s.key}" style="--sc:${COL[s.L]}"><span class="tag">${esc(tag)}</span><span><b>${s.subj} ${s.key.slice(1)} · ${esc(s.name)}</b><br><span class="small">${esc(why)}</span></span><span class="go">Practise →</span></button>`; }).join('') || '<p class="small">Start anywhere below.</p>';
-  $('tabs').innerHTML = ['B', 'C', 'P'].map(L => `<button type="button" data-sci="${L}" class="${SCI === L ? 'on' : ''}" style="--sc:${COL[L]}">${NAME[L]}</button>`).join('');
-  const topics = [...new Set(SUBS.filter(s => s.L === SCI).map(s => s.topic))];
-  $('topics').innerHTML = topics.map(t => { const xs = SUBS.filter(s => s.topic === t), a = xs.reduce((n, s) => n + s.st.secured, 0), b = xs.reduce((n, s) => n + s.st.n, 0);
+  const taughtCount = TAUGHT ? SUBS.filter(s => s.L === SCI && TAUGHT[s.key]).length : 0;
+  const yrLbl = (window.CBSYear && CBSYear.year) ? ` (Y${CBSYear.year})` : '';
+  $('tabs').innerHTML = ['B', 'C', 'P'].map(L => `<button type="button" data-sci="${L}" class="${SCI === L ? 'on' : ''}" style="--sc:${COL[L]}">${NAME[L]}</button>`).join('')
+    + (TAUGHT ? `<button type="button" class="cic-btn${ONLY_TAUGHT ? ' on' : ''}" id="cicToggle">✓ Covered in class${yrLbl} (${taughtCount})</button>` : '');
+  const visibleSubs = SUBS.filter(s => s.L === SCI && (!ONLY_TAUGHT || !TAUGHT || TAUGHT[s.key]));
+  const topics = [...new Set(visibleSubs.map(s => s.topic))];
+  $('topics').innerHTML = topics.length ? topics.map(t => { const xs = visibleSubs.filter(s => s.topic === t), a = xs.reduce((n, s) => n + s.st.secured, 0), b = xs.reduce((n, s) => n + s.st.n, 0);
     return `<div class="topic" style="--sc:${COL[SCI]}"><b>${t.slice(1)} · ${esc(topicName(t))}<span>${a}/${b} secured</span></b>${xs.map(s => {
-      const open = OPEN.has(s.key), sLessons = lessonsForKeys(s.keys);
-      return `<div class="sub"><div class="subrow"><span class="nm"><small>${s.key.slice(1)}</small>${esc(s.name)}</span><div class="pb"><i style="width:${s.st.n ? s.st.secured / s.st.n * 100 : 0}%"></i></div><span class="n">${s.st.secured}/${s.st.n}${s.st.rusty ? ` · ${s.st.rusty} rusty` : ''}</span>
+      const open = OPEN.has(s.key), sLessons = lessonsForKeys(s.keys), isTaught = !!(TAUGHT && TAUGHT[s.key]);
+      return `<div class="sub"><div class="subrow"><span class="nm"><small>${s.key.slice(1)}</small>${esc(s.name)}${isTaught && !ONLY_TAUGHT ? ' <span style="font:700 11px Barlow,Arial;text-transform:uppercase;background:#dbeafe;color:#1e3a8a;border:1px solid #1e3a8a;padding:0 5px;margin-left:5px">✓ Taught</span>' : ''}</span><div class="pb"><i style="width:${s.st.n ? s.st.secured / s.st.n * 100 : 0}%"></i></div><span class="n">${s.st.secured}/${s.st.n}${s.st.rusty ? ` · ${s.st.rusty} rusty` : ''}</span>
         ${sLessons.map(r => `<a class="sglink" href="${esc(r[2])}" title="${esc(r[1])}"><img src="/img/icons/res-lessons.svg" width="14" height="14" style="vertical-align:-2px;margin-right:3px" alt="">Revision notes</a>`).join('')}
         <button type="button" class="tgl" data-tgl="${s.key}" aria-expanded="${open}">Spec points ${open ? '▴' : '▾'}</button><button type="button" class="go" data-sub="${s.key}">Practise →</button></div>
         ${open ? `<div class="pts">${[...s.keys].map(k => { const p = QE.pointState(k), P = (window.SPECPT && SPECPT.of(k)) || QE.POINTS[k]; if (!p.has) return '';
           const [c, w] = p.rusty ? ['r', 'Rusty'] : p.secured ? ['s', 'Secured'] : p.started ? ['l', 'Learning'] : ['n', 'New'];
-          return `<div class="pt"><span class="id">${P.id}</span><span>${esc(strip(P.text))}${P.bullets ? ' ' + esc(P.bullets.map(strip).join('; ')) : ''}${window.SPECPT ? SPECPT.extras(P) : ''}</span><span class="st ${c}">${w}</span><button type="button" data-point="${k}">Practise</button></div>`; }).join('')}</div>` : ''}</div>`; }).join('')}</div>`; }).join('');
+          return `<div class="pt"><span class="id">${P.id}</span><span>${esc(strip(P.text))}${P.bullets ? ' ' + esc(P.bullets.map(strip).join('; ')) : ''}${window.SPECPT ? SPECPT.extras(P) : ''}</span><span class="st ${c}">${w}</span><button type="button" data-point="${k}">Practise</button></div>`; }).join('')}</div>` : ''}</div>`; }).join('')}</div>`; }).join('') : '<p class="small" style="margin-top:12px">No sub-topics marked covered in class for this subject yet.</p>';
 }
-$('tabs').addEventListener('click', e => { const b = e.target.closest('[data-sci]'); if (b) { SCI = b.dataset.sci; drawPick(); } });
+$('tabs').addEventListener('click', e => {
+  if (e.target.closest('#cicToggle')) { ONLY_TAUGHT = !ONLY_TAUGHT; drawPick(); return; }
+  const b = e.target.closest('[data-sci]'); if (b) { SCI = b.dataset.sci; drawPick(); }
+});
+if (window.CBSYear) { CBSYear.onChange(() => loadTaughtForPractice()); loadTaughtForPractice(); }
 $('pick').addEventListener('click', e => {
   const t = e.target.closest('[data-tgl]'); if (t) { OPEN.has(t.dataset.tgl) ? OPEN.delete(t.dataset.tgl) : OPEN.add(t.dataset.tgl); drawPick(); return; }
   const p = e.target.closest('[data-point]'); if (p) { const sb = SUBS.find(x => x.keys.has(p.dataset.point)); start(sb.key, p.dataset.point); return; }

@@ -236,7 +236,7 @@ table.st th{background:var(--soft)}
 <script src="/js/diagq.js"></script>
 <script src="/js/course.js"></script>
 <script src="/quiz/cards.js"></script>
-<script src="questing-engine.js?v=20261217b"></script>
+<script src="questing-engine.js?v=20261224"></script>
 <script src="adventurer-items.js?v=20261219"></script>
 <script src="adventurer-pixel.js?v=20261219"></script>
 <script src="bland.js?v=20261224"></script>
@@ -2376,7 +2376,7 @@ async function applyOutbox() {
 const FIRST_REPORT = [
   '<p class="lt">Welcome to Breadventure Land! You start in the Cakelab with <b>6 moves</b>.</p>',
   '<p>Tap a glowing square to walk there: moves happen straight away. Small monsters fight you on the spot, one question at a time. <b>Bosses are different:</b> step onto one to make camp, and everyone camped there fights it together at midnight (+10% rally damage per ally). Other adventurers on the map are real players.</p>',
-  '<p class="new">Tip: follow the cake crumbs north from the Cakelab — rally with classmates and stay standing when each keyholder falls to win all three key pieces in your world. Missions and flashcards refill your Health and give +1 extra move each day.</p>'];
+  '<p class="new">Tip: follow the cake crumbs north from the Cakelab — rally with fellow adventurers and stay standing when each keyholder falls to win all three key pieces in your world. Missions and flashcards refill your Health and give +1 extra move each day.</p>'];
 function showJournal() {
   if (!ADV.storyPopup) return;
   const vis = visibleSet(), visited = new Set(S.visited || []);

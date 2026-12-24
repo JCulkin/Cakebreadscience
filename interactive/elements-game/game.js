@@ -122,7 +122,7 @@ function soloSetup(){const s=store.get('solocfg')||{content:'s1',order:'rounds'}
 let KEYCTL=null;
 function teamSetup(){const s=store.get('teamcfg')||{n:4,names:TEAM_NAMES.slice(),content:'both',per:3,timer:30,steal:true};
   const box=$('teamsetup');
-  const draw=()=>{box.innerHTML=`<a class="back" href="#" id="tsBack">← Menu</a><h1>Team game</h1><p class="lede">For the board: put the class into teams. Teams take turns. Tap the answer the team chooses (or press A–D). Get it wrong and the next team can steal it for half points.</p>
+  const draw=()=>{box.innerHTML=`<a class="back" href="#" id="tsBack">← Menu</a><h1>Team game</h1><p class="lede">For the board: split everyone into teams. Teams take turns. Tap the answer the team chooses (or press A–D). Get it wrong and the next team can steal it for half points.</p>
     <div class="card"><div class="in setup">
      <h3>1. How many teams?</h3><div class="chips">${[2,3,4,5,6].map(n=>`<button class="chip ${s.n===n?'on':''}" data-n="${n}">${n}</button>`).join('')}</div>
      <div class="teamnames">${Array.from({length:s.n},(_,i)=>`<label style="--c:${TEAM_COLS[i]}"><i></i><input value="${esc(s.names[i]||TEAM_NAMES[i])}" data-i="${i}" maxlength="18" aria-label="Team ${i+1} name"></label>`).join('')}</div>

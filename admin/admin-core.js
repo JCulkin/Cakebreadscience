@@ -7,18 +7,7 @@ const SCI = { B: 'Biology', C: 'Chemistry', P: 'Physics' };
 const DAY = 864e5, TODAY = QE.TODAY, WEEK = QE.WEEK;
 const dstr = t => { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 const lastDays = n => { const t = new Date(TODAY + 'T12:00:00').getTime(); return [...Array(n)].map((_, i) => dstr(t - (n - 1 - i) * DAY)); };
-const xpFor = l => 100 * l * (l - 1) / 2;
-const capForPts = (l, course) => {
-  if (l <= 5) return 0;
-  const sa = course === 'SA', early = sa ? [2, 5] : [3, 7], step = sa ? 4 : 5;
-  const k = l - 5;
-  return k <= early.length ? early[k - 1] : early[early.length - 1] + (k - early.length) * step;
-};
-const levelOf = (xp, pts, course) => {
-  let l = 1; while (xpFor(l + 1) <= xp) l++;
-  let cap = 5; while (pts >= capForPts(cap + 1, course)) cap++;
-  return Math.min(l, cap);
-};
+const { xpFor, capForPts, levelOf } = QE;
 const QBYID = {}; QUESTIONS.forEach(q => QBYID[q.id] = q);
 const ON_LIVE = window.CBSNet ? CBSNet.IS_LIVE : /^(www\.)?cakebreadscience\.com$/i.test(location.hostname);
 const TOPICS = []; SPEC.forEach(s => s.topics.forEach(t => { const keys = []; t.subs.forEach(sb => { if (sb.name === 'Units') return; sb.points.forEach(p => { if (QE.POINT_QS[p.key]) keys.push(p.key); }); }); if (keys.length) TOPICS.push({ key: s.name[0] + t.n, sci: s.name, name: t.name, keys }); }));
@@ -112,6 +101,7 @@ async function load() {
       used: !!(prog && Object.keys(prog.q || {}).length) || fc > 0 || trk.some(x => x != null) || !!(u.longAnswers) || notesRead.length > 0 || hasPP || hasWork,
       weak: prog ? Object.keys(prog.weak || {}) : [], coins: Number(game.coins) || 0, bag: (game.bag || []).length,
       pending: game.nickPending && !QE.checkName(game.nickPending) ? game.nickPending : '', pendingAt: game.nickAt || 0,
+      docBytes: (() => { try { return JSON.stringify(u).length; } catch (e) { return 0; } })(),
       hwAssigned: 0, hwOpen: [], hwCount: 0, hwOverdue: 0, hw: 0,
     });
   });
@@ -187,7 +177,7 @@ function drawOverview() {
       <div class="card"><h2>Most correct · last 7 days</h2>${top.length ? `<table>${top.map((s, i) => `<tr class="click" data-uid="${s.uid}"><td>${i + 1}</td><td>${esc(s.name)}${s.nick ? `<span class="nick">${esc(s.nick)}</span>` : ''}</td><td class="n">${s.wk}</td></tr>`).join('')}</table>` : '<p class="muted">Nobody has answered anything in the last 7 days.</p>'}</div>
       <div class="card"><h2>Hardest questions</h2>${hard.length ? `<table>${hard.map(q => qRow(q, true)).join('')}</table><p style="margin-top:8px;display:flex;gap:14px;flex-wrap:wrap"><a href="#questions" data-go="questions">All questions →</a><a href="#teach" id="ovRadar">🎯 Open Misconception Radar →</a></p>` : '<p class="muted">Not enough answers yet (needs 3+ on a question).</p>'}</div>
       <div class="card links"><h2>Quick links</h2>
-        <a href="/test.html">Test page</a><a href="https://github.com/JCulkin/Cakebreadscience/pulls">Next release (open pull request → its preview)</a>
+        <a href="/test.html">Test page</a><a href="https://github.com/JCulkin/Cakebreadscience/compare/main...staging?expand=1">Next release (compare main…staging)</a>
         <a href="/quiz/reports.html">Question reports</a><a href="/leaderboards/">Leaderboards (student view)</a>
         <a href="/breadventure/">Breadventure Land</a><a href="/mascot/">Mascot sheet</a>
         <p class="small muted" style="margin-top:8px">Data loaded ${new Date(D.at).toLocaleTimeString('en-GB')} · <a href="#" data-reload>reload</a>${D.rtOk ? '' : ' · <b style="color:var(--bad)">Realtime Database unreadable</b>'}</p></div>
