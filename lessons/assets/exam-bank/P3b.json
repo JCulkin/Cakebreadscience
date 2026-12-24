@@ -7,15 +7,25 @@
     {
       "id": "P3b-01",
       "title": "Amplitude, wavelength and energy transfer",
-      "spec": ["P3.3", "P3.4"],
+      "spec": [
+        "P3.3",
+        "P3.4"
+      ],
       "level": "foundation",
       "stimulus": "The diagram shows a water wave passing a floating cork on a pond.",
-      "diagram": { "source": "dg", "maker": "wave", "hard": false, "seed": 7 },
+      "diagram": {
+        "source": "dg",
+        "maker": "wave",
+        "hard": false,
+        "seed": 7
+      },
       "parts": [
         {
           "label": "a",
           "command": "Define",
-          "spec": ["P3.3"],
+          "spec": [
+            "P3.3"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO1",
@@ -25,16 +35,26 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "<b>Amplitude:</b> maximum displacement of a point from its <b>rest (undisturbed) position</b>" },
-              { "code": "MP2", "text": "<b>Frequency:</b> number of complete waves passing a point <b>per second</b> (in Hz)" }
+              {
+                "code": "MP1",
+                "text": "<b>Amplitude:</b> maximum displacement of a point from its <b>rest (undisturbed) position</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Frequency:</b> number of complete waves passing a point <b>per second</b> (in Hz)"
+              }
             ],
-            "reject": ["amplitude is distance from crest to trough"]
+            "reject": [
+              "amplitude is distance from crest to trough"
+            ]
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["P3.4"],
+          "spec": [
+            "P3.4"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO2",
@@ -44,8 +64,14 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Cork <b>bobs up and down</b> on the spot without moving along with the wave crests" },
-              { "code": "MP2", "text": "Waves transfer <b>energy (and information) without transferring matter</b>" }
+              {
+                "code": "MP1",
+                "text": "Cork <b>bobs up and down</b> on the spot without moving along with the wave crests"
+              },
+              {
+                "code": "MP2",
+                "text": "Waves transfer <b>energy (and information) without transferring matter</b>"
+              }
             ]
           }
         }
@@ -57,14 +83,18 @@
     {
       "id": "P3b-02",
       "title": "Transverse versus longitudinal waves",
-      "spec": ["P3.2"],
+      "spec": [
+        "P3.2"
+      ],
       "level": "core",
       "stimulus": "A teacher demonstrates two different wave types along a slinky spring stretched across a bench.",
       "parts": [
         {
           "label": "a",
           "command": "Compare",
-          "spec": ["P3.2"],
+          "spec": [
+            "P3.2"
+          ],
           "sa": false,
           "course": "DA",
           "ao": "AO1",
@@ -74,16 +104,27 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "<b>Transverse:</b> oscillations/vibrations are <b>perpendicular (at 90°)</b> to the direction of energy transfer" },
-              { "code": "MP2", "text": "<b>Longitudinal:</b> oscillations/vibrations are <b>parallel</b> to the direction of energy transfer (forming compressions and rarefactions)" },
-              { "code": "MP3", "text": "Valid examples: transverse = light / EM / water ripples; longitudinal = <b>sound</b> (or seismic P-waves)" }
+              {
+                "code": "MP1",
+                "text": "<b>Transverse:</b> oscillations/vibrations are <b>perpendicular (at 90°)</b> to the direction of energy transfer"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Longitudinal:</b> oscillations/vibrations are <b>parallel</b> to the direction of energy transfer (forming compressions and rarefactions)"
+              },
+              {
+                "code": "MP3",
+                "text": "Valid examples: transverse = light / EM / water ripples; longitudinal = <b>sound</b> (or seismic P-waves)"
+              }
             ]
           }
         },
         {
           "label": "b",
           "command": "State",
-          "spec": ["P3.2"],
+          "spec": [
+            "P3.2"
+          ],
           "sa": false,
           "course": "DA",
           "ao": "AO1",
@@ -93,8 +134,14 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "<b>Compression:</b> coils are pushed <b>close together</b> (high pressure)" },
-              { "code": "MP2", "text": "<b>Rarefaction:</b> coils are <b>spread further apart</b> (low pressure)" }
+              {
+                "code": "MP1",
+                "text": "<b>Compression:</b> coils are pushed <b>close together</b> (high pressure)"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Rarefaction:</b> coils are <b>spread further apart</b> (low pressure)"
+              }
             ]
           }
         }
@@ -106,14 +153,21 @@
     {
       "id": "P3b-03",
       "title": "Using v = fλ and f = 1/T in a ripple tank",
-      "spec": ["P3.3", "P3.5", "P3.6"],
+      "spec": [
+        "P3.3",
+        "P3.5",
+        "P3.6"
+      ],
       "level": "core",
       "stimulus": "A motorised dipper in a ripple tank vibrates up and down 15 times every 3.0 seconds, producing straight wavefronts spaced 2.4 cm apart.",
       "parts": [
         {
           "label": "a",
           "command": "Calculate",
-          "spec": ["P3.3", "P3.5"],
+          "spec": [
+            "P3.3",
+            "P3.5"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO2",
@@ -123,17 +177,30 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "(i) f = 15 ÷ 3.0 = <b>5.0 Hz</b>" },
-              { "code": "MP2", "text": "(ii) Convert λ = 2.4 cm = 0.024 m; v = f × λ = 5.0 × 0.024" },
-              { "code": "MP3", "text": "<b>0.12 m/s</b>" }
+              {
+                "code": "MP1",
+                "text": "(i) f = 15 ÷ 3.0 = <b>5.0 Hz</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "(ii) Convert λ = 2.4 cm = 0.024 m; v = f × λ = 5.0 × 0.024"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>0.12 m/s</b>"
+              }
             ],
-            "reject": ["12 m/s (did not convert cm to m)"]
+            "reject": [
+              "12 m/s (did not convert cm to m)"
+            ]
           }
         },
         {
           "label": "b",
           "command": "Calculate",
-          "spec": ["P3.6"],
+          "spec": [
+            "P3.6"
+          ],
           "sa": false,
           "course": "DA",
           "ao": "AO2",
@@ -143,8 +210,14 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "T = 1 ÷ f = 1 ÷ 5.0" },
-              { "code": "MP2", "text": "<b>0.20 s</b>" }
+              {
+                "code": "MP1",
+                "text": "T = 1 ÷ f = 1 ÷ 5.0"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>0.20 s</b>"
+              }
             ]
           }
         }
@@ -156,14 +229,21 @@
     {
       "id": "P3b-04",
       "title": "Sonar echoes and electromagnetic wave calculations",
-      "spec": ["P3.5", "P3.7", "P3.9"],
+      "spec": [
+        "P3.5",
+        "P3.7",
+        "P3.9"
+      ],
       "level": "core",
       "stimulus": "A survey boat sends a 40 kHz ultrasound pulse vertically down to the seabed and detects the reflected echo 0.30 s later. Ultrasound travels at 1500 m/s in seawater.",
       "parts": [
         {
           "label": "a",
           "command": "Calculate",
-          "spec": ["P3.5", "P3.7"],
+          "spec": [
+            "P3.5",
+            "P3.7"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO2",
@@ -173,16 +253,28 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "f = 40 kHz = 40 000 Hz" },
-              { "code": "MP2", "text": "λ = v ÷ f = 1500 ÷ 40 000" },
-              { "code": "MP3", "text": "<b>0.0375 m</b> (3.75 cm)" }
+              {
+                "code": "MP1",
+                "text": "f = 40 kHz = 40 000 Hz"
+              },
+              {
+                "code": "MP2",
+                "text": "λ = v ÷ f = 1500 ÷ 40 000"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>0.0375 m</b> (3.75 cm)"
+              }
             ]
           }
         },
         {
           "label": "b",
           "command": "Calculate",
-          "spec": ["P3.7", "P3.9"],
+          "spec": [
+            "P3.7",
+            "P3.9"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO2",
@@ -192,10 +284,18 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "d = (v × t) ÷ 2 = (1500 × 0.30) ÷ 2" },
-              { "code": "MP2", "text": "<b>225 m</b>" }
+              {
+                "code": "MP1",
+                "text": "d = (v × t) ÷ 2 = (1500 × 0.30) ÷ 2"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>225 m</b>"
+              }
             ],
-            "reject": ["450 m (forgot to halve round-trip distance)"]
+            "reject": [
+              "450 m (forgot to halve round-trip distance)"
+            ]
           }
         }
       ],
@@ -206,14 +306,18 @@
     {
       "id": "P3b-05",
       "title": "The Doppler effect for a moving ambulance siren",
-      "spec": ["P3.8"],
+      "spec": [
+        "P3.8"
+      ],
       "level": "stretch",
       "stimulus": "An ambulance sounding a constant-frequency 800 Hz siren drives rapidly past a pedestrian standing on the pavement.",
       "parts": [
         {
           "label": "a",
           "command": "Explain",
-          "spec": ["P3.8"],
+          "spec": [
+            "P3.8"
+          ],
           "sa": false,
           "course": "DA",
           "ao": "AO2",
@@ -224,18 +328,34 @@
             "style": "chain",
             "rule": "4 marks",
             "points": [
-              { "code": "MP1", "text": "<b>Doppler effect</b>" },
-              { "code": "MP2", "text": "Approaching: ambulance moves towards wavefronts it just emitted, <b>bunching wavefronts closer together (shorter λ)</b>" },
-              { "code": "MP3", "text": "Since wave speed in air is constant (v = fλ), more waves arrive per second → <b>higher observed frequency / pitch</b>" },
-              { "code": "MP4", "text": "Receding: wavefronts are <b>stretched further apart (longer λ)</b> → <b>lower observed frequency / pitch</b>" }
+              {
+                "code": "MP1",
+                "text": "<b>Doppler effect</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Approaching: ambulance moves towards wavefronts it just emitted, <b>bunching wavefronts closer together (shorter λ)</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "Since wave speed in air is constant (v = fλ), more waves arrive per second → <b>higher observed frequency / pitch</b>"
+              },
+              {
+                "code": "MP4",
+                "text": "Receding: wavefronts are <b>stretched further apart (longer λ)</b> → <b>lower observed frequency / pitch</b>"
+              }
             ],
-            "reject": ["loudness is the Doppler effect (confusing amplitude/loudness with frequency/pitch)"]
+            "reject": [
+              "loudness is the Doppler effect (confusing amplitude/loudness with frequency/pitch)"
+            ]
           }
         },
         {
           "label": "b",
           "command": "State",
-          "spec": ["P3.8"],
+          "spec": [
+            "P3.8"
+          ],
           "sa": false,
           "course": "DA",
           "ao": "AO2",
@@ -245,7 +365,10 @@
           "markScheme": {
             "rule": "1 mark",
             "points": [
-              { "code": "MP1", "text": "<b>800 Hz</b> (unchanged, because zero relative motion between source and driver)" }
+              {
+                "code": "MP1",
+                "text": "<b>800 Hz</b> (unchanged, because zero relative motion between source and driver)"
+              }
             ]
           }
         }
@@ -257,14 +380,21 @@
     {
       "id": "P3b-06",
       "title": "Wavefront refraction in shallow water",
-      "spec": ["P3.3", "P3.5", "P3.9"],
+      "spec": [
+        "P3.3",
+        "P3.5",
+        "P3.9"
+      ],
       "level": "stretch",
       "stimulus": "Water waves of frequency 4.0 Hz travel from deep water (speed 0.32 m/s) into shallow water where they slow down to 0.20 m/s.",
       "parts": [
         {
           "label": "a",
           "command": "Explain",
-          "spec": ["P3.5", "P3.9"],
+          "spec": [
+            "P3.5",
+            "P3.9"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO2",
@@ -274,16 +404,27 @@
           "markScheme": {
             "rule": "1 mark frequency + 2 marks wavelength",
             "points": [
-              { "code": "MP1", "text": "Frequency stays <b>constant at 4.0 Hz</b> (set by the dipper)" },
-              { "code": "MP2", "text": "λ = v ÷ f = 0.20 ÷ 4.0" },
-              { "code": "MP3", "text": "<b>0.050 m</b> (5.0 cm, down from 8.0 cm in deep water)" }
+              {
+                "code": "MP1",
+                "text": "Frequency stays <b>constant at 4.0 Hz</b> (set by the dipper)"
+              },
+              {
+                "code": "MP2",
+                "text": "λ = v ÷ f = 0.20 ÷ 4.0"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>0.050 m</b> (5.0 cm, down from 8.0 cm in deep water)"
+              }
             ]
           }
         },
         {
           "label": "b",
           "command": "State",
-          "spec": ["P3.9"],
+          "spec": [
+            "P3.9"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO1",
@@ -293,8 +434,14 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "<b>Refraction</b> (due to change in wave speed)" },
-              { "code": "MP2", "text": "Solid barrier: waves are <b>reflected</b>" }
+              {
+                "code": "MP1",
+                "text": "<b>Refraction</b> (due to change in wave speed)"
+              },
+              {
+                "code": "MP2",
+                "text": "Solid barrier: waves are <b>reflected</b>"
+              }
             ]
           }
         }
@@ -306,7 +453,13 @@
     {
       "id": "P3b-07",
       "title": "Wave graph analysis, multi-step wave equation and shallow-water refraction",
-      "spec": ["P3.3", "P3.5", "P3.6", "P3.7", "P3.9"],
+      "spec": [
+        "P3.3",
+        "P3.5",
+        "P3.6",
+        "P3.7",
+        "P3.9"
+      ],
       "level": "stretch",
       "stimulus": "An anchored ocean buoy bobs vertically up and down as regular water waves pass it. The displacement–time graph shows the vertical motion of the buoy over 3 seconds. The waves travel towards the coast at a speed of <b>6.0 m/s</b>.",
       "diagram": {
@@ -319,7 +472,9 @@
         {
           "label": "a",
           "command": "Determine",
-          "spec": ["P3.3"],
+          "spec": [
+            "P3.3"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -330,16 +485,28 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Amplitude = <b>3.0 m</b> (maximum displacement from equilibrium 0 to crest +3 m)" },
-              { "code": "MP2", "text": "Time period <i>T</i> = <b>2.0 s</b> (time for one complete wave cycle)" }
+              {
+                "code": "MP1",
+                "text": "Amplitude = <b>3.0 m</b> (maximum displacement from equilibrium 0 to crest +3 m)"
+              },
+              {
+                "code": "MP2",
+                "text": "Time period <i>T</i> = <b>2.0 s</b> (time for one complete wave cycle)"
+              }
             ],
-            "reject": ["amplitude = 6.0 m (peak-to-trough height instead of equilibrium-to-peak)"]
+            "reject": [
+              "amplitude = 6.0 m (peak-to-trough height instead of equilibrium-to-peak)"
+            ]
           }
         },
         {
           "label": "b",
           "command": "Calculate",
-          "spec": ["P3.5", "P3.6", "P3.7"],
+          "spec": [
+            "P3.5",
+            "P3.6",
+            "P3.7"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -351,9 +518,18 @@
             "style": "calc",
             "rule": "3 marks (M1, M2, A1)",
             "points": [
-              { "code": "M1", "text": "<i>f</i> = <span class=\"eb-frac\"><span>1</span><span><i>T</i></span></span> = <span class=\"eb-frac\"><span>1</span><span>2.0</span></span> = <b>0.50 Hz</b>" },
-              { "code": "M2", "text": "<i>v</i> = <i>f</i> × <i>λ</i> → rearrange: <i>λ</i> = <span class=\"eb-frac\"><span><i>v</i></span><span><i>f</i></span></span> = <span class=\"eb-frac\"><span>6.0</span><span>0.50</span></span>" },
-              { "code": "A1", "text": "<i>λ</i> = <b>12 m</b>" }
+              {
+                "code": "M1",
+                "text": "<i>f</i> = <span class=\"eb-frac\"><span>1</span><span><i>T</i></span></span> = <span class=\"eb-frac\"><span>1</span><span>2.0</span></span> = <b>0.50 Hz</b>"
+              },
+              {
+                "code": "M2",
+                "text": "<i>v</i> = <i>f</i> × <i>λ</i> → rearrange: <i>λ</i> = <span class=\"eb-frac\"><span><i>v</i></span><span><i>f</i></span></span> = <span class=\"eb-frac\"><span>6.0</span><span>0.50</span></span>"
+              },
+              {
+                "code": "A1",
+                "text": "<i>λ</i> = <b>12 m</b>"
+              }
             ],
             "ecf": "Allow ECF from student's T in part (a)"
           }
@@ -361,7 +537,10 @@
         {
           "label": "c",
           "command": "Evaluate",
-          "spec": ["P3.5", "P3.9"],
+          "spec": [
+            "P3.5",
+            "P3.9"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -372,8 +551,130 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "<i>v</i> = <i>f</i> × <i>λ</i> → <i>λ</i> = <span class=\"eb-frac\"><span>3.6</span><span>0.50</span></span> = <b>7.2 m</b>" },
-              { "code": "MP2", "text": "Frequency is set solely by the <b>wave source</b> and does not change during refraction, so slowing down causes the <b>wavelength</b> (not the frequency) to decrease" }
+              {
+                "code": "MP1",
+                "text": "<i>v</i> = <i>f</i> × <i>λ</i> → <i>λ</i> = <span class=\"eb-frac\"><span>3.6</span><span>0.50</span></span> = <b>7.2 m</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Frequency is set solely by the <b>wave source</b> and does not change during refraction, so slowing down causes the <b>wavelength</b> (not the frequency) to decrease"
+              }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "MIXED",
+      "marks": 7
+    },
+    {
+      "id": "P3b-08",
+      "title": "Ultrasound echo sounding and Doppler wavelength shift",
+      "spec": [
+        "P3.5",
+        "P3.7",
+        "P3.8"
+      ],
+      "level": "stretch",
+      "stimulus": "A marine survey vessel emits a pulse of ultrasound of frequency <b>40 kHz</b> vertically downwards into seawater, where sound travels at <b>1500 m/s</b>. An echo returns from the seabed <b>0.48 s</b> later.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Show that",
+          "spec": [
+            "P3.5",
+            "P3.7"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "show-that",
+          "marks": 3,
+          "text": "Show that the wavelength of the <b>40 kHz</b> ultrasound wave in seawater is <b>0.0375 m</b> (3.75 cm).",
+          "markScheme": {
+            "style": "calc",
+            "rule": "3 marks (M1, M2, A1)",
+            "points": [
+              {
+                "code": "M1",
+                "text": "Convert kHz to Hz: <i>f</i> = 40 × 1000 = <b>40 000 Hz</b>"
+              },
+              {
+                "code": "M2",
+                "text": "State and rearrange <i>v</i> = <i>f</i> × <i>λ</i>: 1500 = 40 000 × <i>λ</i> → <i>λ</i> = <span class=\"eb-frac\"><span>1500</span><span>40 000</span></span>"
+              },
+              {
+                "code": "A1",
+                "text": "<i>λ</i> = <b>0.0375 m</b> (accept 3.75 cm)"
+              }
+            ],
+            "reject": [
+              "37.5 m (forgetting to convert kHz to Hz)"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Calculate",
+          "spec": [
+            "P3.7"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 2,
+          "text": "Calculate the <b>depth of the seabed</b> below the vessel, given that the echo returns after <b>0.48 s</b>.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "2 marks (M1, A1)",
+            "points": [
+              {
+                "code": "M1",
+                "text": "Total round-trip distance = <i>v</i> × <i>t</i> = 1500 × 0.48 = 720 m"
+              },
+              {
+                "code": "A1",
+                "text": "Seabed depth = 720 ÷ 2 = <b>360 m</b> (pulse travels down and back up)"
+              }
+            ],
+            "reject": [
+              "720 m without halving (max 1 mark)"
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Explain",
+          "spec": [
+            "P3.8"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "chain",
+          "marks": 2,
+          "text": "A second vessel sounds a horn of constant frequency while moving rapidly <b>away from</b> a stationary harbour buoy. Explain how the <b>wavelength</b> and <b>frequency</b> of the sound detected at the buoy differ from those emitted.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Because the source moves away, successive wavefronts are <b>stretched / spaced further apart</b>, so observed <b>wavelength increases</b>",
+                "link": "and since wave speed is constant…"
+              },
+              {
+                "code": "MP2",
+                "text": "Fewer wavefronts arrive per second, so observed <b>frequency decreases</b> (lower pitch)"
+              }
+            ],
+            "reject": [
+              "the speed of sound in air decreases"
             ]
           }
         }

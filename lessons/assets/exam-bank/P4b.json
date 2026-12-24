@@ -7,15 +7,28 @@
     {
       "id": "P4b-01",
       "title": "Energy stores, pathways and Sankey diagrams",
-      "spec": ["P4.2", "P4.3", "P4.4", "P4.5"],
+      "spec": [
+        "P4.2",
+        "P4.3",
+        "P4.4",
+        "P4.5"
+      ],
       "level": "foundation",
       "stimulus": "The Sankey diagram represents energy transfers in an electric lamp.",
-      "diagram": { "source": "dg", "maker": "sankey", "hard": false, "seed": 2 },
+      "diagram": {
+        "source": "dg",
+        "maker": "sankey",
+        "hard": false,
+        "seed": 2
+      },
       "parts": [
         {
           "label": "a",
           "command": "State",
-          "spec": ["P4.2", "P4.3"],
+          "spec": [
+            "P4.2",
+            "P4.3"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO1",
@@ -25,15 +38,24 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Energy <b>cannot be created or destroyed</b>" },
-              { "code": "MP2", "text": "It can only be <b>transferred</b> from one store to another (total energy stays constant)" }
+              {
+                "code": "MP1",
+                "text": "Energy <b>cannot be created or destroyed</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "It can only be <b>transferred</b> from one store to another (total energy stays constant)"
+              }
             ]
           }
         },
         {
           "label": "b",
           "command": "Calculate",
-          "spec": ["P4.4", "P4.5"],
+          "spec": [
+            "P4.4",
+            "P4.5"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO2",
@@ -43,11 +65,23 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "Useful light output = 50 − 12 = <b>38 J</b>" },
-              { "code": "MP2", "text": "Efficiency = useful ÷ total = 38 ÷ 50" },
-              { "code": "MP3", "text": "<b>0.76</b> or <b>76%</b>" }
+              {
+                "code": "MP1",
+                "text": "Useful light output = 50 − 12 = <b>38 J</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Efficiency = useful ÷ total = 38 ÷ 50"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>0.76</b> or <b>76%</b>"
+              }
             ],
-            "reject": ["24% (used wasted energy instead of useful)", "76 J (wrong unit)"]
+            "reject": [
+              "24% (used wasted energy instead of useful)",
+              "76 J (wrong unit)"
+            ]
           }
         }
       ],
@@ -58,14 +92,19 @@
     {
       "id": "P4b-02",
       "title": "Energy transfers in a battery-powered toy lift",
-      "spec": ["P4.2", "P4.4"],
+      "spec": [
+        "P4.2",
+        "P4.4"
+      ],
       "level": "core",
       "stimulus": "A battery-powered electric winch lifts a model crate vertically upwards at constant speed.",
       "parts": [
         {
           "label": "a",
           "command": "Describe",
-          "spec": ["P4.2"],
+          "spec": [
+            "P4.2"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO2",
@@ -76,16 +115,28 @@
             "style": "chain",
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "<b>Chemical energy store</b> in the battery decreases" },
-              { "code": "MP2", "text": "Transferred <b>electrically</b> and <b>mechanically</b> to increase the crate's <b>gravitational potential energy store</b>" },
-              { "code": "MP3", "text": "Some energy dissipates by heating/sound to the <b>thermal store of the surroundings</b>" }
+              {
+                "code": "MP1",
+                "text": "<b>Chemical energy store</b> in the battery decreases"
+              },
+              {
+                "code": "MP2",
+                "text": "Transferred <b>electrically</b> and <b>mechanically</b> to increase the crate's <b>gravitational potential energy store</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "Some energy dissipates by heating/sound to the <b>thermal store of the surroundings</b>"
+              }
             ]
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["P4.3", "P4.4"],
+          "spec": [
+            "P4.3",
+            "P4.4"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO2",
@@ -95,8 +146,14 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Useful output energy would exceed total input energy, violating <b>conservation of energy</b>" },
-              { "code": "MP2", "text": "In real devices some energy is always <b>dissipated / wasted thermally</b> (friction / resistance)" }
+              {
+                "code": "MP1",
+                "text": "Useful output energy would exceed total input energy, violating <b>conservation of energy</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "In real devices some energy is always <b>dissipated / wasted thermally</b> (friction / resistance)"
+              }
             ]
           }
         }
@@ -108,14 +165,19 @@
     {
       "id": "P4b-03",
       "title": "Conduction and convection mechanisms",
-      "spec": ["P4.6", "P4.7"],
+      "spec": [
+        "P4.6",
+        "P4.7"
+      ],
       "level": "core",
       "stimulus": "A pan of soup is heated from underneath on a stove.",
       "parts": [
         {
           "label": "a",
           "command": "Explain",
-          "spec": ["P4.6"],
+          "spec": [
+            "P4.6"
+          ],
           "sa": false,
           "course": "DA",
           "ao": "AO1",
@@ -125,15 +187,23 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Copper contains <b>free (delocalised) electrons</b> that move rapidly and collide to transfer kinetic energy (alongside lattice vibrations)" },
-              { "code": "MP2", "text": "Wood is a non-metal with <b>no free electrons</b> (and trapped air pockets), so conduction is slow" }
+              {
+                "code": "MP1",
+                "text": "Copper contains <b>free (delocalised) electrons</b> that move rapidly and collide to transfer kinetic energy (alongside lattice vibrations)"
+              },
+              {
+                "code": "MP2",
+                "text": "Wood is a non-metal with <b>no free electrons</b> (and trapped air pockets), so conduction is slow"
+              }
             ]
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["P4.7"],
+          "spec": [
+            "P4.7"
+          ],
           "sa": false,
           "course": "DA",
           "ao": "AO2",
@@ -144,11 +214,25 @@
             "style": "chain",
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "Soup at the bottom heats up and <b>expands</b> (particles move further apart)", "link": "so…" },
-              { "code": "MP2", "text": "Warmer soup becomes <b>less dense</b> than cooler soup above and <b>rises</b>", "link": "while…" },
-              { "code": "MP3", "text": "Cooler, <b>denser soup sinks</b> to replace it, setting up a continuous <b>convection current</b>" }
+              {
+                "code": "MP1",
+                "text": "Soup at the bottom heats up and <b>expands</b> (particles move further apart)",
+                "link": "so…"
+              },
+              {
+                "code": "MP2",
+                "text": "Warmer soup becomes <b>less dense</b> than cooler soup above and <b>rises</b>",
+                "link": "while…"
+              },
+              {
+                "code": "MP3",
+                "text": "Cooler, <b>denser soup sinks</b> to replace it, setting up a continuous <b>convection current</b>"
+              }
             ],
-            "reject": ["particles themselves expand", "heat rises (without fluid/density)"]
+            "reject": [
+              "particles themselves expand",
+              "heat rises (without fluid/density)"
+            ]
           }
         }
       ],
@@ -159,15 +243,25 @@
     {
       "id": "P4b-04",
       "title": "Infrared radiation and the Leslie cube practical",
-      "spec": ["P4.8", "P4.9"],
+      "spec": [
+        "P4.8",
+        "P4.9"
+      ],
       "level": "core",
       "stimulus": "The diagram shows a metal Leslie cube filled with boiling water, with matt black and shiny silver vertical faces.",
-      "diagram": { "source": "dg", "maker": "thermal", "hard": false, "seed": 1 },
+      "diagram": {
+        "source": "dg",
+        "maker": "thermal",
+        "hard": false,
+        "seed": 1
+      },
       "parts": [
         {
           "label": "a",
           "command": "Compare",
-          "spec": ["P4.8"],
+          "spec": [
+            "P4.8"
+          ],
           "sa": false,
           "course": "DA",
           "ao": "AO1",
@@ -177,15 +271,23 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "<b>Matt black</b> surfaces are the <b>best emitters and best absorbers</b> of infrared radiation" },
-              { "code": "MP2", "text": "<b>Shiny silver</b> surfaces are the <b>poorest emitters and poorest absorbers</b> (best reflectors) of infrared" }
+              {
+                "code": "MP1",
+                "text": "<b>Matt black</b> surfaces are the <b>best emitters and best absorbers</b> of infrared radiation"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Shiny silver</b> surfaces are the <b>poorest emitters and poorest absorbers</b> (best reflectors) of infrared"
+              }
             ]
           }
         },
         {
           "label": "b",
           "command": "Describe",
-          "spec": ["P4.9"],
+          "spec": [
+            "P4.9"
+          ],
           "sa": false,
           "course": "DA",
           "ao": "AO3",
@@ -195,9 +297,18 @@
           "markScheme": {
             "rule": "1 mark each (max 3)",
             "points": [
-              { "code": "MP1", "text": "Same <b>distance</b> between each face and the detector / thermometer" },
-              { "code": "MP2", "text": "Same <b>temperature</b> of water inside (all faces on the same metal cube)" },
-              { "code": "MP3", "text": "Same <b>exposure time</b> / same surface area viewed by detector" }
+              {
+                "code": "MP1",
+                "text": "Same <b>distance</b> between each face and the detector / thermometer"
+              },
+              {
+                "code": "MP2",
+                "text": "Same <b>temperature</b> of water inside (all faces on the same metal cube)"
+              },
+              {
+                "code": "MP3",
+                "text": "Same <b>exposure time</b> / same surface area viewed by detector"
+              }
             ]
           }
         }
@@ -209,14 +320,24 @@
     {
       "id": "P4b-05",
       "title": "Vacuum flasks and house insulation",
-      "spec": ["P4.6", "P4.7", "P4.8", "P4.10"],
+      "spec": [
+        "P4.6",
+        "P4.7",
+        "P4.8",
+        "P4.10"
+      ],
       "level": "stretch",
       "stimulus": "A vacuum flask keeps coffee hot for hours using a double-walled glass vessel with a vacuum between silvered walls and a plastic stopper lid.",
       "parts": [
         {
           "label": "a",
           "command": "Explain",
-          "spec": ["P4.6", "P4.7", "P4.8", "P4.10"],
+          "spec": [
+            "P4.6",
+            "P4.7",
+            "P4.8",
+            "P4.10"
+          ],
           "sa": false,
           "course": "DA",
           "ao": "AO2",
@@ -226,17 +347,32 @@
           "markScheme": {
             "rule": "4 marks",
             "points": [
-              { "code": "MP1", "text": "<b>Vacuum</b> contains no particles, stopping both <b>conduction and convection</b> across the wall gap" },
-              { "code": "MP2", "text": "<b>Silvered walls</b> are poor emitters / good reflectors, reducing <b>infrared radiation</b>" },
-              { "code": "MP3", "text": "<b>Plastic</b> is a thermal insulator, reducing <b>conduction</b> through the neck" },
-              { "code": "MP4", "text": "<b>Stopper lid</b> prevents warm air rising out by <b>convection</b> (and stops evaporation)" }
+              {
+                "code": "MP1",
+                "text": "<b>Vacuum</b> contains no particles, stopping both <b>conduction and convection</b> across the wall gap"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Silvered walls</b> are poor emitters / good reflectors, reducing <b>infrared radiation</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Plastic</b> is a thermal insulator, reducing <b>conduction</b> through the neck"
+              },
+              {
+                "code": "MP4",
+                "text": "<b>Stopper lid</b> prevents warm air rising out by <b>convection</b> (and stops evaporation)"
+              }
             ]
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["P4.7", "P4.10"],
+          "spec": [
+            "P4.7",
+            "P4.10"
+          ],
           "sa": false,
           "course": "DA",
           "ao": "AO2",
@@ -246,8 +382,14 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Fibres <b>trap air in tiny pockets</b> so air cannot circulate" },
-              { "code": "MP2", "text": "Prevents <b>convection currents</b> forming in the cavity (and trapped air is a very poor conductor)" }
+              {
+                "code": "MP1",
+                "text": "Fibres <b>trap air in tiny pockets</b> so air cannot circulate"
+              },
+              {
+                "code": "MP2",
+                "text": "Prevents <b>convection currents</b> forming in the cavity (and trapped air is a very poor conductor)"
+              }
             ]
           }
         }
@@ -259,14 +401,20 @@
     {
       "id": "P4b-06",
       "title": "Evaluating a home heating investigation",
-      "spec": ["P4.4", "P4.9", "P4.10"],
+      "spec": [
+        "P4.4",
+        "P4.9",
+        "P4.10"
+      ],
       "level": "stretch",
       "stimulus": "A student compares two insulating jackets around metal cans of hot water: Can A has 200 cm³ of water starting at 85 °C wrapped in bubble wrap; Can B has 100 cm³ of water starting at 70 °C wrapped in wool.",
       "parts": [
         {
           "label": "a",
           "command": "Evaluate",
-          "spec": ["P4.9"],
+          "spec": [
+            "P4.9"
+          ],
           "sa": false,
           "course": "DA",
           "ao": "AO3",
@@ -276,16 +424,27 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "Use the <b>same volume / mass of water</b> in both cans" },
-              { "code": "MP2", "text": "Use the <b>same starting temperature</b> (cooling rate increases at steeper temperature differences)" },
-              { "code": "MP3", "text": "Use the <b>same thickness</b> of insulation and put <b>lids</b> on both cans" }
+              {
+                "code": "MP1",
+                "text": "Use the <b>same volume / mass of water</b> in both cans"
+              },
+              {
+                "code": "MP2",
+                "text": "Use the <b>same starting temperature</b> (cooling rate increases at steeper temperature differences)"
+              },
+              {
+                "code": "MP3",
+                "text": "Use the <b>same thickness</b> of insulation and put <b>lids</b> on both cans"
+              }
             ]
           }
         },
         {
           "label": "b",
           "command": "Calculate",
-          "spec": ["P4.4"],
+          "spec": [
+            "P4.4"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO2",
@@ -295,16 +454,135 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Total input = useful ÷ efficiency = 22 ÷ 0.88" },
-              { "code": "MP2", "text": "<b>25 MJ</b>" }
+              {
+                "code": "MP1",
+                "text": "Total input = useful ÷ efficiency = 22 ÷ 0.88"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>25 MJ</b>"
+              }
             ],
-            "reject": ["19.36 MJ (multiplied instead of dividing)"]
+            "reject": [
+              "19.36 MJ (multiplied instead of dividing)"
+            ]
           }
         }
       ],
       "sa": true,
       "course": "MIXED",
       "marks": 5
+    },
+    {
+      "id": "P4b-07",
+      "title": "Electric kettle: efficiency rearrangement and thermal insulation",
+      "spec": [
+        "P4.2",
+        "P4.3",
+        "P4.4",
+        "P4.6",
+        "P4.10"
+      ],
+      "level": "stretch",
+      "stimulus": "An electric kettle transfers <b>420 kJ</b> of electrical energy to heat water. The kettle has an efficiency of <b>80%</b>.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Show that",
+          "spec": [
+            "P4.3",
+            "P4.4"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "show-that",
+          "marks": 3,
+          "text": "Show that the <b>useful thermal energy</b> transferred to the water is <b>336 kJ</b>, and calculate the energy wasted to the surroundings.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "3 marks (M1, M2, A1)",
+            "points": [
+              {
+                "code": "M1",
+                "text": "State relationship: efficiency = <span class=\"eb-frac\"><span>useful energy output</span><span>total energy input</span></span> × 100%"
+              },
+              {
+                "code": "M2",
+                "text": "Substitute and rearrange algebraically: 0.80 = <span class=\"eb-frac\"><span><i>E</i><sub>useful</sub></span><span>420 kJ</span></span> → <i>E</i><sub>useful</sub> = 0.80 × 420 = <b>336 kJ</b>"
+              },
+              {
+                "code": "A1",
+                "text": "By conservation of energy, wasted energy = 420 − 336 = <b>84 kJ</b>"
+              }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Calculate",
+          "spec": [
+            "P4.4"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 2,
+          "text": "A second kettle transfers the same <b>336 kJ</b> usefully to the water but has an efficiency of only <b>70%</b>. Rearrange the efficiency equation to calculate its <b>total electrical energy input</b>.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "2 marks (M1, A1)",
+            "points": [
+              {
+                "code": "M1",
+                "text": "Rearrange algebraically: 0.70 = <span class=\"eb-frac\"><span>336</span><span><i>E</i><sub>total</sub></span></span> → <i>E</i><sub>total</sub> = <span class=\"eb-frac\"><span>336</span><span>0.70</span></span>"
+              },
+              {
+                "code": "A1",
+                "text": "<i>E</i><sub>total</sub> = <b>480 kJ</b> (or 480 000 J)"
+              }
+            ],
+            "reject": [
+              "235.2 kJ (multiplying 336 × 0.70 instead of dividing)"
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Explain",
+          "spec": [
+            "P4.6",
+            "P4.10"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "A hot-water storage cylinder is wrapped in thick foam lagging covered with shiny aluminium foil. Explain how <b>both</b> layers reduce unwanted thermal energy loss.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Foam traps pockets of still air (a poor thermal conductor), reducing heat loss by <b>conduction</b> and preventing <b>convection</b> currents"
+              },
+              {
+                "code": "MP2",
+                "text": "Shiny aluminium foil is a <b>poor emitter / good reflector of infrared radiation</b>, reducing heat loss by <b>radiation</b>"
+              }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "MIXED",
+      "marks": 7
     }
   ]
 }

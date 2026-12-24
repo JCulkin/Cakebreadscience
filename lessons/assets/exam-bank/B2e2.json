@@ -703,6 +703,116 @@
       "da": true,
       "course": "DA",
       "marks": 6
+    },
+    {
+      "id": "B2e2-07",
+      "title": "Villus absorption and CORMS investigation: effect of bile on lipid digestion",
+      "spec": [
+        "B2.31",
+        "B2.32"
+      ],
+      "level": "stretch",
+      "stimulus": "In the small intestine, lipids are broken down into fatty acids and glycerol by lipase, aided by bile, before digested food molecules are absorbed across the villi shown in the diagram.",
+      "diagram": {
+        "source": "dg",
+        "maker": "villus",
+        "hard": false,
+        "seed": 1
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": [
+            "B2.32"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Using structures <b>P</b>, <b>Q</b> and <b>R</b> in the diagram, explain how a villus maximises the rate of absorption of <b>glucose</b> and <b>fatty acids</b> into the body.",
+          "markScheme": {
+            "rule": "Any 2 from 3",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>R (one-cell-thick epithelium with microvilli):</b> provides a <b>very short diffusion distance</b> and huge surface area for rapid diffusion"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>P (blood capillary network):</b> continuous blood flow carries absorbed <b>glucose</b> away rapidly, maintaining a <b>steep concentration gradient</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Q (central lacteal):</b> absorbs and transports <b>fatty acids and glycerol</b> away from the villus"
+              }
+            ],
+            "reject": [
+              "villi have thin cell walls (animal cells have no cell walls)"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Design",
+          "spec": [
+            "B2.31"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "corms",
+          "marks": 6,
+          "text": "Bile emulsifies lipids into tiny droplets to speed up lipase action. Design a laboratory investigation to find how the <b>concentration of bile salts</b> affects the rate of <b>lipid digestion by lipase</b>.",
+          "markScheme": {
+            "style": "corms",
+            "rule": "Any 6 from 7 (CORMS)",
+            "points": [
+              {
+                "code": "C",
+                "text": "<b>Change:</b> test at least <b>5 different bile salt concentrations</b> (e.g. 0%, 1%, 2%, 3%, 4%, including a 0% distilled water control)"
+              },
+              {
+                "code": "O",
+                "text": "<b>Organism / biological material:</b> use the <b>same source and batch of lipase enzyme</b> and the <b>same full-fat milk (lipid emulsion)</b> in every tube"
+              },
+              {
+                "code": "R",
+                "text": "<b>Repeat:</b> carry out <b>3+ repeats</b> at each bile salt concentration and calculate a mean"
+              },
+              {
+                "code": "M1",
+                "text": "<b>Measure:</b> add phenolphthalein indicator (or use a pH meter) and record the <b>time taken for the pink alkaline mixture to turn colourless</b> (or record the <b>drop in pH</b> as fatty acids are released)"
+              },
+              {
+                "code": "M2",
+                "text": "<b>Time:</b> use a <b>stopwatch</b> to measure time to end-point (or measure pH fall over a fixed time, e.g. 10 minutes) and calculate rate (1 ÷ time)"
+              },
+              {
+                "code": "S1",
+                "text": "<b>Same 1:</b> keep <b>temperature constant</b> using a thermostatically controlled water bath (e.g. 37 °C) and equilibrate tubes before mixing"
+              },
+              {
+                "code": "S2",
+                "text": "<b>Same 2:</b> keep <b>volume and concentration of lipase</b>, <b>volume of milk</b>, and <b>starting alkaline pH</b> (same volume of sodium carbonate solution) constant"
+              }
+            ],
+            "ignore": [
+              "make it a fair test"
+            ],
+            "reject": [
+              "bile is an enzyme that digests lipids directly"
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 8
     }
   ]
 }

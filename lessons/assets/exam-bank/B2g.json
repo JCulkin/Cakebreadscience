@@ -240,7 +240,7 @@
         "B2.48"
       ],
       "level": "core",
-      "stimulus": "Gas exchange occurs by diffusion between air in the alveoli and blood flowing through surrounding pulmonary capillaries. At rest, an adult breathes in 8.0 dm³ of air per minute.",
+      "stimulus": "The diagram shows gas exchange between an alveolus and a pulmonary capillary, and the table compares the composition of inspired and expired air. At rest, an adult breathes in 8.0 dm³ of air per minute.",
       "table": {
         "headers": [
           "Gas",
@@ -371,7 +371,13 @@
       ],
       "sa": true,
       "course": "SA+DA",
-      "marks": 7
+      "marks": 7,
+      "diagram": {
+        "source": "dg",
+        "maker": "alveolus",
+        "hard": false,
+        "seed": 1
+      }
     },
     {
       "id": "B2g-04",

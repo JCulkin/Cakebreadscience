@@ -7,14 +7,22 @@
     {
       "id": "B3b-01",
       "title": "Chromosomes, genes, alleles and inheritance terminology",
-      "spec": ["B3.14", "B3.15", "B3.19", "B3.20", "B3.22"],
+      "spec": [
+        "B3.14",
+        "B3.15",
+        "B3.19",
+        "B3.20",
+        "B3.22"
+      ],
       "level": "foundation",
       "stimulus": "In domestic rabbits, a single gene controls fur length. The allele for short fur (<b>L</b>) is dominant over the allele for long fur (<b>l</b>).",
       "parts": [
         {
           "label": "a",
           "command": "Define",
-          "spec": ["B3.14"],
+          "spec": [
+            "B3.14"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -25,15 +33,24 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "<b>Genome:</b> the <b>entire DNA</b> (complete set of genetic material) of an organism" },
-              { "code": "MP2", "text": "<b>Gene:</b> a <b>section of a molecule of DNA</b> that codes for a <b>specific protein</b>" }
+              {
+                "code": "MP1",
+                "text": "<b>Genome:</b> the <b>entire DNA</b> (complete set of genetic material) of an organism"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Gene:</b> a <b>section of a molecule of DNA</b> that codes for a <b>specific protein</b>"
+              }
             ]
           }
         },
         {
           "label": "b",
           "command": "Describe",
-          "spec": ["B3.15", "B3.19"],
+          "spec": [
+            "B3.15",
+            "B3.19"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -44,15 +61,23 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Order (largest → smallest): <b>cell → nucleus → chromosome → gene</b>" },
-              { "code": "MP2", "text": "<b>Allele:</b> an <b>alternative form (version) of a gene</b>" }
+              {
+                "code": "MP1",
+                "text": "Order (largest → smallest): <b>cell → nucleus → chromosome → gene</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Allele:</b> an <b>alternative form (version) of a gene</b>"
+              }
             ]
           }
         },
         {
           "label": "c",
           "command": "Explain",
-          "spec": ["B3.20"],
+          "spec": [
+            "B3.20"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -63,15 +88,23 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Phenotype: <b>short fur</b> (because L is dominant over l)" },
-              { "code": "MP2", "text": "<b>Heterozygous</b> because it carries <b>two different alleles</b> of the gene (one dominant L and one recessive l)" }
+              {
+                "code": "MP1",
+                "text": "Phenotype: <b>short fur</b> (because L is dominant over l)"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Heterozygous</b> because it carries <b>two different alleles</b> of the gene (one dominant L and one recessive l)"
+              }
             ]
           }
         },
         {
           "label": "d",
           "command": "Explain",
-          "spec": ["B3.22"],
+          "spec": [
+            "B3.22"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -82,7 +115,10 @@
           "markScheme": {
             "rule": "1 mark",
             "points": [
-              { "code": "MP1", "text": "<b>Polygenic</b> inheritance" }
+              {
+                "code": "MP1",
+                "text": "<b>Polygenic</b> inheritance"
+              }
             ]
           }
         }
@@ -95,15 +131,26 @@
     {
       "id": "B3b-02",
       "title": "Monohybrid crosses and Punnett square probabilities",
-      "spec": ["B3.23", "B3.25", "B3.31"],
+      "spec": [
+        "B3.23",
+        "B3.25",
+        "B3.31"
+      ],
       "level": "core",
       "stimulus": "In guinea pigs, the allele for black coat colour (<b>B</b>) is dominant over the allele for white coat colour (<b>b</b>). The Punnett square shows a cross between two heterozygous black guinea pigs.",
-      "diagram": { "source": "dg", "maker": "punnett", "hard": false, "seed": 1 },
+      "diagram": {
+        "source": "dg",
+        "maker": "punnett",
+        "hard": false,
+        "seed": 1
+      },
       "parts": [
         {
           "label": "a",
           "command": "State",
-          "spec": ["B3.23"],
+          "spec": [
+            "B3.23"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -114,16 +161,27 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Genotypic ratio: <b>1 BB : 2 Bb : 1 bb</b>" },
-              { "code": "MP2", "text": "Phenotypic ratio: <b>3 black : 1 white</b>" }
+              {
+                "code": "MP1",
+                "text": "Genotypic ratio: <b>1 BB : 2 Bb : 1 bb</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Phenotypic ratio: <b>3 black : 1 white</b>"
+              }
             ],
-            "reject": ["3 : 1 without stating which phenotype is 3 and which is 1 (accept if clearly linked)"]
+            "reject": [
+              "3 : 1 without stating which phenotype is 3 and which is 1 (accept if clearly linked)"
+            ]
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["B3.25", "B3.31"],
+          "spec": [
+            "B3.25",
+            "B3.31"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -134,16 +192,28 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "Probability of white (bb) = <b>25%</b> (or 1 in 4 / 0.25)" },
-              { "code": "MP2", "text": "<b>Fertilisation is random</b> (chance which sperm fuses with which egg)" },
-              { "code": "MP3", "text": "A <b>small sample size</b> (only 4 offspring) means actual ratios often differ from predicted theoretical ratios" }
+              {
+                "code": "MP1",
+                "text": "Probability of white (bb) = <b>25%</b> (or 1 in 4 / 0.25)"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Fertilisation is random</b> (chance which sperm fuses with which egg)"
+              },
+              {
+                "code": "MP3",
+                "text": "A <b>small sample size</b> (only 4 offspring) means actual ratios often differ from predicted theoretical ratios"
+              }
             ]
           }
         },
         {
           "label": "c",
           "command": "Predict",
-          "spec": ["B3.23", "B3.25"],
+          "spec": [
+            "B3.23",
+            "B3.25"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -154,8 +224,14 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Gametes: <b>B, b</b> from Bb parent and <b>b, b</b> (or b) from bb parent → offspring genotypes <b>Bb, Bb, bb, bb</b>" },
-              { "code": "MP2", "text": "Probability of white pup (bb) = <b>50%</b> (or 1 in 2 / 0.5)" }
+              {
+                "code": "MP1",
+                "text": "Gametes: <b>B, b</b> from Bb parent and <b>b, b</b> (or b) from bb parent → offspring genotypes <b>Bb, Bb, bb, bb</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Probability of white pup (bb) = <b>50%</b> (or 1 in 2 / 0.5)"
+              }
             ]
           }
         }
@@ -168,14 +244,21 @@
     {
       "id": "B3b-03",
       "title": "Human sex determination and genetic versus environmental variation",
-      "spec": ["B3.26", "B3.27", "B3.33"],
+      "spec": [
+        "B3.26",
+        "B3.27",
+        "B3.33"
+      ],
       "level": "core",
       "stimulus": "Human sex is controlled by a single pair of sex chromosomes (XX in females, XY in males). Other human features are affected by genes, the environment, or both.",
       "parts": [
         {
           "label": "a",
           "command": "Complete",
-          "spec": ["B3.26", "B3.27"],
+          "spec": [
+            "B3.26",
+            "B3.27"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -184,26 +267,51 @@
           "marks": 3,
           "text": "Complete the Punnett square for human sex determination and state the probability that a couple who already have three daughters will have a <b>boy</b> as their fourth child.",
           "table": {
-            "headers": ["Gametes", "Father: X", "Father: Y"],
+            "headers": [
+              "Gametes",
+              "Father: X",
+              "Father: Y"
+            ],
             "rows": [
-              ["Mother: X", "(i) ………", "(ii) ………"],
-              ["Mother: X", "XX", "XY"]
+              [
+                "Mother: X",
+                "(i) ………",
+                "(ii) ………"
+              ],
+              [
+                "Mother: X",
+                "XX",
+                "XY"
+              ]
             ]
           },
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "(i) <b>XX</b> (female) and (ii) <b>XY</b> (male)" },
-              { "code": "MP2", "text": "Probability of a boy = <b>50%</b> (or 1 in 2 / 0.5)" },
-              { "code": "MP3", "text": "Each fertilisation is an <b>independent random event</b> (previous children do not affect the next)" }
+              {
+                "code": "MP1",
+                "text": "(i) <b>XX</b> (female) and (ii) <b>XY</b> (male)"
+              },
+              {
+                "code": "MP2",
+                "text": "Probability of a boy = <b>50%</b> (or 1 in 2 / 0.5)"
+              },
+              {
+                "code": "MP3",
+                "text": "Each fertilisation is an <b>independent random event</b> (previous children do not affect the next)"
+              }
             ],
-            "reject": ["higher than 50% because they are 'due' a boy"]
+            "reject": [
+              "higher than 50% because they are 'due' a boy"
+            ]
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["B3.33"],
+          "spec": [
+            "B3.33"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -214,9 +322,18 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "ABO blood group = <b>genetic only</b>; surgical scar = <b>environmental only</b>; adult height = <b>both genetic and environmental</b>" },
-              { "code": "MP2", "text": "Identical twins share the <b>exact same alleles / DNA</b>, so blood group (purely inherited) is identical" },
-              { "code": "MP3", "text": "Body mass is also influenced by <b>environmental factors</b> such as diet and exercise level" }
+              {
+                "code": "MP1",
+                "text": "ABO blood group = <b>genetic only</b>; surgical scar = <b>environmental only</b>; adult height = <b>both genetic and environmental</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Identical twins share the <b>exact same alleles / DNA</b>, so blood group (purely inherited) is identical"
+              },
+              {
+                "code": "MP3",
+                "text": "Body mass is also influenced by <b>environmental factors</b> such as diet and exercise level"
+              }
             ]
           }
         }
@@ -229,15 +346,26 @@
     {
       "id": "B3b-04",
       "title": "Interpreting a family pedigree for a recessive disorder",
-      "spec": ["B3.24", "B3.25", "B3.27"],
+      "spec": [
+        "B3.24",
+        "B3.25",
+        "B3.27"
+      ],
       "level": "higher",
       "stimulus": "The family pedigree shows the inheritance of an inherited metabolic condition controlled by a single gene with alleles <b>N</b> and <b>n</b>.",
-      "diagram": { "source": "dg", "maker": "pedigree", "hard": false, "seed": 1 },
+      "diagram": {
+        "source": "dg",
+        "maker": "pedigree",
+        "hard": false,
+        "seed": 1
+      },
       "parts": [
         {
           "label": "a",
           "command": "Explain",
-          "spec": ["B3.24"],
+          "spec": [
+            "B3.24"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -249,15 +377,24 @@
             "style": "chain",
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "<b>Neither parent (1 nor 2) has the condition</b>, yet their child (<b>individual 3</b>) has the condition", "link": "so…" },
-              { "code": "MP2", "text": "Both parents must be <b>heterozygous carriers (Nn)</b> passing on a hidden recessive allele (<b>n</b>) to child 3 (<b>nn</b>)" }
+              {
+                "code": "MP1",
+                "text": "<b>Neither parent (1 nor 2) has the condition</b>, yet their child (<b>individual 3</b>) has the condition",
+                "link": "so…"
+              },
+              {
+                "code": "MP2",
+                "text": "Both parents must be <b>heterozygous carriers (Nn)</b> passing on a hidden recessive allele (<b>n</b>) to child 3 (<b>nn</b>)"
+              }
             ]
           }
         },
         {
           "label": "b",
           "command": "Deduce",
-          "spec": ["B3.24"],
+          "spec": [
+            "B3.24"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -268,16 +405,29 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "Individual 1 = <b>Nn</b> and Individual 2 = <b>Nn</b>" },
-              { "code": "MP2", "text": "Individual 3 = <b>nn</b>" },
-              { "code": "MP3", "text": "Individual 4 could be <b>NN</b> or <b>Nn</b>" }
+              {
+                "code": "MP1",
+                "text": "Individual 1 = <b>Nn</b> and Individual 2 = <b>Nn</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Individual 3 = <b>nn</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "Individual 4 could be <b>NN</b> or <b>Nn</b>"
+              }
             ]
           }
         },
         {
           "label": "c",
           "command": "Calculate",
-          "spec": ["B3.24", "B3.25", "B3.27"],
+          "spec": [
+            "B3.24",
+            "B3.25",
+            "B3.27"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -289,10 +439,18 @@
             "style": "calc",
             "rule": "2 marks (M1, A1)",
             "points": [
-              { "code": "M1", "text": "P(has condition, nn) = <b>1/4 (0.25)</b> AND P(boy, XY) = <b>1/2 (0.5)</b>" },
-              { "code": "A1", "text": "Combined probability = 1/4 × 1/2 = <b>1/8</b> (or <b>12.5%</b> / <b>0.125</b>)" }
+              {
+                "code": "M1",
+                "text": "P(has condition, nn) = <b>1/4 (0.25)</b> AND P(boy, XY) = <b>1/2 (0.5)</b>"
+              },
+              {
+                "code": "A1",
+                "text": "Combined probability = 1/4 × 1/2 = <b>1/8</b> (or <b>12.5%</b> / <b>0.125</b>)"
+              }
             ],
-            "reject": ["1/4 + 1/2 = 3/4"]
+            "reject": [
+              "1/4 + 1/2 = 3/4"
+            ]
           }
         }
       ],
@@ -304,14 +462,24 @@
     {
       "id": "B3b-05",
       "title": "Mitosis, meiosis, chromosome numbers and random fertilisation",
-      "spec": ["B3.28", "B3.29", "B3.30", "B3.31", "B3.32"],
+      "spec": [
+        "B3.28",
+        "B3.29",
+        "B3.30",
+        "B3.31",
+        "B3.32"
+      ],
       "level": "higher",
       "stimulus": "Human body cells contain 46 chromosomes arranged in 23 pairs. Cells divide by either mitosis or meiosis depending on their function in the body.",
       "parts": [
         {
           "label": "a",
           "command": "Complete",
-          "spec": ["B3.28", "B3.30", "B3.32"],
+          "spec": [
+            "B3.28",
+            "B3.30",
+            "B3.32"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -320,27 +488,57 @@
           "marks": 3,
           "text": "Complete the table to compare <b>mitosis</b> and <b>meiosis</b> in humans.",
           "table": {
-            "headers": ["Feature", "Mitosis", "Meiosis"],
+            "headers": [
+              "Feature",
+              "Mitosis",
+              "Meiosis"
+            ],
             "rows": [
-              ["Number of daughter cells formed from one parent cell", "2", "(i) ………"],
-              ["Number of chromosomes in each human daughter cell", "(ii) ……… (diploid)", "23 (haploid)"],
-              ["Genetic comparison of daughter cells", "Genetically identical", "(iii) ………"]
+              [
+                "Number of daughter cells formed from one parent cell",
+                "2",
+                "(i) ………"
+              ],
+              [
+                "Number of chromosomes in each human daughter cell",
+                "(ii) ……… (diploid)",
+                "23 (haploid)"
+              ],
+              [
+                "Genetic comparison of daughter cells",
+                "Genetically identical",
+                "(iii) ………"
+              ]
             ]
           },
           "markScheme": {
             "rule": "1 mark each (max 3)",
             "points": [
-              { "code": "MP1", "text": "(i) <b>4</b>" },
-              { "code": "MP2", "text": "(ii) <b>46</b>" },
-              { "code": "MP3", "text": "(iii) <b>Genetically different</b> (non-identical)" }
+              {
+                "code": "MP1",
+                "text": "(i) <b>4</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "(ii) <b>46</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "(iii) <b>Genetically different</b> (non-identical)"
+              }
             ],
-            "reject": ["(ii) 23 pairs without 46? Accept 46 or 23 pairs", "(iii) half identical"]
+            "reject": [
+              "(ii) 23 pairs without 46? Accept 46 or 23 pairs",
+              "(iii) half identical"
+            ]
           }
         },
         {
           "label": "b",
           "command": "State",
-          "spec": ["B3.29"],
+          "spec": [
+            "B3.29"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -351,17 +549,30 @@
           "markScheme": {
             "rule": "Any 2 from 4",
             "points": [
-              { "code": "MP1", "text": "<b>Growth</b> (increasing cell number)" },
-              { "code": "MP2", "text": "<b>Repair / replacement</b> of damaged or worn-out tissues" },
-              { "code": "MP3", "text": "<b>Asexual reproduction</b> (or <b>cloning</b>)" }
+              {
+                "code": "MP1",
+                "text": "<b>Growth</b> (increasing cell number)"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Repair / replacement</b> of damaged or worn-out tissues"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Asexual reproduction</b> (or <b>cloning</b>)"
+              }
             ],
-            "reject": ["producing gametes / sperm / eggs"]
+            "reject": [
+              "producing gametes / sperm / eggs"
+            ]
           }
         },
         {
           "label": "c",
           "command": "Explain",
-          "spec": ["B3.31"],
+          "spec": [
+            "B3.31"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -372,8 +583,14 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Each sperm and each egg carries a different combination of alleles" },
-              { "code": "MP2", "text": "<b>Any male gamete can fuse randomly with any female gamete</b>, creating a unique new combination of alleles in every zygote" }
+              {
+                "code": "MP1",
+                "text": "Each sperm and each egg carries a different combination of alleles"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Any male gamete can fuse randomly with any female gamete</b>, creating a unique new combination of alleles in every zygote"
+              }
             ]
           }
         }
@@ -386,20 +603,40 @@
     {
       "id": "B3b-06",
       "title": "Mutations, Darwinian natural selection and antibiotic resistance",
-      "spec": ["B3.34", "B3.38", "B3.39"],
+      "spec": [
+        "B3.34",
+        "B3.38",
+        "B3.39"
+      ],
       "level": "stretch",
       "stimulus": "A regional hospital monitored the percentage of bacterial wound infections caused by strains resistant to a common antibiotic over an 8-year period.",
       "table": {
-        "headers": ["Year", "2018", "2020", "2022", "2024", "2026"],
+        "headers": [
+          "Year",
+          "2018",
+          "2020",
+          "2022",
+          "2024",
+          "2026"
+        ],
         "rows": [
-          ["Resistant infections (%)", "4", "11", "26", "48", "64"]
+          [
+            "Resistant infections (%)",
+            "4",
+            "11",
+            "26",
+            "48",
+            "64"
+          ]
         ]
       },
       "parts": [
         {
           "label": "a",
           "command": "Define",
-          "spec": ["B3.34"],
+          "spec": [
+            "B3.34"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -410,15 +647,23 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "A <b>rare, random change</b> in the genetic material / DNA (or base sequence)" },
-              { "code": "MP2", "text": "That <b>can be inherited</b> (passed on to offspring / daughter cells)" }
+              {
+                "code": "MP1",
+                "text": "A <b>rare, random change</b> in the genetic material / DNA (or base sequence)"
+              },
+              {
+                "code": "MP2",
+                "text": "That <b>can be inherited</b> (passed on to offspring / daughter cells)"
+              }
             ]
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["B3.38"],
+          "spec": [
+            "B3.38"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -430,18 +675,38 @@
             "style": "chain",
             "rule": "4 marks",
             "points": [
-              { "code": "MP1", "text": "There is <b>genetic variation</b> in skin colour within the lizard population (some individuals have alleles for darker skin)", "link": "so…" },
-              { "code": "MP2", "text": "Darker lizards are <b>better camouflaged</b> against the dark rock and less likely to be eaten by hawks (<b>selection pressure</b>)", "link": "so…" },
-              { "code": "MP3", "text": "Darker lizards are more likely to <b>survive and reproduce</b>", "link": "passing on…" },
-              { "code": "MP4", "text": "They <b>pass on the advantageous allele(s)</b> for dark skin to their offspring, so the frequency of the allele increases over many generations" }
+              {
+                "code": "MP1",
+                "text": "There is <b>genetic variation</b> in skin colour within the lizard population (some individuals have alleles for darker skin)",
+                "link": "so…"
+              },
+              {
+                "code": "MP2",
+                "text": "Darker lizards are <b>better camouflaged</b> against the dark rock and less likely to be eaten by hawks (<b>selection pressure</b>)",
+                "link": "so…"
+              },
+              {
+                "code": "MP3",
+                "text": "Darker lizards are more likely to <b>survive and reproduce</b>",
+                "link": "passing on…"
+              },
+              {
+                "code": "MP4",
+                "text": "They <b>pass on the advantageous allele(s)</b> for dark skin to their offspring, so the frequency of the allele increases over many generations"
+              }
             ],
-            "reject": ["lizards choose/try to change colour to blend in", "lizards adapt during their lifetime"]
+            "reject": [
+              "lizards choose/try to change colour to blend in",
+              "lizards adapt during their lifetime"
+            ]
           }
         },
         {
           "label": "c",
           "command": "Explain",
-          "spec": ["B3.39"],
+          "spec": [
+            "B3.39"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -453,11 +718,25 @@
             "style": "chain",
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "A <b>random mutation</b> gives some bacteria an allele for resistance to the antibiotic", "link": "when exposed…" },
-              { "code": "MP2", "text": "The antibiotic kills non-resistant bacteria, so <b>resistant bacteria survive, reproduce rapidly and pass on the resistance allele</b> (rising from 4% to 64%)", "link": "causing…" },
-              { "code": "MP3", "text": "Standard antibiotics no longer kill the strain, so infections spread / persist and require new or stronger drugs that are costly or unavailable" }
+              {
+                "code": "MP1",
+                "text": "A <b>random mutation</b> gives some bacteria an allele for resistance to the antibiotic",
+                "link": "when exposed…"
+              },
+              {
+                "code": "MP2",
+                "text": "The antibiotic kills non-resistant bacteria, so <b>resistant bacteria survive, reproduce rapidly and pass on the resistance allele</b> (rising from 4% to 64%)",
+                "link": "causing…"
+              },
+              {
+                "code": "MP3",
+                "text": "Standard antibiotics no longer kill the strain, so infections spread / persist and require new or stronger drugs that are costly or unavailable"
+              }
             ],
-            "reject": ["bacteria become immune because they get used to the antibiotic", "antibiotics cause mutations"]
+            "reject": [
+              "bacteria become immune because they get used to the antibiotic",
+              "antibiotics cause mutations"
+            ]
           }
         }
       ],
@@ -465,6 +744,105 @@
       "da": false,
       "course": "MIXED",
       "marks": 9
+    },
+    {
+      "id": "B3b-07",
+      "title": "Genetic versus environmental variation and CORMS investigation of fertiliser on plant height",
+      "spec": [
+        "B3.33"
+      ],
+      "level": "stretch",
+      "stimulus": "Differences between individuals of the same species can arise from genetic differences, environmental factors, or a combination of both.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": [
+            "B3.33"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain why two pea seedlings carrying the <b>exact same alleles</b> for tall stems can grow to different heights in two different gardens, and state <b>one</b> human characteristic determined solely by genetics.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Stem height is influenced by <b>both genetic and environmental factors</b> (differences in soil minerals, water supply, light intensity or temperature limit growth despite identical alleles)"
+              },
+              {
+                "code": "MP2",
+                "text": "Any purely genetic human characteristic: e.g. <b>ABO blood group</b>, natural eye colour, or an inherited single-gene condition (e.g. cystic fibrosis)"
+              }
+            ],
+            "reject": [
+              "body mass / height / language spoken as purely genetic"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Design",
+          "spec": [
+            "B3.33"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "corms",
+          "marks": 5,
+          "text": "Design an investigation to find how <b>nitrate fertiliser concentration</b> (an environmental factor) affects the <b>growth in stem height</b> of pea seedlings of the same genetic variety.",
+          "markScheme": {
+            "style": "corms",
+            "rule": "Any 5 from 7 (CORMS)",
+            "points": [
+              {
+                "code": "C",
+                "text": "<b>Change:</b> water seedlings with at least <b>5 different nitrate fertiliser concentrations</b> (e.g. 0, 2, 4, 6, 8 g/dm³, including a 0 g/dm³ distilled-water control)"
+              },
+              {
+                "code": "O",
+                "text": "<b>Organism:</b> use pea seedlings from the <b>same genetic variety / same parent plant</b>, of the <b>same age and initial height</b> (controlling genetic variation)"
+              },
+              {
+                "code": "R",
+                "text": "<b>Repeat:</b> grow <b>5+ (or 10+) seedlings per concentration</b> and calculate a <b>mean increase in height</b>"
+              },
+              {
+                "code": "M1",
+                "text": "<b>Measure:</b> measure <b>initial and final stem height</b> (in mm or cm) from soil surface to shoot tip using a ruler and calculate the increase"
+              },
+              {
+                "code": "M2",
+                "text": "<b>Time:</b> grow all seedlings for the <b>same set duration</b> (e.g. 21 days)"
+              },
+              {
+                "code": "S1",
+                "text": "<b>Same 1:</b> keep <b>light intensity, temperature and hours of light per day</b> constant (same greenhouse / growth cabinet)"
+              },
+              {
+                "code": "S2",
+                "text": "<b>Same 2:</b> plant in the <b>same mass and type of nutrient-free medium</b> (e.g. washed sand/vermiculite) and add the <b>same volume of solution</b> daily"
+              }
+            ],
+            "ignore": [
+              "use the same ruler"
+            ],
+            "reject": [
+              "using different species or mixed varieties (confounds environmental effect with genetic variation)"
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 7
     }
   ]
 }

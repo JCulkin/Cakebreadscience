@@ -7,15 +7,27 @@
     {
       "id": "P2c-01",
       "title": "Ohm's law and series resistor calculations",
-      "spec": ["P2.8", "P2.13", "P2.19"],
+      "spec": [
+        "P2.8",
+        "P2.13",
+        "P2.19"
+      ],
       "level": "foundation",
       "stimulus": "The diagram shows two resistors connected in series with a d.c. battery and an ammeter.",
-      "diagram": { "source": "dg", "maker": "circuit", "hard": false, "seed": 2 },
+      "diagram": {
+        "source": "dg",
+        "maker": "circuit",
+        "hard": false,
+        "seed": 2
+      },
       "parts": [
         {
           "label": "a",
           "command": "Calculate",
-          "spec": ["P2.13", "P2.19"],
+          "spec": [
+            "P2.13",
+            "P2.19"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO2",
@@ -25,16 +37,28 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "(i) R<sub>total</sub> = 4.0 + 8.0 = <b>12.0 Ω</b>" },
-              { "code": "MP2", "text": "(ii) I = V ÷ R = 6.0 ÷ 12.0" },
-              { "code": "MP3", "text": "<b>0.50 A</b>" }
+              {
+                "code": "MP1",
+                "text": "(i) R<sub>total</sub> = 4.0 + 8.0 = <b>12.0 Ω</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "(ii) I = V ÷ R = 6.0 ÷ 12.0"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>0.50 A</b>"
+              }
             ]
           }
         },
         {
           "label": "b",
           "command": "Calculate",
-          "spec": ["P2.13", "P2.19"],
+          "spec": [
+            "P2.13",
+            "P2.19"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO2",
@@ -44,10 +68,18 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "V = I × R = 0.50 × 8.0 = <b>4.0 V</b>" },
-              { "code": "MP2", "text": "Total resistance increases so the <b>current decreases</b>" }
+              {
+                "code": "MP1",
+                "text": "V = I × R = 0.50 × 8.0 = <b>4.0 V</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Total resistance increases so the <b>current decreases</b>"
+              }
             ],
-            "reject": ["current is used up by the first resistor"]
+            "reject": [
+              "current is used up by the first resistor"
+            ]
           }
         }
       ],
@@ -58,15 +90,26 @@
     {
       "id": "P2c-02",
       "title": "Current–voltage characteristics of components",
-      "spec": ["P2.9", "P2.10"],
+      "spec": [
+        "P2.9",
+        "P2.10"
+      ],
       "level": "core",
       "stimulus": "The diagram shows current–voltage (I–V) graphs obtained experimentally.",
-      "diagram": { "source": "dg", "maker": "iv", "hard": false, "seed": 1 },
+      "diagram": {
+        "source": "dg",
+        "maker": "iv",
+        "hard": false,
+        "seed": 1
+      },
       "parts": [
         {
           "label": "a",
           "command": "Explain",
-          "spec": ["P2.9", "P2.10"],
+          "spec": [
+            "P2.9",
+            "P2.10"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO2",
@@ -77,16 +120,29 @@
             "style": "chain",
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "Larger current heats the metal filament to a <b>higher temperature</b>", "link": "so…" },
-              { "code": "MP2", "text": "Metal ions vibrate more vigorously, causing more frequent collisions with electrons", "link": "so…" },
-              { "code": "MP3", "text": "<b>Resistance increases</b>, meaning current rises less per volt" }
+              {
+                "code": "MP1",
+                "text": "Larger current heats the metal filament to a <b>higher temperature</b>",
+                "link": "so…"
+              },
+              {
+                "code": "MP2",
+                "text": "Metal ions vibrate more vigorously, causing more frequent collisions with electrons",
+                "link": "so…"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Resistance increases</b>, meaning current rises less per volt"
+              }
             ]
           }
         },
         {
           "label": "b",
           "command": "Describe",
-          "spec": ["P2.9"],
+          "spec": [
+            "P2.9"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO3",
@@ -96,9 +152,18 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "Connect <b>ammeter in series</b> with component and <b>voltmeter in parallel</b> across it" },
-              { "code": "MP2", "text": "Adjust the <b>variable resistor</b> (or power pack) step-by-step to record pairs of I and V" },
-              { "code": "MP3", "text": "<b>Reverse the battery / power-supply leads</b> to obtain negative V and I values" }
+              {
+                "code": "MP1",
+                "text": "Connect <b>ammeter in series</b> with component and <b>voltmeter in parallel</b> across it"
+              },
+              {
+                "code": "MP2",
+                "text": "Adjust the <b>variable resistor</b> (or power pack) step-by-step to record pairs of I and V"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Reverse the battery / power-supply leads</b> to obtain negative V and I values"
+              }
             ]
           }
         }
@@ -110,14 +175,21 @@
     {
       "id": "P2c-03",
       "title": "Series versus parallel circuits in domestic lighting",
-      "spec": ["P2.7", "P2.17", "P2.18"],
+      "spec": [
+        "P2.7",
+        "P2.17",
+        "P2.18"
+      ],
       "level": "core",
       "stimulus": "Household ceiling lamps are always wired in parallel across the 230 V supply rather than in series.",
       "parts": [
         {
           "label": "a",
           "command": "Explain",
-          "spec": ["P2.7", "P2.18"],
+          "spec": [
+            "P2.7",
+            "P2.18"
+          ],
           "sa": false,
           "course": "DA",
           "ao": "AO2",
@@ -127,16 +199,27 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "Each lamp receives the <b>full 230 V</b> supply voltage (shines at full brightness)" },
-              { "code": "MP2", "text": "Each branch can be <b>switched on and off independently</b>" },
-              { "code": "MP3", "text": "If one lamp filament breaks, <b>the remaining lamps stay lit</b>" }
+              {
+                "code": "MP1",
+                "text": "Each lamp receives the <b>full 230 V</b> supply voltage (shines at full brightness)"
+              },
+              {
+                "code": "MP2",
+                "text": "Each branch can be <b>switched on and off independently</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "If one lamp filament breaks, <b>the remaining lamps stay lit</b>"
+              }
             ]
           }
         },
         {
           "label": "b",
           "command": "Calculate",
-          "spec": ["P2.17"],
+          "spec": [
+            "P2.17"
+          ],
           "sa": false,
           "course": "DA",
           "ao": "AO2",
@@ -146,8 +229,14 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "I<sub>total</sub> = 0.25 + 0.40 + 0.85 = <b>1.50 A</b>" },
-              { "code": "MP2", "text": "<b>Current (charge) is conserved at a junction</b> (sum entering = sum leaving)" }
+              {
+                "code": "MP1",
+                "text": "I<sub>total</sub> = 0.25 + 0.40 + 0.85 = <b>1.50 A</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Current (charge) is conserved at a junction</b> (sum entering = sum leaving)"
+              }
             ]
           }
         }
@@ -159,14 +248,23 @@
     {
       "id": "P2c-04",
       "title": "Charge, electrons and energy per coulomb",
-      "spec": ["P2.14", "P2.15", "P2.16", "P2.20", "P2.21"],
+      "spec": [
+        "P2.14",
+        "P2.15",
+        "P2.16",
+        "P2.20",
+        "P2.21"
+      ],
       "level": "core",
       "stimulus": "A 12 V car battery supplies a steady current of 2.5 A to a cabin lamp for 4.0 minutes.",
       "parts": [
         {
           "label": "a",
           "command": "State",
-          "spec": ["P2.14", "P2.16"],
+          "spec": [
+            "P2.14",
+            "P2.16"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO1",
@@ -176,16 +274,28 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Current is the <b>rate of flow of electric charge</b>" },
-              { "code": "MP2", "text": "<b>Negatively charged (delocalised) electrons</b>" }
+              {
+                "code": "MP1",
+                "text": "Current is the <b>rate of flow of electric charge</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Negatively charged (delocalised) electrons</b>"
+              }
             ],
-            "reject": ["positive ions flow in metal wires"]
+            "reject": [
+              "positive ions flow in metal wires"
+            ]
           }
         },
         {
           "label": "b",
           "command": "Calculate",
-          "spec": ["P2.15", "P2.20", "P2.21"],
+          "spec": [
+            "P2.15",
+            "P2.20",
+            "P2.21"
+          ],
           "sa": false,
           "course": "DA",
           "ao": "AO2",
@@ -195,10 +305,22 @@
           "markScheme": {
             "rule": "4 marks",
             "points": [
-              { "code": "MP1", "text": "Time = 4.0 × 60 = 240 s" },
-              { "code": "MP2", "text": "(i) Q = I × t = 2.5 × 240 = <b>600 C</b>" },
-              { "code": "MP3", "text": "(ii) E = Q × V = 600 × 12" },
-              { "code": "MP4", "text": "= <b>7200 J</b> (7.2 kJ; 1 V = 1 J/C)" }
+              {
+                "code": "MP1",
+                "text": "Time = 4.0 × 60 = 240 s"
+              },
+              {
+                "code": "MP2",
+                "text": "(i) Q = I × t = 2.5 × 240 = <b>600 C</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "(ii) E = Q × V = 600 × 12"
+              },
+              {
+                "code": "MP4",
+                "text": "= <b>7200 J</b> (7.2 kJ; 1 V = 1 J/C)"
+              }
             ]
           }
         }
@@ -210,14 +332,19 @@
     {
       "id": "P2c-05",
       "title": "LDRs, thermistors and LEDs in sensing circuits",
-      "spec": ["P2.11", "P2.12"],
+      "spec": [
+        "P2.11",
+        "P2.12"
+      ],
       "level": "stretch",
       "stimulus": "An automatic greenhouse fan uses a thermistor in series with a fixed resistor, and an LED indicator shows when current flows.",
       "parts": [
         {
           "label": "a",
           "command": "State",
-          "spec": ["P2.12"],
+          "spec": [
+            "P2.12"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO1",
@@ -227,14 +354,19 @@
           "markScheme": {
             "rule": "1 mark",
             "points": [
-              { "code": "MP1", "text": "Emits light to <b>indicate the presence (and direction) of a current</b> in the circuit" }
+              {
+                "code": "MP1",
+                "text": "Emits light to <b>indicate the presence (and direction) of a current</b> in the circuit"
+              }
             ]
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["P2.11"],
+          "spec": [
+            "P2.11"
+          ],
           "sa": false,
           "course": "DA",
           "ao": "AO2",
@@ -245,10 +377,22 @@
             "style": "chain",
             "rule": "4 marks",
             "points": [
-              { "code": "MP1", "text": "(i) As temperature increases, thermistor <b>resistance decreases</b>" },
-              { "code": "MP2", "text": "(ii) As light intensity increases, LDR <b>resistance decreases</b>" },
-              { "code": "MP3", "text": "When greenhouse warms up, total resistance of the series circuit falls" },
-              { "code": "MP4", "text": "So <b>current increases</b> (and a larger share of supply voltage appears across the fixed resistor)" }
+              {
+                "code": "MP1",
+                "text": "(i) As temperature increases, thermistor <b>resistance decreases</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "(ii) As light intensity increases, LDR <b>resistance decreases</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "When greenhouse warms up, total resistance of the series circuit falls"
+              },
+              {
+                "code": "MP4",
+                "text": "So <b>current increases</b> (and a larger share of supply voltage appears across the fixed resistor)"
+              }
             ]
           }
         }
@@ -260,14 +404,20 @@
     {
       "id": "P2c-06",
       "title": "Diodes and parallel branch failure",
-      "spec": ["P2.7", "P2.9", "P2.18"],
+      "spec": [
+        "P2.7",
+        "P2.9",
+        "P2.18"
+      ],
       "level": "stretch",
       "stimulus": "A 6.0 V battery is connected across two parallel branches: Branch 1 contains a 12 Ω resistor; Branch 2 contains a silicon diode and a 20 Ω resistor.",
       "parts": [
         {
           "label": "a",
           "command": "Explain",
-          "spec": ["P2.9"],
+          "spec": [
+            "P2.9"
+          ],
           "sa": false,
           "course": "DA",
           "ao": "AO2",
@@ -277,15 +427,24 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "A diode has very high resistance in reverse bias (conducts in <b>one direction only</b>)" },
-              { "code": "MP2", "text": "So current in Branch 2 drops to <b>zero (0 A)</b>" }
+              {
+                "code": "MP1",
+                "text": "A diode has very high resistance in reverse bias (conducts in <b>one direction only</b>)"
+              },
+              {
+                "code": "MP2",
+                "text": "So current in Branch 2 drops to <b>zero (0 A)</b>"
+              }
             ]
           }
         },
         {
           "label": "b",
           "command": "Calculate",
-          "spec": ["P2.13", "P2.18"],
+          "spec": [
+            "P2.13",
+            "P2.18"
+          ],
           "sa": false,
           "course": "DA",
           "ao": "AO2",
@@ -295,9 +454,18 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "Parallel branches each receive the full <b>6.0 V</b>" },
-              { "code": "MP2", "text": "I<sub>1</sub> = V ÷ R = 6.0 ÷ 12 = <b>0.50 A</b>" },
-              { "code": "MP3", "text": "Total battery current = 0.50 + 0 = <b>0.50 A</b>" }
+              {
+                "code": "MP1",
+                "text": "Parallel branches each receive the full <b>6.0 V</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "I<sub>1</sub> = V ÷ R = 6.0 ÷ 12 = <b>0.50 A</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "Total battery current = 0.50 + 0 = <b>0.50 A</b>"
+              }
             ]
           }
         }
@@ -305,6 +473,121 @@
       "sa": false,
       "course": "DA",
       "marks": 5
+    },
+    {
+      "id": "P2c-07",
+      "title": "Series resistor circuit: rearranging V = I × R, charge and energy transfer",
+      "spec": [
+        "P2.13",
+        "P2.15",
+        "P2.19",
+        "P2.21"
+      ],
+      "level": "stretch",
+      "stimulus": "A <b>12.0 V</b> battery is connected in series with two fixed resistors, <b>R₁ = 15 Ω</b> and <b>R₂ = 25 Ω</b>. The circuit is left switched on for <b>2.0 minutes</b>.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Show that",
+          "spec": [
+            "P2.13",
+            "P2.19"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "show-that",
+          "marks": 3,
+          "text": "Show that the current flowing through the series circuit is <b>0.30 A</b>.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "3 marks (M1, M2, A1)",
+            "points": [
+              {
+                "code": "M1",
+                "text": "Total series resistance: <i>R</i><sub>total</sub> = <i>R</i><sub>1</sub> + <i>R</i><sub>2</sub> = 15 + 25 = <b>40 Ω</b>"
+              },
+              {
+                "code": "M2",
+                "text": "State and rearrange <i>V</i> = <i>I</i> × <i>R</i>: 12.0 = <i>I</i> × 40 → <i>I</i> = <span class=\"eb-frac\"><span>12.0</span><span>40</span></span>"
+              },
+              {
+                "code": "A1",
+                "text": "<i>I</i> = <b>0.30 A</b>"
+              }
+            ],
+            "reject": [
+              "using only R₁ or only R₂ instead of total series resistance"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Calculate",
+          "spec": [
+            "P2.13",
+            "P2.19"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 2,
+          "text": "Calculate the voltage across resistor <b>R₁ (15 Ω)</b> and hence determine the voltage across resistor <b>R₂ (25 Ω)</b>.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "2 marks (M1, A1)",
+            "points": [
+              {
+                "code": "M1",
+                "text": "<i>V</i><sub>1</sub> = <i>I</i> × <i>R</i><sub>1</sub> = 0.30 × 15 = <b>4.5 V</b>"
+              },
+              {
+                "code": "A1",
+                "text": "<i>V</i><sub>2</sub> = 12.0 − 4.5 = <b>7.5 V</b> (or 0.30 × 25 = 7.5 V)"
+              }
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Calculate",
+          "spec": [
+            "P2.15",
+            "P2.21"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 2,
+          "text": "Calculate the total <b>charge (<i>Q</i>)</b> passing through the battery in <b>2.0 minutes</b>, and hence calculate the total <b>energy transferred (<i>E</i>)</b> by the 12.0 V battery.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "2 marks (M1, A1)",
+            "points": [
+              {
+                "code": "M1",
+                "text": "Convert time: <i>t</i> = 2.0 × 60 = 120 s; <i>Q</i> = <i>I</i> × <i>t</i> = 0.30 × 120 = <b>36 C</b>"
+              },
+              {
+                "code": "A1",
+                "text": "<i>E</i> = <i>Q</i> × <i>V</i> = 36 × 12.0 = <b>432 J</b>"
+              }
+            ],
+            "reject": [
+              "0.60 C (forgetting to convert 2.0 minutes into seconds)"
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "MIXED",
+      "marks": 7
     }
   ]
 }

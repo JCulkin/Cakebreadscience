@@ -7,14 +7,20 @@
     {
       "id": "P1c-01",
       "title": "Types of force, mass and weight",
-      "spec": ["P1.11", "P1.12", "P1.18"],
+      "spec": [
+        "P1.11",
+        "P1.12",
+        "P1.18"
+      ],
       "level": "foundation",
       "stimulus": "A rover of mass 180 kg is tested on Earth (g = 10 N/kg) and then lands on Mars (g = 3.7 N/kg).",
       "parts": [
         {
           "label": "a",
           "command": "State",
-          "spec": ["P1.11"],
+          "spec": [
+            "P1.11"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO1",
@@ -24,16 +30,27 @@
           "markScheme": {
             "rule": "Any 2 from 3",
             "points": [
-              { "code": "MP1", "text": "Change its <b>speed</b> (accelerate / decelerate)" },
-              { "code": "MP2", "text": "Change its <b>direction</b> of motion" },
-              { "code": "MP3", "text": "Change its <b>shape / size</b>" }
+              {
+                "code": "MP1",
+                "text": "Change its <b>speed</b> (accelerate / decelerate)"
+              },
+              {
+                "code": "MP2",
+                "text": "Change its <b>direction</b> of motion"
+              },
+              {
+                "code": "MP3",
+                "text": "Change its <b>shape / size</b>"
+              }
             ]
           }
         },
         {
           "label": "b",
           "command": "Calculate",
-          "spec": ["P1.18"],
+          "spec": [
+            "P1.18"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO2",
@@ -43,11 +60,22 @@
           "markScheme": {
             "rule": "1 mark mass + 2 marks weight",
             "points": [
-              { "code": "MP1", "text": "Mass on Mars = <b>180 kg</b> (mass does not change with location)" },
-              { "code": "MP2", "text": "W = m × g = 180 × 3.7" },
-              { "code": "MP3", "text": "<b>666 N</b> (accept 670 N)" }
+              {
+                "code": "MP1",
+                "text": "Mass on Mars = <b>180 kg</b> (mass does not change with location)"
+              },
+              {
+                "code": "MP2",
+                "text": "W = m × g = 180 × 3.7"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>666 N</b> (accept 670 N)"
+              }
             ],
-            "reject": ["weight in kg"]
+            "reject": [
+              "weight in kg"
+            ]
           }
         }
       ],
@@ -58,15 +86,28 @@
     {
       "id": "P1c-02",
       "title": "Vectors, resultant force and F = ma",
-      "spec": ["P1.13", "P1.14", "P1.15", "P1.17"],
+      "spec": [
+        "P1.13",
+        "P1.14",
+        "P1.15",
+        "P1.17"
+      ],
       "level": "core",
       "stimulus": "The diagram shows horizontal forces acting on a 1200 kg car along a straight level road.",
-      "diagram": { "source": "dg", "maker": "forces", "hard": false, "seed": 6 },
+      "diagram": {
+        "source": "dg",
+        "maker": "forces",
+        "hard": false,
+        "seed": 6
+      },
       "parts": [
         {
           "label": "a",
           "command": "Explain",
-          "spec": ["P1.13", "P1.14"],
+          "spec": [
+            "P1.13",
+            "P1.14"
+          ],
           "sa": false,
           "course": "DA",
           "ao": "AO1",
@@ -76,15 +117,24 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Vectors have <b>both magnitude (size) and direction</b>" },
-              { "code": "MP2", "text": "Scalars (such as speed) have <b>magnitude only</b> (no direction)" }
+              {
+                "code": "MP1",
+                "text": "Vectors have <b>both magnitude (size) and direction</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Scalars (such as speed) have <b>magnitude only</b> (no direction)"
+              }
             ]
           }
         },
         {
           "label": "b",
           "command": "Calculate",
-          "spec": ["P1.15", "P1.17"],
+          "spec": [
+            "P1.15",
+            "P1.17"
+          ],
           "sa": false,
           "course": "DA",
           "ao": "AO2",
@@ -94,11 +144,22 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "Resultant force = 2700 − 900 = <b>1800 N forwards</b>" },
-              { "code": "MP2", "text": "a = F ÷ m = 1800 ÷ 1200" },
-              { "code": "MP3", "text": "<b>1.5 m/s²</b>" }
+              {
+                "code": "MP1",
+                "text": "Resultant force = 2700 − 900 = <b>1800 N forwards</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "a = F ÷ m = 1800 ÷ 1200"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>1.5 m/s²</b>"
+              }
             ],
-            "reject": ["3600 N (added opposing forces)"]
+            "reject": [
+              "3600 N (added opposing forces)"
+            ]
           }
         }
       ],
@@ -109,15 +170,26 @@
     {
       "id": "P1c-03",
       "title": "Stopping distances and road safety factors",
-      "spec": ["P1.16", "P1.19", "P1.20"],
+      "spec": [
+        "P1.16",
+        "P1.19",
+        "P1.20"
+      ],
       "level": "core",
       "stimulus": "The chart shows thinking distances and braking distances for a family car at different speeds.",
-      "diagram": { "source": "dg", "maker": "stopping", "hard": false, "seed": 3 },
+      "diagram": {
+        "source": "dg",
+        "maker": "stopping",
+        "hard": false,
+        "seed": 3
+      },
       "parts": [
         {
           "label": "a",
           "command": "State",
-          "spec": ["P1.19"],
+          "spec": [
+            "P1.19"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO1",
@@ -127,15 +199,24 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Distance travelled during the <b>driver's reaction time</b> (between seeing a hazard and applying the brakes)" },
-              { "code": "MP2", "text": "<b>Stopping distance = thinking distance + braking distance</b>" }
+              {
+                "code": "MP1",
+                "text": "Distance travelled during the <b>driver's reaction time</b> (between seeing a hazard and applying the brakes)"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Stopping distance = thinking distance + braking distance</b>"
+              }
             ]
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["P1.16", "P1.20"],
+          "spec": [
+            "P1.16",
+            "P1.20"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO2",
@@ -145,11 +226,22 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "(i) Thinking distance is <b>unchanged</b> (ice does not change driver reaction time)" },
-              { "code": "MP2", "text": "(ii) Ice reduces <b>friction</b> between tyres and the road" },
-              { "code": "MP3", "text": "Giving a smaller braking deceleration so <b>braking distance increases</b>" }
+              {
+                "code": "MP1",
+                "text": "(i) Thinking distance is <b>unchanged</b> (ice does not change driver reaction time)"
+              },
+              {
+                "code": "MP2",
+                "text": "(ii) Ice reduces <b>friction</b> between tyres and the road"
+              },
+              {
+                "code": "MP3",
+                "text": "Giving a smaller braking deceleration so <b>braking distance increases</b>"
+              }
             ],
-            "reject": ["icy road increases thinking distance"]
+            "reject": [
+              "icy road increases thinking distance"
+            ]
           }
         }
       ],
@@ -160,14 +252,18 @@
     {
       "id": "P1c-04",
       "title": "Skydiver forces and terminal velocity",
-      "spec": ["P1.21"],
+      "spec": [
+        "P1.21"
+      ],
       "level": "stretch",
       "stimulus": "A skydiver steps out of a hovering helicopter and falls vertically before opening a parachute.",
       "parts": [
         {
           "label": "a",
           "command": "Explain",
-          "spec": ["P1.21"],
+          "spec": [
+            "P1.21"
+          ],
           "sa": false,
           "course": "DA",
           "ao": "AO2",
@@ -178,18 +274,34 @@
             "style": "chain",
             "rule": "4 marks",
             "points": [
-              { "code": "MP1", "text": "Initially downward <b>weight</b> is much greater than upward <b>air resistance</b>, giving a downward resultant force and acceleration" },
-              { "code": "MP2", "text": "As speed increases, upward <b>air resistance (drag) increases</b> (while weight stays constant)" },
-              { "code": "MP3", "text": "Eventually <b>air resistance equals weight</b>, so the <b>resultant force becomes zero</b>" },
-              { "code": "MP4", "text": "Acceleration is zero, so the skydiver falls at a constant <b>terminal velocity</b>" }
+              {
+                "code": "MP1",
+                "text": "Initially downward <b>weight</b> is much greater than upward <b>air resistance</b>, giving a downward resultant force and acceleration"
+              },
+              {
+                "code": "MP2",
+                "text": "As speed increases, upward <b>air resistance (drag) increases</b> (while weight stays constant)"
+              },
+              {
+                "code": "MP3",
+                "text": "Eventually <b>air resistance equals weight</b>, so the <b>resultant force becomes zero</b>"
+              },
+              {
+                "code": "MP4",
+                "text": "Acceleration is zero, so the skydiver falls at a constant <b>terminal velocity</b>"
+              }
             ],
-            "reject": ["gravity decreases / switches off at terminal velocity"]
+            "reject": [
+              "gravity decreases / switches off at terminal velocity"
+            ]
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["P1.21"],
+          "spec": [
+            "P1.21"
+          ],
           "sa": false,
           "course": "DA",
           "ao": "AO2",
@@ -199,10 +311,18 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Larger surface area makes upward <b>air resistance much greater than weight</b>, giving an upward resultant force (deceleration)" },
-              { "code": "MP2", "text": "As speed drops, air resistance decreases until it equals weight again at a lower steady speed" }
+              {
+                "code": "MP1",
+                "text": "Larger surface area makes upward <b>air resistance much greater than weight</b>, giving an upward resultant force (deceleration)"
+              },
+              {
+                "code": "MP2",
+                "text": "As speed drops, air resistance decreases until it equals weight again at a lower steady speed"
+              }
             ],
-            "reject": ["skydiver moves upwards when parachute opens"]
+            "reject": [
+              "skydiver moves upwards when parachute opens"
+            ]
           }
         }
       ],
@@ -213,15 +333,27 @@
     {
       "id": "P1c-05",
       "title": "Hooke's law and elastic behaviour",
-      "spec": ["P1.22", "P1.23", "P1.24"],
+      "spec": [
+        "P1.22",
+        "P1.23",
+        "P1.24"
+      ],
       "level": "core",
       "stimulus": "The graph shows how the extension of a helical steel spring varies with applied load.",
-      "diagram": { "source": "dg", "maker": "fe", "hard": false, "seed": 5 },
+      "diagram": {
+        "source": "dg",
+        "maker": "fe",
+        "hard": false,
+        "seed": 5
+      },
       "parts": [
         {
           "label": "a",
           "command": "Explain",
-          "spec": ["P1.23", "P1.24"],
+          "spec": [
+            "P1.23",
+            "P1.24"
+          ],
           "sa": false,
           "course": "DA",
           "ao": "AO1",
@@ -231,16 +363,27 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "Graph is a <b>straight line through the origin (0, 0)</b> up to P" },
-              { "code": "MP2", "text": "Showing extension is directly proportional to force" },
-              { "code": "MP3", "text": "<b>Elastic behaviour:</b> material returns to its <b>original length / shape</b> when the deforming force is removed" }
+              {
+                "code": "MP1",
+                "text": "Graph is a <b>straight line through the origin (0, 0)</b> up to P"
+              },
+              {
+                "code": "MP2",
+                "text": "Showing extension is directly proportional to force"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Elastic behaviour:</b> material returns to its <b>original length / shape</b> when the deforming force is removed"
+              }
             ]
           }
         },
         {
           "label": "b",
           "command": "Describe",
-          "spec": ["P1.22"],
+          "spec": [
+            "P1.22"
+          ],
           "sa": false,
           "course": "DA",
           "ao": "AO3",
@@ -250,9 +393,18 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "Measure <b>original unstretched length</b> of the spring with a clamped millimetre ruler" },
-              { "code": "MP2", "text": "Add known weights (W = mg), measure loaded length, and calculate <b>extension = loaded length − original length</b>" },
-              { "code": "MP3", "text": "Read pointer at <b>eye level</b> (with set square / fiducial marker) to avoid <b>parallax error</b>" }
+              {
+                "code": "MP1",
+                "text": "Measure <b>original unstretched length</b> of the spring with a clamped millimetre ruler"
+              },
+              {
+                "code": "MP2",
+                "text": "Add known weights (W = mg), measure loaded length, and calculate <b>extension = loaded length − original length</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "Read pointer at <b>eye level</b> (with set square / fiducial marker) to avoid <b>parallax error</b>"
+              }
             ]
           }
         }
@@ -264,14 +416,22 @@
     {
       "id": "P1c-06",
       "title": "Comparing springs, metal wires and rubber bands",
-      "spec": ["P1.22", "P1.23", "P1.24"],
+      "spec": [
+        "P1.22",
+        "P1.23",
+        "P1.24"
+      ],
       "level": "stretch",
       "stimulus": "A student stretches a steel spring and a rubber band using identical slotted masses and plots force–extension curves for both.",
       "parts": [
         {
           "label": "a",
           "command": "Compare",
-          "spec": ["P1.22", "P1.23", "P1.24"],
+          "spec": [
+            "P1.22",
+            "P1.23",
+            "P1.24"
+          ],
           "sa": false,
           "course": "DA",
           "ao": "AO3",
@@ -281,16 +441,29 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "Does <b>NOT obey Hooke's law</b> because the force–extension graph is curved (not linear)" },
-              { "code": "MP2", "text": "DOES show <b>elastic behaviour</b>" },
-              { "code": "MP3", "text": "Because it recovers its <b>original length</b> once the load is removed" }
+              {
+                "code": "MP1",
+                "text": "Does <b>NOT obey Hooke's law</b> because the force–extension graph is curved (not linear)"
+              },
+              {
+                "code": "MP2",
+                "text": "DOES show <b>elastic behaviour</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "Because it recovers its <b>original length</b> once the load is removed"
+              }
             ]
           }
         },
         {
           "label": "b",
           "command": "Calculate",
-          "spec": ["P1.15", "P1.17", "P1.18"],
+          "spec": [
+            "P1.15",
+            "P1.17",
+            "P1.18"
+          ],
           "sa": false,
           "course": "DA",
           "ao": "AO2",
@@ -300,16 +473,141 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Weight = 0.40 × 10 = 4.0 N downwards → resultant upward force = 6.0 − 4.0 = 2.0 N" },
-              { "code": "MP2", "text": "a = F ÷ m = 2.0 ÷ 0.40 = <b>5.0 m/s²</b>" }
+              {
+                "code": "MP1",
+                "text": "Weight = 0.40 × 10 = 4.0 N downwards → resultant upward force = 6.0 − 4.0 = 2.0 N"
+              },
+              {
+                "code": "MP2",
+                "text": "a = F ÷ m = 2.0 ÷ 0.40 = <b>5.0 m/s²</b>"
+              }
             ],
-            "reject": ["15 m/s² (forgot downward weight)"]
+            "reject": [
+              "15 m/s² (forgot downward weight)"
+            ]
           }
         }
       ],
       "sa": false,
       "course": "DA",
       "marks": 5
+    },
+    {
+      "id": "P1c-07",
+      "title": "Emergency braking: resultant force, deceleration and stopping distance",
+      "spec": [
+        "P1.16",
+        "P1.17",
+        "P1.18",
+        "P1.19",
+        "P1.20"
+      ],
+      "level": "stretch",
+      "stimulus": "A delivery van of total mass <b>1600 kg</b> travels along a level road at a steady speed of <b>20 m/s</b>. The driver spots an obstacle ahead and reacts in <b>0.65 s</b> before pressing the brake pedal, applying a steady resultant braking force of <b>6400 N</b> to bring the van to rest. Take <i>g</i> = 10 N/kg.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Show that",
+          "spec": [
+            "P1.17"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "show-that",
+          "marks": 3,
+          "text": "Show that the magnitude of the van's deceleration during braking is <b>4.0 m/s²</b>.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "3 marks (M1, M2, A1)",
+            "points": [
+              {
+                "code": "M1",
+                "text": "State relationship: <i>F</i> = <i>m</i> × <i>a</i>"
+              },
+              {
+                "code": "M2",
+                "text": "Substitute and rearrange algebraically: 6400 = 1600 × <i>a</i> → <i>a</i> = <span class=\"eb-frac\"><span>6400</span><span>1600</span></span>"
+              },
+              {
+                "code": "A1",
+                "text": "<i>a</i> = <b>4.0 m/s²</b>"
+              }
+            ],
+            "reject": [
+              "multiplying 6400 × 1600",
+              "dividing 1600 ÷ 6400"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Calculate",
+          "spec": [
+            "P1.19"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 2,
+          "text": "Calculate the <b>thinking distance</b> of the van during the driver's 0.65 s reaction time, and hence state the total <b>stopping distance</b> if the braking distance is <b>50 m</b>.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "2 marks (M1, A1)",
+            "points": [
+              {
+                "code": "M1",
+                "text": "Thinking distance = <i>v</i> × <i>t</i> = 20 × 0.65 = <b>13 m</b>"
+              },
+              {
+                "code": "A1",
+                "text": "Stopping distance = thinking distance + braking distance = 13 + 50 = <b>63 m</b>"
+              }
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Explain",
+          "spec": [
+            "P1.16",
+            "P1.17",
+            "P1.20"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "chain",
+          "marks": 2,
+          "text": "The van is later loaded with an extra 800 kg of cargo and driven at 20 m/s on a wet road. Explain how these two changes affect the <b>braking distance</b>.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "A wet road reduces <b>friction</b> between the tyres and road (smaller braking force), while greater <b>mass</b> reduces deceleration for any given force (<i>a</i> = <i>F</i> ÷ <i>m</i>)",
+                "link": "so…"
+              },
+              {
+                "code": "MP2",
+                "text": "The van takes longer to slow down and travels a <b>greater braking distance</b> (increasing total stopping distance)"
+              }
+            ],
+            "reject": [
+              "wet road increases reaction time / thinking distance"
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 7
     }
   ]
 }

@@ -7,15 +7,26 @@
     {
       "id": "C4b-01",
       "title": "Fractional distillation of crude oil",
-      "spec": ["C4.7", "C4.8", "C4.9"],
+      "spec": [
+        "C4.7",
+        "C4.8",
+        "C4.9"
+      ],
       "level": "foundation",
       "stimulus": "The diagram shows an industrial fractionating column used to separate crude oil into six fractions labelled <b>A</b> to <b>F</b>.",
-      "diagram": { "source": "dg", "maker": "fraccol", "hard": false, "seed": 1 },
+      "diagram": {
+        "source": "dg",
+        "maker": "fraccol",
+        "hard": false,
+        "seed": 1
+      },
       "parts": [
         {
           "label": "a",
           "command": "State",
-          "spec": ["C4.7"],
+          "spec": [
+            "C4.7"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -26,15 +37,22 @@
           "markScheme": {
             "rule": "1 mark",
             "points": [
-              { "code": "MP1", "text": "A <b>mixture of hydrocarbons</b>" }
+              {
+                "code": "MP1",
+                "text": "A <b>mixture of hydrocarbons</b>"
+              }
             ],
-            "reject": ["a single compound of hydrocarbons"]
+            "reject": [
+              "a single compound of hydrocarbons"
+            ]
           }
         },
         {
           "label": "b",
           "command": "Identify",
-          "spec": ["C4.9"],
+          "spec": [
+            "C4.9"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -45,16 +63,27 @@
           "markScheme": {
             "rule": "3 marks (1 mark per correct name + use pair)",
             "points": [
-              { "code": "MP1", "text": "<b>B = gasoline (petrol)</b> — fuel for cars" },
-              { "code": "MP2", "text": "<b>C = kerosene</b> — fuel for aircraft (or domestic heating/lighting)" },
-              { "code": "MP3", "text": "<b>F = bitumen</b> — surfacing roads and flat roofs" }
+              {
+                "code": "MP1",
+                "text": "<b>B = gasoline (petrol)</b> — fuel for cars"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>C = kerosene</b> — fuel for aircraft (or domestic heating/lighting)"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>F = bitumen</b> — surfacing roads and flat roofs"
+              }
             ]
           }
         },
         {
           "label": "c",
           "command": "Describe",
-          "spec": ["C4.8"],
+          "spec": [
+            "C4.8"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -66,11 +95,25 @@
             "style": "chain",
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "Crude oil is <b>heated / vaporised</b> before entering near the bottom of the column", "link": "then…" },
-              { "code": "MP2", "text": "Vapours <b>rise and cool</b> up the column (hottest at the bottom, coolest at the top)", "link": "until…" },
-              { "code": "MP3", "text": "Each fraction <b>condenses</b> into a liquid at the level where the temperature drops below its <b>boiling point</b> (different boiling points)" }
+              {
+                "code": "MP1",
+                "text": "Crude oil is <b>heated / vaporised</b> before entering near the bottom of the column",
+                "link": "then…"
+              },
+              {
+                "code": "MP2",
+                "text": "Vapours <b>rise and cool</b> up the column (hottest at the bottom, coolest at the top)",
+                "link": "until…"
+              },
+              {
+                "code": "MP3",
+                "text": "Each fraction <b>condenses</b> into a liquid at the level where the temperature drops below its <b>boiling point</b> (different boiling points)"
+              }
             ],
-            "reject": ["covalent bonds break during fractional distillation", "short-chain hydrocarbons leave at the bottom"]
+            "reject": [
+              "covalent bonds break during fractional distillation",
+              "short-chain hydrocarbons leave at the bottom"
+            ]
           }
         }
       ],
@@ -82,23 +125,54 @@
     {
       "id": "C4b-02",
       "title": "Trends in physical properties of crude oil fractions",
-      "spec": ["C4.9", "C4.10", "C4.11"],
+      "spec": [
+        "C4.9",
+        "C4.10",
+        "C4.11"
+      ],
       "level": "core",
       "stimulus": "The table compares four fractions obtained from crude oil in order from the top of the fractionating column to the bottom.",
       "table": {
-        "headers": ["Fraction", "Typical carbon chain length", "Boiling point range (°C)", "Appearance at 20 °C"],
+        "headers": [
+          "Fraction",
+          "Typical carbon chain length",
+          "Boiling point range (°C)",
+          "Appearance at 20 °C"
+        ],
         "rows": [
-          ["Refinery gases", "C₁–C₄", "Below 25", "Colourless gas"],
-          ["Gasoline", "C₅–C₁₀", "40–170", "Pale yellow runny liquid"],
-          ["Diesel", "C₁₄–C₂₀", "250–350", "Yellow-brown oily liquid"],
-          ["Bitumen", "Over C₃₅", "Above 500", "Black, very thick semi-solid"]
+          [
+            "Refinery gases",
+            "C₁–C₄",
+            "Below 25",
+            "Colourless gas"
+          ],
+          [
+            "Gasoline",
+            "C₅–C₁₀",
+            "40–170",
+            "Pale yellow runny liquid"
+          ],
+          [
+            "Diesel",
+            "C₁₄–C₂₀",
+            "250–350",
+            "Yellow-brown oily liquid"
+          ],
+          [
+            "Bitumen",
+            "Over C₃₅",
+            "Above 500",
+            "Black, very thick semi-solid"
+          ]
         ]
       },
       "parts": [
         {
           "label": "a",
           "command": "Describe",
-          "spec": ["C4.10"],
+          "spec": [
+            "C4.10"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -109,16 +183,27 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "(i) Boiling point <b>increases</b> down the column" },
-              { "code": "MP2", "text": "(ii) Viscosity <b>increases</b> (becomes thicker / flows less easily)" },
-              { "code": "MP3", "text": "(iii) Colour becomes <b>darker</b> (from colourless/pale yellow to dark brown/black)" }
+              {
+                "code": "MP1",
+                "text": "(i) Boiling point <b>increases</b> down the column"
+              },
+              {
+                "code": "MP2",
+                "text": "(ii) Viscosity <b>increases</b> (becomes thicker / flows less easily)"
+              },
+              {
+                "code": "MP3",
+                "text": "(iii) Colour becomes <b>darker</b> (from colourless/pale yellow to dark brown/black)"
+              }
             ]
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["C4.10"],
+          "spec": [
+            "C4.10"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -129,16 +214,26 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Diesel contains <b>larger / longer-chain molecules</b> with <b>stronger intermolecular forces</b> of attraction" },
-              { "code": "MP2", "text": "So <b>more heat energy</b> is required to overcome these intermolecular forces" }
+              {
+                "code": "MP1",
+                "text": "Diesel contains <b>larger / longer-chain molecules</b> with <b>stronger intermolecular forces</b> of attraction"
+              },
+              {
+                "code": "MP2",
+                "text": "So <b>more heat energy</b> is required to overcome these intermolecular forces"
+              }
             ],
-            "reject": ["stronger covalent bonds break on boiling"]
+            "reject": [
+              "stronger covalent bonds break on boiling"
+            ]
           }
         },
         {
           "label": "c",
           "command": "Define",
-          "spec": ["C4.11"],
+          "spec": [
+            "C4.11"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -149,7 +244,10 @@
           "markScheme": {
             "rule": "1 mark",
             "points": [
-              { "code": "MP1", "text": "A substance that, <b>when burned, releases heat energy</b>" }
+              {
+                "code": "MP1",
+                "text": "A substance that, <b>when burned, releases heat energy</b>"
+              }
             ]
           }
         }
@@ -162,14 +260,19 @@
     {
       "id": "C4b-03",
       "title": "Complete vs incomplete combustion and carbon monoxide toxicity",
-      "spec": ["C4.12", "C4.13"],
+      "spec": [
+        "C4.12",
+        "C4.13"
+      ],
       "level": "core",
       "stimulus": "A household gas heater burns natural gas (mainly methane, CH₄). A blocked air vent restricts the supply of oxygen to the burner, causing black soot and a toxic colourless gas to form.",
       "parts": [
         {
           "label": "a",
           "command": "State",
-          "spec": ["C4.12"],
+          "spec": [
+            "C4.12"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -180,16 +283,27 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "Complete combustion: <b>carbon dioxide</b> AND <b>water</b>" },
-              { "code": "MP2", "text": "Incomplete combustion: <b>carbon monoxide (CO)</b>" },
-              { "code": "MP3", "text": "Incomplete combustion: <b>carbon / soot (C)</b>" }
+              {
+                "code": "MP1",
+                "text": "Complete combustion: <b>carbon dioxide</b> AND <b>water</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Incomplete combustion: <b>carbon monoxide (CO)</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "Incomplete combustion: <b>carbon / soot (C)</b>"
+              }
             ]
           }
         },
         {
           "label": "b",
           "command": "Write",
-          "spec": ["C4.12"],
+          "spec": [
+            "C4.12"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -200,16 +314,26 @@
           "markScheme": {
             "rule": "2 marks (1 for formulae, 1 for balancing)",
             "points": [
-              { "code": "MP1", "text": "Correct formulae: <b>CH₄ + O₂ → CO + H₂O</b>" },
-              { "code": "MP2", "text": "Correct balancing: <b>2CH₄ + 3O₂ → 2CO + 4H₂O</b>" }
+              {
+                "code": "MP1",
+                "text": "Correct formulae: <b>CH₄ + O₂ → CO + H₂O</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Correct balancing: <b>2CH₄ + 3O₂ → 2CO + 4H₂O</b>"
+              }
             ],
-            "accept": ["CH₄ + 1.5O₂ → CO + 2H₂O"]
+            "accept": [
+              "CH₄ + 1.5O₂ → CO + 2H₂O"
+            ]
           }
         },
         {
           "label": "c",
           "command": "Explain",
-          "spec": ["C4.13"],
+          "spec": [
+            "C4.13"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -220,10 +344,19 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "It <b>reduces the capacity of the blood to transport oxygen</b> (accept: binds irreversibly to haemoglobin)" },
-              { "code": "MP2", "text": "So body cells receive <b>less oxygen for aerobic respiration</b> (leading to unconsciousness / death)" }
+              {
+                "code": "MP1",
+                "text": "It <b>reduces the capacity of the blood to transport oxygen</b> (accept: binds irreversibly to haemoglobin)"
+              },
+              {
+                "code": "MP2",
+                "text": "So body cells receive <b>less oxygen for aerobic respiration</b> (leading to unconsciousness / death)"
+              }
             ],
-            "reject": ["carbon monoxide causes acid rain", "carbon monoxide blocks the trachea"]
+            "reject": [
+              "carbon monoxide causes acid rain",
+              "carbon monoxide blocks the trachea"
+            ]
           }
         }
       ],
@@ -235,14 +368,20 @@
     {
       "id": "C4b-04",
       "title": "Pollutant gases from combustion and acid rain",
-      "spec": ["C4.14", "C4.15", "C4.16"],
+      "spec": [
+        "C4.14",
+        "C4.15",
+        "C4.16"
+      ],
       "level": "core",
       "stimulus": "Rainwater collected downwind of a busy motorway and an oil-fired power station had a pH of 4.1, compared with normal unpolluted rainwater at pH 5.6.",
       "parts": [
         {
           "label": "a",
           "command": "Explain",
-          "spec": ["C4.14"],
+          "spec": [
+            "C4.14"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -253,16 +392,26 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "<b>Nitrogen and oxygen from the air</b> react together" },
-              { "code": "MP2", "text": "Because the <b>temperature inside the car engine is very high</b>" }
+              {
+                "code": "MP1",
+                "text": "<b>Nitrogen and oxygen from the air</b> react together"
+              },
+              {
+                "code": "MP2",
+                "text": "Because the <b>temperature inside the car engine is very high</b>"
+              }
             ],
-            "reject": ["nitrogen comes from the hydrocarbon petrol"]
+            "reject": [
+              "nitrogen comes from the hydrocarbon petrol"
+            ]
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["C4.15"],
+          "spec": [
+            "C4.15"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -273,15 +422,23 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Crude oil fractions contain <b>sulfur impurities</b>" },
-              { "code": "MP2", "text": "When burned, the sulfur reacts with <b>oxygen in the air</b> to form sulfur dioxide (S + O₂ → SO₂)" }
+              {
+                "code": "MP1",
+                "text": "Crude oil fractions contain <b>sulfur impurities</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "When burned, the sulfur reacts with <b>oxygen in the air</b> to form sulfur dioxide (S + O₂ → SO₂)"
+              }
             ]
           }
         },
         {
           "label": "c",
           "command": "Explain",
-          "spec": ["C4.16"],
+          "spec": [
+            "C4.16"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -292,8 +449,14 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Both are <b>acidic gases</b> that dissolve in / react with atmospheric water (and oxygen) to form <b>acid rain</b> (sulfurous/sulfuric and nitric acids)" },
-              { "code": "MP2", "text": "Any one effect: <b>kills fish / aquatic life</b> in lakes, <b>damages trees / forests</b>, or <b>corrodes limestone buildings / metal structures</b>" }
+              {
+                "code": "MP1",
+                "text": "Both are <b>acidic gases</b> that dissolve in / react with atmospheric water (and oxygen) to form <b>acid rain</b> (sulfurous/sulfuric and nitric acids)"
+              },
+              {
+                "code": "MP2",
+                "text": "Any one effect: <b>kills fish / aquatic life</b> in lakes, <b>damages trees / forests</b>, or <b>corrodes limestone buildings / metal structures</b>"
+              }
             ]
           }
         }
@@ -306,14 +469,18 @@
     {
       "id": "C4b-05",
       "title": "Catalytic cracking: conditions and balanced equations",
-      "spec": ["C4.17"],
+      "spec": [
+        "C4.17"
+      ],
       "level": "higher",
       "stimulus": "In an oil refinery, long-chain alkane molecules such as tetradecane (<b>C₁₄H₃₀</b>) are broken down into smaller molecules by catalytic cracking.",
       "parts": [
         {
           "label": "a",
           "command": "State",
-          "spec": ["C4.17"],
+          "spec": [
+            "C4.17"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -324,16 +491,27 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Catalyst: <b>silica (SiO₂)</b> OR <b>alumina (Al₂O₃)</b>" },
-              { "code": "MP2", "text": "Temperature: <b>600–700 °C</b> (accept any value within this range)" }
+              {
+                "code": "MP1",
+                "text": "Catalyst: <b>silica (SiO₂)</b> OR <b>alumina (Al₂O₃)</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Temperature: <b>600–700 °C</b> (accept any value within this range)"
+              }
             ],
-            "reject": ["iron catalyst", "room temperature / 100 °C"]
+            "reject": [
+              "iron catalyst",
+              "room temperature / 100 °C"
+            ]
           }
         },
         {
           "label": "b",
           "command": "Deduce",
-          "spec": ["C4.17"],
+          "spec": [
+            "C4.17"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -344,15 +522,23 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Remaining atoms: 6 C and 12 H split into 2X → formula = <b>C₃H₆</b>" },
-              { "code": "MP2", "text": "Name = <b>propene</b>" }
+              {
+                "code": "MP1",
+                "text": "Remaining atoms: 6 C and 12 H split into 2X → formula = <b>C₃H₆</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Name = <b>propene</b>"
+              }
             ]
           }
         },
         {
           "label": "c",
           "command": "Write",
-          "spec": ["C4.17"],
+          "spec": [
+            "C4.17"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -363,8 +549,14 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "<b>C₁₄H₃₀ → C₁₀H₂₂ + C₄H₈</b>" },
-              { "code": "MP2", "text": "One single compound is <b>broken down into smaller molecules using heat</b> (no other reactant needed)" }
+              {
+                "code": "MP1",
+                "text": "<b>C₁₄H₃₀ → C₁₀H₂₂ + C₄H₈</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "One single compound is <b>broken down into smaller molecules using heat</b> (no other reactant needed)"
+              }
             ]
           }
         }
@@ -377,24 +569,53 @@
     {
       "id": "C4b-06",
       "title": "Balancing crude oil supply and market demand by cracking",
-      "spec": ["C4.17", "C4.18"],
+      "spec": [
+        "C4.17",
+        "C4.18"
+      ],
       "level": "higher",
-      "stimulus": "The table compares the percentage of each fraction obtained from a barrel of North Sea crude oil with typical customer demand.",
+      "stimulus": "The diagram shows laboratory catalytic cracking of long-chain liquid paraffin, and the table compares the percentage of each fraction obtained from a barrel of North Sea crude oil with typical customer demand.",
       "table": {
-        "headers": ["Fraction", "Supply from crude oil (%)", "Market demand (%)"],
+        "headers": [
+          "Fraction",
+          "Supply from crude oil (%)",
+          "Market demand (%)"
+        ],
         "rows": [
-          ["Refinery gases", "3", "5"],
-          ["Gasoline (petrol)", "14", "28"],
-          ["Kerosene", "11", "12"],
-          ["Diesel", "22", "25"],
-          ["Fuel oil and bitumen", "50", "30"]
+          [
+            "Refinery gases",
+            "3",
+            "5"
+          ],
+          [
+            "Gasoline (petrol)",
+            "14",
+            "28"
+          ],
+          [
+            "Kerosene",
+            "11",
+            "12"
+          ],
+          [
+            "Diesel",
+            "22",
+            "25"
+          ],
+          [
+            "Fuel oil and bitumen",
+            "50",
+            "30"
+          ]
         ]
       },
       "parts": [
         {
           "label": "a",
           "command": "Explain",
-          "spec": ["C4.18"],
+          "spec": [
+            "C4.18"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -406,16 +627,30 @@
             "style": "chain",
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "Crude oil produces a <b>surplus / excess of long-chain fractions</b> (fuel oil & bitumen: 50% supply vs only 30% demand)", "link": "whereas…" },
-              { "code": "MP2", "text": "There is a <b>shortage / higher demand for shorter-chain fractions</b> such as gasoline (28% demand vs only 14% supply)", "link": "so…" },
-              { "code": "MP3", "text": "Cracking converts surplus long-chain hydrocarbons into <b>more useful shorter-chain fuels</b> to match market demand" }
+              {
+                "code": "MP1",
+                "text": "Crude oil produces a <b>surplus / excess of long-chain fractions</b> (fuel oil & bitumen: 50% supply vs only 30% demand)",
+                "link": "whereas…"
+              },
+              {
+                "code": "MP2",
+                "text": "There is a <b>shortage / higher demand for shorter-chain fractions</b> such as gasoline (28% demand vs only 14% supply)",
+                "link": "so…"
+              },
+              {
+                "code": "MP3",
+                "text": "Cracking converts surplus long-chain hydrocarbons into <b>more useful shorter-chain fuels</b> to match market demand"
+              }
             ]
           }
         },
         {
           "label": "b",
           "command": "State",
-          "spec": ["C4.17", "C4.18"],
+          "spec": [
+            "C4.17",
+            "C4.18"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -426,8 +661,14 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Shorter-chain alkanes: used as <b>fuels</b> (e.g. petrol/gasoline for cars)" },
-              { "code": "MP2", "text": "Alkenes: used as <b>monomers / starting materials for making polymers (plastics)</b>" }
+              {
+                "code": "MP1",
+                "text": "Shorter-chain alkanes: used as <b>fuels</b> (e.g. petrol/gasoline for cars)"
+              },
+              {
+                "code": "MP2",
+                "text": "Alkenes: used as <b>monomers / starting materials for making polymers (plastics)</b>"
+              }
             ]
           }
         }
@@ -435,7 +676,13 @@
       "sa": false,
       "da": true,
       "course": "DA",
-      "marks": 5
+      "marks": 5,
+      "diagram": {
+        "source": "dg",
+        "maker": "cracking",
+        "hard": false,
+        "seed": 1
+      }
     }
   ]
 }

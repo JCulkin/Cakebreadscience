@@ -35,11 +35,11 @@
       "title": "Cell structure",
       "spec": "B2.2–B2.4",
       "file": "B2b.json",
-      "questions": 6,
-      "marks": 33,
-      "saQuestions": 5,
+      "questions": 7,
+      "marks": 40,
+      "saQuestions": 6,
       "daOnlyQuestions": 1,
-      "saMarks": 22,
+      "saMarks": 29,
       "daOnlyMarks": 11
     },
     {
@@ -87,12 +87,12 @@
       "title": "Nutrition in humans",
       "spec": "B2.24–B2.32",
       "file": "B2e2.json",
-      "questions": 6,
-      "marks": 38,
+      "questions": 7,
+      "marks": 46,
       "saQuestions": 2,
-      "daOnlyQuestions": 4,
+      "daOnlyQuestions": 5,
       "saMarks": 6,
-      "daOnlyMarks": 32
+      "daOnlyMarks": 40
     },
     {
       "code": "B2f",
@@ -126,12 +126,12 @@
       "title": "Transport",
       "spec": "B2.51–B2.69",
       "file": "B2h.json",
-      "questions": 6,
-      "marks": 34,
+      "questions": 7,
+      "marks": 42,
       "saQuestions": 4,
-      "daOnlyQuestions": 2,
+      "daOnlyQuestions": 3,
       "saMarks": 22,
-      "daOnlyMarks": 12
+      "daOnlyMarks": 20
     },
     {
       "code": "B2i",
@@ -139,12 +139,12 @@
       "title": "Excretion",
       "spec": "B2.70–B2.71",
       "file": "B2i.json",
-      "questions": 6,
-      "marks": 31,
+      "questions": 7,
+      "marks": 38,
       "saQuestions": 0,
-      "daOnlyQuestions": 6,
+      "daOnlyQuestions": 7,
       "saMarks": 0,
-      "daOnlyMarks": 31
+      "daOnlyMarks": 38
     },
     {
       "code": "B2j",
@@ -152,12 +152,12 @@
       "title": "Co-ordination and response",
       "spec": "B2.80–B2.94",
       "file": "B2j.json",
-      "questions": 6,
-      "marks": 39,
+      "questions": 7,
+      "marks": 47,
       "saQuestions": 0,
-      "daOnlyQuestions": 6,
+      "daOnlyQuestions": 7,
       "saMarks": 0,
-      "daOnlyMarks": 39
+      "daOnlyMarks": 47
     },
     {
       "code": "B3a",
@@ -165,12 +165,12 @@
       "title": "Reproduction",
       "spec": "B3.1–B3.13",
       "file": "B3a.json",
-      "questions": 6,
-      "marks": 43,
+      "questions": 7,
+      "marks": 50,
       "saQuestions": 4,
-      "daOnlyQuestions": 2,
+      "daOnlyQuestions": 3,
       "saMarks": 24,
-      "daOnlyMarks": 19
+      "daOnlyMarks": 26
     },
     {
       "code": "B3b",
@@ -178,11 +178,11 @@
       "title": "Inheritance",
       "spec": "B3.14–B3.39",
       "file": "B3b.json",
-      "questions": 6,
-      "marks": 43,
-      "saQuestions": 5,
+      "questions": 7,
+      "marks": 50,
+      "saQuestions": 6,
       "daOnlyQuestions": 1,
-      "saMarks": 23,
+      "saMarks": 30,
       "daOnlyMarks": 20
     },
     {
@@ -204,11 +204,11 @@
       "title": "Feeding relationships",
       "spec": "B4.6–B4.9",
       "file": "B4b.json",
-      "questions": 6,
-      "marks": 38,
-      "saQuestions": 6,
+      "questions": 7,
+      "marks": 45,
+      "saQuestions": 7,
       "daOnlyQuestions": 0,
-      "saMarks": 38,
+      "saMarks": 45,
       "daOnlyMarks": 0
     },
     {
@@ -581,11 +581,11 @@
       "title": "Forces, movement, shape and momentum",
       "spec": "P1.11–P1.24",
       "file": "P1c.json",
-      "questions": 6,
-      "marks": 32,
-      "saQuestions": 2,
+      "questions": 7,
+      "marks": 39,
+      "saQuestions": 3,
       "daOnlyQuestions": 4,
-      "saMarks": 10,
+      "saMarks": 17,
       "daOnlyMarks": 22
     },
     {
@@ -607,12 +607,12 @@
       "title": "Energy and voltage in circuits",
       "spec": "P2.7–P2.21",
       "file": "P2c.json",
-      "questions": 6,
-      "marks": 32,
-      "saQuestions": 4,
+      "questions": 7,
+      "marks": 39,
+      "saQuestions": 5,
       "daOnlyQuestions": 2,
-      "saMarks": 14,
-      "daOnlyMarks": 18
+      "saMarks": 19,
+      "daOnlyMarks": 20
     },
     {
       "code": "P3b",
@@ -620,12 +620,12 @@
       "title": "Properties of waves",
       "spec": "P3.2–P3.9",
       "file": "P3b.json",
-      "questions": 7,
-      "marks": 36,
-      "saQuestions": 5,
+      "questions": 8,
+      "marks": 43,
+      "saQuestions": 6,
       "daOnlyQuestions": 2,
-      "saMarks": 21,
-      "daOnlyMarks": 15
+      "saMarks": 26,
+      "daOnlyMarks": 17
     },
     {
       "code": "P3c",
@@ -633,11 +633,11 @@
       "title": "The electromagnetic spectrum",
       "spec": "P3.10–P3.13",
       "file": "P3c.json",
-      "questions": 6,
-      "marks": 30,
-      "saQuestions": 6,
+      "questions": 7,
+      "marks": 37,
+      "saQuestions": 7,
       "daOnlyQuestions": 0,
-      "saMarks": 30,
+      "saMarks": 37,
       "daOnlyMarks": 0
     },
     {
@@ -659,12 +659,12 @@
       "title": "Energy transfers",
       "spec": "P4.2–P4.10",
       "file": "P4b.json",
-      "questions": 6,
-      "marks": 31,
-      "saQuestions": 3,
+      "questions": 7,
+      "marks": 38,
+      "saQuestions": 4,
       "daOnlyQuestions": 3,
-      "saMarks": 12,
-      "daOnlyMarks": 19
+      "saMarks": 17,
+      "daOnlyMarks": 21
     },
     {
       "code": "P4c",
@@ -685,12 +685,12 @@
       "title": "Density and pressure",
       "spec": "P5.3–P5.7",
       "file": "P5b.json",
-      "questions": 6,
-      "marks": 30,
-      "saQuestions": 3,
+      "questions": 7,
+      "marks": 37,
+      "saQuestions": 4,
       "daOnlyQuestions": 3,
-      "saMarks": 11,
-      "daOnlyMarks": 19
+      "saMarks": 13,
+      "daOnlyMarks": 24
     },
     {
       "code": "P5c",
@@ -698,12 +698,12 @@
       "title": "Ideal gas molecules",
       "spec": "P5.15–P5.22",
       "file": "P5c.json",
-      "questions": 6,
-      "marks": 30,
-      "saQuestions": 4,
+      "questions": 7,
+      "marks": 37,
+      "saQuestions": 5,
       "daOnlyQuestions": 2,
-      "saMarks": 14,
-      "daOnlyMarks": 16
+      "saMarks": 16,
+      "daOnlyMarks": 21
     },
     {
       "code": "P6b",
@@ -711,11 +711,11 @@
       "title": "Magnetism",
       "spec": "P6.2–P6.7",
       "file": "P6b.json",
-      "questions": 7,
-      "marks": 34,
-      "saQuestions": 5,
+      "questions": 8,
+      "marks": 41,
+      "saQuestions": 6,
       "daOnlyQuestions": 2,
-      "saMarks": 17,
+      "saMarks": 24,
       "daOnlyMarks": 17
     },
     {
@@ -737,12 +737,12 @@
       "title": "Electromagnetic induction",
       "spec": "P6.15–P6.16",
       "file": "P6d.json",
-      "questions": 7,
-      "marks": 36,
+      "questions": 8,
+      "marks": 43,
       "saQuestions": 0,
-      "daOnlyQuestions": 7,
+      "daOnlyQuestions": 8,
       "saMarks": 0,
-      "daOnlyMarks": 36
+      "daOnlyMarks": 43
     },
     {
       "code": "P7b",
@@ -750,12 +750,12 @@
       "title": "Radioactivity",
       "spec": "P7.2–P7.16",
       "file": "P7b.json",
-      "questions": 6,
-      "marks": 30,
-      "saQuestions": 5,
+      "questions": 7,
+      "marks": 37,
+      "saQuestions": 6,
       "daOnlyQuestions": 1,
-      "saMarks": 19,
-      "daOnlyMarks": 11
+      "saMarks": 21,
+      "daOnlyMarks": 16
     },
     {
       "code": "P7c",
@@ -763,12 +763,12 @@
       "title": "Fission and fusion",
       "spec": "P7.17–P7.26",
       "file": "P7c.json",
-      "questions": 7,
-      "marks": 34,
-      "saQuestions": 6,
+      "questions": 8,
+      "marks": 41,
+      "saQuestions": 7,
       "daOnlyQuestions": 1,
-      "saMarks": 15,
-      "daOnlyMarks": 19
+      "saMarks": 20,
+      "daOnlyMarks": 21
     },
     {
       "code": "P8",

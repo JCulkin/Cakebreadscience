@@ -7,24 +7,46 @@
     {
       "id": "B2i-01",
       "title": "Excretion versus egestion in humans",
-      "spec": ["B2.71"],
+      "spec": [
+        "B2.71"
+      ],
       "level": "foundation",
       "stimulus": "The table lists five substances that leave the human body each day.",
       "table": {
-        "headers": ["Substance", "How it leaves the body"],
+        "headers": [
+          "Substance",
+          "How it leaves the body"
+        ],
         "rows": [
-          ["Carbon dioxide", "Exhaled from lungs"],
-          ["Faeces", "Passed from rectum / anus"],
-          ["Urea", "In urine from kidneys"],
-          ["Undigested cellulose fibre", "Passed from rectum / anus"],
-          ["Excess water", "In urine, sweat and exhaled breath"]
+          [
+            "Carbon dioxide",
+            "Exhaled from lungs"
+          ],
+          [
+            "Faeces",
+            "Passed from rectum / anus"
+          ],
+          [
+            "Urea",
+            "In urine from kidneys"
+          ],
+          [
+            "Undigested cellulose fibre",
+            "Passed from rectum / anus"
+          ],
+          [
+            "Excess water",
+            "In urine, sweat and exhaled breath"
+          ]
         ]
       },
       "parts": [
         {
           "label": "a",
           "command": "Compare",
-          "spec": ["B2.71"],
+          "spec": [
+            "B2.71"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -35,16 +57,26 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "<b>Excretion</b> is the removal of <b>metabolic waste products</b> (waste made by chemical reactions inside body cells)" },
-              { "code": "MP2", "text": "Faeces consists mainly of <b>undigested food</b> (such as cellulose) that was never absorbed into body cells or formed by cell metabolism" }
+              {
+                "code": "MP1",
+                "text": "<b>Excretion</b> is the removal of <b>metabolic waste products</b> (waste made by chemical reactions inside body cells)"
+              },
+              {
+                "code": "MP2",
+                "text": "Faeces consists mainly of <b>undigested food</b> (such as cellulose) that was never absorbed into body cells or formed by cell metabolism"
+              }
             ],
-            "reject": ["excretion is getting rid of faeces"]
+            "reject": [
+              "excretion is getting rid of faeces"
+            ]
           }
         },
         {
           "label": "b",
           "command": "Classify",
-          "spec": ["B2.71"],
+          "spec": [
+            "B2.71"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -55,9 +87,18 @@
           "markScheme": {
             "rule": "3 marks (2 marks for all 3 excretory products; 1 mark for both egested materials)",
             "points": [
-              { "code": "MP1", "text": "Excretory products: <b>carbon dioxide</b> and <b>urea</b>" },
-              { "code": "MP2", "text": "Excretory product: <b>excess water</b>" },
-              { "code": "MP3", "text": "Egested materials: <b>faeces</b> and <b>undigested cellulose fibre</b>" }
+              {
+                "code": "MP1",
+                "text": "Excretory products: <b>carbon dioxide</b> and <b>urea</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Excretory product: <b>excess water</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "Egested materials: <b>faeces</b> and <b>undigested cellulose fibre</b>"
+              }
             ]
           }
         }
@@ -70,14 +111,18 @@
     {
       "id": "B2i-02",
       "title": "Human organs of excretion and their waste products",
-      "spec": ["B2.71"],
+      "spec": [
+        "B2.71"
+      ],
       "level": "foundation",
       "stimulus": "Humans rely on three specialised excretory organs — the lungs, the kidneys and the skin — to remove metabolic waste from the body.",
       "parts": [
         {
           "label": "a",
           "command": "Complete",
-          "spec": ["B2.71"],
+          "spec": [
+            "B2.71"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -86,27 +131,53 @@
           "marks": 4,
           "text": "Complete the table showing each human excretory organ and the waste products it excretes.",
           "table": {
-            "headers": ["Excretory organ", "Main excretory products removed"],
+            "headers": [
+              "Excretory organ",
+              "Main excretory products removed"
+            ],
             "rows": [
-              ["Lungs", "(i) ………"],
-              ["Kidneys", "(ii) ………"],
-              ["Skin", "(iii) ………"]
+              [
+                "Lungs",
+                "(i) ………"
+              ],
+              [
+                "Kidneys",
+                "(ii) ………"
+              ],
+              [
+                "Skin",
+                "(iii) ………"
+              ]
             ]
           },
           "markScheme": {
             "rule": "4 marks (1 for lungs, 2 for kidneys, 1 for skin)",
             "points": [
-              { "code": "MP1", "text": "(i) Lungs: <b>carbon dioxide</b> (and water vapour)" },
-              { "code": "MP2", "text": "(ii) Kidneys: <b>urea</b>" },
-              { "code": "MP3", "text": "(ii) Kidneys: <b>excess water and excess mineral ions / salts</b> (in urine)" },
-              { "code": "MP4", "text": "(iii) Skin: <b>sweat</b> containing <b>water, mineral ions / salts</b> (and a small amount of urea)" }
+              {
+                "code": "MP1",
+                "text": "(i) Lungs: <b>carbon dioxide</b> (and water vapour)"
+              },
+              {
+                "code": "MP2",
+                "text": "(ii) Kidneys: <b>urea</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "(ii) Kidneys: <b>excess water and excess mineral ions / salts</b> (in urine)"
+              },
+              {
+                "code": "MP4",
+                "text": "(iii) Skin: <b>sweat</b> containing <b>water, mineral ions / salts</b> (and a small amount of urea)"
+              }
             ]
           }
         },
         {
           "label": "b",
           "command": "State",
-          "spec": ["B2.71"],
+          "spec": [
+            "B2.71"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -117,8 +188,14 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "(i) <b>Aerobic respiration</b> (accept respiration)" },
-              { "code": "MP2", "text": "(ii) Dissolved in <b>blood plasma</b>" }
+              {
+                "code": "MP1",
+                "text": "(i) <b>Aerobic respiration</b> (accept respiration)"
+              },
+              {
+                "code": "MP2",
+                "text": "(ii) Dissolved in <b>blood plasma</b>"
+              }
             ]
           }
         }
@@ -131,15 +208,24 @@
     {
       "id": "B2i-03",
       "title": "Excretion of metabolic gases from a plant leaf",
-      "spec": ["B2.70"],
+      "spec": [
+        "B2.70"
+      ],
       "level": "core",
       "stimulus": "The diagram shows a cross-section through the leaf of a flowering plant.",
-      "diagram": { "source": "dg", "maker": "leaf", "hard": false, "seed": 1 },
+      "diagram": {
+        "source": "dg",
+        "maker": "leaf",
+        "hard": false,
+        "seed": 1
+      },
       "parts": [
         {
           "label": "a",
           "command": "Identify",
-          "spec": ["B2.70"],
+          "spec": [
+            "B2.70"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -150,15 +236,23 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "<b>B = air space</b> AND <b>C = stoma</b> (accept stomata)" },
-              { "code": "MP2", "text": "Waste gases: <b>oxygen (O₂)</b> AND <b>carbon dioxide (CO₂)</b>" }
+              {
+                "code": "MP1",
+                "text": "<b>B = air space</b> AND <b>C = stoma</b> (accept stomata)"
+              },
+              {
+                "code": "MP2",
+                "text": "Waste gases: <b>oxygen (O₂)</b> AND <b>carbon dioxide (CO₂)</b>"
+              }
             ]
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["B2.70"],
+          "spec": [
+            "B2.70"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -170,9 +264,20 @@
             "style": "chain",
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "<b>Oxygen</b> is produced as a waste product of <b>photosynthesis</b> (in daylight when photosynthesis exceeds respiration)", "link": "whereas…" },
-              { "code": "MP2", "text": "<b>Carbon dioxide</b> is produced as a waste product of <b>respiration</b> (excreted net in darkness / dim light)", "link": "and both…" },
-              { "code": "MP3", "text": "<b>Diffuse</b> out of mesophyll cells into <b>air spaces (B)</b> and out to the atmosphere through open <b>stomata (C)</b>" }
+              {
+                "code": "MP1",
+                "text": "<b>Oxygen</b> is produced as a waste product of <b>photosynthesis</b> (in daylight when photosynthesis exceeds respiration)",
+                "link": "whereas…"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Carbon dioxide</b> is produced as a waste product of <b>respiration</b> (excreted net in darkness / dim light)",
+                "link": "and both…"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Diffuse</b> out of mesophyll cells into <b>air spaces (B)</b> and out to the atmosphere through open <b>stomata (C)</b>"
+              }
             ]
           }
         }
@@ -185,22 +290,42 @@
     {
       "id": "B2i-04",
       "title": "Investigating net gas excretion in leaves in light and dark",
-      "spec": ["B2.70"],
+      "spec": [
+        "B2.70"
+      ],
       "level": "core",
       "stimulus": "Hydrogen carbonate indicator is <b>orange-red</b> in normal air, turns <b>yellow</b> when carbon dioxide concentration increases, and turns <b>purple</b> when carbon dioxide concentration decreases. Three sealed boiling tubes are set up with identical volumes of indicator and left for 3 hours.",
       "table": {
-        "headers": ["Tube", "Contents and condition", "Indicator colour after 3 hours"],
+        "headers": [
+          "Tube",
+          "Contents and condition",
+          "Indicator colour after 3 hours"
+        ],
         "rows": [
-          ["1", "Fresh green leaf in bright light", "Purple"],
-          ["2", "Fresh green leaf wrapped in black foil", "Yellow"],
-          ["3", "No leaf, in bright light", "Orange-red"]
+          [
+            "1",
+            "Fresh green leaf in bright light",
+            "Purple"
+          ],
+          [
+            "2",
+            "Fresh green leaf wrapped in black foil",
+            "Yellow"
+          ],
+          [
+            "3",
+            "No leaf, in bright light",
+            "Orange-red"
+          ]
         ]
       },
       "parts": [
         {
           "label": "a",
           "command": "Explain",
-          "spec": ["B2.70"],
+          "spec": [
+            "B2.70"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -211,16 +336,27 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "<b>Tube 1 (purple):</b> rate of <b>photosynthesis exceeds respiration</b>, so there is net uptake of CO₂ (lowering CO₂) and net <b>excretion of O₂</b>" },
-              { "code": "MP2", "text": "<b>Tube 2 (yellow):</b> no light means <b>no photosynthesis</b>, but the leaf continues to <b>respire</b>" },
-              { "code": "MP3", "text": "So the leaf has net <b>excretion of CO₂</b> into the tube, increasing CO₂ concentration" }
+              {
+                "code": "MP1",
+                "text": "<b>Tube 1 (purple):</b> rate of <b>photosynthesis exceeds respiration</b>, so there is net uptake of CO₂ (lowering CO₂) and net <b>excretion of O₂</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Tube 2 (yellow):</b> no light means <b>no photosynthesis</b>, but the leaf continues to <b>respire</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "So the leaf has net <b>excretion of CO₂</b> into the tube, increasing CO₂ concentration"
+              }
             ]
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["B2.70"],
+          "spec": [
+            "B2.70"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -231,8 +367,14 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Tube 3 is a <b>control</b> showing that light alone does not change the indicator colour (changes are caused by the leaf)" },
-              { "code": "MP2", "text": "<b>Yes</b> — all living plant cells respire continuously day and night, but in bright light the CO₂ released by respiration is used straight away in photosynthesis" }
+              {
+                "code": "MP1",
+                "text": "Tube 3 is a <b>control</b> showing that light alone does not change the indicator colour (changes are caused by the leaf)"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Yes</b> — all living plant cells respire continuously day and night, but in bright light the CO₂ released by respiration is used straight away in photosynthesis"
+              }
             ]
           }
         }
@@ -245,22 +387,42 @@
     {
       "id": "B2i-05",
       "title": "Water excretion via kidneys, skin and lungs in different temperatures",
-      "spec": ["B2.71"],
+      "spec": [
+        "B2.71"
+      ],
       "level": "higher",
       "stimulus": "The table compares the daily volume of water lost through the three human excretory organs by the same adult on a cool resting day (15 °C) and a hot active day (32 °C), with the same fluid intake.",
       "table": {
-        "headers": ["Excretory organ", "Water lost on cool day (cm³)", "Water lost on hot active day (cm³)"],
+        "headers": [
+          "Excretory organ",
+          "Water lost on cool day (cm³)",
+          "Water lost on hot active day (cm³)"
+        ],
         "rows": [
-          ["Lungs (exhaled air)", "400", "450"],
-          ["Skin (sweat)", "350", "1200"],
-          ["Kidneys (urine)", "1500", "600"]
+          [
+            "Lungs (exhaled air)",
+            "400",
+            "450"
+          ],
+          [
+            "Skin (sweat)",
+            "350",
+            "1200"
+          ],
+          [
+            "Kidneys (urine)",
+            "1500",
+            "600"
+          ]
         ]
       },
       "parts": [
         {
           "label": "a",
           "command": "Calculate",
-          "spec": ["B2.71"],
+          "spec": [
+            "B2.71"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -272,16 +434,27 @@
             "style": "calc",
             "rule": "3 marks",
             "points": [
-              { "code": "M1", "text": "Increase = 1200 − 350 = 850 cm³; (850 ÷ 350) × 100" },
-              { "code": "M2", "text": "= <b>243%</b> (accept 242.9%)" },
-              { "code": "M3", "text": "Much more water is lost as <b>sweat</b> for cooling, so the <b>kidneys excrete less water</b> in urine to conserve water / maintain body water balance" }
+              {
+                "code": "M1",
+                "text": "Increase = 1200 − 350 = 850 cm³; (850 ÷ 350) × 100"
+              },
+              {
+                "code": "M2",
+                "text": "= <b>243%</b> (accept 242.9%)"
+              },
+              {
+                "code": "M3",
+                "text": "Much more water is lost as <b>sweat</b> for cooling, so the <b>kidneys excrete less water</b> in urine to conserve water / maintain body water balance"
+              }
             ]
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["B2.71"],
+          "spec": [
+            "B2.71"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -292,8 +465,14 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Urine on the hot active day is <b>more concentrated</b> (and darker yellow)" },
-              { "code": "MP2", "text": "Because the <b>same mass of urea</b> (and salts) is dissolved in a <b>smaller volume of water</b>" }
+              {
+                "code": "MP1",
+                "text": "Urine on the hot active day is <b>more concentrated</b> (and darker yellow)"
+              },
+              {
+                "code": "MP2",
+                "text": "Because the <b>same mass of urea</b> (and salts) is dissolved in a <b>smaller volume of water</b>"
+              }
             ]
           }
         }
@@ -306,14 +485,20 @@
     {
       "id": "B2i-06",
       "title": "Comparing excretion in flowering plants and humans",
-      "spec": ["B2.70", "B2.71"],
+      "spec": [
+        "B2.70",
+        "B2.71"
+      ],
       "level": "higher",
       "stimulus": "Both flowering plants and humans carry out excretion as one of the characteristics of living organisms, yet their excretory waste products and organs differ considerably.",
       "parts": [
         {
           "label": "a",
           "command": "Compare",
-          "spec": ["B2.70", "B2.71"],
+          "spec": [
+            "B2.70",
+            "B2.71"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -324,16 +509,27 @@
           "markScheme": {
             "rule": "3 marks (1 similarity + 2 differences)",
             "points": [
-              { "code": "MP1", "text": "Similarity: both excrete <b>carbon dioxide</b> produced as a waste product of respiration" },
-              { "code": "MP2", "text": "Difference 1: plants also excrete <b>oxygen</b> (from photosynthesis) via <b>stomata</b>, whereas humans do not photosynthesise" },
-              { "code": "MP3", "text": "Difference 2: humans excrete <b>urea</b> (and excess salts/water) using specialised organs (<b>kidneys and skin</b>), whereas plants lack specialised excretory organs and lose waste gases by diffusion through leaves" }
+              {
+                "code": "MP1",
+                "text": "Similarity: both excrete <b>carbon dioxide</b> produced as a waste product of respiration"
+              },
+              {
+                "code": "MP2",
+                "text": "Difference 1: plants also excrete <b>oxygen</b> (from photosynthesis) via <b>stomata</b>, whereas humans do not photosynthesise"
+              },
+              {
+                "code": "MP3",
+                "text": "Difference 2: humans excrete <b>urea</b> (and excess salts/water) using specialised organs (<b>kidneys and skin</b>), whereas plants lack specialised excretory organs and lose waste gases by diffusion through leaves"
+              }
             ]
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["B2.71"],
+          "spec": [
+            "B2.71"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -344,8 +540,14 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "<b>Urea</b> (plus excess water and mineral salts) builds up in the blood plasma" },
-              { "code": "MP2", "text": "Lungs can only excrete <b>gases / vapours</b> (CO₂ and water vapour) by diffusion across alveoli, not dissolved solid solutes like urea" }
+              {
+                "code": "MP1",
+                "text": "<b>Urea</b> (plus excess water and mineral salts) builds up in the blood plasma"
+              },
+              {
+                "code": "MP2",
+                "text": "Lungs can only excrete <b>gases / vapours</b> (CO₂ and water vapour) by diffusion across alveoli, not dissolved solid solutes like urea"
+              }
             ]
           }
         }
@@ -354,6 +556,101 @@
       "da": true,
       "course": "DA",
       "marks": 5
+    },
+    {
+      "id": "B2i-07",
+      "title": "Metabolic excretion and CORMS investigation of light intensity on leaf CO₂ excretion",
+      "spec": [
+        "B2.70",
+        "B2.71"
+      ],
+      "level": "stretch",
+      "stimulus": "Flowering plants excrete carbon dioxide as a waste product of respiration and oxygen as a waste product of photosynthesis through leaf stomata. Hydrogencarbonate indicator changes colour with dissolved carbon dioxide concentration (orange in atmospheric air, yellow at higher CO₂, purple at lower CO₂).",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": [
+            "B2.70",
+            "B2.71"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain why <b>carbon dioxide</b> from respiration and <b>urea</b> in human urine are both classed as excretory products, whereas undigested faeces are not.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Carbon dioxide and urea are <b>metabolic waste products</b> produced by chemical reactions inside living cells (respiration / protein breakdown)"
+              },
+              {
+                "code": "MP2",
+                "text": "Faeces consist of undigested food that has never entered body cells or taken part in metabolism (removal is <b>egestion</b>, not excretion)"
+              }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Design",
+          "spec": [
+            "B2.70"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "corms",
+          "marks": 5,
+          "text": "Design an investigation using <b>hydrogencarbonate indicator</b> to find how <b>light intensity</b> affects the net excretion of <b>carbon dioxide</b> by detached green leaves.",
+          "markScheme": {
+            "style": "corms",
+            "rule": "Any 5 from 7 (CORMS)",
+            "points": [
+              {
+                "code": "C",
+                "text": "<b>Change:</b> place sealed boiling tubes containing leaves at at least <b>5 different light intensities</b> (e.g. lamp at 10, 20, 30, 40, 50 cm, plus a foil-wrapped tube in darkness)"
+              },
+              {
+                "code": "O",
+                "text": "<b>Organism:</b> use leaves from the <b>same plant species</b> of the <b>same size / surface area and age</b>"
+              },
+              {
+                "code": "R",
+                "text": "<b>Repeat:</b> set up <b>3+ replicate tubes per light intensity</b> (plus a leaf-free control tube) to check reliability and calculate a mean pH / colour score"
+              },
+              {
+                "code": "M1",
+                "text": "<b>Measure:</b> record the <b>final colour</b> (against a standard colour chart) or <b>pH</b> of the hydrogencarbonate indicator (yellow = net CO₂ excreted; purple = net CO₂ absorbed)"
+              },
+              {
+                "code": "M2",
+                "text": "<b>Time:</b> leave all tubes exposed to light for the <b>same set duration</b> (e.g. 60 minutes)"
+              },
+              {
+                "code": "S1",
+                "text": "<b>Same 1:</b> keep <b>temperature constant</b> (e.g. using an LED lamp or water bath / heat shield) so heat does not alter respiration rate"
+              },
+              {
+                "code": "S2",
+                "text": "<b>Same 2:</b> use the <b>same volume and starting colour/concentration of indicator</b> (e.g. 10 cm³ orange indicator) in sealed bunged tubes of identical size"
+              }
+            ],
+            "reject": [
+              "using limewater instead of hydrogencarbonate indicator (limewater cannot show a decrease in CO₂)"
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 7
     }
   ]
 }

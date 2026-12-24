@@ -7,15 +7,27 @@
     {
       "id": "P3d-01",
       "title": "Law of reflection and plane mirror ray diagrams",
-      "spec": ["P3.14", "P3.15", "P3.16"],
+      "spec": [
+        "P3.14",
+        "P3.15",
+        "P3.16"
+      ],
       "level": "foundation",
       "stimulus": "The diagram shows a ray of light striking a flat plane mirror with a dashed normal line drawn at 90° to the mirror surface.",
-      "diagram": { "source": "dg", "maker": "reflect", "hard": false, "seed": 2 },
+      "diagram": {
+        "source": "dg",
+        "maker": "reflect",
+        "hard": false,
+        "seed": 2
+      },
       "parts": [
         {
           "label": "a",
           "command": "Calculate",
-          "spec": ["P3.14", "P3.15"],
+          "spec": [
+            "P3.14",
+            "P3.15"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -27,16 +39,27 @@
             "style": "calc",
             "rule": "2 marks",
             "points": [
-              { "code": "M1", "text": "Angle of incidence (measured to the 90° normal) = 90° − 35° = <b>55°</b>" },
-              { "code": "M2", "text": "By the law of reflection (i = r), angle of reflection = <b>55°</b>" }
+              {
+                "code": "M1",
+                "text": "Angle of incidence (measured to the 90° normal) = 90° − 35° = <b>55°</b>"
+              },
+              {
+                "code": "M2",
+                "text": "By the law of reflection (i = r), angle of reflection = <b>55°</b>"
+              }
             ],
-            "reject": ["35° (measured to mirror surface instead of the normal)"]
+            "reject": [
+              "35° (measured to mirror surface instead of the normal)"
+            ]
           }
         },
         {
           "label": "b",
           "command": "Describe",
-          "spec": ["P3.14", "P3.16"],
+          "spec": [
+            "P3.14",
+            "P3.16"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -47,8 +70,14 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Light is a <b>transverse wave</b>" },
-              { "code": "MP2", "text": "Draw a 90° dashed <b>normal</b> at the point of incidence AND straight ruler rays with <b>arrows</b> at equal angles to the normal" }
+              {
+                "code": "MP1",
+                "text": "Light is a <b>transverse wave</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Draw a 90° dashed <b>normal</b> at the point of incidence AND straight ruler rays with <b>arrows</b> at equal angles to the normal"
+              }
             ]
           }
         }
@@ -61,15 +90,27 @@
     {
       "id": "P3d-02",
       "title": "Refraction practical and refractive index of glass",
-      "spec": ["P3.16", "P3.17", "P3.18", "P3.19"],
+      "spec": [
+        "P3.16",
+        "P3.17",
+        "P3.18",
+        "P3.19"
+      ],
       "level": "core",
       "stimulus": "The diagram shows a narrow ray of light passing from air into and out of a rectangular glass block.",
-      "diagram": { "source": "dg", "maker": "ray", "hard": false, "seed": 3 },
+      "diagram": {
+        "source": "dg",
+        "maker": "ray",
+        "hard": false,
+        "seed": 3
+      },
       "parts": [
         {
           "label": "a",
           "command": "Describe",
-          "spec": ["P3.17"],
+          "spec": [
+            "P3.17"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -80,17 +121,31 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "Draw around the block in pencil, shine a narrow ray-box beam, and mark two pencil crosses on both the <b>incident</b> and <b>emergent</b> rays" },
-              { "code": "MP2", "text": "Remove block, join rays through the block with a ruler, and construct a <b>90° normal</b> at the entry point" },
-              { "code": "MP3", "text": "Use a <b>protractor</b> to measure i and r <b>between each ray and the normal</b>" }
+              {
+                "code": "MP1",
+                "text": "Draw around the block in pencil, shine a narrow ray-box beam, and mark two pencil crosses on both the <b>incident</b> and <b>emergent</b> rays"
+              },
+              {
+                "code": "MP2",
+                "text": "Remove block, join rays through the block with a ruler, and construct a <b>90° normal</b> at the entry point"
+              },
+              {
+                "code": "MP3",
+                "text": "Use a <b>protractor</b> to measure i and r <b>between each ray and the normal</b>"
+              }
             ],
-            "reject": ["measure angles between the ray and the edge of the glass block"]
+            "reject": [
+              "measure angles between the ray and the edge of the glass block"
+            ]
           }
         },
         {
           "label": "b",
           "command": "Calculate",
-          "spec": ["P3.18", "P3.19"],
+          "spec": [
+            "P3.18",
+            "P3.19"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -102,11 +157,23 @@
             "style": "calc",
             "rule": "3 marks",
             "points": [
-              { "code": "M1", "text": "n = sin i ÷ sin r" },
-              { "code": "M2", "text": "n = 0.743 ÷ 0.485 = 1.5319…" },
-              { "code": "M3", "text": "<b>1.53</b> (no units)" }
+              {
+                "code": "M1",
+                "text": "n = sin i ÷ sin r"
+              },
+              {
+                "code": "M2",
+                "text": "n = 0.743 ÷ 0.485 = 1.5319…"
+              },
+              {
+                "code": "M3",
+                "text": "<b>1.53</b> (no units)"
+              }
             ],
-            "reject": ["1.66 (48 ÷ 29 without sine)", "0.65 (sin r ÷ sin i < 1)"]
+            "reject": [
+              "1.66 (48 ÷ 29 without sine)",
+              "0.65 (sin r ÷ sin i < 1)"
+            ]
           }
         }
       ],
@@ -118,15 +185,25 @@
     {
       "id": "P3d-03",
       "title": "Critical angle and sin c = 1 / n",
-      "spec": ["P3.21", "P3.22"],
+      "spec": [
+        "P3.21",
+        "P3.22"
+      ],
       "level": "core",
       "stimulus": "The diagram shows rays inside a semicircular perspex block meeting the flat perspex–air boundary at increasing angles.",
-      "diagram": { "source": "dg", "maker": "tir", "hard": false, "seed": 2 },
+      "diagram": {
+        "source": "dg",
+        "maker": "tir",
+        "hard": false,
+        "seed": 2
+      },
       "parts": [
         {
           "label": "a",
           "command": "Explain",
-          "spec": ["P3.21"],
+          "spec": [
+            "P3.21"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -137,16 +214,27 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "<b>Critical angle:</b> angle of incidence in the denser medium for which the <b>angle of refraction is 90°</b> (along the boundary)" },
-              { "code": "MP2", "text": "Light must travel from a <b>more optically dense to a less optically dense medium</b> (e.g. perspex to air)" },
-              { "code": "MP3", "text": "Angle of incidence must be <b>greater than the critical angle</b> (i > c)" }
+              {
+                "code": "MP1",
+                "text": "<b>Critical angle:</b> angle of incidence in the denser medium for which the <b>angle of refraction is 90°</b> (along the boundary)"
+              },
+              {
+                "code": "MP2",
+                "text": "Light must travel from a <b>more optically dense to a less optically dense medium</b> (e.g. perspex to air)"
+              },
+              {
+                "code": "MP3",
+                "text": "Angle of incidence must be <b>greater than the critical angle</b> (i > c)"
+              }
             ]
           }
         },
         {
           "label": "b",
           "command": "Calculate",
-          "spec": ["P3.22"],
+          "spec": [
+            "P3.22"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -158,8 +246,14 @@
             "style": "calc",
             "rule": "2 marks",
             "points": [
-              { "code": "M1", "text": "sin c = 1 ÷ n = 1 ÷ 1.49 = 0.671" },
-              { "code": "M2", "text": "c = <b>42.1°</b> (accept 42°)" }
+              {
+                "code": "M1",
+                "text": "sin c = 1 ÷ n = 1 ÷ 1.49 = 0.671"
+              },
+              {
+                "code": "M2",
+                "text": "c = <b>42.1°</b> (accept 42°)"
+              }
             ]
           }
         }
@@ -172,14 +266,20 @@
     {
       "id": "P3d-04",
       "title": "Total internal reflection in optical fibres and prisms",
-      "spec": ["P3.20", "P3.21"],
+      "spec": [
+        "P3.20",
+        "P3.21"
+      ],
       "level": "core",
       "stimulus": "Glass optical fibres carry medical endoscope images and internet data, and right-angled 45°–90°–45° glass prisms (critical angle 42°) turn light in periscopes.",
       "parts": [
         {
           "label": "a",
           "command": "Explain",
-          "spec": ["P3.20", "P3.21"],
+          "spec": [
+            "P3.20",
+            "P3.21"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -191,16 +291,30 @@
             "style": "chain",
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "Light inside the denser glass core hits the outer boundary at an <b>angle of incidence greater than the critical angle</b>", "link": "so…" },
-              { "code": "MP2", "text": "<b>Total internal reflection</b> occurs (zero light refracts out)", "link": "and…" },
-              { "code": "MP3", "text": "The ray undergoes <b>repeated total internal reflections</b> all along the fibre" }
+              {
+                "code": "MP1",
+                "text": "Light inside the denser glass core hits the outer boundary at an <b>angle of incidence greater than the critical angle</b>",
+                "link": "so…"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Total internal reflection</b> occurs (zero light refracts out)",
+                "link": "and…"
+              },
+              {
+                "code": "MP3",
+                "text": "The ray undergoes <b>repeated total internal reflections</b> all along the fibre"
+              }
             ]
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["P3.20", "P3.21"],
+          "spec": [
+            "P3.20",
+            "P3.21"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -211,8 +325,14 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Ray strikes the inside hypotenuse at <b>i = 45°</b>, which is <b>greater than c (42°)</b>" },
-              { "code": "MP2", "text": "Total internal reflection reflects the ray at <b>r = 45°</b> to the normal (45° + 45° = 90° turn)" }
+              {
+                "code": "MP1",
+                "text": "Ray strikes the inside hypotenuse at <b>i = 45°</b>, which is <b>greater than c (42°)</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Total internal reflection reflects the ray at <b>r = 45°</b> to the normal (45° + 45° = 90° turn)"
+              }
             ]
           }
         }
@@ -225,14 +345,21 @@
     {
       "id": "P3d-05",
       "title": "Semicircular block investigation and sin i vs sin r",
-      "spec": ["P3.17", "P3.18", "P3.19", "P3.22"],
+      "spec": [
+        "P3.17",
+        "P3.18",
+        "P3.19",
+        "P3.22"
+      ],
       "level": "stretch",
       "stimulus": "A student shines a ray into the curved face of a semicircular flint-glass block aimed directly at the midpoint M of the flat face, and measures the critical angle as 38.0°. (sin 38.0° = 0.616)",
       "parts": [
         {
           "label": "a",
           "command": "Explain",
-          "spec": ["P3.17"],
+          "spec": [
+            "P3.17"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -243,15 +370,24 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Any radius of a circle meets the circumference at <b>90° (along the normal)</b>" },
-              { "code": "MP2", "text": "Angle of incidence i = 0°, so the ray slows down without bending" }
+              {
+                "code": "MP1",
+                "text": "Any radius of a circle meets the circumference at <b>90° (along the normal)</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Angle of incidence i = 0°, so the ray slows down without bending"
+              }
             ]
           }
         },
         {
           "label": "b",
           "command": "Calculate",
-          "spec": ["P3.18", "P3.22"],
+          "spec": [
+            "P3.18",
+            "P3.22"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -263,9 +399,18 @@
             "style": "calc",
             "rule": "3 marks",
             "points": [
-              { "code": "M1", "text": "sin c = 1 ÷ n → n = 1 ÷ sin 38.0° = 1 ÷ 0.616 = <b>1.62</b>" },
-              { "code": "M2", "text": "n = sin i ÷ sin r → sin r = sin 54° ÷ 1.62 = 0.809 ÷ 1.62 = 0.499" },
-              { "code": "M3", "text": "r = <b>30°</b>" }
+              {
+                "code": "M1",
+                "text": "sin c = 1 ÷ n → n = 1 ÷ sin 38.0° = 1 ÷ 0.616 = <b>1.62</b>"
+              },
+              {
+                "code": "M2",
+                "text": "n = sin i ÷ sin r → sin r = sin 54° ÷ 1.62 = 0.809 ÷ 1.62 = 0.499"
+              },
+              {
+                "code": "M3",
+                "text": "r = <b>30°</b>"
+              }
             ]
           }
         }
@@ -277,16 +422,28 @@
     },
     {
       "id": "P3d-06",
-      "title": "Sound wave properties and oscilloscope-style trace",
-      "spec": ["P3.3", "P3.6", "P3.23"],
+      "title": "Sound wave reflection, refraction and longitudinal wave properties",
+      "spec": [
+        "P3.3",
+        "P3.6",
+        "P3.23"
+      ],
       "level": "stretch",
-      "stimulus": "A microphone converts a musical note in air into a voltage trace displayed against time on a screen.",
-      "diagram": { "source": "dg", "maker": "wave", "hard": false, "seed": 5, "daOnly": true },
+      "stimulus": "Sound waves travel through air as a series of compressions and rarefactions, and can be reflected and refracted at boundaries. The diagram compares a longitudinal sound wave (<b>Wave P</b>) with a transverse wave (<b>Wave Q</b>).",
+      "diagram": {
+        "source": "dg",
+        "maker": "longwave",
+        "hard": true,
+        "seed": 1,
+        "daOnly": true
+      },
       "parts": [
         {
           "label": "a",
           "command": "Explain",
-          "spec": ["P3.23"],
+          "spec": [
+            "P3.23"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -297,29 +454,51 @@
           "markScheme": {
             "rule": "1 mark each (max 2)",
             "points": [
-              { "code": "MP1", "text": "(i) Echo off cliff: <b>reflection</b> of sound waves" },
-              { "code": "MP2", "text": "(ii) Curving in air layers of different speed: <b>refraction</b> of sound waves" }
+              {
+                "code": "MP1",
+                "text": "(i) Echo off cliff: <b>reflection</b> of sound waves"
+              },
+              {
+                "code": "MP2",
+                "text": "(ii) Curving in air layers of different speed: <b>refraction</b> of sound waves"
+              }
             ]
           }
         },
         {
           "label": "b",
           "command": "Calculate",
-          "spec": ["P3.3", "P3.6", "P3.23"],
+          "spec": [
+            "P3.3",
+            "P3.6",
+            "P3.23"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
           "ao": "AO2",
           "kind": "calc",
           "marks": 3,
-          "text": "State whether sound in air is longitudinal or transverse, and calculate the <b>frequency</b> of a tuning fork whose trace has a time period of <b>0.0025 s</b>.",
+          "text": "Using <b>Wave P</b> in the diagram, state how the direction of air-particle oscillation compares with the direction of energy transfer, and calculate the <b>frequency</b> of a tuning fork whose sound wave has a time period of <b>0.0025 s</b>.",
           "markScheme": {
             "style": "calc",
-            "rule": "1 mark wave type + 2 marks calculation",
+            "rule": "1 mark oscillation direction + 2 marks calculation",
             "points": [
-              { "code": "M1", "text": "Sound is a <b>longitudinal wave</b>" },
-              { "code": "M2", "text": "f = 1 ÷ T = 1 ÷ 0.0025" },
-              { "code": "M3", "text": "<b>400 Hz</b>" }
+              {
+                "code": "M1",
+                "text": "Oscillations / vibrations of air particles are <b>parallel</b> to the direction of energy transfer (forming compressions and rarefactions)"
+              },
+              {
+                "code": "M2",
+                "text": "<i>f</i> = <span class=\"eb-frac\"><span>1</span><span><i>T</i></span></span> = <span class=\"eb-frac\"><span>1</span><span>0.0025</span></span>"
+              },
+              {
+                "code": "M3",
+                "text": "<b>400 Hz</b>"
+              }
+            ],
+            "reject": [
+              "oscillations are perpendicular to energy transfer (that is transverse Wave Q)"
             ]
           }
         }

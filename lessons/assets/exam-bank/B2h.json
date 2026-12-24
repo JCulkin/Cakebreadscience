@@ -7,14 +7,19 @@
     {
       "id": "B2h-01",
       "title": "Surface area to volume ratio and transport systems",
-      "spec": ["B2.51", "B2.52"],
+      "spec": [
+        "B2.51",
+        "B2.52"
+      ],
       "level": "foundation",
       "stimulus": "Single-celled organisms such as <i>Amoeba</i> exchange oxygen and waste directly across their cell membrane, whereas humans have a circulatory system.",
       "parts": [
         {
           "label": "a",
           "command": "Explain",
-          "spec": ["B2.51"],
+          "spec": [
+            "B2.51"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO2",
@@ -25,16 +30,27 @@
             "style": "chain",
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "It has a <b>large surface area to volume ratio</b>", "link": "and…" },
-              { "code": "MP2", "text": "A very <b>short diffusion distance</b> from the cell surface to all parts of the cytoplasm" }
+              {
+                "code": "MP1",
+                "text": "It has a <b>large surface area to volume ratio</b>",
+                "link": "and…"
+              },
+              {
+                "code": "MP2",
+                "text": "A very <b>short diffusion distance</b> from the cell surface to all parts of the cytoplasm"
+              }
             ],
-            "reject": ["Amoeba does not carry out aerobic respiration"]
+            "reject": [
+              "Amoeba does not carry out aerobic respiration"
+            ]
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["B2.52"],
+          "spec": [
+            "B2.52"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO2",
@@ -45,10 +61,22 @@
             "style": "chain",
             "rule": "Any 3 from 4",
             "points": [
-              { "code": "MP1", "text": "Large organisms have a <b>small surface area to volume ratio</b>" },
-              { "code": "MP2", "text": "Cells deep inside the body have a <b>long diffusion distance</b> from the outside" },
-              { "code": "MP3", "text": "Mammals have a <b>high metabolic / respiration rate</b> (warm-blooded / active)" },
-              { "code": "MP4", "text": "Diffusion alone would be <b>too slow</b> to supply oxygen/glucose and remove waste" }
+              {
+                "code": "MP1",
+                "text": "Large organisms have a <b>small surface area to volume ratio</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Cells deep inside the body have a <b>long diffusion distance</b> from the outside"
+              },
+              {
+                "code": "MP3",
+                "text": "Mammals have a <b>high metabolic / respiration rate</b> (warm-blooded / active)"
+              },
+              {
+                "code": "MP4",
+                "text": "Diffusion alone would be <b>too slow</b> to supply oxygen/glucose and remove waste"
+              }
             ]
           }
         }
@@ -60,14 +88,20 @@
     {
       "id": "B2h-02",
       "title": "Xylem and phloem in flowering plants",
-      "spec": ["B2.53", "B2.54"],
+      "spec": [
+        "B2.53",
+        "B2.54"
+      ],
       "level": "core",
       "stimulus": "Flowering plants contain two separate transport tissues inside vascular bundles: xylem and phloem.",
       "parts": [
         {
           "label": "a",
           "command": "Complete",
-          "spec": ["B2.53", "B2.54"],
+          "spec": [
+            "B2.53",
+            "B2.54"
+          ],
           "sa": false,
           "course": "DA",
           "ao": "AO1",
@@ -75,27 +109,55 @@
           "marks": 4,
           "text": "Complete the table comparing <b>xylem</b> and <b>phloem</b>.",
           "table": {
-            "headers": ["Feature", "Xylem", "Phloem"],
+            "headers": [
+              "Feature",
+              "Xylem",
+              "Phloem"
+            ],
             "rows": [
-              ["Substances transported", "(i) ………", "(ii) ………"],
-              ["Direction of transport", "(iii) ………", "(iv) ………"]
+              [
+                "Substances transported",
+                "(i) ………",
+                "(ii) ………"
+              ],
+              [
+                "Direction of transport",
+                "(iii) ………",
+                "(iv) ………"
+              ]
             ]
           },
           "markScheme": {
             "rule": "1 mark per gap (max 4)",
             "points": [
-              { "code": "MP1", "text": "(i) <b>Water and mineral ions</b>" },
-              { "code": "MP2", "text": "(ii) <b>Sucrose and amino acids</b>" },
-              { "code": "MP3", "text": "(iii) <b>One way only: roots up to leaves/stems</b>" },
-              { "code": "MP4", "text": "(iv) <b>Both directions (up and down)</b> between leaves and other parts" }
+              {
+                "code": "MP1",
+                "text": "(i) <b>Water and mineral ions</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "(ii) <b>Sucrose and amino acids</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "(iii) <b>One way only: roots up to leaves/stems</b>"
+              },
+              {
+                "code": "MP4",
+                "text": "(iv) <b>Both directions (up and down)</b> between leaves and other parts"
+              }
             ],
-            "reject": ["(ii) starch (insoluble, not transported in phloem)"]
+            "reject": [
+              "(ii) starch (insoluble, not transported in phloem)"
+            ]
           }
         },
         {
           "label": "b",
           "command": "Suggest",
-          "spec": ["B2.53"],
+          "spec": [
+            "B2.53"
+          ],
           "sa": false,
           "course": "DA",
           "ao": "AO2",
@@ -105,8 +167,14 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Intact <b>xylem</b> continues transporting <b>water</b> upward to keep leaves turgid" },
-              { "code": "MP2", "text": "Cut <b>phloem</b> stops <b>sucrose / sugars</b> reaching the roots for respiration" }
+              {
+                "code": "MP1",
+                "text": "Intact <b>xylem</b> continues transporting <b>water</b> upward to keep leaves turgid"
+              },
+              {
+                "code": "MP2",
+                "text": "Cut <b>phloem</b> stops <b>sucrose / sugars</b> reaching the roots for respiration"
+              }
             ]
           }
         }
@@ -118,14 +186,21 @@
     {
       "id": "B2h-03",
       "title": "Blood components and immune defence",
-      "spec": ["B2.59", "B2.60", "B2.61", "B2.62"],
+      "spec": [
+        "B2.59",
+        "B2.60",
+        "B2.61",
+        "B2.62"
+      ],
       "level": "core",
       "stimulus": "Human blood consists of red blood cells, white blood cells and platelets suspended in liquid plasma.",
       "parts": [
         {
           "label": "a",
           "command": "State",
-          "spec": ["B2.60"],
+          "spec": [
+            "B2.60"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO1",
@@ -135,16 +210,27 @@
           "markScheme": {
             "rule": "Any 2 from list (max 2)",
             "points": [
-              { "code": "MP1", "text": "<b>First valid substance</b> from: <b>carbon dioxide</b>, <b>digested food</b> (glucose / amino acids), <b>urea</b>, <b>hormones</b>, <b>antibodies</b> (accept heat energy)" },
-              { "code": "MP2", "text": "<b>Second different valid substance</b> from the same list" }
+              {
+                "code": "MP1",
+                "text": "<b>First valid substance</b> from: <b>carbon dioxide</b>, <b>digested food</b> (glucose / amino acids), <b>urea</b>, <b>hormones</b>, <b>antibodies</b> (accept heat energy)"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Second different valid substance</b> from the same list"
+              }
             ],
-            "reject": ["starch", "faeces"]
+            "reject": [
+              "starch",
+              "faeces"
+            ]
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["B2.61"],
+          "spec": [
+            "B2.61"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO2",
@@ -154,15 +240,23 @@
           "markScheme": {
             "rule": "Any 2 linked adaptations (max 2)",
             "points": [
-              { "code": "MP1", "text": "<b>Biconcave disc shape</b> gives a large surface area to volume ratio for rapid O₂ diffusion" },
-              { "code": "MP2", "text": "<b>No nucleus</b> leaves more space for <b>haemoglobin</b>, which binds oxygen reversibly (oxyhaemoglobin)" }
+              {
+                "code": "MP1",
+                "text": "<b>Biconcave disc shape</b> gives a large surface area to volume ratio for rapid O₂ diffusion"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>No nucleus</b> leaves more space for <b>haemoglobin</b>, which binds oxygen reversibly (oxyhaemoglobin)"
+              }
             ]
           }
         },
         {
           "label": "c",
           "command": "Describe",
-          "spec": ["B2.62"],
+          "spec": [
+            "B2.62"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO1",
@@ -172,10 +266,18 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "<b>Phagocytes</b> engulf (ingest) pathogens and digest them with enzymes" },
-              { "code": "MP2", "text": "<b>Lymphocytes</b> release <b>antibodies</b> complementary (specific) to the pathogen's antigens" }
+              {
+                "code": "MP1",
+                "text": "<b>Phagocytes</b> engulf (ingest) pathogens and digest them with enzymes"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Lymphocytes</b> release <b>antibodies</b> complementary (specific) to the pathogen's antigens"
+              }
             ],
-            "reject": ["antibodies eat/engulf bacteria"]
+            "reject": [
+              "antibodies eat/engulf bacteria"
+            ]
           }
         }
       ],
@@ -186,15 +288,25 @@
     {
       "id": "B2h-04",
       "title": "Structure and function of the mammalian heart",
-      "spec": ["B2.65", "B2.69"],
+      "spec": [
+        "B2.65",
+        "B2.69"
+      ],
       "level": "core",
       "stimulus": "The diagram shows a vertical section through the human heart.",
-      "diagram": { "source": "dg", "maker": "heart", "hard": false, "seed": 2 },
+      "diagram": {
+        "source": "dg",
+        "maker": "heart",
+        "hard": false,
+        "seed": 2
+      },
       "parts": [
         {
           "label": "a",
           "command": "Explain",
-          "spec": ["B2.65"],
+          "spec": [
+            "B2.65"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO2",
@@ -205,17 +317,33 @@
             "style": "chain",
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "Left ventricle pumps oxygenated blood <b>all around the whole body</b> (via the aorta)", "link": "whereas…" },
-              { "code": "MP2", "text": "Right ventricle only pumps blood a short distance <b>to the lungs</b>", "link": "so…" },
-              { "code": "MP3", "text": "Left ventricle needs to generate a <b>much higher blood pressure</b> (avoiding lung capillary damage on the right)" }
+              {
+                "code": "MP1",
+                "text": "Left ventricle pumps oxygenated blood <b>all around the whole body</b> (via the aorta)",
+                "link": "whereas…"
+              },
+              {
+                "code": "MP2",
+                "text": "Right ventricle only pumps blood a short distance <b>to the lungs</b>",
+                "link": "so…"
+              },
+              {
+                "code": "MP3",
+                "text": "Left ventricle needs to generate a <b>much higher blood pressure</b> (avoiding lung capillary damage on the right)"
+              }
             ],
-            "reject": ["left side holds more blood than the right side"]
+            "reject": [
+              "left side holds more blood than the right side"
+            ]
           }
         },
         {
           "label": "b",
           "command": "State",
-          "spec": ["B2.65", "B2.69"],
+          "spec": [
+            "B2.65",
+            "B2.69"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO1",
@@ -225,10 +353,19 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Valves <b>prevent the backflow of blood</b> (ensuring one-way flow)" },
-              { "code": "MP2", "text": "<b>Renal vein</b>" }
+              {
+                "code": "MP1",
+                "text": "Valves <b>prevent the backflow of blood</b> (ensuring one-way flow)"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Renal vein</b>"
+              }
             ],
-            "reject": ["renal artery", "hepatic vein (liver)"]
+            "reject": [
+              "renal artery",
+              "hepatic vein (liver)"
+            ]
           }
         }
       ],
@@ -239,14 +376,18 @@
     {
       "id": "B2h-05",
       "title": "Comparing arteries, veins and capillaries",
-      "spec": ["B2.68"],
+      "spec": [
+        "B2.68"
+      ],
       "level": "core",
       "stimulus": "A histologist measures the wall thickness and lumen diameter of an artery, a vein and a capillary.",
       "parts": [
         {
           "label": "a",
           "command": "Explain",
-          "spec": ["B2.68"],
+          "spec": [
+            "B2.68"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO2",
@@ -256,18 +397,34 @@
           "markScheme": {
             "rule": "2 marks for arteries + 2 marks for capillaries",
             "points": [
-              { "code": "MP1", "text": "Arteries have <b>thick muscular and elastic walls</b> (and narrow lumen)" },
-              { "code": "MP2", "text": "To <b>withstand high pressure</b> and recoil to smooth pulsatile blood flow" },
-              { "code": "MP3", "text": "Capillaries have walls <b>one cell thick</b> (single layer of endothelium)" },
-              { "code": "MP4", "text": "Giving a <b>short diffusion distance</b> for rapid exchange with tissues" }
+              {
+                "code": "MP1",
+                "text": "Arteries have <b>thick muscular and elastic walls</b> (and narrow lumen)"
+              },
+              {
+                "code": "MP2",
+                "text": "To <b>withstand high pressure</b> and recoil to smooth pulsatile blood flow"
+              },
+              {
+                "code": "MP3",
+                "text": "Capillaries have walls <b>one cell thick</b> (single layer of endothelium)"
+              },
+              {
+                "code": "MP4",
+                "text": "Giving a <b>short diffusion distance</b> for rapid exchange with tissues"
+              }
             ],
-            "reject": ["capillary cell walls are one cell thick (must say capillary wall is one cell thick)"]
+            "reject": [
+              "capillary cell walls are one cell thick (must say capillary wall is one cell thick)"
+            ]
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["B2.68"],
+          "spec": [
+            "B2.68"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO2",
@@ -277,8 +434,14 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Blood in veins is at <b>low pressure</b>, so a wide lumen offers <b>low resistance</b> to flow" },
-              { "code": "MP2", "text": "<b>Valves prevent backflow</b> of low-pressure blood returning to the heart" }
+              {
+                "code": "MP1",
+                "text": "Blood in veins is at <b>low pressure</b>, so a wide lumen offers <b>low resistance</b> to flow"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Valves prevent backflow</b> of low-pressure blood returning to the heart"
+              }
             ]
           }
         }
@@ -290,14 +453,19 @@
     {
       "id": "B2h-06",
       "title": "Exercise, adrenaline and coronary heart disease",
-      "spec": ["B2.66", "B2.67"],
+      "spec": [
+        "B2.66",
+        "B2.67"
+      ],
       "level": "stretch",
       "stimulus": "During a 400 m sprint, a runner's heart rate rises from 66 bpm to 168 bpm. Years of smoking and a diet high in saturated fat can narrow the coronary arteries.",
       "parts": [
         {
           "label": "a",
           "command": "Explain",
-          "spec": ["B2.66"],
+          "spec": [
+            "B2.66"
+          ],
           "sa": false,
           "course": "DA",
           "ao": "AO2",
@@ -308,18 +476,34 @@
             "style": "chain",
             "rule": "Any 3 from 4",
             "points": [
-              { "code": "MP1", "text": "Contracting muscles require more energy (ATP) from <b>aerobic respiration</b>" },
-              { "code": "MP2", "text": "Faster heart rate pumps more <b>oxygen and glucose</b> per minute to muscle cells" },
-              { "code": "MP3", "text": "Removes extra <b>carbon dioxide</b> (and lactic acid) more rapidly" },
-              { "code": "MP4", "text": "<b>Adrenaline</b> (and medullar detection of blood CO₂) stimulates the pacemaker" }
+              {
+                "code": "MP1",
+                "text": "Contracting muscles require more energy (ATP) from <b>aerobic respiration</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Faster heart rate pumps more <b>oxygen and glucose</b> per minute to muscle cells"
+              },
+              {
+                "code": "MP3",
+                "text": "Removes extra <b>carbon dioxide</b> (and lactic acid) more rapidly"
+              },
+              {
+                "code": "MP4",
+                "text": "<b>Adrenaline</b> (and medullar detection of blood CO₂) stimulates the pacemaker"
+              }
             ],
-            "reject": ["muscles produce energy"]
+            "reject": [
+              "muscles produce energy"
+            ]
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["B2.67"],
+          "spec": [
+            "B2.67"
+          ],
           "sa": false,
           "course": "DA",
           "ao": "AO2",
@@ -330,9 +514,20 @@
             "style": "chain",
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "Fatty plaques / blood clots block blood flow to <b>cardiac (heart) muscle</b>", "link": "so…" },
-              { "code": "MP2", "text": "Less <b>oxygen and glucose</b> reach the heart muscle cells for <b>aerobic respiration</b>", "link": "causing…" },
-              { "code": "MP3", "text": "Anaerobic respiration (lactic acid) so cardiac muscle cells <b>stop contracting / die</b>" }
+              {
+                "code": "MP1",
+                "text": "Fatty plaques / blood clots block blood flow to <b>cardiac (heart) muscle</b>",
+                "link": "so…"
+              },
+              {
+                "code": "MP2",
+                "text": "Less <b>oxygen and glucose</b> reach the heart muscle cells for <b>aerobic respiration</b>",
+                "link": "causing…"
+              },
+              {
+                "code": "MP3",
+                "text": "Anaerobic respiration (lactic acid) so cardiac muscle cells <b>stop contracting / die</b>"
+              }
             ]
           }
         }
@@ -340,6 +535,114 @@
       "sa": false,
       "course": "DA",
       "marks": 6
+    },
+    {
+      "id": "B2h-07",
+      "title": "Xylem versus phloem structure and CORMS investigation of water uptake in shoots",
+      "spec": [
+        "B2.53",
+        "B2.54"
+      ],
+      "level": "stretch",
+      "stimulus": "Flowering plants rely on two specialised vascular transport tissues, labelled <b>Vessel A</b> and <b>Vessel B</b> in the diagram, to move water, mineral ions and organic nutrients through the stem.",
+      "diagram": {
+        "source": "dg",
+        "maker": "xylem",
+        "hard": false,
+        "seed": 1
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Identify",
+          "spec": [
+            "B2.53",
+            "B2.54"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Identify which vessel (<b>Vessel A</b> or <b>Vessel B</b>) is <b>xylem</b> and which is <b>phloem</b>, and name the specific substances transported by each tissue.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>Vessel B = xylem:</b> transports <b>water and mineral ions</b> (upwards from roots to leaves)"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Vessel A = phloem:</b> transports <b>sucrose and amino acids</b> (in both directions between leaves and other plant parts)"
+              }
+            ],
+            "reject": [
+              "phloem transports glucose / starch",
+              "xylem transports food / sucrose"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Design",
+          "spec": [
+            "B2.54"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "corms",
+          "marks": 6,
+          "text": "Design an investigation to find how <b>air movement (wind speed)</b> affects the rate of <b>water uptake through the xylem</b> of a leafy plant shoot.",
+          "markScheme": {
+            "style": "corms",
+            "rule": "Any 6 from 7 (CORMS)",
+            "points": [
+              {
+                "code": "C",
+                "text": "<b>Change:</b> vary <b>air movement / wind speed</b> across at least <b>4–5 levels</b> (e.g. still air control + electric fan at set distances of 20, 40, 60, 80 cm or multiple speed settings)"
+              },
+              {
+                "code": "O",
+                "text": "<b>Organism:</b> use leafy shoots from the <b>same plant species</b> with the <b>same age, stem diameter and total leaf surface area</b> (or test the same sealed shoot under each condition)"
+              },
+              {
+                "code": "R",
+                "text": "<b>Repeat:</b> carry out <b>3+ repeats</b> at each wind speed (resetting the air bubble / using 3 shoots per setting) and calculate a mean"
+              },
+              {
+                "code": "M1",
+                "text": "<b>Measure:</b> record the <b>distance moved by an air bubble</b> along a graduated capillary tube (potometer) OR measure the <b>volume / mass of water</b> taken up"
+              },
+              {
+                "code": "M2",
+                "text": "<b>Time:</b> measure over a <b>fixed set time</b> (e.g. 5 minutes) with a stopwatch and calculate rate (e.g. mm/min or cm³/min)"
+              },
+              {
+                "code": "S1",
+                "text": "<b>Same 1:</b> keep <b>temperature</b> and <b>light intensity</b> constant throughout"
+              },
+              {
+                "code": "S2",
+                "text": "<b>Same 2:</b> keep <b>humidity</b> constant, cut the stem underwater to avoid air locks, and seal all joints airtight (or cover water with an oil layer so water only leaves through the shoot)"
+              }
+            ],
+            "ignore": [
+              "use the same ruler"
+            ],
+            "reject": [
+              "forgetting to prevent evaporation from the open water surface"
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 8
     }
   ]
 }

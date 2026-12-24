@@ -3227,13 +3227,349 @@ const DG = (() => {
       x: 'Lifting the lid briefly lets oxygen in for complete combustion; replacing it quickly prevents solid white MgO smoke escaping, which would make the measured mass of product too low.' };
   };
 
+  /* ---------- small intestine villus cross-section (B2e2: B2.32) ---------- */
+  M.villus = r => {
+    const W = 480, H = 232;
+    const labs = sh(['P', 'Q', 'R'], r);
+    const lEpi = labs[0], lCap = labs[1], lLac = labs[2];
+    let g = T(W / 2, 18, 'Cross-section of a villus in the small intestine wall', { size: 12, w: 700 });
+    // Villus outer wall (one-cell-thick epithelium with microvilli bumpiness)
+    g += `<path d="M168 196V96Q168 42 224 42Q280 42 280 96V196" fill="#fef9c3" stroke="${INK}" stroke-width="2.2"/>`;
+    g += `<path d="M180 196V98Q180 56 224 56Q268 56 268 98V196" fill="#fff" stroke="${INK}" stroke-width="1.3" stroke-dasharray="4 3"/>`;
+    // Central lacteal (greenish/cream tube)
+    g += `<path d="M216 196V92Q216 78 224 78Q232 78 232 92V196" fill="#dcfce7" stroke="#166534" stroke-width="1.8"/>`;
+    // Capillary network looping closely around lacteal
+    g += `<path d="M196 196V94Q196 68 224 68Q252 68 252 94V196" fill="none" stroke="#c8001e" stroke-width="3"/>`;
+    g += `<path d="M196 118H252M196 150H252" stroke="#c8001e" stroke-width="1.6" stroke-dasharray="4 3"/>`;
+    // Label lines & callouts
+    g += `<line x1="168" y1="86" x2="122" y2="86" stroke="#555" stroke-dasharray="3 2"/>` + T(116, 84, `${lEpi}: one-cell-thick`, { size: 10.5, w: 700, a: 'end' }) + T(116, 98, 'epithelium (microvilli)', { size: 9, a: 'end', fill: '#444' });
+    g += `<line x1="252" y1="92" x2="318" y2="92" stroke="#555" stroke-dasharray="3 2"/>` + T(324, 90, `${lCap}: blood capillary`, { size: 10.5, w: 700, a: 'start' }) + T(324, 104, 'network (steep gradient)', { size: 9, a: 'start', fill: '#444' });
+    g += `<line x1="232" y1="146" x2="318" y2="146" stroke="#555" stroke-dasharray="3 2"/>` + T(324, 144, `${lLac}: central lacteal`, { size: 10.5, w: 700, a: 'start' }) + T(324, 158, '(absorbs fatty acids)', { size: 9, a: 'start', fill: '#444' });
+    g += T(W / 2, 218, 'Not to scale · Millions of villi give a very large surface area', { size: 10, fill: '#444' });
+    const svg = wrap(W, H, g);
+    if (r.hard) return { title: 'Villus blood supply and diffusion gradient', spec: 'B2.32', kind: 'diagram', svg,
+      q: `How does structure ${lCap} (blood capillary network) help glucose and amino acids absorb rapidly?`,
+      o: [
+        'Flowing blood continuously carries absorbed molecules away to maintain a steep concentration gradient',
+        'Capillaries secrete digestive amylase enzymes into the gut lumen to break starch down into glucose',
+        'Capillaries pump digested food back into the stomach whenever intestinal glucose levels drop low',
+        'Blood plasma slows diffusion down so molecules have extra time to cross the thick muscular gut wall'
+      ],
+      x: `The dense capillary network (${lCap}) rapidly transports absorbed glucose and amino acids away in the bloodstream, keeping concentration low inside the villus to maintain a steep diffusion gradient.` };
+    return { title: 'Structure and adaptations of a villus', spec: 'B2.32', kind: 'diagram', svg,
+      q: `Why is feature ${lEpi} (the outer epithelium of the villus) only one cell thick with folded microvilli?`,
+      o: [
+        'It provides a very short diffusion distance and a huge surface area for faster absorption',
+        'It stops water and mineral ions entering the bloodstream while letting starch pass through whole',
+        'It allows bile to be produced inside the villus wall and pumped straight into the lacteal',
+        'It makes the small intestine wall rigid so peristalsis cannot squeeze digested food forwards'
+      ],
+      x: `One-cell-thick epithelium (${lEpi}) minimises the diffusion distance into capillaries, while microvilli hugely increase the surface area for absorbing digested molecules.` };
+  };
+
+  /* ---------- alveolus & pulmonary capillary gas exchange (B2g: B2.48) ---------- */
+  M.alveolus = r => {
+    const W = 480, H = 228;
+    let g = T(W / 2, 18, 'Gas exchange between an alveolus and a pulmonary capillary', { size: 12, w: 700 });
+    // Alveolus air sac (top/left bulb)
+    g += `<path d="M128 38V68A66 66 0 1 0 184 68V38" fill="#f8fafc" stroke="${INK}" stroke-width="2.2"/>`;
+    g += T(156, 114, 'Alveolus', { size: 12, w: 700 }) + T(156, 130, 'air space', { size: 10.5, fill: '#333' });
+    // Capillary tube wrapping right/bottom
+    g += `<path d="M242 52V156Q242 198 156 198H42" fill="none" stroke="#c8001e" stroke-width="26" stroke-linecap="round"/>`;
+    g += `<path d="M242 52V156Q242 198 156 198H42" fill="none" stroke="#fee2e2" stroke-width="21" stroke-linecap="round"/>`;
+    // Red blood cells inside capillary
+    [[242, 82], [242, 128], [220, 178], [164, 198], [104, 198]].forEach(([x, y]) => {
+      g += `<ellipse cx="${x}" cy="${y}" rx="9" ry="5.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="1"/>`;
+    });
+    // Diffusion arrows across thin wall
+    g += arrow(206, 102, 232, 102, '#166534', 2.4) + T(266, 98, 'Gas X (into blood)', { size: 10.5, w: 700, a: 'start', fill: '#166534' });
+    g += arrow(232, 144, 204, 144, '#1d4ed8', 2.4) + T(266, 148, 'Gas Y (into air)', { size: 10.5, w: 700, a: 'start', fill: '#1d4ed8' });
+    // Blood flow direction arrow + labels
+    g += arrow(264, 48, 264, 78, '#7f1d1d', 2) + T(276, 62, 'Deoxygenated blood in', { size: 10, w: 600, a: 'start' });
+    g += arrow(92, 180, 56, 180, '#7f1d1d', 2) + T(276, 186, 'Walls: 1 cell thick + moist lining', { size: 10, fill: '#333', a: 'start' });
+    g += T(W / 2, 220, 'Not to scale · Oxygen and carbon dioxide move by passive diffusion', { size: 9.8, fill: '#444' });
+    const svg = wrap(W, H, g);
+    if (r.hard) return { title: 'Alveolar wall thickness and gas exchange rate', spec: 'B2.48', kind: 'diagram', svg,
+      q: 'In lung disease where alveolar walls become thickened and alveoli fuse into fewer larger sacs, why does blood oxygen fall?',
+      o: [
+        'Total surface area decreases and diffusion distance increases, slowing the rate of oxygen diffusion',
+        'Total surface area increases so oxygen diffuses too fast for haemoglobin molecules to bind it',
+        'Active transport pumps in the alveolar wall stop using ATP to push oxygen into red blood cells',
+        'Carbon dioxide stops diffusing out so haemoglobin converts carbon dioxide directly into oxygen'
+      ],
+      x: 'Fused alveoli reduce total surface area and thickened walls increase diffusion distance — both reduce the rate of passive diffusion of oxygen (Gas X) into the capillary blood.' };
+    return { title: 'Alveolus gas exchange diffusion', spec: 'B2.48', kind: 'diagram', svg,
+      q: 'What are Gas X and Gas Y, and by which process do they cross the alveolar and capillary walls?',
+      o: [
+        'Gas X is oxygen, Gas Y is carbon dioxide; both cross by diffusion down concentration gradients',
+        'Gas X is carbon dioxide, Gas Y is oxygen; both cross by active transport using ATP energy',
+        'Gas X is nitrogen, Gas Y is oxygen; both cross by osmosis through the moist alveolar lining',
+        'Gas X is oxygen, Gas Y is water vapour; both cross by active transport against gradients'
+      ],
+      x: 'Oxygen (Gas X) diffuses from high concentration in alveolar air into deoxygenated blood, while carbon dioxide (Gas Y) diffuses from blood into the alveolus down its concentration gradient.' };
+  };
+
+  /* ---------- xylem vs phloem plant transport (B2h: B2.54 / B2.53) ---------- */
+  M.xylem = r => {
+    const W = 480, H = 228;
+    const rev = r.int(0, 1);
+    const lXyl = rev ? 'Vessel B' : 'Vessel A', lPhl = rev ? 'Vessel A' : 'Vessel B';
+    const xXyl = rev ? 256 : 24, xPhl = rev ? 24 : 256;
+    let g = T(W / 2, 18, 'Two vascular transport tissues in a flowering plant stem', { size: 12, w: 700 });
+    // Xylem panel
+    g += `<rect x="${xXyl}" y="34" width="200" height="162" rx="8" fill="#f8fafc" stroke="${INK}" stroke-width="1.6"/>`;
+    g += T(xXyl + 100, 54, lXyl, { size: 12, w: 700 });
+    g += `<rect x="${xXyl + 28}" y="68" width="44" height="112" fill="#e0f2fe" stroke="${INK}" stroke-width="2.6"/>`;
+    g += arrow(xXyl + 50, 166, xXyl + 50, 82, '#1d4ed8', 2.4);
+    g += T(xXyl + 82, 92, 'Dead hollow tube', { size: 9.8, w: 600, a: 'start' });
+    g += T(xXyl + 82, 112, 'No end walls', { size: 9.8, a: 'start', fill: '#333' });
+    g += T(xXyl + 82, 132, 'Thick lignified wall', { size: 9.8, a: 'start', fill: '#333' });
+    g += T(xXyl + 82, 154, 'One-way (up only)', { size: 9.8, w: 700, a: 'start', fill: '#1d4ed8' });
+    // Phloem panel
+    g += `<rect x="${xPhl}" y="34" width="200" height="162" rx="8" fill="#f8fafc" stroke="${INK}" stroke-width="1.6"/>`;
+    g += T(xPhl + 100, 54, lPhl, { size: 12, w: 700 });
+    g += `<rect x="${xPhl + 28}" y="68" width="44" height="112" fill="#fef3c7" stroke="${INK}" stroke-width="1.8"/>`;
+    // Sieve plates (perforated end walls)
+    g += `<line x1="${xPhl + 28}" y1="106" x2="${xPhl + 72}" y2="106" stroke="${INK}" stroke-width="2" stroke-dasharray="4 3"/>`;
+    g += `<line x1="${xPhl + 28}" y1="146" x2="${xPhl + 72}" y2="146" stroke="${INK}" stroke-width="2" stroke-dasharray="4 3"/>`;
+    g += arrow(xPhl + 42, 168, xPhl + 42, 82, '#166534', 1.8) + arrow(xPhl + 58, 82, xPhl + 58, 168, '#166534', 1.8);
+    g += T(xPhl + 82, 92, 'Living sieve cells', { size: 9.8, w: 600, a: 'start' });
+    g += T(xPhl + 82, 112, 'Perforated sieve', { size: 9.8, a: 'start', fill: '#333' }) + T(xPhl + 82, 125, 'end plates', { size: 9.8, a: 'start', fill: '#333' });
+    g += T(xPhl + 82, 154, 'Two-way (up & down)', { size: 9.8, w: 700, a: 'start', fill: '#166534' });
+    g += T(W / 2, 214, 'Not to scale · Both tissues run in vascular bundles from roots to leaves', { size: 9.8, fill: '#444' });
+    const svg = wrap(W, H, g);
+    if (r.hard) return { title: 'Phloem translocation of sucrose and amino acids', spec: 'B2.53', kind: 'diagram', svg,
+      q: `Which vessel is phloem, and which substances does it transport in both directions around the plant?`,
+      o: [
+        `${lPhl} is phloem; it transports sucrose and amino acids from leaves to growing and storage organs`,
+        `${lXyl} is phloem; it transports water and nitrate mineral ions upwards from the soil to leaves`,
+        `${lPhl} is phloem; it transports insoluble starch grains and oxygen gas downwards into root hairs`,
+        `${lXyl} is phloem; it transports glucose and water using dead hollow tubes without any end walls`
+      ],
+      x: `Phloem (${lPhl}) consists of living sieve tubes with perforated end plates that transport dissolved sucrose and amino acids both up and down the plant.` };
+    return { title: 'Role of xylem in water and mineral transport', spec: 'B2.54', kind: 'diagram', svg,
+      q: `Which vessel is xylem, and what does it transport from the roots to the leaves?`,
+      o: [
+        `${lXyl} is xylem; it transports water and dissolved mineral ions upwards only`,
+        `${lPhl} is xylem; it transports sucrose and amino acids both up and down`,
+        `${lXyl} is xylem; it transports starch and lipids downwards to the root tips`,
+        `${lPhl} is xylem; it transports oxygen gas from the stomata down to root cells`
+      ],
+      x: `Xylem (${lXyl}) forms continuous dead hollow tubes strengthened with lignin that carry water and mineral ions upwards from roots to leaves.` };
+  };
+
+  /* ---------- catalytic cracking apparatus (C4b: C4.17) ---------- */
+  M.cracking = r => {
+    const W = 480, H = 228;
+    let g = T(W / 2, 18, 'Laboratory catalytic cracking of long-chain liquid paraffin', { size: 12, w: 700 });
+    // Horizontal boiling tube
+    g += `<path d="M44 96H228V128H44A16 16 0 0 1 44 96Z" fill="#f8fafc" stroke="${INK}" stroke-width="2"/>`;
+    // Mineral wool soaked in liquid paraffin at left end
+    g += `<rect x="40" y="100" width="38" height="24" rx="8" fill="#fef08a" stroke="#a16207" stroke-width="1.4" stroke-dasharray="3 2"/>`;
+    // Aluminium oxide / porous pot catalyst in middle
+    g += `<polygon points="122,126 134,106 146,126" fill="#cbd5e1" stroke="${INK}" stroke-width="1.3"/>`;
+    g += `<polygon points="146,126 160,104 174,126" fill="#94a3b8" stroke="${INK}" stroke-width="1.3"/>`;
+    // Bunsen flame under catalyst
+    g += `<path d="M148 134Q138 154 148 172Q158 154 148 134Z" fill="#fde047" stroke="#b45309" stroke-width="1.4"/>` + T(148, 188, 'Strong heat (600–700 °C)', { size: 9.5, w: 700 });
+    // Bung + delivery tube into water trough
+    g += `<rect x="224" y="99" width="12" height="26" fill="#64748b" stroke="${INK}"/>`;
+    g += `<path d="M236 112H296V176H354V146" fill="none" stroke="${INK}" stroke-width="2.2"/>`;
+    // Water trough + inverted collection tube
+    g += `<path d="M276 142V194H446V142" fill="none" stroke="${INK}" stroke-width="2"/>`;
+    g += `<rect x="278" y="156" width="166" height="36" fill="#dbeafe"/>`;
+    g += `<path d="M338 174V84A16 16 0 0 1 370 84V174" fill="#fff" stroke="${INK}" stroke-width="2"/>`;
+    g += `<rect x="340" y="138" width="28" height="36" fill="#dbeafe"/>`;
+    // Gas bubbles rising
+    [164, 152, 140].forEach(by => { g += `<circle cx="354" cy="${by}" r="2.8" fill="#fff" stroke="${INK}"/>`; });
+    // Callouts
+    g += `<line x1="58" y1="96" x2="58" y2="66" stroke="#555" stroke-dasharray="3 2"/>` + T(14, 52, 'Mineral wool +', { size: 9.5, w: 700, a: 'start' }) + T(14, 64, 'liquid paraffin', { size: 9.5, a: 'start', fill: '#333' });
+    g += `<line x1="154" y1="96" x2="154" y2="66" stroke="#555" stroke-dasharray="3 2"/>` + T(154, 52, 'Al₂O₃ / SiO₂', { size: 9.5, w: 700 }) + T(154, 64, 'catalyst', { size: 9.5, fill: '#333' });
+    g += T(416, 98, 'Gas X', { size: 11, w: 700 }) + T(416, 112, '(alkenes +', { size: 9.5, fill: '#333' }) + T(416, 124, 'short alkanes)', { size: 9.5, fill: '#333' });
+    g += T(W / 2, 214, 'Long-chain alkane → shorter alkane + alkene (thermal decomposition)', { size: 9.8, fill: '#444' });
+    const svg = wrap(W, H, g);
+    if (r.hard) return { title: 'Preventing suck-back and testing cracked gas', spec: 'C4.17', kind: 'diagram', svg,
+      q: 'Why must the delivery tube be lifted out of the water BEFORE turning off the Bunsen burner, and what does Gas X do to bromine water?',
+      o: [
+        'To stop cold water sucking back and cracking the hot tube; Gas X turns orange bromine water colourless',
+        'To stop liquid paraffin boiling over into the trough; Gas X turns colourless bromine water bright orange',
+        'To prevent oxygen entering the catalyst; Gas X leaves orange bromine water completely unchanged',
+        'To keep water vapour trapped over the catalyst; Gas X forms a white precipitate with bromine water'
+      ],
+      x: 'Cooling gas contracts and draws cold water back into the hot glass tube (suck-back), shattering it. Gas X contains unsaturated alkenes (C=C), which decolourise orange bromine water to colourless.' };
+    return { title: 'Conditions and purpose of catalytic cracking', spec: 'C4.17', kind: 'diagram', svg,
+      q: 'What conditions are used in industrial catalytic cracking, and why is cracking economically important?',
+      o: [
+        '600–700 °C with silica or alumina catalyst; it converts surplus long alkanes into high-demand fuels and alkenes',
+        'Room temperature with iron catalyst; it joins short ethene molecules into thick bitumen for roads',
+        '100 °C with excess oxygen gas; it burns long-chain hydrocarbons completely into carbon dioxide and water',
+        '600–700 °C with cold water catalyst; it separates crude oil fractions purely by boiling point difference'
+      ],
+      x: 'Catalytic cracking uses 600–700 °C and a silica/alumina catalyst to thermally decompose surplus long-chain alkanes into shorter, higher-demand fuels (like petrol) plus reactive alkenes for making polymers.' };
+  };
+
+  /* ---------- longitudinal sound wave vs transverse wave (P3d/P3b: P3.23 / P3.2) ---------- */
+  M.longwave = r => {
+    const W = 480, H = 228;
+    let g = T(W / 2, 18, 'Comparing a longitudinal sound wave (top) with a transverse wave (bottom)', { size: 12, w: 700 });
+    // Top box: Longitudinal slinky compressions & rarefactions
+    g += `<rect x="14" y="30" width="452" height="86" rx="7" fill="#f8fafc" stroke="${INK}" stroke-width="1.4"/>`;
+    g += T(26, 45, 'Wave P (longitudinal sound in air)', { size: 10.5, w: 700, a: 'start' });
+    const xs = [44, 52, 60, 68, 86, 108, 130, 148, 156, 164, 172, 190, 212, 234, 252, 260, 268, 276, 294, 316, 338, 356, 364, 372, 380];
+    xs.forEach(x => { g += `<line x1="${x}" y1="54" x2="${x}" y2="88" stroke="${INK}" stroke-width="1.8"/>`; });
+    // Wavelength bracket C to C
+    g += `<line x1="56" y1="96" x2="160" y2="96" stroke="#c8001e" stroke-width="1.8"/>` + `<line x1="56" y1="91" x2="56" y2="101" stroke="#c8001e" stroke-width="1.6"/>` + `<line x1="160" y1="91" x2="160" y2="101" stroke="#c8001e" stroke-width="1.6"/>`;
+    g += T(108, 110, '1 wavelength (λ)', { size: 9.5, w: 700, fill: '#c8001e' });
+    g += arrow(402, 68, 452, 68, '#1d4ed8', 2.2) + T(427, 58, 'Energy', { size: 9.5, w: 700, fill: '#1d4ed8' });
+    g += arrow(412, 88, 444, 88, '#166534', 1.8) + arrow(444, 88, 412, 88, '#166534', 1.8) + T(428, 104, 'Oscillation', { size: 9, w: 600, fill: '#166534' });
+    // Bottom box: Transverse sine wave
+    g += `<rect x="14" y="122" width="452" height="84" rx="7" fill="#fff" stroke="${INK}" stroke-width="1.4"/>`;
+    g += T(26, 138, 'Wave Q (transverse, e.g. light / water)', { size: 10.5, w: 700, a: 'start' });
+    g += `<line x1="40" y1="170" x2="380" y2="170" stroke="#94a3b8" stroke-dasharray="4 3"/>`;
+    let pathD = 'M40 170';
+    for (let x = 40; x <= 380; x += 4) { const y = 170 - 19 * Math.sin((x - 40) * 2 * Math.PI / 113.3); pathD += `L${x} ${y.toFixed(1)}`; }
+    g += `<path d="${pathD}" fill="none" stroke="${INK}" stroke-width="2.2"/>`;
+    g += arrow(402, 152, 452, 152, '#1d4ed8', 2.2) + T(427, 143, 'Energy', { size: 9.5, w: 700, fill: '#1d4ed8' });
+    g += arrow(428, 187, 428, 163, '#166534', 1.8) + arrow(428, 163, 428, 187, '#166534', 1.8) + T(428, 199, 'Oscillation', { size: 9, w: 600, fill: '#166534' });
+    g += T(W / 2, 220, 'Waves transfer energy and information without transferring matter', { size: 9.8, fill: '#444' });
+    const svg = wrap(W, H, g);
+    if (r.hard) return { title: 'Sound wave behaviour and wave properties', spec: 'P3.23', kind: 'diagram', svg,
+      q: 'Why can Wave P (sound) be reflected and refracted like light, yet CANNOT travel through the vacuum of space?',
+      o: [
+        'Sound is a longitudinal mechanical wave requiring particles to vibrate back and forth parallel to energy transfer',
+        'Sound is a transverse electromagnetic wave that gets absorbed completely by empty space between planets',
+        'Sound particles move permanently from source to ear, so a vacuum stops matter escaping into space',
+        'Sound waves have compressions that travel faster than light and disperse instantly outside Earth’s air'
+      ],
+      x: 'Sound waves are longitudinal mechanical waves — they reflect (echoes) and refract when speed changes, but need a medium of vibrating particles (parallel to energy transfer) so they cannot cross a vacuum.' };
+    return { title: 'Transverse vs longitudinal wave oscillations', spec: 'P3.2', kind: 'diagram', svg,
+      q: 'How do the particle oscillations in Wave P (longitudinal) differ from those in Wave Q (transverse)?',
+      o: [
+        'In Wave P oscillations are parallel to energy transfer; in Wave Q they are perpendicular (at 90°) to it',
+        'In Wave P oscillations are perpendicular to energy transfer; in Wave Q they are parallel to it',
+        'In Wave P particles travel permanently along the wave; in Wave Q particles stay completely motionless',
+        'In Wave P only peaks transfer energy; in Wave Q only troughs transfer matter across the medium'
+      ],
+      x: 'Longitudinal waves (Wave P) oscillate parallel to the direction of energy transfer (forming compressions & rarefactions), whereas transverse waves (Wave Q) oscillate perpendicular (90°) to energy transfer.' };
+  };
+
+  /* ---------- magnetic field around a current-carrying wire (P6c: P6.8) ---------- */
+  M.wirefield = r => {
+    const W = 480, H = 228;
+    const isOut = r.int(0, 1); // true = dot (out of page -> anticlockwise), false = cross (into page -> clockwise)
+    const cx = 148, cy = 122;
+    let g = T(W / 2, 18, 'Magnetic field pattern around a straight vertical current-carrying wire', { size: 12, w: 700 });
+    // Concentric circles spaced progressively wider further out
+    [28, 52, 82].forEach(rad => {
+      g += `<circle cx="${cx}" cy="${cy}" r="${rad}" fill="none" stroke="#1d4ed8" stroke-width="1.8" stroke-dasharray="${rad === 82 ? '6 4' : ''}"/>`;
+    });
+    // Direction arrowheads on middle circle (top & bottom)
+    if (isOut) {
+      g += arrowHead(cx - 4, cy - 52, 180, '#1d4ed8', 8) + arrowHead(cx + 4, cy + 52, 0, '#1d4ed8', 8);
+    } else {
+      g += arrowHead(cx + 4, cy - 52, 0, '#1d4ed8', 8) + arrowHead(cx - 4, cy + 52, 180, '#1d4ed8', 8);
+    }
+    // Wire centre symbol (dot or cross)
+    g += `<circle cx="${cx}" cy="${cy}" r="11" fill="#fff" stroke="${INK}" stroke-width="2.2"/>`;
+    if (isOut) g += `<circle cx="${cx}" cy="${cy}" r="3.5" fill="${INK}"/>`;
+    else g += `<path d="M${cx - 6} ${cy - 6}L${cx + 6} ${cy + 6}M${cx + 6} ${cy - 6}L${cx - 6} ${cy + 6}" stroke="${INK}" stroke-width="2.2"/>`;
+    // Points P (close) and Q (far)
+    g += `<circle cx="${cx + 28}" cy="${cy}" r="4" fill="#c8001e"/>` + T(cx + 38, cy - 8, 'P', { size: 12, w: 700, fill: '#c8001e' });
+    g += `<circle cx="${cx + 82}" cy="${cy}" r="4" fill="#c8001e"/>` + T(cx + 94, cy - 8, 'Q', { size: 12, w: 700, fill: '#c8001e' });
+    // Right info card
+    g += `<rect x="276" y="46" width="188" height="148" rx="8" fill="#f8fafc" stroke="${INK}" stroke-width="1.5"/>`;
+    g += T(370, 68, 'Wire & field key', { size: 11.5, w: 700 });
+    g += `<line x1="290" y1="78" x2="450" y2="78" stroke="#cbd5e1"/>`;
+    g += T(288, 102, isOut ? '• Current: out of page' : '× Current: into page', { size: 10.5, w: 700, a: 'start' });
+    g += T(288, 126, 'Circles: magnetic field', { size: 10, a: 'start', fill: '#333' });
+    g += T(288, 148, 'Spacing widens further', { size: 10, a: 'start', fill: '#333' });
+    g += T(288, 164, 'from the wire (P → Q)', { size: 10, a: 'start', fill: '#333' });
+    g += T(W / 2, 218, 'Right-hand grip rule: thumb = conventional current, fingers = field direction', { size: 9.8, fill: '#444' });
+    const svg = wrap(W, H, g);
+    if (r.hard) return { title: 'Reversing and strengthening a wire magnetic field', spec: 'P6.8', kind: 'diagram', svg,
+      q: 'What happens to the magnetic field pattern if the current in the wire is doubled AND its direction is reversed?',
+      o: [
+        'The field becomes stronger (circles drawn closer together) and the arrows reverse direction',
+        'The field stays the same strength because magnetic field only depends on wire thickness, not current',
+        'The concentric circles straighten into parallel lines pointing directly away from the centre of the wire',
+        'The field disappears completely because reversing the current cancels out the original magnetic field'
+      ],
+      x: 'Increasing current increases magnetic field strength (closer field lines), and reversing the current direction reverses the direction of the circular magnetic field lines.' };
+    return { title: 'Magnetic field strength around a straight wire', spec: 'P6.8', kind: 'diagram', svg,
+      q: 'How does the magnetic field at point P compare with the magnetic field at point Q?',
+      o: [
+        'Stronger at P than at Q because the field lines are closer together near the wire',
+        'Stronger at Q than at P because the outer circle has a much larger circumference',
+        'Identical strength at P and Q because the same current produces a uniform field everywhere',
+        'Zero at P and strongest at Q because magnetic fields only exist outside the first circle'
+      ],
+      x: 'Closer-spaced field lines indicate a stronger magnetic field: the field around a current-carrying wire is strongest close to the wire (P) and gets weaker with increasing distance (Q).' };
+  };
+
+  /* ---------- nervous vs hormonal coordination & insulin (B2j: B2.86 / B2.94) ---------- */
+  M.hormone = r => {
+    const W = 480, H = 228;
+    if (r.hard) {
+      let g = T(W / 2, 18, 'Hormonal control of blood glucose concentration after a carbohydrate meal', { size: 11.8, w: 700 });
+      const steps = [
+        ['1. Stimulus', 'Blood glucose\nrises after meal', '#fef3c7'],
+        ['2. Gland X', 'Pancreas secretes\nHormone Y into blood', '#dbeafe'],
+        ['3. Target organ', 'Liver & muscles\nabsorb glucose', '#f8fafc'],
+        ['4. Response', 'Glucose stored as\nglycogen; level falls', '#dcfce7']
+      ];
+      steps.forEach(([h, b, fill], i) => {
+        const x = 10 + i * 118;
+        g += `<rect x="${x}" y="46" width="106" height="122" rx="8" fill="${fill}" stroke="${INK}" stroke-width="${i === 1 ? 2.2 : 1.5}"/>`;
+        g += T(x + 53, 68, h, { size: 10.5, w: 700 });
+        b.split('\n').forEach((ln, k) => { g += T(x + 53, 104 + k * 18, ln, { size: 9.5, fill: '#222' }); });
+        if (i < 3) g += arrow(x + 106, 107, x + 118, 107, INK, 2);
+      });
+      g += T(W / 2, 198, 'Hormones travel dissolved in blood plasma to specific target organs', { size: 10, fill: '#444' });
+      const svg = wrap(W, H, g);
+      return { title: 'Role of insulin in blood glucose control', spec: 'B2.94', kind: 'diagram', svg,
+        q: 'What is Hormone Y, and how does it lower blood glucose concentration back to normal?',
+        o: [
+          'Insulin; it stimulates the liver to convert excess soluble glucose into insoluble glycogen for storage',
+          'Adrenaline; it stimulates the liver to break stored glycogen down into soluble glucose rapidly',
+          'Insulin; it digests excess glucose directly inside the stomach before it reaches the bloodstream',
+          'Oestrogen; it forces kidney nephrons to convert blood glucose directly into solid starch crystals'
+        ],
+        x: 'The pancreas secretes insulin (Hormone Y) into the blood when blood glucose rises; insulin signals the liver and muscles to take up glucose and store it as insoluble glycogen.' };
+    }
+    let g = T(W / 2, 18, 'Comparing nervous and hormonal (endocrine) coordination in humans', { size: 12, w: 700 });
+    g += `<rect x="18" y="38" width="212" height="154" rx="8" fill="#fef9c3" stroke="${INK}" stroke-width="1.6"/>`;
+    g += T(124, 60, 'System A (Nervous)', { size: 12, w: 700 });
+    g += `<line x1="34" y1="70" x2="214" y2="70" stroke="#cbd5e1"/>`;
+    g += T(124, 96, 'Signal: electrical impulses', { size: 10, w: 600 });
+    g += T(124, 118, 'Route: along neurones', { size: 10, fill: '#333' });
+    g += T(124, 140, 'Speed: very fast', { size: 10, w: 700 });
+    g += T(124, 162, 'Effect: short-lived & localised', { size: 10, fill: '#333' });
+    g += `<rect x="250" y="38" width="212" height="154" rx="8" fill="#dbeafe" stroke="${INK}" stroke-width="1.6"/>`;
+    g += T(356, 60, 'System B (Hormonal)', { size: 12, w: 700 });
+    g += `<line x1="266" y1="70" x2="446" y2="70" stroke="#cbd5e1"/>`;
+    g += T(356, 96, 'Signal: chemical messengers', { size: 10, w: 600 });
+    g += T(356, 118, 'Route: dissolved in blood plasma', { size: 10, fill: '#333' });
+    g += T(356, 140, 'Speed: slower', { size: 10, w: 700 });
+    g += T(356, 162, 'Effect: longer-lasting & wider', { size: 10, fill: '#333' });
+    g += T(W / 2, 214, 'Both systems detect stimuli and coordinate responses in effectors', { size: 9.8, fill: '#444' });
+    const svg = wrap(W, H, g);
+    return { title: 'Nervous vs hormonal communication', spec: 'B2.86', kind: 'diagram', svg,
+      q: 'Why does a hormonal response (System B) take longer to start than a reflex action (System A), yet last much longer?',
+      o: [
+        'Hormones travel more slowly in blood plasma and remain active until broken down by the liver',
+        'Hormones travel along thicker myelinated neurones that deliberately delay every nerve impulse',
+        'Nervous impulses are carried by red blood cells which break down within milliseconds of firing',
+        'Hormones are electrical signals that travel straight through bones rather than through blood vessels'
+      ],
+      x: 'Hormones are chemical messengers transported in the bloodstream (slower than electrical nerve impulses along neurones), and they stay in the blood for longer until broken down.' };
+  };
+
   const MAKERS = [
     ['vt', 'P1.8'], ['dt', 'P1.3'], ['forces', 'P1.15'], ['stopping', 'P1.19'], ['fe', 'P1.23'], ['scales', 'P5.4'], ['density', 'P5.3'], ['mainsplug', 'P2.2'], ['circuit', 'P2.19'], ['iv', 'P2.9'],
-    ['wave', 'P3.3'], ['emspec', 'P3.11'], ['emhazard', 'P3.10'], ['reflect', 'P3.15'], ['ray', 'P3.16'], ['tir', 'P3.21'], ['fibreprism', 'P3.20'], ['sankey', 'P4.4'], ['thermal', 'P4.8'], ['gpeke', 'P4.12'], ['pressure', 'P5.7'], ['gaslaw', 'P5.20'],
-    ['magnet', 'P6.4'], ['motor', 'P6.13'], ['generator', 'P6.15'], ['dynamo', 'P6.16'], ['penetration', 'P7.5'], ['half', 'P7.13'], ['fission', 'P7.18'], ['orbit', 'P8.5'], ['starlife', 'P8.9'],
+    ['wave', 'P3.3'], ['longwave', 'P3.23'], ['emspec', 'P3.11'], ['emhazard', 'P3.10'], ['reflect', 'P3.15'], ['ray', 'P3.16'], ['tir', 'P3.21'], ['fibreprism', 'P3.20'], ['sankey', 'P4.4'], ['thermal', 'P4.8'], ['gpeke', 'P4.12'], ['pressure', 'P5.7'], ['gaslaw', 'P5.20'],
+    ['magnet', 'P6.4'], ['wirefield', 'P6.8'], ['motor', 'P6.13'], ['generator', 'P6.15'], ['dynamo', 'P6.16'], ['penetration', 'P7.5'], ['half', 'P7.13'], ['fission', 'P7.18'], ['orbit', 'P8.5'], ['starlife', 'P8.9'],
     ['particles', 'C1.1'], ['cool', 'C1.1'], ['diffusion', 'C1.3'], ['separation', 'C1.10'], ['chrom', 'C1.12'], ['nucleus', 'C1.16'], ['atom', 'C1.22'], ['crucible', 'C1.36'], ['ionic', 'C1.40'], ['covalent', 'C1.46'], ['allotropes', 'C1.50'],
-    ['alkali', 'C2.1'], ['halogens', 'C2.5'], ['airO2', 'C2.14'], ['displace', 'C2.16'], ['rusting', 'C2.18'], ['ph', 'C2.29'], ['indicators', 'C2.32'], ['solubility', 'C2.34'], ['saltprep', 'C2.39'], ['iontest', 'C2.47'], ['calorim', 'C3.3'], ['profile', 'C3.1'], ['rate', 'C3.10'], ['table', 'C3.15'], ['reversible', 'C3.17'], ['isomers', 'C4.3'], ['fraccol', 'C4.8'], ['displayed', 'C4.21'], ['polymer', 'C4.46'],
-    ['mrsgren', 'B1.1'], ['kingdoms', 'B1.2'], ['orglevel', 'B2.1'], ['cell', 'B2.2'], ['foodtest', 'B2.9'], ['enzyme', 'B2.11'], ['visking', 'B2.17'], ['osmosis', 'B2.17'], ['photo', 'B2.20'], ['leaf', 'B2.21'], ['starchleaf', 'B2.23'], ['gut', 'B2.27'], ['respiration', 'B2.39'], ['thorax', 'B2.46'], ['heart', 'B2.65'], ['excrete', 'B2.70'], ['reflex', 'B2.90'], ['eye', 'B2.91'],
+    ['alkali', 'C2.1'], ['halogens', 'C2.5'], ['airO2', 'C2.14'], ['displace', 'C2.16'], ['rusting', 'C2.18'], ['ph', 'C2.29'], ['indicators', 'C2.32'], ['solubility', 'C2.34'], ['saltprep', 'C2.39'], ['iontest', 'C2.47'], ['calorim', 'C3.3'], ['profile', 'C3.1'], ['rate', 'C3.10'], ['table', 'C3.15'], ['reversible', 'C3.17'], ['isomers', 'C4.3'], ['fraccol', 'C4.8'], ['cracking', 'C4.17'], ['displayed', 'C4.21'], ['polymer', 'C4.46'],
+    ['mrsgren', 'B1.1'], ['kingdoms', 'B1.2'], ['orglevel', 'B2.1'], ['cell', 'B2.2'], ['foodtest', 'B2.9'], ['enzyme', 'B2.11'], ['visking', 'B2.17'], ['osmosis', 'B2.17'], ['photo', 'B2.20'], ['leaf', 'B2.21'], ['starchleaf', 'B2.23'], ['gut', 'B2.27'], ['villus', 'B2.32'], ['respiration', 'B2.39'], ['thorax', 'B2.46'], ['alveolus', 'B2.48'], ['xylem', 'B2.54'], ['heart', 'B2.65'], ['excrete', 'B2.70'], ['hormone', 'B2.94'], ['reflex', 'B2.90'], ['eye', 'B2.91'],
     ['flower', 'B3.3'], ['germinate', 'B3.5'], ['menstrual', 'B3.9'], ['punnett', 'B3.23'], ['pedigree', 'B3.24'], ['quadrat', 'B4.2'], ['foodweb', 'B4.6'], ['pyramid', 'B4.9'], ['carbon', 'B4.10'], ['eutroph', 'B4.17'], ['fermenter', 'B5.8'], ['selbreed', 'B5.10'], ['gmod', 'B5.12'], ['bars', '—']];
   /* DG.make(name, hard, seed): seed (a whole number) picks the drawing and the question; leave it out for a random one. The result carries its seed. */
   const newSeed = () => 1 + Math.floor(Math.random() * 2147483646);

@@ -643,6 +643,114 @@
       "sa": true,
       "course": "SA+DA",
       "marks": 5
+    },
+    {
+      "id": "B2b-07",
+      "title": "Plant cell structures and CORMS investigation of light intensity on chloroplast density",
+      "spec": [
+        "B2.2",
+        "B2.3",
+        "B2.4"
+      ],
+      "level": "stretch",
+      "stimulus": "Leaves growing in sunny positions often contain different numbers of chloroplasts per palisade cell compared with leaves growing in deep shade.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Compare",
+          "spec": [
+            "B2.2",
+            "B2.3",
+            "B2.4"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Name <b>two</b> cell structures present in a leaf palisade cell that are <b>absent</b> from a human cheek cell, and state the function of each structure.",
+          "markScheme": {
+            "rule": "Any 2 from 3 (1 mark per correct structure + function pair)",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>Chloroplasts</b> — absorb light energy for photosynthesis"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Cell wall</b> (cellulose) — strengthens and supports the cell / prevents it bursting"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Permanent vacuole</b> — stores cell sap and helps maintain cell turgidity"
+              }
+            ],
+            "reject": [
+              "nucleus / cytoplasm / cell membrane / mitochondria (present in both plant and animal cells)"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Design",
+          "spec": [
+            "B2.2",
+            "B2.3"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "corms",
+          "marks": 5,
+          "text": "Design an investigation to find how <b>light intensity</b> affects the mean number of <b>chloroplasts per leaf cell</b> in young broad bean plants.",
+          "markScheme": {
+            "style": "corms",
+            "rule": "Any 5 from 7 (CORMS)",
+            "points": [
+              {
+                "code": "C",
+                "text": "<b>Change:</b> grow plants under at least <b>5 different light intensities</b> (e.g. LED lamp at 10, 20, 30, 40, 50 cm or graded shade nets)"
+              },
+              {
+                "code": "O",
+                "text": "<b>Organism:</b> use broad bean plants of the <b>same species, variety, age and starting size</b>, sampling leaves from the same stem position"
+              },
+              {
+                "code": "R",
+                "text": "<b>Repeat:</b> count chloroplasts in <b>multiple cells (e.g. 10+ cells) across 3+ plants</b> per light intensity and calculate a mean"
+              },
+              {
+                "code": "M1",
+                "text": "<b>Measure:</b> mount thin leaf sections on microscope slides and count the <b>number of chloroplasts per cell</b> using a <b>light microscope</b>"
+              },
+              {
+                "code": "M2",
+                "text": "<b>Time:</b> grow all plants under the set light conditions for the <b>same fixed duration</b> (e.g. 14 days) before sampling"
+              },
+              {
+                "code": "S1",
+                "text": "<b>Same 1:</b> keep <b>temperature</b> and <b>water / mineral ion volume</b> constant across all groups"
+              },
+              {
+                "code": "S2",
+                "text": "<b>Same 2:</b> keep <b>carbon dioxide concentration</b>, <b>soil type</b> and <b>hours of light per day</b> constant"
+              }
+            ],
+            "ignore": [
+              "make it a fair test"
+            ],
+            "reject": [
+              "only comparing one plant in light and one in dark with no repeats"
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 7
     }
   ]
 }
