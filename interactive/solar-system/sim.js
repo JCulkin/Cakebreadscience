@@ -1905,6 +1905,7 @@
 
   function animate(now) {
     requestAnimationFrame(animate);
+    if (document.hidden) { lastTime = now; return; }
     var dt = Math.min((now - lastTime) / 1000, 0.1);
     lastTime = now;
 

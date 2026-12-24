@@ -36,6 +36,11 @@
             margin-bottom: 28px;
             font-size: 0.95em;
         }
+        body.is-embed { padding: 8px 10px; background: #eeeae0; min-height: 0; }
+        body.is-embed .container { padding: 14px 18px; border-radius: 10px; box-shadow: none; border: 2px solid #111; }
+        body.is-embed h1 { font-size: 1.45em; margin-bottom: 4px; }
+        body.is-embed .subtitle, body.is-embed .cbs-home-bar { display: none !important; }
+        body.is-embed .controls-section { margin-bottom: 12px; gap: 14px; }
 
         /* ── Controls ── */
         .controls-section {
@@ -1012,7 +1017,8 @@ document.querySelectorAll('.pyramid-btn').forEach(btn => {
         document.querySelectorAll('.pyramid-btn').forEach(b => b.classList.remove('active'));
         this.classList.add('active');
         currentPyramid = this.dataset.pyramid;
-        render();
+        if (new URLSearchParams(location.search).get('embed') === '1') document.body.classList.add('is-embed');
+render();
     });
 });
 
@@ -1021,10 +1027,12 @@ document.querySelectorAll('.ecosystem-btn').forEach(btn => {
         document.querySelectorAll('.ecosystem-btn').forEach(b => b.classList.remove('active'));
         this.classList.add('active');
         currentEcosystem = this.dataset.ecosystem;
-        render();
+        if (new URLSearchParams(location.search).get('embed') === '1') document.body.classList.add('is-embed');
+render();
     });
 });
 
+if (new URLSearchParams(location.search).get('embed') === '1') document.body.classList.add('is-embed');
 render();
 </script>
 <script src="/js/home-link.js"></script>

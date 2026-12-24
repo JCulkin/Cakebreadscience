@@ -1801,7 +1801,8 @@
     setupQuadrilateral();
 
     const layoutButtons = document.querySelectorAll(".layout-switcher button");
-    const savedLayout = window.localStorage.getItem("angleRulesLayout") || "full";
+    let savedLayout = "full";
+    try { savedLayout = window.localStorage.getItem("angleRulesLayout") || "full"; } catch (_) {}
     document.body.dataset.layout = savedLayout;
     layoutButtons.forEach((button) => {
       button.setAttribute("aria-pressed", button.dataset.layout === savedLayout ? "true" : "false");
@@ -1811,7 +1812,7 @@
       button.addEventListener("click", () => {
         const layout = button.dataset.layout;
         document.body.dataset.layout = layout;
-        window.localStorage.setItem("angleRulesLayout", layout);
+        try { window.localStorage.setItem("angleRulesLayout", layout); } catch (_) {}
         layoutButtons.forEach((btn) => {
           btn.setAttribute("aria-pressed", btn === button ? "true" : "false");
         });

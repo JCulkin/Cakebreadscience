@@ -526,7 +526,7 @@ C['crystal-infinite'] = el => {
   spinBtn.onclick = e => { e.stopPropagation(); spinAll = !spinAll; updBtns(); };
   rstBtn.onclick = e => { e.stopPropagation(); spinAll = false; showGrid = false; updBtns(); ctrls.forEach(c => c.reset()); };
   let vis = true; const io = new IntersectionObserver(es => { vis = es[0].isIntersecting; }); io.observe(el);
-  (function loop(){ if (spinAll && vis && el.offsetParent !== null) ctrls.forEach(c => c.step()); requestAnimationFrame(loop); })();
+  (function loop(){ if (!el.isConnected) { io.disconnect(); return; } if (spinAll && vis && !document.hidden && el.offsetParent !== null) ctrls.forEach(c => c.step()); requestAnimationFrame(loop); })();
 };
 
 /* ====================== 1g: 3 interactive 3D carbon allotropes (Diamond, Graphite, C60) ====================== */
@@ -860,7 +860,8 @@ C['carbon-trio'] = el => {
   rstBtn.onclick = e => { e.stopPropagation(); spinAll = false; sliding = false; showGrid = false; slidePhase = 0; updBtns(); ctrls.forEach(c => c.reset()); };
   let vis = true; const io = new IntersectionObserver(es => { vis = es[0].isIntersecting; }); io.observe(el);
   (function loop(){
-    if (vis && el.offsetParent !== null) {
+    if (!el.isConnected) { io.disconnect(); return; }
+    if (vis && !document.hidden && el.offsetParent !== null) {
       if (spinAll) ctrls.forEach(c => c.step());
       if (sliding) { slidePhase += 0.045; ctrls.forEach(c => c.setSlide(Math.sin(slidePhase))); }
     }
@@ -962,7 +963,7 @@ C['diffusion-tube'] = el => {
   $('.rs',el).onclick=reset;
   $$('.tmp',el).forEach(b=>b.onclick=()=>{ tMode=b.dataset.t; $$('.tmp',el).forEach(x=>x.classList.toggle('on',x===b)); draw(); });
   let vis=true; const io=new IntersectionObserver(es=>{vis=es[0].isIntersecting;}); io.observe(cv);
-  (function loop(){ if(vis&&running&&cv.offsetParent!==null){ for(let k=0;k<3;k++) step(); draw(); } requestAnimationFrame(loop); })();
+  (function loop(){ if(!el.isConnected){io.disconnect();return;} if(vis&&!document.hidden&&running&&cv.offsetParent!==null){ for(let k=0;k<3;k++) step(); draw(); } requestAnimationFrame(loop); })();
   reset();
 };
 
@@ -1755,8 +1756,9 @@ C['heat-state'] = el => {
   snapState(initPreset);
 
   let vis = true, lastT = performance.now(), uiAcc = 0, frames = 0, fpsAcc = 0;
-  new IntersectionObserver(es => { vis = es[0].isIntersecting; }).observe(el);
+  const io = new IntersectionObserver(es => { vis = es[0].isIntersecting; }); io.observe(el);
   (function loop(now) {
+    if (!el.isConnected) { io.disconnect(); return; }
     requestAnimationFrame(loop);
     const dt = Math.min((now - lastT) / 1000, 0.05); lastT = now;
     if (!vis || document.hidden || el.offsetParent === null) return;
@@ -2002,7 +2004,7 @@ C['bromine-jar'] = el => {
     if(!open){ ctx.fillStyle='#555'; ctx.fillRect(0,mid-3,W,6); }
     P.forEach(p=>{ ctx.beginPath(); ctx.arc(p.x,p.y,r,0,7); ctx.fillStyle=p.br?'#a0522d':'#cfe3f5'; ctx.fill(); if(!p.br){ctx.lineWidth=1;ctx.strokeStyle='#7aa';ctx.stroke();} }); }
   let vis=true; const io=new IntersectionObserver(es=>{vis=es[0].isIntersecting;}); io.observe(cv);
-  (function loop(){ if(vis&&cv.offsetParent!==null){ step(); draw(); } requestAnimationFrame(loop); })();
+  (function loop(){ if(!el.isConnected){io.disconnect();return;} if(vis&&!document.hidden&&cv.offsetParent!==null){ step(); draw(); } requestAnimationFrame(loop); })();
 };
 
 /* ---- 1a: particle boxes for dissolving ---- */

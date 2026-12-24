@@ -112,8 +112,9 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
 
 .w-card{
   background:#fff;border:1.5px solid #c9c3b4;border-radius:12px;overflow:hidden;
-  display:flex;flex-direction:column;scroll-margin-top:64px;
+  display:flex;flex-direction:column;scroll-margin-top:64px;max-width:100%;min-width:0;
 }
+.w-stage{overflow-x:auto;max-width:100%}
 .w-card.span2{grid-column:1 / -1}
 .w-card[data-subj="biology"]{--acc:#1d6b2f;--acc2:#2e9a46;--accL:#e3f4e8;--accHi:#5fd37a}
 .w-card[data-subj="chemistry"]{--acc:#8c0013;--acc2:#c8001e;--accL:#fde8eb;--accHi:#ff4d5e}
@@ -148,7 +149,7 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
 .prim-note code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:#e4dfd2;padding:1px 5px;border-radius:3px;color:#222}
 
 /* Planned backlog details */
-.plan-wrap{margin-top:26px;background:#fff;border:1.5px solid #c9c3b4;border-radius:10px;padding:10px 16px}
+.plan-wrap{margin-top:26px;background:#fff;border:1.5px solid #c9c3b4;border-radius:10px;padding:10px 16px;max-width:100%;overflow-x:auto}
 .plan-wrap summary{cursor:pointer;font-family:'Barlow Condensed',Arial Narrow,sans-serif;font-weight:900;font-size:22px;text-transform:uppercase;letter-spacing:.3px;list-style:none;display:flex;align-items:center;justify-content:space-between}
 .plan-wrap summary::-webkit-details-marker{display:none}
 .plan-wrap summary::after{content:'Show ▾';font:700 13px 'Barlow',Arial,sans-serif;text-transform:none;color:#555}
@@ -1116,7 +1117,7 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
       box.innerHTML = '<p style="padding:10px 0;color:#555">No unbuilt items remaining.</p>';
       return;
     }
-    var html = '<table class="plan-table"><thead><tr><th>Code</th><th>Title</th><th>Subject &amp; Spec</th><th>Priority</th><th>Concept</th></tr></thead><tbody>';
+    var html = '<div style="overflow-x:auto"><table class="plan-table"><thead><tr><th>Code</th><th>Title</th><th>Subject &amp; Spec</th><th>Priority</th><th>Concept</th></tr></thead><tbody>';
     items.forEach(function (it, idx) {
       var sm = subjMap[it.subject] || subjMap.science;
       var pcode = 'P-' + pad2(idx + 1);
@@ -1128,7 +1129,7 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
         '<td>' + esc(it.mechanic || '') + '</td>' +
       '</tr>';
     });
-    html += '</tbody></table>';
+    html += '</tbody></table></div>';
     box.innerHTML = html;
   }
 

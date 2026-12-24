@@ -78,6 +78,27 @@ td:first-child{font-weight:600;background:#f6f4ee;width:26%}
 .fb.bad{border-left-color:var(--red)}
 .hidden,.hide-da .da-only{display:none!important}
 .score{font-family:'Barlow Condensed',sans-serif;font-size:56px;font-weight:900;line-height:1}
+/* Compact ?embed=1 projector mode for lesson slides */
+.embed-tabs{display:none}
+body.is-embed .stripes,body.is-embed header,body.is-embed .non-embed{display:none!important}
+body.is-embed .wrap{max-width:none;padding:8px 14px 10px}
+body.is-embed .embed-tabs{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+body.is-embed .embed-tabs .etab{background:#fff;color:#111;border:2px solid #111;padding:6px 14px;border-radius:8px;font:800 15px/1 'Barlow',sans-serif;cursor:pointer}
+body.is-embed .embed-tabs .etab.on{background:#005e22;border-color:#005e22;color:#fff}
+body.is-embed .embed-pane{display:none!important}
+body.is-embed .embed-pane.on{display:block!important}
+body.is-embed .embed-pane h2,body.is-embed .embed-pane>p{display:none!important}
+body.is-embed .card{margin-top:0}
+body.is-embed .card .in{padding:10px 14px}
+body.is-embed #cvT{height:245px!important}
+body.is-embed #cvTg{height:125px!important}
+body.is-embed #cvL{height:270px!important}
+body.is-embed #cvD{height:360px!important}
+body.is-embed h3{margin-top:8px!important;font-size:17px}
+body.is-embed .cap{margin-top:4px;font-size:13px}
+body.is-embed .controls{margin-top:8px}
+body.is-embed .btns{margin-top:8px}
+body.is-embed .eq{margin-top:8px;padding:6px 10px}
 </style>
 </head>
 <body>
@@ -86,13 +107,21 @@ td:first-child{font-weight:600;background:#f6f4ee;width:26%}
 <div class="stripes"><i style="height:3px;background:#005e22"></i><i style="height:8px;background:#eeeae0"></i><i style="height:2px;background:#111"></i></div>
 
 <main class="wrap">
-  <h1>Transverse &amp; Longitudinal Waves</h1>
-  <p class="lede">A wave is a way of moving <b>energy</b> (and information) from one place to another. The particles wobble back and forth around a fixed point. They <b>do not</b> travel along with the wave.</p>
-  <span class="spec">IGCSE Edexcel 3.2 – 3.9, 3.14, 3.23</span>
+  <div class="embed-tabs" id="embedTabs">
+    <button type="button" class="etab on" data-ep="t">Transverse wave</button>
+    <button type="button" class="etab" data-ep="l">Longitudinal wave</button>
+    <button type="button" class="etab da-only" data-ep="d">Doppler effect</button>
+  </div>
+  <div class="non-embed">
+    <h1>Transverse &amp; Longitudinal Waves</h1>
+    <p class="lede">A wave is a way of moving <b>energy</b> (and information) from one place to another. The particles wobble back and forth around a fixed point. They <b>do not</b> travel along with the wave.</p>
+    <span class="spec">IGCSE Edexcel 3.2 – 3.9, 3.14, 3.23</span>
 
-  <div class="keyfact">The only difference between the two types is the <b>direction the particles oscillate</b> compared with the <b>direction the energy travels</b>.</div>
+    <div class="keyfact">The only difference between the two types is the <b>direction the particles oscillate</b> compared with the <b>direction the energy travels</b>.</div>
+  </div>
 
   <!-- TRANSVERSE -->
+  <section class="embed-pane on" data-ep="t">
   <h2><small>Applet 1</small>Transverse waves</h2>
   <p>The particles move <b>up and down</b>, at <b>90° (perpendicular)</b> to the direction the energy travels. Watch the red particle: it never moves sideways.</p>
   <div class="card">
@@ -115,8 +144,10 @@ td:first-child{font-weight:600;background:#f6f4ee;width:26%}
       <p class="cap">This graph shows the red particle's position over time. The time for one full wave is the <b>period, T</b>.<span class="da-only"> Frequency is how many waves pass each second: <b>f = 1 ÷ T</b>.</span></p>
     </div>
   </div>
+  </section>
 
   <!-- LONGITUDINAL -->
+  <section class="embed-pane" data-ep="l">
   <h2><small>Applet 2</small>Longitudinal waves</h2>
   <p>The particles move <b>backwards and forwards</b>, <b>parallel</b> to the direction the energy travels. This makes regions where the particles are squashed together (<b>compressions</b>) and spread apart (<b>rarefactions</b>).</p>
   <div class="card">
@@ -142,8 +173,10 @@ td:first-child{font-weight:600;background:#f6f4ee;width:26%}
       </div>
     </div>
   </div>
+  </section>
 
   <!-- COMPARE -->
+  <div class="non-embed">
   <h2><small>Summary</small>Spot the difference</h2>
   <div class="tblwrap">
   <table>
@@ -166,9 +199,10 @@ td:first-child{font-weight:600;background:#f6f4ee;width:26%}
     <div class="def"><b>Wavefront</b>A line joining points on a wave that are all at the same stage (for example, all the crests). <span class="da-only">See Applet 3</span></div>
     <div class="def"><b>Wave speed, v</b>How fast the energy moves. <span>v = f × λ · Unit: m/s</span></div>
   </div>
+  </div>
 
   <!-- DOPPLER -->
-  <div class="da-only">
+  <section class="embed-pane da-only" data-ep="d">
   <h2><small>Applet 3</small>Wavefronts and the Doppler effect</h2>
   <p>Seen from above, each circle is a <b>wavefront</b> (one crest). Make the source move: in front of it the wavefronts bunch up (shorter wavelength, higher frequency); behind it they spread out (longer wavelength, lower frequency). This is the <b>Doppler effect</b>. It's why an ambulance siren sounds higher as it comes towards you and lower as it drives away.</p>
   <div class="card">
@@ -183,13 +217,15 @@ td:first-child{font-weight:600;background:#f6f4ee;width:26%}
       <div class="readout" id="dOut"></div>
     </div>
   </div>
-  </div>
+  </section>
 
   <!-- QUIZ -->
+  <div class="non-embed">
   <h2><small>Check yourself</small>Quick quiz</h2>
   <div class="card">
     <div class="bar"><i style="flex:4;background:#005e22"></i><i style="flex:1;background:#111"></i><i style="flex:6;background:#005e22"></i><i style="flex:2;background:#111"></i></div>
     <div class="in" id="quiz"></div>
+  </div>
   </div>
 </main>
 
@@ -198,6 +234,15 @@ td:first-child{font-weight:600;background:#f6f4ee;width:26%}
 <script src="/js/course.js"></script>
 <script>
 const SA_MODE=!!(window.CBSCourse&&CBSCourse.sa);
+const IS_EMBED=new URLSearchParams(location.search).get('embed')==='1';
+if(IS_EMBED){
+  document.body.classList.add('is-embed');
+  const setTab=k=>{
+    document.querySelectorAll('#embedTabs .etab').forEach(b=>b.classList.toggle('on',b.dataset.ep===k));
+    document.querySelectorAll('.embed-pane').forEach(p=>p.classList.toggle('on',p.dataset.ep===k));
+  };
+  document.querySelectorAll('#embedTabs .etab').forEach(b=>b.onclick=()=>setTab(b.dataset.ep));
+}
 if(SA_MODE){
   document.body.classList.add('hide-da');
   const sp=document.querySelector('.spec');
@@ -379,12 +424,15 @@ function drawD(){
 let last=performance.now();const vis={cvT:true,cvL:true,cvD:true};
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>vis[e.target.id]=e.isIntersecting),{rootMargin:'100px'});['cvT','cvL','cvD'].forEach(id=>io.observe($(id)));}
 function frame(now){
+  requestAnimationFrame(frame);
+  if(document.hidden){last=now;return;}
   const dt=Math.min(0.05,(now-last)/1000);last=now;
   if(T.playing)T.t+=dt*(T.slow?0.25:1);
   if(L.playing)L.t+=dt*(L.slow?0.25:1);
   if(D.playing)D.t+=dt;
-  if(vis.cvT)drawT();if(vis.cvL)drawL();if(!SA_MODE&&vis.cvD)drawD();
-  requestAnimationFrame(frame);
+  if(vis.cvT&&$('cvT').offsetParent!==null)drawT();
+  if(vis.cvL&&$('cvL').offsetParent!==null)drawL();
+  if(!SA_MODE&&vis.cvD&&$('cvD').offsetParent!==null)drawD();
 }
 requestAnimationFrame(frame);
 

@@ -74,6 +74,12 @@ header{
 .modeswitch button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 
 main{max-width:1600px;margin:0 auto;padding:20px}
+body.is-embed header{position:static}
+body.is-embed .bar{padding:6px 14px;gap:10px}
+body.is-embed .brand .eyebrow,body.is-embed .brand .biome,body.is-embed .cbs-home-bar{display:none!important}
+body.is-embed .brand h1{font-size:20px}
+body.is-embed main{padding:10px 14px}
+body.is-embed .ecobar{margin-bottom:8px}
 
 /* ---------- ecosystem switcher ---------- */
 .ecobar{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
@@ -975,6 +981,7 @@ function switchWeb(id){
 }
 
 /* init */
+if(new URLSearchParams(location.search).get('embed')==='1') document.body.classList.add('is-embed');
 loadWeb('savanna');
 renderWebSwitch();
 renderStage();

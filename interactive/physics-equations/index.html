@@ -409,7 +409,13 @@ let QZ=null;
 function startQuiz(){
   const P=pool(),types=[...qTypes],list=[];let guard=0;
   while(list.length<10&&guard++<400){const e=pick(P),tp=pick(types),q=makeQ(tp,e);if(!q)continue;if(list.some(x=>x.e===e&&x.type===tp)&&guard<200)continue;list.push(q);}
-  if(!list.length){alert('No questions match those settings.');return;}
+  if(!list.length){
+    let msg=$('qEmptyMsg');
+    if(!msg){msg=document.createElement('p');msg.id='qEmptyMsg';msg.style.cssText='margin-top:10px;color:#b91c1c;font-weight:700';$('qSetup').appendChild(msg);}
+    msg.textContent='No questions match those settings — pick at least one topic and question type.';
+    return;
+  }
+  if($('qEmptyMsg'))$('qEmptyMsg').textContent='';
   QZ={list,i:0,score:0,missed:[]};$('qSetup').classList.add('hidden');$('qCard').classList.remove('hidden');showQ();
 }
 function check(q,raw){const u=num(raw);if(!isFinite(u))return false;const c=q.ans;return Math.abs(u-c)<=Math.max(Math.abs(c)*0.011,1e-9)||sig(u,2)===sig(c,2);}

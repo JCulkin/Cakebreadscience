@@ -1489,6 +1489,7 @@ button { font-family: inherit; color: inherit; }
 
   function tick(now) {
     requestAnimationFrame(tick);
+    if (document.hidden) { lastTick = null; return; }
     const dtMs = lastTick === null ? 0 : Math.max(0, Math.min(now - lastTick, 200));
     lastTick = now;
     if (!inLive || paused || secPerSlide <= 0 || slideIdx >= deck.length) return;
