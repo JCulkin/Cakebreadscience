@@ -256,7 +256,7 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
   <!-- ══════════════════ PART 1: EVERYTHING AT A GLANCE — INTERACTIVES ══════════════════ -->
   <section id="interactives">
     <div class="sec-head">
-      <h2>Everything at a Glance · Standalone Interactives (I-01 to I-21)</h2>
+      <h2>Everything at a Glance · Standalone Interactives (<span id="int-h2-range">I-01 to I-29</span>)</h2>
       <span class="sec-sub">Complete directory of <code>/interactive/*</code> · refer to any row by its <b>I-xx</b> code</span>
     </div>
     <div class="int-list" id="int-list">
@@ -1136,6 +1136,8 @@ body{background:#eeeae0;color:#111;padding-bottom:72px}
   function updateCounts() {
     var totalW = document.querySelectorAll('.w-mount').length;
     var totalI = catalogData ? (catalogData.standalone || []).length : 0;
+    var rangeEl = document.getElementById('int-h2-range');
+    if (rangeEl && totalI) rangeEl.textContent = 'I-01 to I-' + pad2(totalI);
     var totalD = catalogData ? (catalogData.inlineDeckInteractives || []).length : 0;
     var txt = VIEW === 'interactives' ? (totalI + ' Standalone Interactives (I-01–I-' + pad2(totalI) + ')')
       : VIEW === 'widgets' ? (totalW + ' Active Playable Lesson Widgets')

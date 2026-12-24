@@ -51,12 +51,17 @@ input[type=range] { width: 100%; accent-color: var(--phys); cursor: pointer; }
 .m .mv { font: 900 24px/1.15 'Barlow Condensed', sans-serif; font-variant-numeric: tabular-nums; }
 .banner { background: #fffbeb; border: 2px solid var(--phys); border-radius: 10px; padding: 9px 12px; font: 700 14px/1.35 'Barlow', sans-serif; }
 .banner.tir { background: #fef2f2; border-color: var(--red); color: #991b1b; }
+.hub-back { margin-left: auto; color: #eeeae0; text-decoration: none; font: 800 13px/1 'Barlow', sans-serif; border: 1.5px solid #555; padding: 6px 11px; border-radius: 999px; white-space: nowrap; }
+.hub-back:hover { border-color: #fff; background: #222; }
+body.is-embed .hub-back { display: none !important; }
 </style>
+<script src="/js/course.js"></script>
 </head>
 <body>
 <header>
   <a class="brand" href="/"><img src="/img/mascot/head-pixel-hd.webp" alt="">Cakebread <span>Science</span></a>
-  <span class="hdr-sub">Physics · Reflection, Refraction &amp; TIR (P3.14–P3.20)</span>
+  <span class="hdr-sub">Physics · Reflection, Refraction &amp; TIR (P3.14–P3.22)</span>
+  <a class="hub-back" href="/interactive/">← Interactives</a>
 </header>
 
 <main class="grid">
@@ -91,7 +96,7 @@ input[type=range] { width: 100%; accent-color: var(--phys); cursor: pointer; }
       <div class="m"><div class="ml">Incidence i</div><div class="mv" id="m-i" style="color:var(--red)">30°</div></div>
       <div class="m"><div class="ml">Refraction r</div><div class="mv" id="m-r" style="color:var(--blue)">48.6°</div></div>
       <div class="m"><div class="ml">Critical Angle c</div><div class="mv" id="m-c" style="color:var(--phys)">41.8°</div></div>
-      <div class="m"><div class="ml" id="m-snell-lbl">sin(r) / sin(i) (= n)</div><div class="mv" id="m-snell" style="color:var(--green)">1.50</div></div>
+      <div class="m" id="m-snell-box"><div class="ml" id="m-snell-lbl">sin(r) / sin(i) (= n)</div><div class="mv" id="m-snell" style="color:var(--green)">1.50</div></div>
     </div>
 
     <div class="banner" id="opt-note"></div>
@@ -105,6 +110,8 @@ input[type=range] { width: 100%; accent-color: var(--phys); cursor: pointer; }
     document.body.classList.add('is-embed');
     document.getElementById('cv').style.height = '380px';
   }
+  const isSA = !!(window.CBSCourse && window.CBSCourse.sa);
+  if (isSA) document.getElementById('m-snell-box').style.display = 'none';
   const $ = id => document.getElementById(id);
   const cv = $('cv');
   let blockMode = 'semi', nVal = 1.50, dragging = false;
@@ -151,25 +158,28 @@ input[type=range] { width: 100%; accent-color: var(--phys); cursor: pointer; }
     $('m-i').textContent = `${iDeg}°`;
     $('m-c').textContent = `${cDeg.toFixed(1)}°`;
 
-    // Protractor ring
+    // Protractor ring centered on active incidence point
+    const protX = blockMode === 'semi' ? cx : cx - 40;
+    const protY = blockMode === 'semi' ? cy : cy - Math.min(h * 0.36, 150) / 2;
     if (showProt) {
-      const pr = Math.min(w, h) * 0.42;
+      const pr = blockMode === 'semi' ? Math.min(w, h) * 0.42 : Math.min(w, h) * 0.28;
       g.strokeStyle = 'rgba(255,255,255,0.16)'; g.lineWidth = 1.5;
-      g.beginPath(); g.arc(cx, cy, pr, 0, 6.283); g.stroke();
+      g.beginPath(); g.arc(protX, protY, pr, 0, 6.283); g.stroke();
       for (let a = 0; a < 360; a += 10) {
         const rad = a * Math.PI / 180;
         const inner = a % 30 === 0 ? pr - 12 : pr - 6;
         g.beginPath();
-        g.moveTo(cx + Math.cos(rad) * inner, cy + Math.sin(rad) * inner);
-        g.lineTo(cx + Math.cos(rad) * pr, cy + Math.sin(rad) * pr);
+        g.moveTo(protX + Math.cos(rad) * inner, protY + Math.sin(rad) * inner);
+        g.lineTo(protX + Math.cos(rad) * pr, protY + Math.sin(rad) * pr);
         g.stroke();
       }
-      // Normal line
-      g.strokeStyle = 'rgba(148,163,184,0.75)'; g.lineWidth = 2; g.setLineDash([7, 6]);
-      g.beginPath(); g.moveTo(cx, 18); g.lineTo(cx, h - 18); g.stroke();
-      g.setLineDash([]);
-      g.fillStyle = '#94a3b8'; g.font = '800 12px Barlow, sans-serif'; g.textAlign = 'left';
-      g.fillText('Normal', cx + 6, 30);
+      if (blockMode === 'semi') {
+        g.strokeStyle = 'rgba(148,163,184,0.75)'; g.lineWidth = 2; g.setLineDash([7, 6]);
+        g.beginPath(); g.moveTo(cx, 18); g.lineTo(cx, h - 18); g.stroke();
+        g.setLineDash([]);
+        g.fillStyle = '#94a3b8'; g.font = '800 12px Barlow, sans-serif'; g.textAlign = 'left';
+        g.fillText('Normal', cx + 6, 30);
+      }
     }
 
     const note = $('opt-note');
@@ -233,17 +243,20 @@ input[type=range] { width: 100%; accent-color: var(--phys); cursor: pointer; }
       const rDeg = rRad * 180 / Math.PI;
 
       const hitX = cx - 40, hitY = topY;
-      const L = 165;
-      const sx = hitX - Math.sin(iRad) * L, sy = hitY - Math.cos(iRad) * L;
+      const Lin = Math.min(148, (topY - 26) / Math.max(0.25, Math.cos(iRad)));
+      const Lout = Math.min(148, (h - botY - 14) / Math.max(0.25, Math.cos(iRad)));
+      const sx = hitX - Math.sin(iRad) * Lin, sy = hitY - Math.cos(iRad) * Lin;
       const exitX = hitX + Math.tan(rRad) * bh, exitY = botY;
-      const outX = exitX + Math.sin(iRad) * L, outY = exitY + Math.cos(iRad) * L;
+      const outX = exitX + Math.sin(iRad) * Lout, outY = exitY + Math.cos(iRad) * Lout;
 
       // Top & bottom normals
       if (showProt) {
-        g.strokeStyle = 'rgba(148,163,184,0.6)'; g.lineWidth = 1.6; g.setLineDash([5, 5]);
-        g.beginPath(); g.moveTo(hitX, topY - 80); g.lineTo(hitX, topY + 80);
-        g.moveTo(exitX, botY - 80); g.lineTo(exitX, botY + 80); g.stroke();
+        g.strokeStyle = 'rgba(148,163,184,0.7)'; g.lineWidth = 1.8; g.setLineDash([6, 5]);
+        g.beginPath(); g.moveTo(hitX, Math.max(12, topY - 95)); g.lineTo(hitX, topY + 85);
+        g.moveTo(exitX, botY - 85); g.lineTo(exitX, Math.min(h - 12, botY + 95)); g.stroke();
         g.setLineDash([]);
+        g.fillStyle = '#94a3b8'; g.font = '800 12px Barlow, sans-serif'; g.textAlign = 'left';
+        g.fillText('Normal', hitX + 6, Math.max(24, topY - 80));
       }
       ray(g, sx, sy, hitX, hitY, '#ef4444', 4, 1);
       ray(g, hitX, hitY, exitX, exitY, '#38bdf8', 4, 1);
@@ -258,15 +271,18 @@ input[type=range] { width: 100%; accent-color: var(--phys); cursor: pointer; }
       $('m-r').textContent = `${rDeg.toFixed(1)}°`;
       $('m-snell-lbl').textContent = 'sin(i) / sin(r) (= n)';
       $('m-snell').textContent = iDeg === 0 ? '—' : (Math.sin(iRad) / Math.sin(rRad)).toFixed(2);
-      note.innerHTML = `Air → Block: ray slows down and bends <b>towards the normal</b> (r = ${rDeg.toFixed(1)}° &lt; i = ${iDeg}°). On exit, it speeds up and emerges <b>parallel</b> to the incident ray (n = sin i ÷ sin r = <b>${nVal.toFixed(2)}</b>).`;
+      note.innerHTML = isSA
+        ? `Air → Block: ray slows down and bends <b>towards the normal</b> (r = ${rDeg.toFixed(1)}° &lt; i = ${iDeg}°), then emerges <b>parallel</b> to the incident ray.`
+        : `Air → Block: bends <b>towards normal</b> (r = ${rDeg.toFixed(1)}° &lt; i = ${iDeg}°), then emerges <b>parallel</b> (n = sin i ÷ sin r = <b>${nVal.toFixed(2)}</b>).`;
     }
   }
 
   function updateFromPointer(e) {
     const r = cv.getBoundingClientRect();
     const x = e.clientX - r.left, y = e.clientY - r.top;
-    const cx = r.width / 2, cy = blockMode === 'semi' ? r.height / 2 : r.height / 2 - Math.min(r.height * 0.36, 150) / 2;
-    const dx = cx - x, dy = cy - y;
+    const pivotX = blockMode === 'semi' ? r.width / 2 : r.width / 2 - 40;
+    const pivotY = blockMode === 'semi' ? r.height / 2 : r.height / 2 - Math.min(r.height * 0.36, 150) / 2;
+    const dx = pivotX - x, dy = pivotY - y;
     if (dy <= 5) return;
     const ang = Math.max(0, Math.min(80, Math.round(Math.atan2(Math.max(0, dx), dy) * 180 / Math.PI)));
     $('s-i').value = String(ang);

@@ -86,6 +86,9 @@ body.is-embed main { padding: 8px 12px 10px; }
 .verdict { text-align: center; font: 900 24px/1.1 'Barlow Condensed', sans-serif; padding: 10px; border-radius: 10px; }
 .verdict.ok { background: #dcfce7; color: #14532d; border: 2px solid var(--good); }
 .verdict.no { background: #fef2f2; color: #991b1b; border: 2px solid var(--chem); }
+.hub-back { color: #eeeae0; text-decoration: none; font: 800 13px/1 'Barlow', sans-serif; border: 1.5px solid #555; padding: 6px 11px; border-radius: 999px; white-space: nowrap; }
+.hub-back:hover { border-color: #fff; background: #222; }
+body.is-embed .hub-back { display: none !important; }
 </style>
 </head>
 <body>
@@ -93,6 +96,7 @@ body.is-embed main { padding: 8px 12px 10px; }
   <a class="brand" href="/"><img src="/img/mascot/head-pixel-hd.webp" alt="">Cakebread <span>Science</span></a>
   <span class="hdr-sub">Chemistry · Balancing Equations (C1.25)</span>
   <span class="solved-pill" id="solved-pill">0 / 16 balanced</span>
+  <a class="hub-back" href="/interactive/">← Interactives</a>
 </header>
 
 <main>

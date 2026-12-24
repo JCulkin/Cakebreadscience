@@ -3,16 +3,21 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>IGCSE Triangle Solver</title>
+<title>IGCSE Triangle Solver — Cakebread Science</title>
+<link rel="icon" type="image/png" href="/favicon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:wght@400;600;700;800&display=swap" rel="stylesheet" />
 <style>
   html, body { margin: 0; padding: 0; }
   body {
-    font-family: 'Georgia', 'Times New Roman', serif;
-    background: #fbf9f4;
-    color: #111827;
-    padding: 24px;
+    font-family: 'Barlow', Arial, sans-serif;
+    background: #eeeae0;
+    color: #111;
+    padding: 0 0 28px;
     box-sizing: border-box;
   }
+  .modebar { padding-top: 18px; }
   * { box-sizing: border-box; }
   @keyframes pop { 0% { transform: scale(.96); opacity: 0 } 100% { transform: scale(1); opacity: 1 } }
   .stepcard { animation: pop .28s ease-out; }
@@ -29,7 +34,7 @@
 
   .layout {
     display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr);
-    gap: 24px; max-width: 1500px; margin: 0 auto; align-items: stretch;
+    gap: 24px; max-width: 1460px; margin: 0 auto; padding: 0 20px; align-items: stretch;
   }
   @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
 
@@ -587,6 +592,6 @@ document.getElementById("newbtn").onclick = newProblem;
 drawTriangle();
 drawSteps();
 </script>
-<script src="/js/home-link.js"></script>
+<script src="/js/home-link.js" data-back="/interactive/?f=maths" data-back-label="Interactives" data-section="Maths · Triangle Solver"></script>
 </body>
 </html>

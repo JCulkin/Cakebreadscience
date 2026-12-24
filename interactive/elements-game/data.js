@@ -28,7 +28,7 @@ const E=[
 
 const GROUP_NAMES={1:'alkali metals',7:'halogens',0:'noble gases'};
 // Ions the spec requires (1.38): metals in Groups 1, 2, 3 and non-metals in Groups 5, 6, 7 (+ H+).
-// Be and B are left out: at GCSE they are not treated as forming simple ions.
+// Be and B are left out: at IGCSE they are not treated as forming simple ions.
 const IONS={Li:1,Na:1,K:1,Mg:2,Ca:2,Al:3,N:-3,P:-3,O:-2,S:-2,F:-1,Cl:-1};
 const ION_NAMES={N:'nitride',P:'phosphide',O:'oxide',S:'sulfide',F:'fluoride',Cl:'chloride'};
 

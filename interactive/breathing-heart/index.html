@@ -54,19 +54,21 @@ canvas { display: block; width: 100%; }
 .bar-bg { height: 10px; background: #e5e2d8; border-radius: 99px; overflow: hidden; margin-top: 6px; }
 .bar-in { height: 100%; background: var(--bio2); transition: width .08s; }
 .note { background: #f0fdf4; border: 2px solid var(--bio); border-radius: 10px; padding: 9px 12px; font: 700 14.5px/1.38 'Barlow', sans-serif; }
-.steps-list { font-size: 14px; line-height: 1.45; padding-left: 18px; }
-.steps-list li { margin-bottom: 4px; }
+.hub-back { color: #eeeae0; text-decoration: none; font: 800 13px/1 'Barlow', sans-serif; border: 1.5px solid #555; padding: 6px 11px; border-radius: 999px; white-space: nowrap; }
+.hub-back:hover { border-color: #fff; background: #222; }
+body.is-embed .hub-back { display: none !important; }
 @media (max-width: 640px) { .hdr-sub { display: none; } .mode-tabs { width: 100%; justify-content: center; margin-left: 0; } }
 </style>
 </head>
 <body>
 <header>
   <a class="brand" href="/"><img src="/img/mascot/head-pixel-hd.webp" alt="">Cakebread <span>Science</span></a>
-  <span class="hdr-sub">Biology · Breathing &amp; Heart (B2g / B2h2)</span>
+  <span class="hdr-sub">Biology · Breathing &amp; Heart (B2.46–B2.69)</span>
   <div class="mode-tabs">
     <button type="button" class="mtab on" id="tab-br">Breathing Mechanics</button>
     <button type="button" class="mtab" id="tab-ht">Double Circulation &amp; Heart</button>
   </div>
+  <a class="hub-back" href="/interactive/">← Interactives</a>
 </header>
 
 <main>
@@ -97,7 +99,6 @@ canvas { display: block; width: 100%; }
         </div>
       </div>
       <div class="note" id="br-phase"></div>
-      <ul class="steps-list" id="br-steps"></ul>
     </div>
   </section>
 
@@ -118,14 +119,10 @@ canvas { display: block; width: 100%; }
         <div class="gbox"><div class="gl">Circuits</div><div class="gv" style="color:var(--bio)">Double Loop</div></div>
       </div>
       <div class="note">
-        <span style="color:var(--blue)">● <b>Blue = Deoxygenated blood</b></span> (Body → Vena Cava → Right Atrium → Right Ventricle → Pulmonary Artery → Lungs).<br>
-        <span style="color:var(--red)">● <b>Red = Oxygenated blood</b></span> (Lungs → Pulmonary Vein → Left Atrium → Left Ventricle → Aorta → Body).
+        <span style="color:var(--blue)">● <b>Deoxygenated:</b></span> Body → Vena Cava → RA → RV → Pulmonary Artery → Lungs<br>
+        <span style="color:var(--red)">● <b>Oxygenated:</b></span> Lungs → Pulmonary Vein → LA → LV → Aorta → Body<br>
+        <span style="color:#111">● <b>Thick LV wall:</b></span> high-pressure systemic pump · <b>Valves</b> stop backflow
       </div>
-      <ul class="steps-list">
-        <li><b>Left ventricle has the thickest muscular wall</b> — it must pump oxygenated blood at high pressure all the way around the body (not just to the lungs).</li>
-        <li><b>Valves</b> prevent backflow so blood always travels one way through the chambers.</li>
-        <li>During <b>exercise</b>, heart rate increases to supply more <b>O₂ and glucose</b> to respiring muscle cells and remove CO₂ faster.</li>
-      </ul>
     </div>
   </section>
 </main>
@@ -167,11 +164,8 @@ canvas { display: block; width: 100%; }
     $('g-pres').textContent = inhaling ? 'LOWER than air ↓' : 'HIGHER than air ↑';
 
     $('br-phase').innerHTML = inhaling
-      ? '<b>INHALATION (Breathing IN):</b> External intercostal muscles &amp; diaphragm <b>contract</b> → thorax volume <b>increases</b> → lung pressure <b>drops below atmospheric</b> → air forced IN!'
-      : '<b>EXHALATION (Breathing OUT):</b> Intercostal muscles &amp; diaphragm <b>relax</b> → thorax volume <b>decreases</b> → lung pressure <b>rises above atmospheric</b> → air forced OUT!';
-    $('br-steps').innerHTML = inhaling
-      ? '<li><b>Ribcage:</b> moves <b>up and out</b></li><li><b>Diaphragm:</b> contracts and <b>flattens</b></li><li><b>Airflow:</b> enters trachea → bronchi → bronchioles → alveoli</li>'
-      : '<li><b>Ribcage:</b> moves <b>down and in</b></li><li><b>Diaphragm:</b> relaxes and domes <b>upwards</b></li><li><b>Airflow:</b> pushed out through trachea</li>';
+      ? '<b>INHALATION:</b> Diaphragm flattens &amp; ribs move <b>up/out</b> → volume <b>↑</b> → pressure <b>↓</b> → air enters.'
+      : '<b>EXHALATION:</b> Diaphragm domes &amp; ribs move <b>down/in</b> → volume <b>↓</b> → pressure <b>↑</b> → air pushed out.';
 
     // Trachea
     g.fillStyle = '#fde68a'; g.strokeStyle = '#111'; g.lineWidth = 2.5;
@@ -253,11 +247,11 @@ canvas { display: block; width: 100%; }
     const leftX = Math.max(58, cx - 185), rightX = Math.min(w - 58, cx + 185);
 
     // 1. Deoxygenated (Blue): Body -> Vena Cava -> Right Side of Heart (viewer's LEFT!) -> Pulmonary Artery -> Lungs
-    drawLoop([[cx, bodyY], [leftX, bodyY], [leftX, cy - 20], [cx - 40, cy - 20]], '#2563eb', 0);
-    drawLoop([[cx - 24, cy - 42], [cx - 24, lungsY], [cx, lungsY]], '#2563eb', 14);
+    drawLoop([[cx, bodyY], [leftX, bodyY], [leftX, cy - 22], [cx - 56, cy - 22]], '#2563eb', 0);
+    drawLoop([[cx - 32, cy - 48], [cx - 32, lungsY], [cx, lungsY]], '#2563eb', 14);
     // 2. Oxygenated (Red): Lungs -> Pulmonary Vein -> Left Side of Heart (viewer's RIGHT!) -> Aorta -> Body
-    drawLoop([[cx, lungsY], [rightX, lungsY], [rightX, cy - 20], [cx + 40, cy - 20]], '#dc2626', 0);
-    drawLoop([[cx + 24, cy + 44], [cx + 24, bodyY], [cx, bodyY]], '#dc2626', 14);
+    drawLoop([[cx, lungsY], [rightX, lungsY], [rightX, cy - 22], [cx + 56, cy - 22]], '#dc2626', 0);
+    drawLoop([[cx + 32, cy + 50], [cx + 32, bodyY], [cx, bodyY]], '#dc2626', 14);
 
     // Lungs box (top) & Body capillary bed (bottom)
     g.fillStyle = '#fce7f3'; g.strokeStyle = '#111'; g.lineWidth = 2.5;
@@ -269,38 +263,37 @@ canvas { display: block; width: 100%; }
     g.beginPath(); g.roundRect(cx - 78, bodyY - 20, 156, 40, 12); g.fill(); g.stroke();
     g.fillStyle = '#111'; g.fillText('BODY CELLS (RESPIRATION)', cx, bodyY + 5);
 
-    // 4-Chamber Heart (beating!)
+    // 4-Chamber Heart (beating!) - generous 96px wide per half so labels never cross borders
     g.save(); g.translate(cx, cy); g.scale(beat, beat);
-    // Right side (viewer's left) - Blue; Left side (viewer's right) - Red with THICK muscular wall!
     g.fillStyle = '#dbeafe'; g.strokeStyle = '#1d4ed8'; g.lineWidth = 3;
-    g.beginPath(); g.roundRect(-72, -52, 70, 104, [14, 0, 0, 22]); g.fill(); g.stroke();
+    g.beginPath(); g.roundRect(-98, -56, 96, 112, [16, 0, 0, 24]); g.fill(); g.stroke();
 
     g.fillStyle = '#fee2e2'; g.strokeStyle = '#991b1b'; g.lineWidth = 7.5; // Thick LV wall!
-    g.beginPath(); g.roundRect(2, -52, 70, 104, [0, 14, 22, 0]); g.fill(); g.stroke();
+    g.beginPath(); g.roundRect(2, -56, 96, 112, [0, 16, 24, 0]); g.fill(); g.stroke();
 
     // Septum + Atria/Ventricle divider with valves
     g.strokeStyle = '#111'; g.lineWidth = 3;
-    g.beginPath(); g.moveTo(0, -52); g.lineTo(0, 52); g.stroke();
+    g.beginPath(); g.moveTo(0, -56); g.lineTo(0, 56); g.stroke();
     g.setLineDash([8, 6]);
-    g.beginPath(); g.moveTo(-70, -2); g.lineTo(70, -2); g.stroke();
+    g.beginPath(); g.moveTo(-95, -4); g.lineTo(95, -4); g.stroke();
     g.setLineDash([]);
 
-    g.fillStyle = '#1e3a8a'; g.font = '900 14px Barlow Condensed, sans-serif'; g.textAlign = 'center';
-    g.fillText('RIGHT ATRIUM', -36, -22);
-    g.fillText('RIGHT VENTRICLE', -36, 28);
+    g.fillStyle = '#1e3a8a'; g.font = '900 13.5px Barlow Condensed, sans-serif'; g.textAlign = 'center';
+    g.fillText('RIGHT ATRIUM', -49, -24);
+    g.fillText('RIGHT VENTRICLE', -49, 25);
     g.fillStyle = '#991b1b';
-    g.fillText('LEFT ATRIUM', 36, -22);
-    g.fillText('LEFT VENTRICLE', 36, 24);
-    g.font = '800 10px Barlow, sans-serif'; g.fillText('(thick wall)', 36, 38);
+    g.fillText('LEFT ATRIUM', 49, -24);
+    g.fillText('LEFT VENTRICLE', 49, 21);
+    g.font = '800 10.5px Barlow, sans-serif'; g.fillText('(thick wall)', 49, 37);
     g.restore();
 
     // Vessel labels
     g.font = '800 12px Barlow, sans-serif'; g.fillStyle = '#1d4ed8'; g.textAlign = 'left';
-    g.fillText('Vena cava', leftX + 10, cy + 50);
-    g.textAlign = 'right'; g.fillText('Pulmonary artery', cx - 34, lungsY + 42);
+    g.fillText('Vena cava', leftX + 10, cy + 52);
+    g.textAlign = 'right'; g.fillText('Pulmonary artery', cx - 42, lungsY + 42);
     g.fillStyle = '#dc2626'; g.textAlign = 'right';
     g.fillText('Pulmonary vein', rightX - 10, lungsY + 42);
-    g.textAlign = 'left'; g.fillText('Aorta', cx + 34, bodyY - 36);
+    g.textAlign = 'left'; g.fillText('Aorta', cx + 42, bodyY - 36);
   }
 
   /* ── Events ── */

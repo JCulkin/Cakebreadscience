@@ -4,9 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Food Webs — IGCSE Ecology</title>
+<link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   /* palette: savanna field-study */
@@ -40,12 +41,12 @@ html,body{margin:0;padding:0}
 body{
   background:var(--paper);
   color:var(--ink);
-  font-family:"Inter",system-ui,sans-serif;
+  font-family:"Barlow",system-ui,sans-serif;
   -webkit-font-smoothing:antialiased;
   line-height:1.45;
 }
-h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:0;line-height:1.05}
-.mono{font-family:"Space Mono",ui-monospace,monospace}
+h1,h2,h3{font-family:"Barlow Condensed",system-ui,sans-serif;margin:0;line-height:1.05;text-transform:uppercase}
+.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
 
 /* ---------- top bar ---------- */
 header{
@@ -59,13 +60,13 @@ header{
   display:flex;align-items:center;gap:16px;flex-wrap:wrap;
 }
 .brand{display:flex;align-items:baseline;gap:10px;margin-right:auto}
-.brand .eyebrow{font-family:"Space Mono",monospace;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft)}
+.brand .eyebrow{font-family:"Barlow",sans-serif;font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft)}
 .brand h1{font-size:28px;font-weight:800;letter-spacing:-.01em}
 .brand .biome{font-size:16px;color:var(--ink-soft)}
 
 .modeswitch{display:flex;background:var(--paper-2);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px}
 .modeswitch button{
-  font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-size:16px;
+  font-family:"Barlow",sans-serif;font-weight:700;font-size:16px;
   border:0;background:transparent;color:var(--ink-soft);
   padding:9px 18px;border-radius:999px;cursor:pointer;display:flex;align-items:center;gap:8px;
 }
@@ -75,18 +76,20 @@ header{
 
 main{max-width:1600px;margin:0 auto;padding:20px}
 body.is-embed header{position:static}
-body.is-embed .bar{padding:6px 14px;gap:10px}
-body.is-embed .brand .eyebrow,body.is-embed .brand .biome,body.is-embed .cbs-home-bar{display:none!important}
+body.is-embed .bar{padding:5px 14px;gap:8px}
+body.is-embed .brand .eyebrow,body.is-embed .brand .biome,body.is-embed .cbs-home-bar,body.is-embed .legend,body.is-embed .hint{display:none!important}
 body.is-embed .brand h1{font-size:20px}
-body.is-embed main{padding:10px 14px}
-body.is-embed .ecobar{margin-bottom:8px}
+body.is-embed main{padding:8px 14px}
+body.is-embed .ecobar,body.is-embed .toolbar{margin-bottom:6px}
+body.is-embed .modeswitch button,body.is-embed .webswitch button,body.is-embed .tool{padding:6px 13px;font-size:14.5px}
+body.is-embed .stage svg{max-height:535px}
 
 /* ---------- ecosystem switcher ---------- */
 .ecobar{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
-.ecolabel{font-family:"Space Mono",monospace;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+.ecolabel{font-family:"Barlow",sans-serif;font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
 .webswitch{display:inline-flex;background:var(--paper-2);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px}
 .webswitch button{
-  font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-size:16px;
+  font-family:"Barlow",sans-serif;font-weight:700;font-size:16px;
   border:0;background:transparent;color:var(--ink-soft);
   padding:9px 18px;border-radius:999px;cursor:pointer;display:flex;align-items:center;gap:8px;
 }
@@ -96,7 +99,7 @@ body.is-embed .ecobar{margin-bottom:8px}
 /* ---------- shared toolbar ---------- */
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
 .tool{
-  font-family:"Inter",sans-serif;font-size:16px;font-weight:500;
+  font-family:"Barlow",sans-serif;font-size:16px;font-weight:600;
   background:var(--paper-2);border:1px solid var(--line);color:var(--ink);
   padding:10px 17px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;
 }
@@ -125,7 +128,7 @@ body.is-embed .ecobar{margin-bottom:8px}
 .node .ring{stroke-width:2.5;transition:opacity .15s, stroke-width .15s}
 .node .disc{fill:#fff}
 .node .ico{font-size:30px;text-anchor:middle;dominant-baseline:central;pointer-events:none}
-.node .nm{font-family:"Inter",sans-serif;font-size:15px;font-weight:600;text-anchor:middle;fill:var(--ink);pointer-events:none}
+.node .nm{font-family:"Barlow",sans-serif;font-size:15px;font-weight:700;text-anchor:middle;fill:var(--ink);pointer-events:none}
 .node .nmbg{fill:#fff;opacity:.86;stroke:var(--line);stroke-width:1;pointer-events:none}
 .node.dim{opacity:.28}
 .node.removed .disc{fill:#E7E3D6}
@@ -987,6 +990,6 @@ renderWebSwitch();
 renderStage();
 renderPanel();
 </script>
-<script src="/js/home-link.js"></script>
+<script src="/js/home-link.js" data-back="/interactive/" data-back-label="Interactives" data-section="Biology · Food Webs"></script>
 </body>
 </html>

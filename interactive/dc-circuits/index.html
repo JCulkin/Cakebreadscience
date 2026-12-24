@@ -58,8 +58,9 @@ input[type=range] { width: 100%; accent-color: var(--phys); cursor: pointer; }
 .meter .ml { font: 800 11.5px/1 'Barlow', sans-serif; text-transform: uppercase; letter-spacing: .6px; color: var(--muted); }
 .meter .mv { font: 900 24px/1.1 'Barlow Condensed', sans-serif; font-variant-numeric: tabular-nums; margin-top: 2px; }
 .eq-box { background: #fffbeb; border: 2px solid var(--phys); border-radius: 10px; padding: 9px 12px; font: 700 14.5px/1.35 'Barlow', sans-serif; }
-.rule-list { font-size: 14px; line-height: 1.45; color: #333; padding-left: 18px; }
-.rule-list li { margin-bottom: 4px; }
+.hub-back { color: #eeeae0; text-decoration: none; font: 800 13px/1 'Barlow', sans-serif; border: 1.5px solid #555; padding: 6px 11px; border-radius: 999px; white-space: nowrap; }
+.hub-back:hover { border-color: #fff; background: #222; }
+body.is-embed .hub-back { display: none !important; }
 
 @media (max-width: 640px) {
   .hdr-sub { display: none; }
@@ -67,15 +68,17 @@ input[type=range] { width: 100%; accent-color: var(--phys); cursor: pointer; }
   .meters { grid-template-columns: repeat(2, 1fr); }
 }
 </style>
+<script src="/js/course.js"></script>
 </head>
 <body>
 <header>
   <a class="brand" href="/"><img src="/img/mascot/head-pixel-hd.webp" alt="">Cakebread <span>Science</span></a>
-  <span class="hdr-sub">Physics · DC Circuits &amp; I–V (P2.7–P2.13)</span>
+  <span class="hdr-sub">Physics · DC Circuits &amp; I–V (P2.7–P2.19)</span>
   <div class="mode-tabs" role="tablist">
     <button type="button" class="mtab on" id="tab-circ">Series vs Parallel</button>
     <button type="button" class="mtab" id="tab-iv">I–V Characteristics</button>
   </div>
+  <a class="hub-back" href="/interactive/">← Interactives</a>
 </header>
 
 <main>
@@ -114,7 +117,6 @@ input[type=range] { width: 100%; accent-color: var(--phys); cursor: pointer; }
         <input type="range" id="s-r" min="2" max="12" step="1" value="6">
       </div>
       <div class="eq-box" id="c-eq"></div>
-      <ul class="rule-list" id="c-rules"></ul>
     </div>
   </section>
 
@@ -124,7 +126,7 @@ input[type=range] { width: 100%; accent-color: var(--phys); cursor: pointer; }
       <div class="pill-row" id="iv-comps">
         <button type="button" class="pill on" data-k="resistor">Fixed Resistor (Ohmic)</button>
         <button type="button" class="pill" data-k="lamp">Filament Lamp</button>
-        <button type="button" class="pill" data-k="diode">Diode</button>
+        <button type="button" class="pill" data-k="diode" id="btn-diode">Diode</button>
       </div>
       <div class="cv-box"><canvas id="cv-iv" style="height:410px" aria-label="Live I-V characteristic graph"></canvas></div>
     </div>
@@ -155,6 +157,10 @@ input[type=range] { width: 100%; accent-color: var(--phys); cursor: pointer; }
     document.body.classList.add('is-embed');
     document.getElementById('cv-circ').style.height = '335px';
     document.getElementById('cv-iv').style.height = '355px';
+  }
+  if (window.CBSCourse && window.CBSCourse.sa) {
+    const db = document.getElementById('btn-diode');
+    if (db) db.style.display = 'none';
   }
   const $ = id => document.getElementById(id);
 
@@ -201,20 +207,12 @@ input[type=range] { width: 100%; accent-color: var(--phys); cursor: pointer; }
     $('m-vlamp').textContent = `${d.Vlamp.toFixed(2)} V`;
 
     if (!swClosed) {
-      $('c-eq').innerHTML = `Switch is <b>OPEN</b> — incomplete circuit, so current <b>I = 0 A</b> everywhere.`;
+      $('c-eq').innerHTML = `Switch <b>OPEN</b> → incomplete loop → <b>I = 0 A</b> everywhere.`;
     } else if (mode === 'series') {
-      $('c-eq').innerHTML = `<b>R<sub>total</sub></b> = ${nLamps} × ${d.R} Ω = <b>${d.Rtot.toFixed(1)} Ω</b><br><b>I = V ÷ R<sub>total</sub></b> = ${d.V} ÷ ${d.Rtot.toFixed(1)} = <b>${d.Itot.toFixed(2)} A</b>`;
+      $('c-eq').innerHTML = `<b>R<sub>total</sub></b> = ${nLamps} × ${d.R} Ω = <b>${d.Rtot.toFixed(1)} Ω</b> · <b>I = V ÷ R<sub>total</sub> = ${d.Itot.toFixed(2)} A</b><br><span style="color:#555;font-weight:600">Series: current same everywhere · voltage shared (${d.Vlamp.toFixed(1)} V each)</span>`;
     } else {
-      $('c-eq').innerHTML = `<b>Each branch I = V ÷ R</b> = ${d.V} ÷ ${d.R} = <b>${d.Ilamp.toFixed(2)} A</b><br><b>Total I</b> = ${nLamps} × ${d.Ilamp.toFixed(2)} = <b>${d.Itot.toFixed(2)} A</b> (R<sub>total</sub> = ${d.Rtot.toFixed(2)} Ω)`;
+      $('c-eq').innerHTML = `<b>Branch I = V ÷ R = ${d.Ilamp.toFixed(2)} A</b> · <b>Total I = ${nLamps} × ${d.Ilamp.toFixed(2)} = ${d.Itot.toFixed(2)} A</b><br><span style="color:#555;font-weight:600">Parallel: full ${d.Vlamp.toFixed(1)} V across each branch · current splits at junctions</span>`;
     }
-
-    $('c-rules').innerHTML = mode === 'series'
-      ? `<li><b>Current</b> is the <b>same</b> at every point in a series loop (${d.Itot.toFixed(2)} A).</li>
-         <li><b>Voltage</b> is <b>shared</b> across the lamps (${d.Vlamp.toFixed(2)} V each).</li>
-         <li>Adding more lamps <b>increases total resistance</b>, making every lamp dimmer.</li>`
-      : `<li><b>Voltage</b> across every parallel branch equals the full supply (${d.Vlamp.toFixed(2)} V).</li>
-         <li><b>Current splits</b> at junctions and adds back to the total (${d.Itot.toFixed(2)} A).</li>
-         <li>Adding parallel branches <b>lowers total resistance</b> — every lamp stays full brightness!</li>`;
   }
 
   function drawLamp(g, x, y, r, power, Vlamp) {

@@ -22,7 +22,7 @@ const PHOTOS=[
  {src:'img/bacillus_subtilis.webp',group:'bacteria',cap:'Rod-shaped bacteria (stained). The scale bar is 10 µm.',clue:'Very small rod-shaped cells with no visible nucleus: bacteria.'},
  {src:'img/staphylococcus_aureus.webp',group:'bacteria',cap:'Spherical bacteria in clusters (stained).',clue:'Masses of tiny round cells: spherical bacteria.'}
 ];
-/* Openly licensed Wikimedia photos (img/wiki/photos.js), with a GCSE clue per type */
+/* Openly licensed Wikimedia photos (img/wiki/photos.js), with an IGCSE clue per type */
 const WIKI_CLUE={
  'onion-epidermis':'Box-shaped cells fitted together like bricks, each with a cell wall and a nucleus. No chloroplasts, because onion bulbs grow underground, but it\u2019s still a plant.',
  'elodea-leaf':'Box-shaped cells with cell walls, full of green chloroplasts: plant leaf cells.',

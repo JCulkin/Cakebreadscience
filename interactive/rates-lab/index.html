@@ -60,12 +60,17 @@ input[type=range] { width: 100%; accent-color: var(--chem); cursor: pointer; }
 .leg-chip { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 999px; background: var(--soft); border: 1px solid var(--line); }
 .leg-dot { width: 10px; height: 10px; border-radius: 50%; }
 .note { background: #fef2f2; border: 2px solid var(--chem); border-radius: 10px; padding: 8px 12px; font: 700 14px/1.35 'Barlow', sans-serif; }
+.hub-back { margin-left: auto; color: #eeeae0; text-decoration: none; font: 800 13px/1 'Barlow', sans-serif; border: 1.5px solid #555; padding: 6px 11px; border-radius: 999px; white-space: nowrap; }
+.hub-back:hover { border-color: #fff; background: #222; }
+body.is-embed .hub-back { display: none !important; }
 </style>
+<script src="/js/course.js"></script>
 </head>
 <body>
 <header>
   <a class="brand" href="/"><img src="/img/mascot/head-pixel-hd.webp" alt="">Cakebread <span>Science</span></a>
   <span class="hdr-sub">Chemistry · Rates of Reaction &amp; Collision Theory (C3.9–C3.15)</span>
+  <a class="hub-back" href="/interactive/">← Interactives</a>
 </header>
 
 <main>
@@ -115,7 +120,7 @@ input[type=range] { width: 100%; accent-color: var(--chem); cursor: pointer; }
         </div>
       </div>
       <div class="ctl">
-        <label>Catalyst (lowers E<sub>a</sub>)</label>
+        <label><span id="cat-lbl">Catalyst (lowers E<sub>a</sub>)</span></label>
         <div class="pill-row">
           <button type="button" class="pill on" id="cat-off">OFF</button>
           <button type="button" class="pill" id="cat-on">ON (Lower Eₐ)</button>
@@ -134,6 +139,10 @@ input[type=range] { width: 100%; accent-color: var(--chem); cursor: pointer; }
     document.body.classList.add('is-embed');
     document.getElementById('cv-part').style.height = '235px';
     document.getElementById('cv-graph').style.height = '235px';
+  }
+  if (window.CBSCourse && window.CBSCourse.sa) {
+    document.getElementById('cat-lbl').textContent = 'Catalyst';
+    document.getElementById('cat-on').textContent = 'ON';
   }
   const $ = id => document.getElementById(id);
 

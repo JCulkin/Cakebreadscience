@@ -12,12 +12,12 @@
   <link rel="canonical" href="https://cakebreadscience.com/interactive/angle-rules/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --ink: #0f172a;
+      --ink: #111111;
       --muted: #475569;
-      --bg: #f5f1ea;
+      --bg: #eeeae0;
       --panel: #ffffff;
       --accent: #f97316;
       --accent-2: #0ea5e9;
@@ -32,9 +32,9 @@
     body {
       margin: 0;
       min-height: 100vh;
-      font-family: "Space Grotesk", system-ui, sans-serif;
+      font-family: "Barlow", system-ui, sans-serif;
       color: var(--ink);
-      background: radial-gradient(circle at top left, #fef6e3, var(--bg) 55%, #efe9de 100%);
+      background: var(--bg);
     }
 
     header {
@@ -374,7 +374,7 @@
 </head>
 <body>
   <header>
-    <a href="../../index.html" class="back-link">&larr; Back to Main Menu</a>
+    <a href="/interactive/?f=maths" class="back-link">&larr; All Interactives</a>
     <h1>Angle rules, fully draggable</h1>
     <p class="lead">Drag the orange points to explore each angle rule with live measurements.</p>
     <div class="layout-switcher" role="group" aria-label="Layout selector">
@@ -1819,6 +1819,6 @@
       });
     });
   </script>
-<script src="/js/home-link.js" data-section="Maths · Angle rules"></script>
+<script src="/js/home-link.js" data-back="/interactive/?f=maths" data-back-label="Interactives" data-section="Maths · Angle rules"></script>
 </body>
 </html>

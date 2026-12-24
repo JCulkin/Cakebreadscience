@@ -901,6 +901,7 @@ body.embedded .well-btn { min-height: 58px; }
   .well-drop { width: 26px; height: 26px; }
 }
 </style>
+<script src="/js/course.js"></script>
 </head>
 <body>
 
@@ -914,8 +915,17 @@ body.embedded .well-btn { min-height: 58px; }
     <button type="button" class="mode-tab on" id="tab-id" role="tab" aria-selected="true">1 · Identify</button>
     <button type="button" class="mode-tab" id="tab-disp" role="tab" aria-selected="false">2 · Displacement</button>
   </nav>
-  <span class="spec-pill">IGCSE C2.5–2.7</span>
+  <span class="spec-pill" id="hal-spec">IGCSE C2.5–2.7</span>
+  <a href="/interactive/" class="spec-pill" style="text-decoration:none;cursor:pointer">← Interactives</a>
 </header>
+<script>
+if (window.CBSCourse && window.CBSCourse.sa) {
+  var td = document.getElementById('tab-disp');
+  if (td) td.style.display = 'none';
+  var hs = document.getElementById('hal-spec');
+  if (hs) hs.textContent = 'IGCSE C2.5–2.6';
+}
+</script>
 
 <main class="main">
 

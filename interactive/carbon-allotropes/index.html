@@ -45,6 +45,10 @@ h2{font-family:'Barlow Condensed',sans-serif;font-weight:900;text-transform:uppe
 .q-fb{margin-top:8px;padding:8px 10px;border-radius:6px;font-size:14.5px;background:#e8f5e9;border-left:4px solid #2e7d32}
 .q-fb.bad{background:#fdecea;border-left-color:#c62828}
 .hidden{display:none!important}
+body.is-embed .stripes,body.is-embed header,body.is-embed h1,body.is-embed .lede,body.is-embed .spec-row,body.is-embed .card.non-embed,body.is-embed .q-card{display:none!important}
+body.is-embed .wrap{max-width:1280px;padding:8px 10px}
+body.is-embed .card{margin-bottom:0}
+body.is-embed .card-in{padding:10px 12px}
 </style>
 </head>
 <body>
@@ -52,7 +56,7 @@ h2{font-family:'Barlow Condensed',sans-serif;font-weight:900;text-transform:uppe
 <header>
   <a href="/" class="brand"><img src="/img/mascot/head-pixel-hd.webp" alt="">Cakebread <span>Science</span></a>
   <span class="sub">Chemistry 1g · Carbon Allotropes</span>
-  <a class="homebtn" href="/">← Home</a>
+  <a class="homebtn" href="/interactive/">← Interactives</a>
 </header>
 <div class="stripes"><i style="height:3px;background:#c8001e"></i><i style="height:7px;background:#eeeae0"></i><i style="height:2px;background:#111"></i></div>
 
@@ -72,7 +76,7 @@ h2{font-family:'Barlow Condensed',sans-serif;font-weight:900;text-transform:uppe
     </div>
   </section>
 
-  <section class="card">
+  <section class="card non-embed">
     <div class="card-bar"><i style="flex:1;background:#c8001e"></i></div>
     <div class="card-in">
       <h2>Exam comparison — same element, different structures</h2>
@@ -99,6 +103,7 @@ h2{font-family:'Barlow Condensed',sans-serif;font-weight:900;text-transform:uppe
 <script src="/lessons/assets/chem.js"></script>
 <script>
 (function(){
+  if (new URLSearchParams(location.search).get('embed') === '1') document.body.classList.add('is-embed');
   if (window.Lesson && window.Lesson.comps && window.Lesson.comps['carbon-trio']) {
     window.Lesson.comps['carbon-trio'](document.getElementById('carbon-stage'));
   }

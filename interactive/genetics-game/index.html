@@ -74,6 +74,8 @@ header {
 .hbtn:hover { border-color: #fff; background: #2f2f2f; }
 .hbtn.on { background: var(--bio2); border-color: var(--bio2); color: #fff; }
 .hbtn.wild.on { background: #d97706; border-color: #d97706; color: #111; }
+a.hbtn { text-decoration: none; display: inline-flex; align-items: center; }
+body.is-embed .hub-back { display: none !important; }
 
 /* Embed compact mode */
 body.is-embed header { padding: 5px 12px; }
@@ -460,11 +462,12 @@ body.board-mode .side { display: none; }
 
 <header>
   <a class="brand" href="/"><img src="/img/mascot/head-pixel-hd.webp" alt="">Cakebread <span>Science</span></a>
-  <span class="hdr-sub">Biology · Genetics &amp; Inheritance (B3.22–3.27)</span>
+  <span class="hdr-sub">Biology · Genetics &amp; Inheritance (B3.19–3.27)</span>
   <div class="hdr-ctrls">
     <button type="button" class="hbtn wild" id="btn-wild">Wild Mode: OFF</button>
     <button type="button" class="hbtn" id="btn-extra">Extra Traits: OFF</button>
     <button type="button" class="hbtn" id="btn-board">Board Mode</button>
+    <a class="hbtn hub-back" href="/interactive/">← Interactives</a>
   </div>
 </header>
 
@@ -578,11 +581,16 @@ body.board-mode .side { display: none; }
 </div>
 
 <script src="/js/game-gate.js" data-mode="log"></script>
+<script src="/js/course.js"></script>
 <script>
 (function () {
   'use strict';
 
   const IS_EMBED = new URLSearchParams(location.search).get('embed') === '1';
+  if (window.CBSCourse && window.CBSCourse.sa) {
+    const pb = document.getElementById('btn-ped');
+    if (pb) pb.style.display = 'none';
+  }
   if (IS_EMBED) document.body.classList.add('is-embed');
 
   const $ = id => document.getElementById(id);
