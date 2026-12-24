@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Breathing &amp; Double Circulation Lab — Cakebread Science</title>
+<meta name="description" content="Interactive IGCSE Biology model of thorax breathing mechanics (diaphragm, ribcage, volume and pressure) and 4-chamber heart double circulation.">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="canonical" href="https://cakebreadscience.com/interactive/breathing-heart/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #eeeae0; --paper: #ffffff; --soft: #f6f4ee; --ink: #111111; --muted: #525866; --line: #d4cec0;
+  --bio: #005e22; --bio2: #00a03a; --red: #dc2626; --blue: #2563eb;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Barlow', Arial, sans-serif; background: var(--bg); color: var(--ink); min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; }
+.hidden { display: none !important; }
+
+header { background: #111; color: #eeeae0; border-bottom: 3px solid var(--bio2); padding: 9px 16px; display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; }
+.brand { display: inline-flex; align-items: center; gap: 8px; font: 900 clamp(20px, 3.6vw, 25px)/1 'Barlow Condensed', sans-serif; text-transform: uppercase; text-decoration: none; color: #eeeae0; }
+.brand img { width: 28px; height: 28px; object-fit: contain; display: block; }
+.brand span { color: var(--bio2); }
+.hdr-sub { font: 800 12px/1 'Barlow', sans-serif; text-transform: uppercase; letter-spacing: 1.5px; color: #9ca3af; }
+.mode-tabs { margin-left: auto; display: inline-flex; background: #222; border: 1.5px solid #444; border-radius: 9px; padding: 3px; gap: 3px; }
+.mtab { border: none; background: transparent; color: #d1d5db; font: 800 13.5px/1 'Barlow', sans-serif; padding: 7px 14px; border-radius: 6px; cursor: pointer; }
+.mtab.on { background: var(--bio2); color: #fff; }
+body.is-embed header { padding: 5px 12px; }
+body.is-embed .brand { font-size: 18px; }
+body.is-embed .brand img { width: 22px; height: 22px; }
+body.is-embed .hdr-sub { display: none; }
+
+main { flex: 1; width: 100%; max-width: 1320px; margin: 0 auto; padding: 14px 16px 26px; }
+body.is-embed main { padding: 8px 12px 10px; }
+
+.grid-2 { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(290px, 0.9fr); gap: 14px; align-items: start; }
+@media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
+
+.card { background: var(--paper); border: 2.5px solid var(--ink); border-radius: 16px; box-shadow: 5px 5px 0 var(--ink); padding: 14px 16px; display: flex; flex-direction: column; gap: 11px; }
+.cv-box { width: 100%; background: #fbfaf6; border: 2px solid var(--line); border-radius: 12px; overflow: hidden; }
+canvas { display: block; width: 100%; }
+
+.pill-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.pill { border: 2px solid var(--ink); background: var(--soft); color: var(--ink); padding: 7px 13px; border-radius: 9px; font: 800 13.5px/1 'Barlow', sans-serif; cursor: pointer; }
+.pill.on { background: #111; color: #facc15; }
+.pill.go { background: var(--bio); color: #fff; }
+
+.gauges { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.gbox { background: var(--soft); border: 2px solid var(--ink); border-radius: 10px; padding: 10px 12px; text-align: center; }
+.gbox .gl { font: 800 11.5px/1 'Barlow', sans-serif; text-transform: uppercase; color: var(--muted); }
+.gbox .gv { font: 900 24px/1.15 'Barlow Condensed', sans-serif; margin-top: 2px; }
+.bar-bg { height: 10px; background: #e5e2d8; border-radius: 99px; overflow: hidden; margin-top: 6px; }
+.bar-in { height: 100%; background: var(--bio2); transition: width .08s; }
+.note { background: #f0fdf4; border: 2px solid var(--bio); border-radius: 10px; padding: 9px 12px; font: 700 14.5px/1.38 'Barlow', sans-serif; }
+.steps-list { font-size: 14px; line-height: 1.45; padding-left: 18px; }
+.steps-list li { margin-bottom: 4px; }
+@media (max-width: 640px) { .hdr-sub { display: none; } .mode-tabs { width: 100%; justify-content: center; margin-left: 0; } }
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="/"><img src="/img/mascot/head-pixel-hd.webp" alt="">Cakebread <span>Science</span></a>
+  <span class="hdr-sub">Biology · Breathing &amp; Heart (B2g / B2h2)</span>
+  <div class="mode-tabs">
+    <button type="button" class="mtab on" id="tab-br">Breathing Mechanics</button>
+    <button type="button" class="mtab" id="tab-ht">Double Circulation &amp; Heart</button>
+  </div>
+</header>
+
+<main>
+  <!-- TAB 1: BREATHING MECHANICS -->
+  <section id="view-br" class="grid-2">
+    <div class="card">
+      <div class="pill-row">
+        <button type="button" class="pill go" id="br-play">❚❚ Pause</button>
+        <button type="button" class="pill" id="br-in">Freeze: Inhale</button>
+        <button type="button" class="pill" id="br-out">Freeze: Exhale</button>
+        <button type="button" class="pill on" id="br-rest">Rest (14/min)</button>
+        <button type="button" class="pill" id="br-ex">Exercise (32/min)</button>
+      </div>
+      <div class="cv-box"><canvas id="cv-br" style="height:400px" aria-label="Thorax breathing model"></canvas></div>
+    </div>
+
+    <div class="card">
+      <div class="gauges">
+        <div class="gbox">
+          <div class="gl">Thorax Volume</div>
+          <div class="gv" id="g-vol" style="color:var(--bio)">Increasing ↑</div>
+          <div class="bar-bg"><div class="bar-in" id="bar-vol" style="width:50%"></div></div>
+        </div>
+        <div class="gbox">
+          <div class="gl">Lung Pressure</div>
+          <div class="gv" id="g-pres" style="color:var(--blue)">Drops ↓</div>
+          <div class="bar-bg"><div class="bar-in" id="bar-pres" style="width:50%;background:var(--blue)"></div></div>
+        </div>
+      </div>
+      <div class="note" id="br-phase"></div>
+      <ul class="steps-list" id="br-steps"></ul>
+    </div>
+  </section>
+
+  <!-- TAB 2: DOUBLE CIRCULATION & 4-CHAMBER HEART -->
+  <section id="view-ht" class="grid-2 hidden">
+    <div class="card">
+      <div class="pill-row">
+        <button type="button" class="pill go" id="ht-play">❚❚ Pause</button>
+        <button type="button" class="pill on" id="ht-rest">Rest (70 bpm)</button>
+        <button type="button" class="pill" id="ht-ex">Exercise (145 bpm)</button>
+      </div>
+      <div class="cv-box"><canvas id="cv-ht" style="height:400px" aria-label="4-chamber heart double circulation"></canvas></div>
+    </div>
+
+    <div class="card">
+      <div class="gauges">
+        <div class="gbox"><div class="gl">Heart Rate</div><div class="gv" id="h-bpm" style="color:var(--red)">70 bpm</div></div>
+        <div class="gbox"><div class="gl">Circuits</div><div class="gv" style="color:var(--bio)">Double Loop</div></div>
+      </div>
+      <div class="note">
+        <span style="color:var(--blue)">● <b>Blue = Deoxygenated blood</b></span> (Body → Vena Cava → Right Atrium → Right Ventricle → Pulmonary Artery → Lungs).<br>
+        <span style="color:var(--red)">● <b>Red = Oxygenated blood</b></span> (Lungs → Pulmonary Vein → Left Atrium → Left Ventricle → Aorta → Body).
+      </div>
+      <ul class="steps-list">
+        <li><b>Left ventricle has the thickest muscular wall</b> — it must pump oxygenated blood at high pressure all the way around the body (not just to the lungs).</li>
+        <li><b>Valves</b> prevent backflow so blood always travels one way through the chambers.</li>
+        <li>During <b>exercise</b>, heart rate increases to supply more <b>O₂ and glucose</b> to respiring muscle cells and remove CO₂ faster.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  if (new URLSearchParams(location.search).get('embed') === '1') {
+    document.body.classList.add('is-embed');
+    document.getElementById('cv-br').style.height = '345px';
+    document.getElementById('cv-ht').style.height = '345px';
+  }
+  const $ = id => document.getElementById(id);
+
+  function prep(cv) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = cv.clientWidth || 560, h = cv.clientHeight || 360;
+    if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) {
+      cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    }
+    const g = cv.getContext('2d');
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.clearRect(0, 0, w, h);
+    return { g, w, h };
+  }
+
+  /* ── TAB 1: BREATHING MECHANICS ── */
+  let brRun = true, brRate = 1.0, brPhase = 0; // sin(brPhase): -1=exhaled, +1=inhaled
+
+  function drawBreathing() {
+    const { g, w, h } = prep($('cv-br'));
+    const cx = w / 2;
+    const u = (Math.sin(brPhase) + 1) / 2; // 0 = exhaled, 1 = inhaled
+    const inhaling = Math.cos(brPhase) >= 0;
+
+    $('bar-vol').style.width = `${Math.round(25 + u * 70)}%`;
+    $('bar-pres').style.width = `${Math.round(92 - u * 68)}%`;
+    $('g-vol').textContent = inhaling ? 'INCREASING ↑' : 'DECREASING ↓';
+    $('g-pres').textContent = inhaling ? 'LOWER than air ↓' : 'HIGHER than air ↑';
+
+    $('br-phase').innerHTML = inhaling
+      ? '<b>INHALATION (Breathing IN):</b> External intercostal muscles &amp; diaphragm <b>contract</b> → thorax volume <b>increases</b> → lung pressure <b>drops below atmospheric</b> → air forced IN!'
+      : '<b>EXHALATION (Breathing OUT):</b> Intercostal muscles &amp; diaphragm <b>relax</b> → thorax volume <b>decreases</b> → lung pressure <b>rises above atmospheric</b> → air forced OUT!';
+    $('br-steps').innerHTML = inhaling
+      ? '<li><b>Ribcage:</b> moves <b>up and out</b></li><li><b>Diaphragm:</b> contracts and <b>flattens</b></li><li><b>Airflow:</b> enters trachea → bronchi → bronchioles → alveoli</li>'
+      : '<li><b>Ribcage:</b> moves <b>down and in</b></li><li><b>Diaphragm:</b> relaxes and domes <b>upwards</b></li><li><b>Airflow:</b> pushed out through trachea</li>';
+
+    // Trachea
+    g.fillStyle = '#fde68a'; g.strokeStyle = '#111'; g.lineWidth = 2.5;
+    g.fillRect(cx - 14, 28, 28, 76); g.strokeRect(cx - 14, 28, 28, 76);
+    for (let ry = 42; ry <= 94; ry += 12) {
+      g.beginPath(); g.moveTo(cx - 14, ry); g.lineTo(cx + 14, ry); g.stroke();
+    }
+
+    // Airflow arrow in trachea
+    g.strokeStyle = inhaling ? '#1d4ed8' : '#dc2626'; g.fillStyle = inhaling ? '#1d4ed8' : '#dc2626'; g.lineWidth = 4;
+    const ay1 = inhaling ? 14 : 76, ay2 = inhaling ? 76 : 14;
+    g.beginPath(); g.moveTo(cx, ay1); g.lineTo(cx, ay2); g.stroke();
+    g.beginPath();
+    if (inhaling) { g.moveTo(cx, ay2 + 6); g.lineTo(cx - 8, ay2 - 6); g.lineTo(cx + 8, ay2 - 6); }
+    else { g.moveTo(cx, ay2 - 6); g.lineTo(cx - 8, ay2 + 6); g.lineTo(cx + 8, ay2 + 6); }
+    g.closePath(); g.fill();
+    g.font = '900 13px Barlow, sans-serif'; g.textAlign = 'left';
+    g.fillText(inhaling ? 'AIR IN ↓' : 'AIR OUT ↑', cx + 24, 46);
+
+    // Expanding/contracting lungs
+    const lungW = 64 + u * 28, lungH = 148 + u * 34;
+    const ribPad = 16 + u * 10;
+    [-1, 1].forEach(s => {
+      g.fillStyle = `rgba(251, 113, 133, ${0.42 + u * 0.25})`; g.strokeStyle = '#9f1239'; g.lineWidth = 2.5;
+      g.beginPath();
+      g.ellipse(cx + s * (24 + lungW / 2), 182, lungW / 2, lungH / 2, s * 0.08, 0, 6.283);
+      g.fill(); g.stroke();
+      // Ribs curving outside lungs
+      g.strokeStyle = '#334155'; g.lineWidth = 5; g.lineCap = 'round';
+      for (let k = 0; k < 4; k++) {
+        const ry = 122 + k * 36 - u * 8;
+        const rx = cx + s * (28 + lungW + ribPad - Math.abs(k - 1.5) * 6);
+        g.beginPath(); g.moveTo(rx - s * 10, ry - 8); g.quadraticCurveTo(rx + s * 6, ry, rx - s * 12, ry + 10); g.stroke();
+      }
+    });
+
+    // Diaphragm (domes UP at u=0, flattens DOWN at u=1!)
+    const diaBaseY = h - 68;
+    const domeY = diaBaseY - (1 - u) * 56 + 10;
+    const span = 125 + u * 24;
+    g.strokeStyle = '#b45309'; g.lineWidth = 10; g.lineCap = 'round';
+    g.beginPath();
+    g.moveTo(cx - span, diaBaseY);
+    g.quadraticCurveTo(cx, domeY, cx + span, diaBaseY);
+    g.stroke();
+    g.fillStyle = '#92400e'; g.font = '900 14px Barlow, sans-serif'; g.textAlign = 'center';
+    g.fillText(inhaling ? 'Diaphragm contracts & flattens ↓' : 'Diaphragm relaxes & domes ↑', cx, h - 22);
+  }
+
+  /* ── TAB 2: DOUBLE CIRCULATION & 4-CHAMBER HEART ── */
+  let htRun = true, bpm = 70, htPhase = 0;
+
+  function drawHeart() {
+    const { g, w, h } = prep($('cv-ht'));
+    const cx = w / 2, cy = h / 2 + 6;
+    const beat = 1 + 0.045 * Math.pow(Math.max(0, Math.sin(htPhase * 6.283)), 4);
+
+    // Pulmonary Loop (TOP: Lungs) & Systemic Loop (BOTTOM: Body)
+    const drawLoop = (pts, col, phaseOff) => {
+      g.strokeStyle = col; g.lineWidth = 10; g.lineCap = 'round'; g.lineJoin = 'round';
+      g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.stroke();
+      // Animated blood cells
+      const segs = []; let tot = 0;
+      for (let i = 0; i < pts.length - 1; i++) {
+        const l = Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]);
+        segs.push({ a: pts[i], b: pts[i + 1], l, s: tot }); tot += l;
+      }
+      const sp = 42, off = ((htPhase * 95 + phaseOff) % sp + sp) % sp;
+      g.fillStyle = '#fff';
+      for (let d = off; d < tot; d += sp) {
+        const sg = segs.find(z => d >= z.s && d <= z.s + z.l);
+        if (!sg) continue;
+        const f = (d - sg.s) / sg.l;
+        g.beginPath(); g.arc(sg.a[0] + (sg.b[0] - sg.a[0]) * f, sg.a[1] + (sg.b[1] - sg.a[1]) * f, 3.6, 0, 6.283); g.fill();
+      }
+    };
+
+    const lungsY = 44, bodyY = h - 42;
+    const leftX = Math.max(58, cx - 185), rightX = Math.min(w - 58, cx + 185);
+
+    // 1. Deoxygenated (Blue): Body -> Vena Cava -> Right Side of Heart (viewer's LEFT!) -> Pulmonary Artery -> Lungs
+    drawLoop([[cx, bodyY], [leftX, bodyY], [leftX, cy - 20], [cx - 40, cy - 20]], '#2563eb', 0);
+    drawLoop([[cx - 24, cy - 42], [cx - 24, lungsY], [cx, lungsY]], '#2563eb', 14);
+    // 2. Oxygenated (Red): Lungs -> Pulmonary Vein -> Left Side of Heart (viewer's RIGHT!) -> Aorta -> Body
+    drawLoop([[cx, lungsY], [rightX, lungsY], [rightX, cy - 20], [cx + 40, cy - 20]], '#dc2626', 0);
+    drawLoop([[cx + 24, cy + 44], [cx + 24, bodyY], [cx, bodyY]], '#dc2626', 14);
+
+    // Lungs box (top) & Body capillary bed (bottom)
+    g.fillStyle = '#fce7f3'; g.strokeStyle = '#111'; g.lineWidth = 2.5;
+    g.beginPath(); g.roundRect(cx - 72, lungsY - 20, 144, 40, 12); g.fill(); g.stroke();
+    g.fillStyle = '#111'; g.font = '900 15px Barlow Condensed, sans-serif'; g.textAlign = 'center';
+    g.fillText('LUNGS (O₂ IN · CO₂ OUT)', cx, lungsY + 5);
+
+    g.fillStyle = '#fef3c7'; g.strokeStyle = '#111'; g.lineWidth = 2.5;
+    g.beginPath(); g.roundRect(cx - 78, bodyY - 20, 156, 40, 12); g.fill(); g.stroke();
+    g.fillStyle = '#111'; g.fillText('BODY CELLS (RESPIRATION)', cx, bodyY + 5);
+
+    // 4-Chamber Heart (beating!)
+    g.save(); g.translate(cx, cy); g.scale(beat, beat);
+    // Right side (viewer's left) - Blue; Left side (viewer's right) - Red with THICK muscular wall!
+    g.fillStyle = '#dbeafe'; g.strokeStyle = '#1d4ed8'; g.lineWidth = 3;
+    g.beginPath(); g.roundRect(-72, -52, 70, 104, [14, 0, 0, 22]); g.fill(); g.stroke();
+
+    g.fillStyle = '#fee2e2'; g.strokeStyle = '#991b1b'; g.lineWidth = 7.5; // Thick LV wall!
+    g.beginPath(); g.roundRect(2, -52, 70, 104, [0, 14, 22, 0]); g.fill(); g.stroke();
+
+    // Septum + Atria/Ventricle divider with valves
+    g.strokeStyle = '#111'; g.lineWidth = 3;
+    g.beginPath(); g.moveTo(0, -52); g.lineTo(0, 52); g.stroke();
+    g.setLineDash([8, 6]);
+    g.beginPath(); g.moveTo(-70, -2); g.lineTo(70, -2); g.stroke();
+    g.setLineDash([]);
+
+    g.fillStyle = '#1e3a8a'; g.font = '900 14px Barlow Condensed, sans-serif'; g.textAlign = 'center';
+    g.fillText('RIGHT ATRIUM', -36, -22);
+    g.fillText('RIGHT VENTRICLE', -36, 28);
+    g.fillStyle = '#991b1b';
+    g.fillText('LEFT ATRIUM', 36, -22);
+    g.fillText('LEFT VENTRICLE', 36, 24);
+    g.font = '800 10px Barlow, sans-serif'; g.fillText('(thick wall)', 36, 38);
+    g.restore();
+
+    // Vessel labels
+    g.font = '800 12px Barlow, sans-serif'; g.fillStyle = '#1d4ed8'; g.textAlign = 'left';
+    g.fillText('Vena cava', leftX + 10, cy + 50);
+    g.textAlign = 'right'; g.fillText('Pulmonary artery', cx - 34, lungsY + 42);
+    g.fillStyle = '#dc2626'; g.textAlign = 'right';
+    g.fillText('Pulmonary vein', rightX - 10, lungsY + 42);
+    g.textAlign = 'left'; g.fillText('Aorta', cx + 34, bodyY - 36);
+  }
+
+  /* ── Events ── */
+  $('tab-br').onclick = () => { $('tab-br').classList.add('on'); $('tab-ht').classList.remove('on'); $('view-br').classList.remove('hidden'); $('view-ht').classList.add('hidden'); drawBreathing(); };
+  $('tab-ht').onclick = () => { $('tab-ht').classList.add('on'); $('tab-br').classList.remove('on'); $('view-ht').classList.remove('hidden'); $('view-br').classList.add('hidden'); drawHeart(); };
+
+  $('br-play').onclick = () => { brRun = !brRun; $('br-play').textContent = brRun ? '❚❚ Pause' : '▶ Play'; };
+  $('br-in').onclick = () => { brRun = false; brPhase = Math.PI * 0.45; $('br-play').textContent = '▶ Play'; drawBreathing(); };
+  $('br-out').onclick = () => { brRun = false; brPhase = Math.PI * 1.45; $('br-play').textContent = '▶ Play'; drawBreathing(); };
+  $('br-rest').onclick = () => { brRate = 1.0; $('br-rest').classList.add('on'); $('br-ex').classList.remove('on'); };
+  $('br-ex').onclick = () => { brRate = 2.3; $('br-ex').classList.add('on'); $('br-rest').classList.remove('on'); };
+
+  $('ht-play').onclick = () => { htRun = !htRun; $('ht-play').textContent = htRun ? '❚❚ Pause' : '▶ Play'; };
+  $('ht-rest').onclick = () => { bpm = 70; $('h-bpm').textContent = '70 bpm'; $('ht-rest').classList.add('on'); $('ht-ex').classList.remove('on'); };
+  $('ht-ex').onclick = () => { bpm = 145; $('h-bpm').textContent = '145 bpm'; $('ht-ex').classList.add('on'); $('ht-rest').classList.remove('on'); };
+
+  let last = performance.now();
+  function loop(now) {
+    requestAnimationFrame(loop);
+    if (document.hidden) { last = now; return; }
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    if (!$('view-br').classList.contains('hidden')) {
+      if (brRun) brPhase += dt * 1.6 * brRate;
+      drawBreathing();
+    }
+    if (!$('view-ht').classList.contains('hidden')) {
+      if (htRun) htPhase += dt * (bpm / 60);
+      drawHeart();
+    }
+  }
+  drawBreathing();
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rates of Reaction &amp; Collision Theory — Cakebread Science</title>
+<meta name="description" content="Interactive IGCSE Chemistry rates of reaction lab: watch particle collisions with marble chips and acid synced live to overlaid gas-syringe volume-time graphs.">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="canonical" href="https://cakebreadscience.com/interactive/rates-lab/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #eeeae0; --paper: #ffffff; --soft: #f6f4ee; --ink: #111111; --muted: #525866; --line: #d4cec0;
+  --chem: #c8001e; --blue: #1d4ed8; --green: #15803d; --amber: #d97706;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Barlow', Arial, sans-serif; background: var(--bg); color: var(--ink); min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; }
+
+header { background: #111; color: #eeeae0; border-bottom: 3px solid var(--chem); padding: 9px 16px; display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; }
+.brand { display: inline-flex; align-items: center; gap: 8px; font: 900 clamp(20px, 3.6vw, 25px)/1 'Barlow Condensed', sans-serif; text-transform: uppercase; text-decoration: none; color: #eeeae0; }
+.brand img { width: 28px; height: 28px; object-fit: contain; display: block; }
+.brand span { color: #fb7185; }
+.hdr-sub { font: 800 12px/1 'Barlow', sans-serif; text-transform: uppercase; letter-spacing: 1.5px; color: #9ca3af; }
+body.is-embed header { padding: 5px 12px; }
+body.is-embed .brand { font-size: 18px; }
+body.is-embed .brand img { width: 22px; height: 22px; }
+body.is-embed .hdr-sub { display: none; }
+
+main { flex: 1; width: 100%; max-width: 1380px; margin: 0 auto; padding: 14px 16px 26px; }
+body.is-embed main { padding: 8px 12px 10px; }
+
+.top-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 14px; margin-bottom: 14px; }
+@media (max-width: 860px) { .top-grid { grid-template-columns: 1fr; } }
+
+.card { background: var(--paper); border: 2.5px solid var(--ink); border-radius: 16px; box-shadow: 5px 5px 0 var(--ink); padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+.card-h { font: 900 19px/1 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .4px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.cv-box { width: 100%; background: #fbfaf6; border: 2px solid var(--line); border-radius: 12px; overflow: hidden; }
+canvas { display: block; width: 100%; }
+
+.ctrls { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; align-items: end; }
+@media (max-width: 900px) { .ctrls { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 500px) { .ctrls { grid-template-columns: 1fr; } }
+
+.ctl { display: flex; flex-direction: column; gap: 5px; }
+.ctl label { display: flex; justify-content: space-between; font: 800 13.5px/1.1 'Barlow', sans-serif; }
+.ctl label b { color: var(--chem); font-variant-numeric: tabular-nums; }
+input[type=range] { width: 100%; accent-color: var(--chem); cursor: pointer; }
+
+.pill-row { display: flex; gap: 5px; flex-wrap: wrap; }
+.pill { border: 2px solid var(--ink); background: var(--soft); color: var(--ink); padding: 6px 10px; border-radius: 8px; font: 800 13px/1 'Barlow', sans-serif; cursor: pointer; }
+.pill.on { background: #111; color: #facc15; }
+.btn { border: 2.5px solid var(--ink); background: var(--chem); color: #fff; padding: 8px 16px; border-radius: 10px; font: 800 14.5px/1 'Barlow', sans-serif; cursor: pointer; box-shadow: 3px 3px 0 var(--ink); }
+.btn:hover { background: #9e0018; }
+.btn.alt { background: #fff; color: var(--ink); box-shadow: none; }
+.btn.alt:hover { background: var(--soft); }
+
+.legend { display: flex; gap: 10px; flex-wrap: wrap; font: 700 13px/1.2 'Barlow', sans-serif; }
+.leg-chip { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 999px; background: var(--soft); border: 1px solid var(--line); }
+.leg-dot { width: 10px; height: 10px; border-radius: 50%; }
+.note { background: #fef2f2; border: 2px solid var(--chem); border-radius: 10px; padding: 8px 12px; font: 700 14px/1.35 'Barlow', sans-serif; }
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="/"><img src="/img/mascot/head-pixel-hd.webp" alt="">Cakebread <span>Science</span></a>
+  <span class="hdr-sub">Chemistry · Rates of Reaction &amp; Collision Theory (C3.9–C3.15)</span>
+</header>
+
+<main>
+  <div class="top-grid">
+    <div class="card">
+      <div class="card-h">
+        <span>Particle Collisions (CaCO₃ + HCl)</span>
+        <span id="col-stat" style="font:800 13px/1 'Barlow',sans-serif;color:var(--chem)">0 successful collisions</span>
+      </div>
+      <div class="cv-box"><canvas id="cv-part" style="height:290px" aria-label="Particle collisions vessel"></canvas></div>
+    </div>
+
+    <div class="card">
+      <div class="card-h">
+        <span>Gas Syringe · CO₂ Volume vs Time</span>
+        <span id="vol-stat" style="font:800 14px/1 'Barlow',sans-serif;color:var(--blue)">0.0 cm³</span>
+      </div>
+      <div class="cv-box"><canvas id="cv-graph" style="height:290px" aria-label="Gas volume versus time graph"></canvas></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+      <div class="pill-row">
+        <button type="button" class="btn" id="btn-run">▶ Start Reaction</button>
+        <button type="button" class="btn alt" id="btn-keep">Overlay Next Run</button>
+        <button type="button" class="btn alt" id="btn-clear">Clear Graph</button>
+      </div>
+      <div class="legend" id="legend"></div>
+    </div>
+
+    <div class="ctrls">
+      <div class="ctl">
+        <label>Temperature <b id="t-val">25 °C</b></label>
+        <input type="range" id="s-temp" min="15" max="60" step="5" value="25">
+      </div>
+      <div class="ctl">
+        <label>Acid Concentration <b id="c-val">1.0 mol/dm³</b></label>
+        <input type="range" id="s-conc" min="0.5" max="2.0" step="0.5" value="1.0">
+      </div>
+      <div class="ctl">
+        <label>Marble Surface Area</label>
+        <div class="pill-row" id="sa-pills">
+          <button type="button" class="pill on" data-sa="1">Lumps</button>
+          <button type="button" class="pill" data-sa="2">Small chips</button>
+          <button type="button" class="pill" data-sa="3.4">Powder</button>
+        </div>
+      </div>
+      <div class="ctl">
+        <label>Catalyst (lowers E<sub>a</sub>)</label>
+        <div class="pill-row">
+          <button type="button" class="pill on" id="cat-off">OFF</button>
+          <button type="button" class="pill" id="cat-on">ON (Lower Eₐ)</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="note" id="rate-note">Same mass of marble chips (limiting) + excess acid → <b>every curve reaches the exact same final volume (60 cm³)</b>, only the <b>initial gradient (rate)</b> changes!</div>
+  </div>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  if (new URLSearchParams(location.search).get('embed') === '1') {
+    document.body.classList.add('is-embed');
+    document.getElementById('cv-part').style.height = '235px';
+    document.getElementById('cv-graph').style.height = '235px';
+  }
+  const $ = id => document.getElementById(id);
+
+  function prep(cv) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = cv.clientWidth || 500, h = cv.clientHeight || 260;
+    if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) {
+      cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    }
+    const g = cv.getContext('2d');
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.clearRect(0, 0, w, h);
+    return { g, w, h };
+  }
+
+  const COLORS = ['#c8001e', '#1d4ed8', '#15803d', '#d97706'];
+  let saMul = 1, saName = 'Lumps', catOn = false;
+  let running = false, tSim = 0, vol = 0, succCols = 0;
+  let curCurve = null, savedCurves = [];
+  let particles = [], flashes = [], bubbles = [];
+
+  function rateConst() {
+    const T = +$('s-temp').value;
+    const C = +$('s-conc').value;
+    const tFac = Math.pow(1.045, T - 25); // ~doubling per 15 C
+    const catFac = catOn ? 1.85 : 1.0;
+    return 0.042 * tFac * C * saMul * catFac;
+  }
+
+  function runLabel() {
+    return `${$('s-temp').value}°C · ${$('s-conc').value}M · ${saName}${catOn ? ' +Cat' : ''}`;
+  }
+
+  function seedParticles() {
+    const C = +$('s-conc').value;
+    const T = +$('s-temp').value;
+    const n = Math.round(16 + C * 18);
+    const spd = 48 + (T - 15) * 2.6;
+    particles = [];
+    for (let i = 0; i < n; i++) {
+      const a = Math.random() * 6.283;
+      const v = spd * (0.65 + Math.random() * 0.7);
+      particles.push({ x: 30 + Math.random() * 420, y: 26 + Math.random() * 170, vx: Math.cos(a) * v, vy: Math.sin(a) * v });
+    }
+  }
+
+  function startNewRun(keepPrev) {
+    if (keepPrev && curCurve && curCurve.pts.length > 2) {
+      savedCurves.push(curCurve);
+      if (savedCurves.length > 3) savedCurves.shift();
+    }
+    tSim = 0; vol = 0; succCols = 0; flashes = []; bubbles = [];
+    const col = COLORS[savedCurves.length % COLORS.length];
+    curCurve = { label: runLabel(), color: col, pts: [{ t: 0, v: 0 }] };
+    running = true;
+    $('btn-run').textContent = '❚❚ Pause';
+    seedParticles();
+    renderLegend();
+    updateExplanation();
+  }
+
+  function updateExplanation() {
+    const T = +$('s-temp').value, C = +$('s-conc').value;
+    const reasons = [];
+    if (T >= 40) reasons.push('<b>Higher temperature</b> → particles move faster AND more collisions have energy ≥ Eₐ');
+    if (C >= 1.5) reasons.push('<b>Higher concentration</b> → more acid particles per unit volume → more frequent collisions');
+    if (saMul > 1.5) reasons.push('<b>Smaller pieces / powder</b> → larger surface area exposed → more frequent collisions');
+    if (catOn) reasons.push('<b>Catalyst ON</b> → provides an alternative pathway with lower activation energy Eₐ');
+    $('rate-note').innerHTML = reasons.length
+      ? reasons.join(' · ') + '. (Final CO₂ volume stays <b>60 cm³</b> because marble mass is fixed.)'
+      : 'Same mass of marble chips (limiting) + excess acid → <b>every curve reaches the exact same final volume (60 cm³)</b>, only the <b>initial gradient (rate)</b> changes!';
+  }
+
+  function renderLegend() {
+    const all = savedCurves.concat(curCurve ? [curCurve] : []);
+    $('legend').innerHTML = all.map(c => `<span class="leg-chip"><span class="leg-dot" style="background:${c.color}"></span>${c.label}</span>`).join('');
+  }
+
+  function step(dt) {
+    const cv = $('cv-part');
+    const W = cv.clientWidth || 500, H = cv.clientHeight || 260;
+    const solidTop = H - 56;
+    const T = +$('s-temp').value;
+    const spdScale = (48 + (T - 15) * 2.6) / 74;
+
+    particles.forEach(p => {
+      p.x += p.vx * dt; p.y += p.vy * dt;
+      if (p.x < 12) { p.x = 12; p.vx = Math.abs(p.vx); }
+      if (p.x > W - 12) { p.x = W - 12; p.vx = -Math.abs(p.vx); }
+      if (p.y < 12) { p.y = 12; p.vy = Math.abs(p.vy); }
+      if (p.y > solidTop - 6) {
+        p.y = solidTop - 6; p.vy = -Math.abs(p.vy);
+        if (running && vol < 59.8) {
+          const pSucc = Math.min(0.85, (0.09 * spdScale * (catOn ? 1.8 : 1) * (saMul > 2 ? 1.4 : 1)) * (1 - vol / 60));
+          if (Math.random() < pSucc) {
+            succCols++;
+            flashes.push({ x: p.x, y: solidTop - 4, life: 0.35 });
+            bubbles.push({ x: p.x, y: solidTop - 6, r: 3 + Math.random() * 3 });
+          }
+        }
+      }
+    });
+    flashes = flashes.filter(f => (f.life -= dt) > 0);
+    bubbles.forEach(b => { b.y -= 75 * dt; b.x += Math.sin(b.y * 0.1) * 14 * dt; });
+    bubbles = bubbles.filter(b => b.y > 6);
+
+    if (running && tSim < 60) {
+      tSim = Math.min(60, tSim + dt * 3.2);
+      const k = rateConst();
+      vol = 60 * (1 - Math.exp(-k * tSim));
+      if (curCurve && (tSim - curCurve.pts[curCurve.pts.length - 1].t >= 0.4 || tSim >= 60)) {
+        curCurve.pts.push({ t: tSim, v: vol });
+      }
+      if (tSim >= 60) { running = false; $('btn-run').textContent = '▶ Run Again'; }
+    }
+    $('col-stat').textContent = `${succCols} successful collisions`;
+    $('vol-stat').textContent = `${vol.toFixed(1)} cm³ (t = ${tSim.toFixed(0)} s)`;
+  }
+
+  function drawParticles() {
+    const { g, w, h } = prep($('cv-part'));
+    const solidTop = h - 56;
+    // Acid tint
+    const conc = +$('s-conc').value;
+    g.fillStyle = `rgba(219, 234, 254, ${0.28 + conc * 0.16})`;
+    g.fillRect(0, 14, w, h - 14);
+
+    // Marble chips (shrink slightly as reaction finishes)
+    const remFrac = Math.max(0.18, 1 - vol / 65);
+    g.fillStyle = '#cbd5e1'; g.strokeStyle = '#334155'; g.lineWidth = 2;
+    if (saMul === 1) {
+      // 2 large lumps
+      [w * 0.3, w * 0.7].forEach(cx => {
+        const rw = 82 * remFrac, rh = 38 * remFrac;
+        g.beginPath(); g.roundRect(cx - rw / 2, h - rh - 8, rw, rh, 10); g.fill(); g.stroke();
+      });
+    } else if (saMul === 2) {
+      // 7 small chips
+      for (let i = 0; i < 7; i++) {
+        const cx = 42 + (i * (w - 84)) / 6;
+        const rw = 26 * remFrac, rh = 20 * remFrac;
+        g.beginPath(); g.roundRect(cx - rw / 2, h - rh - 8 - (i % 2) * 8, rw, rh, 6); g.fill(); g.stroke();
+      }
+    } else {
+      // Fine powder layer
+      for (let i = 0; i < 28; i++) {
+        const cx = 20 + (i * (w - 40)) / 27;
+        const rr = 5.5 * remFrac;
+        g.beginPath(); g.arc(cx, h - 14 - (i % 3) * 6, rr, 0, 6.283); g.fill(); g.stroke();
+      }
+    }
+
+    // Bubbles of CO2
+    bubbles.forEach(b => {
+      g.fillStyle = 'rgba(255,255,255,0.85)'; g.strokeStyle = '#64748b'; g.lineWidth = 1.2;
+      g.beginPath(); g.arc(b.x, b.y, b.r, 0, 6.283); g.fill(); g.stroke();
+    });
+
+    // Acid particles
+    particles.forEach(p => {
+      g.fillStyle = '#c8001e'; g.strokeStyle = '#7f1d1d'; g.lineWidth = 1;
+      g.beginPath(); g.arc(p.x, p.y, 4.5, 0, 6.283); g.fill(); g.stroke();
+    });
+
+    // Successful collision golden flashes
+    flashes.forEach(f => {
+      g.fillStyle = `rgba(250, 204, 21, ${f.life * 2.6})`;
+      g.beginPath(); g.arc(f.x, f.y, 13 * (1 - f.life), 0, 6.283); g.fill();
+    });
+
+    // Catalyst badge
+    if (catOn) {
+      g.fillStyle = '#fef3c7'; g.strokeStyle = '#d97706'; g.lineWidth = 1.8;
+      g.beginPath(); g.roundRect(10, 10, 118, 22, 6); g.fill(); g.stroke();
+      g.fillStyle = '#92400e'; g.font = '800 11.5px Barlow, sans-serif'; g.textAlign = 'left';
+      g.fillText('Catalyst: Lower Eₐ', 18, 25);
+    }
+  }
+
+  function drawGraph() {
+    const { g, w, h } = prep($('cv-graph'));
+    const pL = 50, pR = 16, pT = 18, pB = 34;
+    const pw = w - pL - pR, ph = h - pT - pB;
+    const X = t => pL + (t / 60) * pw;
+    const Y = v => pT + ph - (v / 68) * ph;
+
+    g.strokeStyle = '#e5e2d8'; g.lineWidth = 1;
+    for (let v = 0; v <= 60; v += 15) {
+      g.beginPath(); g.moveTo(pL, Y(v)); g.lineTo(w - pR, Y(v)); g.stroke();
+      g.fillStyle = '#64748b'; g.font = '700 11px Barlow, sans-serif'; g.textAlign = 'right';
+      g.fillText(v, pL - 6, Y(v) + 4);
+    }
+    // 60 cm3 plateau guide
+    g.strokeStyle = '#94a3b8'; g.setLineDash([5, 5]);
+    g.beginPath(); g.moveTo(pL, Y(60)); g.lineTo(w - pR, Y(60)); g.stroke();
+    g.setLineDash([]);
+
+    g.strokeStyle = '#111'; g.lineWidth = 2.2;
+    g.beginPath(); g.moveTo(pL, pT); g.lineTo(pL, pT + ph); g.lineTo(w - pR, pT + ph); g.stroke();
+    g.fillStyle = '#111'; g.font = '800 12px Barlow, sans-serif'; g.textAlign = 'center';
+    g.fillText('Time (s) →', pL + pw / 2, h - 8);
+    g.save(); g.translate(15, pT + ph / 2); g.rotate(-Math.PI / 2); g.fillText('Volume of CO₂ (cm³)', 0, 0); g.restore();
+
+    const drawC = c => {
+      if (!c || c.pts.length < 2) return;
+      g.strokeStyle = c.color; g.lineWidth = 3.2;
+      g.beginPath();
+      c.pts.forEach((p, i) => i ? g.lineTo(X(p.t), Y(p.v)) : g.moveTo(X(p.t), Y(p.v)));
+      g.stroke();
+    };
+    savedCurves.forEach(drawC);
+    drawC(curCurve);
+  }
+
+  /* ── Events ── */
+  $('s-temp').oninput = () => { $('t-val').textContent = $('s-temp').value + ' °C'; seedParticles(); updateExplanation(); };
+  $('s-conc').oninput = () => { $('c-val').textContent = (+$('s-conc').value).toFixed(1) + ' mol/dm³'; seedParticles(); updateExplanation(); };
+  document.querySelectorAll('#sa-pills .pill').forEach(b => b.onclick = () => {
+    saMul = +b.dataset.sa; saName = b.textContent;
+    document.querySelectorAll('#sa-pills .pill').forEach(x => x.classList.toggle('on', x === b));
+    updateExplanation();
+  });
+  $('cat-off').onclick = () => { catOn = false; $('cat-off').classList.add('on'); $('cat-on').classList.remove('on'); updateExplanation(); };
+  $('cat-on').onclick = () => { catOn = true; $('cat-on').classList.add('on'); $('cat-off').classList.remove('on'); updateExplanation(); };
+
+  $('btn-run').onclick = () => {
+    if (!curCurve || tSim >= 60) { startNewRun(false); return; }
+    running = !running;
+    $('btn-run').textContent = running ? '❚❚ Pause' : '▶ Resume';
+  };
+  $('btn-keep').onclick = () => startNewRun(true);
+  $('btn-clear').onclick = () => { savedCurves = []; curCurve = null; running = false; tSim = 0; vol = 0; succCols = 0; $('btn-run').textContent = '▶ Start Reaction'; renderLegend(); };
+
+  let last = performance.now();
+  function loop(now) {
+    requestAnimationFrame(loop);
+    if (document.hidden) { last = now; return; }
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    step(dt);
+    drawParticles();
+    drawGraph();
+  }
+  seedParticles();
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

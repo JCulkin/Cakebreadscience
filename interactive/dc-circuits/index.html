@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DC Circuits &amp; I–V Lab — Cakebread Science</title>
+<meta name="description" content="Interactive IGCSE Physics DC circuits and I-V characteristics lab: compare series and parallel circuits with live ammeters and voltmeters, and plot ohmic resistor, filament lamp and diode I-V curves.">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="canonical" href="https://cakebreadscience.com/interactive/dc-circuits/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #eeeae0; --paper: #ffffff; --soft: #f6f4ee; --ink: #111111; --muted: #525866; --line: #d4cec0;
+  --phys: #d08000; --phys-dark: #9a5d00; --red: #c8001e; --blue: #1d4ed8; --green: #15803d;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Barlow', Arial, sans-serif; background: var(--bg); color: var(--ink); min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; }
+.hidden { display: none !important; }
+
+header { background: #111; color: #eeeae0; border-bottom: 3px solid var(--phys); padding: 9px 16px; display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; }
+.brand { display: inline-flex; align-items: center; gap: 8px; font: 900 clamp(20px, 3.6vw, 25px)/1 'Barlow Condensed', sans-serif; text-transform: uppercase; text-decoration: none; color: #eeeae0; }
+.brand img { width: 28px; height: 28px; object-fit: contain; display: block; }
+.brand span { color: #facc15; }
+.hdr-sub { font: 800 12px/1 'Barlow', sans-serif; text-transform: uppercase; letter-spacing: 1.5px; color: #9ca3af; }
+.mode-tabs { margin-left: auto; display: inline-flex; background: #222; border: 1.5px solid #444; border-radius: 9px; padding: 3px; gap: 3px; }
+.mtab { border: none; background: transparent; color: #d1d5db; font: 800 13.5px/1 'Barlow', sans-serif; padding: 7px 14px; border-radius: 6px; cursor: pointer; }
+.mtab.on { background: var(--phys); color: #fff; }
+body.is-embed header { padding: 5px 12px; }
+body.is-embed .brand { font-size: 18px; }
+body.is-embed .brand img { width: 22px; height: 22px; }
+body.is-embed .hdr-sub { display: none; }
+
+main { flex: 1; width: 100%; max-width: 1360px; margin: 0 auto; padding: 14px 16px 28px; }
+body.is-embed main { padding: 8px 12px 10px; }
+
+.grid-2 { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(290px, 0.85fr); gap: 14px; align-items: start; }
+@media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+
+.card { background: var(--paper); border: 2.5px solid var(--ink); border-radius: 16px; box-shadow: 5px 5px 0 var(--ink); padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; }
+.cv-box { position: relative; width: 100%; background: #fbfaf6; border: 2px solid var(--line); border-radius: 12px; overflow: hidden; }
+canvas { display: block; width: 100%; }
+
+.pill-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.pill { border: 2px solid var(--ink); background: var(--soft); color: var(--ink); padding: 7px 13px; border-radius: 9px; font: 800 13.5px/1 'Barlow', sans-serif; cursor: pointer; }
+.pill.on { background: var(--ink); color: #facc15; }
+.pill.act { background: var(--phys); color: #fff; border-color: var(--ink); }
+.pill:hover:not(.on) { background: #fff; }
+
+.ctl { display: flex; flex-direction: column; gap: 4px; }
+.ctl label { display: flex; justify-content: space-between; font: 800 14px/1.2 'Barlow', sans-serif; }
+.ctl label b { color: var(--phys-dark); font-variant-numeric: tabular-nums; }
+input[type=range] { width: 100%; accent-color: var(--phys); cursor: pointer; }
+
+.meters { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.meter { background: var(--soft); border: 2px solid var(--ink); border-radius: 10px; padding: 8px 10px; text-align: center; }
+.meter .ml { font: 800 11.5px/1 'Barlow', sans-serif; text-transform: uppercase; letter-spacing: .6px; color: var(--muted); }
+.meter .mv { font: 900 24px/1.1 'Barlow Condensed', sans-serif; font-variant-numeric: tabular-nums; margin-top: 2px; }
+.eq-box { background: #fffbeb; border: 2px solid var(--phys); border-radius: 10px; padding: 9px 12px; font: 700 14.5px/1.35 'Barlow', sans-serif; }
+.rule-list { font-size: 14px; line-height: 1.45; color: #333; padding-left: 18px; }
+.rule-list li { margin-bottom: 4px; }
+
+@media (max-width: 640px) {
+  .hdr-sub { display: none; }
+  .mode-tabs { width: 100%; justify-content: center; margin-left: 0; }
+  .meters { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="/"><img src="/img/mascot/head-pixel-hd.webp" alt="">Cakebread <span>Science</span></a>
+  <span class="hdr-sub">Physics · DC Circuits &amp; I–V (P2.7–P2.13)</span>
+  <div class="mode-tabs" role="tablist">
+    <button type="button" class="mtab on" id="tab-circ">Series vs Parallel</button>
+    <button type="button" class="mtab" id="tab-iv">I–V Characteristics</button>
+  </div>
+</header>
+
+<main>
+  <!-- TAB 1: SERIES VS PARALLEL -->
+  <section id="view-circ" class="grid-2">
+    <div class="card">
+      <div class="pill-row">
+        <button type="button" class="pill on" id="c-ser">Series</button>
+        <button type="button" class="pill" id="c-par">Parallel</button>
+        <button type="button" class="pill act" id="c-sw">Switch: CLOSED</button>
+        <button type="button" class="pill" id="c-flow">Conventional (+ → −)</button>
+      </div>
+      <div class="cv-box"><canvas id="cv-circ" style="height:410px" aria-label="Interactive DC circuit"></canvas></div>
+      <div class="meters">
+        <div class="meter"><div class="ml">Supply Current I</div><div class="mv" id="m-itot" style="color:var(--red)">0.00 A</div></div>
+        <div class="meter"><div class="ml">Branch / Lamp I</div><div class="mv" id="m-ilamp" style="color:var(--blue)">0.00 A</div></div>
+        <div class="meter"><div class="ml">Each Lamp V</div><div class="mv" id="m-vlamp" style="color:var(--green)">0.00 V</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ctl">
+        <label>Cell Voltage, V <b id="v-val">12 V</b></label>
+        <input type="range" id="s-v" min="3" max="12" step="1" value="12">
+      </div>
+      <div class="ctl">
+        <label>Identical Lamps <b id="n-val">2 lamps</b></label>
+        <div class="pill-row" id="n-pills">
+          <button type="button" class="pill" data-n="1">1 lamp</button>
+          <button type="button" class="pill on" data-n="2">2 lamps</button>
+          <button type="button" class="pill" data-n="3">3 lamps</button>
+        </div>
+      </div>
+      <div class="ctl">
+        <label>Each Lamp Resistance, R <b id="r-val">6 Ω</b></label>
+        <input type="range" id="s-r" min="2" max="12" step="1" value="6">
+      </div>
+      <div class="eq-box" id="c-eq"></div>
+      <ul class="rule-list" id="c-rules"></ul>
+    </div>
+  </section>
+
+  <!-- TAB 2: I-V CHARACTERISTICS -->
+  <section id="view-iv" class="grid-2 hidden">
+    <div class="card">
+      <div class="pill-row" id="iv-comps">
+        <button type="button" class="pill on" data-k="resistor">Fixed Resistor (Ohmic)</button>
+        <button type="button" class="pill" data-k="lamp">Filament Lamp</button>
+        <button type="button" class="pill" data-k="diode">Diode</button>
+      </div>
+      <div class="cv-box"><canvas id="cv-iv" style="height:410px" aria-label="Live I-V characteristic graph"></canvas></div>
+    </div>
+
+    <div class="card">
+      <div class="ctl">
+        <label>Potential Difference, V <b id="iv-v-val">+3.0 V</b></label>
+        <input type="range" id="iv-v" min="-6" max="6" step="0.2" value="3">
+      </div>
+      <div class="pill-row">
+        <button type="button" class="pill act" id="iv-sweep">▶ Auto-sweep (−6 V to +6 V)</button>
+        <button type="button" class="pill" id="iv-clear">Clear points</button>
+      </div>
+      <div class="meters">
+        <div class="meter"><div class="ml">Voltage V</div><div class="mv" id="iv-mv" style="color:var(--green)">+3.0 V</div></div>
+        <div class="meter"><div class="ml">Current I</div><div class="mv" id="iv-mi" style="color:var(--red)">+0.60 A</div></div>
+        <div class="meter"><div class="ml">R = V ÷ I</div><div class="mv" id="iv-mr" style="color:var(--blue)">5.0 Ω</div></div>
+      </div>
+      <div class="eq-box" id="iv-note"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  if (new URLSearchParams(location.search).get('embed') === '1') {
+    document.body.classList.add('is-embed');
+    document.getElementById('cv-circ').style.height = '335px';
+    document.getElementById('cv-iv').style.height = '355px';
+  }
+  const $ = id => document.getElementById(id);
+
+  /* ── Shared Canvas Helper ── */
+  function prep(cv) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = cv.clientWidth || 640, h = cv.clientHeight || 360;
+    if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) {
+      cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    }
+    const g = cv.getContext('2d');
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.clearRect(0, 0, w, h);
+    return { g, w, h };
+  }
+
+  /* ── TAB 1: Series vs Parallel ── */
+  let mode = 'series', nLamps = 2, swClosed = true, conventional = true;
+  let phase = 0;
+
+  function circCalc() {
+    const V = +$('s-v').value, R = +$('s-r').value;
+    if (!swClosed) return { V, R, Rtot: Infinity, Itot: 0, Ilamp: 0, Vlamp: 0, Plamp: 0 };
+    if (mode === 'series') {
+      const Rtot = nLamps * R;
+      const Itot = V / Rtot;
+      const Vlamp = V / nLamps;
+      return { V, R, Rtot, Itot, Ilamp: Itot, Vlamp, Plamp: Vlamp * Itot };
+    } else {
+      const Rtot = R / nLamps;
+      const Ilamp = V / R;
+      const Itot = Ilamp * nLamps;
+      return { V, R, Rtot, Itot, Ilamp, Vlamp: V, Plamp: V * Ilamp };
+    }
+  }
+
+  function updateCircUI() {
+    const d = circCalc();
+    $('v-val').textContent = `${d.V} V`;
+    $('r-val').textContent = `${d.R} Ω`;
+    $('n-val').textContent = `${nLamps} lamp${nLamps > 1 ? 's' : ''}`;
+    $('m-itot').textContent = `${d.Itot.toFixed(2)} A`;
+    $('m-ilamp').textContent = `${d.Ilamp.toFixed(2)} A`;
+    $('m-vlamp').textContent = `${d.Vlamp.toFixed(2)} V`;
+
+    if (!swClosed) {
+      $('c-eq').innerHTML = `Switch is <b>OPEN</b> — incomplete circuit, so current <b>I = 0 A</b> everywhere.`;
+    } else if (mode === 'series') {
+      $('c-eq').innerHTML = `<b>R<sub>total</sub></b> = ${nLamps} × ${d.R} Ω = <b>${d.Rtot.toFixed(1)} Ω</b><br><b>I = V ÷ R<sub>total</sub></b> = ${d.V} ÷ ${d.Rtot.toFixed(1)} = <b>${d.Itot.toFixed(2)} A</b>`;
+    } else {
+      $('c-eq').innerHTML = `<b>Each branch I = V ÷ R</b> = ${d.V} ÷ ${d.R} = <b>${d.Ilamp.toFixed(2)} A</b><br><b>Total I</b> = ${nLamps} × ${d.Ilamp.toFixed(2)} = <b>${d.Itot.toFixed(2)} A</b> (R<sub>total</sub> = ${d.Rtot.toFixed(2)} Ω)`;
+    }
+
+    $('c-rules').innerHTML = mode === 'series'
+      ? `<li><b>Current</b> is the <b>same</b> at every point in a series loop (${d.Itot.toFixed(2)} A).</li>
+         <li><b>Voltage</b> is <b>shared</b> across the lamps (${d.Vlamp.toFixed(2)} V each).</li>
+         <li>Adding more lamps <b>increases total resistance</b>, making every lamp dimmer.</li>`
+      : `<li><b>Voltage</b> across every parallel branch equals the full supply (${d.Vlamp.toFixed(2)} V).</li>
+         <li><b>Current splits</b> at junctions and adds back to the total (${d.Itot.toFixed(2)} A).</li>
+         <li>Adding parallel branches <b>lowers total resistance</b> — every lamp stays full brightness!</li>`;
+  }
+
+  function drawLamp(g, x, y, r, power, Vlamp) {
+    const glow = Math.min(1, power / 24);
+    if (glow > 0.01) {
+      const gr = g.createRadialGradient(x, y, 4, x, y, r * (1.5 + glow * 1.4));
+      gr.addColorStop(0, `rgba(250,204,21,${0.35 + glow * 0.55})`);
+      gr.addColorStop(1, 'rgba(250,204,21,0)');
+      g.fillStyle = gr;
+      g.beginPath(); g.arc(x, y, r * 2.8, 0, 6.283); g.fill();
+    }
+    g.fillStyle = glow > 0.01 ? `rgba(254,240,138,${0.35 + glow * 0.65})` : '#fff';
+    g.strokeStyle = '#111'; g.lineWidth = 2.6;
+    g.beginPath(); g.arc(x, y, r, 0, 6.283); g.fill(); g.stroke();
+    const d = r * 0.68;
+    g.beginPath(); g.moveTo(x - d, y - d); g.lineTo(x + d, y + d); g.moveTo(x + d, y - d); g.lineTo(x - d, y + d); g.stroke();
+    // Voltmeter pill underneath
+    g.fillStyle = '#dcfce7'; g.strokeStyle = '#15803d'; g.lineWidth = 1.6;
+    g.beginPath(); g.roundRect(x - 32, y + r + 7, 64, 20, 6); g.fill(); g.stroke();
+    g.fillStyle = '#14532d'; g.font = '800 12px Barlow, sans-serif'; g.textAlign = 'center';
+    g.fillText(`${Vlamp.toFixed(1)} V`, x, y + r + 21);
+  }
+
+  function drawMeter(g, x, y, sym, val, col) {
+    g.fillStyle = '#fff'; g.strokeStyle = col; g.lineWidth = 2.5;
+    g.beginPath(); g.arc(x, y, 16, 0, 6.283); g.fill(); g.stroke();
+    g.fillStyle = col; g.font = '900 15px Barlow, sans-serif'; g.textAlign = 'center';
+    g.fillText(sym, x, y + 5);
+    g.fillStyle = '#111'; g.font = '800 12.5px Barlow, sans-serif';
+    g.fillText(val, x, y - 22);
+  }
+
+  function drawDotsAlong(g, pts, speed, spacing, col) {
+    if (speed <= 0.001) return;
+    let total = 0;
+    const segs = [];
+    for (let i = 0; i < pts.length - 1; i++) {
+      const len = Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]);
+      segs.push({ x1: pts[i][0], y1: pts[i][1], x2: pts[i + 1][0], y2: pts[i + 1][1], len, start: total });
+      total += len;
+    }
+    const dir = conventional ? 1 : -1;
+    const off = ((phase * speed * 38 * dir) % spacing + spacing) % spacing;
+    g.fillStyle = col;
+    for (let s = off; s < total; s += spacing) {
+      const seg = segs.find(z => s >= z.start && s <= z.start + z.len);
+      if (!seg) continue;
+      const f = (s - seg.start) / seg.len;
+      const px = seg.x1 + (seg.x2 - seg.x1) * f;
+      const py = seg.y1 + (seg.y2 - seg.y1) * f;
+      g.beginPath(); g.arc(px, py, 4.5, 0, 6.283); g.fill();
+    }
+  }
+
+  function drawCircuit() {
+    const { g, w, h } = prep($('cv-circ'));
+    const d = circCalc();
+    const xL = 74, xR = w - 74, yT = 56, yB = h - 54;
+    const dotCol = conventional ? '#c8001e' : '#15803d';
+
+    g.strokeStyle = '#1e293b'; g.lineWidth = 3.5; g.lineJoin = 'round';
+    if (mode === 'series') {
+      // Single loop
+      g.beginPath(); g.rect(xL, yT, xR - xL, yB - yT); g.stroke();
+      drawDotsAlong(g, [[xL, yT], [xR, yT], [xR, yB], [xL, yB], [xL, yT]], d.Itot, 46, dotCol);
+      for (let i = 0; i < nLamps; i++) {
+        const lx = xL + ((i + 1) / (nLamps + 1)) * (xR - xL);
+        drawLamp(g, lx, yB, 21, d.Plamp, d.Vlamp);
+      }
+      drawMeter(g, xL + 85, yT, 'A', `${d.Itot.toFixed(2)} A`, '#c8001e');
+      drawMeter(g, xR - 85, yT, 'A', `${d.Itot.toFixed(2)} A`, '#c8001e');
+    } else {
+      // Parallel branches
+      const topY = yT, botY = yB - 14;
+      const branchYs = [];
+      for (let i = 0; i < nLamps; i++) {
+        branchYs.push(topY + 95 + (i * (botY - topY - 95)) / Math.max(1, nLamps - 1 || 1));
+      }
+      if (nLamps === 1) branchYs[0] = (topY + botY) / 2 + 24;
+      const maxY = branchYs[branchYs.length - 1];
+      // Main rails
+      g.beginPath();
+      g.moveTo(xL, maxY); g.lineTo(xL, topY); g.lineTo(xR, topY); g.lineTo(xR, maxY);
+      g.stroke();
+      drawDotsAlong(g, [[xL, topY], [xR, topY]], d.Itot, 36, dotCol);
+      drawDotsAlong(g, [[xR, topY], [xR, branchYs[0]]], d.Itot, 36, dotCol);
+      drawDotsAlong(g, [[xL, branchYs[0]], [xL, topY]], d.Itot, 36, dotCol);
+
+      branchYs.forEach((by, i) => {
+        g.strokeStyle = '#1e293b'; g.lineWidth = 3.5;
+        g.beginPath(); g.moveTo(xL, by); g.lineTo(xR, by); g.stroke();
+        drawDotsAlong(g, [[xR, by], [xL, by]], d.Ilamp, 48, dotCol);
+        drawLamp(g, (xL + xR) / 2, by, 18, d.Plamp, d.Vlamp);
+        drawMeter(g, xL + 95, by, 'A', `${d.Ilamp.toFixed(2)} A`, '#1d4ed8');
+      });
+      drawMeter(g, xR - 90, topY, 'A', `${d.Itot.toFixed(2)} A`, '#c8001e');
+    }
+
+    // Battery on top center
+    const bx = (xL + xR) / 2;
+    g.fillStyle = '#fbfaf6'; g.fillRect(bx - 24, yT - 20, 48, 40);
+    g.strokeStyle = '#111'; g.lineWidth = 3.5;
+    g.beginPath(); g.moveTo(bx + 8, yT - 18); g.lineTo(bx + 8, yT + 18); g.stroke(); // long +
+    g.lineWidth = 6;
+    g.beginPath(); g.moveTo(bx - 8, yT - 10); g.lineTo(bx - 8, yT + 10); g.stroke(); // short -
+    g.fillStyle = '#111'; g.font = '900 14px Barlow, sans-serif'; g.textAlign = 'center';
+    g.fillText(`${d.V} V`, bx, yT - 25);
+    g.fillStyle = '#c8001e'; g.fillText('+', bx + 20, yT - 8);
+    g.fillStyle = '#1d4ed8'; g.fillText('−', bx - 20, yT - 8);
+
+    // Switch on left rail
+    const sx = xL, sy = yT + 50;
+    g.fillStyle = '#fbfaf6'; g.fillRect(sx - 12, sy - 16, 24, 32);
+    g.fillStyle = '#111';
+    g.beginPath(); g.arc(sx, sy - 14, 4, 0, 6.283); g.arc(sx, sy + 14, 4, 0, 6.283); g.fill();
+    g.strokeStyle = swClosed ? '#15803d' : '#c8001e'; g.lineWidth = 3.5;
+    g.beginPath(); g.moveTo(sx, sy - 14);
+    if (swClosed) g.lineTo(sx, sy + 14);
+    else g.lineTo(sx - 18, sy + 10);
+    g.stroke();
+
+    // Legend
+    g.fillStyle = dotCol; g.font = '800 12.5px Barlow, sans-serif'; g.textAlign = 'left';
+    g.fillText(conventional ? '● Conventional current (+ → −)' : '● Electron flow (− → +)', 16, h - 12);
+  }
+
+  /* ── TAB 2: I-V Characteristics ── */
+  let ivKind = 'resistor', ivPts = [], ivSweeping = false;
+  const IV_INFO = {
+    resistor: {
+      fn: V => V / 5,
+      note: '<b>Fixed Resistor (constant temperature):</b> Straight line through the origin — current <b>I</b> is <b>directly proportional</b> to voltage <b>V</b> (constant resistance R = 5.0 Ω).'
+    },
+    lamp: {
+      fn: V => Math.sign(V) * (Math.abs(V) / (2.5 + 0.55 * Math.pow(Math.abs(V), 1.35))),
+      note: '<b>Filament Lamp:</b> S-shaped curve flattening at high V. As current rises, the filament gets <b>hotter</b> → metal ions vibrate more → <b>resistance increases</b>.'
+    },
+    diode: {
+      fn: V => V <= 0.6 ? 0 : Math.min(1.6, 0.04 * (Math.exp((V - 0.6) * 1.15) - 1)),
+      note: '<b>Diode:</b> Current flows in <b>one direction only</b>! Reverse bias (V < 0) has virtually infinite resistance (I ≈ 0 A); above ~0.7 V forward bias resistance drops sharply.'
+    }
+  };
+
+  function updateIV(record = true) {
+    const V = +$('iv-v').value;
+    const I = IV_INFO[ivKind].fn(V);
+    $('iv-v-val').textContent = `${V >= 0 ? '+' : '−'}${Math.abs(V).toFixed(1)} V`;
+    $('iv-mv').textContent = `${V >= 0 ? '+' : '−'}${Math.abs(V).toFixed(1)} V`;
+    $('iv-mi').textContent = `${I >= 0 ? '+' : '−'}${Math.abs(I).toFixed(2)} A`;
+    $('iv-mr').textContent = Math.abs(I) < 0.005 ? '∞ Ω' : `${Math.abs(V / I).toFixed(1)} Ω`;
+    $('iv-note').innerHTML = IV_INFO[ivKind].note;
+    if (record && !ivPts.some(p => Math.abs(p.v - V) < 0.12)) {
+      ivPts.push({ v: V, i: I });
+    }
+    drawIV();
+  }
+
+  function drawIV() {
+    const { g, w, h } = prep($('cv-iv'));
+    const cx = w / 2, cy = h / 2;
+    const sx = (w - 86) / 12, sy = (h - 76) / 3.2;
+    const X = v => cx + v * sx, Y = i => cy - i * sy;
+
+    // Grid
+    g.strokeStyle = '#e5e2d8'; g.lineWidth = 1;
+    for (let v = -6; v <= 6; v++) { g.beginPath(); g.moveTo(X(v), 22); g.lineTo(X(v), h - 22); g.stroke(); }
+    for (let i = -1.5; i <= 1.5; i += 0.5) { g.beginPath(); g.moveTo(28, Y(i)); g.lineTo(w - 28, Y(i)); g.stroke(); }
+
+    // Axes
+    g.strokeStyle = '#111'; g.lineWidth = 2.5;
+    g.beginPath(); g.moveTo(28, cy); g.lineTo(w - 28, cy); g.moveTo(cx, 22); g.lineTo(cx, h - 22); g.stroke();
+    g.fillStyle = '#111'; g.font = '800 13px Barlow, sans-serif';
+    g.textAlign = 'right'; g.fillText('Voltage, V (V) →', w - 26, cy - 8);
+    g.textAlign = 'left'; g.fillText('↑ Current, I (A)', cx + 8, 30);
+
+    // Faint theoretical curve
+    g.strokeStyle = 'rgba(208, 128, 0, 0.25)'; g.lineWidth = 3; g.setLineDash([6, 5]);
+    g.beginPath();
+    for (let v = -6; v <= 6.01; v += 0.1) {
+      const i = IV_INFO[ivKind].fn(v);
+      v === -6 ? g.moveTo(X(v), Y(i)) : g.lineTo(X(v), Y(i));
+    }
+    g.stroke(); g.setLineDash([]);
+
+    // Recorded data curve + dots
+    const sorted = ivPts.slice().sort((a, b) => a.v - b.v);
+    if (sorted.length > 1) {
+      g.strokeStyle = '#c8001e'; g.lineWidth = 3.5;
+      g.beginPath();
+      sorted.forEach((p, k) => k ? g.lineTo(X(p.v), Y(p.i)) : g.moveTo(X(p.v), Y(p.i)));
+      g.stroke();
+    }
+    sorted.forEach(p => {
+      g.fillStyle = '#c8001e';
+      g.beginPath(); g.arc(X(p.v), Y(p.i), 4.5, 0, 6.283); g.fill();
+    });
+
+    // Live operating point
+    const V = +$('iv-v').value, I = IV_INFO[ivKind].fn(V);
+    g.fillStyle = '#facc15'; g.strokeStyle = '#111'; g.lineWidth = 2.5;
+    g.beginPath(); g.arc(X(V), Y(I), 8, 0, 6.283); g.fill(); g.stroke();
+  }
+
+  /* ── Events ── */
+  $('tab-circ').onclick = () => { $('tab-circ').classList.add('on'); $('tab-iv').classList.remove('on'); $('view-circ').classList.remove('hidden'); $('view-iv').classList.add('hidden'); drawCircuit(); };
+  $('tab-iv').onclick = () => { $('tab-iv').classList.add('on'); $('tab-circ').classList.remove('on'); $('view-iv').classList.remove('hidden'); $('view-circ').classList.add('hidden'); updateIV(true); };
+
+  $('c-ser').onclick = () => { mode = 'series'; $('c-ser').classList.add('on'); $('c-par').classList.remove('on'); updateCircUI(); };
+  $('c-par').onclick = () => { mode = 'parallel'; $('c-par').classList.add('on'); $('c-ser').classList.remove('on'); updateCircUI(); };
+  $('c-sw').onclick = () => { swClosed = !swClosed; $('c-sw').textContent = swClosed ? 'Switch: CLOSED' : 'Switch: OPEN'; $('c-sw').classList.toggle('act', swClosed); updateCircUI(); };
+  $('c-flow').onclick = () => { conventional = !conventional; $('c-flow').textContent = conventional ? 'Conventional (+ → −)' : 'Electron Flow (− → +)'; };
+  document.querySelectorAll('#n-pills .pill').forEach(b => b.onclick = () => {
+    nLamps = +b.dataset.n;
+    document.querySelectorAll('#n-pills .pill').forEach(x => x.classList.toggle('on', x === b));
+    updateCircUI();
+  });
+  $('s-v').oninput = updateCircUI;
+  $('s-r').oninput = updateCircUI;
+
+  document.querySelectorAll('#iv-comps .pill').forEach(b => b.onclick = () => {
+    ivKind = b.dataset.k; ivPts = []; ivSweeping = false;
+    document.querySelectorAll('#iv-comps .pill').forEach(x => x.classList.toggle('on', x === b));
+    updateIV(true);
+  });
+  $('iv-v').oninput = () => { ivSweeping = false; updateIV(true); };
+  $('iv-clear').onclick = () => { ivPts = []; ivSweeping = false; updateIV(false); };
+  $('iv-sweep').onclick = () => { ivPts = []; $('iv-v').value = '-6'; ivSweeping = true; updateIV(true); };
+
+  let last = performance.now(), sweepAcc = 0;
+  function tick(now) {
+    requestAnimationFrame(tick);
+    if (document.hidden) { last = now; return; }
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    phase += dt;
+    if (!$('view-circ').classList.contains('hidden')) drawCircuit();
+    if (ivSweeping && !$('view-iv').classList.contains('hidden')) {
+      sweepAcc += dt;
+      if (sweepAcc >= 0.045) {
+        sweepAcc = 0;
+        let v = +$('iv-v').value + 0.2;
+        if (v > 6.01) { ivSweeping = false; }
+        else { $('iv-v').value = v.toFixed(1); updateIV(true); }
+      }
+    }
+  }
+
+  updateCircUI();
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

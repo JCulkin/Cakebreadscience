@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Radioactivity &amp; Half-Life Lab — Cakebread Science</title>
+<meta name="description" content="Interactive IGCSE Physics radioactivity simulator: watch 200 unstable nuclei decay randomly onto a live half-life curve and test alpha, beta and gamma penetration through paper, aluminium and lead.">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="canonical" href="https://cakebreadscience.com/interactive/radioactivity-lab/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #eeeae0; --paper: #ffffff; --soft: #f6f4ee; --ink: #111111; --muted: #525866; --line: #d4cec0;
+  --phys: #d08000; --red: #c8001e; --blue: #1d4ed8; --green: #15803d;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Barlow', Arial, sans-serif; background: var(--bg); color: var(--ink); min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; }
+.hidden { display: none !important; }
+
+header { background: #111; color: #eeeae0; border-bottom: 3px solid var(--phys); padding: 9px 16px; display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; }
+.brand { display: inline-flex; align-items: center; gap: 8px; font: 900 clamp(20px, 3.6vw, 25px)/1 'Barlow Condensed', sans-serif; text-transform: uppercase; text-decoration: none; color: #eeeae0; }
+.brand img { width: 28px; height: 28px; object-fit: contain; display: block; }
+.brand span { color: #facc15; }
+.hdr-sub { font: 800 12px/1 'Barlow', sans-serif; text-transform: uppercase; letter-spacing: 1.5px; color: #9ca3af; }
+.mode-tabs { margin-left: auto; display: inline-flex; background: #222; border: 1.5px solid #444; border-radius: 9px; padding: 3px; gap: 3px; }
+.mtab { border: none; background: transparent; color: #d1d5db; font: 800 13.5px/1 'Barlow', sans-serif; padding: 7px 14px; border-radius: 6px; cursor: pointer; }
+.mtab.on { background: var(--phys); color: #fff; }
+body.is-embed header { padding: 5px 12px; }
+body.is-embed .brand { font-size: 18px; }
+body.is-embed .brand img { width: 22px; height: 22px; }
+body.is-embed .hdr-sub { display: none; }
+
+main { flex: 1; width: 100%; max-width: 1360px; margin: 0 auto; padding: 14px 16px 26px; }
+body.is-embed main { padding: 8px 12px 10px; }
+
+.grid-2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 14px; }
+@media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
+
+.card { background: var(--paper); border: 2.5px solid var(--ink); border-radius: 16px; box-shadow: 5px 5px 0 var(--ink); padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+.card-h { font: 900 19px/1 'Barlow Condensed', sans-serif; text-transform: uppercase; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.cv-box { width: 100%; background: #fbfaf6; border: 2px solid var(--line); border-radius: 12px; overflow: hidden; }
+canvas { display: block; width: 100%; }
+
+.pill-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.pill { border: 2px solid var(--ink); background: var(--soft); color: var(--ink); padding: 7px 13px; border-radius: 8px; font: 800 13.5px/1 'Barlow', sans-serif; cursor: pointer; }
+.pill.on { background: #111; color: #facc15; }
+.pill.go { background: var(--phys); color: #fff; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.st { background: var(--soft); border: 2px solid var(--ink); border-radius: 10px; padding: 8px 10px; text-align: center; }
+.st .sl { font: 800 11px/1 'Barlow', sans-serif; text-transform: uppercase; color: var(--muted); }
+.st .sv { font: 900 24px/1.1 'Barlow Condensed', sans-serif; font-variant-numeric: tabular-nums; }
+.note { background: #fffbeb; border: 2px solid var(--phys); border-radius: 10px; padding: 9px 12px; font: 700 14.5px/1.35 'Barlow', sans-serif; }
+@media (max-width: 640px) { .hdr-sub { display: none; } .mode-tabs { width: 100%; justify-content: center; margin-left: 0; } }
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="/"><img src="/img/mascot/head-pixel-hd.webp" alt="">Cakebread <span>Science</span></a>
+  <span class="hdr-sub">Physics · Radioactivity &amp; Half-Life (P7.4–P7.11)</span>
+  <div class="mode-tabs">
+    <button type="button" class="mtab on" id="tab-hl">Half-Life Decay (200 Nuclei)</button>
+    <button type="button" class="mtab" id="tab-pen">α / β / γ Penetration Bench</button>
+  </div>
+</header>
+
+<main>
+  <!-- TAB 1: HALF-LIFE DECAY -->
+  <section id="view-hl">
+    <div class="grid-2" style="margin-bottom:14px">
+      <div class="card">
+        <div class="card-h">
+          <span>200 Unstable Parent Nuclei</span>
+          <span id="hl-rem" style="font:900 17px/1 'Barlow Condensed',sans-serif;color:var(--phys)">200 / 200 undecayed</span>
+        </div>
+        <div class="cv-box"><canvas id="cv-nuc" style="height:295px" aria-label="200 radioactive nuclei grid"></canvas></div>
+      </div>
+
+      <div class="card">
+        <div class="card-h">
+          <span>Decay Curve · Undecayed Nuclei vs Time</span>
+          <span id="hl-time" style="font:800 14px/1 'Barlow',sans-serif;color:var(--blue)">t = 0.0 s</span>
+        </div>
+        <div class="cv-box"><canvas id="cv-hl" style="height:295px" aria-label="Half-life decay curve"></canvas></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="pill-row">
+        <button type="button" class="pill go" id="hl-play">▶ Start Decay</button>
+        <button type="button" class="pill" id="hl-step">⏭ +1 Half-Life</button>
+        <button type="button" class="pill" id="hl-reset">Reset</button>
+        <span style="font:800 13px/1 'Barlow',sans-serif;color:var(--muted);margin-left:8px">Half-life t½:</span>
+        <button type="button" class="pill" data-hl="4">4 s</button>
+        <button type="button" class="pill on" data-hl="8">8 s</button>
+        <button type="button" class="pill" data-hl="12">12 s</button>
+        <label style="margin-left:auto;font:800 13.5px/1 'Barlow',sans-serif;display:inline-flex;align-items:center;gap:5px;cursor:pointer">
+          <input type="checkbox" id="hl-guides" checked> Show half-life guides (100 → 50 → 25)
+        </label>
+      </div>
+      <div class="note">Radioactive decay is <b>random</b> (you cannot predict which nucleus decays next), yet across 200 nuclei the <b>average time for half to decay (t½)</b> stays constant!</div>
+    </div>
+  </section>
+
+  <!-- TAB 2: PENETRATION BENCH -->
+  <section id="view-pen" class="hidden">
+    <div class="card">
+      <div class="pill-row">
+        <span style="font:800 13px/1 'Barlow',sans-serif;color:var(--muted)">Source:</span>
+        <button type="button" class="pill on" data-src="alpha">Alpha (α · ⁴₂He)</button>
+        <button type="button" class="pill" data-src="beta">Beta (β⁻ · fast e⁻)</button>
+        <button type="button" class="pill" data-src="gamma">Gamma (γ · EM wave)</button>
+        <span style="font:800 13px/1 'Barlow',sans-serif;color:var(--muted);margin-left:10px">Absorber:</span>
+        <button type="button" class="pill on" data-abs="none">Air only</button>
+        <button type="button" class="pill" data-abs="paper">Paper</button>
+        <button type="button" class="pill" data-abs="al">Aluminium (3 mm)</button>
+        <button type="button" class="pill" data-abs="lead">Thick Lead (5 cm)</button>
+      </div>
+      <div class="cv-box" style="background:#0f172a"><canvas id="cv-pen" style="height:260px" aria-label="Radiation penetration bench"></canvas></div>
+      <div class="stats">
+        <div class="st"><div class="sl">GM Counter Reading</div><div class="sv" id="p-cps" style="color:var(--red)">180 counts/s</div></div>
+        <div class="st"><div class="sl">Ionising Power</div><div class="sv" id="p-ion" style="color:var(--phys)">Strongest</div></div>
+        <div class="st"><div class="sl">Range in Air</div><div class="sv" id="p-rng" style="color:var(--blue)">~5 cm</div></div>
+      </div>
+      <div class="note" id="p-note"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  if (new URLSearchParams(location.search).get('embed') === '1') {
+    document.body.classList.add('is-embed');
+    document.getElementById('cv-nuc').style.height = '240px';
+    document.getElementById('cv-hl').style.height = '240px';
+  }
+  const $ = id => document.getElementById(id);
+
+  function prep(cv) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = cv.clientWidth || 500, h = cv.clientHeight || 260;
+    if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) {
+      cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    }
+    const g = cv.getContext('2d');
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.clearRect(0, 0, w, h);
+    return { g, w, h };
+  }
+
+  /* ── TAB 1: HALF-LIFE ── */
+  let tHalf = 8, hlRun = false, hlT = 0, nuclei = [], hlPts = [{ t: 0, n: 200 }];
+
+  function resetHL() {
+    hlRun = false; hlT = 0; hlPts = [{ t: 0, n: 200 }];
+    nuclei = [];
+    for (let i = 0; i < 200; i++) nuclei.push({ alive: true, flash: 0, ph: Math.random() * 6.28 });
+    $('hl-play').textContent = '▶ Start Decay';
+    drawHL();
+  }
+
+  function stepHL(dt) {
+    if (!hlRun || hlT >= 32) { if (hlT >= 32) { hlRun = false; $('hl-play').textContent = '▶ Start Decay'; } return; }
+    hlT = Math.min(32, hlT + dt);
+    const lam = Math.LN2 / tHalf;
+    const pDecay = 1 - Math.exp(-lam * dt);
+    let alive = 0;
+    nuclei.forEach(n => {
+      n.ph += dt * 9;
+      if (n.flash > 0) n.flash = Math.max(0, n.flash - dt * 2.5);
+      if (n.alive) {
+        if (Math.random() < pDecay) { n.alive = false; n.flash = 1; }
+        else alive++;
+      }
+    });
+    if (hlT - hlPts[hlPts.length - 1].t >= 0.25 || hlT >= 32) hlPts.push({ t: hlT, n: alive });
+  }
+
+  function jumpHalfLife() {
+    const dt = tHalf;
+    hlT = Math.min(32, hlT + dt);
+    let alive = 0;
+    nuclei.forEach(n => {
+      if (n.alive) {
+        if (Math.random() < 0.5) { n.alive = false; n.flash = 1; }
+        else alive++;
+      }
+    });
+    hlPts.push({ t: hlT, n: alive });
+    drawHL();
+  }
+
+  function drawHL() {
+    const alive = nuclei.filter(n => n.alive).length;
+    $('hl-rem').textContent = `${alive} / 200 undecayed`;
+    $('hl-time').textContent = `t = ${hlT.toFixed(1)} s (${(hlT / tHalf).toFixed(1)} half-lives)`;
+
+    // 20 x 10 grid of nuclei
+    const ng = prep($('cv-nuc'));
+    const cols = 20, rows = 10;
+    const cw = (ng.w - 24) / cols, ch = (ng.h - 24) / rows;
+    const r = Math.min(cw, ch) * 0.36;
+    nuclei.forEach((n, i) => {
+      const col = i % cols, row = Math.floor(i / cols);
+      const jx = n.alive ? Math.sin(n.ph) * 1.1 : 0;
+      const jy = n.alive ? Math.cos(n.ph * 1.2) * 1.1 : 0;
+      const x = 12 + (col + 0.5) * cw + jx;
+      const y = 12 + (row + 0.5) * ch + jy;
+      if (n.flash > 0) {
+        ng.g.fillStyle = `rgba(239, 68, 68, ${n.flash * 0.7})`;
+        ng.g.beginPath(); ng.g.arc(x, y, r * (1.8 + (1 - n.flash)), 0, 6.283); ng.g.fill();
+      }
+      ng.g.fillStyle = n.alive ? '#f59e0b' : '#cbd5e1';
+      ng.g.strokeStyle = n.alive ? '#92400e' : '#94a3b8';
+      ng.g.lineWidth = 1.4;
+      ng.g.beginPath(); ng.g.arc(x, y, r, 0, 6.283); ng.g.fill(); ng.g.stroke();
+    });
+
+    // Decay Graph
+    const gr = prep($('cv-hl'));
+    const pL = 50, pR = 16, pT = 18, pB = 42;
+    const pw = gr.w - pL - pR, ph = gr.h - pT - pB;
+    const X = t => pL + (t / 32) * pw;
+    const Y = n => pT + ph - (n / 200) * ph;
+
+    gr.g.strokeStyle = '#e5e2d8'; gr.g.lineWidth = 1;
+    [0, 50, 100, 150, 200].forEach(v => {
+      gr.g.beginPath(); gr.g.moveTo(pL, Y(v)); gr.g.lineTo(gr.w - pR, Y(v)); gr.g.stroke();
+      gr.g.fillStyle = '#64748b'; gr.g.font = '700 11px Barlow, sans-serif'; gr.g.textAlign = 'right';
+      gr.g.fillText(v, pL - 6, Y(v) + 4);
+    });
+    gr.g.strokeStyle = '#111'; gr.g.lineWidth = 2.2;
+    gr.g.beginPath(); gr.g.moveTo(pL, pT); gr.g.lineTo(pL, pT + ph); gr.g.lineTo(gr.w - pR, pT + ph); gr.g.stroke();
+    gr.g.fillStyle = '#111'; gr.g.font = '800 12px Barlow, sans-serif'; gr.g.textAlign = 'center';
+    gr.g.fillText('Time (s) →', pL + pw / 2, gr.h - 5);
+    gr.g.save(); gr.g.translate(15, pT + ph / 2); gr.g.rotate(-Math.PI / 2); gr.g.fillText('Undecayed Nuclei', 0, 0); gr.g.restore();
+
+    // Theoretical exponential curve
+    gr.g.strokeStyle = 'rgba(29,78,216,0.28)'; gr.g.lineWidth = 2.5; gr.g.setLineDash([6, 5]);
+    gr.g.beginPath();
+    for (let t = 0; t <= 32; t += 0.5) {
+      const y = 200 * Math.pow(0.5, t / tHalf);
+      t === 0 ? gr.g.moveTo(X(t), Y(y)) : gr.g.lineTo(X(t), Y(y));
+    }
+    gr.g.stroke(); gr.g.setLineDash([]);
+
+    if ($('hl-guides').checked) {
+      gr.g.strokeStyle = '#15803d'; gr.g.lineWidth = 1.6; gr.g.setLineDash([4, 4]);
+      [1, 2, 3].forEach(k => {
+        const tk = k * tHalf, nk = 200 / Math.pow(2, k);
+        if (tk <= 32) {
+          gr.g.beginPath(); gr.g.moveTo(pL, Y(nk)); gr.g.lineTo(X(tk), Y(nk)); gr.g.lineTo(X(tk), Y(0)); gr.g.stroke();
+          gr.g.fillStyle = '#15803d'; gr.g.font = '800 11px Barlow, sans-serif'; gr.g.textAlign = 'center'; gr.g.fillText(`${k}t½`, X(tk), Y(0) + 13);
+        }
+      });
+      gr.g.setLineDash([]);
+    }
+
+    if (hlPts.length > 1) {
+      gr.g.strokeStyle = '#c8001e'; gr.g.lineWidth = 3.2;
+      gr.g.beginPath();
+      hlPts.forEach((p, i) => i ? gr.g.lineTo(X(p.t), Y(p.n)) : gr.g.moveTo(X(p.t), Y(p.n)));
+      gr.g.stroke();
+    }
+  }
+
+  /* ── TAB 2: PENETRATION BENCH ── */
+  const SRC = {
+    alpha: { name: 'Alpha (α)', col: '#ef4444', ion: 'Strongest', rng: '~5 cm', pass: { none: 1, paper: 0, al: 0, lead: 0 }, note: '<b>Alpha (⁴₂He nucleus):</b> Heavy, +2 charge → <b>strongly ionising</b>, stopped completely by a single sheet of <b>paper</b> or skin.' },
+    beta:  { name: 'Beta (β⁻)', col: '#38bdf8', ion: 'Moderate',  rng: '~1 m',  pass: { none: 1, paper: 0.92, al: 0, lead: 0 }, note: '<b>Beta (fast electron):</b> Passes straight through paper, stopped by ~3 mm of <b>aluminium</b>.' },
+    gamma: { name: 'Gamma (γ)', col: '#facc15', ion: 'Weakest',   rng: 'Infinite (1/d²)', pass: { none: 1, paper: 0.99, al: 0.94, lead: 0.14 }, note: '<b>Gamma (high-frequency EM wave):</b> Weakly ionising, passes paper & aluminium — greatly reduced only by <b>thick lead</b> or concrete.' }
+  };
+  let curSrc = 'alpha', curAbs = 'none', rays = [], rayAcc = 0;
+
+  function updatePenUI() {
+    const s = SRC[curSrc];
+    const frac = s.pass[curAbs];
+    const bg = 12; // background count
+    const cps = Math.round(bg + 180 * frac);
+    $('p-cps').textContent = frac === 0 ? `${bg} counts/s (Background only)` : `${cps} counts/s`;
+    $('p-ion').textContent = s.ion;
+    $('p-rng').textContent = s.rng;
+    $('p-note').innerHTML = s.note;
+  }
+
+  function drawPen(dt) {
+    const { g, w, h } = prep($('cv-pen'));
+    const s = SRC[curSrc], frac = s.pass[curAbs];
+    const srcX = 84, absX = w * 0.5, gmX = w - 92, midY = h / 2;
+
+    rayAcc += dt * 9;
+    while (rayAcc >= 1) {
+      rayAcc -= 1;
+      rays.push({ x: srcX + 26, y: midY + (Math.random() - 0.5) * 44, pass: Math.random() < frac });
+    }
+    rays.forEach(r => {
+      r.x += 280 * dt;
+      if (!r.pass && curAbs !== 'none' && r.x >= absX - 8) r.dead = true;
+    });
+    rays = rays.filter(r => !r.dead && r.x < gmX - 10);
+
+    // Lead source housing
+    g.fillStyle = '#475569'; g.strokeStyle = '#94a3b8'; g.lineWidth = 2.5;
+    g.fillRect(srcX - 38, midY - 34, 62, 68); g.strokeRect(srcX - 38, midY - 34, 62, 68);
+    g.fillStyle = s.col; g.font = '900 18px Barlow Condensed, sans-serif'; g.textAlign = 'center';
+    g.fillText(curSrc.toUpperCase(), srcX - 7, midY + 6);
+
+    // Absorber slab
+    if (curAbs !== 'none') {
+      const cfg = { paper: { w: 8, col: '#f8fafc', lbl: 'Paper' }, al: { w: 18, col: '#cbd5e1', lbl: 'Aluminium (3 mm)' }, lead: { w: 46, col: '#64748b', lbl: 'Thick Lead (5 cm)' } }[curAbs];
+      g.fillStyle = cfg.col; g.strokeStyle = '#111'; g.lineWidth = 2;
+      g.fillRect(absX - cfg.w / 2, 34, cfg.w, h - 68); g.strokeRect(absX - cfg.w / 2, 34, cfg.w, h - 68);
+      g.fillStyle = '#e2e8f0'; g.font = '800 13px Barlow, sans-serif'; g.fillText(cfg.lbl, absX, 22);
+    }
+
+    // GM Tube
+    g.fillStyle = '#1e293b'; g.strokeStyle = '#facc15'; g.lineWidth = 2.5;
+    g.beginPath(); g.roundRect(gmX - 14, midY - 38, 70, 76, 8); g.fill(); g.stroke();
+    g.fillStyle = '#facc15'; g.font = '900 15px Barlow Condensed, sans-serif'; g.fillText('GM TUBE', gmX + 21, midY + 5);
+
+    // Animated rays
+    rays.forEach(r => {
+      g.strokeStyle = s.col; g.fillStyle = s.col;
+      if (curSrc === 'gamma') {
+        g.lineWidth = 2.5; g.beginPath();
+        for (let k = -14; k <= 14; k += 2) {
+          const px = r.x + k, py = r.y + Math.sin((r.x + k) * 0.45) * 6;
+          k === -14 ? g.moveTo(px, py) : g.lineTo(px, py);
+        }
+        g.stroke();
+      } else {
+        g.beginPath(); g.arc(r.x, r.y, curSrc === 'alpha' ? 6 : 3.5, 0, 6.283); g.fill();
+      }
+    });
+  }
+
+  /* ── Events ── */
+  $('tab-hl').onclick = () => { $('tab-hl').classList.add('on'); $('tab-pen').classList.remove('on'); $('view-hl').classList.remove('hidden'); $('view-pen').classList.add('hidden'); drawHL(); };
+  $('tab-pen').onclick = () => { $('tab-pen').classList.add('on'); $('tab-hl').classList.remove('on'); $('view-pen').classList.remove('hidden'); $('view-hl').classList.add('hidden'); updatePenUI(); };
+
+  $('hl-play').onclick = () => { if (hlT >= 32) resetHL(); hlRun = !hlRun; $('hl-play').textContent = hlRun ? '❚❚ Pause' : '▶ Resume'; };
+  $('hl-step').onclick = jumpHalfLife;
+  $('hl-reset').onclick = resetHL;
+  $('hl-guides').onchange = drawHL;
+  document.querySelectorAll('[data-hl]').forEach(b => b.onclick = () => {
+    tHalf = +b.dataset.hl;
+    document.querySelectorAll('[data-hl]').forEach(x => x.classList.toggle('on', x === b));
+    resetHL();
+  });
+  document.querySelectorAll('[data-src]').forEach(b => b.onclick = () => {
+    curSrc = b.dataset.src; rays = [];
+    document.querySelectorAll('[data-src]').forEach(x => x.classList.toggle('on', x === b));
+    updatePenUI();
+  });
+  document.querySelectorAll('[data-abs]').forEach(b => b.onclick = () => {
+    curAbs = b.dataset.abs; rays = [];
+    document.querySelectorAll('[data-abs]').forEach(x => x.classList.toggle('on', x === b));
+    updatePenUI();
+  });
+
+  let last = performance.now();
+  function loop(now) {
+    requestAnimationFrame(loop);
+    if (document.hidden) { last = now; return; }
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    if (!$('view-hl').classList.contains('hidden')) { stepHL(dt); drawHL(); }
+    if (!$('view-pen').classList.contains('hidden')) drawPen(dt);
+  }
+  resetHL();
+  updatePenUI();
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

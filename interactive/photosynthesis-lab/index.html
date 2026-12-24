@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Photosynthesis Pondweed Lab — Cakebread Science</title>
+<meta name="description" content="Interactive IGCSE Biology Elodea pondweed photosynthesis lab: adjust lamp distance (inverse-square law), CO2 and temperature to explore limiting-factor plateau curves.">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="canonical" href="https://cakebreadscience.com/interactive/photosynthesis-lab/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #eeeae0; --paper: #ffffff; --soft: #f6f4ee; --ink: #111111; --muted: #525866; --line: #d4cec0;
+  --bio: #005e22; --bio2: #00a03a; --red: #c8001e; --amber: #d97706;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Barlow', Arial, sans-serif; background: var(--bg); color: var(--ink); min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; }
+
+header { background: #111; color: #eeeae0; border-bottom: 3px solid var(--bio2); padding: 9px 16px; display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; }
+.brand { display: inline-flex; align-items: center; gap: 8px; font: 900 clamp(20px, 3.6vw, 25px)/1 'Barlow Condensed', sans-serif; text-transform: uppercase; text-decoration: none; color: #eeeae0; }
+.brand img { width: 28px; height: 28px; object-fit: contain; display: block; }
+.brand span { color: var(--bio2); }
+.hdr-sub { font: 800 12px/1 'Barlow', sans-serif; text-transform: uppercase; letter-spacing: 1.5px; color: #9ca3af; }
+body.is-embed header { padding: 5px 12px; }
+body.is-embed .brand { font-size: 18px; }
+body.is-embed .brand img { width: 22px; height: 22px; }
+body.is-embed .hdr-sub { display: none; }
+
+main { flex: 1; width: 100%; max-width: 1380px; margin: 0 auto; padding: 14px 16px 26px; }
+body.is-embed main { padding: 8px 12px 10px; }
+
+.top-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 14px; margin-bottom: 14px; }
+@media (max-width: 860px) { .top-grid { grid-template-columns: 1fr; } }
+
+.card { background: var(--paper); border: 2.5px solid var(--ink); border-radius: 16px; box-shadow: 5px 5px 0 var(--ink); padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+.card-h { font: 900 19px/1 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .4px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.cv-box { width: 100%; background: #fbfaf6; border: 2px solid var(--line); border-radius: 12px; overflow: hidden; }
+canvas { display: block; width: 100%; }
+
+.ctrls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 720px) { .ctrls { grid-template-columns: 1fr; } }
+.ctl { display: flex; flex-direction: column; gap: 5px; }
+.ctl label { display: flex; justify-content: space-between; font: 800 14px/1.15 'Barlow', sans-serif; }
+.ctl label b { color: var(--bio); font-variant-numeric: tabular-nums; }
+input[type=range] { width: 100%; accent-color: var(--bio); cursor: pointer; }
+
+.pill-row { display: flex; gap: 6px; flex-wrap: wrap; }
+.pill { border: 2px solid var(--ink); background: var(--soft); color: var(--ink); padding: 5px 11px; border-radius: 8px; font: 800 13px/1 'Barlow', sans-serif; cursor: pointer; }
+.pill.on { background: var(--bio); color: #fff; border-color: var(--bio); }
+
+.readouts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+@media (max-width: 560px) { .readouts { grid-template-columns: 1fr; } }
+.rbox { background: var(--soft); border: 2px solid var(--ink); border-radius: 10px; padding: 8px 12px; text-align: center; }
+.rbox .rl { font: 800 11.5px/1 'Barlow', sans-serif; text-transform: uppercase; color: var(--muted); }
+.rbox .rv { font: 900 24px/1.15 'Barlow Condensed', sans-serif; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.lim-banner { background: #f0fdf4; border: 2px solid var(--bio); border-radius: 10px; padding: 9px 13px; font: 700 14.5px/1.35 'Barlow', sans-serif; }
+.lim-banner.denat { background: #fef2f2; border-color: var(--red); color: #991b1b; }
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="/"><img src="/img/mascot/head-pixel-hd.webp" alt="">Cakebread <span>Science</span></a>
+  <span class="hdr-sub">Biology · Photosynthesis &amp; Limiting Factors (B2.18–B2.23)</span>
+</header>
+
+<main>
+  <div class="top-grid">
+    <div class="card">
+      <div class="card-h">
+        <span>Elodea Pondweed Practical</span>
+        <span id="bub-rate" style="font:900 18px/1 'Barlow Condensed',sans-serif;color:var(--bio)">0 bubbles / min</span>
+      </div>
+      <div class="cv-box"><canvas id="cv-pond" style="height:295px" aria-label="Pondweed and lamp bench"></canvas></div>
+    </div>
+
+    <div class="card">
+      <div class="card-h">
+        <span>Limiting-Factor Graph</span>
+        <div class="pill-row" id="axis-pills">
+          <button type="button" class="pill on" data-ax="light">vs Light</button>
+          <button type="button" class="pill" data-ax="co2">vs CO₂</button>
+          <button type="button" class="pill" data-ax="temp">vs Temp</button>
+        </div>
+      </div>
+      <div class="cv-box"><canvas id="cv-pgraph" style="height:295px" aria-label="Photosynthesis rate graph"></canvas></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ctrls">
+      <div class="ctl">
+        <label>Lamp Distance, d <b id="d-val">20 cm</b></label>
+        <input type="range" id="s-dist" min="10" max="50" step="1" value="20">
+      </div>
+      <div class="ctl">
+        <label>CO₂ Concentration <b id="co2-val">0.20%</b></label>
+        <input type="range" id="s-co2" min="0.02" max="0.40" step="0.02" value="0.20">
+      </div>
+      <div class="ctl">
+        <label>Water Temperature <b id="tmp-val">25 °C</b></label>
+        <input type="range" id="s-tmp" min="5" max="50" step="1" value="25">
+      </div>
+    </div>
+
+    <div class="readouts">
+      <div class="rbox"><div class="rl">Light Intensity (∝ 1/d²)</div><div class="rv" id="r-light" style="color:var(--amber)">25%</div></div>
+      <div class="rbox"><div class="rl">O₂ Rate</div><div class="rv" id="r-rate" style="color:var(--bio)">0 / min</div></div>
+      <div class="rbox"><div class="rl">Current Limiting Factor</div><div class="rv" id="r-lim" style="color:var(--ink)">Light</div></div>
+    </div>
+
+    <div class="lim-banner" id="lim-note"></div>
+  </div>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  if (new URLSearchParams(location.search).get('embed') === '1') {
+    document.body.classList.add('is-embed');
+    document.getElementById('cv-pond').style.height = '235px';
+    document.getElementById('cv-pgraph').style.height = '235px';
+  }
+  const $ = id => document.getElementById(id);
+
+  function prep(cv) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = cv.clientWidth || 500, h = cv.clientHeight || 260;
+    if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) {
+      cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    }
+    const g = cv.getContext('2d');
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.clearRect(0, 0, w, h);
+    return { g, w, h };
+  }
+
+  let axis = 'light';
+  let bubbles = [], emitAcc = 0;
+
+  // Inverse-square light intensity: 10 cm = 100%, 20 cm = 25%, 50 cm = 4%
+  const lightOf = d => 10000 / (d * d);
+
+  // Temperature factor: rises smoothly to optimum ~30 C, denatures sharply 38-46 C -> 0
+  function tempFactor(T) {
+    if (T >= 46) return 0;
+    if (T <= 30) return 0.12 + 0.88 * Math.pow((T - 5) / 25, 1.15);
+    return Math.max(0, 1 - Math.pow((T - 30) / 16, 2.2));
+  }
+
+  // Limiting-factor model (Blackman plateau): rate = 90 * min(lightCap, co2Cap) * tempFactor
+  function calcRate(lightPct, co2Pct, T) {
+    const lCap = Math.min(1, lightPct / 55);
+    const cCap = Math.min(1, co2Pct / 0.22);
+    const tFac = tempFactor(T);
+    const rate = 90 * Math.min(lCap, cCap) * tFac;
+    let lim = 'None (near max!)';
+    if (T >= 44) lim = 'Enzymes Denatured!';
+    else if (tFac < 0.65 && tFac <= Math.min(lCap, cCap)) lim = 'Temperature';
+    else if (lCap < cCap - 0.04) lim = 'Light intensity';
+    else if (cCap < lCap - 0.04) lim = 'CO₂ concentration';
+    else if (T < 25) lim = 'Temperature';
+    return { rate, lim, lCap, cCap, tFac };
+  }
+
+  function updateUI() {
+    const d = +$('s-dist').value, co2 = +$('s-co2').value, T = +$('s-tmp').value;
+    const I = lightOf(d);
+    const { rate, lim } = calcRate(I, co2, T);
+
+    $('d-val').textContent = `${d} cm`;
+    $('co2-val').textContent = `${co2.toFixed(2)}%`;
+    $('tmp-val').textContent = `${T} °C`;
+    $('r-light').textContent = `${I.toFixed(0)}%`;
+    $('r-rate').textContent = `${Math.round(rate)} / min`;
+    $('bub-rate').textContent = `${Math.round(rate)} bubbles / min`;
+    $('r-lim').textContent = lim;
+
+    const note = $('lim-note');
+    note.classList.toggle('denat', T >= 44);
+    if (T >= 44) {
+      note.innerHTML = `<b>Enzymes denatured (${T} °C):</b> Above ~45 °C, photosynthetic enzymes lose their active site shape and oxygen production stops!`;
+    } else if (lim === 'Light intensity') {
+      note.innerHTML = `<b>Light is the limiting factor:</b> Moving the lamp closer (e.g. halving distance quadruples light intensity via <b>1/d²</b>) will raise the rate until CO₂ or temperature limits it.`;
+    } else if (lim === 'CO₂ concentration') {
+      note.innerHTML = `<b>CO₂ is the limiting factor (plateau!):</b> Adding more light cannot raise the rate further until you add more NaHCO₃ (CO₂).`;
+    } else if (lim === 'Temperature') {
+      note.innerHTML = `<b>Temperature is limiting:</b> Warming towards 28–30 °C gives enzyme &amp; substrate molecules more kinetic energy for faster collisions.`;
+    } else {
+      note.innerHTML = `<b>Near maximum rate!</b> Light, CO₂ and temperature are all close to optimum — try lowering one to watch the plateau drop.`;
+    }
+    drawGraph();
+  }
+
+  function drawPond(dt) {
+    const { g, w, h } = prep($('cv-pond'));
+    const d = +$('s-dist').value, co2 = +$('s-co2').value, T = +$('s-tmp').value;
+    const I = lightOf(d);
+    const { rate } = calcRate(I, co2, T);
+
+    // Emit bubbles proportional to rate
+    if (rate > 0.5) {
+      emitAcc += dt * (rate / 16);
+      while (emitAcc >= 1) {
+        emitAcc -= 1;
+        bubbles.push({ x: 96 + (Math.random() - 0.5) * 14, y: h - 108, r: 3 + Math.random() * 2.5 });
+      }
+    }
+    bubbles.forEach(b => { b.y -= 78 * dt; b.x += Math.sin(b.y * 0.12) * 8 * dt; });
+    bubbles = bubbles.filter(b => b.y > 46);
+
+    // Bench & Ruler (10 cm to 50 cm)
+    g.fillStyle = '#e7e2d5'; g.fillRect(0, h - 38, w, 38);
+    g.strokeStyle = '#111'; g.lineWidth = 2;
+    g.beginPath(); g.moveTo(0, h - 38); g.lineTo(w, h - 38); g.stroke();
+
+    const tubeX = 96;
+    const lampMinX = 165, lampMaxX = w - 65;
+    const lampX = lampMinX + ((d - 10) / 40) * (lampMaxX - lampMinX);
+
+    // Ruler ticks
+    g.fillStyle = '#fef3c7'; g.strokeStyle = '#111'; g.lineWidth = 1.5;
+    g.fillRect(tubeX, h - 30, lampMaxX - tubeX + 20, 20);
+    g.strokeRect(tubeX, h - 30, lampMaxX - tubeX + 20, 20);
+    g.fillStyle = '#111'; g.font = '800 11px Barlow, sans-serif'; g.textAlign = 'center';
+    [10, 20, 30, 40, 50].forEach(cm => {
+      const rx = lampMinX + ((cm - 10) / 40) * (lampMaxX - lampMinX);
+      g.beginPath(); g.moveTo(rx, h - 30); g.lineTo(rx, h - 22); g.stroke();
+      g.fillText(`${cm} cm`, rx, h - 13);
+    });
+
+    // Light cone from lamp -> pondweed (brightness scales with 1/d^2)
+    const alpha = Math.min(0.55, 0.08 + (I / 100) * 0.48);
+    const cone = g.createLinearGradient(lampX - 18, h - 140, tubeX, h - 140);
+    cone.addColorStop(0, `rgba(250, 204, 21, ${alpha})`);
+    cone.addColorStop(1, `rgba(250, 204, 21, ${alpha * 0.25})`);
+    g.fillStyle = cone;
+    g.beginPath();
+    g.moveTo(lampX - 18, h - 155);
+    g.lineTo(tubeX - 24, 48);
+    g.lineTo(tubeX - 24, h - 42);
+    g.lineTo(lampX - 18, h - 115);
+    g.closePath(); g.fill();
+
+    // Boiling tube with water (slightly warmer tint at high T)
+    const waterCol = T >= 42 ? 'rgba(254,202,202,0.55)' : T <= 12 ? 'rgba(186,230,253,0.65)' : 'rgba(219,234,254,0.55)';
+    g.fillStyle = waterCol;
+    g.beginPath(); g.roundRect(tubeX - 28, 44, 56, h - 84, [4, 4, 24, 24]); g.fill();
+    g.strokeStyle = '#111'; g.lineWidth = 3;
+    g.beginPath(); g.roundRect(tubeX - 28, 32, 56, h - 72, [4, 4, 24, 24]); g.stroke();
+
+    // Elodea pondweed sprig
+    g.strokeStyle = '#15803d'; g.lineWidth = 4; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(tubeX, h - 54); g.lineTo(tubeX, h - 145); g.stroke();
+    g.fillStyle = '#22c55e';
+    for (let y = h - 68; y >= h - 140; y -= 14) {
+      [-1, 1].forEach(s => {
+        g.beginPath(); g.ellipse(tubeX + s * 11, y, 10, 4, s * -0.35, 0, 6.283); g.fill();
+      });
+    }
+
+    // Rising O2 bubbles
+    bubbles.forEach(b => {
+      g.fillStyle = '#fff'; g.strokeStyle = '#0284c7'; g.lineWidth = 1.5;
+      g.beginPath(); g.arc(b.x, b.y, b.r, 0, 6.283); g.fill(); g.stroke();
+    });
+
+    // Desk Lamp
+    g.strokeStyle = '#111'; g.lineWidth = 5;
+    g.beginPath(); g.moveTo(lampX + 16, h - 38); g.lineTo(lampX + 16, h - 135); g.lineTo(lampX - 4, h - 135); g.stroke();
+    g.fillStyle = '#1e293b';
+    g.beginPath(); g.roundRect(lampX - 4, h - 46, 40, 10, 4); g.fill();
+    // Lamp shade + glowing bulb
+    g.fillStyle = '#facc15'; g.beginPath(); g.arc(lampX - 18, h - 135, 13, 0, 6.283); g.fill();
+    g.fillStyle = '#334155'; g.strokeStyle = '#111'; g.lineWidth = 2.2;
+    g.beginPath(); g.moveTo(lampX - 16, h - 158); g.lineTo(lampX + 4, h - 145); g.lineTo(lampX + 4, h - 125); g.lineTo(lampX - 16, h - 112); g.closePath(); g.fill(); g.stroke();
+  }
+
+  function drawGraph() {
+    const { g, w, h } = prep($('cv-pgraph'));
+    const pL = 52, pR = 18, pT = 22, pB = 34;
+    const pw = w - pL - pR, ph = h - pT - pB;
+    const d = +$('s-dist').value, co2 = +$('s-co2').value, T = +$('s-tmp').value;
+    const curLight = lightOf(d);
+
+    const cfg = {
+      light: { xMax: 100, xLbl: 'Light Intensity (% of max) →', curX: curLight, fn: x => calcRate(x, co2, T).rate },
+      co2:   { xMax: 0.40, xLbl: 'CO₂ Concentration (%) →',      curX: co2,      fn: x => calcRate(curLight, x, T).rate },
+      temp:  { xMax: 50,   xLbl: 'Temperature (°C) →',           curX: T,        fn: x => calcRate(curLight, co2, x).rate }
+    }[axis];
+
+    const X = x => pL + (x / cfg.xMax) * pw;
+    const Y = y => pT + ph - (Math.min(100, y) / 100) * ph;
+
+    g.strokeStyle = '#e5e2d8'; g.lineWidth = 1;
+    for (let y = 0; y <= 100; y += 25) {
+      g.beginPath(); g.moveTo(pL, Y(y)); g.lineTo(w - pR, Y(y)); g.stroke();
+      g.fillStyle = '#64748b'; g.font = '700 11px Barlow, sans-serif'; g.textAlign = 'right';
+      g.fillText(y, pL - 6, Y(y) + 4);
+    }
+    g.strokeStyle = '#111'; g.lineWidth = 2.2;
+    g.beginPath(); g.moveTo(pL, pT); g.lineTo(pL, pT + ph); g.lineTo(w - pR, pT + ph); g.stroke();
+    g.fillStyle = '#111'; g.font = '800 12px Barlow, sans-serif'; g.textAlign = 'center';
+    g.fillText(cfg.xLbl, pL + pw / 2, h - 8);
+    g.save(); g.translate(15, pT + ph / 2); g.rotate(-Math.PI / 2); g.fillText('Rate (bubbles/min)', 0, 0); g.restore();
+
+    // Plot curve
+    g.strokeStyle = '#005e22'; g.lineWidth = 3.5;
+    g.beginPath();
+    const xStart = axis === 'temp' ? 5 : 0;
+    for (let k = 0; k <= 80; k++) {
+      const xv = xStart + (k / 80) * (cfg.xMax - xStart);
+      const yv = cfg.fn(xv);
+      k === 0 ? g.moveTo(X(xv), Y(yv)) : g.lineTo(X(xv), Y(yv));
+    }
+    g.stroke();
+
+    // Current setting dot + guide
+    const cy = cfg.fn(cfg.curX);
+    g.strokeStyle = '#c8001e'; g.lineWidth = 1.8; g.setLineDash([4, 4]);
+    g.beginPath(); g.moveTo(X(cfg.curX), Y(0)); g.lineTo(X(cfg.curX), Y(cy)); g.lineTo(pL, Y(cy)); g.stroke();
+    g.setLineDash([]);
+    g.fillStyle = '#facc15'; g.strokeStyle = '#111'; g.lineWidth = 2.5;
+    g.beginPath(); g.arc(X(cfg.curX), Y(cy), 7.5, 0, 6.283); g.fill(); g.stroke();
+  }
+
+  $('s-dist').oninput = updateUI;
+  $('s-co2').oninput = updateUI;
+  $('s-tmp').oninput = updateUI;
+  document.querySelectorAll('#axis-pills .pill').forEach(b => b.onclick = () => {
+    axis = b.dataset.ax;
+    document.querySelectorAll('#axis-pills .pill').forEach(x => x.classList.toggle('on', x === b));
+    drawGraph();
+  });
+
+  let last = performance.now();
+  function loop(now) {
+    requestAnimationFrame(loop);
+    if (document.hidden) { last = now; return; }
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    drawPond(dt);
+  }
+  updateUI();
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

@@ -298,6 +298,118 @@
       "touchReady": true,
       "issues": [],
       "summary": "Simple classroom Presentation Roulette improv game: optional random topic generator (General / Science / Room slips), auto-advancing full-bleed slides (10/15/20 s or Manual) with persistent no-repeat pool & category spread, 20 fake chart/TED wildcards, 279 local CC0/Public Domain WebP photos, and a photo approval gallery."
+    },
+    {
+      "id": "dc-circuits",
+      "title": "DC Circuits & I–V Characteristics Lab",
+      "subject": "physics",
+      "url": "/interactive/dc-circuits/",
+      "spec": ["P2.7", "P2.8", "P2.9", "P2.10", "P2.11", "P2.12", "P2.13"],
+      "status": "live",
+      "gate": "none",
+      "leaderboard": false,
+      "mobileReady": true,
+      "touchReady": true,
+      "issues": [],
+      "summary": "Series vs parallel DC circuits with animated current/electron flow, glowing brightness-scaled lamps, live ammeters/voltmeters, plus live I-V characteristic plotter for fixed resistor, filament lamp and diode (?embed=1 ready)."
+    },
+    {
+      "id": "motion-forces",
+      "title": "Motion Graphs & Terminal Velocity Lab",
+      "subject": "physics",
+      "url": "/interactive/motion-forces/",
+      "spec": ["P1.3", "P1.7", "P1.14", "P1.21"],
+      "status": "live",
+      "gate": "none",
+      "leaderboard": false,
+      "mobileReady": true,
+      "touchReady": true,
+      "issues": [],
+      "summary": "Skydiver terminal velocity simulator with scaled live Weight vs Drag force arrows & Parachute drop synced to v-t curve, plus car sandbox with synced d-t and v-t graphs showing area = distance (?embed=1 ready)."
+    },
+    {
+      "id": "rates-lab",
+      "title": "Rates of Reaction & Collision Theory Lab",
+      "subject": "chemistry",
+      "url": "/interactive/rates-lab/",
+      "spec": ["C3.9", "C3.10", "C3.11", "C3.12", "C3.13", "C3.15"],
+      "status": "live",
+      "gate": "none",
+      "leaderboard": false,
+      "mobileReady": true,
+      "touchReady": true,
+      "issues": [],
+      "summary": "Live marble-chip + acid collision particle vessel synced to multi-curve overlaid gas-syringe CO2 volume-time graphs across Temperature, Concentration, Surface Area (lumps/chips/powder), and Catalyst (?embed=1 ready)."
+    },
+    {
+      "id": "photosynthesis-lab",
+      "title": "Photosynthesis Limiting-Factors Pondweed Lab",
+      "subject": "biology",
+      "url": "/interactive/photosynthesis-lab/",
+      "spec": ["B2.18", "B2.19", "B2.20", "B2.23"],
+      "status": "live",
+      "gate": "none",
+      "leaderboard": false,
+      "mobileReady": true,
+      "touchReady": true,
+      "issues": [],
+      "summary": "Virtual Elodea pondweed O2 bubble counter with moveable 10-50 cm desk lamp (1/d^2 light intensity), CO2 concentration, and temperature (enzyme denaturation) sliders plotting live limiting-factor plateau curves (?embed=1 ready)."
+    },
+    {
+      "id": "optics-lab",
+      "title": "Optics Ray Box: Reflection, Refraction & TIR",
+      "subject": "physics",
+      "url": "/interactive/optics-lab/",
+      "spec": ["P3.14", "P3.15", "P3.17", "P3.19", "P3.20"],
+      "status": "live",
+      "gate": "none",
+      "leaderboard": false,
+      "mobileReady": true,
+      "touchReady": true,
+      "issues": [],
+      "summary": "Draggable laser ray box with Semicircular TIR and Rectangular Glass Block modes, Water/Glass/Diamond refractive index presets, protractor overlay, live Snell's law readout, and critical-angle TIR sweep (?embed=1 ready)."
+    },
+    {
+      "id": "radioactivity-lab",
+      "title": "Radioactivity, Half-Life & Penetration Lab",
+      "subject": "physics",
+      "url": "/interactive/radioactivity-lab/",
+      "spec": ["P7.4", "P7.5", "P7.10", "P7.11"],
+      "status": "live",
+      "gate": "none",
+      "leaderboard": false,
+      "mobileReady": true,
+      "touchReady": true,
+      "issues": [],
+      "summary": "200 unstable nuclei decaying randomly into a live Activity-vs-Time half-life curve with theoretical exponential comparison plus an alpha/beta/gamma Paper, Aluminium and Lead penetration bench (?embed=1 ready)."
+    },
+    {
+      "id": "balancing-equations",
+      "title": "Balancing Equations Visualiser",
+      "subject": "chemistry",
+      "url": "/interactive/balancing-equations/",
+      "spec": ["C1.25"],
+      "status": "live",
+      "gate": "none",
+      "leaderboard": false,
+      "mobileReady": true,
+      "touchReady": true,
+      "issues": [],
+      "summary": "16 core Edexcel IGCSE chemical reactions with interactive coefficient steppers, CPK ball-and-stick molecule models, and live tilting per-element atom-count balance scales (?embed=1 ready)."
+    },
+    {
+      "id": "breathing-heart",
+      "title": "Breathing Mechanics & Double Circulation Lab",
+      "subject": "biology",
+      "url": "/interactive/breathing-heart/",
+      "spec": ["B2.46", "B2.48", "B2.65", "B2.66"],
+      "status": "live",
+      "gate": "none",
+      "leaderboard": false,
+      "mobileReady": true,
+      "touchReady": true,
+      "issues": [],
+      "summary": "Animated thorax ventilation model (diaphragm, ribcage, lung volume vs pressure gauge) paired with a 4-chamber heart double circulation model showing thicker left ventricle wall, oxygenated/deoxygenated flow, and Rest vs Exercise rates (?embed=1 ready)."
     }
   ],
   "lessonWidgets": [
@@ -465,7 +577,7 @@
       "subject": "biology",
       "title": "Photosynthesis Limiting-Factors Pondweed Lab",
       "spec": ["B2e", "B2.18", "B2.19", "B2.20", "B2.23"],
-      "status": "planned",
+      "status": "live",
       "inspiredBy": ["JavaLab Photosynthesis", "Footprints-Science"],
       "mechanic": "Virtual Elodea bubble counter with lamp distance (inverse-square), CO2, and temperature sliders plotting live limiting-factor plateau curves."
     },
@@ -476,7 +588,7 @@
       "subject": "chemistry",
       "title": "Rates of Reaction & Collision Theory Lab",
       "spec": ["C3b", "C3.9", "C3.10", "C3.11", "C3.12", "C3.13", "C3.15"],
-      "status": "planned",
+      "status": "live",
       "inspiredBy": ["PhET Reactions & Rates", "JavaLab Reaction Rates"],
       "mechanic": "Live colliding acid + marble-chip particles synced to overlaid gas-syringe volume-time graphs with Temperature, Concentration, Surface Area (lumps vs powder), and Catalyst sliders."
     },
@@ -487,7 +599,7 @@
       "subject": "physics",
       "title": "DC Circuits & I-V Characteristics Lab",
       "spec": ["P2c", "P2.7", "P2.8", "P2.9", "P2.10", "P2.11", "P2.12", "P2.13"],
-      "status": "planned",
+      "status": "live",
       "inspiredBy": ["PhET Circuit Construction Kit DC", "oPhysics DC Circuits"],
       "mechanic": "Series vs parallel builder with live ammeter/voltmeter readings + 1-click I-V graph plotter for fixed resistor, filament lamp, and diode."
     },
@@ -498,7 +610,7 @@
       "subject": "physics",
       "title": "Motion Graphs & Terminal Velocity Sandbox",
       "spec": ["P1b", "P1c", "P1.3", "P1.7", "P1.14", "P1.21"],
-      "status": "planned",
+      "status": "live",
       "inspiredBy": ["oPhysics Kinematics"],
       "mechanic": "Car / skydiver with live Resultant Force arrows (weight vs drag) synced to live Distance-Time and Velocity-Time graphs showing gradient = acceleration and area = distance."
     },
@@ -509,9 +621,9 @@
       "subject": "chemistry",
       "title": "Balancing Equations Visualiser",
       "spec": ["C1e", "C1.25"],
-      "status": "planned",
+      "status": "live",
       "inspiredBy": ["PhET Balancing Chemical Equations"],
-      "mechanic": "Visual atom-count scales & molecule models across 25 core Edexcel reactions."
+      "mechanic": "Visual atom-count scales & molecule models across 16 core Edexcel reactions."
     },
     {
       "id": "acids-neutralisation-lab",
@@ -531,7 +643,7 @@
       "subject": "physics",
       "title": "Ray Box: Reflection, Refraction & TIR",
       "spec": ["P3d", "P3.14", "P3.15", "P3.17", "P3.19", "P3.20"],
-      "status": "planned",
+      "status": "live",
       "inspiredBy": ["PhET Bending Light", "oPhysics Optics"],
       "mechanic": "Draggable laser ray hitting glass/semicircular block with protractor, live n = sin(i)/sin(r), and sweep past critical angle into Total Internal Reflection."
     },
@@ -542,7 +654,7 @@
       "subject": "physics",
       "title": "Radioactive Decay & Half-Life Lab",
       "spec": ["P7b", "P7.4", "P7.5", "P7.10", "P7.11"],
-      "status": "planned",
+      "status": "live",
       "inspiredBy": ["PhET Radioactive Dating", "JavaLab"],
       "mechanic": "200 unstable nuclei decaying randomly into a live Activity-vs-Time half-life curve + alpha/beta/gamma penetration bench (paper, aluminium, lead)."
     },
@@ -564,7 +676,7 @@
       "subject": "biology",
       "title": "Breathing Mechanics & Double Circulation Model",
       "spec": ["B2g", "B2h", "B2.46", "B2.48", "B2.65", "B2.66"],
-      "status": "planned",
+      "status": "live",
       "inspiredBy": ["Footprints-Science"],
       "mechanic": "Diaphragm/ribcage volume-pressure inhalation model + 4-chamber heart valves & exercise rate slider."
     }
