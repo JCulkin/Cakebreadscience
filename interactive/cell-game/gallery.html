@@ -78,9 +78,13 @@ button{font:inherit;cursor:pointer}
 <div class="stripes"><i style="height:3px;background:#111"></i><i style="height:2px;background:#005e22"></i><i style="height:9px;background:#111"></i><i style="height:4px;background:#005e22"></i></div>
 <script src="/js/cells.js"></script>
 <script src="img/wiki/photos.js"></script>
+<script src="/interactive/organisms/organisms_images.js"></script>
+<script src="/interactive/organisms/organisms_credits.js"></script>
 <script>
 const C=window.Cells,$=id=>document.getElementById(id);
 /* Keep in step with PHOTOS and MYSTERY in game.js */
+const ORG_BY_FILE={};
+Object.entries(window.organismImages||{}).forEach(([sci,fn])=>{const cr=(window.organismCredits||{})[sci];if(cr)ORG_BY_FILE[fn]={artist:cr.author,lic:cr.license,licUrl:cr.licenseUrl,page:cr.url};});
 const PHOTOS=[
  ['saccharomyces_cerevisiae.webp','fungus','Yeast cells (scanning electron microscope), some budding',['Who am I','Zoom','Odd one out','Mystery']],
  ['candida_albicans.webp','fungus','Candida, a fungus, with hyphae and round spores',['Who am I','Zoom','Odd one out']],
@@ -109,7 +113,7 @@ function render(){const n=+$('n').value,showA=$('anchors').checked;let h='',coun
     const ph=PHOTOS.filter(p=>p[1]===g);
     h+=`<h2 id="${g}" style="--g:${G.col}">${G.name}<small>${ph.length} photo${ph.length===1?'':'s'} · ${FIELDS[g].length} microscope view${FIELDS[g].length===1?'':'s'} · ${CELLT[g].length} diagram type${CELLT[g].length===1?'':'s'}</small></h2>`;
     h+=`<h3>Real photos <span>fixed files in img/</span></h3>`;
-    h+= ph.length?`<div class="grid">${ph.map(p=>{counts.photo++;return `<div class="item"><div class="pic dark"><img src="img/${p[0]}" alt="${p[2]}" loading="lazy"></div><div class="txt"><span class="kind photo">Photo</span><b>${p[2]}</b><div class="src">img/${p[0]}</div>${p[4]?`<div class="src">${p[4].artist} · <a href="${p[4].licUrl||p[4].page}" target="_blank" rel="noopener">${p[4].lic}</a> · <a href="${p[4].page}" target="_blank" rel="noopener">source</a></div>`:''}${used(p[3])}</div></div>`;}).join('')}</div>`
+    h+= ph.length?`<div class="grid">${ph.map(p=>{counts.photo++;const cr=p[4]||ORG_BY_FILE[p[0]];return `<div class="item"><div class="pic dark"><img src="img/${p[0]}" alt="${p[2]}" loading="lazy"></div><div class="txt"><span class="kind photo">Photo</span><b>${p[2]}</b><div class="src">img/${p[0]}</div>${cr?`<div class="src">${cr.artist} · <a href="${cr.licUrl||cr.page}" target="_blank" rel="noopener">${cr.lic}</a> · <a href="${cr.page}" target="_blank" rel="noopener">source</a></div>`:''}${used(p[3])}</div></div>`;}).join('')}</div>`
       :`<p class="count">No real ${G.name.toLowerCase()} cell photos yet: the game uses the drawn microscope views below instead.</p>`;
     h+=`<h3>Under the microscope <span>drawn, random every time</span></h3><div class="grid">`;
     for(const t of FIELDS[g])for(let i=0;i<Math.min(n,3);i++){const f=C.field(t,Math.floor(Math.random()*1e9));counts.field++;h+=`<div class="item"><div class="pic dark">${C.wrap(f.svg,f.w,f.h)}</div><div class="txt"><span class="kind drawn">Drawn</span><b>${f.caption}</b><div class="src">field "${t}" · version ${i+1}</div>${used(FIELD_USE)}</div></div>`;}

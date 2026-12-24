@@ -55,6 +55,19 @@ header {
   border-radius: 8px;
 }
 .play-link:hover { background: var(--bio); }
+.cred-link {
+  color: #eeeae0;
+  text-decoration: none;
+  font: 800 13px/1 'Barlow', sans-serif;
+  border: 1.5px solid #555;
+  padding: 7px 12px;
+  border-radius: 8px;
+}
+.cred-link:hover { border-color: #fff; background: #222; }
+.lb-credit { color: #94a3b8; font-size: 13px; margin-top: 6px; }
+.lb-credit a { color: #facc15; text-decoration: underline; }
+.foot-credits { text-align: center; font: 600 13px/1.4 'Barlow', sans-serif; color: var(--muted); padding: 0 18px 28px; }
+.foot-credits a { color: var(--bio); font-weight: 700; text-decoration: underline; }
 
 .fbar {
   position: sticky;
@@ -151,6 +164,7 @@ main { max-width: 1320px; margin: 0 auto; padding: 18px 18px 50px; }
   <a class="brand" href="/"><img src="/img/mascot/head-pixel-hd.webp" alt="">Cakebread <span>Science</span></a>
   <span class="hdr-tag">Five Kingdoms · Real Photo Gallery</span>
   <a class="play-link" href="game.html">← Play Game</a>
+  <a class="cred-link" href="credits.html">Photo Credits</a>
 </header>
 
 <nav class="fbar">
@@ -163,6 +177,7 @@ main { max-width: 1320px; margin: 0 auto; padding: 18px 18px 50px; }
 <main>
   <div class="grid" id="grid"></div>
 </main>
+<footer class="foot-credits">All 156 photographs are openly licensed (CC0, Public Domain, CC BY, or CC BY-SA) — <a href="credits.html">full photo credits &amp; sources</a>.</footer>
 
 <div class="lb" id="lb">
   <img id="lb-img" alt="">
@@ -172,6 +187,7 @@ main { max-width: 1320px; margin: 0 auto; padding: 18px 18px 50px; }
 
 <script src="organisms_data.js"></script>
 <script src="organisms_images.js"></script>
+<script src="organisms_credits.js"></script>
 <script>
 (function () {
   'use strict';
@@ -185,7 +201,9 @@ main { max-width: 1320px; margin: 0 auto; padding: 18px 18px 50px; }
   ];
   const KMAP = Object.fromEntries(KINGDOMS.map(k => [k.key, k]));
   const IMG_MAP = window.organismImages || {};
+  const CREDITS = window.organismCredits || {};
   const DATA = window.sectionOrganisms || {};
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
 
   const ALL = [];
   KINGDOMS.slice(1).forEach(k => {
@@ -236,7 +254,9 @@ main { max-width: 1320px; margin: 0 auto; padding: 18px 18px 50px; }
       `;
       card.onclick = () => {
         document.getElementById('lb-img').src = o.photo;
-        document.getElementById('lb-cap').innerHTML = `<b>${o.common}</b> (<i>${o.scientific}</i>) · <b>${km.label}</b><br><span style="color:#cbd5e1;font-size:14px">${km.clue}</span>`;
+        const cr = CREDITS[o.scientific];
+        const crHtml = cr ? `<div class="lb-credit">Photo: ${esc(cr.author)} · <a href="${esc(cr.licenseUrl)}" target="_blank" rel="noopener">${esc(cr.license)}</a> · <a href="${esc(cr.url)}" target="_blank" rel="noopener">${esc(cr.source)} ↗</a></div>` : '';
+        document.getElementById('lb-cap').innerHTML = `<b>${o.common}</b> (<i>${o.scientific}</i>) · <b>${km.label}</b><br><span style="color:#cbd5e1;font-size:14px">${km.clue}</span>${crHtml}`;
         document.getElementById('lb').classList.add('show');
       };
       g.appendChild(card);

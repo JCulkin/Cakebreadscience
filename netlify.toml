@@ -236,30 +236,6 @@
   force = true
 
 [[redirects]]
-  from = "https://cakebreadscience.com/ai-use"
-  to = "/404.html"
-  status = 404
-  force = true
-
-[[redirects]]
-  from = "https://cakebreadscience.com/ai-use/*"
-  to = "/404.html"
-  status = 404
-  force = true
-
-[[redirects]]
-  from = "https://www.cakebreadscience.com/ai-use"
-  to = "/404.html"
-  status = 404
-  force = true
-
-[[redirects]]
-  from = "https://www.cakebreadscience.com/ai-use/*"
-  to = "/404.html"
-  status = 404
-  force = true
-
-[[redirects]]
   from = "https://cakebreadscience.com/how-to-use/science-of-learning"
   to = "/404.html"
   status = 404
@@ -606,11 +582,6 @@
 
 [[headers]]
   for = "/research/*"
-  [headers.values]
-    X-Robots-Tag = "noindex, nofollow"
-
-[[headers]]
-  for = "/ai-use/*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
 

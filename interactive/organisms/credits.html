@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Five Kingdoms Photo Credits — Cakebread Science</title>
+<meta name="description" content="Open-licence photo attributions (CC0, Public Domain, CC BY and CC BY-SA) for all 156 photographs in Five Kingdoms & Organisms and Cell Game.">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="canonical" href="https://cakebreadscience.com/interactive/organisms/credits.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #eeeae0;
+  --paper: #ffffff;
+  --soft: #f6f4ee;
+  --ink: #111111;
+  --muted: #525866;
+  --line: #d4cec0;
+  --bio: #005e22;
+  --bio2: #00a03a;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Barlow', Arial, sans-serif; background: var(--bg); color: var(--ink); min-height: 100vh; }
+header {
+  background: #111;
+  color: #eeeae0;
+  border-bottom: 3px solid var(--bio2);
+  padding: 10px 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px 14px;
+  flex-wrap: wrap;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 900 clamp(20px, 4vw, 26px)/1 'Barlow Condensed', sans-serif;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #eeeae0;
+}
+.brand img { width: 30px; height: 30px; object-fit: contain; display: block; }
+.brand span { color: var(--bio2); }
+.hdr-tag { font: 800 12px/1 'Barlow', sans-serif; text-transform: uppercase; letter-spacing: 1.6px; color: #9ca3af; }
+.hdr-links { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+.hbtn {
+  color: #eeeae0;
+  text-decoration: none;
+  font: 800 13px/1 'Barlow', sans-serif;
+  border: 1.5px solid #555;
+  padding: 7px 12px;
+  border-radius: 8px;
+}
+.hbtn:hover { border-color: #fff; background: #222; }
+.hbtn.go { background: var(--bio2); border-color: var(--bio2); color: #fff; }
+.hbtn.go:hover { background: var(--bio); border-color: var(--bio); }
+
+main { max-width: 1180px; margin: 0 auto; padding: 20px 18px 54px; }
+.intro {
+  background: var(--paper);
+  border: 2.5px solid var(--ink);
+  border-radius: 14px;
+  box-shadow: 4px 4px 0 var(--ink);
+  padding: 16px 18px;
+  margin-bottom: 16px;
+}
+.intro h1 { font: 900 clamp(24px, 4vw, 32px)/1.05 'Barlow Condensed', sans-serif; text-transform: uppercase; margin-bottom: 6px; }
+.intro p { font-size: 15px; color: #333; line-height: 1.45; }
+.summary { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.schip {
+  font: 800 12.5px/1 'Barlow', sans-serif;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--soft);
+  border: 1.5px solid var(--ink);
+}
+
+.fbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.pills { display: flex; gap: 6px; flex-wrap: wrap; }
+.fpill {
+  border: 2px solid var(--ink);
+  background: #fff;
+  color: var(--ink);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font: 800 13px/1 'Barlow', sans-serif;
+  cursor: pointer;
+}
+.fpill.on { background: #111; color: #facc15; }
+.search {
+  border: 2px solid var(--ink);
+  background: #fff;
+  border-radius: 999px;
+  padding: 6px 13px;
+  font: 600 14px/1 'Barlow', sans-serif;
+  width: min(250px, 100%);
+}
+
+.tbl-wrap {
+  background: var(--paper);
+  border: 2.5px solid var(--ink);
+  border-radius: 14px;
+  overflow-x: auto;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 640px; }
+th, td { padding: 9px 11px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: middle; }
+th {
+  background: #111;
+  color: #eeeae0;
+  font: 900 14px/1 'Barlow Condensed', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+tr:last-child td { border-bottom: 0; }
+.mini { width: 64px; height: 48px; object-fit: cover; border-radius: 6px; border: 1.5px solid var(--ink); display: block; background: #e5e0d5; }
+.cname { font-weight: 800; color: var(--ink); }
+.sname { font-style: italic; color: var(--muted); font-size: 12.5px; }
+.ktag { font: 900 11px/1 'Barlow Condensed', sans-serif; letter-spacing: .6px; text-transform: uppercase; }
+.lic {
+  display: inline-block;
+  font: 800 12px/1 'Barlow', sans-serif;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1.5px solid var(--ink);
+  background: #dcfce7;
+  color: #14532d;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.lic.by { background: #fef9c3; color: #713f12; }
+.lic:hover { filter: brightness(0.95); }
+a.src-link { color: var(--bio); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
+a.src-link:hover { color: #111; }
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="/"><img src="/img/mascot/head-pixel-hd.webp" alt="">Cakebread <span>Science</span></a>
+  <span class="hdr-tag">Five Kingdoms · Photo Credits</span>
+  <div class="hdr-links">
+    <a class="hbtn" href="gallery.html">Gallery</a>
+    <a class="hbtn go" href="game.html">← Play Game</a>
+  </div>
+</header>
+
+<main>
+  <section class="intro">
+    <h1>Open-Licence Photograph Credits</h1>
+    <p>Every organism photograph in <strong>Five Kingdoms &amp; Organisms</strong> (and the 14 shared species photos in <strong>Cell Game</strong>) is hosted locally from openly licensed photographs on Wikimedia Commons and iNaturalist under <strong>Public Domain</strong>, <strong>CC0 1.0</strong>, <strong>CC BY</strong>, or <strong>CC BY-SA</strong> licences. All images have been resized and converted to WebP for classroom speed.</p>
+    <div class="summary" id="summary"></div>
+  </section>
+
+  <div class="fbar">
+    <div class="pills" id="pills"></div>
+    <input type="search" class="search" id="search" placeholder="Search species or photographer…" aria-label="Search species or photographer">
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:76px">Photo</th>
+          <th>Organism</th>
+          <th>Kingdom</th>
+          <th>Photographer / Author</th>
+          <th>Licence</th>
+          <th>Source</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+</main>
+
+<script src="organisms_data.js"></script>
+<script src="organisms_images.js"></script>
+<script src="organisms_credits.js"></script>
+<script>
+(function () {
+  'use strict';
+  const KINGDOMS = [
+    { key: 'all',         label: 'All',         color: '#111111' },
+    { key: 'animals',     label: 'Animals',     color: '#1d4ed8' },
+    { key: 'plants',      label: 'Plants',      color: '#15803d' },
+    { key: 'fungi',       label: 'Fungi',       color: '#7e22ce' },
+    { key: 'bacteria',    label: 'Bacteria',    color: '#c8001e' },
+    { key: 'protoctists', label: 'Protoctists', color: '#b45309' }
+  ];
+  const KMAP = Object.fromEntries(KINGDOMS.map(k => [k.key, k]));
+  const IMG_MAP = window.organismImages || {};
+  const CREDITS = window.organismCredits || {};
+  const DATA = window.sectionOrganisms || {};
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+
+  const ALL = [];
+  KINGDOMS.slice(1).forEach(k => {
+    (DATA[k.key] || []).forEach(o => {
+      const fn = IMG_MAP[o.scientific];
+      if (!fn) return;
+      const cr = CREDITS[o.scientific] || {};
+      ALL.push({
+        common: o.common,
+        scientific: o.scientific,
+        kingdom: k.key,
+        photo: 'images/' + fn,
+        author: cr.author || 'Open-licence contributor',
+        license: cr.license || 'CC BY',
+        licenseUrl: cr.licenseUrl || 'https://creativecommons.org/licenses/by/4.0/',
+        source: cr.source || 'Wikimedia Commons',
+        url: cr.url || ''
+      });
+    });
+  });
+
+  // Render licence breakdown chips
+  const licCounts = {};
+  ALL.forEach(o => { licCounts[o.license] = (licCounts[o.license] || 0) + 1; });
+  const sumBox = document.getElementById('summary');
+  sumBox.innerHTML = `<span class="schip">${ALL.length} total photographs</span>` +
+    Object.entries(licCounts).sort((a, b) => b[1] - a[1])
+      .map(([k, n]) => `<span class="schip">${esc(k)}: ${n}</span>`).join('');
+
+  let curK = 'all';
+  let curQ = '';
+
+  function renderPills() {
+    const box = document.getElementById('pills');
+    box.innerHTML = '';
+    KINGDOMS.forEach(k => {
+      const n = k.key === 'all' ? ALL.length : ALL.filter(o => o.kingdom === k.key).length;
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'fpill' + (curK === k.key ? ' on' : '');
+      b.textContent = `${k.label} (${n})`;
+      b.onclick = () => { curK = k.key; renderPills(); renderRows(); };
+      box.appendChild(b);
+    });
+  }
+
+  function renderRows() {
+    const tb = document.getElementById('rows');
+    const q = curQ.toLowerCase();
+    const list = ALL.filter(o => {
+      if (curK !== 'all' && o.kingdom !== curK) return false;
+      if (q && !o.common.toLowerCase().includes(q) && !o.scientific.toLowerCase().includes(q) && !o.author.toLowerCase().includes(q)) return false;
+      return true;
+    });
+    tb.innerHTML = list.map(o => {
+      const km = KMAP[o.kingdom];
+      const isBy = /^CC BY/i.test(o.license);
+      const srcCell = o.url
+        ? `<a class="src-link" href="${esc(o.url)}" target="_blank" rel="noopener">${esc(o.source)} ↗</a>`
+        : esc(o.source);
+      return `<tr>
+        <td><img class="mini" loading="lazy" decoding="async" src="${esc(o.photo)}" alt="${esc(o.common)}"></td>
+        <td><div class="cname">${esc(o.common)}</div><div class="sname">${esc(o.scientific)}</div></td>
+        <td><span class="ktag" style="color:${km.color}">${esc(km.label)}</span></td>
+        <td>${esc(o.author)}</td>
+        <td><a class="lic${isBy ? ' by' : ''}" href="${esc(o.licenseUrl)}" target="_blank" rel="noopener">${esc(o.license)}</a></td>
+        <td>${srcCell}</td>
+      </tr>`;
+    }).join('');
+  }
+
+  document.getElementById('search').addEventListener('input', e => { curQ = e.target.value.trim(); renderRows(); });
+  renderPills();
+  renderRows();
+})();
+</script>
+</body>
+</html>

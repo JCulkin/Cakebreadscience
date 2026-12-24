@@ -255,6 +255,12 @@ main {
   text-transform: uppercase;
 }
 .org-sci { font: 600 13.5px/1.2 'Barlow', sans-serif; font-style: italic; color: var(--muted); }
+.org-credit { font: 600 10.5px/1.25 'Barlow', sans-serif; color: var(--muted); margin-top: 4px; }
+.org-credit a { color: var(--muted); text-decoration: underline; }
+.solo-credit { font: 600 12px/1.3 'Barlow', sans-serif; color: var(--muted); margin-top: 4px; }
+.solo-credit a { color: var(--bio); text-decoration: underline; }
+.foot-credits { text-align: center; font: 600 13px/1.4 'Barlow', sans-serif; color: var(--muted); padding: 10px 18px 22px; }
+.foot-credits a { color: var(--bio); font-weight: 700; text-decoration: underline; }
 .k-badge {
   display: inline-block;
   margin-top: 2px;
@@ -417,6 +423,7 @@ main {
     <button type="button" class="mtab" id="tab-solo" role="tab" aria-selected="false">Solo Kingdom Quiz</button>
   </div>
   <a class="gal-link" href="gallery.html">Gallery ↗</a>
+  <a class="gal-link" href="credits.html">Credits</a>
 </header>
 
 <main>
@@ -472,9 +479,12 @@ main {
   </section>
 </main>
 
+<footer class="foot-credits">All 156 organism photographs are openly licensed (CC0, Public Domain, CC BY, or CC BY-SA) — <a href="credits.html">view full photo credits &amp; sources</a>.</footer>
+
 <script src="/js/game-gate.js" data-mode="log"></script>
 <script src="organisms_data.js"></script>
 <script src="organisms_images.js"></script>
+<script src="organisms_credits.js"></script>
 <script>
 (function () {
   'use strict';
@@ -488,7 +498,16 @@ main {
   ];
   const KMAP = Object.fromEntries(KINGDOMS.map(k => [k.key, k]));
   const IMG_MAP = window.organismImages || {};
+  const CREDITS = window.organismCredits || {};
   const DATA = window.sectionOrganisms || {};
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+  function creditLine(sci) {
+    const cr = CREDITS[sci];
+    if (!cr) return '';
+    const lic = cr.licenseUrl ? `<a href="${esc(cr.licenseUrl)}" target="_blank" rel="noopener">${esc(cr.license)}</a>` : esc(cr.license);
+    const src = cr.url ? `<a href="${esc(cr.url)}" target="_blank" rel="noopener">${esc(cr.source)}</a>` : esc(cr.source);
+    return `Photo: ${esc(cr.author)} (${lic}, ${src})`;
+  }
 
   // Build clean list of real-photo-only organisms
   const ALL = [];
@@ -619,10 +638,11 @@ main {
             <div class="org-common">${org.common}</div>
             <div class="org-sci">${org.scientific}</div>
             <span class="k-badge" style="background:${km.color}">${km.label}</span>
+            ${CREDITS[org.scientific] ? `<div class="org-credit">${creditLine(org.scientific)}</div>` : ''}
           </div>
         </div>
       `;
-      card.onclick = () => card.classList.add('revealed');
+      card.onclick = e => { if (e.target.closest('a')) return; card.classList.add('revealed'); };
       grid.appendChild(card);
     });
 
@@ -706,8 +726,10 @@ main {
     const fb = $('solo-fb');
     fb.classList.remove('hidden');
     fb.classList.toggle('bad', !ok);
+    const crLine = creditLine(item.scientific);
     $('solo-fb-txt').innerHTML =
-      `<b>${ok ? '✓ Correct!' : '✗ Not quite.'}</b> <b>${item.common}</b> (<i>${item.scientific}</i>) is in <b>${km.label}</b> — ${km.clue}`;
+      `<b>${ok ? '✓ Correct!' : '✗ Not quite.'}</b> <b>${item.common}</b> (<i>${item.scientific}</i>) is in <b>${km.label}</b> — ${km.clue}` +
+      (crLine ? `<div class="solo-credit">${crLine}</div>` : '');
     $('solo-next').textContent = quiz.i === quiz.list.length - 1 ? 'See score →' : 'Next →';
   }
 

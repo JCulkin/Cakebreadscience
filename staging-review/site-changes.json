@@ -52,10 +52,10 @@
     {
       "id": "ai-use-page",
       "category": "other",
-      "status": "review",
-      "date": "2026-12-07",
+      "status": "checked",
+      "date": "2026-12-24",
       "title": "Public AI Use Disclosure Page (/ai-use/)",
-      "summary": "Plain-English AI transparency page aligned to DAIU (daiu.org), the UK DfE Generative AI Product Safety Standards (Jan 2026), and JCQ / AI Assessment Scale guidance — with a layer-by-layer table, 5 student safeguards, and honest student advice. Blocked on live cakebreadscience.com until approved.",
+      "summary": "Plain-English AI transparency page aligned to DAIU (daiu.org), the UK DfE Generative AI Product Safety Standards (Jan 2026), and JCQ / AI Assessment Scale guidance — with a layer-by-layer table, 5 student safeguards, and honest student advice. Approved for live cakebreadscience.com.",
       "previewUrl": "/ai-use/"
     },
     {

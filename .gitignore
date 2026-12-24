@@ -29,3 +29,10 @@ desktop.ini
 *.temp
 _tmp_*
 .cache/
+
+# Local-only PPTX slide screenshots for http://localhost:8765/lessons/diff/ (~101 MB).
+# Keep lessons/diff/pptx/*/manifest.json tracked so CI build_diff.py --check stays green.
+lessons/diff/pptx/**/*.webp
+lessons/diff/pptx/**/*.jpg
+lessons/diff/pptx/**/*.jpeg
+lessons/diff/pptx/**/*.png
