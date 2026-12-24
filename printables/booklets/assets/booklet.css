@@ -73,6 +73,9 @@
   background: #fafafa; border-radius: 1.2mm; padding: 1.4mm 2.5mm; margin: 1.4mm 0 0; font-size: 9.3pt;
 }
 .ps .trap-q .claim { font-style: italic; color: #222; margin: .5mm 0; }
+.ps .dg { text-align: center; margin: 1.4mm 0 2mm; }
+.ps .dg svg { max-height: 48mm !important; width: auto !important; max-width: 100% !important; height: auto !important; display: block; margin: 0 auto; }
+.ps .dg[style*="33mm"] svg { max-height: 36mm !important; }
 .ps .end-exam {
   text-align: center; font-weight: 800; font-size: 9.5pt; letter-spacing: 1.5px;
   text-transform: uppercase; border-top: 1.5px solid #111; border-bottom: 1.5px solid #111;

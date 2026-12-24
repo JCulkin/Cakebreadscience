@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" width="800" height="300" role="img" aria-label="Greyscale Biology reproduction and inheritance motif: flower cross-section and 2x2 Punnett square">
+  <g fill="none" stroke="#1a1a1a" stroke-linecap="round" stroke-linejoin="round" opacity="0.28">
+    <!-- Insect-pollinated flower (B3.3) -->
+    <g transform="translate(486,60)">
+      <path d="M 56 178 L 56 122" stroke-width="4.4"/>
+      <path d="M 56 122 C 20 122, 6 76, 32 48 C 44 68, 50 86, 56 122 Z" stroke-width="3.6"/>
+      <path d="M 56 122 C 92 122, 106 76, 80 48 C 68 68, 62 86, 56 122 Z" stroke-width="3.6"/>
+      <path d="M 56 118 L 56 36" stroke-width="3.8"/>
+      <ellipse cx="56" cy="28" rx="14" ry="8" stroke-width="3.6"/>
+      <path d="M 42 104 L 24 62 M 70 104 L 88 62" stroke-width="3.2"/>
+      <circle cx="22" cy="56" r="6" fill="#1a1a1a" stroke="none"/>
+      <circle cx="90" cy="56" r="6" fill="#1a1a1a" stroke="none"/>
+    </g>
+    <!-- 2x2 Punnett square + pedigree node (B3.22, B3.24) -->
+    <g transform="translate(636,74)">
+      <rect x="0" y="0" width="114" height="114" rx="8" stroke-width="4.4"/>
+      <line x1="57" y1="0" x2="57" y2="114" stroke-width="3.4"/>
+      <line x1="0" y1="57" x2="114" y2="57" stroke-width="3.4"/>
+      <circle cx="28" cy="28" r="12" stroke-width="3.4"/>
+      <circle cx="86" cy="28" r="12" stroke-width="3.4" stroke-dasharray="4 4"/>
+      <circle cx="28" cy="86" r="12" stroke-width="3.4" stroke-dasharray="4 4"/>
+      <circle cx="86" cy="86" r="12" fill="#1a1a1a" stroke="none"/>
+      <path d="M 16 146 L 98 146 M 57 146 L 57 166" stroke-width="3.2"/>
+      <rect x="4" y="136" width="16" height="16" stroke-width="3"/>
+      <circle cx="106" cy="144" r="9" stroke-width="3"/>
+    </g>
+  </g>
+</svg>

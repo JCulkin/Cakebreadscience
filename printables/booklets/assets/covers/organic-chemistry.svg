@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" width="800" height="300" role="img" aria-label="Chemistry organic motif: fractional distillation column and ethene displayed formula">
+  <g fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round" opacity="0.35">
+    <!-- Fractional distillation column (C4.8) -->
+    <g transform="translate(490,48)">
+      <rect x="26" y="8" width="60" height="196" rx="22" stroke-width="4.4"/>
+      <line x1="30" y1="56" x2="82" y2="56" stroke-width="2.6" stroke-dasharray="6 5"/>
+      <line x1="30" y1="104" x2="82" y2="104" stroke-width="2.6" stroke-dasharray="6 5"/>
+      <line x1="30" y1="152" x2="82" y2="152" stroke-width="2.6" stroke-dasharray="6 5"/>
+      <path d="M 86 34 L 116 34 M 86 80 L 116 80 M 86 128 L 116 128 M 86 176 L 116 176" stroke-width="3.6"/>
+      <path d="M 0 176 L 26 176" stroke-width="4.2"/>
+    </g>
+    <!-- Ethene C=C displayed formula (C4.23) -->
+    <g transform="translate(642,102)">
+      <line x1="34" y1="42" x2="80" y2="42" stroke-width="4.2"/>
+      <line x1="34" y1="54" x2="80" y2="54" stroke-width="4.2"/>
+      <line x1="34" y1="48" x2="8" y2="18" stroke-width="3.8"/>
+      <line x1="34" y1="48" x2="8" y2="78" stroke-width="3.8"/>
+      <line x1="80" y1="48" x2="106" y2="18" stroke-width="3.8"/>
+      <line x1="80" y1="48" x2="106" y2="78" stroke-width="3.8"/>
+      <circle cx="34" cy="48" r="9" fill="#ffffff" stroke="none"/>
+      <circle cx="80" cy="48" r="9" fill="#ffffff" stroke="none"/>
+      <circle cx="8" cy="18" r="6" stroke-width="3.4"/><circle cx="8" cy="78" r="6" stroke-width="3.4"/>
+      <circle cx="106" cy="18" r="6" stroke-width="3.4"/><circle cx="106" cy="78" r="6" stroke-width="3.4"/>
+    </g>
+  </g>
+</svg>

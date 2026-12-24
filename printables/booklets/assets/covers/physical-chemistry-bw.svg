@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" width="800" height="300" role="img" aria-label="Greyscale Chemistry energetics and rates motif: reaction energy profile and gas syringe rate curve">
+  <g fill="none" stroke="#1a1a1a" stroke-linecap="round" stroke-linejoin="round" opacity="0.28">
+    <!-- Exothermic reaction profile with Ea & ΔH (C3.1, C3.8) -->
+    <g transform="translate(466,76)">
+      <path d="M 0 0 L 0 144 L 138 144" stroke-width="4.2"/>
+      <path d="M 8 54 L 38 54 C 54 54, 60 18, 72 18 C 84 18, 92 112, 108 112 L 134 112" stroke-width="4.6"/>
+      <line x1="38" y1="54" x2="96" y2="54" stroke-width="2.4" stroke-dasharray="5 5"/>
+      <path d="M 72 54 L 72 22 M 96 54 L 96 108" stroke-width="3"/>
+    </g>
+    <!-- Rate of reaction curve + steeper catalysed curve (C3.10) -->
+    <g transform="translate(632,76)">
+      <path d="M 0 0 L 0 144 L 132 144" stroke-width="4.2"/>
+      <path d="M 0 144 C 22 44, 54 34, 126 34" stroke-width="4.4"/>
+      <path d="M 0 144 C 46 82, 82 36, 126 34" stroke-width="3.6" stroke-dasharray="8 6"/>
+    </g>
+  </g>
+</svg>

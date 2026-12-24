@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="/favicon.png">
+<title>Chemistry – Long Answer Practice | IGCSE</title>
+<style>
+  :root {
+    --text: #1d1d1f;
+    --muted: #6b6b70;
+    --line: #e3e3e6;
+    --soft: #f6f6f7;
+    --accent: #c8001e;
+    --good: #1f8a4c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--text);
+    background: #fff;
+    line-height: 1.55;
+    font-size: 16px;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 20px 80px; }
+  header h1 { font-size: 1.7rem; margin: 0 0 4px; }
+  header p { margin: 0; color: var(--muted); }
+  .q {
+    border-top: 1px solid var(--line);
+    padding: 36px 0 8px;
+    margin-top: 36px;
+  }
+  .meta { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 10px; }
+  .meta h2 { font-size: 1.15rem; margin: 0; }
+  .meta .marks { color: var(--muted); font-size: .9rem; white-space: nowrap; }
+  .spec { color: var(--muted); font-size: .85rem; margin-bottom: 14px; }
+  .question p { margin: 0 0 10px; }
+  .question .ask { font-weight: 600; }
+  .part { margin-top: 14px; }
+
+  .guide {
+    background: var(--soft);
+    border-radius: 8px;
+    margin: 18px 0;
+    font-size: .95rem;
+  }
+  .guide summary {
+    cursor: pointer;
+    padding: 12px 18px;
+    font-size: .8rem;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--muted);
+    font-weight: 600;
+    list-style: none;
+  }
+  .guide summary::-webkit-details-marker { display: none; }
+  .guide summary::before { content: "+ "; }
+  .guide[open] summary::before { content: "− "; }
+  .guide ul { margin: 0; padding: 0 18px 14px 36px; }
+
+  nav.contents { margin-top: 24px; }
+  nav.contents ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+  nav.contents li { display: flex; align-items: baseline; gap: 10px; }
+  nav.contents .num {
+    flex: none; width: 22px; height: 22px; border-radius: 6px; background: var(--c); color: #fff;
+    font-size: .8rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center;
+  }
+  nav.contents a { color: var(--text); text-decoration: none; font-weight: 500; }
+  nav.contents a:hover { color: var(--c); }
+  nav.contents span.n { color: var(--muted); font-size: .9rem; }
+  .intro { margin-top: 24px; font-size: .95rem; color: #3a3a3e; }
+  .intro p { margin: 0 0 8px; }
+
+  .topic {
+    margin-top: 72px; padding: 16px 20px; border-radius: 10px;
+    border-left: 6px solid var(--c);
+    background: color-mix(in srgb, var(--c) 9%, white);
+  }
+  .topic h2 { font-size: 1.4rem; margin: 2px 0 0; color: var(--c); }
+  .topic .sec { margin: 0; color: var(--muted); font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; font-weight: 600; }
+  .topic + .q { border-top: none; margin-top: 0; }
+  .meta h2 { border-left: 3px solid var(--c); padding-left: 10px; }
+  .spec .tname { color: var(--c); font-weight: 600; }
+  body.hide-boxes .answers { display: none; }
+
+  /* Answers: first answer (black) and additional answer (purple) */
+  :root { --learn: #6b2fb3; --first: #1f8a4c; }
+  .answers { margin-top: 4px; }
+  .alabel { display: block; font-size: .8rem; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 10px 0 6px; }
+  .alabel .lock { display: none; text-transform: none; letter-spacing: 0; font-weight: 400; }
+  .q.revealed .alabel .lock { display: inline; }
+  .alabel.add { color: var(--learn); }
+  .alabel.add span { text-transform: none; letter-spacing: 0; font-weight: 400; }
+  textarea.first[readonly] { background: var(--soft); color: #333; }
+  .addwrap { display: none; }
+  .q.revealed .addwrap { display: block; }
+  textarea.add { color: var(--learn); border-color: color-mix(in srgb, var(--learn) 35%, white); min-height: 120px; }
+  textarea.add:focus { border-color: var(--learn); }
+
+  /* Two-state ticks */
+  .tickbtn {
+    width: 22px; height: 22px; border-radius: 5px; border: 1.5px solid #9a9aa0; background: #fff;
+    cursor: pointer; padding: 0; font: 700 14px/1 sans-serif; color: #fff; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .tickbtn[data-state="1"] { background: var(--first); border-color: var(--first); }
+  .tickbtn[data-state="1"]::after { content: "✓"; }
+  .tickbtn[data-state="2"] { background: var(--learn); border-color: var(--learn); }
+  .tickbtn[data-state="2"]::after { content: "+"; font-size: 17px; }
+  tr.got td { background: #eef8f1; }
+  tr.learned td { background: #f3edfb; }
+  tr.learned td:nth-child(3) { color: var(--learn); }
+  .tick-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+  .tick-legend .lg { width: 14px; height: 14px; border-radius: 3px; display: inline-block; margin-left: 8px; }
+  .tick-legend .lg:first-child { margin-left: 0; }
+  .tick-legend .lg.first { background: var(--first); }
+  .tick-legend .lg.learned { background: var(--learn); }
+  .score .s2wrap { color: var(--learn); }
+
+  /* Account bar */
+  .account { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 20px; padding: 10px 14px; border-radius: 8px; background: var(--soft); font-size: .9rem; }
+  #saveStatus { flex: 1 1 260px; color: #3a3a3e; }
+  #saveStatus[data-status="error"] { color: #b42318; }
+  #saveStatus[data-status="saved"] { color: var(--first); }
+  .account button { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; font: inherit; cursor: pointer; }
+  .account button:hover { border-color: var(--text); }
+  .account .banklink { color: var(--learn); font-weight: 600; text-decoration: none; }
+  .toolbar .sep { width: 1px; height: 18px; background: var(--line); }
+  .cover { display: none; }
+  .guide li { margin: 4px 0; }
+
+  textarea {
+    width: 100%;
+    min-height: 170px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font: inherit;
+    resize: vertical;
+  }
+  textarea:focus { outline: none; border-color: var(--accent); }
+
+  button.reveal {
+    margin-top: 12px;
+    background: none;
+    border: 1px solid var(--text);
+    color: var(--text);
+    border-radius: 999px;
+    padding: 8px 18px;
+    font: inherit;
+    font-size: .95rem;
+    cursor: pointer;
+  }
+  button.reveal:hover { background: var(--text); color: #fff; }
+
+  .ms { display: none; margin-top: 20px; }
+  .ms.open { display: block; }
+  .ms h3 { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 18px 0 8px; }
+  .ms .sub { font-weight: 600; font-size: .95rem; margin: 14px 0 4px; }
+  table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+  td { border-bottom: 1px solid var(--line); padding: 10px 6px; vertical-align: top; }
+  td.mp { width: 44px; color: var(--muted); font-weight: 600; }
+  td.mk { width: 36px; text-align: right; color: var(--muted); }
+  td.tick { width: 34px; }
+  td.tick input { width: 18px; height: 18px; accent-color: var(--good); cursor: pointer; }
+  tr.got td { background: #eef8f1; }
+  .score { margin-top: 10px; font-weight: 600; }
+  .score span { color: var(--good); }
+  .ms ul.notes { margin: 0; padding-left: 18px; font-size: .93rem; }
+  .ms ul.notes li { margin: 5px 0; }
+  .tip { border-left: 3px solid var(--accent); padding: 4px 0 4px 14px; margin-top: 18px; font-size: .95rem; }
+  .tip b { color: var(--accent); }
+  .sum { color: var(--muted); font-size: .9rem; margin: 6px 0 0; }
+
+  .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 20px; font-size: .9rem; color: var(--muted); }
+  .toolbar button {
+    background: none; border: 1px solid var(--line); border-radius: 6px;
+    padding: 6px 12px; font: inherit; color: var(--text); cursor: pointer;
+  }
+  .toolbar button:hover { border-color: var(--text); }
+  .toolbar label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+  .lines { display: none; }
+  table.ref td { font-size: .9rem; }
+
+  .print-only { display: none; }
+
+  @page {
+    size: A4; margin: 12mm 14mm;
+    @bottom-right { content: counter(page); font-family: Arial, sans-serif; font-size: 8pt; color: #666; }
+  }
+  @page cover { @bottom-right { content: none; } }
+  @media print {
+    :root { --muted: #444; --line: #999; }
+    body { font-size: 10.5pt; line-height: 1.35; color: #000; }
+    .wrap { max-width: none; padding: 0; }
+    .toolbar, nav.contents, textarea, button, .score, .sum, .answers, .account { display: none !important; }
+    .print-only { display: inline; }
+    a { color: #000; text-decoration: none; }
+    .ms, .ms.open { display: none; }
+
+    .spec { margin-bottom: 5pt; }
+    .question p { margin: 0 0 5pt; }
+    .part { margin-top: 5pt; }
+    .meta { margin-bottom: 3pt; }
+    .meta h2 { font-size: 12pt; }
+    .meta .marks { color: #000; font-weight: 600; }
+
+    /* Guidance: hidden unless chosen; printed as a plain boxed list */
+    .guide { display: none; }
+    body.p-guide .guide { display: block; background: none; border: 0.75pt solid #999; border-radius: 4px; margin: 6pt 0; }
+    .guide summary { display: none; }
+    .guide ul { padding: 4pt 12pt 6pt 26pt; }
+    .guide li { margin: 2pt 0; }
+    body.p-guide .guide::before { content: "Guidance"; display: block; padding: 5pt 12pt 0; font-size: 8.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+
+    /* ---------- Worksheet: fixed slots ----------
+       Every question is a fixed-height box: half an A4 page (or a full page
+       with guidance). The answer lines fill whatever space the question text
+       leaves, and anything that doesn't fit is clipped, so nothing can ever
+       spill onto the next page. */
+    header,
+    body:not(.p-ms) .topic { display: none; }
+    .meta h2 { border-left-width: 2.5pt; padding-left: 6pt; }
+    .tname { color: var(--c); font-weight: 700; }
+
+    /* ---------- Cover pages (always exactly two pages) ---------- */
+    .cover {
+      display: flex; flex-direction: column;
+      height: 268mm; overflow: hidden;
+      break-after: page; page: cover;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .cover-title { padding: 4mm 0 0; }
+    .ct-hero {
+      position: relative; overflow: hidden; border-radius: 2mm;
+      min-height: 66mm; padding: 10mm 84mm 10mm 9mm;
+      display: flex; flex-direction: column; justify-content: center;
+      background: #f3f3f3; color: #111; border: 1.5pt solid #111; margin-bottom: 7mm;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .ct-hero .ct-art {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: right center; z-index: 0;
+    }
+    .ct-hero > :not(.ct-art) { position: relative; z-index: 2; }
+    .ct-board { font-size: 9pt; letter-spacing: .1em; text-transform: uppercase; color: #444; font-weight: 700; }
+    .ct-title { font-size: 40pt; font-weight: 800; line-height: 1.02; margin: 3.5mm 0 1.5mm; color: #111; }
+    .ct-sub { font-size: 19pt; font-weight: 400; margin: 0; color: #222; }
+    .ct-desc { font-size: 11.5pt; max-width: 158mm; color: #333; margin: 0 2mm; }
+    .ct-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5mm; margin: 9mm 2mm 7mm; }
+    .ct-strip div { min-width: 0; border-radius: 2mm; padding: 3mm 3.5mm; min-height: 22mm; color: #fff; font-size: 9pt; font-weight: 700; line-height: 1.25; }
+    .ct-strip div b { display: block; font-size: 18pt; margin-bottom: 1.5mm; }
+    .ct-edition { display: inline-block; align-self: flex-start; border: 1pt solid #000; border-radius: 99px; padding: 2mm 5mm; margin-left: 2mm; font-size: 10pt; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+    .ct-name { margin-top: auto; margin-bottom: 12mm; padding: 0 2mm; display: grid; grid-template-columns: 1fr 1fr; gap: 9mm 10mm; font-size: 11pt; }
+    .ct-name div { border-bottom: .75pt solid #000; padding-bottom: 1mm; }
+    .ct-name div:first-child { grid-column: 1 / -1; }
+    .ct-foot { font-size: 9.5pt; color: #444; border-top: .75pt solid #bbb; padding: 3mm 2mm 0; margin-bottom: 4mm; }
+
+    .cover-contents { padding: 6mm 2mm 0; font-size: 10.5pt; }
+    .cover-contents h2 { font-size: 16pt; margin: 0 0 4mm; }
+    .cover-contents h3 { font-size: 11.5pt; margin: 7mm 0 2mm; }
+    .cc-table { width: 100%; border-collapse: collapse; }
+    .cc-table th { text-align: left; font-size: 8.5pt; text-transform: uppercase; letter-spacing: .06em; color: #555; border-bottom: 1pt solid #000; padding: 0 2mm 1.5mm; }
+    .cc-table td { border-bottom: .5pt solid #ccc; padding: 2.2mm 2mm; vertical-align: middle; }
+    .cc-table td.pg, .cc-table th.pg { text-align: right; width: 18mm; font-weight: 700; }
+    .cc-table td.qn { color: #555; width: 28mm; white-space: nowrap; }
+    .cc-badge { display: inline-block; width: 6mm; height: 6mm; border-radius: 1.5mm; color: #fff; font-size: 8.5pt; font-weight: 700; text-align: center; line-height: 6mm; margin-right: 3mm; }
+    .cc-name { font-weight: 600; }
+    .cover-contents ul { margin: 0; padding-left: 5mm; }
+    .cover-contents li { margin: 1.2mm 0; }
+    .cc-note { margin-top: auto; margin-bottom: 8mm; border: 1pt solid #000; border-radius: 2mm; padding: 3mm 4mm; }
+    body:not(.p-ms) .q {
+      height: 128mm;
+      margin: 0; padding: 3mm 0 3mm; border-top: none;
+      display: flex; flex-direction: column;
+      overflow: hidden;
+      break-inside: avoid;
+    }
+    body:not(.p-ms) .q.pg-start { break-before: page; }
+    body:not(.p-ms) #questions > section:first-of-type { break-before: auto; }
+    body:not(.p-ms) .q:not(.pg-start) { border-top: 0.75pt solid #999; padding-top: 4mm; }
+    .qbody { flex: none; }
+    .lines { display: block; flex: 1 1 0; min-height: 0; overflow: hidden; margin-top: 2mm; }
+    .ln { height: 7mm; border-bottom: 0.6pt solid #888; }
+
+    /* With guidance: one question per full page */
+    body.p-guide .q { height: 258mm; break-before: page; border-top: none !important; }
+    body.p-guide #questions > section:first-of-type { break-before: auto; }
+
+    /* ---------- Mark schemes: normal flowing document ---------- */
+    body.p-ms header h1 { font-size: 15pt; margin: 0; }
+    body.p-ms header p { color: #444; font-size: 9pt; }
+    body.p-ms .topic {
+      break-before: page; margin-top: 0; border-radius: 2mm; padding: 3mm 4mm;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    body.p-ms #questions > .topic:first-child { break-before: auto; margin-top: 10pt; }
+    body.p-ms .topic h2 { font-size: 14pt; margin: 1pt 0 0; }
+    body.p-ms .q { border-top: 0.75pt solid #999; margin-top: 10pt; padding-top: 8pt; }
+    body.p-ms .topic + .q { border-top: none; }
+    body.p-ms .qbody { break-inside: avoid; }
+    body.p-ms .lines { display: none; }
+    body.p-ms .ms { display: block; margin-top: 8pt; }
+    .ms h3 { color: #000; break-after: avoid; }
+    tr { break-inside: avoid; }
+    tr.got td, tr.learned td { background: none; color: inherit !important; }
+    td { padding: 4pt 4pt; }
+    td.tick input { display: none; }
+    td.tick::before { content: ""; display: inline-block; width: 9pt; height: 9pt; border: 0.75pt solid #000; }
+    .tip { border-left: 2pt solid #000; break-inside: avoid; }
+    .tip b { color: #000; }
+    .ms ul.notes li { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Chemistry — Long Answer Practice <span style="font-size:.55em;vertical-align:middle;padding:2px 8px;background:#fff1c9;color:#8a5a00;border:1px solid #e3bd52;border-radius:4px;text-transform:uppercase;letter-spacing:.05em">Under review</span></h1>
+    <p>Edexcel International GCSE Science (Double Award) · 4–6 mark questions</p>
+    <nav class="contents"><ul id="contents"></ul></nav>
+    <div class="intro">
+      <p><b>How to use this page.</b> Write your <b>first answer</b> before looking at anything else. When you reveal the mark scheme, your first answer is locked, and a purple <b>“What I've learned”</b> box appears for anything you missed.</p>
+      <p>Tick the mark scheme honestly: click once for a point that was in your first answer (green), click twice or right-click for a point you've only learned now (purple). Everything purple goes into <a class="banklink" href="learned.html">your learning bank</a>, which grows as you work through the questions. For extra guidance and mark schemes, look on <b>cakebreadscience</b>.</p>
+    </div>
+    <div class="account">
+      <span id="saveStatus"></span>
+      <button id="signIn" type="button" hidden style="display:none!important">Sign in with Google</button>
+      <button id="signOut" type="button" hidden style="display:none!important">Sign out</button>
+      <a class="banklink" href="learned.html">My learning bank →</a>
+    </div>
+    <div class="toolbar">
+      <label><input type="checkbox" id="hideBoxes"> hide answer boxes</label>
+      <span class="sep"></span>
+      <button id="printWorksheet" type="button">Print worksheet</button>
+      <label><input type="checkbox" id="printGuide"> include guidance</label>
+      <button id="printMS" type="button">Print mark schemes</button>
+    </div>
+  </header>
+  <div class="cover cover-title" id="coverTitle"></div>
+  <div class="cover cover-contents" id="coverContents"></div>
+  <div id="questions"></div>
+</div>
+
+<script src="/js/firebase-config.js"></script>
+<script src="/js/admin-config.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+<script src="/js/account.js" data-bar data-back="/printables/booklets/" data-back-label="Exam booklets" data-section="Chemistry 6-markers"></script>
+<script src="/js/course.js"></script>
+<script src="questions-data.js"></script>
+<script src="tracker.js"></script>
+<script>
+const Store = window.LongAnswerStore;
+const painters = [];
+const root = document.getElementById("questions");
+const nav = document.getElementById("contents");
+
+function specPts(specStr) {
+  const pts = [];
+  String(specStr || "").replace(/(\d+)\.(\d+)(?:\s*[–-]\s*(?:\d+\.)?(\d+))?/g, (_, maj, a, b) => {
+    const lo = +a, hi = b ? +b : lo;
+    for (let n = lo; n <= hi; n++) pts.push(`C${maj}.${n}`);
+  });
+  return pts;
+}
+const SA_MODE = !!(window.CBSCourse && CBSCourse.sa && CBSCourse.SA);
+const ACTIVE_TOPICS = SA_MODE
+  ? TOPICS.map(t => ({ ...t, questions: t.questions.filter(q => { const pts = specPts(q.spec); return !pts.length || pts.some(p => CBSCourse.SA.has(p)); }) })).filter(t => t.questions.length)
+  : TOPICS;
+if (SA_MODE) {
+  const hp = document.querySelector("header p");
+  if (hp) hp.textContent = "Edexcel International GCSE Science (Single Award) · 4–6 mark questions";
+}
+
+ACTIVE_TOPICS.forEach(t => {
+  nav.insertAdjacentHTML("beforeend",
+    `<li style="--c:${t.color}"><span class="num">${t.num}</span><a href="#${t.id}">${t.name}</a> <span class="n">· ${t.questions.length} questions</span></li>`);
+  root.insertAdjacentHTML("beforeend",
+    `<div class="topic" id="${t.id}" style="--c:${t.color}"><p class="sec">${t.section}</p><h2>${t.name}</h2></div>`);
+  t.questions.forEach((q, i) => renderQuestion(q, i, t));
+});
+
+function renderQuestion(q, i, t) {
+  const sec = document.createElement("section");
+  sec.className = "q" + (i % 2 === 0 ? " pg-start" : "");
+  sec.id = q.id;
+  sec.style.setProperty("--c", t.color);
+
+  const rows = q.scheme.map(r => `
+    <tr data-mp="${r[0]}">
+      <td class="tick"><button type="button" class="tickbtn" data-state="0" aria-label="Point ${r[0]}: not ticked"></button></td>
+      <td class="mp">${r[0]}</td>
+      <td>${r[1]}</td>
+      <td class="mk">${r[2]}</td>
+    </tr>`).join("");
+
+  const sub = q.subTable ? `
+    <p class="sub">${q.subTable.heading}</p>
+    <table class="ref">
+      ${q.subTable.rows.map(r => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}
+    </table>` : "";
+
+  // Plenty of lines: in print the slot clips whatever doesn't fit.
+  const lines = `<div class="lines">${'<div class="ln"></div>'.repeat(40)}</div>`;
+
+  sec.innerHTML = `
+    <div class="qbody">
+      <div class="meta">
+        <h2>Q${i + 1}. ${q.title}</h2>
+        <span class="marks">(${q.marks} marks)</span>
+      </div>
+      <div class="spec"><span class="print-only"><span class="tname">${t.num} ${t.name}</span> · </span>Spec ${q.spec}</div>
+      <div class="question">${q.question}</div>
+
+      <details class="guide">
+        <summary>Show guidance</summary>
+        <ul>${q.guide.map(g => `<li>${g}</li>`).join("")}</ul>
+      </details>
+    </div>
+    ${lines}
+
+    <div class="answers">
+      <label class="alabel">Your first answer <span class="lock">· locked when you revealed the mark scheme</span></label>
+      <textarea class="first" maxlength="2500" placeholder="Write your answer here…"></textarea>
+      <div class="addwrap">
+        <label class="alabel add">What I've learned <span>· additional answer, added after seeing the mark scheme</span></label>
+        <textarea class="add" maxlength="2500" placeholder="Add the points you missed, in your own words…"></textarea>
+      </div>
+    </div>
+    <button class="reveal" type="button">Reveal mark scheme</button>
+
+    <div class="ms">
+      <h3>Mark scheme · Q${i + 1} · ${q.maxText}</h3>
+      <table class="points">${rows}</table>
+      <p class="sum tick-legend">
+        <span class="lg first"></span> click once: in my <b>first answer</b>
+        <span class="lg learned"></span> click twice or right-click: <b>learned</b> it from the mark scheme
+      </p>
+      <div class="score">First answer: <span class="s1">0</span> / ${q.max}
+        <span class="s2wrap">· With what you learned: <span class="s2">0</span> / ${q.max}</span></div>
+      ${sub}
+      <h3>Examiner notes</h3>
+      <ul class="notes">${q.notes.map(n => `<li>${n}</li>`).join("")}</ul>
+      <div class="tip"><b>Tip:</b> ${q.tip}</div>
+    </div>`;
+
+  const det = sec.querySelector("details.guide");
+  det.addEventListener("toggle", () => {
+    det.querySelector("summary").textContent = det.open ? "Hide guidance" : "Show guidance";
+  });
+
+  const first = sec.querySelector("textarea.first");
+  const add = sec.querySelector("textarea.add");
+  const btn = sec.querySelector(".reveal");
+  const ms = sec.querySelector(".ms");
+  const STATE_LABEL = ["not ticked", "in my first answer", "learned"];
+
+  // Show saved state for this question.
+  const paint = () => {
+    const e = Store.entry(q.id);
+    if (document.activeElement !== first) first.value = e.first || "";
+    if (document.activeElement !== add) add.value = e.add || "";
+    const revealed = !!e.revealedAt;
+    sec.classList.toggle("revealed", revealed);
+    first.readOnly = revealed;
+    const ticks = e.ticks || {};
+    sec.querySelectorAll("tr[data-mp]").forEach(tr => {
+      const st = ticks[tr.dataset.mp] || 0;
+      const b = tr.querySelector(".tickbtn");
+      b.dataset.state = st;
+      b.setAttribute("aria-label", `Point ${tr.dataset.mp}: ${STATE_LABEL[st]}`);
+      tr.classList.toggle("got", st === 1);
+      tr.classList.toggle("learned", st === 2);
+    });
+    sec.querySelector(".s1").textContent = Store.score(q, ticks, false);
+    sec.querySelector(".s2").textContent = Store.score(q, ticks, true);
+    if (!ms.classList.contains("open")) btn.textContent = revealed ? "Show mark scheme" : "Reveal mark scheme";
+  };
+  painters.push(paint);
+
+  first.addEventListener("input", () => {
+    const e = Store.entry(q.id);
+    if (e.revealedAt) return;
+    Store.update(q.id, { first: first.value, firstAt: Date.now() });
+  });
+  add.addEventListener("input", () => Store.update(q.id, { add: add.value, addAt: Date.now() }));
+
+  btn.addEventListener("click", () => {
+    const e = Store.entry(q.id);
+    if (!e.revealedAt) {
+      if (!first.value.trim() &&
+          !confirm("You haven't written a first answer yet. Reveal the mark scheme anyway? Your first answer will be locked.")) return;
+      Store.update(q.id, { first: first.value, revealedAt: Date.now() });
+    }
+    const open = ms.classList.toggle("open");
+    btn.textContent = open ? "Hide mark scheme" : "Show mark scheme";
+    paint();
+  });
+
+  // Ticks: click cycles none → first answer → learned → none. Right-click toggles learned.
+  const setTick = (mp, st) => {
+    const ticks = { ...(Store.entry(q.id).ticks || {}) };
+    ticks[mp] = st;
+    Store.update(q.id, { ticks });
+    paint();
+  };
+  sec.querySelectorAll("tr[data-mp]").forEach(tr => {
+    const b = tr.querySelector(".tickbtn");
+    b.addEventListener("click", () => setTick(tr.dataset.mp, (Number(b.dataset.state) + 1) % 3));
+    b.addEventListener("contextmenu", ev => {
+      ev.preventDefault();
+      setTick(tr.dataset.mp, Number(b.dataset.state) === 2 ? 0 : 2);
+    });
+  });
+
+  paint();
+  root.appendChild(sec);
+}
+
+// ---------- Cover pages ----------
+const MODES = {
+  plain: { label: "Worksheet" },
+  guided: { label: "Worksheet with guidance" },
+  ms: { label: "Mark schemes" }
+};
+
+function buildCovers(mode) {
+  const total = ACTIVE_TOPICS.reduce((a, t) => a + t.questions.length, 0);
+
+  // Page numbers are exact for worksheets: covers are pages 1–2, then
+  // two questions per page (or one per page with guidance).
+  let page = 3;
+  const rows = ACTIVE_TOPICS.map(t => {
+    const n = t.questions.length;
+    const start = page;
+    page += mode === "guided" ? n : Math.ceil(n / 2);
+    return `<tr>
+      <td><span class="cc-badge" style="background:${t.color}">${t.num}</span><span class="cc-name">${t.name}</span></td>
+      <td class="qn">${n} questions</td>
+      ${mode === "ms" ? "" : `<td class="pg">${start}</td>`}
+    </tr>`;
+  }).join("");
+
+  document.getElementById("coverTitle").innerHTML = `
+    <div class="ct-hero">
+      <img class="ct-art" src="../assets/covers/chemistry-6-markers-bw.svg" alt="">
+      <div class="ct-board">Edexcel International GCSE ${SA_MODE ? "Science (Single Award)" : "Science (Double Award)"}</div>
+      <div class="ct-title">Chemistry</div>
+      <div class="ct-sub">Long Answer Practice</div>
+    </div>
+    <p class="ct-desc">${total} exam-style 4–6 mark questions covering every topic in Chemistry sections 1–4, in specification order.</p>
+    <div class="ct-strip">${ACTIVE_TOPICS.map(t => `<div style="background:${t.color}"><b>${t.num}</b>${t.name}</div>`).join("")}</div>
+    <span class="ct-edition">${MODES[mode].label}</span>
+    <div class="ct-name">
+      <div>Name</div><div>Class</div><div>Teacher</div>
+    </div>
+    <div class="ct-foot">For extra guidance and mark schemes, look on <b>cakebreadscience</b>.</div>`;
+
+  const howTo = mode === "ms" ? `
+      <li>Mark schemes are in the same order as the questions, one topic at a time.</li>
+      <li>Tick the box next to each point the answer earns, then apply the cap at the top of the scheme (for example “any 4 from 6”).</li>
+      <li>Check the examiner notes before awarding a point: they say what to <b>allow</b>, <b>reject</b> and <b>ignore</b>.</li>
+      <li>Some questions have part caps (for example “(c) any 3 from 6”) or a “max” rule if the main idea is missing.</li>` : `
+      <li>Read the whole question first. The number of marks tells you how many separate points the examiner wants.</li>
+      <li>Aim for one clear, creditworthy point per mark — and then one more, in case one doesn't score.</li>
+      ${mode === "guided" ? "<li>Each question has a guidance box with the key equations and ideas. Use it to plan your answer, but write the answer in your own words.</li>" : "<li>Guidance for each question is available on the online version of this page.</li>"}
+      <li>For calculations: write the equation, substitute with units converted, then give the answer with a unit. Each step can earn a mark.</li>
+      <li>When you've finished, mark your work with the mark scheme and write down anything you missed.</li>`;
+
+  document.getElementById("coverContents").innerHTML = `
+    <h2>Contents</h2>
+    <table class="cc-table">
+      <thead><tr><th>Topic</th><th>Questions</th>${mode === "ms" ? "" : '<th class="pg">Page</th>'}</tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+    <h3>How to use this booklet</h3>
+    <ul>${howTo}</ul>
+    <h3>How the mark schemes work</h3>
+    <ul>
+      <li>Mark schemes list more creditworthy points than there are marks, so there is more than one route to full marks.</li>
+      <li>Bold words in a marking point are the key idea the examiner is looking for.</li>
+      <li>Vague words like “it affects it” or “energy is lost” rarely score. Be specific.</li>
+    </ul>
+    <div class="cc-note">For extra guidance and full mark schemes for every question, look on <b>cakebreadscience</b>.</div>`;
+}
+
+buildCovers("plain");
+
+// ---------- Account / saving ----------
+const statusEl = document.getElementById("saveStatus");
+const signInBtn = document.getElementById("signIn");
+const signOutBtn = document.getElementById("signOut");
+const STATUS_TEXT = {
+  local: "Answers are saved on this device only. Sign in to save them to your account.",
+  loading: "Loading your answers…",
+  saving: "Saving…",
+  saved: "All answers saved to your account.",
+  error: "Couldn't save to your account — answers are kept on this device and will retry."
+};
+const renderAccount = () => {
+  const u = Store.user;
+  statusEl.textContent = (u ? (u.displayName ? `Signed in as ${u.displayName}. ` : "Signed in. ") : "") + STATUS_TEXT[Store.status];
+  statusEl.dataset.status = Store.status;
+  signInBtn.hidden = !Store.available || !!u;
+  signOutBtn.hidden = !u;
+};
+Store.onChange(() => { renderAccount(); painters.forEach(p => p()); });
+signInBtn.addEventListener("click", () => Store.signIn());
+signOutBtn.addEventListener("click", () => Store.signOut());
+Store.init();
+renderAccount();
+painters.forEach(p => p());
+
+// ---------- Screen options ----------
+document.getElementById("hideBoxes").addEventListener("change", e => {
+  document.body.classList.toggle("hide-boxes", e.target.checked);
+});
+
+// ---------- Printing ----------
+let guideState = [];
+function openGuidesForPrint() {
+  const all = document.querySelectorAll("details.guide");
+  guideState = [...all].map(d => d.open);
+  all.forEach(d => d.open = true);
+}
+function restoreGuides() {
+  document.querySelectorAll("details.guide").forEach((d, i) => d.open = guideState[i]);
+  document.body.classList.remove("p-ms", "p-guide");
+  buildCovers("plain");
+}
+window.addEventListener("beforeprint", openGuidesForPrint);
+window.addEventListener("afterprint", restoreGuides);
+
+document.getElementById("printWorksheet").addEventListener("click", () => {
+  const guided = document.getElementById("printGuide").checked;
+  document.body.classList.remove("p-ms");
+  document.body.classList.toggle("p-guide", guided);
+  buildCovers(guided ? "guided" : "plain");
+  window.print();
+});
+document.getElementById("printMS").addEventListener("click", () => {
+  document.body.classList.remove("p-guide");
+  document.body.classList.add("p-ms");
+  buildCovers("ms");
+  window.print();
+});
+
+// Links from the Question Booklets page: ?print=worksheet | guided | ms opens the print dialog.
+(() => {
+  const mode = new URLSearchParams(location.search).get("print");
+  if (!["worksheet", "guided", "ms"].includes(mode)) return;
+  const go = () => setTimeout(() => {
+    if (mode === "ms") document.getElementById("printMS").click();
+    else {
+      document.getElementById("printGuide").checked = mode === "guided";
+      document.getElementById("printWorksheet").click();
+    }
+  }, 300);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(go); else window.addEventListener("load", go);
+})();
+</script>
+</body>
+</html>

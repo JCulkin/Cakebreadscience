@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" width="800" height="300" role="img" aria-label="Chemistry calculations motif: top-pan mass balance and crucible on tripod">
+  <g fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round" opacity="0.35">
+    <!-- Digital balance (C1.27) -->
+    <g transform="translate(468,94)">
+      <line x1="16" y1="24" x2="112" y2="24" stroke-width="4.6"/>
+      <line x1="64" y1="24" x2="64" y2="46" stroke-width="4.2"/>
+      <rect x="6" y="46" width="116" height="68" rx="10" stroke-width="4.4"/>
+      <rect x="24" y="62" width="80" height="24" rx="4" stroke-width="3"/>
+      <circle cx="32" cy="100" r="4" fill="#ffffff" stroke="none"/><circle cx="52" cy="100" r="4" fill="#ffffff" stroke="none"/>
+      <path d="M 38 24 L 46 -8 L 82 -8 L 90 24" stroke-width="3.4"/>
+    </g>
+    <!-- Crucible with lid on tripod (C1.36) -->
+    <g transform="translate(628,74)">
+      <path d="M 28 24 L 96 24 M 62 12 L 62 24" stroke-width="4"/>
+      <path d="M 32 32 L 42 78 L 82 78 L 92 32 Z" stroke-width="4.2"/>
+      <line x1="12" y1="84" x2="112" y2="84" stroke-width="4.4"/>
+      <line x1="24" y1="84" x2="12" y2="162" stroke-width="4"/>
+      <line x1="100" y1="84" x2="112" y2="162" stroke-width="4"/>
+      <path d="M 62 154 C 48 134, 54 114, 62 104 C 70 114, 76 134, 62 154 Z" stroke-width="3.2"/>
+    </g>
+  </g>
+</svg>

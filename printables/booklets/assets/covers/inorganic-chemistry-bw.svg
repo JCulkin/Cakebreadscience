@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" width="800" height="300" role="img" aria-label="Greyscale Chemistry inorganic motif: burette above conical flask and reactivity test tubes">
+  <g fill="none" stroke="#1a1a1a" stroke-linecap="round" stroke-linejoin="round" opacity="0.28">
+    <!-- Burette + conical flask (C2.31, C2.39) -->
+    <g transform="translate(490,46)">
+      <rect x="42" y="0" width="16" height="82" rx="4" stroke-width="3.6"/>
+      <line x1="34" y1="68" x2="66" y2="68" stroke-width="3.6"/>
+      <line x1="50" y1="82" x2="50" y2="104" stroke-width="3.4"/>
+      <circle cx="50" cy="116" r="3.5" fill="#1a1a1a" stroke="none"/>
+      <path d="M 38 128 L 38 150 L 14 202 Q 10 212 22 212 L 78 212 Q 90 212 86 202 L 62 150 L 62 128" stroke-width="4.2"/>
+      <path d="M 24 182 Q 50 176 76 182" stroke-width="3"/>
+    </g>
+    <!-- 3 reactivity test tubes with bubbles (C2.15) -->
+    <g transform="translate(626,86)">
+      <rect x="0" y="0" width="28" height="126" rx="14" stroke-width="3.8"/>
+      <rect x="46" y="0" width="28" height="126" rx="14" stroke-width="3.8"/>
+      <rect x="92" y="0" width="28" height="126" rx="14" stroke-width="3.8"/>
+      <line x1="-10" y1="36" x2="130" y2="36" stroke-width="3.4"/>
+      <circle cx="14" cy="96" r="4.5" stroke-width="2.6"/><circle cx="16" cy="76" r="4" stroke-width="2.4"/><circle cx="12" cy="58" r="3.5" stroke-width="2.2"/>
+      <circle cx="60" cy="96" r="4.5" stroke-width="2.6"/><circle cx="58" cy="74" r="3.5" stroke-width="2.4"/>
+      <circle cx="106" cy="102" r="4" stroke-width="2.4"/>
+    </g>
+  </g>
+</svg>
