@@ -1,417 +1,751 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-<script src="/js/game-gate.js" data-mode="log"></script>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Organisms Game - Cakebread Science</title>
-    <meta name="description" content="Organism identification game for practicing biology classification and key species recognition.">
-    <meta name="keywords" content="IGCSE, biology, organisms, classification, game">
-    <meta name="author" content="Cakebread Science">
-    <link rel="icon" type="image/png" href="/favicon.png">
-    <meta name="theme-color" content="#005e22">
-    <link rel="canonical" href="https://cakebreadscience.com/interactive/organisms/game.html">
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #eeeae0;
-            min-height: 100vh;
-            padding: 20px;
-        }
-        .header {
-            text-align: center;
-            color: #111;
-            margin-bottom: 20px;
-        }
-        .header h1 {
-            font-size: 2.5em;
-            margin-bottom: 10px;
-            
-        }
-        .controls {
-            text-align: center;
-            margin-bottom: 20px;
-        }
-        .controls .toggle {
-            color: #111;
-            margin: 0 8px;
-            font-size: 1em;
-        }
-        .controls input { margin-right: 6px; }
-        .top-link {
-            position: absolute;
-            top: 16px;
-            right: 20px;
-            color: #ffffff;
-            text-decoration: none;
-            font-weight: 600;
-            background: #005e22;
-            padding: 8px 16px;
-            border-radius: 10px;
-            border: 2px solid #004a1a;
-            box-shadow: 0 3px 8px rgba(0,0,0,0.25);
-        }
-        .top-link:hover {
-            background: #007a2c;
-        }
-        .btn {
-            background: white;
-            color: #005e22;
-            border: none;
-            padding: 12px 24px;
-            font-size: 1.1em;
-            border-radius: 8px;
-            cursor: pointer;
-            margin: 0 10px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-        .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 12px rgba(0,0,0,0.3);
-        }
-        .btn:active {
-            transform: translateY(0);
-        }
-        .game-container {
-            display: grid;
-            grid-template-columns: repeat(var(--cols, 3), 1fr);
-            gap: 25px;
-            max-width: 100%;
-            margin: 0 auto;
-        }
-        .game-card {
-            background: white;
-            border-radius: 16px;
-            padding: 20px;
-            text-align: center;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-            position: relative;
-        }
-        .team-badge {
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            width: 32px;
-            height: 32px;
-            border-radius: 999px;
-            background: #005e22;
-            color: #fff;
-            font-weight: 700;
-            font-size: 1em;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 3px 6px rgba(0,0,0,0.25);
-            border: 2px solid #fff;
-        }
-        @media (max-width: 640px) {
-            body { padding: 12px; }
-            .game-container { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-            .game-card { padding: 12px; }
-            .btn { padding: 10px 14px; margin: 4px; font-size: 0.95em; }
-        }
-        .game-card:hover {
-            transform: scale(1.05);
-            box-shadow: 0 8px 16px rgba(0,0,0,0.3);
-        }
-        .game-card.revealed {
-            background: #e8f5e9;
-            cursor: default;
-        }
-        .game-card.revealed:hover {
-            transform: scale(1);
-        }
-        .organism-image {
-            width: 100%;
-            height: auto;
-            aspect-ratio: 1 / 1;
-            border-radius: 12px;
-            object-fit: cover;
-            margin: 0 auto 15px;
-            display: block;
-        }
-        .organism-name {
-            opacity: 0;
-            transition: opacity 0.3s;
-            font-size: 1.2em;
-            color: #333;
-            min-height: 60px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-        .game-card.revealed .organism-name {
-            opacity: 1;
-        }
-        .common-name {
-            font-weight: bold;
-            font-size: 1.4em;
-            margin-bottom: 4px;
-        }
-        .scientific-name {
-            font-style: italic;
-            font-size: 1.1em;
-            color: #666;
-        }
-        .loading {
-            text-align: center;
-            color: #111;
-            font-size: 1.5em;
-            padding: 40px;
-        }
-        .scoreboard {
-            margin-top: 24px;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-            gap: 12px;
-        }
-        .score-tile {
-            background: rgba(255,255,255,0.9);
-            border-radius: 12px;
-            padding: 12px 16px;
-            text-align: center;
-            cursor: pointer;
-            box-shadow: 0 3px 6px rgba(0,0,0,0.2);
-            transition: transform 0.2s, box-shadow 0.2s;
-            user-select: none;
-        }
-        .score-tile:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 12px rgba(0,0,0,0.25);
-        }
-        .score-team {
-            font-weight: 700;
-            color: #4a4a4a;
-            margin-bottom: 6px;
-        }
-        .score-value {
-            font-size: 1.6em;
-            font-weight: 800;
-            color: #005e22;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Five Kingdoms &amp; Organisms — Cakebread Science</title>
+<meta name="description" content="Real-photo IGCSE Biology classification game covering Animals, Plants, Fungi, Bacteria and Protoctists with Classroom Team Reveal and Solo Kingdom Quiz modes.">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="canonical" href="https://cakebreadscience.com/interactive/organisms/game.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #eeeae0;
+  --paper: #ffffff;
+  --soft: #f6f4ee;
+  --ink: #111111;
+  --muted: #525866;
+  --line: #d4cec0;
+  --bio: #005e22;
+  --bio2: #00a03a;
+  --k-animals: #1d4ed8;
+  --k-plants: #15803d;
+  --k-fungi: #7e22ce;
+  --k-bacteria: #c8001e;
+  --k-protoctists: #b45309;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Barlow', Arial, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.hidden { display: none !important; }
+
+header {
+  background: #111;
+  color: #eeeae0;
+  border-bottom: 3px solid var(--bio2);
+  padding: 10px 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px 14px;
+  flex-wrap: wrap;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 900 clamp(20px, 4vw, 26px)/1 'Barlow Condensed', sans-serif;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #eeeae0;
+}
+.brand img { width: 30px; height: 30px; object-fit: contain; display: block; }
+.brand span { color: var(--bio2); }
+.hdr-tag {
+  font: 800 12px/1 'Barlow', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 1.6px;
+  color: #9ca3af;
+}
+.mode-tabs {
+  margin-left: auto;
+  display: inline-flex;
+  background: #222;
+  border: 1.5px solid #444;
+  border-radius: 9px;
+  padding: 3px;
+  gap: 3px;
+}
+.mtab {
+  border: none;
+  background: transparent;
+  color: #d1d5db;
+  font: 800 13.5px/1 'Barlow', sans-serif;
+  padding: 7px 13px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.mtab.on { background: var(--bio2); color: #fff; }
+.gal-link {
+  color: #eeeae0;
+  text-decoration: none;
+  font: 800 13px/1 'Barlow', sans-serif;
+  border: 1.5px solid #555;
+  padding: 7px 12px;
+  border-radius: 8px;
+}
+.gal-link:hover { border-color: #fff; background: #222; }
+
+main {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 16px 18px 40px;
+  flex: 1;
+}
+
+/* Controls strip */
+.ctrl-bar {
+  background: var(--paper);
+  border: 2.5px solid var(--ink);
+  border-radius: 14px;
+  padding: 12px 16px;
+  box-shadow: 4px 4px 0 var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.k-pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.kpill {
+  border: 2px solid var(--ink);
+  background: var(--soft);
+  color: var(--muted);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font: 800 13.5px/1 'Barlow', sans-serif;
+  cursor: pointer;
+  transition: background .12s, color .12s;
+}
+.kpill.on { color: #fff; background: var(--kc, var(--bio)); border-color: var(--ink); }
+.right-ctrls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.teams-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 800 13.5px/1 'Barlow', sans-serif;
+  background: var(--soft);
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  padding: 4px 8px;
+}
+.tstep {
+  border: 1.5px solid var(--ink);
+  background: #fff;
+  color: var(--ink);
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  font: 900 16px/1 'Barlow', sans-serif;
+  cursor: pointer;
+}
+.tstep:hover { background: var(--bg); }
+.btn {
+  border: 2.5px solid var(--ink);
+  background: var(--bio);
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 10px;
+  font: 800 14.5px/1 'Barlow', sans-serif;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--ink);
+  transition: transform .1s;
+}
+.btn:hover { background: #00471a; }
+.btn:active { transform: translate(1px, 1px); box-shadow: 2px 2px 0 var(--ink); }
+.btn.alt { background: #fff; color: var(--ink); }
+.btn.alt:hover { background: var(--soft); }
+.pool-tag {
+  font: 700 12.5px/1 'Barlow', sans-serif;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Classroom Reveal Grid */
+.reveal-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
+  gap: 16px;
+}
+@media (max-width: 900px) { .reveal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
+@media (max-width: 480px) { .reveal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; } }
+
+.org-card {
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 5px 5px 0 var(--ink);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  transition: transform .14s;
+  position: relative;
+}
+.org-card:hover { transform: translateY(-2px); }
+.org-card.revealed { cursor: default; background: #f3fbf5; }
+.org-card.revealed:hover { transform: none; }
+.team-num {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 3;
+  background: #111;
+  color: #facc15;
+  border: 2px solid #fff;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font: 900 15px/1 'Barlow Condensed', sans-serif;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+}
+.org-photo-wrap {
+  aspect-ratio: 4 / 3;
+  background: #e5e0d5;
+  overflow: hidden;
+  position: relative;
+}
+.org-photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.org-body {
+  padding: 12px 14px;
+  text-align: center;
+  min-height: 86px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.tap-hint {
+  font: 800 14px/1.2 'Barlow', sans-serif;
+  color: var(--muted);
+  letter-spacing: .4px;
+  text-transform: uppercase;
+}
+.org-card.revealed .tap-hint { display: none; }
+.org-ans { display: none; width: 100%; }
+.org-card.revealed .org-ans { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.org-common {
+  font: 900 clamp(18px, 2.2vw, 24px)/1.05 'Barlow Condensed', sans-serif;
+  color: var(--ink);
+  text-transform: uppercase;
+}
+.org-sci { font: 600 13.5px/1.2 'Barlow', sans-serif; font-style: italic; color: var(--muted); }
+.k-badge {
+  display: inline-block;
+  margin-top: 2px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  color: #fff;
+  font: 800 11.5px/1 'Barlow', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .7px;
+}
+
+/* Team Scoreboard */
+.scores-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 22px 0 10px;
+}
+.scores-head h2 {
+  font: 900 20px/1 'Barlow Condensed', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+.scoreboard {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+  gap: 10px;
+}
+.score-tile {
+  background: var(--paper);
+  border: 2.5px solid var(--ink);
+  border-radius: 12px;
+  padding: 10px 12px;
+  box-shadow: 3px 3px 0 var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.st-lbl { font: 800 14px/1 'Barlow', sans-serif; color: var(--muted); }
+.st-val { font: 900 26px/1 'Barlow Condensed', sans-serif; color: var(--bio); font-variant-numeric: tabular-nums; }
+.st-btns { display: inline-flex; gap: 4px; }
+.st-btn {
+  border: 2px solid var(--ink);
+  background: var(--soft);
+  color: var(--ink);
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  font: 900 17px/1 'Barlow', sans-serif;
+  cursor: pointer;
+}
+.st-btn.plus { background: var(--bio); color: #fff; }
+.st-btn:hover { filter: brightness(.95); }
+
+/* Solo Kingdom Quiz Mode */
+.solo-shell {
+  max-width: 780px;
+  margin: 0 auto;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: 18px;
+  box-shadow: 6px 6px 0 var(--ink);
+  padding: 18px 20px 22px;
+}
+.solo-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.solo-stat {
+  font: 800 15px/1 'Barlow', sans-serif;
+  font-variant-numeric: tabular-nums;
+  background: var(--soft);
+  border: 2px solid var(--line);
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+.solo-photo {
+  width: 100%;
+  max-height: 390px;
+  aspect-ratio: 16 / 10;
+  border: 2.5px solid var(--ink);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #e5e0d5;
+  margin-bottom: 14px;
+}
+.solo-photo img { width: 100%; height: 100%; object-fit: contain; background: #14171a; display: block; }
+.solo-q {
+  text-align: center;
+  font: 900 clamp(22px, 3vw, 28px)/1.1 'Barlow Condensed', sans-serif;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.k-choices {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+@media (max-width: 640px) { .k-choices { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.kbtn {
+  border: 2.5px solid var(--ink);
+  background: var(--soft);
+  color: var(--ink);
+  padding: 12px 8px;
+  border-radius: 11px;
+  font: 900 16px/1.1 'Barlow Condensed', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+.kbtn small { font: 700 11px/1 'Barlow', sans-serif; color: var(--muted); }
+.kbtn:hover:not(:disabled) { background: #fff; transform: translateY(-1px); }
+.kbtn.right { background: #15803d; color: #fff; border-color: #14532d; }
+.kbtn.right small { color: #dcfce7; }
+.kbtn.wrong { background: #c8001e; color: #fff; border-color: #7f1d1d; }
+.kbtn.wrong small { color: #fee2e2; }
+.kbtn:disabled { cursor: default; }
+
+.solo-fb {
+  margin-top: 14px;
+  padding: 12px 15px;
+  border-radius: 12px;
+  border: 2px solid var(--ink);
+  background: #f0fdf4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.solo-fb.bad { background: #fef2f2; }
+.solo-fb-txt { flex: 1; min-width: 200px; font-size: 15px; line-height: 1.38; }
+.solo-summary { text-align: center; padding: 14px 6px; }
+.solo-big { font: 900 72px/1 'Barlow Condensed', sans-serif; color: var(--bio); }
+
+@media (max-width: 640px) {
+  header { padding: 8px 12px; }
+  .hdr-tag { display: none; }
+  .mode-tabs { width: 100%; justify-content: center; margin-left: 0; }
+  main { padding: 12px 10px 32px; }
+  .ctrl-bar { padding: 10px; }
+}
+</style>
 </head>
 <body>
-    <div class="header">
-        <h1>🔬 Organism Identification Game</h1>
-        <div class="subtitle">Click an image to reveal its name!</div>
-    </div>
-    
-    <div class="controls">
-        <label class="toggle"><input type="checkbox" id="chk-animals" checked> Animals</label>
-        <label class="toggle"><input type="checkbox" id="chk-plants"> Plants</label>
-        <label class="toggle"><input type="checkbox" id="chk-fungi"> Fungi</label>
-        <label class="toggle"><input type="checkbox" id="chk-bacteria"> Bacteria</label>
-        <label class="toggle"><input type="checkbox" id="chk-protoctists"> Protoctists</label>
-        <label class="toggle" style="margin-left:16px;">
-            Teams
-            <input type="number" id="teams-count" value="4" min="1" max="12" style="width:70px; margin-left:6px;">
-        </label>
-        <div style="margin-top:12px;">
-            <button class="btn" onclick="resetGame()">🔄 New random set</button>
+<header>
+  <a class="brand" href="/"><img src="/img/mascot/head-pixel-hd.webp" alt="">Cakebread <span>Science</span></a>
+  <span class="hdr-tag">Biology · Five Kingdoms (B1.2)</span>
+  <div class="mode-tabs" role="tablist">
+    <button type="button" class="mtab on" id="tab-class" role="tab" aria-selected="true">Classroom Reveal</button>
+    <button type="button" class="mtab" id="tab-solo" role="tab" aria-selected="false">Solo Kingdom Quiz</button>
+  </div>
+  <a class="gal-link" href="gallery.html">Gallery ↗</a>
+</header>
+
+<main>
+  <!-- CLASSROOM TEAM REVEAL VIEW -->
+  <section id="view-class">
+    <div class="ctrl-bar">
+      <div class="k-pills" id="k-pills"></div>
+      <div class="right-ctrls">
+        <div class="teams-wrap">
+          <span>Teams</span>
+          <button type="button" class="tstep" id="t-dec" aria-label="Fewer teams">−</button>
+          <b id="t-num" style="min-width:18px;text-align:center">4</b>
+          <button type="button" class="tstep" id="t-inc" aria-label="More teams">+</button>
         </div>
+        <button type="button" class="btn alt" id="btn-reveal-all">Reveal all</button>
+        <button type="button" class="btn" id="btn-new-set">↻ New set</button>
+        <span class="pool-tag" id="pool-tag"></span>
+      </div>
     </div>
 
-    <div id="game-container" class="game-container">
-        <div class="loading">Loading organisms...</div>
+    <div class="reveal-grid" id="reveal-grid"></div>
+
+    <div class="scores-head">
+      <h2>Team Scoreboard</h2>
+      <button type="button" class="btn alt" id="btn-reset-scores" style="padding:5px 11px;font-size:12.5px">Reset scores</button>
     </div>
+    <div class="scoreboard" id="scoreboard"></div>
+  </section>
 
-    <div id="scoreboard" class="scoreboard"></div>
+  <!-- SOLO KINGDOM QUIZ VIEW -->
+  <section id="view-solo" class="hidden">
+    <div class="solo-shell" id="solo-shell">
+      <div class="solo-top">
+        <span class="solo-stat" id="solo-prog">Question 1 / 10</span>
+        <span class="solo-stat" id="solo-score">Score: 0 · Streak: 0</span>
+        <button type="button" class="btn alt" id="solo-restart" style="padding:6px 12px;font-size:13px">New 10</button>
+      </div>
+      <div id="solo-body">
+        <div class="solo-photo"><img id="solo-img" alt="Organism photograph"></div>
+        <div class="solo-q">Which kingdom does this organism belong to?</div>
+        <div class="k-choices" id="k-choices"></div>
+        <div class="solo-fb hidden" id="solo-fb">
+          <div class="solo-fb-txt" id="solo-fb-txt"></div>
+          <button type="button" class="btn" id="solo-next">Next →</button>
+        </div>
+      </div>
+      <div class="solo-summary hidden" id="solo-done">
+        <div class="solo-big" id="solo-final">0 / 10</div>
+        <p id="solo-msg" style="margin:8px 0 18px;font-size:17px;color:var(--muted)"></p>
+        <button type="button" class="btn" id="solo-again">▶ Play another 10</button>
+      </div>
+    </div>
+  </section>
+</main>
 
-    <script src="organisms_data.js"></script>
-    <script src="organisms_images.js"></script>
-    <script>
-        const placeholderUrl = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Crect fill='%23ddd' width='320' height='320'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dy='.3em' font-size='14'%3ENo image%3C/text%3E%3C/svg%3E`;
-        const imageFolder = 'images';
-        const imageMap = window.organismImages || {};
-        let allOrganisms = [];
-        let teamScores = [];
-        let lastTeamsCount = 0;
+<script src="/js/game-gate.js" data-mode="log"></script>
+<script src="organisms_data.js"></script>
+<script src="organisms_images.js"></script>
+<script>
+(function () {
+  'use strict';
 
-        // Flattened pool for sampling
-        const organismPool = Object.values(sectionOrganisms).flat();
+  const KINGDOMS = [
+    { key: 'animals',     label: 'Animals',     sing: 'Animal',     color: '#1d4ed8', clue: 'Multicellular, no cell wall, no chloroplasts, nervous coordination, stores carbohydrate as glycogen.' },
+    { key: 'plants',      label: 'Plants',      sing: 'Plant',      color: '#15803d', clue: 'Multicellular, cellulose cell walls, chloroplasts for photosynthesis, stores carbohydrate as starch.' },
+    { key: 'fungi',       label: 'Fungi',       sing: 'Fungus',     color: '#7e22ce', clue: 'Chitin cell walls, no chloroplasts, saprotrophic nutrition (hyphae/mycelium or single-celled yeast), stores glycogen.' },
+    { key: 'bacteria',    label: 'Bacteria',    sing: 'Bacterium',  color: '#c8001e', clue: 'Single-celled prokaryotic organism — no nucleus (circular chromosome + plasmids), cell wall present.' },
+    { key: 'protoctists', label: 'Protoctists', sing: 'Protoctist', color: '#b45309', clue: 'Eukaryotic microscopic single-celled organisms (e.g. Amoeba, Chlorella, Plasmodium) and multicellular seaweeds.' }
+  ];
+  const KMAP = Object.fromEntries(KINGDOMS.map(k => [k.key, k]));
+  const IMG_MAP = window.organismImages || {};
+  const DATA = window.sectionOrganisms || {};
 
-        function getRandomSample(arr, count) {
-            const copy = [...arr];
-            for (let i = copy.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [copy[i], copy[j]] = [copy[j], copy[i]];
-            }
-            return copy.slice(0, count);
+  // Build clean list of real-photo-only organisms
+  const ALL = [];
+  KINGDOMS.forEach(k => {
+    (DATA[k.key] || []).forEach(o => {
+      const fn = IMG_MAP[o.scientific];
+      if (!fn) return;
+      ALL.push({
+        id: o.scientific,
+        common: o.common,
+        scientific: o.scientific,
+        kingdom: k.key,
+        photo: 'images/' + fn
+      });
+    });
+  });
+
+  const $ = id => document.getElementById(id);
+  const activeKingdoms = new Set(['animals', 'plants', 'fungi', 'bacteria', 'protoctists']);
+  let teamCount = 4;
+  let teamScores = [0, 0, 0, 0];
+  let seenClassIds = new Set();
+  let curCards = [];
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  /* ── Classroom Mode ── */
+  function renderKingdomPills() {
+    const box = $('k-pills');
+    box.innerHTML = '';
+    KINGDOMS.forEach(k => {
+      const n = ALL.filter(o => o.kingdom === k.key).length;
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'kpill' + (activeKingdoms.has(k.key) ? ' on' : '');
+      b.style.setProperty('--kc', k.color);
+      b.textContent = `${k.label} (${n})`;
+      b.onclick = () => {
+        if (activeKingdoms.has(k.key)) {
+          if (activeKingdoms.size === 1) return;
+          activeKingdoms.delete(k.key);
+        } else {
+          activeKingdoms.add(k.key);
         }
+        renderKingdomPills();
+        newClassSet();
+      };
+      box.appendChild(b);
+    });
+  }
 
-        function getSelectedPool() {
-            const selected = [];
-            const map = {
-                animals: 'chk-animals',
-                plants: 'chk-plants',
-                fungi: 'chk-fungi',
-                bacteria: 'chk-bacteria',
-                protoctists: 'chk-protoctists'
-            };
-            for (const [key, id] of Object.entries(map)) {
-                const el = document.getElementById(id);
-                if (el && el.checked) {
-                    selected.push(...sectionOrganisms[key]);
-                }
-            }
-            return selected;
-        }
+  function renderScores() {
+    while (teamScores.length < teamCount) teamScores.push(0);
+    const sb = $('scoreboard');
+    sb.innerHTML = '';
+    for (let i = 0; i < teamCount; i++) {
+      const tile = document.createElement('div');
+      tile.className = 'score-tile';
+      tile.innerHTML = `
+        <div>
+          <div class="st-lbl">Team ${i + 1}</div>
+          <div class="st-val">${teamScores[i]}</div>
+        </div>
+        <div class="st-btns">
+          <button type="button" class="st-btn" data-d="-1" aria-label="Minus 1">−</button>
+          <button type="button" class="st-btn plus" data-d="1" aria-label="Plus 1">+</button>
+        </div>
+      `;
+      tile.querySelectorAll('.st-btn').forEach(btn => {
+        btn.onclick = () => {
+          teamScores[i] = Math.max(0, teamScores[i] + (+btn.dataset.d));
+          tile.querySelector('.st-val').textContent = teamScores[i];
+        };
+      });
+      sb.appendChild(tile);
+    }
+  }
 
-        function buildLocalData(organism) {
-            const fileName = imageMap[organism.scientific];
-            return {
-                photoUrl: fileName ? `${imageFolder}/${fileName}` : placeholderUrl,
-                commonName: organism.common,
-                scientificName: organism.scientific,
-                taxonId: null
-            };
-        }
+  function pickBalanced(pool, need) {
+    // Spread across active kingdoms evenly so Animals (107) doesn't drown out Fungi/Bacteria/Protoctists!
+    let avail = pool.filter(o => !seenClassIds.has(o.id));
+    if (avail.length < need) {
+      seenClassIds.clear();
+      avail = pool.slice();
+    }
+    const byK = new Map();
+    avail.forEach(o => {
+      if (!byK.has(o.kingdom)) byK.set(o.kingdom, []);
+      byK.get(o.kingdom).push(o);
+    });
+    const buckets = shuffle([...byK.values()].map(a => shuffle(a)));
+    const out = [];
+    while (out.length < need) {
+      let moved = false;
+      for (let i = 0; i < buckets.length && out.length < need; i++) {
+        if (buckets[i].length) { out.push(buckets[i].pop()); moved = true; }
+      }
+      if (!moved) break;
+    }
+    out.forEach(o => seenClassIds.add(o.id));
+    return shuffle(out);
+  }
 
-        function revealCard(cardElement) {
-            if (cardElement.classList.contains('revealed')) return;
-            cardElement.classList.add('revealed');
-        }
+  function newClassSet() {
+    const pool = ALL.filter(o => activeKingdoms.has(o.kingdom));
+    curCards = pickBalanced(pool, Math.min(teamCount, pool.length));
+    const grid = $('reveal-grid');
+    grid.style.setProperty('--cols', String(Math.min(4, Math.max(2, teamCount))));
+    grid.innerHTML = '';
 
-        async function resetGame() {
-            await loadNewSet();
-        }
+    curCards.forEach((org, idx) => {
+      const km = KMAP[org.kingdom];
+      const card = document.createElement('article');
+      card.className = 'org-card';
+      card.innerHTML = `
+        <span class="team-num">Team ${idx + 1}</span>
+        <div class="org-photo-wrap"><img src="${org.photo}" alt="Organism photo ${idx + 1}" decoding="async"></div>
+        <div class="org-body">
+          <div class="tap-hint">Tap to reveal</div>
+          <div class="org-ans">
+            <div class="org-common">${org.common}</div>
+            <div class="org-sci">${org.scientific}</div>
+            <span class="k-badge" style="background:${km.color}">${km.label}</span>
+          </div>
+        </div>
+      `;
+      card.onclick = () => card.classList.add('revealed');
+      grid.appendChild(card);
+    });
 
-        function renderScores() {
-            const scoreboard = document.getElementById('scoreboard');
-            const teamsInput = document.getElementById('teams-count');
-            const teamsCount = Math.max(1, parseInt(teamsInput?.value || '4', 10));
-            if (teamsCount !== lastTeamsCount) {
-                const nextScores = new Array(teamsCount).fill(0);
-                for (let i = 0; i < Math.min(teamScores.length, teamsCount); i++) {
-                    nextScores[i] = teamScores[i];
-                }
-                teamScores = nextScores;
-                lastTeamsCount = teamsCount;
-            }
+    const unseen = pool.filter(o => !seenClassIds.has(o.id)).length;
+    $('pool-tag').textContent = `${unseen}/${pool.length} unseen`;
+    $('t-num').textContent = String(teamCount);
+    renderScores();
+  }
 
-            scoreboard.innerHTML = '';
+  $('t-dec').onclick = () => { if (teamCount > 2) { teamCount--; newClassSet(); } };
+  $('t-inc').onclick = () => { if (teamCount < 8) { teamCount++; newClassSet(); } };
+  $('btn-new-set').onclick = newClassSet;
+  $('btn-reveal-all').onclick = () => document.querySelectorAll('.org-card').forEach(c => c.classList.add('revealed'));
+  $('btn-reset-scores').onclick = () => { teamScores = teamScores.map(() => 0); renderScores(); };
 
-            for (let i = 1; i <= teamsCount; i++) {
-                const score = teamScores[i - 1] ?? 0;
-                const tile = document.createElement('div');
-                tile.className = 'score-tile';
-                tile.dataset.team = i.toString();
-                tile.dataset.score = score.toString();
-                tile.innerHTML = `
-                    <div class="score-team">Team ${i}</div>
-                    <div class="score-value">${score}</div>
-                `;
-                tile.addEventListener('click', () => {
-                    teamScores[i - 1] = (teamScores[i - 1] ?? 0) + 1;
-                    tile.dataset.score = teamScores[i - 1].toString();
-                    const valueEl = tile.querySelector('.score-value');
-                    if (valueEl) {
-                        valueEl.textContent = teamScores[i - 1].toString();
-                    }
-                });
-                scoreboard.appendChild(tile);
-            }
-        }
+  /* ── Solo Kingdom Quiz Mode (Balanced 10-Q Round across all 5 Kingdoms) ── */
+  let quiz = null;
 
-        function renderCards() {
-            const container = document.getElementById('game-container');
-            container.innerHTML = '';
-            const teamsInput = document.getElementById('teams-count');
-            const teamsCount = Math.max(1, parseInt(teamsInput?.value || '4', 10));
-            container.style.setProperty('--cols', teamsCount.toString());
-            renderScores();
-            
-            allOrganisms.forEach((org, index) => {
-                const teamNumber = (index % teamsCount) + 1;
-                const card = document.createElement('div');
-                card.className = 'game-card';
-                card.onclick = () => revealCard(card);
-                card.addEventListener('contextmenu', (event) => {
-                    event.preventDefault();
-                    const targetUrl = org.taxonId
-                        ? `https://www.inaturalist.org/taxa/${org.taxonId}`
-                        : `https://www.inaturalist.org/taxa/search?q=${encodeURIComponent(org.scientificName)}`;
-                    window.open(targetUrl, '_blank', 'noopener');
-                });
-                
-                card.innerHTML = `
-                    <div class="team-badge">${teamNumber}</div>
-                    <img src="${org.photoUrl}" alt="?" class="organism-image" 
-                         onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22320%22 height=%22320%22%3E%3Crect fill=%22%23ddd%22 width=%22320%22 height=%22320%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 font-size=%2214%22%3ENo image%3C/text%3E%3C/svg%3E';">
-                    <div class="organism-name">
-                        <div class="common-name">${org.commonName}</div>
-                        <div class="scientific-name">${org.scientificName}</div>
-                    </div>
-                `;
-                
-                container.appendChild(card);
-            });
-        }
+  function buildSoloRound() {
+    // 2 random real photos from EACH of the 5 kingdoms = 10 balanced questions!
+    let list = [];
+    KINGDOMS.forEach(k => {
+      const kPool = shuffle(ALL.filter(o => o.kingdom === k.key));
+      list.push(...kPool.slice(0, 2));
+    });
+    list = shuffle(list);
+    quiz = { list, i: 0, score: 0, streak: 0, answered: false };
+    $('solo-done').classList.add('hidden');
+    $('solo-body').classList.remove('hidden');
+    showSoloQ();
+  }
 
-        async function loadNewSet() {
-            try {
-                const container = document.getElementById('game-container');
-                container.innerHTML = '<div class="loading">Loading organisms...</div>';
-                allOrganisms = [];
+  function showSoloQ() {
+    if (quiz.i >= quiz.list.length) {
+      $('solo-body').classList.add('hidden');
+      $('solo-done').classList.remove('hidden');
+      $('solo-final').textContent = `${quiz.score} / ${quiz.list.length}`;
+      $('solo-msg').textContent = quiz.score === quiz.list.length
+        ? '10/10 — spotless across all five kingdoms.'
+        : quiz.score >= 7
+          ? 'Strong classification! Check the Gallery for any tricky protoctists or fungi.'
+          : 'Have a quick browse of the Photo Gallery, then run another 10.';
+      return;
+    }
+    quiz.answered = false;
+    const item = quiz.list[quiz.i];
+    $('solo-prog').textContent = `Question ${quiz.i + 1} / ${quiz.list.length}`;
+    $('solo-score').textContent = `Score: ${quiz.score} · Streak: ${quiz.streak}`;
+    $('solo-img').src = item.photo;
+    $('solo-fb').classList.add('hidden');
 
-                const pool = getSelectedPool();
-                if (pool.length === 0) {
-                    container.innerHTML = '<div class="loading">Select at least one kingdom.</div>';
-                    return;
-                }
+    const box = $('k-choices');
+    box.innerHTML = '';
+    KINGDOMS.forEach((k, idx) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'kbtn';
+      b.dataset.k = k.key;
+      b.innerHTML = `${k.sing}<small>Key ${idx + 1}</small>`;
+      b.onclick = () => answerSolo(k.key, b);
+      box.appendChild(b);
+    });
+  }
 
-                const teamsInput = document.getElementById('teams-count');
-                const teamsCount = Math.max(1, parseInt(teamsInput?.value || '4', 10));
-                container.style.setProperty('--cols', teamsCount.toString());
-                renderScores();
-                const sample = getRandomSample(pool, Math.min(teamsCount, pool.length));
-                for (const organism of sample) {
-                    const data = buildLocalData(organism);
-                    allOrganisms.push(data);
-                }
-                renderCards();
-            } catch (error) {
-                console.error('Error loading game:', error);
-                document.getElementById('game-container').innerHTML = '<div class="loading">Error loading organisms. Please refresh.</div>';
-            }
-        }
+  function answerSolo(pickedKey, btnEl) {
+    if (quiz.answered) return;
+    quiz.answered = true;
+    const item = quiz.list[quiz.i];
+    const ok = pickedKey === item.kingdom;
+    const km = KMAP[item.kingdom];
+    if (ok) { quiz.score++; quiz.streak++; }
+    else { quiz.streak = 0; }
+    $('solo-score').textContent = `Score: ${quiz.score} · Streak: ${quiz.streak}`;
 
-        async function loadGame() {
-            await loadNewSet();
-        }
+    document.querySelectorAll('#k-choices .kbtn').forEach(b => {
+      b.disabled = true;
+      if (b.dataset.k === item.kingdom) b.classList.add('right');
+      else if (b === btnEl && !ok) b.classList.add('wrong');
+    });
 
-        window.addEventListener('DOMContentLoaded', () => {
-            ['animals','plants','fungi','bacteria','protoctists'].forEach(key => {
-                const el = document.getElementById(`chk-${key}`);
-                if (el) {
-                    el.addEventListener('change', loadNewSet);
-                }
-            });
-            const teamsInput = document.getElementById('teams-count');
-            if (teamsInput) {
-                let teamsDebounce = null;
-                teamsInput.addEventListener('change', loadNewSet);
-                teamsInput.addEventListener('input', () => {
-                    const container = document.getElementById('game-container');
-                    const teamsCount = Math.max(1, parseInt(teamsInput.value || '4', 10));
-                    container.style.setProperty('--cols', teamsCount.toString());
-                    renderScores();
-                    if (teamsDebounce) {
-                        clearTimeout(teamsDebounce);
-                    }
-                    teamsDebounce = setTimeout(() => {
-                        loadNewSet();
-                    }, 250);
-                });
-            }
-            loadGame();
-        });
-    </script>
-<script src="/js/home-link.js" data-back="gallery.html" data-back-label="Organisms gallery" data-section="Organism Identification"></script>
+    const fb = $('solo-fb');
+    fb.classList.remove('hidden');
+    fb.classList.toggle('bad', !ok);
+    $('solo-fb-txt').innerHTML =
+      `<b>${ok ? '✓ Correct!' : '✗ Not quite.'}</b> <b>${item.common}</b> (<i>${item.scientific}</i>) is in <b>${km.label}</b> — ${km.clue}`;
+    $('solo-next').textContent = quiz.i === quiz.list.length - 1 ? 'See score →' : 'Next →';
+  }
+
+  $('solo-next').onclick = () => { quiz.i++; showSoloQ(); };
+  $('solo-restart').onclick = buildSoloRound;
+  $('solo-again').onclick = buildSoloRound;
+
+  document.addEventListener('keydown', e => {
+    if ($('view-solo').classList.contains('hidden')) return;
+    if (!quiz) return;
+    if (e.key >= '1' && e.key <= '5' && !quiz.answered) {
+      const idx = +e.key - 1;
+      const btns = document.querySelectorAll('#k-choices .kbtn');
+      if (btns[idx]) btns[idx].click();
+    } else if ((e.key === 'Enter' || e.key === 'ArrowRight') && quiz.answered) {
+      e.preventDefault();
+      quiz.i++;
+      showSoloQ();
+    }
+  });
+
+  /* ── Mode Switcher ── */
+  function setMode(m) {
+    const isSolo = m === 'solo';
+    $('tab-class').classList.toggle('on', !isSolo);
+    $('tab-class').setAttribute('aria-selected', String(!isSolo));
+    $('tab-solo').classList.toggle('on', isSolo);
+    $('tab-solo').setAttribute('aria-selected', String(isSolo));
+    $('view-class').classList.toggle('hidden', isSolo);
+    $('view-solo').classList.toggle('hidden', !isSolo);
+    if (isSolo && !quiz) buildSoloRound();
+  }
+  $('tab-class').onclick = () => setMode('class');
+  $('tab-solo').onclick = () => setMode('solo');
+
+  renderKingdomPills();
+  newClassSet();
+})();
+</script>
 </body>
 </html>

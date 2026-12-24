@@ -1,174 +1,256 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Organisms Gallery - Cakebread Science</title>
-    <meta name="description" content="Organisms gallery with labeled images for IGCSE biology classification practice.">
-    <meta name="keywords" content="IGCSE, biology, organisms, classification, gallery">
-    <meta name="author" content="Cakebread Science">
-    <link rel="icon" type="image/png" href="/favicon.png">
-    <meta name="theme-color" content="#005e22">
-    <link rel="canonical" href="https://cakebreadscience.com/interactive/organisms/gallery.html">
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #eeeae0;
-            min-height: 100vh;
-            padding: 20px;
-            color: #222;
-        }
-        .header {
-            text-align: center;
-            color: #111;
-            margin-bottom: 20px;
-        }
-        .header h1 {
-            font-size: 2.4em;
-            margin-bottom: 8px;
-            
-        }
-        .subtitle {
-            color: #555;
-        }
-        .section {
-            background: white;
-            border-radius: 16px;
-            padding: 18px;
-            margin: 18px auto;
-            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
-            max-width: 1200px;
-        }
-        .section h2 {
-            font-size: 1.6em;
-            margin-bottom: 14px;
-            color: #333;
-        }
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 14px;
-        }
-        .card {
-            border: 1px solid #eee;
-            border-radius: 12px;
-            padding: 10px;
-            text-align: center;
-            background: #fafafa;
-        }
-        .organism-image {
-            width: 100%;
-            height: auto;
-            aspect-ratio: 1 / 1;
-            border-radius: 10px;
-            object-fit: cover;
-            display: block;
-            margin-bottom: 8px;
-        }
-        .common-name {
-            font-weight: 700;
-            margin-bottom: 4px;
-        }
-        .scientific-name {
-            font-style: italic;
-            color: #666;
-        }
-        .card-link {
-            text-decoration: none;
-            color: inherit;
-            display: block;
-        }
-        .loading {
-            text-align: center;
-            color: #111;
-            font-size: 1.2em;
-            padding: 30px;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Five Kingdoms Photo Gallery — Cakebread Science</title>
+<meta name="description" content="Real-photo gallery of 156 IGCSE Biology organisms across Animals, Plants, Fungi, Bacteria and Protoctists.">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="canonical" href="https://cakebreadscience.com/interactive/organisms/gallery.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #eeeae0;
+  --paper: #ffffff;
+  --soft: #f6f4ee;
+  --ink: #111111;
+  --muted: #525866;
+  --line: #d4cec0;
+  --bio: #005e22;
+  --bio2: #00a03a;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Barlow', Arial, sans-serif; background: var(--bg); color: var(--ink); min-height: 100vh; }
+header {
+  background: #111;
+  color: #eeeae0;
+  border-bottom: 3px solid var(--bio2);
+  padding: 10px 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px 14px;
+  flex-wrap: wrap;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 900 clamp(20px, 4vw, 26px)/1 'Barlow Condensed', sans-serif;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #eeeae0;
+}
+.brand img { width: 30px; height: 30px; object-fit: contain; display: block; }
+.brand span { color: var(--bio2); }
+.hdr-tag { font: 800 12px/1 'Barlow', sans-serif; text-transform: uppercase; letter-spacing: 1.6px; color: #9ca3af; }
+.play-link {
+  margin-left: auto;
+  background: var(--bio2);
+  color: #fff;
+  text-decoration: none;
+  font: 800 13.5px/1 'Barlow', sans-serif;
+  padding: 8px 14px;
+  border-radius: 8px;
+}
+.play-link:hover { background: var(--bio); }
+
+.fbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(246, 244, 238, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 2px solid var(--ink);
+  padding: 10px 18px;
+}
+.fbar-in {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.pills { display: flex; gap: 6px; flex-wrap: wrap; }
+.fpill {
+  border: 2px solid var(--ink);
+  background: #fff;
+  color: var(--ink);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font: 800 13px/1 'Barlow', sans-serif;
+  cursor: pointer;
+}
+.fpill.on { background: #111; color: #facc15; }
+.search {
+  border: 2px solid var(--ink);
+  background: #fff;
+  border-radius: 999px;
+  padding: 6px 13px;
+  font: 600 14px/1 'Barlow', sans-serif;
+  width: min(240px, 100%);
+}
+
+main { max-width: 1320px; margin: 0 auto; padding: 18px 18px 50px; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+  gap: 14px;
+}
+@media (max-width: 520px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; } }
+.card {
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 3px 3px 0 var(--ink);
+  cursor: zoom-in;
+  display: flex;
+  flex-direction: column;
+}
+.card:hover { transform: translateY(-2px); }
+.thumb { aspect-ratio: 4 / 3; background: #e5e0d5; overflow: hidden; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.meta { padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; }
+.ktag { font: 900 10.5px/1 'Barlow Condensed', sans-serif; letter-spacing: .8px; text-transform: uppercase; }
+.cname { font: 800 15px/1.15 'Barlow', sans-serif; color: var(--ink); }
+.sname { font: 600 12px/1.2 'Barlow', sans-serif; font-style: italic; color: var(--muted); }
+
+/* Lightbox */
+.lb {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(10, 14, 18, 0.9);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  gap: 12px;
+}
+.lb.show { display: flex; }
+.lb img { max-width: 92vw; max-height: 74vh; border-radius: 12px; border: 3px solid #fff; background: #111; }
+.lb-cap { color: #fff; text-align: center; max-width: 720px; font-size: 16px; line-height: 1.4; }
+.lb-close {
+  border: 2px solid #fff;
+  background: #111;
+  color: #fff;
+  padding: 8px 18px;
+  border-radius: 9px;
+  font: 800 14px/1 'Barlow', sans-serif;
+  cursor: pointer;
+}
+</style>
 </head>
 <body>
-    <div class="header">
-        <h1>🧬 Organisms Gallery</h1>
-        <div class="subtitle">All organisms by kingdom (British common names when available)</div>
-    </div>
+<header>
+  <a class="brand" href="/"><img src="/img/mascot/head-pixel-hd.webp" alt="">Cakebread <span>Science</span></a>
+  <span class="hdr-tag">Five Kingdoms · Real Photo Gallery</span>
+  <a class="play-link" href="game.html">← Play Game</a>
+</header>
 
-    <div id="content" class="loading">Loading organisms…</div>
+<nav class="fbar">
+  <div class="fbar-in">
+    <div class="pills" id="pills"></div>
+    <input type="search" class="search" id="search" placeholder="Search species…" aria-label="Search species">
+  </div>
+</nav>
 
-    <script src="organisms_data.js"></script>
-    <script src="organisms_images.js"></script>
-    <script>
-        const placeholderUrl = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Crect fill='%23ddd' width='320' height='320'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dy='.3em' font-size='14'%3ENo image%3C/text%3E%3C/svg%3E`;
-        const imageFolder = 'images';
-        const imageMap = window.organismImages || {};
+<main>
+  <div class="grid" id="grid"></div>
+</main>
 
-        function buildLocalData(organism) {
-            const fileName = imageMap[organism.scientific];
-            return {
-                photoUrl: fileName ? `${imageFolder}/${fileName}` : placeholderUrl,
-                commonName: organism.common,
-                scientificName: organism.scientific,
-                taxonId: null
-            };
-        }
+<div class="lb" id="lb">
+  <img id="lb-img" alt="">
+  <div class="lb-cap" id="lb-cap"></div>
+  <button type="button" class="lb-close" id="lb-close">Close (Esc)</button>
+</div>
 
-        function createCard(org, makeLink = false) {
-            const card = document.createElement('div');
-            card.className = 'card';
-            card.innerHTML = `
-                <img src="${org.photoUrl}" alt="${org.commonName}" class="organism-image"
-                     onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22320%22 height=%22320%22%3E%3Crect fill=%22%23ddd%22 width=%22320%22 height=%22320%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 font-size=%2214%22%3ENo image%3C/text%3E%3C/svg%3E';">
-                <div class="common-name">${org.commonName}</div>
-                <div class="scientific-name">${org.scientificName}</div>
-            `;
-            if (!makeLink) {
-                return card;
-            }
-            const link = document.createElement('a');
-            link.className = 'card-link';
-            link.href = org.taxonId ? `https://www.inaturalist.org/taxa/${org.taxonId}` : `https://www.inaturalist.org/taxa/search?q=${encodeURIComponent(org.scientificName)}`;
-            link.target = '_blank';
-            link.rel = 'noopener';
-            link.appendChild(card);
-            return link;
-        }
+<script src="organisms_data.js"></script>
+<script src="organisms_images.js"></script>
+<script>
+(function () {
+  'use strict';
+  const KINGDOMS = [
+    { key: 'all',         label: 'All',         color: '#111111', clue: '' },
+    { key: 'animals',     label: 'Animals',     color: '#1d4ed8', clue: 'Multicellular, no cell wall, no chloroplasts, nervous coordination.' },
+    { key: 'plants',      label: 'Plants',      color: '#15803d', clue: 'Multicellular, cellulose cell walls, chloroplasts for photosynthesis.' },
+    { key: 'fungi',       label: 'Fungi',       color: '#7e22ce', clue: 'Chitin cell walls, no chloroplasts, saprotrophic nutrition.' },
+    { key: 'bacteria',    label: 'Bacteria',    color: '#c8001e', clue: 'Single-celled prokaryotic — no nucleus.' },
+    { key: 'protoctists', label: 'Protoctists', color: '#b45309', clue: 'Eukaryotic single-celled organisms and multicellular seaweeds.' }
+  ];
+  const KMAP = Object.fromEntries(KINGDOMS.map(k => [k.key, k]));
+  const IMG_MAP = window.organismImages || {};
+  const DATA = window.sectionOrganisms || {};
 
-        async function renderAll() {
-            const content = document.getElementById('content');
-            content.className = '';
-            content.innerHTML = '';
+  const ALL = [];
+  KINGDOMS.slice(1).forEach(k => {
+    (DATA[k.key] || []).forEach(o => {
+      const fn = IMG_MAP[o.scientific];
+      if (!fn) return;
+      ALL.push({ common: o.common, scientific: o.scientific, kingdom: k.key, photo: 'images/' + fn });
+    });
+  });
 
-            const sections = [
-                { key: 'animals', title: 'Animals' },
-                { key: 'plants', title: 'Plants' },
-                { key: 'fungi', title: 'Fungi' },
-                { key: 'bacteria', title: 'Bacteria' },
-                { key: 'protoctists', title: 'Protoctists' }
-            ];
+  let curK = 'all';
+  let curQ = '';
 
-            for (const section of sections) {
-                const wrapper = document.createElement('div');
-                wrapper.className = 'section';
-                wrapper.innerHTML = `<h2>${section.title}</h2>`;
+  function renderPills() {
+    const box = document.getElementById('pills');
+    box.innerHTML = '';
+    KINGDOMS.forEach(k => {
+      const n = k.key === 'all' ? ALL.length : ALL.filter(o => o.kingdom === k.key).length;
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'fpill' + (curK === k.key ? ' on' : '');
+      b.textContent = `${k.label} (${n})`;
+      b.onclick = () => { curK = k.key; renderPills(); renderGrid(); };
+      box.appendChild(b);
+    });
+  }
 
-                const grid = document.createElement('div');
-                grid.className = 'grid';
-                wrapper.appendChild(grid);
-                content.appendChild(wrapper);
+  function renderGrid() {
+    const g = document.getElementById('grid');
+    const q = curQ.toLowerCase();
+    const list = ALL.filter(o => {
+      if (curK !== 'all' && o.kingdom !== curK) return false;
+      if (q && !o.common.toLowerCase().includes(q) && !o.scientific.toLowerCase().includes(q)) return false;
+      return true;
+    });
+    g.innerHTML = '';
+    list.forEach(o => {
+      const km = KMAP[o.kingdom];
+      const card = document.createElement('article');
+      card.className = 'card';
+      card.innerHTML = `
+        <div class="thumb"><img loading="lazy" decoding="async" src="${o.photo}" alt="${o.common}"></div>
+        <div class="meta">
+          <span class="ktag" style="color:${km.color}">${km.label}</span>
+          <span class="cname">${o.common}</span>
+          <span class="sname">${o.scientific}</span>
+        </div>
+      `;
+      card.onclick = () => {
+        document.getElementById('lb-img').src = o.photo;
+        document.getElementById('lb-cap').innerHTML = `<b>${o.common}</b> (<i>${o.scientific}</i>) · <b>${km.label}</b><br><span style="color:#cbd5e1;font-size:14px">${km.clue}</span>`;
+        document.getElementById('lb').classList.add('show');
+      };
+      g.appendChild(card);
+    });
+  }
 
-                for (let i = 0; i < sectionOrganisms[section.key].length; i++) {
-                    const organism = sectionOrganisms[section.key][i];
-                    const data = buildLocalData(organism);
-                    const makeLink = true;
-                    grid.appendChild(createCard(data, makeLink));
-                }
-            }
-        }
+  document.getElementById('search').addEventListener('input', e => { curQ = e.target.value.trim(); renderGrid(); });
+  document.getElementById('lb-close').onclick = () => document.getElementById('lb').classList.remove('show');
+  document.getElementById('lb').onclick = e => { if (e.target.id === 'lb') e.target.classList.remove('show'); };
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') document.getElementById('lb').classList.remove('show'); });
 
-        window.addEventListener('DOMContentLoaded', () => {
-            renderAll();
-        });
-    </script>
-<script src="/js/home-link.js"></script>
+  renderPills();
+  renderGrid();
+})();
+</script>
 </body>
 </html>

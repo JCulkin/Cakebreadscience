@@ -77,17 +77,17 @@
     },
     {
       "id": "organisms",
-      "title": "Organism Identification Game (Legacy)",
+      "title": "Five Kingdoms & Organisms",
       "subject": "biology",
       "url": "/interactive/organisms/game.html",
       "spec": ["B1.2", "B1.3", "B1.4"],
-      "status": "retire-candidate",
+      "status": "live",
       "gate": "log",
       "leaderboard": false,
-      "mobileReady": false,
-      "touchReady": false,
-      "issues": ["Unknown image licences on public repo", "No index.html", "Zero mobile CSS", "Superseded by What The Cell & bio.js kingdom-quiz"],
-      "summary": "Legacy classification card game; flagged for retirement pending teacher confirmation."
+      "mobileReady": true,
+      "touchReady": true,
+      "issues": [],
+      "summary": "Real-photo-only Cakebread Biology classification game (156 local field photos & micrographs across Animals, Plants, Fungi, Bacteria & Protoctists) with Classroom Team Reveal (2-8 teams, balanced unseen pool, live scoreboard), Solo Kingdom Quiz (keyboard 1-5 + diagnostic Edexcel clues), and searchable Lightbox Photo Gallery."
     },
     {
       "id": "elements-game",

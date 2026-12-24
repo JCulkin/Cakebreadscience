@@ -102,7 +102,6 @@ const sectionOrganisms = {
         { common: 'Anchovy', scientific: 'Engraulis encrasicolus' },
         { common: 'Lanternfish', scientific: 'Myctophum punctatum' },
         { common: 'Dung Beetle', scientific: 'Scarabaeus sacer' },
-        { common: 'Plankton', scientific: 'Skeletonema costatum' },
         { common: 'Bat', scientific: 'Pipistrellus pipistrellus' },
         { common: 'Bumblebee', scientific: 'Bombus terrestris' },
         { common: 'Hawk', scientific: 'Astur gentilis' },
@@ -163,7 +162,8 @@ const sectionOrganisms = {
         { common: 'Volvox', scientific: 'Volvox aureus' },
         { common: 'Kelp', scientific: 'Macrocystis pyrifera' },
         { common: 'Sea Lettuce', scientific: 'Ulva lactuca' },
-        { common: 'Bladderwrack', scientific: 'Fucus vesiculosus' }
+        { common: 'Bladderwrack', scientific: 'Fucus vesiculosus' },
+        { common: 'Diatom Plankton', scientific: 'Skeletonema costatum' }
     ]
 };
 
