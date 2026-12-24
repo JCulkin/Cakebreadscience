@@ -103,6 +103,17 @@
                 "code": "MP2",
                 "text": "Other vector: a <b>virus</b>"
               }
+            ],
+            "accept": [
+              "contains DNA/genes transferred from another species",
+              "other vector: virus"
+            ],
+            "ignore": [
+              "gene gun / bacteriophage (virus covers bacteriophage)"
+            ],
+            "reject": [
+              "organism with a natural mutation",
+              "restriction enzyme or ligase named as a vector"
             ]
           }
         }
@@ -202,6 +213,17 @@
                 "code": "MP3",
                 "text": "Avoids <b>ethical or religious objections</b> to using animal-derived products"
               }
+            ],
+            "accept": [
+              "identical to human insulin → no allergic reaction",
+              "large pure supply, lower cost, no animal-ethics issues"
+            ],
+            "ignore": [
+              "better / safer without explaining why"
+            ],
+            "reject": [
+              "GM bacteria cannot make exact human insulin",
+              "pig insulin is completely ineffective in humans"
             ]
           }
         },
@@ -233,6 +255,17 @@
                 "code": "MP3",
                 "text": "<b>Sterile / aseptic conditions</b> so competing bacteria do not contaminate the culture, OR <b>oxygen and nutrient supply + stirring paddles</b> for rapid aerobic growth"
               }
+            ],
+            "accept": [
+              "optimum temperature (cooling jacket) & pH (buffers)",
+              "aseptic/sterile conditions or sterile O2 & stirring"
+            ],
+            "ignore": [
+              "keep it clean without naming microbes/contamination"
+            ],
+            "reject": [
+              "high temperature kills enzymes (say denatures)",
+              "anaerobic conditions needed for E. coli growth here"
             ]
           }
         }
@@ -278,6 +311,17 @@
                 "code": "MP2",
                 "text": "This allows the exposed bases to pair up accurately so <b>DNA ligase</b> can join the gene cleanly into the plasmid"
               }
+            ],
+            "accept": [
+              "cuts same recognition sequence → complementary sticky ends",
+              "exposed bases pair so DNA ligase can join them"
+            ],
+            "ignore": [
+              "makes them fit together without mentioning sticky ends/bases"
+            ],
+            "reject": [
+              "ligase cuts DNA and restriction enzymes stick it",
+              "different restriction enzymes give matching sticky ends"
             ]
           }
         },
@@ -306,6 +350,17 @@
                 "code": "MP2",
                 "text": "Therefore bacterial cells read the inserted human DNA sequence to assemble the <b>exact same sequence of amino acids</b> into human insulin"
               }
+            ],
+            "accept": [
+              "genetic code is universal (same 4 DNA bases)",
+              "bacteria assemble the exact same amino acid sequence"
+            ],
+            "ignore": [
+              "both are living organisms without mentioning genetic code"
+            ],
+            "reject": [
+              "bacteria cannot read human genes",
+              "bacteria turn into human cells"
             ]
           }
         },
@@ -338,6 +393,17 @@
                 "code": "MP3",
                 "text": "They have simple nutrient requirements and raise fewer ethical objections than genetically modifying animals"
               }
+            ],
+            "accept": [
+              "reproduce rapidly; naturally contain plasmids",
+              "simple nutrients / fewer ethical issues than animals"
+            ],
+            "ignore": [
+              "bacteria are small alone"
+            ],
+            "reject": [
+              "bacteria have a nucleus containing plasmids",
+              "bacteria reproduce sexually to create clones"
             ]
           }
         }
@@ -404,7 +470,18 @@
                 "code": "A1",
                 "text": "= <b>35%</b>"
               }
-            ]
+            ],
+            "accept": [
+              "35% (or 35.0%)"
+            ],
+            "ignore": [
+              "working shown via 8.1 ÷ 6.0 = 1.35 → +35%"
+            ],
+            "reject": [
+              "dividing 2.1 by 8.1 instead of 6.0",
+              "giving 135%"
+            ],
+            "ecf": "Allow 1 mark for correct increase (2.1) ÷ 6.0 × 100"
           }
         },
         {
@@ -436,6 +513,17 @@
                 "code": "MP3",
                 "text": "<b>Reduced chemical pollution:</b> requires far fewer insecticide sprays (1 vs 5 per season), lowering farmer costs and harm to non-target insects / waterways"
               }
+            ],
+            "accept": [
+              "contains bacterial gene transferred into maize",
+              "higher yield (+35% / less damage) and fewer sprays (1 vs 5)"
+            ],
+            "ignore": [
+              "safer for humans without data link"
+            ],
+            "reject": [
+              "Bt maize was produced by selective breeding",
+              "requires more chemical insecticide sprays"
             ]
           }
         },
@@ -459,6 +547,16 @@
                 "code": "MP1",
                 "text": "Any valid example: <b>herbicide resistance</b>, <b>drought / frost / salt tolerance</b>, <b>disease (viral/fungal) resistance</b>, <b>longer shelf life</b>, or <b>improved nutritional content</b> (e.g. Golden Rice enriched with beta-carotene / vitamin A)"
               }
+            ],
+            "accept": [
+              "herbicide/drought/frost/disease resistance",
+              "improved nutrition (e.g. Golden Rice / vitamin A) or shelf life"
+            ],
+            "ignore": [
+              "insect/pest resistance (excluded by question)"
+            ],
+            "reject": [
+              "making human insulin in bacteria (question asks for GM plants)"
             ]
           }
         }
@@ -504,6 +602,17 @@
                 "code": "MP2",
                 "text": "Less competition for <b>light, water and soil mineral ions</b> allows the soya plants to photosynthesise and grow faster"
               }
+            ],
+            "accept": [
+              "herbicide kills weeds without harming GM soya",
+              "less competition for light, water and minerals → higher yield"
+            ],
+            "ignore": [
+              "weeds are bad for crops without naming resources"
+            ],
+            "reject": [
+              "herbicide kills insect pests",
+              "GM soya absorbs extra nutrients from the herbicide"
             ]
           }
         },
@@ -539,6 +648,17 @@
                 "code": "MP4",
                 "text": "<b>Health / ethical concerns:</b> public worry over possible unknown allergens or long-term effects of eating GM food"
               }
+            ],
+            "accept": [
+              "pollen escapes → herbicide-resistant superweeds",
+              "less biodiversity, costly patented seeds, allergen/health worries"
+            ],
+            "ignore": [
+              "people do not like GM without a specific concern"
+            ],
+            "reject": [
+              "eating GM crops alters human DNA",
+              "herbicide-resistant crops never need spraying"
             ]
           }
         },
@@ -567,7 +687,19 @@
                 "code": "MP2",
                 "text": "Much <b>faster</b> (introduces the specific trait in one step rather than many generations) and avoids transferring unwanted linked alleles"
               }
-            ]
+            ],
+            "accept": [
+              "can transfer frost gene from an unrelated species",
+              "much faster (one step) with no unwanted linked alleles"
+            ],
+            "ignore": [
+              "cheaper without biological comparison"
+            ],
+            "reject": [
+              "selective breeding can cross fish with tomatoes",
+              "GM never has ecological concerns"
+            ],
+            "ora": true
           }
         }
       ],
@@ -603,6 +735,13 @@
           ]
         ]
       },
+      "diagram": {
+        "source": "dg",
+        "maker": "fermenter",
+        "hard": false,
+        "seed": 1,
+        "daOnly": true
+      },
       "parts": [
         {
           "label": "a",
@@ -628,6 +767,17 @@
                 "code": "MP2",
                 "text": "At <b>45 °C</b>, bacterial enzymes begin to <b>denature</b> (active sites change shape), slowing metabolism and killing many bacteria"
               }
+            ],
+            "accept": [
+              "37 °C is optimum for E. coli enzymes (fastest growth)",
+              "at 45 °C enzymes denature (active site changes shape)"
+            ],
+            "ignore": [
+              "bacteria prefer 37 °C without mentioning enzymes"
+            ],
+            "reject": [
+              "45 °C kills the enzymes",
+              "active site melts at 45 °C"
             ]
           }
         },
@@ -672,6 +822,17 @@
                 "code": "S",
                 "text": "<b>Same:</b> supply the <b>exact same low volume of water</b> to each pot, and keep <b>soil type, mineral fertiliser, pot size, temperature, light intensity and CO₂ concentration</b> identical (in an enclosed glasshouse so pollen cannot escape)"
               }
+            ],
+            "accept": [
+              "GM vs non-GM parent variety under equal low water",
+              "20+ replicates; weigh dry grain mass over same growth period"
+            ],
+            "ignore": [
+              "measure plant height alone (question asks grain yield)"
+            ],
+            "reject": [
+              "giving GM wheat more water than control",
+              "testing only 1 plant per group or omitting non-GM control"
             ]
           }
         }
@@ -749,6 +910,17 @@
                 "code": "MP3",
                 "text": "<b>DNA ligase</b> joins the gene into the plasmid to form <b>recombinant DNA</b>, which the vector carries into host cells"
               }
+            ],
+            "accept": [
+              "gene transferred from another species (bacterium → wheat)",
+              "restriction enzyme cuts; ligase joins into plasmid vector"
+            ],
+            "ignore": [
+              "mentioning sticky ends (creditworthy detail)"
+            ],
+            "reject": [
+              "ligase cuts DNA and restriction enzymes join it",
+              "plasmid is an enzyme"
             ]
           }
         },
@@ -776,6 +948,17 @@
                 "code": "MP2",
                 "text": "<b>Disadvantage / risk:</b> seed cost is nearly double (£110 vs £60/ha) with negligible benefit in normal rainfall (8.2 vs 8.0 t/ha), plus ecological concerns over gene transfer to wild relatives or reduced biodiversity"
               }
+            ],
+            "accept": [
+              "pro: drought yield doubles (3.2 → 6.4 t/ha)",
+              "con: seed costs £110 vs £60/ha, tiny normal-rain gain, gene-escape risk"
+            ],
+            "ignore": [
+              "one-sided answer without weighing both data sets (max 1)"
+            ],
+            "reject": [
+              "yield doubles in normal rainfall too (8.2 vs 8.0 t/ha)",
+              "seed costs are identical"
             ]
           }
         },
@@ -807,6 +990,17 @@
                 "code": "MP3",
                 "text": "<b>pH control (probes + acid/alkali) or aseptic steam sterilisation:</b> maintains optimum pH for enzymes / prevents contaminating microbes competing for nutrients"
               }
+            ],
+            "accept": [
+              "cooling jacket keeps optimum temp (prevents denaturing)",
+              "sterile air/paddles for O2 & mixing; pH control / steam sterilisation"
+            ],
+            "ignore": [
+              "water supply alone without linking to fermenter control"
+            ],
+            "reject": [
+              "heat kills bacterial enzymes",
+              "stirring paddles sterilise the broth"
             ]
           }
         }

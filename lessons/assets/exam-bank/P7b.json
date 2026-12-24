@@ -47,7 +47,11 @@
               }
             ],
             "reject": [
-              "14 neutrons"
+              "14 neutrons",
+              "8 protons and 6 neutrons (swapped)"
+            ],
+            "accept": [
+              "protons = 6, neutrons = 8"
             ]
           }
         },
@@ -75,6 +79,13 @@
                 "code": "MP2",
                 "text": "But <b>different numbers of neutrons</b> (different mass / nucleon numbers)"
               }
+            ],
+            "accept": [
+              "same proton/atomic number, different neutron/mass number"
+            ],
+            "reject": [
+              "different number of protons",
+              "same mass number and different atomic number"
             ]
           }
         }
@@ -133,7 +144,11 @@
               }
             ],
             "reject": [
-              "alpha is a helium atom (must not include electrons)"
+              "alpha is a helium atom (must not include electrons)",
+              "gamma is the most ionising radiation"
+            ],
+            "accept": [
+              "α = ⁴₂He nucleus; β⁻ = high-speed electron; γ = EM wave"
             ]
           }
         },
@@ -166,6 +181,13 @@
                 "code": "MP3",
                 "text": "Keep the <b>distance between source and GM tube constant</b> (and count for a long fixed time, e.g. 60 s)"
               }
+            ],
+            "accept": [
+              "GM tube + counter; subtract background; fixed source distance and count time"
+            ],
+            "reject": [
+              "testing without subtracting background count rate",
+              "changing source distance between absorbers"
             ]
           }
         }
@@ -210,6 +232,13 @@
                 "code": "MP2",
                 "text": "Atomic number = 95 − 2 = <b>93</b> (i.e. <b>²³⁷₉₃Np</b>)"
               }
+            ],
+            "accept": [
+              "²³⁷₉₃Np"
+            ],
+            "reject": [
+              "adding 4 and 2 instead of subtracting (²⁴⁵₉₇Np)",
+              "changing atomic number by 4 and mass by 2"
             ]
           }
         },
@@ -242,6 +271,13 @@
                 "code": "MP3",
                 "text": "One extra proton raises atomic number by +1, while total nucleons (protons + neutrons) stays 14"
               }
+            ],
+            "accept": [
+              "neutron decays to proton + electron, increasing atomic number to 7"
+            ],
+            "reject": [
+              "atomic number decreases to 5 (¹⁴₅B)",
+              "mass number decreases to 13"
             ]
           }
         }
@@ -296,7 +332,12 @@
               }
             ],
             "reject": [
-              "half the time taken for the sample to decay completely"
+              "half the time taken for the sample to decay completely",
+              "medical X-rays or nuclear fallout (man-made, not natural)"
+            ],
+            "accept": [
+              "time for activity / undecayed nuclei to halve",
+              "radon, cosmic rays, rocks/soil, food"
             ]
           }
         },
@@ -332,7 +373,12 @@
               }
             ],
             "reject": [
-              "forgetting to subtract 30 cpm background before halving"
+              "forgetting to subtract 30 cpm background before halving",
+              "640 ÷ 80 = 8 half-lives (dividing instead of counting halvings)"
+            ],
+            "ecf": "Allow M2–M3 ECF for finding half-lives from student's corrected counts",
+            "accept": [
+              "6.0 hours"
             ]
           }
         }
@@ -412,6 +458,14 @@
                 "code": "MP3",
                 "text": "<b>6 hours (Q)</b> stays active long enough for the scan then decays rapidly, whereas <b>12 years (R)</b> would irradiate the patient for years"
               }
+            ],
+            "ora": true,
+            "accept": [
+              "weakly ionising penetrating gamma with short 6 h half-life"
+            ],
+            "reject": [
+              "alpha is best because it cannot escape the patient",
+              "12-year half-life is safer because it decays more slowly"
             ]
           }
         },
@@ -439,6 +493,13 @@
                 "code": "MP2",
                 "text": "Long 28-year half-life keeps source activity nearly constant so the gauge does not need frequent recalibration or replacement"
               }
+            ],
+            "accept": [
+              "beta partially absorbed by thin aluminium; 28-year half-life gives steady count rate"
+            ],
+            "reject": [
+              "alpha or gamma suitable for thin aluminium foil thickness",
+              "short half-life is better for industrial gauges"
             ]
           }
         }
@@ -482,6 +543,13 @@
                 "code": "MP2",
                 "text": "Irradiation <b>does not make the syringes radioactive</b> (no cobalt-60 touches them, so exposure stops as soon as they leave the beam)"
               }
+            ],
+            "accept": [
+              "irradiation = external exposure; contamination = radioactive material on/in object"
+            ],
+            "reject": [
+              "irradiation makes the syringes radioactive",
+              "syringes stay radioactive for several hours"
             ]
           }
         },
@@ -513,6 +581,13 @@
                 "code": "MP3",
                 "text": "Precaution: vitrify in glass, seal inside thick stainless-steel/lead canisters, and bury deep underground in <b>geologically stable rock</b>"
               }
+            ],
+            "accept": [
+              "cell damage/death and DNA mutations/cancer",
+              "long half-life waste sealed in glass/steel/concrete deep underground"
+            ],
+            "reject": [
+              "neutralising radioactive waste chemically or burning it"
             ]
           }
         }
@@ -569,7 +644,12 @@
               }
             ],
             "reject": [
-              "using uncorrected values 504 and 84 without subtracting background"
+              "using uncorrected values 504 and 84 without subtracting background",
+              "480 ÷ 60 = 8 half-lives (instead of 3 halvings)"
+            ],
+            "ecf": "Allow M2–A1 ECF for counting halvings from student's corrected counts",
+            "accept": [
+              "6 hours"
             ]
           }
         },
@@ -600,7 +680,11 @@
               }
             ],
             "reject": [
-              "atomic number decreasing to 52"
+              "atomic number decreasing to 52",
+              "mass number changing to 130 or 127"
+            ],
+            "accept": [
+              "¹³¹₅₃I → ¹³¹₅₄Xe + ⁰₋₁β"
             ]
           }
         },
@@ -629,6 +713,14 @@
                 "code": "MP2",
                 "text": "A <b>short half-life</b> ensures activity falls rapidly to safe background levels soon after the scan, limiting total radiation dose"
               }
+            ],
+            "ora": true,
+            "accept": [
+              "gamma exits body with low ionisation; short half-life limits patient dose"
+            ],
+            "reject": [
+              "alpha leaves the body easily for the camera",
+              "long half-life reduces total dose"
             ]
           }
         }

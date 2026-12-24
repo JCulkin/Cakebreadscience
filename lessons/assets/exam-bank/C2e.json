@@ -7,15 +7,25 @@
     {
       "id": "C2e-01",
       "title": "Universal indicator and the pH scale",
-      "spec": ["C2.29", "C2.30"],
+      "spec": [
+        "C2.29",
+        "C2.30"
+      ],
       "level": "foundation",
       "stimulus": "Universal indicator solution is added to four unlabelled aqueous solutions in test tubes.",
-      "diagram": { "source": "dg", "maker": "ph", "hard": false, "seed": 3 },
+      "diagram": {
+        "source": "dg",
+        "maker": "ph",
+        "hard": false,
+        "seed": 3
+      },
       "parts": [
         {
           "label": "a",
           "command": "Classify",
-          "spec": ["C2.29"],
+          "spec": [
+            "C2.29"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -24,29 +34,65 @@
           "marks": 4,
           "text": "Complete the table to classify each solution from its pH value.",
           "table": {
-            "headers": ["Solution", "pH value", "Classification"],
+            "headers": [
+              "Solution",
+              "pH value",
+              "Classification"
+            ],
             "rows": [
-              ["Battery acid", "1", "(i) ………"],
-              ["Lemon juice / vinegar", "4", "(ii) ………"],
-              ["Pure distilled water", "7", "(iii) ………"],
-              ["Household ammonia cleaner", "10", "(iv) ………"]
+              [
+                "Battery acid",
+                "1",
+                "(i) ………"
+              ],
+              [
+                "Lemon juice / vinegar",
+                "4",
+                "(ii) ………"
+              ],
+              [
+                "Pure distilled water",
+                "7",
+                "(iii) ………"
+              ],
+              [
+                "Household ammonia cleaner",
+                "10",
+                "(iv) ………"
+              ]
             ]
           },
           "markScheme": {
             "rule": "1 mark per row (max 4)",
             "points": [
-              { "code": "MP1", "text": "(i) pH 1: <b>strongly acidic</b>" },
-              { "code": "MP2", "text": "(ii) pH 4: <b>weakly acidic</b>" },
-              { "code": "MP3", "text": "(iii) pH 7: <b>neutral</b>" },
-              { "code": "MP4", "text": "(iv) pH 10: <b>weakly alkaline</b>" }
+              {
+                "code": "MP1",
+                "text": "(i) pH 1: <b>strongly acidic</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "(ii) pH 4: <b>weakly acidic</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "(iii) pH 7: <b>neutral</b>"
+              },
+              {
+                "code": "MP4",
+                "text": "(iv) pH 10: <b>weakly alkaline</b>"
+              }
             ],
-            "reject": ["bare 'acidic' or 'alkaline' without strong/weak"]
+            "reject": [
+              "bare 'acidic' or 'alkaline' without strong/weak"
+            ]
           }
         },
         {
           "label": "b",
           "command": "State",
-          "spec": ["C2.30"],
+          "spec": [
+            "C2.30"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -57,9 +103,15 @@
           "markScheme": {
             "rule": "1 mark",
             "points": [
-              { "code": "MP1", "text": "<b>Purple / violet</b>" }
+              {
+                "code": "MP1",
+                "text": "<b>Purple / violet</b>"
+              }
             ],
-            "reject": ["green", "red"]
+            "reject": [
+              "green",
+              "red"
+            ]
           }
         }
       ],
@@ -71,14 +123,18 @@
     {
       "id": "C2e-02",
       "title": "Litmus, phenolphthalein and methyl orange indicators",
-      "spec": ["C2.28"],
+      "spec": [
+        "C2.28"
+      ],
       "level": "core",
       "stimulus": "Acid–base indicators change colour depending on whether a solution is acidic or alkaline.",
       "parts": [
         {
           "label": "a",
           "command": "State",
-          "spec": ["C2.28"],
+          "spec": [
+            "C2.28"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -89,15 +145,30 @@
           "markScheme": {
             "rule": "1 mark each (max 2)",
             "points": [
-              { "code": "MP1", "text": "(i) Acidic solution: <b>red</b>" },
-              { "code": "MP2", "text": "(ii) Alkaline solution: <b>blue</b>" }
+              {
+                "code": "MP1",
+                "text": "(i) Acidic solution: <b>red</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "(ii) Alkaline solution: <b>blue</b>"
+              }
+            ],
+            "accept": [
+              "(i) red; (ii) blue"
+            ],
+            "reject": [
+              "swapping red and blue around",
+              "green or purple (confusing litmus with universal indicator)"
             ]
           }
         },
         {
           "label": "b",
           "command": "Complete",
-          "spec": ["C2.28"],
+          "spec": [
+            "C2.28"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -106,21 +177,47 @@
           "marks": 4,
           "text": "Complete the table showing the colours of <b>phenolphthalein</b> and <b>methyl orange</b> in acidic and alkaline solutions.",
           "table": {
-            "headers": ["Indicator", "Colour in acid", "Colour in alkali"],
+            "headers": [
+              "Indicator",
+              "Colour in acid",
+              "Colour in alkali"
+            ],
             "rows": [
-              ["Phenolphthalein", "(i) ………", "(ii) ………"],
-              ["Methyl orange", "(iii) ………", "(iv) ………"]
+              [
+                "Phenolphthalein",
+                "(i) ………",
+                "(ii) ………"
+              ],
+              [
+                "Methyl orange",
+                "(iii) ………",
+                "(iv) ………"
+              ]
             ]
           },
           "markScheme": {
             "rule": "1 mark per gap (max 4)",
             "points": [
-              { "code": "MP1", "text": "(i) Phenolphthalein in acid: <b>colourless</b>" },
-              { "code": "MP2", "text": "(ii) Phenolphthalein in alkali: <b>pink</b> (accept magenta)" },
-              { "code": "MP3", "text": "(iii) Methyl orange in acid: <b>red</b>" },
-              { "code": "MP4", "text": "(iv) Methyl orange in alkali: <b>yellow</b>" }
+              {
+                "code": "MP1",
+                "text": "(i) Phenolphthalein in acid: <b>colourless</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "(ii) Phenolphthalein in alkali: <b>pink</b> (accept magenta)"
+              },
+              {
+                "code": "MP3",
+                "text": "(iii) Methyl orange in acid: <b>red</b>"
+              },
+              {
+                "code": "MP4",
+                "text": "(iv) Methyl orange in alkali: <b>yellow</b>"
+              }
             ],
-            "reject": ["(i) clear / white (must say colourless)"]
+            "reject": [
+              "(i) clear / white (must say colourless)"
+            ]
           }
         }
       ],
@@ -132,14 +229,19 @@
     {
       "id": "C2e-03",
       "title": "Ions in acids and alkalis and neutralisation",
-      "spec": ["C2.31", "C2.32"],
+      "spec": [
+        "C2.31",
+        "C2.32"
+      ],
       "level": "core",
       "stimulus": "Dilute nitric acid (HNO₃) is mixed with aqueous potassium hydroxide (KOH) until the mixture is exactly neutral (pH 7).",
       "parts": [
         {
           "label": "a",
           "command": "State",
-          "spec": ["C2.31"],
+          "spec": [
+            "C2.31"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -150,16 +252,27 @@
           "markScheme": {
             "rule": "1 mark each (max 2)",
             "points": [
-              { "code": "MP1", "text": "Acids: <b>H⁺</b> (hydrogen ion)" },
-              { "code": "MP2", "text": "Alkalis: <b>OH⁻</b> (hydroxide ion)" }
+              {
+                "code": "MP1",
+                "text": "Acids: <b>H⁺</b> (hydrogen ion)"
+              },
+              {
+                "code": "MP2",
+                "text": "Alkalis: <b>OH⁻</b> (hydroxide ion)"
+              }
             ],
-            "reject": ["H or OH without charges"]
+            "reject": [
+              "H or OH without charges"
+            ]
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["C2.31", "C2.32"],
+          "spec": [
+            "C2.31",
+            "C2.32"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -170,8 +283,21 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "<b>H⁺ ions react with OH⁻ ions</b>" },
-              { "code": "MP2", "text": "To form neutral <b>water molecules (H₂O)</b>: H⁺(aq) + OH⁻(aq) → H₂O(l)" }
+              {
+                "code": "MP1",
+                "text": "<b>H⁺ ions react with OH⁻ ions</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "To form neutral <b>water molecules (H₂O)</b>: H⁺(aq) + OH⁻(aq) → H₂O(l)"
+              }
+            ],
+            "accept": [
+              "H⁺ + OH⁻ → H₂O"
+            ],
+            "reject": [
+              "H⁺ and OH⁻ form hydrogen gas",
+              "water is acidic"
             ]
           }
         }
@@ -184,20 +310,39 @@
     {
       "id": "C2e-04",
       "title": "Monitoring pH during acid–alkali neutralisation",
-      "spec": ["C2.29", "C2.30", "C2.32"],
+      "spec": [
+        "C2.29",
+        "C2.30",
+        "C2.32"
+      ],
       "level": "core",
       "stimulus": "A student adds aqueous sodium hydroxide in 5.0 cm³ portions to 25.0 cm³ of dilute hydrochloric acid containing universal indicator.",
       "table": {
-        "headers": ["Volume of NaOH added (cm³)", "0", "15", "25", "35"],
+        "headers": [
+          "Volume of NaOH added (cm³)",
+          "0",
+          "15",
+          "25",
+          "35"
+        ],
         "rows": [
-          ["Measured pH", "1.0", "1.6", "7.0", "12.8"]
+          [
+            "Measured pH",
+            "1.0",
+            "1.6",
+            "7.0",
+            "12.8"
+          ]
         ]
       },
       "parts": [
         {
           "label": "a",
           "command": "State",
-          "spec": ["C2.29", "C2.30"],
+          "spec": [
+            "C2.29",
+            "C2.30"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -208,16 +353,35 @@
           "markScheme": {
             "rule": "1 mark each (max 3)",
             "points": [
-              { "code": "MP1", "text": "0 cm³ (pH 1.0): <b>red</b>" },
-              { "code": "MP2", "text": "25 cm³ (pH 7.0): <b>green</b>" },
-              { "code": "MP3", "text": "35 cm³ (pH 12.8): <b>purple / dark blue</b>" }
+              {
+                "code": "MP1",
+                "text": "0 cm³ (pH 1.0): <b>red</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "25 cm³ (pH 7.0): <b>green</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "35 cm³ (pH 12.8): <b>purple / dark blue</b>"
+              }
+            ],
+            "accept": [
+              "35 cm³: purple or violet"
+            ],
+            "reject": [
+              "green at 0 cm³",
+              "pink or colourless (confusing with single indicators)"
             ]
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["C2.31", "C2.32"],
+          "spec": [
+            "C2.31",
+            "C2.32"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -228,8 +392,21 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Neutralised at <b>25 cm³</b> (where pH = 7.0)" },
-              { "code": "MP2", "text": "At 35 cm³ all H⁺ ions have reacted and <b>excess OH⁻ ions</b> from NaOH make the solution strongly alkaline" }
+              {
+                "code": "MP1",
+                "text": "Neutralised at <b>25 cm³</b> (where pH = 7.0)"
+              },
+              {
+                "code": "MP2",
+                "text": "At 35 cm³ all H⁺ ions have reacted and <b>excess OH⁻ ions</b> from NaOH make the solution strongly alkaline"
+              }
+            ],
+            "accept": [
+              "unreacted excess NaOH / OH⁻ ions remain above 25 cm³"
+            ],
+            "reject": [
+              "acid is in excess at 35 cm³",
+              "neutralisation happens at 35 cm³"
             ]
           }
         }
@@ -242,14 +419,20 @@
     {
       "id": "C2e-05",
       "title": "Treating acidic farmland soil",
-      "spec": ["C2.29", "C2.30", "C2.32"],
+      "spec": [
+        "C2.29",
+        "C2.30",
+        "C2.32"
+      ],
       "level": "stretch",
       "stimulus": "A farmer shakes a sample of wet farmland soil with distilled water, filters off the mud, and tests the clear filtrate with universal indicator, obtaining a yellow-orange colour (pH 4.5). Most crops grow best at pH 6.5–7.0.",
       "parts": [
         {
           "label": "a",
           "command": "Explain",
-          "spec": ["C2.30"],
+          "spec": [
+            "C2.30"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -260,15 +443,31 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Removes brown insoluble soil particles" },
-              { "code": "MP2", "text": "So the <b>colour of the universal indicator</b> can be seen clearly without being masked by brown mud" }
+              {
+                "code": "MP1",
+                "text": "Removes brown insoluble soil particles"
+              },
+              {
+                "code": "MP2",
+                "text": "So the <b>colour of the universal indicator</b> can be seen clearly without being masked by brown mud"
+              }
+            ],
+            "accept": [
+              "removes dark soil suspended solids so indicator colour is visible"
+            ],
+            "reject": [
+              "filtration neutralises the soil acid",
+              "filtration removes dissolved H⁺ ions"
             ]
           }
         },
         {
           "label": "b",
           "command": "Evaluate",
-          "spec": ["C2.29", "C2.32"],
+          "spec": [
+            "C2.29",
+            "C2.32"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -279,9 +478,25 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "Ca(OH)₂ is an <b>alkali / base</b> that <b>neutralises</b> excess H⁺ ions in the weakly acidic soil" },
-              { "code": "MP2", "text": "Excess strong alkali (NaOH) would overshoot pH 7 and make the soil <b>strongly alkaline (pH 11–14)</b>" },
-              { "code": "MP3", "text": "Damaging roots / denaturing plant enzymes so crops cannot grow" }
+              {
+                "code": "MP1",
+                "text": "Ca(OH)₂ is an <b>alkali / base</b> that <b>neutralises</b> excess H⁺ ions in the weakly acidic soil"
+              },
+              {
+                "code": "MP2",
+                "text": "Excess strong alkali (NaOH) would overshoot pH 7 and make the soil <b>strongly alkaline (pH 11–14)</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "Damaging roots / denaturing plant enzymes so crops cannot grow"
+              }
+            ],
+            "accept": [
+              "Ca(OH)₂ neutralises excess acid; excess NaOH raises pH too high"
+            ],
+            "reject": [
+              "NaOH makes soil more acidic",
+              "higher pH means a stronger acid"
             ]
           }
         }
@@ -294,14 +509,21 @@
     {
       "id": "C2e-06",
       "title": "Distinguishing colourless solutions with indicators",
-      "spec": ["C2.28", "C2.29", "C2.30"],
+      "spec": [
+        "C2.28",
+        "C2.29",
+        "C2.30"
+      ],
       "level": "stretch",
       "stimulus": "Three unlabelled bottles contain colourless liquids: dilute sulfuric acid (pH 1), pure water (pH 7), and aqueous sodium hydroxide (pH 13).",
       "parts": [
         {
           "label": "a",
           "command": "Explain",
-          "spec": ["C2.28", "C2.30"],
+          "spec": [
+            "C2.28",
+            "C2.30"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -312,16 +534,35 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "Sodium hydroxide turns red litmus <b>blue</b>, identifying the alkali" },
-              { "code": "MP2", "text": "Red litmus <b>stays red in BOTH</b> dilute sulfuric acid and neutral water" },
-              { "code": "MP3", "text": "Universal indicator turns <b>red</b> in acid (pH 1) and <b>green</b> in pure water (pH 7) (or blue litmus turns red only in the acid)" }
+              {
+                "code": "MP1",
+                "text": "Sodium hydroxide turns red litmus <b>blue</b>, identifying the alkali"
+              },
+              {
+                "code": "MP2",
+                "text": "Red litmus <b>stays red in BOTH</b> dilute sulfuric acid and neutral water"
+              },
+              {
+                "code": "MP3",
+                "text": "Universal indicator turns <b>red</b> in acid (pH 1) and <b>green</b> in pure water (pH 7) (or blue litmus turns red only in the acid)"
+              }
+            ],
+            "accept": [
+              "blue litmus turns red in H₂SO₄ and stays blue in water"
+            ],
+            "reject": [
+              "red litmus turns green in pure water",
+              "red litmus alone distinguishes acid from water"
             ]
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["C2.28", "C2.30"],
+          "spec": [
+            "C2.28",
+            "C2.30"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -332,8 +573,21 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Single indicators give a <b>single, sharp colour change</b> at the end-point" },
-              { "code": "MP2", "text": "Universal indicator is a mixture of dyes that changes <b>gradually through many colours</b>, making the exact end-point hard to judge" }
+              {
+                "code": "MP1",
+                "text": "Single indicators give a <b>single, sharp colour change</b> at the end-point"
+              },
+              {
+                "code": "MP2",
+                "text": "Universal indicator is a mixture of dyes that changes <b>gradually through many colours</b>, making the exact end-point hard to judge"
+              }
+            ],
+            "accept": [
+              "sharp, sudden colour change at neutralisation"
+            ],
+            "reject": [
+              "universal indicator does not work with strong acids",
+              "phenolphthalein shows exact pH numbers"
             ]
           }
         }
@@ -346,14 +600,29 @@
     {
       "id": "C2e-07",
       "title": "Evaluating indicator choice and neutralisation practical technique",
-      "spec": ["C2.28", "C2.29", "C2.30", "C2.32"],
+      "spec": [
+        "C2.28",
+        "C2.29",
+        "C2.30",
+        "C2.32"
+      ],
       "level": "stretch",
       "stimulus": "A student investigates the neutralisation of 25.0 cm³ of dilute hydrochloric acid by adding aqueous sodium hydroxide while testing the mixture with acid–base indicators.",
+      "diagram": {
+        "source": "dg",
+        "maker": "titration",
+        "hard": false,
+        "seed": 1,
+        "daOnly": true
+      },
       "parts": [
         {
           "label": "a",
           "command": "Describe",
-          "spec": ["C2.28", "C2.32"],
+          "spec": [
+            "C2.28",
+            "C2.32"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -364,16 +633,27 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "<b>Start (acid):</b> blue litmus turns <b>red</b> and red litmus stays red · <b>End (excess alkali):</b> red litmus turns <b>blue</b> and blue litmus stays blue" },
-              { "code": "MP2", "text": "Reaction type: <b>neutralisation</b> (alkali neutralises acid)" }
+              {
+                "code": "MP1",
+                "text": "<b>Start (acid):</b> blue litmus turns <b>red</b> and red litmus stays red · <b>End (excess alkali):</b> red litmus turns <b>blue</b> and blue litmus stays blue"
+              },
+              {
+                "code": "MP2",
+                "text": "Reaction type: <b>neutralisation</b> (alkali neutralises acid)"
+              }
             ],
-            "reject": ["litmus turns green at neutralisation"]
+            "reject": [
+              "litmus turns green at neutralisation"
+            ]
           }
         },
         {
           "label": "b",
           "command": "Compare",
-          "spec": ["C2.28", "C2.32"],
+          "spec": [
+            "C2.28",
+            "C2.32"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -384,16 +664,29 @@
           "markScheme": {
             "rule": "1 mark each (max 2)",
             "points": [
-              { "code": "MP1", "text": "<b>Methyl orange:</b> changes from <b>red</b> (in acid) to <b>yellow</b> (in alkali; accept orange at exact neutral point)" },
-              { "code": "MP2", "text": "<b>Phenolphthalein:</b> changes from <b>colourless</b> (in acid) to <b>pink</b> (in alkali)" }
+              {
+                "code": "MP1",
+                "text": "<b>Methyl orange:</b> changes from <b>red</b> (in acid) to <b>yellow</b> (in alkali; accept orange at exact neutral point)"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Phenolphthalein:</b> changes from <b>colourless</b> (in acid) to <b>pink</b> (in alkali)"
+              }
             ],
-            "reject": ["phenolphthalein starts clear / white instead of colourless"]
+            "reject": [
+              "phenolphthalein starts clear / white instead of colourless"
+            ]
           }
         },
         {
           "label": "c",
           "command": "Evaluate",
-          "spec": ["C2.28", "C2.29", "C2.30", "C2.32"],
+          "spec": [
+            "C2.28",
+            "C2.29",
+            "C2.30",
+            "C2.32"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -404,10 +697,29 @@
           "markScheme": {
             "rule": "Any 3 from 4 (weakness linked to improvement)",
             "points": [
-              { "code": "MP1", "text": "<b>10 cm³ step size is too large:</b> overshoots pH 7 (neutralisation lies between 20 and 30 cm³) → add alkali <b>dropwise (or in small 0.5–1 cm³ portions)</b> near neutralisation" },
-              { "code": "MP2", "text": "<b>Not swirling the flask:</b> reactants do not mix evenly, giving inaccurate local pH colours → <b>swirl thoroughly</b> after every addition" },
-              { "code": "MP3", "text": "<b>Universal indicator:</b> changes gradually across many colours making exact pH 7 hard to judge → use a <b>single sharp-change indicator</b> (methyl orange or phenolphthalein) or a calibrated <b>pH meter</b>" },
-              { "code": "MP4", "text": "Place the flask on a <b>white tile</b> to spot the colour change clearly and <b>repeat</b> to obtain concordant volumes" }
+              {
+                "code": "MP1",
+                "text": "<b>10 cm³ step size is too large:</b> overshoots pH 7 (neutralisation lies between 20 and 30 cm³) → add alkali <b>dropwise (or in small 0.5–1 cm³ portions)</b> near neutralisation"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Not swirling the flask:</b> reactants do not mix evenly, giving inaccurate local pH colours → <b>swirl thoroughly</b> after every addition"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Universal indicator:</b> changes gradually across many colours making exact pH 7 hard to judge → use a <b>single sharp-change indicator</b> (methyl orange or phenolphthalein) or a calibrated <b>pH meter</b>"
+              },
+              {
+                "code": "MP4",
+                "text": "Place the flask on a <b>white tile</b> to spot the colour change clearly and <b>repeat</b> to obtain concordant volumes"
+              }
+            ],
+            "accept": [
+              "add NaOH dropwise near end-point; swirl flask; use sharp single indicator"
+            ],
+            "reject": [
+              "add 20 cm³ portions to finish faster",
+              "universal indicator gives the sharpest end-point"
             ]
           }
         }

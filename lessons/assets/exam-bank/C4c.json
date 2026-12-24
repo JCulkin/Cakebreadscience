@@ -7,14 +7,20 @@
     {
       "id": "C4c-01",
       "title": "Alkane general formula, naming and saturation",
-      "spec": ["C4.19", "C4.20", "C4.21"],
+      "spec": [
+        "C4.19",
+        "C4.20",
+        "C4.21"
+      ],
       "level": "foundation",
       "stimulus": "Alkanes are the main family of hydrocarbons found in natural gas and crude oil.",
       "parts": [
         {
           "label": "a",
           "command": "State",
-          "spec": ["C4.19"],
+          "spec": [
+            "C4.19"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -25,14 +31,27 @@
           "markScheme": {
             "rule": "1 mark",
             "points": [
-              { "code": "MP1", "text": "<b>CₙH₂ₙ₊₂</b>" }
+              {
+                "code": "MP1",
+                "text": "<b>CₙH₂ₙ₊₂</b>"
+              }
+            ],
+            "accept": [
+              "CnH2n+2 (plain-text subscripts accepted)"
+            ],
+            "reject": [
+              "CnH2n (that is the alkene formula)",
+              "CnH2n−2 (wrong general formula)"
             ]
           }
         },
         {
           "label": "b",
           "command": "Complete",
-          "spec": ["C4.19", "C4.21"],
+          "spec": [
+            "C4.19",
+            "C4.21"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -41,28 +60,70 @@
           "marks": 3,
           "text": "Complete the table for the unbranched alkanes with 3, 4 and 5 carbon atoms.",
           "table": {
-            "headers": ["Number of C atoms (n)", "Name of unbranched alkane", "Molecular formula"],
+            "headers": [
+              "Number of C atoms (n)",
+              "Name of unbranched alkane",
+              "Molecular formula"
+            ],
             "rows": [
-              ["1", "methane", "CH₄"],
-              ["2", "ethane", "C₂H₆"],
-              ["3", "(i) ………", "C₃H₈"],
-              ["4", "butane", "(ii) ………"],
-              ["5", "(iii) ………", "C₅H₁₂"]
+              [
+                "1",
+                "methane",
+                "CH₄"
+              ],
+              [
+                "2",
+                "ethane",
+                "C₂H₆"
+              ],
+              [
+                "3",
+                "(i) ………",
+                "C₃H₈"
+              ],
+              [
+                "4",
+                "butane",
+                "(ii) ………"
+              ],
+              [
+                "5",
+                "(iii) ………",
+                "C₅H₁₂"
+              ]
             ]
           },
           "markScheme": {
             "rule": "1 mark per gap (max 3)",
             "points": [
-              { "code": "MP1", "text": "(i) <b>propane</b>" },
-              { "code": "MP2", "text": "(ii) <b>C₄H₁₀</b>" },
-              { "code": "MP3", "text": "(iii) <b>pentane</b>" }
+              {
+                "code": "MP1",
+                "text": "(i) <b>propane</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "(ii) <b>C₄H₁₀</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "(iii) <b>pentane</b>"
+              }
+            ],
+            "accept": [
+              "(i) propane; (ii) C₄H₁₀; (iii) pentane"
+            ],
+            "reject": [
+              "propene or pentene (wrong homologous series)",
+              "C₄H₈ (alkene formula instead of alkane)"
             ]
           }
         },
         {
           "label": "c",
           "command": "Explain",
-          "spec": ["C4.20"],
+          "spec": [
+            "C4.20"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -73,8 +134,21 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "<b>Hydrocarbon</b>: contain hydrogen and carbon atoms <b>only</b>" },
-              { "code": "MP2", "text": "<b>Saturated</b>: contain <b>only C–C single covalent bonds</b> (no C=C double bonds)" }
+              {
+                "code": "MP1",
+                "text": "<b>Hydrocarbon</b>: contain hydrogen and carbon atoms <b>only</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Saturated</b>: contain <b>only C–C single covalent bonds</b> (no C=C double bonds)"
+              }
+            ],
+            "accept": [
+              "carbon and hydrogen only; single C–C covalent bonds only"
+            ],
+            "reject": [
+              "contains carbon and hydrogen (without 'only')",
+              "contains C=C double bonds"
             ]
           }
         }
@@ -87,15 +161,24 @@
     {
       "id": "C4c-02",
       "title": "Structures and isomers of alkanes up to C₅",
-      "spec": ["C4.21"],
+      "spec": [
+        "C4.21"
+      ],
       "level": "core",
       "stimulus": "The diagram shows the displayed formula of an unbranched alkane.",
-      "diagram": { "source": "dg", "maker": "displayed", "hard": false, "seed": 12 },
+      "diagram": {
+        "source": "dg",
+        "maker": "displayed",
+        "hard": false,
+        "seed": 12
+      },
       "parts": [
         {
           "label": "a",
           "command": "Identify",
-          "spec": ["C4.21"],
+          "spec": [
+            "C4.21"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -106,15 +189,30 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Name: <b>butane</b>" },
-              { "code": "MP2", "text": "Structural formula: <b>CH₃CH₂CH₂CH₃</b>" }
+              {
+                "code": "MP1",
+                "text": "Name: <b>butane</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Structural formula: <b>CH₃CH₂CH₂CH₃</b>"
+              }
+            ],
+            "accept": [
+              "butane; CH₃CH₂CH₂CH₃"
+            ],
+            "reject": [
+              "C₄H₁₀ (molecular, not structural formula)",
+              "butene (wrong homologous series)"
             ]
           }
         },
         {
           "label": "b",
           "command": "Write",
-          "spec": ["C4.21"],
+          "spec": [
+            "C4.21"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -125,15 +223,30 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "<b>CH₃CH(CH₃)CH₃</b> (accept clearly drawn displayed formula of methylpropane)" },
-              { "code": "MP2", "text": "Every carbon atom forms <b>4 covalent bonds</b>" }
+              {
+                "code": "MP1",
+                "text": "<b>CH₃CH(CH₃)CH₃</b> (accept clearly drawn displayed formula of methylpropane)"
+              },
+              {
+                "code": "MP2",
+                "text": "Every carbon atom forms <b>4 covalent bonds</b>"
+              }
+            ],
+            "accept": [
+              "displayed formula of methylpropane; 4 covalent bonds per carbon"
+            ],
+            "reject": [
+              "unbranched CH₃CH₂CH₂CH₃",
+              "carbon forming 3 or 5 bonds"
             ]
           }
         },
         {
           "label": "c",
           "command": "Write",
-          "spec": ["C4.21"],
+          "spec": [
+            "C4.21"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -144,8 +257,20 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Pentane: <b>CH₃CH₂CH₂CH₂CH₃</b>" },
-              { "code": "MP2", "text": "Branched isomer: <b>CH₃CH(CH₃)CH₂CH₃</b> (2-methylbutane) OR <b>C(CH₃)₄</b> (2,2-dimethylpropane)" }
+              {
+                "code": "MP1",
+                "text": "Pentane: <b>CH₃CH₂CH₂CH₂CH₃</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Branched isomer: <b>CH₃CH(CH₃)CH₂CH₃</b> (2-methylbutane) OR <b>C(CH₃)₄</b> (2,2-dimethylpropane)"
+              }
+            ],
+            "accept": [
+              "CH₃CH(CH₃)CH₂CH₃ or C(CH₃)₄ (or displayed equivalents)"
+            ],
+            "reject": [
+              "drawing a bent unbranched chain of 5 carbons as an isomer"
             ]
           }
         }
@@ -158,14 +283,19 @@
     {
       "id": "C4c-03",
       "title": "Complete and incomplete combustion of alkanes",
-      "spec": ["C4.12", "C4.19"],
+      "spec": [
+        "C4.12",
+        "C4.19"
+      ],
       "level": "core",
       "stimulus": "Portable camping stoves burn bottled propane (C₃H₈) or butane (C₄H₁₀). Safety labels warn users never to light a camping stove inside a sealed tent.",
       "parts": [
         {
           "label": "a",
           "command": "Write",
-          "spec": ["C4.12"],
+          "spec": [
+            "C4.12"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -176,15 +306,30 @@
           "markScheme": {
             "rule": "2 marks (1 for formulae, 1 for balancing)",
             "points": [
-              { "code": "MP1", "text": "Correct formulae: <b>C₃H₈ + O₂ → CO₂ + H₂O</b>" },
-              { "code": "MP2", "text": "Correct balancing: <b>C₃H₈ + 5O₂ → 3CO₂ + 4H₂O</b>" }
+              {
+                "code": "MP1",
+                "text": "Correct formulae: <b>C₃H₈ + O₂ → CO₂ + H₂O</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Correct balancing: <b>C₃H₈ + 5O₂ → 3CO₂ + 4H₂O</b>"
+              }
+            ],
+            "accept": [
+              "correct multiples e.g. 2C₃H₈ + 10O₂ → 6CO₂ + 8H₂O"
+            ],
+            "reject": [
+              "CO instead of CO₂",
+              "unbalanced oxygen (e.g. 3O₂ or 4O₂)"
             ]
           }
         },
         {
           "label": "b",
           "command": "Write",
-          "spec": ["C4.12"],
+          "spec": [
+            "C4.12"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -195,15 +340,30 @@
           "markScheme": {
             "rule": "2 marks (1 for formulae, 1 for balancing)",
             "points": [
-              { "code": "MP1", "text": "Correct formulae: <b>C₄H₁₀ + O₂ → CO + H₂O</b>" },
-              { "code": "MP2", "text": "Correct balancing: <b>2C₄H₁₀ + 9O₂ → 8CO + 10H₂O</b> (accept C₄H₁₀ + 4.5O₂ → 4CO + 5H₂O)" }
+              {
+                "code": "MP1",
+                "text": "Correct formulae: <b>C₄H₁₀ + O₂ → CO + H₂O</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Correct balancing: <b>2C₄H₁₀ + 9O₂ → 8CO + 10H₂O</b> (accept C₄H₁₀ + 4.5O₂ → 4CO + 5H₂O)"
+              }
+            ],
+            "accept": [
+              "C₄H₁₀ + 4.5O₂ → 4CO + 5H₂O"
+            ],
+            "reject": [
+              "CO₂ as product when CO is requested",
+              "unbalanced H₂O or O₂"
             ]
           }
         },
         {
           "label": "c",
           "command": "Describe",
-          "spec": ["C4.12"],
+          "spec": [
+            "C4.12"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -214,8 +374,21 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "A <b>yellow / orange / smoky luminous flame</b> (instead of a clean blue flame)" },
-              { "code": "MP2", "text": "<b>Black soot (carbon)</b> deposited on pans or nearby surfaces" }
+              {
+                "code": "MP1",
+                "text": "A <b>yellow / orange / smoky luminous flame</b> (instead of a clean blue flame)"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Black soot (carbon)</b> deposited on pans or nearby surfaces"
+              }
+            ],
+            "accept": [
+              "luminous yellow/orange flame; black soot deposits"
+            ],
+            "reject": [
+              "roaring blue flame",
+              "smelling carbon monoxide (CO is odourless)"
             ]
           }
         }
@@ -228,14 +401,25 @@
     {
       "id": "C4c-04",
       "title": "UV mono-substitution of methane with bromine",
-      "spec": ["C4.22"],
+      "spec": [
+        "C4.22"
+      ],
       "level": "core",
       "stimulus": "A teacher fills two sealed glass gas jars with an identical mixture of colourless methane gas and orange-brown bromine vapour. <b>Jar 1</b> is placed under a bright ultraviolet (UV) lamp; <b>Jar 2</b> is wrapped completely in black foil.",
+      "diagram": {
+        "source": "dg",
+        "maker": "alkaneuv",
+        "hard": false,
+        "seed": 1,
+        "daOnly": true
+      },
       "parts": [
         {
           "label": "a",
           "command": "Compare",
-          "spec": ["C4.22"],
+          "spec": [
+            "C4.22"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -246,16 +430,26 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "<b>Jar 1 (UV light):</b> the orange-brown colour fades / turns <b>colourless</b>" },
-              { "code": "MP2", "text": "<b>Jar 2 (dark):</b> <b>no change</b> — remains orange-brown" }
+              {
+                "code": "MP1",
+                "text": "<b>Jar 1 (UV light):</b> the orange-brown colour fades / turns <b>colourless</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Jar 2 (dark):</b> <b>no change</b> — remains orange-brown"
+              }
             ],
-            "reject": ["turns clear (without saying colourless)"]
+            "reject": [
+              "turns clear (without saying colourless)"
+            ]
           }
         },
         {
           "label": "b",
           "command": "Write",
-          "spec": ["C4.22"],
+          "spec": [
+            "C4.22"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -266,15 +460,30 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "<b>CH₄ + Br₂ → CH₃Br + HBr</b>" },
-              { "code": "MP2", "text": "Organic product = <b>bromomethane</b>" }
+              {
+                "code": "MP1",
+                "text": "<b>CH₄ + Br₂ → CH₃Br + HBr</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Organic product = <b>bromomethane</b>"
+              }
+            ],
+            "accept": [
+              "displayed formula for CH₃Br; bromomethane"
+            ],
+            "reject": [
+              "CH₄ + Br₂ → CH₄Br₂ (addition, not substitution)",
+              "forgetting HBr by-product"
             ]
           }
         },
         {
           "label": "c",
           "command": "Explain",
-          "spec": ["C4.22"],
+          "spec": [
+            "C4.22"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -285,8 +494,21 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "One <b>bromine atom replaces (swaps with) one hydrogen atom</b> in the methane molecule" },
-              { "code": "MP2", "text": "Forming <b>two products</b> (bromomethane and hydrogen bromide), unlike addition which forms one product" }
+              {
+                "code": "MP1",
+                "text": "One <b>bromine atom replaces (swaps with) one hydrogen atom</b> in the methane molecule"
+              },
+              {
+                "code": "MP2",
+                "text": "Forming <b>two products</b> (bromomethane and hydrogen bromide), unlike addition which forms one product"
+              }
+            ],
+            "accept": [
+              "one H atom is swapped/replaced by a Br atom, giving two products"
+            ],
+            "reject": [
+              "bromine adds across a double bond",
+              "only one product forms"
             ]
           }
         }
@@ -299,24 +521,55 @@
     {
       "id": "C4c-05",
       "title": "Boiling point trends and UV chlorination of ethane",
-      "spec": ["C4.19", "C4.21", "C4.22"],
+      "spec": [
+        "C4.19",
+        "C4.21",
+        "C4.22"
+      ],
       "level": "higher",
       "stimulus": "The table gives the boiling points of the first five unbranched alkanes.",
       "table": {
-        "headers": ["Alkane", "Formula", "Boiling point (°C)"],
+        "headers": [
+          "Alkane",
+          "Formula",
+          "Boiling point (°C)"
+        ],
         "rows": [
-          ["Methane", "CH₄", "−162"],
-          ["Ethane", "C₂H₆", "−89"],
-          ["Propane", "C₃H₈", "−42"],
-          ["Butane", "C₄H₁₀", "−0.5"],
-          ["Pentane", "C₅H₁₂", "+36"]
+          [
+            "Methane",
+            "CH₄",
+            "−162"
+          ],
+          [
+            "Ethane",
+            "C₂H₆",
+            "−89"
+          ],
+          [
+            "Propane",
+            "C₃H₈",
+            "−42"
+          ],
+          [
+            "Butane",
+            "C₄H₁₀",
+            "−0.5"
+          ],
+          [
+            "Pentane",
+            "C₅H₁₂",
+            "+36"
+          ]
         ]
       },
       "parts": [
         {
           "label": "a",
           "command": "Explain",
-          "spec": ["C4.19", "C4.21"],
+          "spec": [
+            "C4.19",
+            "C4.21"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -327,16 +580,27 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "<b>Pentane</b> (boiling point +36 °C is above 20 °C)" },
-              { "code": "MP2", "text": "As molecule size / Mr increases, <b>intermolecular forces get stronger</b> so more energy is needed to overcome them" }
+              {
+                "code": "MP1",
+                "text": "<b>Pentane</b> (boiling point +36 °C is above 20 °C)"
+              },
+              {
+                "code": "MP2",
+                "text": "As molecule size / Mr increases, <b>intermolecular forces get stronger</b> so more energy is needed to overcome them"
+              }
             ],
-            "reject": ["covalent bonds break when alkanes boil"]
+            "reject": [
+              "covalent bonds break when alkanes boil"
+            ],
+            "ora": true
           }
         },
         {
           "label": "b",
           "command": "Write",
-          "spec": ["C4.22"],
+          "spec": [
+            "C4.22"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -347,9 +611,25 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "Condition: <b>ultraviolet (UV) radiation / light</b>" },
-              { "code": "MP2", "text": "Equation: <b>C₂H₆ + Cl₂ → C₂H₅Cl + HCl</b>" },
-              { "code": "MP3", "text": "Structural formula: <b>CH₃CH₂Cl</b> (chloroethane)" }
+              {
+                "code": "MP1",
+                "text": "Condition: <b>ultraviolet (UV) radiation / light</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Equation: <b>C₂H₆ + Cl₂ → C₂H₅Cl + HCl</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "Structural formula: <b>CH₃CH₂Cl</b> (chloroethane)"
+              }
+            ],
+            "accept": [
+              "UV light; C₂H₆ + Cl₂ → C₂H₅Cl + HCl; CH₃CH₂Cl"
+            ],
+            "reject": [
+              "no UV light / room temperature in dark",
+              "forgetting HCl by-product"
             ]
           }
         }
@@ -362,14 +642,21 @@
     {
       "id": "C4c-06",
       "title": "Deducing an alkane from Mr and contrasting reactivity",
-      "spec": ["C4.19", "C4.20", "C4.22"],
+      "spec": [
+        "C4.19",
+        "C4.20",
+        "C4.22"
+      ],
       "level": "higher",
       "stimulus": "An unbranched saturated hydrocarbon <b>Z</b> has a relative formula mass (Mᵣ) of <b>72</b>. (Relative atomic masses: C = 12, H = 1.)",
       "parts": [
         {
           "label": "a",
           "command": "Calculate",
-          "spec": ["C4.19", "C4.21"],
+          "spec": [
+            "C4.19",
+            "C4.21"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -381,16 +668,36 @@
             "style": "calc",
             "rule": "3 marks",
             "points": [
-              { "code": "M1", "text": "12n + 1(2n + 2) = 72 → <b>14n + 2 = 72</b>" },
-              { "code": "M2", "text": "14n = 70 → <b>n = 5</b>, so molecular formula = <b>C₅H₁₂</b>" },
-              { "code": "M3", "text": "Name of unbranched isomer = <b>pentane</b>" }
-            ]
+              {
+                "code": "M1",
+                "text": "12n + 1(2n + 2) = 72 → <b>14n + 2 = 72</b>"
+              },
+              {
+                "code": "M2",
+                "text": "14n = 70 → <b>n = 5</b>, so molecular formula = <b>C₅H₁₂</b>"
+              },
+              {
+                "code": "M3",
+                "text": "Name of unbranched isomer = <b>pentane</b>"
+              }
+            ],
+            "accept": [
+              "14n + 2 = 72 → n = 5; C₅H₁₂; pentane"
+            ],
+            "reject": [
+              "using 14n = 72 (alkene formula)",
+              "pentene (saturated hydrocarbon must be an alkane)"
+            ],
+            "ecf": "Allow M3 naming ECF from an integer n found in M2 if valid alkane"
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["C4.20", "C4.22"],
+          "spec": [
+            "C4.20",
+            "C4.22"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -401,8 +708,21 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "In the dark, Z is <b>saturated</b> (only C–C single bonds / no C=C double bond) so cannot undergo addition" },
-              { "code": "MP2", "text": "In <b>UV light</b>, Z undergoes slow <b>substitution</b> with bromine (forming bromopentane and HBr)" }
+              {
+                "code": "MP1",
+                "text": "In the dark, Z is <b>saturated</b> (only C–C single bonds / no C=C double bond) so cannot undergo addition"
+              },
+              {
+                "code": "MP2",
+                "text": "In <b>UV light</b>, Z undergoes slow <b>substitution</b> with bromine (forming bromopentane and HBr)"
+              }
+            ],
+            "accept": [
+              "saturated (no C=C) so no addition in dark; UV enables slow substitution"
+            ],
+            "reject": [
+              "alkanes undergo addition in UV light",
+              "alkanes decolourise bromine water in the dark"
             ]
           }
         }
@@ -415,14 +735,23 @@
     {
       "id": "C4c-07",
       "title": "Alkane combustion product testing and photochemical bromination of propane",
-      "spec": ["C4.12", "C4.19", "C4.20", "C4.21", "C4.22"],
+      "spec": [
+        "C4.12",
+        "C4.19",
+        "C4.20",
+        "C4.21",
+        "C4.22"
+      ],
       "level": "stretch",
       "stimulus": "A student burns liquid hexane (an unbranched alkane with 6 carbon atoms) in a spirit burner beneath an inverted glass funnel connected to an ice-cooled U-tube, followed by a boiling tube of limewater, using a suction pump to draw the exhaust gases gently through.",
       "parts": [
         {
           "label": "a",
           "command": "Describe",
-          "spec": ["C4.12", "C4.19"],
+          "spec": [
+            "C4.12",
+            "C4.19"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -433,16 +762,35 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "Molecular formula of hexane (n = 6, CₙH₂ₙ₊₂): <b>C₆H₁₄</b>" },
-              { "code": "MP2", "text": "<b>Water (U-tube):</b> colourless liquid condenses and turns <b>white anhydrous copper(II) sulfate blue</b> (or blue cobalt chloride paper pink)" },
-              { "code": "MP3", "text": "<b>Carbon dioxide (limewater tube):</b> turns colourless <b>limewater milky / cloudy white</b>" }
+              {
+                "code": "MP1",
+                "text": "Molecular formula of hexane (n = 6, CₙH₂ₙ₊₂): <b>C₆H₁₄</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Water (U-tube):</b> colourless liquid condenses and turns <b>white anhydrous copper(II) sulfate blue</b> (or blue cobalt chloride paper pink)"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Carbon dioxide (limewater tube):</b> turns colourless <b>limewater milky / cloudy white</b>"
+              }
+            ],
+            "accept": [
+              "C₆H₁₄; anhydrous CuSO₄ white → blue; limewater → milky"
+            ],
+            "reject": [
+              "anhydrous CuSO₄ blue → white",
+              "C₆H₁₂ for hexane"
             ]
           }
         },
         {
           "label": "b",
           "command": "Evaluate",
-          "spec": ["C4.20", "C4.21"],
+          "spec": [
+            "C4.20",
+            "C4.21"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -453,15 +801,31 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Restricted air/oxygen supply causes <b>incomplete combustion</b>, producing solid black <b>carbon (soot)</b>" },
-              { "code": "MP2", "text": "Shorter-chain propane vaporises/mixes with oxygen more easily and requires less O₂ per molecule than longer-chain hexane, promoting <b>complete combustion</b>" }
-            ]
+              {
+                "code": "MP1",
+                "text": "Restricted air/oxygen supply causes <b>incomplete combustion</b>, producing solid black <b>carbon (soot)</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Shorter-chain propane vaporises/mixes with oxygen more easily and requires less O₂ per molecule than longer-chain hexane, promoting <b>complete combustion</b>"
+              }
+            ],
+            "accept": [
+              "less O₂ gives soot (incomplete combustion); propane needs less O₂ per molecule"
+            ],
+            "reject": [
+              "soot is unburnt carbon dioxide",
+              "longer chains burn more cleanly"
+            ],
+            "ora": true
           }
         },
         {
           "label": "c",
           "command": "Write",
-          "spec": ["C4.22"],
+          "spec": [
+            "C4.22"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -473,8 +837,21 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Balanced equation: <b>C₃H₈ + Br₂ → C₃H₇Br + HBr</b>" },
-              { "code": "MP2", "text": "Acidic gaseous by-product: <b>hydrogen bromide</b> (HBr)" }
+              {
+                "code": "MP1",
+                "text": "Balanced equation: <b>C₃H₈ + Br₂ → C₃H₇Br + HBr</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Acidic gaseous by-product: <b>hydrogen bromide</b> (HBr)"
+              }
+            ],
+            "accept": [
+              "C₃H₈ + Br₂ → C₃H₇Br + HBr; hydrogen bromide"
+            ],
+            "reject": [
+              "hydrobromic acid (question asks for gaseous by-product)",
+              "bromine gas as by-product"
             ]
           }
         }

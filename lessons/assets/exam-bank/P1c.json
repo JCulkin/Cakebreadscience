@@ -42,6 +42,16 @@
                 "code": "MP3",
                 "text": "Change its <b>shape / size</b>"
               }
+            ],
+            "accept": [
+              "cause acceleration or deceleration",
+              "stretch, compress or bend the object"
+            ],
+            "ignore": [
+              "references to \"makes it move\" without change in speed or direction"
+            ],
+            "reject": [
+              "keep an object moving at constant velocity"
             ]
           }
         },
@@ -74,7 +84,12 @@
               }
             ],
             "reject": [
-              "weight in kg"
+              "weight in kg",
+              "mass changes on Mars (e.g. 66.6 kg)"
+            ],
+            "ecf": "Allow MP2–MP3 ECF if incorrect Mars mass is multiplied by 3.7",
+            "accept": [
+              "670 N (2 s.f.)"
             ]
           }
         }
@@ -125,6 +140,14 @@
                 "code": "MP2",
                 "text": "Scalars (such as speed) have <b>magnitude only</b> (no direction)"
               }
+            ],
+            "ora": true,
+            "accept": [
+              "size and direction for vectors; size only for scalars"
+            ],
+            "reject": [
+              "vectors have speed and direction",
+              "scalars have direction only"
             ]
           }
         },
@@ -158,7 +181,12 @@
               }
             ],
             "reject": [
-              "3600 N (added opposing forces)"
+              "3600 N (added opposing forces)",
+              "using 2700 N alone without subtracting 900 N"
+            ],
+            "ecf": "Allow MP2–MP3 ECF for dividing student's resultant force by 1200 kg",
+            "accept": [
+              "1.5 m s⁻²"
             ]
           }
         }
@@ -207,6 +235,13 @@
                 "code": "MP2",
                 "text": "<b>Stopping distance = thinking distance + braking distance</b>"
               }
+            ],
+            "accept": [
+              "distance car moves while driver reacts"
+            ],
+            "reject": [
+              "time taken to react (confusing distance with time)",
+              "stopping distance = thinking distance × braking distance"
             ]
           }
         },
@@ -240,7 +275,14 @@
               }
             ],
             "reject": [
-              "icy road increases thinking distance"
+              "icy road increases thinking distance",
+              "tyres have zero weight on ice"
+            ],
+            "accept": [
+              "less grip between tyres and icy road"
+            ],
+            "ignore": [
+              "references to driver slowing down deliberately"
             ]
           }
         }
@@ -292,7 +334,11 @@
               }
             ],
             "reject": [
-              "gravity decreases / switches off at terminal velocity"
+              "gravity decreases / switches off at terminal velocity",
+              "weight increases as speed increases"
+            ],
+            "accept": [
+              "drag / air resistance increases with speed until balanced with weight"
             ]
           }
         },
@@ -321,7 +367,11 @@
               }
             ],
             "reject": [
-              "skydiver moves upwards when parachute opens"
+              "skydiver moves upwards when parachute opens",
+              "weight suddenly decreases when parachute opens"
+            ],
+            "accept": [
+              "drag momentarily exceeds weight so skydiver decelerates"
             ]
           }
         }
@@ -381,6 +431,16 @@
                 "code": "MP3",
                 "text": "<b>Elastic behaviour:</b> material returns to its <b>original length / shape</b> when the deforming force is removed"
               }
+            ],
+            "accept": [
+              "linear line passing through (0, 0) up to limit of proportionality"
+            ],
+            "ignore": [
+              "mention of plastic deformation beyond P"
+            ],
+            "reject": [
+              "straight line alone without mentioning through the origin",
+              "saying \"proportional\" without \"directly\""
             ]
           }
         },
@@ -411,6 +471,14 @@
                 "code": "MP3",
                 "text": "Read pointer at <b>eye level</b> (with set square / fiducial marker) to avoid <b>parallax error</b>"
               }
+            ],
+            "accept": [
+              "hang spring from clamp stand with vertical ruler beside it",
+              "convert mass to force using W = mg"
+            ],
+            "reject": [
+              "recording total length instead of extension",
+              "forgetting to subtract original unstretched length"
             ]
           }
         }
@@ -459,6 +527,16 @@
                 "code": "MP3",
                 "text": "Because it recovers its <b>original length</b> once the load is removed"
               }
+            ],
+            "accept": [
+              "extension is not directly proportional to force"
+            ],
+            "ignore": [
+              "descriptions of hysteresis loop"
+            ],
+            "reject": [
+              "elastic behaviour means it must obey Hooke's law",
+              "rubber band is permanently deformed"
             ]
           }
         },
@@ -489,7 +567,13 @@
               }
             ],
             "reject": [
-              "15 m/s² (forgot downward weight)"
+              "15 m/s² (forgot downward weight)",
+              "adding weight and spring force (10.0 N → 25 m/s²)"
+            ],
+            "ecf": "Allow MP2 ECF for dividing student's resultant force by 0.40 kg",
+            "accept": [
+              "5 m/s²",
+              "5.0 m s⁻²"
             ]
           }
         }
@@ -544,6 +628,10 @@
             "reject": [
               "multiplying 6400 × 1600",
               "dividing 1600 ÷ 6400"
+            ],
+            "ecf": "Allow A1 ECF only if full algebraic substitution is shown",
+            "accept": [
+              "deceleration = −4.0 m/s² if magnitude 4.0 m/s² is clear"
             ]
           }
         },
@@ -572,6 +660,14 @@
                 "code": "A1",
                 "text": "Stopping distance = thinking distance + braking distance = 13 + 50 = <b>63 m</b>"
               }
+            ],
+            "ecf": "Allow A1 ECF for adding 50 m to student's thinking distance",
+            "accept": [
+              "thinking distance = 13.0 m and total = 63.0 m"
+            ],
+            "reject": [
+              "using 20 ÷ 0.65 instead of 20 × 0.65",
+              "forgetting to add the 50 m braking distance"
             ]
           }
         },
@@ -605,7 +701,119 @@
               }
             ],
             "reject": [
-              "wet road increases reaction time / thinking distance"
+              "wet road increases reaction time / thinking distance",
+              "greater mass increases reaction time"
+            ],
+            "accept": [
+              "greater mass means greater kinetic energy to dissipate",
+              "less tyre-road grip reduces maximum braking force"
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 7
+    },
+    {
+      "id": "P1c-08",
+      "title": "Weight, accelerating force, friction and stopping distance of a loaded delivery van",
+      "spec": [
+        "P1.16",
+        "P1.17",
+        "P1.18",
+        "P1.19",
+        "P1.20"
+      ],
+      "level": "higher",
+      "stimulus": "A loaded delivery van has a total mass of <b>2400 kg</b>. Take gravitational field strength <b>g = 10 N/kg</b>.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": [
+            "P1.18",
+            "P1.17"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 4,
+          "text": "(i) Calculate the <b>weight</b> of the loaded van. [2]<br>(ii) The van’s engine produces a resultant forward force of <b>3600 N</b>. Calculate the van’s <b>acceleration</b>. [2]",
+          "markScheme": {
+            "rule": "4 marks (2 + 2)",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "(i) Formula & substitution: <b>W = m × g = 2400 × 10</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Weight = <b>24 000 N</b> (accept 24 kN)"
+              },
+              {
+                "code": "MP3",
+                "text": "(ii) Formula & rearrangement: <b>F = m × a → a = F ÷ m = 3600 ÷ 2400</b>"
+              },
+              {
+                "code": "MP4",
+                "text": "Acceleration = <b>1.5 m/s²</b> (accept 1.5 m s⁻²)"
+              }
+            ],
+            "accept": [
+              "24 000 N alone for 2 marks in (i); 1.5 m/s² alone for 2 marks in (ii)"
+            ],
+            "reject": [
+              "24 000 kg (mass unit instead of N)",
+              "m/s instead of m/s² for acceleration"
+            ],
+            "ecf": "Allow 1 mark for valid algebraic rearrangement a = F / m even if arithmetic slip follows"
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": [
+            "P1.16",
+            "P1.19",
+            "P1.20"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 3,
+          "text": "The driver becomes tired and drives the fully loaded van onto a <b>wet road</b>. Explain how <b>driver tiredness</b> and the <b>wet road</b> each affect the van’s <b>stopping distance</b>.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>Stopping distance = thinking distance + braking distance</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Driver tiredness increases <b>reaction time</b>, which increases <b>thinking distance</b> (while braking distance is unchanged by tiredness)"
+              },
+              {
+                "code": "MP3",
+                "text": "A wet road reduces <b>friction</b> between the tyres and the road surface, which increases <b>braking distance</b> (so overall stopping distance increases)"
+              }
+            ],
+            "accept": [
+              "slower reaction time / takes longer to press the brake pedal"
+            ],
+            "reject": [
+              "wet roads increase thinking distance / reaction time",
+              "tiredness increases braking distance",
+              "higher friction on a wet road"
+            ],
+            "ignore": [
+              "extra cargo mass increasing braking distance unless contradicting wet road point"
             ]
           }
         }

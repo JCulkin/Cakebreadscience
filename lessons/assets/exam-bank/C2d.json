@@ -7,23 +7,49 @@
     {
       "id": "C2d-01",
       "title": "Deducing metal reactivity from water and acid reactions",
-      "spec": ["C2.15", "C2.17"],
+      "spec": [
+        "C2.15",
+        "C2.17"
+      ],
       "level": "foundation",
       "stimulus": "Four metals (W, X, Y and Z) are tested separately with cold water and with dilute hydrochloric acid.",
       "table": {
-        "headers": ["Metal", "Reaction with cold water", "Reaction with dilute HCl"],
+        "headers": [
+          "Metal",
+          "Reaction with cold water",
+          "Reaction with dilute HCl"
+        ],
         "rows": [
-          ["W", "No reaction", "No bubbles"],
-          ["X", "Fizzes rapidly; metal darts on surface", "Too violent to test safely"],
-          ["Y", "Very slow tiny bubbles on surface", "Rapid fizzing; tube gets hot"],
-          ["Z", "No reaction", "Slow steady stream of bubbles"]
+          [
+            "W",
+            "No reaction",
+            "No bubbles"
+          ],
+          [
+            "X",
+            "Fizzes rapidly; metal darts on surface",
+            "Too violent to test safely"
+          ],
+          [
+            "Y",
+            "Very slow tiny bubbles on surface",
+            "Rapid fizzing; tube gets hot"
+          ],
+          [
+            "Z",
+            "No reaction",
+            "Slow steady stream of bubbles"
+          ]
         ]
       },
       "parts": [
         {
           "label": "a",
           "command": "Deduce",
-          "spec": ["C2.15", "C2.17"],
+          "spec": [
+            "C2.15",
+            "C2.17"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -34,16 +60,34 @@
           "markScheme": {
             "rule": "1 mark order + 1 mark X + 1 mark W",
             "points": [
-              { "code": "MP1", "text": "Order: <b>X → Y → Z → W</b>" },
-              { "code": "MP2", "text": "X: <b>sodium</b> or <b>potassium</b> (accept lithium)" },
-              { "code": "MP3", "text": "W: <b>copper</b>, <b>silver</b> or <b>gold</b>" }
+              {
+                "code": "MP1",
+                "text": "Order: <b>X → Y → Z → W</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "X: <b>sodium</b> or <b>potassium</b> (accept lithium)"
+              },
+              {
+                "code": "MP3",
+                "text": "W: <b>copper</b>, <b>silver</b> or <b>gold</b>"
+              }
+            ],
+            "accept": [
+              "X: K, Na or Li; W: Cu, Ag or Au"
+            ],
+            "reject": [
+              "reversing the order (W → Z → Y → X)",
+              "naming iron or zinc as W"
             ]
           }
         },
         {
           "label": "b",
           "command": "State",
-          "spec": ["C2.15"],
+          "spec": [
+            "C2.15"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -54,10 +98,18 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "<b>Hydrogen</b> gas" },
-              { "code": "MP2", "text": "Hold a <b>lighted (burning) splint</b> to the gas → burns with a <b>squeaky pop</b>" }
+              {
+                "code": "MP1",
+                "text": "<b>Hydrogen</b> gas"
+              },
+              {
+                "code": "MP2",
+                "text": "Hold a <b>lighted (burning) splint</b> to the gas → burns with a <b>squeaky pop</b>"
+              }
             ],
-            "reject": ["glowing splint relights (oxygen test)"]
+            "reject": [
+              "glowing splint relights (oxygen test)"
+            ]
           }
         }
       ],
@@ -69,15 +121,26 @@
     {
       "id": "C2d-02",
       "title": "Salt-solution displacement reactions",
-      "spec": ["C2.16", "C2.17"],
+      "spec": [
+        "C2.16",
+        "C2.17"
+      ],
       "level": "core",
       "stimulus": "The diagram shows spotting-tile results when strips of four metals are placed into aqueous solutions of metal salts.",
-      "diagram": { "source": "dg", "maker": "displace", "hard": false, "seed": 2, "daOnly": true },
+      "diagram": {
+        "source": "dg",
+        "maker": "displace",
+        "hard": false,
+        "seed": 2,
+        "daOnly": true
+      },
       "parts": [
         {
           "label": "a",
           "command": "Describe",
-          "spec": ["C2.16"],
+          "spec": [
+            "C2.16"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -88,17 +151,31 @@
           "markScheme": {
             "rule": "2 marks observations + 1 mark explanation",
             "points": [
-              { "code": "MP1", "text": "<b>Pink-brown / red-brown solid</b> (copper) coats the metal" },
-              { "code": "MP2", "text": "<b>Blue solution fades to colourless</b> (as ZnSO₄ forms)" },
-              { "code": "MP3", "text": "<b>Zinc is more reactive than copper</b>, so zinc displaces copper from its salt solution" }
+              {
+                "code": "MP1",
+                "text": "<b>Pink-brown / red-brown solid</b> (copper) coats the metal"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Blue solution fades to colourless</b> (as ZnSO₄ forms)"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Zinc is more reactive than copper</b>, so zinc displaces copper from its salt solution"
+              }
             ],
-            "reject": ["solution turns clear (blue CuSO₄(aq) is already clear)"]
+            "reject": [
+              "solution turns clear (blue CuSO₄(aq) is already clear)"
+            ]
           }
         },
         {
           "label": "b",
           "command": "Predict",
-          "spec": ["C2.16", "C2.17"],
+          "spec": [
+            "C2.16",
+            "C2.17"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -109,8 +186,20 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "<b>No reaction / no visible change</b>" },
-              { "code": "MP2", "text": "Silver is <b>less reactive than iron</b> so cannot displace iron(II) ions" }
+              {
+                "code": "MP1",
+                "text": "<b>No reaction / no visible change</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Silver is <b>less reactive than iron</b> so cannot displace iron(II) ions"
+              }
+            ],
+            "accept": [
+              "silver sits below iron in the reactivity series"
+            ],
+            "reject": [
+              "silver displaces iron to form silver sulfate"
             ]
           }
         }
@@ -123,14 +212,27 @@
     {
       "id": "C2d-03",
       "title": "Rusting of iron and sacrificial protection",
-      "spec": ["C2.18", "C2.19"],
+      "spec": [
+        "C2.18",
+        "C2.19"
+      ],
       "level": "core",
       "stimulus": "Three clean iron nails are sealed in test tubes for one week: Tube 1 contains tap water open to air; Tube 2 contains boiled water covered with an oil layer; Tube 3 contains dry air with anhydrous calcium chloride.",
+      "diagram": {
+        "source": "dg",
+        "maker": "rusting",
+        "hard": false,
+        "seed": 1,
+        "daOnly": true
+      },
       "parts": [
         {
           "label": "a",
           "command": "Explain",
-          "spec": ["C2.18", "C2.19"],
+          "spec": [
+            "C2.18",
+            "C2.19"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -141,16 +243,34 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "Rusting requires <b>both oxygen and water</b>" },
-              { "code": "MP2", "text": "Tube 2 lacks <b>oxygen</b> (boiled out, oil blocks air) and Tube 3 lacks <b>water</b> (absorbed by CaCl₂)" },
-              { "code": "MP3", "text": "Oil/grease acts as a <b>physical barrier</b> keeping oxygen and water away from the iron" }
+              {
+                "code": "MP1",
+                "text": "Rusting requires <b>both oxygen and water</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Tube 2 lacks <b>oxygen</b> (boiled out, oil blocks air) and Tube 3 lacks <b>water</b> (absorbed by CaCl₂)"
+              },
+              {
+                "code": "MP3",
+                "text": "Oil/grease acts as a <b>physical barrier</b> keeping oxygen and water away from the iron"
+              }
+            ],
+            "accept": [
+              "anhydrous CaCl₂ absorbs water vapour; oil blocks air dissolving"
+            ],
+            "reject": [
+              "iron rusts in water alone or dry air alone",
+              "oil reacts chemically with iron"
             ]
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["C2.19"],
+          "spec": [
+            "C2.19"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -162,8 +282,22 @@
             "style": "chain",
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "<b>Zinc is more reactive than iron</b>", "link": "so…" },
-              { "code": "MP2", "text": "Zinc <b>corrodes / oxidises (loses electrons) instead of the iron</b> (sacrificial protection)" }
+              {
+                "code": "MP1",
+                "text": "<b>Zinc is more reactive than iron</b>",
+                "link": "so…"
+              },
+              {
+                "code": "MP2",
+                "text": "Zinc <b>corrodes / oxidises (loses electrons) instead of the iron</b> (sacrificial protection)"
+              }
+            ],
+            "accept": [
+              "zinc loses electrons preferentially to protect iron"
+            ],
+            "reject": [
+              "zinc only works as a physical barrier",
+              "iron is more reactive than zinc"
             ]
           }
         }
@@ -176,14 +310,20 @@
     {
       "id": "C2d-04",
       "title": "Thermite metal-oxide displacement and redox agents",
-      "spec": ["C2.16", "C2.20"],
+      "spec": [
+        "C2.16",
+        "C2.20"
+      ],
       "level": "core",
       "stimulus": "Molten iron for welding railway tracks is made by igniting aluminium powder with iron(III) oxide: Fe₂O₃(s) + 2Al(s) → Al₂O₃(s) + 2Fe(l).",
       "parts": [
         {
           "label": "a",
           "command": "Explain",
-          "spec": ["C2.16", "C2.20"],
+          "spec": [
+            "C2.16",
+            "C2.20"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -194,16 +334,34 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "<b>Aluminium gains oxygen</b> to form Al₂O₃, so aluminium is <b>oxidised</b>" },
-              { "code": "MP2", "text": "<b>Iron(III) oxide loses oxygen</b> to form Fe, so Fe₂O₃ is <b>reduced</b>" },
-              { "code": "MP3", "text": "Oxidation and reduction happen <b>simultaneously</b> (redox)" }
+              {
+                "code": "MP1",
+                "text": "<b>Aluminium gains oxygen</b> to form Al₂O₃, so aluminium is <b>oxidised</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Iron(III) oxide loses oxygen</b> to form Fe, so Fe₂O₃ is <b>reduced</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "Oxidation and reduction happen <b>simultaneously</b> (redox)"
+              }
+            ],
+            "accept": [
+              "oxidation = gain of oxygen; reduction = loss of oxygen"
+            ],
+            "reject": [
+              "aluminium is reduced because it gains oxygen",
+              "iron(III) oxide is oxidised"
             ]
           }
         },
         {
           "label": "b",
           "command": "Identify",
-          "spec": ["C2.20"],
+          "spec": [
+            "C2.20"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -214,10 +372,18 @@
           "markScheme": {
             "rule": "1 mark each (max 2)",
             "points": [
-              { "code": "MP1", "text": "Reducing agent: <b>aluminium (Al)</b> (removes oxygen from Fe₂O₃)" },
-              { "code": "MP2", "text": "Oxidising agent: <b>iron(III) oxide (Fe₂O₃)</b> (gives oxygen to Al)" }
+              {
+                "code": "MP1",
+                "text": "Reducing agent: <b>aluminium (Al)</b> (removes oxygen from Fe₂O₃)"
+              },
+              {
+                "code": "MP2",
+                "text": "Oxidising agent: <b>iron(III) oxide (Fe₂O₃)</b> (gives oxygen to Al)"
+              }
             ],
-            "reject": ["products Al₂O₃ or Fe named as the agents"]
+            "reject": [
+              "products Al₂O₃ or Fe named as the agents"
+            ]
           }
         }
       ],
@@ -229,14 +395,20 @@
     {
       "id": "C2d-05",
       "title": "Electron transfer (OIL RIG) and aluminium's oxide layer",
-      "spec": ["C2.16", "C2.17", "C2.20"],
+      "spec": [
+        "C2.16",
+        "C2.17",
+        "C2.20"
+      ],
       "level": "stretch",
       "stimulus": "When magnesium ribbon is added to copper(II) sulfate solution, the ionic equation is: Mg(s) + Cu²⁺(aq) → Mg²⁺(aq) + Cu(s).",
       "parts": [
         {
           "label": "a",
           "command": "Explain",
-          "spec": ["C2.20"],
+          "spec": [
+            "C2.20"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -247,16 +419,35 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "<b>Mg is oxidised</b> because each Mg atom <b>loses 2 electrons</b> (Mg → Mg²⁺ + 2e⁻)" },
-              { "code": "MP2", "text": "<b>Cu²⁺ is reduced</b> because each Cu²⁺ ion <b>gains 2 electrons</b> (Cu²⁺ + 2e⁻ → Cu)" },
-              { "code": "MP3", "text": "Oxidising agent: <b>Cu²⁺ ions</b> (accept copper(II) sulfate) because they accept electrons" }
+              {
+                "code": "MP1",
+                "text": "<b>Mg is oxidised</b> because each Mg atom <b>loses 2 electrons</b> (Mg → Mg²⁺ + 2e⁻)"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Cu²⁺ is reduced</b> because each Cu²⁺ ion <b>gains 2 electrons</b> (Cu²⁺ + 2e⁻ → Cu)"
+              },
+              {
+                "code": "MP3",
+                "text": "Oxidising agent: <b>Cu²⁺ ions</b> (accept copper(II) sulfate) because they accept electrons"
+              }
+            ],
+            "accept": [
+              "OIL RIG: Mg loses 2e⁻ (oxidised); Cu²⁺ gains 2e⁻ (reduced)"
+            ],
+            "reject": [
+              "Mg is the oxidising agent",
+              "Cu²⁺ loses 2 electrons"
             ]
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["C2.15", "C2.17"],
+          "spec": [
+            "C2.15",
+            "C2.17"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -267,8 +458,20 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Aluminium is covered by a tough, unreactive surface layer of <b>aluminium oxide (Al₂O₃)</b>" },
-              { "code": "MP2", "text": "Acid must react with / remove this oxide coat first before reaching the reactive aluminium metal underneath" }
+              {
+                "code": "MP1",
+                "text": "Aluminium is covered by a tough, unreactive surface layer of <b>aluminium oxide (Al₂O₃)</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Acid must react with / remove this oxide coat first before reaching the reactive aluminium metal underneath"
+              }
+            ],
+            "accept": [
+              "thin unreactive Al₂O₃ coating protects the metal underneath"
+            ],
+            "reject": [
+              "aluminium is below hydrogen in the reactivity series"
             ]
           }
         }
@@ -281,14 +484,18 @@
     {
       "id": "C2d-06",
       "title": "Practical investigation of metals with dilute acid",
-      "spec": ["C2.21"],
+      "spec": [
+        "C2.21"
+      ],
       "level": "stretch",
       "stimulus": "A student investigates the relative reactivity of magnesium, zinc and iron by reacting each metal with dilute sulfuric acid in a conical flask connected to a gas syringe.",
       "parts": [
         {
           "label": "a",
           "command": "Design",
-          "spec": ["C2.21"],
+          "spec": [
+            "C2.21"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -300,17 +507,41 @@
             "style": "corms",
             "rule": "4 marks",
             "points": [
-              { "code": "C", "text": "<b>Change:</b> test magnesium, zinc and iron separately" },
-              { "code": "O/M", "text": "<b>Measure:</b> volume of hydrogen gas collected in the gas syringe in a fixed time (e.g. 30 s), or temperature rise" },
-              { "code": "S1", "text": "<b>Same solid:</b> equal moles (or mass) AND <b>same surface area</b> (e.g. fine filings/powder or identical strips cleaned with emery paper)" },
-              { "code": "S2", "text": "<b>Same acid:</b> same volume, <b>concentration</b> and starting <b>temperature</b> of dilute sulfuric acid (with repeats)" }
+              {
+                "code": "C",
+                "text": "<b>Change:</b> test magnesium, zinc and iron separately"
+              },
+              {
+                "code": "O/M",
+                "text": "<b>Measure:</b> volume of hydrogen gas collected in the gas syringe in a fixed time (e.g. 30 s), or temperature rise"
+              },
+              {
+                "code": "S1",
+                "text": "<b>Same solid:</b> equal moles (or mass) AND <b>same surface area</b> (e.g. fine filings/powder or identical strips cleaned with emery paper)"
+              },
+              {
+                "code": "S2",
+                "text": "<b>Same acid:</b> same volume, <b>concentration</b> and starting <b>temperature</b> of dilute sulfuric acid (with repeats)"
+              }
+            ],
+            "accept": [
+              "measure time for a fixed gas volume (e.g. 20 cm³) instead"
+            ],
+            "ignore": [
+              "minor variations in gas-collection method (e.g. inverted cylinder over water)"
+            ],
+            "reject": [
+              "using different acid concentrations for different metals",
+              "not controlling metal surface area"
             ]
           }
         },
         {
           "label": "b",
           "command": "Evaluate",
-          "spec": ["C2.21"],
+          "spec": [
+            "C2.21"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -321,9 +552,23 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Fine iron powder had a <b>much larger surface area</b> than the single zinc lump" },
-              { "code": "MP2", "text": "Surface area was not controlled, giving iron a higher collision frequency despite zinc being more reactive" }
-            ]
+              {
+                "code": "MP1",
+                "text": "Fine iron powder had a <b>much larger surface area</b> than the single zinc lump"
+              },
+              {
+                "code": "MP2",
+                "text": "Surface area was not controlled, giving iron a higher collision frequency despite zinc being more reactive"
+              }
+            ],
+            "accept": [
+              "powder has much larger surface area than a lump"
+            ],
+            "reject": [
+              "iron is actually more reactive than zinc",
+              "larger surface area makes particles move faster"
+            ],
+            "ora": true
           }
         }
       ],
@@ -335,22 +580,50 @@
     {
       "id": "C2d-07",
       "title": "Displacement calorimetry, redox evaluation and rusting practical control",
-      "spec": ["C2.16", "C2.18", "C2.20", "C2.21"],
+      "spec": [
+        "C2.16",
+        "C2.18",
+        "C2.20",
+        "C2.21"
+      ],
       "level": "stretch",
       "stimulus": "A student compares the reactivity of iron, zinc and magnesium by adding 0.020 mol of each powdered metal separately to 25.0 cm³ of 0.50 mol/dm³ aqueous copper(II) sulfate in an insulated polystyrene cup and recording the maximum temperature rise.",
       "table": {
-        "headers": ["Metal added", "Initial temp (°C)", "Maximum temp (°C)", "Temperature rise (°C)"],
+        "headers": [
+          "Metal added",
+          "Initial temp (°C)",
+          "Maximum temp (°C)",
+          "Temperature rise (°C)"
+        ],
         "rows": [
-          ["Iron", "20.5", "28.0", "+7.5"],
-          ["Zinc", "20.5", "34.5", "+14.0"],
-          ["Magnesium", "20.5", "45.5", "+25.0"]
+          [
+            "Iron",
+            "20.5",
+            "28.0",
+            "+7.5"
+          ],
+          [
+            "Zinc",
+            "20.5",
+            "34.5",
+            "+14.0"
+          ],
+          [
+            "Magnesium",
+            "20.5",
+            "45.5",
+            "+25.0"
+          ]
         ]
       },
       "parts": [
         {
           "label": "a",
           "command": "Evaluate",
-          "spec": ["C2.16", "C2.21"],
+          "spec": [
+            "C2.16",
+            "C2.21"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -361,17 +634,40 @@
           "markScheme": {
             "rule": "Any 3 from 4 (1 for order link + 2 controls)",
             "points": [
-              { "code": "MP1", "text": "A greater reactivity difference between the added metal and copper releases more thermal energy, giving a larger temperature rise (<b>Mg +25.0 °C &gt; Zn +14.0 °C &gt; Fe +7.5 °C</b>)" },
-              { "code": "MP2", "text": "Control 1: use the <b>same surface area / particle size</b> (all fine powders, cleaned of oxide) so reaction speed and cooling time are comparable" },
-              { "code": "MP3", "text": "Control 2: use the <b>same insulated polystyrene cup with lid and consistent stirring</b> to minimise and standardise heat loss to the surroundings" },
-              { "code": "MP4", "text": "Repeat each trial and calculate a <b>mean</b> temperature rise to identify anomalies" }
-            ]
+              {
+                "code": "MP1",
+                "text": "A greater reactivity difference between the added metal and copper releases more thermal energy, giving a larger temperature rise (<b>Mg +25.0 °C &gt; Zn +14.0 °C &gt; Fe +7.5 °C</b>)"
+              },
+              {
+                "code": "MP2",
+                "text": "Control 1: use the <b>same surface area / particle size</b> (all fine powders, cleaned of oxide) so reaction speed and cooling time are comparable"
+              },
+              {
+                "code": "MP3",
+                "text": "Control 2: use the <b>same insulated polystyrene cup with lid and consistent stirring</b> to minimise and standardise heat loss to the surroundings"
+              },
+              {
+                "code": "MP4",
+                "text": "Repeat each trial and calculate a <b>mean</b> temperature rise to identify anomalies"
+              }
+            ],
+            "accept": [
+              "same starting temperature; same lid and stirring rate"
+            ],
+            "reject": [
+              "iron is most reactive because it gave the smallest rise",
+              "repeating volume/concentration already stated in question"
+            ],
+            "ora": true
           }
         },
         {
           "label": "b",
           "command": "Write",
-          "spec": ["C2.16", "C2.20"],
+          "spec": [
+            "C2.16",
+            "C2.20"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -382,16 +678,26 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Ionic equation: <b>Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s)</b> (spectator SO₄²⁻ ions omitted)" },
-              { "code": "MP2", "text": "<b>Zinc (Zn)</b> is the reducing agent because each Zn atom <b>loses / donates 2 electrons</b> (is oxidised) to reduce Cu²⁺ ions to Cu atoms" }
+              {
+                "code": "MP1",
+                "text": "Ionic equation: <b>Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s)</b> (spectator SO₄²⁻ ions omitted)"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Zinc (Zn)</b> is the reducing agent because each Zn atom <b>loses / donates 2 electrons</b> (is oxidised) to reduce Cu²⁺ ions to Cu atoms"
+              }
             ],
-            "reject": ["Cu²⁺ is the reducing agent"]
+            "reject": [
+              "Cu²⁺ is the reducing agent"
+            ]
           }
         },
         {
           "label": "c",
           "command": "Evaluate",
-          "spec": ["C2.18"],
+          "spec": [
+            "C2.18"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -403,8 +709,21 @@
           "markScheme": {
             "rule": "2 marks (1 per corrected tube)",
             "points": [
-              { "code": "MP1", "text": "<b>Boiled-water tube:</b> leaving it open lets <b>oxygen from the air redissolve</b> in the water → add a <b>layer of oil</b> on top of the boiled water (to block air)" },
-              { "code": "MP2", "text": "<b>Anhydrous CaCl₂ tube:</b> leaving it open allows <b>water vapour from the air</b> to enter continuously → seal the tube tightly with a <b>rubber bung</b> so the air stays completely dry" }
+              {
+                "code": "MP1",
+                "text": "<b>Boiled-water tube:</b> leaving it open lets <b>oxygen from the air redissolve</b> in the water → add a <b>layer of oil</b> on top of the boiled water (to block air)"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Anhydrous CaCl₂ tube:</b> leaving it open allows <b>water vapour from the air</b> to enter continuously → seal the tube tightly with a <b>rubber bung</b> so the air stays completely dry"
+              }
+            ],
+            "accept": [
+              "(i) add oil layer over boiled water; (ii) stopper/bung the dry-air tube"
+            ],
+            "reject": [
+              "leaving tubes open does not affect results",
+              "add tap water to the CaCl₂ tube"
             ]
           }
         }
@@ -413,6 +732,137 @@
       "da": false,
       "course": "MIXED",
       "marks": 7
+    },
+    {
+      "id": "C2d-08",
+      "title": "Deducing metal reactivity from water and acid reactions, and preventing rusting",
+      "spec": [
+        "C2.15",
+        "C2.17",
+        "C2.18",
+        "C2.19"
+      ],
+      "level": "higher",
+      "stimulus": "A student tests small samples of four metals (<b>calcium, copper, iron and magnesium</b>) separately with cold water and with dilute hydrochloric acid, and also investigates rusting on an outdoor iron fence.",
+      "table": {
+        "headers": [
+          "Metal",
+          "Reaction with cold water",
+          "Reaction with dilute HCl"
+        ],
+        "rows": [
+          [
+            "Calcium",
+            "Fizzes rapidly; cloudy white suspension forms",
+            "Fizzes violently (unsafe to perform)"
+          ],
+          [
+            "Magnesium",
+            "Very slow tiny bubbles on surface",
+            "Fizzes rapidly; tube gets warm"
+          ],
+          [
+            "Iron",
+            "No immediate reaction",
+            "Fizzes slowly; pale green solution forms"
+          ],
+          [
+            "Copper",
+            "No reaction",
+            "No reaction"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Deduce",
+          "spec": [
+            "C2.15",
+            "C2.17"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Place the four metals in order of reactivity (<b>most reactive first</b>), identify the gas released when magnesium reacts with dilute hydrochloric acid, and write the <b>word equation</b> for magnesium reacting with dilute hydrochloric acid.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Order (most to least reactive): <b>calcium, magnesium, iron, copper</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Gas produced: <b>hydrogen</b> (accept H₂)"
+              },
+              {
+                "code": "MP3",
+                "text": "Word equation: <b>magnesium + hydrochloric acid → magnesium chloride + hydrogen</b>"
+              }
+            ],
+            "accept": [
+              "Ca > Mg > Fe > Cu for MP1"
+            ],
+            "reject": [
+              "reversing the order without clear labels",
+              "carbon dioxide or oxygen as the gas",
+              "magnesium hydrochloride as the salt"
+            ],
+            "ignore": [
+              "a correct balanced symbol equation if word equation is also written"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": [
+            "C2.18",
+            "C2.19"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 3,
+          "text": "State the <b>two conditions</b> required for iron to rust, and explain why <b>galvanising</b> an iron fence with zinc protects it better than painting if the surface becomes scratched.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Iron rusts only when BOTH <b>oxygen (air)</b> AND <b>water (moisture)</b> are present"
+              },
+              {
+                "code": "MP2",
+                "text": "Paint is only a <b>barrier method</b>: once scratched, water and oxygen reach the iron and it rusts"
+              },
+              {
+                "code": "MP3",
+                "text": "Galvanising coats iron with <b>zinc</b>, which acts as a barrier AND still protects exposed iron at a scratch because <b>zinc is more reactive than iron</b> (zinc reacts/corrodes preferentially instead of iron)"
+              }
+            ],
+            "accept": [
+              "zinc oxidises/loses electrons more easily than iron"
+            ],
+            "reject": [
+              "only water OR only oxygen needed for rusting",
+              "saying zinc is less reactive than iron",
+              "calling rusting of copper/zinc \"rust\" (rusting is specific to iron)"
+            ],
+            "ora": "Accept ORA comparing paint failing when scratched vs zinc continuing to protect"
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 6
     }
   ]
 }

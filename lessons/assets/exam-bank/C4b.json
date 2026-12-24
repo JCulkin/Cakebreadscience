@@ -75,6 +75,13 @@
                 "code": "MP3",
                 "text": "<b>F = bitumen</b> — surfacing roads and flat roofs"
               }
+            ],
+            "accept": [
+              "B petrol/gasoline (cars); C kerosene (aircraft/jet fuel); F bitumen (roads/roofs)"
+            ],
+            "reject": [
+              "F = refinery gases (top/bottom swapped)",
+              "bitumen used as car fuel"
             ]
           }
         },
@@ -195,6 +202,13 @@
                 "code": "MP3",
                 "text": "(iii) Colour becomes <b>darker</b> (from colourless/pale yellow to dark brown/black)"
               }
+            ],
+            "accept": [
+              "b.p. rises; more viscous (thicker); colour gets darker"
+            ],
+            "reject": [
+              "viscosity decreases down the column",
+              "bitumen is runny and pale"
             ]
           }
         },
@@ -225,7 +239,8 @@
             ],
             "reject": [
               "stronger covalent bonds break on boiling"
-            ]
+            ],
+            "ora": true
           }
         },
         {
@@ -248,6 +263,12 @@
                 "code": "MP1",
                 "text": "A substance that, <b>when burned, releases heat energy</b>"
               }
+            ],
+            "accept": [
+              "a substance that releases thermal/heat energy on combustion"
+            ],
+            "reject": [
+              "a substance that burns (without mentioning energy/heat release)"
             ]
           }
         }
@@ -295,6 +316,13 @@
                 "code": "MP3",
                 "text": "Incomplete combustion: <b>carbon / soot (C)</b>"
               }
+            ],
+            "accept": [
+              "complete: CO₂ + H₂O; incomplete: CO and C (soot)"
+            ],
+            "reject": [
+              "hydrogen gas as a combustion product",
+              "carbon dioxide as unique to incomplete combustion"
             ]
           }
         },
@@ -430,6 +458,13 @@
                 "code": "MP2",
                 "text": "When burned, the sulfur reacts with <b>oxygen in the air</b> to form sulfur dioxide (S + O₂ → SO₂)"
               }
+            ],
+            "accept": [
+              "sulfur impurities in fuel burn/react with oxygen to form SO₂"
+            ],
+            "reject": [
+              "sulfur comes from nitrogen in the air",
+              "hydrocarbons contain sulfur atoms"
             ]
           }
         },
@@ -457,6 +492,13 @@
                 "code": "MP2",
                 "text": "Any one effect: <b>kills fish / aquatic life</b> in lakes, <b>damages trees / forests</b>, or <b>corrodes limestone buildings / metal structures</b>"
               }
+            ],
+            "accept": [
+              "acidic oxides dissolve in rainwater; kills aquatic life / corrodes limestone"
+            ],
+            "reject": [
+              "carbon monoxide causes acid rain",
+              "acid rain causes the ozone hole"
             ]
           }
         }
@@ -530,6 +572,13 @@
                 "code": "MP2",
                 "text": "Name = <b>propene</b>"
               }
+            ],
+            "accept": [
+              "C₃H₆; propene"
+            ],
+            "reject": [
+              "C₆H₁₂ (forgot coefficient 2 in front of X)",
+              "propane (wrong family — C₃H₆ is an alkene)"
             ]
           }
         },
@@ -557,6 +606,13 @@
                 "code": "MP2",
                 "text": "One single compound is <b>broken down into smaller molecules using heat</b> (no other reactant needed)"
               }
+            ],
+            "accept": [
+              "thermal decomposition = breaking down one compound using heat"
+            ],
+            "reject": [
+              "C₁₄H₃₀ → C₁₀H₂₂ + C₄H₁₀ (H atoms unbalanced)",
+              "cracking requires oxygen"
             ]
           }
         }
@@ -574,7 +630,7 @@
         "C4.18"
       ],
       "level": "higher",
-      "stimulus": "The diagram shows laboratory catalytic cracking of long-chain liquid paraffin, and the table compares the percentage of each fraction obtained from a barrel of North Sea crude oil with typical customer demand.",
+      "stimulus": "The table compares the percentage of each fraction obtained from a barrel of North Sea crude oil with typical customer demand.",
       "table": {
         "headers": [
           "Fraction",
@@ -641,6 +697,15 @@
                 "code": "MP3",
                 "text": "Cracking converts surplus long-chain hydrocarbons into <b>more useful shorter-chain fuels</b> to match market demand"
               }
+            ],
+            "accept": [
+              "quotes supply vs demand figures for long vs short fractions"
+            ],
+            "ignore": [
+              "minor rounding of quoted percentages"
+            ],
+            "reject": [
+              "cracking makes longer-chain hydrocarbons from short ones"
             ]
           }
         },
@@ -669,6 +734,12 @@
                 "code": "MP2",
                 "text": "Alkenes: used as <b>monomers / starting materials for making polymers (plastics)</b>"
               }
+            ],
+            "accept": [
+              "alkanes: petrol/diesel fuels; alkenes: making polymers/plastics"
+            ],
+            "reject": [
+              "alkanes used as monomers for addition polymers"
             ]
           }
         }
@@ -676,13 +747,7 @@
       "sa": false,
       "da": true,
       "course": "DA",
-      "marks": 5,
-      "diagram": {
-        "source": "dg",
-        "maker": "cracking",
-        "hard": false,
-        "seed": 1
-      }
+      "marks": 5
     },
     {
       "id": "C4b-07",
@@ -729,6 +794,13 @@
                 "code": "MP3",
                 "text": "(iii) Cooling gas contracts, creating lower pressure inside the tube that draws cold water back onto hot glass (<b>suck-back</b>), which <b>cracks / shatters the boiling tube</b>"
               }
+            ],
+            "accept": [
+              "(i) hot catalyst cracks vapour; (ii) first tube is mostly air; (iii) prevents suck-back"
+            ],
+            "reject": [
+              "(ii) first tube is pure alkene",
+              "(iii) keeps gas from escaping"
             ]
           }
         },
@@ -787,6 +859,13 @@
                 "code": "MP2",
                 "text": "Name of alkene Y: <b>butene</b> (accept but-1-ene or but-2-ene)"
               }
+            ],
+            "accept": [
+              "but-1-ene or but-2-ene for alkene Y"
+            ],
+            "reject": [
+              "butane (C₄H₁₀ is unbalanced)",
+              "C₄H₈ named as propene"
             ]
           }
         }

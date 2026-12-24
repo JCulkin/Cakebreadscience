@@ -46,7 +46,12 @@
               }
             ],
             "reject": [
-              "sound waves / ultrasound (not electromagnetic)"
+              "sound waves / ultrasound (not electromagnetic)",
+              "(i) gamma rays (shortest wavelength, not longest)"
+            ],
+            "accept": [
+              "(i) radio",
+              "(ii) gamma"
             ]
           }
         },
@@ -78,6 +83,13 @@
             "reject": [
               "gamma rays travel faster than radio waves in a vacuum",
               "340 m/s (speed of sound)"
+            ],
+            "accept": [
+              "3 × 10⁸ m/s",
+              "300 000 km/s"
+            ],
+            "ignore": [
+              "references to speed in glass or air unless contradicting vacuum equality"
             ]
           }
         }
@@ -142,7 +154,12 @@
               }
             ],
             "reject": [
-              "red (red has the longest visible wavelength)"
+              "red (red has the longest visible wavelength)",
+              "microwaves or infrared for Region X"
+            ],
+            "accept": [
+              "UV for Region X",
+              "indigo / violet if clearly identifying violet end"
             ]
           }
         },
@@ -179,6 +196,11 @@
             ],
             "reject": [
               "40 m (f ÷ v inverted)"
+            ],
+            "ecf": "Allow M3 ECF for arithmetic slip after correct M2 substitution",
+            "accept": [
+              "2.5 cm",
+              "2.5 × 10⁻² m"
             ]
           }
         }
@@ -253,6 +275,16 @@
                 "code": "MP4",
                 "text": "(iv) <b>Gamma rays</b>"
               }
+            ],
+            "accept": [
+              "(i) IR, (ii) UV, (iii) visible or IR, (iv) gamma"
+            ],
+            "ignore": [
+              "extra non-contradictory uses listed alongside the correct wave"
+            ],
+            "reject": [
+              "microwaves for remote controls or thermal cameras",
+              "X-rays for food/medical sterilisation if gamma specified"
             ]
           }
         },
@@ -280,6 +312,13 @@
                 "code": "MP2",
                 "text": "But are <b>absorbed by dense bone</b> (and metal), leaving unexposed areas on the detector"
               }
+            ],
+            "accept": [
+              "X-rays transmitted by soft tissue and absorbed by denser bone"
+            ],
+            "reject": [
+              "X-rays bounce off / reflect from bones like a mirror",
+              "bones emit X-rays"
             ]
           }
         }
@@ -298,6 +337,12 @@
       ],
       "level": "core",
       "stimulus": "Excessive exposure of the human body to electromagnetic waves causes harm that depends on the frequency of the radiation.",
+      "diagram": {
+        "source": "dg",
+        "maker": "emhazard",
+        "hard": false,
+        "seed": 1
+      },
       "parts": [
         {
           "label": "a",
@@ -329,7 +374,12 @@
               }
             ],
             "reject": [
-              "microwaves mutate DNA / cause cancer (non-ionising)"
+              "microwaves mutate DNA / cause cancer (non-ionising)",
+              "infrared causes DNA mutations / ionisation"
+            ],
+            "accept": [
+              "(i) heats internal body water/cells",
+              "(iii) ionises cells causing cancer or mutations"
             ]
           }
         },
@@ -357,6 +407,14 @@
                 "code": "MP2",
                 "text": "Protection: <b>UV-blocking sunglasses</b>, <b>sunscreen</b>, or covering skin / staying in shade"
               }
+            ],
+            "accept": [
+              "skin cancer / premature ageing / eye damage",
+              "suncream / UV-filter sunglasses / protective clothing"
+            ],
+            "reject": [
+              "internal organ heating (that is microwaves)",
+              "lead apron for sunlight UV protection"
             ]
           }
         }
@@ -404,7 +462,11 @@
               }
             ],
             "reject": [
-              "gamma rays make the plastic syringes radioactive"
+              "gamma rays make the plastic syringes radioactive",
+              "steam cannot kill bacteria at all"
+            ],
+            "accept": [
+              "kills bacteria inside sealed packs without heat damage to plastic"
             ]
           }
         },
@@ -436,6 +498,13 @@
                 "code": "MP3",
                 "text": "Dense <b>lead absorbs X-rays</b>, shielding the radiographer"
               }
+            ],
+            "accept": [
+              "lead shielding absorbs X-rays to limit daily occupational dose"
+            ],
+            "reject": [
+              "lead reflects X-rays back onto the patient",
+              "one X-ray gives zero radiation dose"
             ]
           }
         }
@@ -486,6 +555,15 @@
                 "code": "MP3",
                 "text": "Higher frequency transfers more energy (ionising), damaging <b>surface skin cells / DNA</b>"
               }
+            ],
+            "ora": true,
+            "accept": [
+              "all EM waves travel at 3 × 10⁸ m/s in air/vacuum",
+              "UV has higher frequency and energy than visible light"
+            ],
+            "reject": [
+              "UV travels faster than visible light in air",
+              "visible light is ionising"
             ]
           }
         },
@@ -514,6 +592,13 @@
                 "code": "M2",
                 "text": "<b>1.2 × 10¹⁵ Hz</b>"
               }
+            ],
+            "accept": [
+              "1.2 × 10¹⁵ s⁻¹"
+            ],
+            "reject": [
+              "(2.5 × 10⁻⁷) ÷ (3.0 × 10⁸) (inverted equation)",
+              "power-of-ten sign error giving 1.2 × 10¹ Hz"
             ]
           }
         }
@@ -569,6 +654,11 @@
             ],
             "reject": [
               "8.0 m (dividing f ÷ v instead of v ÷ f)"
+            ],
+            "ecf": "Allow M2 ECF for correct rearrangement before substitution",
+            "accept": [
+              "12.5 cm",
+              "0.13 m only if 0.125 m shown first"
             ]
           }
         },
@@ -598,6 +688,15 @@
                 "code": "A1",
                 "text": "Radio waves have a <b>lower frequency</b> (and longer wavelength) than microwaves"
               }
+            ],
+            "ora": true,
+            "accept": [
+              "200 MHz",
+              "2 × 10⁸ Hz"
+            ],
+            "reject": [
+              "radio waves have a higher frequency than microwaves",
+              "1.5 ÷ (3.0 × 10⁸) (inverted equation)"
             ]
           }
         },
@@ -629,6 +728,13 @@
             ],
             "reject": [
               "microwaves are ionising radiation and cause DNA mutations"
+            ],
+            "accept": [
+              "microwaves penetrate the atmosphere to satellites",
+              "internal heating of body tissue"
+            ],
+            "ignore": [
+              "references to mobile phone masts alongside satellites"
             ]
           }
         }

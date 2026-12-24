@@ -99,6 +99,17 @@
                 "code": "MP3",
                 "text": "Egested materials: <b>faeces</b> and <b>undigested cellulose fibre</b>"
               }
+            ],
+            "accept": [
+              "excreted: CO2, urea, excess water",
+              "egested: faeces and undigested cellulose fibre"
+            ],
+            "ignore": [
+              "water vapour in exhaled air"
+            ],
+            "reject": [
+              "faeces classified as an excretory product",
+              "urea classified as an egested material"
             ]
           }
         }
@@ -169,6 +180,17 @@
                 "code": "MP4",
                 "text": "(iii) Skin: <b>sweat</b> containing <b>water, mineral ions / salts</b> (and a small amount of urea)"
               }
+            ],
+            "accept": [
+              "lungs: CO2; kidneys: urea, excess water & salts",
+              "skin: sweat (water, salts, trace urea)"
+            ],
+            "ignore": [
+              "water vapour from lungs"
+            ],
+            "reject": [
+              "kidneys or anus excrete faeces",
+              "lungs excrete urea"
             ]
           }
         },
@@ -196,6 +218,17 @@
                 "code": "MP2",
                 "text": "(ii) Dissolved in <b>blood plasma</b>"
               }
+            ],
+            "accept": [
+              "(i) respiration / aerobic respiration",
+              "(ii) dissolved in blood plasma"
+            ],
+            "ignore": [
+              "carried in blood without naming plasma"
+            ],
+            "reject": [
+              "(i) breathing / ventilation",
+              "(ii) carried by red blood cells / haemoglobin"
             ]
           }
         }
@@ -244,6 +277,17 @@
                 "code": "MP2",
                 "text": "Waste gases: <b>oxygen (O₂)</b> AND <b>carbon dioxide (CO₂)</b>"
               }
+            ],
+            "accept": [
+              "B: air space; C: stoma / stomata",
+              "waste gases: O2 and CO2 (both required)"
+            ],
+            "ignore": [
+              "water vapour as a third gas"
+            ],
+            "reject": [
+              "plants do not excrete waste gases",
+              "C labelled as guard cell alone"
             ]
           }
         },
@@ -278,6 +322,17 @@
                 "code": "MP3",
                 "text": "<b>Diffuse</b> out of mesophyll cells into <b>air spaces (B)</b> and out to the atmosphere through open <b>stomata (C)</b>"
               }
+            ],
+            "accept": [
+              "O2 from photosynthesis; CO2 from respiration",
+              "diffuse through air spaces and out via stomata"
+            ],
+            "ignore": [
+              "reference to guard cells opening stomata"
+            ],
+            "reject": [
+              "plants only respire at night",
+              "gases are actively pumped out through stomata"
             ]
           }
         }
@@ -319,6 +374,13 @@
           ]
         ]
       },
+      "diagram": {
+        "source": "dg",
+        "maker": "excrete",
+        "hard": false,
+        "seed": 1,
+        "daOnly": true
+      },
       "parts": [
         {
           "label": "a",
@@ -348,6 +410,17 @@
                 "code": "MP3",
                 "text": "So the leaf has net <b>excretion of CO₂</b> into the tube, increasing CO₂ concentration"
               }
+            ],
+            "accept": [
+              "Tube 1: photosynthesis > respiration (net CO2 uptake)",
+              "Tube 2: respiration only (net CO2 release)"
+            ],
+            "ignore": [
+              "indicator colour key repeated without biology"
+            ],
+            "reject": [
+              "leaf in Tube 1 stops respiring in the light",
+              "photosynthesis releases carbon dioxide"
             ]
           }
         },
@@ -375,6 +448,17 @@
                 "code": "MP2",
                 "text": "<b>Yes</b> — all living plant cells respire continuously day and night, but in bright light the CO₂ released by respiration is used straight away in photosynthesis"
               }
+            ],
+            "accept": [
+              "control proves light alone does not change colour",
+              "respiration happens continuously in all living cells"
+            ],
+            "ignore": [
+              "Tube 3 makes it a fair test (without explaining why)"
+            ],
+            "reject": [
+              "plants do not respire in bright light",
+              "Tube 3 shows photosynthesis needs light"
             ]
           }
         }
@@ -446,7 +530,19 @@
                 "code": "M3",
                 "text": "Much more water is lost as <b>sweat</b> for cooling, so the <b>kidneys excrete less water</b> in urine to conserve water / maintain body water balance"
               }
-            ]
+            ],
+            "accept": [
+              "242.9% or 243%",
+              "more sweat lost → kidneys conserve water / less urine"
+            ],
+            "ignore": [
+              "body needs more water without linking to sweat/kidneys"
+            ],
+            "reject": [
+              "dividing 850 by 1200 instead of 350",
+              "kidneys stop excreting urea on a hot day"
+            ],
+            "ecf": "Allow ECF for M2 from incorrect subtraction in M1; M3 awarded independently"
           }
         },
         {
@@ -473,7 +569,19 @@
                 "code": "MP2",
                 "text": "Because the <b>same mass of urea</b> (and salts) is dissolved in a <b>smaller volume of water</b>"
               }
-            ]
+            ],
+            "accept": [
+              "more concentrated / darker yellow urine",
+              "same urea dissolved in less water"
+            ],
+            "ignore": [
+              "less urine produced (already stated in part a)"
+            ],
+            "reject": [
+              "more urea is produced on a hot day",
+              "urine becomes more dilute on a hot day"
+            ],
+            "ora": true
           }
         }
       ],
@@ -521,6 +629,17 @@
                 "code": "MP3",
                 "text": "Difference 2: humans excrete <b>urea</b> (and excess salts/water) using specialised organs (<b>kidneys and skin</b>), whereas plants lack specialised excretory organs and lose waste gases by diffusion through leaves"
               }
+            ],
+            "accept": [
+              "both excrete CO2 from respiration",
+              "plants excrete O2 via leaves; humans excrete urea via kidneys"
+            ],
+            "ignore": [
+              "plants do not move"
+            ],
+            "reject": [
+              "plants do not excrete",
+              "humans excrete faeces through the gut"
             ]
           }
         },
@@ -548,6 +667,17 @@
                 "code": "MP2",
                 "text": "Lungs can only excrete <b>gases / vapours</b> (CO₂ and water vapour) by diffusion across alveoli, not dissolved solid solutes like urea"
               }
+            ],
+            "accept": [
+              "urea accumulates in blood plasma",
+              "lungs only excrete gases (CO2), not dissolved solutes"
+            ],
+            "ignore": [
+              "patient needs dialysis"
+            ],
+            "reject": [
+              "lungs can breathe out urea",
+              "faeces builds up in the blood"
             ]
           }
         }
@@ -592,6 +722,17 @@
                 "code": "MP2",
                 "text": "Faeces consist of undigested food that has never entered body cells or taken part in metabolism (removal is <b>egestion</b>, not excretion)"
               }
+            ],
+            "accept": [
+              "CO2 and urea come from cell metabolism",
+              "faeces never entered cells (egestion, not excretion)"
+            ],
+            "ignore": [
+              "faeces leaves through the anus"
+            ],
+            "reject": [
+              "faeces is a metabolic waste product",
+              "excretion means passing faeces"
             ]
           }
         },

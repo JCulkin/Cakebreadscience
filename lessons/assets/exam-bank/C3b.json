@@ -50,7 +50,15 @@
                 "code": "MP3",
                 "text": "<b>Same final total volume</b> of CO₂ because the same mass (2.0 g) of limiting CaCO₃ reacted"
               }
-            ]
+            ],
+            "accept": [
+              "steeper initial slope, finishes sooner, identical final plateau"
+            ],
+            "reject": [
+              "powder produces a greater total volume of CO₂",
+              "powder finishes later"
+            ],
+            "ora": true
           }
         },
         {
@@ -127,7 +135,8 @@
             ],
             "reject": [
               "just 'more collisions' without 'per second / more frequent'"
-            ]
+            ],
+            "ora": true
           }
         },
         {
@@ -158,7 +167,15 @@
                 "code": "MP3",
                 "text": "Increasing the <b>frequency of successful collisions</b>"
               }
-            ]
+            ],
+            "accept": [
+              "more collisions per second AND higher fraction with E ≥ Ea"
+            ],
+            "reject": [
+              "only mentioning faster collisions without activation energy",
+              "temperature lowers activation energy"
+            ],
+            "ora": true
           }
         }
       ],
@@ -231,6 +248,12 @@
                 "code": "MP3",
                 "text": "Endpoint is subjective — hard to judge the exact instant the cross disappears (same observer should judge every run)"
               }
+            ],
+            "accept": [
+              "same volume/conc of reactants; same flask/cross; subjective judgement"
+            ],
+            "reject": [
+              "keep temperature constant (that is the independent variable)"
             ]
           }
         },
@@ -258,6 +281,13 @@
                 "code": "MP2",
                 "text": "Increasing gas pressure <b>increases the rate</b> of reaction"
               }
+            ],
+            "accept": [
+              "less time for same sulfur precipitate = faster rate; higher pressure increases rate"
+            ],
+            "reject": [
+              "longer time means faster rate",
+              "higher gas pressure slows the reaction"
             ]
           }
         }
@@ -308,6 +338,13 @@
                 "code": "MP2",
                 "text": "<b>0.50 g</b> (none of the catalyst is used up)"
               }
+            ],
+            "accept": [
+              "speeds up reaction without being chemically used up; 0.50 g"
+            ],
+            "reject": [
+              "less than 0.50 g (catalyst is used up)",
+              "catalyst increases total product yield"
             ]
           }
         },
@@ -391,6 +428,16 @@
                 "code": "S2",
                 "text": "Use the <b>same mass and particle size (fine powder)</b> of each solid oxide; fastest initial gas volume = best catalyst"
               }
+            ],
+            "accept": [
+              "measure time to collect a fixed volume of O₂ (e.g. 50 cm³)"
+            ],
+            "ignore": [
+              "minor variations in gas-collection apparatus"
+            ],
+            "reject": [
+              "using different masses or concentrations of H₂O₂",
+              "omitting a control or fair-test variables"
             ]
           }
         },
@@ -414,6 +461,12 @@
                 "code": "MP1",
                 "text": "<b>No</b> — a catalyst only speeds up how fast the reaction finishes; total yield depends only on the initial moles of H₂O₂"
               }
+            ],
+            "accept": [
+              "no — final O₂ volume depends only on initial amount of H₂O₂"
+            ],
+            "reject": [
+              "yes — a better catalyst makes more oxygen gas"
             ]
           }
         }
@@ -460,7 +513,15 @@
                 "code": "M2",
                 "text": "HCl concentration decreases as it reacts until all limiting HCl is used up at 110 s"
               }
-            ]
+            ],
+            "accept": [
+              "2 cm³/s; reactant particles used up so fewer collisions per second"
+            ],
+            "reject": [
+              "120 ÷ 30 = 4.0 cm³/s",
+              "omitting units (cm³/s)"
+            ],
+            "ecf": "Allow unit mark if rate method uses an incorrect time/volume reading"
           }
         },
         {
@@ -488,6 +549,13 @@
                 "code": "MP2",
                 "text": "<b>Same final volume (120 cm³)</b> because moles of limiting HCl are identical (0.025 × 2.0 = 0.050 × 1.0 = 0.050 mol)"
               }
+            ],
+            "accept": [
+              "faster start (double conc); same 120 cm³ plateau (same moles HCl)"
+            ],
+            "reject": [
+              "half the final volume (60 cm³) because volume halved",
+              "double the final volume (240 cm³)"
             ]
           }
         }
@@ -574,7 +642,8 @@
             ],
             "reject": [
               "mean time 38.3 s (including the 49 s anomaly)"
-            ]
+            ],
+            "ecf": "Allow A1 for 40 ÷ time if a misread 40 °C mean time was substituted"
           }
         },
         {
@@ -635,6 +704,13 @@
                 "code": "MP2",
                 "text": "Both temperatures contain the <b>exact same amount (moles) of limiting reactant (HCl)</b>, so the same total volume of CO₂ is formed when the reaction finishes"
               }
+            ],
+            "accept": [
+              "same moles of limiting HCl give same total CO₂ volume"
+            ],
+            "reject": [
+              "higher temperature produces more total CO₂ gas",
+              "controlling temperature (independent variable)"
             ]
           }
         }

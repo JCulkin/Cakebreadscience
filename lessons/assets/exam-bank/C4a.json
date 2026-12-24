@@ -7,24 +7,53 @@
     {
       "id": "C4a-01",
       "title": "Hydrocarbons and types of chemical formula",
-      "spec": ["C4.1", "C4.2"],
+      "spec": [
+        "C4.1",
+        "C4.2"
+      ],
       "level": "foundation",
       "stimulus": "Five carbon-containing compounds are listed in the table below.",
       "table": {
-        "headers": ["Compound", "Formula", "State at 20 °C"],
+        "headers": [
+          "Compound",
+          "Formula",
+          "State at 20 °C"
+        ],
         "rows": [
-          ["A", "CH₄", "Gas"],
-          ["B", "C₂H₅OH", "Liquid"],
-          ["C", "C₃H₈", "Gas"],
-          ["D", "CH₃COOH", "Liquid"],
-          ["E", "C₄H₈", "Gas"]
+          [
+            "A",
+            "CH₄",
+            "Gas"
+          ],
+          [
+            "B",
+            "C₂H₅OH",
+            "Liquid"
+          ],
+          [
+            "C",
+            "C₃H₈",
+            "Gas"
+          ],
+          [
+            "D",
+            "CH₃COOH",
+            "Liquid"
+          ],
+          [
+            "E",
+            "C₄H₈",
+            "Gas"
+          ]
         ]
       },
       "parts": [
         {
           "label": "a",
           "command": "Define",
-          "spec": ["C4.1"],
+          "spec": [
+            "C4.1"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -35,16 +64,27 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "A compound containing <b>hydrogen and carbon only</b>" },
-              { "code": "MP2", "text": "<b>A, C and E</b> (all three required; B and D contain oxygen)" }
+              {
+                "code": "MP1",
+                "text": "A compound containing <b>hydrogen and carbon only</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>A, C and E</b> (all three required; B and D contain oxygen)"
+              }
             ],
-            "reject": ["a mixture of hydrogen and carbon", "contains carbon and hydrogen (without 'only')"]
+            "reject": [
+              "a mixture of hydrogen and carbon",
+              "contains carbon and hydrogen (without 'only')"
+            ]
           }
         },
         {
           "label": "b",
           "command": "Compare",
-          "spec": ["C4.2"],
+          "spec": [
+            "C4.2"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -55,15 +95,29 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "<b>Molecular formula (C₃H₈)</b> shows the exact number of atoms of each element in one molecule" },
-              { "code": "MP2", "text": "<b>Structural formula (CH₃CH₂CH₃)</b> shows how the atoms are arranged / bonded group by group without drawing every bond" }
+              {
+                "code": "MP1",
+                "text": "<b>Molecular formula (C₃H₈)</b> shows the exact number of atoms of each element in one molecule"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Structural formula (CH₃CH₂CH₃)</b> shows how the atoms are arranged / bonded group by group without drawing every bond"
+              }
+            ],
+            "accept": [
+              "molecular = total atoms (C₃H₈); structural = arrangement group-by-group (CH₃CH₂CH₃)"
+            ],
+            "reject": [
+              "structural formula must show every bond line (that is displayed)"
             ]
           }
         },
         {
           "label": "c",
           "command": "Deduce",
-          "spec": ["C4.2"],
+          "spec": [
+            "C4.2"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -74,8 +128,21 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Empirical formula = <b>CH₂</b>" },
-              { "code": "MP2", "text": "Empirical formula is the <b>simplest whole-number ratio</b> of atoms of each element, and both C₄H₈ and C₂H₄ simplify to a 1 : 2 ratio of C : H" }
+              {
+                "code": "MP1",
+                "text": "Empirical formula = <b>CH₂</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Empirical formula is the <b>simplest whole-number ratio</b> of atoms of each element, and both C₄H₈ and C₂H₄ simplify to a 1 : 2 ratio of C : H"
+              }
+            ],
+            "accept": [
+              "simplest whole-number ratio is 1 : 2 for both C₄H₈ and C₂H₄"
+            ],
+            "reject": [
+              "empirical formula is C₂H₄",
+              "same empirical formula means same molecule"
             ]
           }
         }
@@ -88,15 +155,24 @@
     {
       "id": "C4a-02",
       "title": "Displayed, structural, general and empirical formulae",
-      "spec": ["C4.2"],
+      "spec": [
+        "C4.2"
+      ],
       "level": "core",
       "stimulus": "The diagram represents one molecule of an organic hydrocarbon.",
-      "diagram": { "source": "dg", "maker": "displayed", "hard": false, "seed": 8 },
+      "diagram": {
+        "source": "dg",
+        "maker": "displayed",
+        "hard": false,
+        "seed": 8
+      },
       "parts": [
         {
           "label": "a",
           "command": "Explain",
-          "spec": ["C4.2"],
+          "spec": [
+            "C4.2"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -107,15 +183,30 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "It shows <b>every atom and every covalent bond</b> in the molecule" },
-              { "code": "MP2", "text": "Molecular formula = <b>C₃H₈</b>" }
+              {
+                "code": "MP1",
+                "text": "It shows <b>every atom and every covalent bond</b> in the molecule"
+              },
+              {
+                "code": "MP2",
+                "text": "Molecular formula = <b>C₃H₈</b>"
+              }
+            ],
+            "accept": [
+              "shows all atoms and all covalent bonds; C₃H₈"
+            ],
+            "reject": [
+              "CH₃CH₂CH₃ (structural, not molecular formula)",
+              "C₃H₆ (missing two hydrogen atoms)"
             ]
           }
         },
         {
           "label": "b",
           "command": "Deduce",
-          "spec": ["C4.2"],
+          "spec": [
+            "C4.2"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -126,15 +217,30 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Structural formula = <b>CH₃CH₂CH₃</b>" },
-              { "code": "MP2", "text": "For n = 6: 2(6) + 2 = 14 → <b>C₆H₁₄</b>" }
+              {
+                "code": "MP1",
+                "text": "Structural formula = <b>CH₃CH₂CH₃</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "For n = 6: 2(6) + 2 = 14 → <b>C₆H₁₄</b>"
+              }
+            ],
+            "accept": [
+              "CH₃CH₂CH₃; C₆H₁₄"
+            ],
+            "reject": [
+              "C₆H₁₂ (using alkene formula)",
+              "C₃H₈ for structural formula"
             ]
           }
         },
         {
           "label": "c",
           "command": "Deduce",
-          "spec": ["C4.2"],
+          "spec": [
+            "C4.2"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -145,8 +251,21 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Empirical formula = <b>C₃H₇</b>" },
-              { "code": "MP2", "text": "6 and 14 share a common factor of 2, so the simplest whole-number ratio is 3 : 7 rather than the actual atom count (6 : 14)" }
+              {
+                "code": "MP1",
+                "text": "Empirical formula = <b>C₃H₇</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "6 and 14 share a common factor of 2, so the simplest whole-number ratio is 3 : 7 rather than the actual atom count (6 : 14)"
+              }
+            ],
+            "accept": [
+              "divide 6 and 14 by 2 → C₃H₇"
+            ],
+            "reject": [
+              "C₆H₁₄ (not simplified)",
+              "CH₂.₃₃ (must be whole numbers)"
             ]
           }
         }
@@ -159,23 +278,47 @@
     {
       "id": "C4a-03",
       "title": "Homologous series and functional groups",
-      "spec": ["C4.3"],
+      "spec": [
+        "C4.3"
+      ],
       "level": "core",
       "stimulus": "The table shows data for the first four unbranched members of a homologous series of hydrocarbons.",
       "table": {
-        "headers": ["Member", "Molecular formula", "Boiling point (°C)"],
+        "headers": [
+          "Member",
+          "Molecular formula",
+          "Boiling point (°C)"
+        ],
         "rows": [
-          ["1", "C₂H₄", "−104"],
-          ["2", "C₃H₆", "−48"],
-          ["3", "C₄H₈", "−6"],
-          ["4", "C₅H₁₀", "+30"]
+          [
+            "1",
+            "C₂H₄",
+            "−104"
+          ],
+          [
+            "2",
+            "C₃H₆",
+            "−48"
+          ],
+          [
+            "3",
+            "C₄H₈",
+            "−6"
+          ],
+          [
+            "4",
+            "C₅H₁₀",
+            "+30"
+          ]
         ]
       },
       "parts": [
         {
           "label": "a",
           "command": "State",
-          "spec": ["C4.3"],
+          "spec": [
+            "C4.3"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -186,17 +329,37 @@
           "markScheme": {
             "rule": "Any 3 from 4",
             "points": [
-              { "code": "MP1", "text": "All share the <b>same general formula</b> (here CₙH₂ₙ)" },
-              { "code": "MP2", "text": "Consecutive members differ by a <b>–CH₂– group</b>" },
-              { "code": "MP3", "text": "Show <b>similar chemical properties</b> (same functional group)" },
-              { "code": "MP4", "text": "Show a <b>gradual trend in physical properties</b> (e.g. boiling point increases with chain length)" }
+              {
+                "code": "MP1",
+                "text": "All share the <b>same general formula</b> (here CₙH₂ₙ)"
+              },
+              {
+                "code": "MP2",
+                "text": "Consecutive members differ by a <b>–CH₂– group</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "Show <b>similar chemical properties</b> (same functional group)"
+              },
+              {
+                "code": "MP4",
+                "text": "Show a <b>gradual trend in physical properties</b> (e.g. boiling point increases with chain length)"
+              }
+            ],
+            "accept": [
+              "same functional group; gradual physical trend; differ by CH₂"
+            ],
+            "reject": [
+              "identical physical properties / same boiling point"
             ]
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["C4.3"],
+          "spec": [
+            "C4.3"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -207,8 +370,21 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "An <b>atom or group of atoms</b> that determines the <b>chemical properties</b> of a homologous series" },
-              { "code": "MP2", "text": "All four molecules contain the same <b>C=C double bond</b> functional group, so all undergo addition with bromine" }
+              {
+                "code": "MP1",
+                "text": "An <b>atom or group of atoms</b> that determines the <b>chemical properties</b> of a homologous series"
+              },
+              {
+                "code": "MP2",
+                "text": "All four molecules contain the same <b>C=C double bond</b> functional group, so all undergo addition with bromine"
+              }
+            ],
+            "accept": [
+              "group of atoms giving characteristic reactions; all contain C=C"
+            ],
+            "reject": [
+              "all contain only C–C single bonds",
+              "functional group controls boiling point only"
             ]
           }
         }
@@ -221,14 +397,18 @@
     {
       "id": "C4a-04",
       "title": "IUPAC nomenclature up to six carbon atoms",
-      "spec": ["C4.4"],
+      "spec": [
+        "C4.4"
+      ],
       "level": "core",
       "stimulus": "Organic compounds are named systematically using IUPAC rules based on the longest carbon chain and the position of any functional group.",
       "parts": [
         {
           "label": "a",
           "command": "Complete",
-          "spec": ["C4.4"],
+          "spec": [
+            "C4.4"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -237,29 +417,60 @@
           "marks": 4,
           "text": "Complete the table to state the <b>IUPAC name</b> of each unbranched hydrocarbon.",
           "table": {
-            "headers": ["Structural formula", "IUPAC name"],
+            "headers": [
+              "Structural formula",
+              "IUPAC name"
+            ],
             "rows": [
-              ["CH₃CH₂CH₂CH₂CH₃", "(i) ………"],
-              ["CH₂=CHCH₂CH₃", "(ii) ………"],
-              ["CH₃CH=CHCH₃", "(iii) ………"],
-              ["CH₃CH₂CH₂CH₂CH₂CH₃", "(iv) ………"]
+              [
+                "CH₃CH₂CH₂CH₂CH₃",
+                "(i) ………"
+              ],
+              [
+                "CH₂=CHCH₂CH₃",
+                "(ii) ………"
+              ],
+              [
+                "CH₃CH=CHCH₃",
+                "(iii) ………"
+              ],
+              [
+                "CH₃CH₂CH₂CH₂CH₂CH₃",
+                "(iv) ………"
+              ]
             ]
           },
           "markScheme": {
             "rule": "1 mark per gap (max 4)",
             "points": [
-              { "code": "MP1", "text": "(i) <b>pentane</b>" },
-              { "code": "MP2", "text": "(ii) <b>but-1-ene</b>" },
-              { "code": "MP3", "text": "(iii) <b>but-2-ene</b>" },
-              { "code": "MP4", "text": "(iv) <b>hexane</b>" }
+              {
+                "code": "MP1",
+                "text": "(i) <b>pentane</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "(ii) <b>but-1-ene</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "(iii) <b>but-2-ene</b>"
+              },
+              {
+                "code": "MP4",
+                "text": "(iv) <b>hexane</b>"
+              }
             ],
-            "reject": ["just 'butene' for (ii) or (iii) without position number"]
+            "reject": [
+              "just 'butene' for (ii) or (iii) without position number"
+            ]
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["C4.4"],
+          "spec": [
+            "C4.4"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -270,8 +481,22 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "The C=C double bond starts at <b>carbon 2</b> (lies between carbon 2 and carbon 3 of the 5-carbon chain)" },
-              { "code": "MP2", "text": "In a 3-carbon chain, placing the C=C bond at either end produces the <b>exact same molecule</b> (only one position is possible)" }
+              {
+                "code": "MP1",
+                "text": "The C=C double bond starts at <b>carbon 2</b> (lies between carbon 2 and carbon 3 of the 5-carbon chain)"
+              },
+              {
+                "code": "MP2",
+                "text": "In a 3-carbon chain, placing the C=C bond at either end produces the <b>exact same molecule</b> (only one position is possible)"
+              }
+            ],
+            "accept": [
+              "C=C starts on C2 (between C2–C3)",
+              "propene has only one possible C=C position"
+            ],
+            "reject": [
+              "2 means two double bonds",
+              "prop-2-ene is a different isomer from prop-1-ene"
             ]
           }
         }
@@ -284,14 +509,26 @@
     {
       "id": "C4a-05",
       "title": "Structural isomerism in hydrocarbons",
-      "spec": ["C4.3", "C4.5"],
+      "spec": [
+        "C4.3",
+        "C4.5"
+      ],
       "level": "higher",
       "stimulus": "Two colourless hydrocarbon gases, <b>X</b> and <b>Y</b>, both have the molecular formula <b>C₄H₁₀</b>. Compound <b>X</b> boils at −0.5 °C whereas compound <b>Y</b> boils at −11.7 °C.",
+      "diagram": {
+        "source": "dg",
+        "maker": "isomers",
+        "hard": false,
+        "seed": 1,
+        "daOnly": true
+      },
       "parts": [
         {
           "label": "a",
           "command": "Define",
-          "spec": ["C4.3"],
+          "spec": [
+            "C4.3"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -302,16 +539,26 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Compounds with the <b>same molecular formula</b>" },
-              { "code": "MP2", "text": "But <b>different structural formulae</b> (different arrangements of atoms)" }
+              {
+                "code": "MP1",
+                "text": "Compounds with the <b>same molecular formula</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "But <b>different structural formulae</b> (different arrangements of atoms)"
+              }
             ],
-            "reject": ["same structural formula but different molecular formula"]
+            "reject": [
+              "same structural formula but different molecular formula"
+            ]
           }
         },
         {
           "label": "b",
           "command": "Write",
-          "spec": ["C4.5"],
+          "spec": [
+            "C4.5"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -322,16 +569,26 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Unbranched isomer (butane): <b>CH₃CH₂CH₂CH₃</b>" },
-              { "code": "MP2", "text": "Branched isomer (methylpropane): <b>CH₃CH(CH₃)CH₃</b>" }
+              {
+                "code": "MP1",
+                "text": "Unbranched isomer (butane): <b>CH₃CH₂CH₂CH₃</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Branched isomer (methylpropane): <b>CH₃CH(CH₃)CH₃</b>"
+              }
             ],
-            "accept": ["accurately drawn displayed formulae showing all C–C and C–H bonds"]
+            "accept": [
+              "accurately drawn displayed formulae showing all C–C and C–H bonds"
+            ]
           }
         },
         {
           "label": "c",
           "command": "Explain",
-          "spec": ["C4.5"],
+          "spec": [
+            "C4.5"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -342,8 +599,21 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Three single-bonded carbon atoms can only be linked in <b>one continuous arrangement</b> (no branching possible)" },
-              { "code": "MP2", "text": "In C₄H₈, both the <b>position of the C=C double bond</b> (but-1-ene vs but-2-ene) and <b>chain branching</b> (methylpropene) produce distinct structures" }
+              {
+                "code": "MP1",
+                "text": "Three single-bonded carbon atoms can only be linked in <b>one continuous arrangement</b> (no branching possible)"
+              },
+              {
+                "code": "MP2",
+                "text": "In C₄H₈, both the <b>position of the C=C double bond</b> (but-1-ene vs but-2-ene) and <b>chain branching</b> (methylpropene) produce distinct structures"
+              }
+            ],
+            "accept": [
+              "3 carbons cannot branch; C₄H₈ allows double-bond position and branching isomers"
+            ],
+            "reject": [
+              "C₃H₈ has a branched isomer",
+              "C₄H₈ has only two open-chain isomers"
             ]
           }
         }
@@ -356,23 +626,47 @@
     {
       "id": "C4a-06",
       "title": "Classifying organic reactions: addition, substitution and combustion",
-      "spec": ["C4.6"],
+      "spec": [
+        "C4.6"
+      ],
       "level": "higher",
       "stimulus": "Four balanced equations for reactions of organic compounds are shown in the table.",
       "table": {
-        "headers": ["Reaction", "Equation", "Condition"],
+        "headers": [
+          "Reaction",
+          "Equation",
+          "Condition"
+        ],
         "rows": [
-          ["1", "C₃H₈ + 5O₂ → 3CO₂ + 4H₂O", "Excess oxygen, spark"],
-          ["2", "CH₄ + Cl₂ → CH₃Cl + HCl", "Ultraviolet radiation"],
-          ["3", "C₂H₄ + Br₂ → C₂H₄Br₂", "Room temperature"],
-          ["4", "2C₄H₁₀ + 9O₂ → 8CO + 10H₂O", "Limited oxygen, spark"]
+          [
+            "1",
+            "C₃H₈ + 5O₂ → 3CO₂ + 4H₂O",
+            "Excess oxygen, spark"
+          ],
+          [
+            "2",
+            "CH₄ + Cl₂ → CH₃Cl + HCl",
+            "Ultraviolet radiation"
+          ],
+          [
+            "3",
+            "C₂H₄ + Br₂ → C₂H₄Br₂",
+            "Room temperature"
+          ],
+          [
+            "4",
+            "2C₄H₁₀ + 9O₂ → 8CO + 10H₂O",
+            "Limited oxygen, spark"
+          ]
         ]
       },
       "parts": [
         {
           "label": "a",
           "command": "Classify",
-          "spec": ["C4.6"],
+          "spec": [
+            "C4.6"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -383,17 +677,38 @@
           "markScheme": {
             "rule": "1 mark per reaction (max 4)",
             "points": [
-              { "code": "MP1", "text": "Reaction 1: <b>complete combustion</b>" },
-              { "code": "MP2", "text": "Reaction 2: <b>substitution</b>" },
-              { "code": "MP3", "text": "Reaction 3: <b>addition</b>" },
-              { "code": "MP4", "text": "Reaction 4: <b>incomplete combustion</b>" }
+              {
+                "code": "MP1",
+                "text": "Reaction 1: <b>complete combustion</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Reaction 2: <b>substitution</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "Reaction 3: <b>addition</b>"
+              },
+              {
+                "code": "MP4",
+                "text": "Reaction 4: <b>incomplete combustion</b>"
+              }
+            ],
+            "accept": [
+              "1 complete combustion; 2 substitution; 3 addition; 4 incomplete combustion"
+            ],
+            "reject": [
+              "swapping addition and substitution",
+              "calling CO formation complete combustion"
             ]
           }
         },
         {
           "label": "b",
           "command": "Compare",
-          "spec": ["C4.6"],
+          "spec": [
+            "C4.6"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -404,8 +719,21 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "In <b>addition</b>, atoms join across an unsaturated C=C double bond to form <b>one single product</b>" },
-              { "code": "MP2", "text": "In <b>substitution</b>, one atom/group <b>replaces</b> another atom in the organic molecule, forming <b>two products</b>" }
+              {
+                "code": "MP1",
+                "text": "In <b>addition</b>, atoms join across an unsaturated C=C double bond to form <b>one single product</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "In <b>substitution</b>, one atom/group <b>replaces</b> another atom in the organic molecule, forming <b>two products</b>"
+              }
+            ],
+            "accept": [
+              "addition opens C=C giving 1 product; substitution swaps an atom giving 2 products"
+            ],
+            "reject": [
+              "addition forms two products",
+              "substitution requires a C=C double bond"
             ]
           }
         }
@@ -418,14 +746,20 @@
     {
       "id": "C4a-07",
       "title": "Determining empirical and molecular formulae and isomers from composition data",
-      "spec": ["C4.2", "C4.3", "C4.5"],
+      "spec": [
+        "C4.2",
+        "C4.3",
+        "C4.5"
+      ],
       "level": "stretch",
       "stimulus": "Combustion analysis of a pure hydrocarbon <b>Q</b> shows that it contains <b>85.7% carbon</b> and <b>14.3% hydrogen</b> by mass. A separate experiment determines that the relative molecular mass (Mᵣ) of <b>Q</b> is <b>70</b>. (Relative atomic masses: C = 12, H = 1.)",
       "parts": [
         {
           "label": "a",
           "command": "Calculate",
-          "spec": ["C4.2"],
+          "spec": [
+            "C4.2"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -437,17 +771,31 @@
             "style": "calc",
             "rule": "3 marks (M1, M2, A1)",
             "points": [
-              { "code": "M1", "text": "Divide mass percentages by Aᵣ: C = 85.7 ÷ 12 = <b>7.14 mol</b>; H = 14.3 ÷ 1 = <b>14.3 mol</b>" },
-              { "code": "M2", "text": "Divide both by smallest value (7.14): C = 7.14 ÷ 7.14 = <b>1</b>; H = 14.3 ÷ 7.14 = <b>2.00</b>" },
-              { "code": "A1", "text": "Empirical formula = <b>CH₂</b>" }
+              {
+                "code": "M1",
+                "text": "Divide mass percentages by Aᵣ: C = 85.7 ÷ 12 = <b>7.14 mol</b>; H = 14.3 ÷ 1 = <b>14.3 mol</b>"
+              },
+              {
+                "code": "M2",
+                "text": "Divide both by smallest value (7.14): C = 7.14 ÷ 7.14 = <b>1</b>; H = 14.3 ÷ 7.14 = <b>2.00</b>"
+              },
+              {
+                "code": "A1",
+                "text": "Empirical formula = <b>CH₂</b>"
+              }
             ],
-            "reject": ["dividing by atomic number (6 and 1) instead of relative atomic mass"]
+            "reject": [
+              "dividing by atomic number (6 and 1) instead of relative atomic mass"
+            ],
+            "ecf": "Allow M2/A1 ECF from an arithmetic slip in M1 if dividing by smallest mole value"
           }
         },
         {
           "label": "b",
           "command": "Deduce",
-          "spec": ["C4.2"],
+          "spec": [
+            "C4.2"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -459,15 +807,32 @@
             "style": "calc",
             "rule": "2 marks (M1, A1)",
             "points": [
-              { "code": "M1", "text": "Empirical formula mass of CH₂ = 12 + (2 × 1) = <b>14</b>; multiplier = 70 ÷ 14 = <b>5</b>" },
-              { "code": "A1", "text": "Molecular formula = 5 × CH₂ = <b>C₅H₁₀</b>" }
-            ]
+              {
+                "code": "M1",
+                "text": "Empirical formula mass of CH₂ = 12 + (2 × 1) = <b>14</b>; multiplier = 70 ÷ 14 = <b>5</b>"
+              },
+              {
+                "code": "A1",
+                "text": "Molecular formula = 5 × CH₂ = <b>C₅H₁₀</b>"
+              }
+            ],
+            "accept": [
+              "70 ÷ 14 = 5 → C₅H₁₀"
+            ],
+            "reject": [
+              "5CH₂ (must write C₅H₁₀)",
+              "dividing 70 by 12"
+            ],
+            "ecf": "Allow full ECF using empirical formula deduced in part (a)"
           }
         },
         {
           "label": "c",
           "command": "Write",
-          "spec": ["C4.3", "C4.5"],
+          "spec": [
+            "C4.3",
+            "C4.5"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -478,8 +843,21 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Both unbranched isomers: <b>CH₂=CHCH₂CH₂CH₃</b> (pent-1-ene) AND <b>CH₃CH=CHCH₂CH₃</b> (pent-2-ene)" },
-              { "code": "MP2", "text": "They share the <b>same molecular formula (C₅H₁₀)</b> but have <b>different structural formulae</b> (different position of the C=C double bond)" }
+              {
+                "code": "MP1",
+                "text": "Both unbranched isomers: <b>CH₂=CHCH₂CH₂CH₃</b> (pent-1-ene) AND <b>CH₃CH=CHCH₂CH₃</b> (pent-2-ene)"
+              },
+              {
+                "code": "MP2",
+                "text": "They share the <b>same molecular formula (C₅H₁₀)</b> but have <b>different structural formulae</b> (different position of the C=C double bond)"
+              }
+            ],
+            "accept": [
+              "accurately drawn displayed formulae for pent-1-ene and pent-2-ene"
+            ],
+            "reject": [
+              "branched methylbutene (question specifies unbranched)",
+              "drawing pent-3-ene (identical to pent-2-ene)"
             ]
           }
         }
@@ -488,6 +866,195 @@
       "da": true,
       "course": "DA",
       "marks": 7
+    },
+    {
+      "id": "C4a-08",
+      "title": "Distinguishing hydrocarbons from other organic compounds and applying general formulae",
+      "spec": [
+        "C4.1",
+        "C4.2"
+      ],
+      "level": "core",
+      "stimulus": "A chemistry student examines four organic molecules: <b>A = C₃H₈</b>, <b>B = CH₃OH</b>, <b>C = C₄H₈</b> and <b>D = C₂H₅Cl</b>.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Identify",
+          "spec": [
+            "C4.1"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Identify which of the molecules <b>A, B, C and D</b> are <b>hydrocarbons</b>, and explain why the other two are <b>not</b> hydrocarbons.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>A (C₃H₈) and C (C₄H₈)</b> are hydrocarbons"
+              },
+              {
+                "code": "MP2",
+                "text": "A hydrocarbon is a compound containing <b>hydrogen and carbon ONLY</b>; B also contains <b>oxygen</b> and D also contains <b>chlorine</b>"
+              }
+            ],
+            "accept": [
+              "made of carbon and hydrogen atoms only"
+            ],
+            "reject": [
+              "contains hydrogen and carbon (missing the word ONLY / exclusively)",
+              "saying A and C are mixtures of hydrogen and carbon"
+            ],
+            "ignore": [
+              "naming A as propane or C as butene"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "State",
+          "spec": [
+            "C4.2"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 3,
+          "text": "For molecule <b>A (C₃H₈)</b> and molecule <b>C (C₄H₈)</b>:<br>(i) State the <b>general formula</b> followed by A and the <b>general formula</b> followed by C [2]<br>(ii) Write a <b>structural formula</b> for molecule A [1].",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "General formula for A (C₃H₈): <b>CₙH₂ₙ₊₂</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "General formula for C (C₄H₈): <b>CₙH₂ₙ</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "Structural formula for A: <b>CH₃CH₂CH₃</b>"
+              }
+            ],
+            "accept": [
+              "CH₃–CH₂–CH₃ for structural formula of A"
+            ],
+            "reject": [
+              "C₃H₈ repeated as the structural formula",
+              "CH₂ as general formula (must include n)"
+            ],
+            "ignore": [
+              "naming the homologous series unless contradicting formula"
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 5
+    },
+    {
+      "id": "C4a-09",
+      "title": "Comparing molecular, structural and displayed formulae of organic molecules",
+      "spec": [
+        "C4.1",
+        "C4.2"
+      ],
+      "level": "higher",
+      "stimulus": "Propene is an unsaturated hydrocarbon with condensed structural formula <b>CH₂=CHCH₃</b>. Ethane is a saturated hydrocarbon with molecular formula <b>C₂H₆</b>.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Write",
+          "spec": [
+            "C4.2"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Give the <b>molecular formula</b> of propene and the <b>structural formula</b> of ethane.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Molecular formula of propene: <b>C₃H₆</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Structural formula of ethane: <b>CH₃CH₃</b>"
+              }
+            ],
+            "accept": [
+              "CH₃–CH₃ for ethane structural formula"
+            ],
+            "reject": [
+              "C₃H₈ for propene",
+              "C₂H₆ repeated as the structural formula of ethane"
+            ],
+            "ignore": [
+              "displayed diagram drawn alongside correct formula"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": [
+            "C4.2"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Explain the difference between what a <b>molecular formula</b> shows and what a <b>displayed formula</b> shows, and state how many <b>covalent bond lines</b> must be drawn in the displayed formula of <b>ethane (C₂H₆)</b>.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "A <b>molecular formula</b> shows the <b>actual number of atoms of each element</b> present in one molecule"
+              },
+              {
+                "code": "MP2",
+                "text": "A <b>displayed formula</b> shows every atom AND <b>every individual covalent bond</b> between atoms as a line"
+              },
+              {
+                "code": "MP3",
+                "text": "Ethane has <b>7</b> covalent bonds in total (one C–C single bond plus six C–H single bonds)"
+              }
+            ],
+            "accept": [
+              "6 C–H bonds and 1 C–C bond = 7 bonds"
+            ],
+            "reject": [
+              "6 bonds (forgetting the C–C bond)",
+              "8 bonds (giving carbon 5 bonds)",
+              "saying displayed formula shows 3D angles"
+            ],
+            "ignore": [
+              "mentions of lone pairs (none in ethane)"
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 5
     }
   ]
 }

@@ -479,6 +479,13 @@
                 "code": "MP2",
                 "text": "Cooling reduces kinetic energy so <b>intermolecular forces pull molecules together</b>"
               }
+            ],
+            "accept": [
+              "particles lose kinetic energy and come closer together"
+            ],
+            "reject": [
+              "solid or gas at −88 °C",
+              "new covalent bonds form between SiF₄ molecules"
             ]
           },
           "course": "SA+DA"

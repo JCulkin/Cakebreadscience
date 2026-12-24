@@ -736,7 +736,8 @@
             "reject": [
               "using r = 3000 km (forgetting planet radius)",
               "stating 9000 s without unrounded value"
-            ]
+            ],
+            "ecf": "Allow M2–M3 ECF for correct rearrangement using student's orbital radius r"
           },
           "course": "DA"
         },

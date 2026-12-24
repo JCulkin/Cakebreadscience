@@ -46,6 +46,13 @@
             ],
             "reject": [
               "(ii) constant speed"
+            ],
+            "accept": [
+              "(i) velocity of the cyclist",
+              "(ii) at rest / zero speed"
+            ],
+            "ignore": [
+              "vague references to \"steady\" without saying distance or speed"
             ]
           }
         },
@@ -78,7 +85,12 @@
               }
             ],
             "reject": [
-              "0.36 m/s (forgot unit conversions)"
+              "0.36 m/s (forgot unit conversions)",
+              "missing unit or giving speed in km/min"
+            ],
+            "ecf": "Allow M2–M3 ECF for one unit conversion error (e.g. d or t)",
+            "accept": [
+              "6 m/s"
             ]
           }
         }
@@ -128,6 +140,17 @@
                 "code": "MP4",
                 "text": "Two controls: release from <b>rest (no push)</b> at the <b>same start line</b>, using the <b>same car / ramp surface</b>"
               }
+            ],
+            "accept": [
+              "use a ruler or tape measure for distance",
+              "same release height / starting point"
+            ],
+            "ignore": [
+              "references to \"fair test\" without naming a specific variable"
+            ],
+            "reject": [
+              "pushing the car instead of releasing from rest",
+              "measuring time once without repeats when using a stopwatch"
             ]
           }
         },
@@ -154,6 +177,14 @@
                 "code": "MP2",
                 "text": "Fall/roll time is very short, so human reaction time (~0.2–0.3 s) would be a large percentage error"
               }
+            ],
+            "accept": [
+              "removes human reaction time",
+              "higher resolution / measures to 0.001 s"
+            ],
+            "reject": [
+              "light gates are \"more accurate\" without mentioning reaction time",
+              "human error unqualified"
             ]
           }
         }
@@ -194,6 +225,14 @@
                 "code": "MP2",
                 "text": "<b>0.80 m/s²</b>"
               }
+            ],
+            "accept": [
+              "0.8 m/s²",
+              "0.80 m s⁻²"
+            ],
+            "reject": [
+              "0.80 m/s (wrong unit for acceleration)",
+              "30 ÷ 24 = 1.25 m/s² (inverted formula)"
             ]
           }
         },
@@ -227,6 +266,11 @@
             ],
             "reject": [
               "+1.5 m/s² if asked for acceleration with sign"
+            ],
+            "ecf": "Allow M2–M3 ECF for correct division using misread u or v",
+            "accept": [
+              "−1.5 m s⁻²",
+              "deceleration of 1.5 m/s² only if sign also shown"
             ]
           }
         }
@@ -275,6 +319,14 @@
                 "code": "MP2",
                 "text": "A stationary van would lie along the horizontal axis at <b>v = 0 m/s</b>"
               }
+            ],
+            "accept": [
+              "speed stays constant above zero",
+              "stationary is a flat line on the x-axis (v = 0)"
+            ],
+            "reject": [
+              "flat line on a velocity–time graph means stationary",
+              "van is moving at constant acceleration"
             ]
           }
         },
@@ -312,7 +364,12 @@
               }
             ],
             "reject": [
-              "100 m (10 × 10 without triangle half)"
+              "100 m (10 × 10 without triangle half)",
+              "using gradient of v–t graph to calculate distance"
+            ],
+            "ecf": "Allow MP4 ECF for correct addition of two calculated areas",
+            "accept": [
+              "trapezium area method: ½(6 + 10) × 10 = 80 m"
             ]
           }
         }
@@ -358,6 +415,14 @@
                 "code": "MP3",
                 "text": "s = <b>1125 m</b>"
               }
+            ],
+            "ecf": "Allow MP2–MP3 ECF for arithmetic slip after correct substitution",
+            "accept": [
+              "rearranged form: s = (v² − u²) ÷ 2a"
+            ],
+            "reject": [
+              "forgetting to square 75 (getting 15 m)",
+              "working backwards from 1125 m without showing full substitution"
             ]
           }
         },
@@ -384,6 +449,13 @@
                 "code": "MP2",
                 "text": "<b>30 s</b>"
               }
+            ],
+            "accept": [
+              "using s = ½(u + v)t to give 30 s"
+            ],
+            "reject": [
+              "75 × 2.5 = 187.5 s (multiplying instead of dividing)",
+              "missing unit s"
             ]
           }
         }
@@ -427,6 +499,13 @@
                 "code": "MP2",
                 "text": "<b>14 m</b>"
               }
+            ],
+            "accept": [
+              "thinking distance = 14 m"
+            ],
+            "reject": [
+              "20 ÷ 0.70 = 28.6 m (dividing instead of multiplying)",
+              "missing unit m"
             ]
           }
         },
@@ -457,6 +536,14 @@
                 "code": "MP3",
                 "text": "Total stopping distance = 14 + 40 = <b>54 m</b>"
               }
+            ],
+            "ecf": "Allow MP3 ECF for adding student's thinking distance from part (a)",
+            "accept": [
+              "deceleration written as a = 5.0 m/s² with u² = 2as"
+            ],
+            "reject": [
+              "forgetting to square 20 m/s",
+              "stopping at 40 m without adding thinking distance"
             ]
           }
         }
@@ -539,6 +626,13 @@
                 "code": "A1",
                 "text": "<i>a</i> = <b>1.2 m/s²</b>"
               }
+            ],
+            "accept": [
+              "gradient of Stage 1 line = 18 ÷ 15 = 1.2 m/s²"
+            ],
+            "reject": [
+              "15 ÷ 18 (inverted gradient)",
+              "using total journey time 67 s instead of 15 s"
             ]
           }
         },
@@ -574,6 +668,11 @@
             ],
             "accept": [
               "trapezium area method: ½ × (a + b) × h = ½ × (40 + 67) × 18 = 963 m"
+            ],
+            "ecf": "Allow A1 ECF for summing three correctly attempted stage areas",
+            "reject": [
+              "using 55 s instead of 40 s for Stage 2 width",
+              "forgetting the ½ factor on triangular sections"
             ]
           }
         },
@@ -601,6 +700,14 @@
                 "code": "A1",
                 "text": "<i>a</i> = <b>1.0 m/s²</b>"
               }
+            ],
+            "accept": [
+              "1 m/s²",
+              "1.0 m s⁻²"
+            ],
+            "reject": [
+              "(26 − 10)² instead of 26² − 10²",
+              "forgetting the factor of 2 in 2as (getting 2.0 m/s²)"
             ]
           }
         }

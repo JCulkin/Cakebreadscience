@@ -297,7 +297,8 @@
             "reject": [
               "0.4 without converting dm³ to cm³ (max 1 mark)",
               "1680 cm³ (21% of 8000 cm³)"
-            ]
+            ],
+            "ecf": "Allow ECF for cm³ conversion (×1000) from an incorrect dm³ volume"
           }
         },
         {
@@ -365,6 +366,17 @@
                 "code": "MP2",
                 "text": "Less oxygen reaches blood / muscles for <b>aerobic respiration</b>, releasing less ATP / energy"
               }
+            ],
+            "accept": [
+              "fluid lengthens diffusion path for O2",
+              "less aerobic respiration → less ATP released"
+            ],
+            "ignore": [
+              "harder to breathe without mentioning diffusion"
+            ],
+            "reject": [
+              "respiration means breathing",
+              "less energy is produced / created by cells"
             ]
           }
         }
@@ -556,6 +568,17 @@
                 "code": "MP2",
                 "text": "<b>Safety:</b> sterilise / disinfect the mouthpiece between users OR breathe gently so indicator is not sucked into the mouth"
               }
+            ],
+            "accept": [
+              "compares inhaled vs exhaled CO2",
+              "sterilise mouthpiece / do not suck in indicator"
+            ],
+            "ignore": [
+              "wear goggles alone without breathing-apparatus precaution"
+            ],
+            "reject": [
+              "inhaled air contains zero carbon dioxide",
+              "Tube J removes all CO2 from the air"
             ]
           }
         },
@@ -582,7 +605,19 @@
                 "code": "MP2",
                 "text": "Higher rate of <b>aerobic respiration</b> in muscle cells produces <b>more CO₂</b> per minute in exhaled air"
               }
-            ]
+            ],
+            "accept": [
+              "changes colour faster / in fewer seconds",
+              "muscles respire faster releasing more CO2"
+            ],
+            "ignore": [
+              "breathing faster alone without linking to respiration/CO2"
+            ],
+            "reject": [
+              "exhaled air becomes 100% carbon dioxide",
+              "heart pumps CO2 straight from lungs to tube"
+            ],
+            "ora": true
           }
         }
       ],
@@ -626,7 +661,8 @@
             ],
             "reject": [
               "(21 ÷ 35) × 100 = 60% (divided by post-exercise rate)"
-            ]
+            ],
+            "ecf": "Allow 1 mark for (21 ÷ 14) × 100 shown clearly"
           }
         },
         {
@@ -787,7 +823,19 @@
                 "code": "MP2",
                 "text": "A <b>rich network of capillaries</b> continually carries oxygenated blood away and brings deoxygenated blood (OR continuous <b>ventilation</b> refreshes oxygen-rich air in alveoli)"
               }
-            ]
+            ],
+            "accept": [
+              "550 cm³ (if unit stated)",
+              "continuous ventilation / blood flow keeps O2 gradient steep"
+            ],
+            "ignore": [
+              "alveoli have a large surface area (does not explain gradient)"
+            ],
+            "reject": [
+              "air rushes in first and forces ribs up",
+              "blood stays still inside alveolar capillaries"
+            ],
+            "ecf": "Allow 1 mark for correct subtraction of two valid readings from graph"
           }
         },
         {
@@ -820,6 +868,17 @@
                 "code": "MP3",
                 "text": "Less <b>oxygen diffuses into the blood</b>, limiting <b>aerobic respiration</b> (and ATP release) in working muscles"
               }
+            ],
+            "accept": [
+              "mucus builds up blocking airways (bronchitis)",
+              "smaller alveolar surface area → less O2 diffused"
+            ],
+            "ignore": [
+              "smoking causes lung cancer (not asked here)"
+            ],
+            "reject": [
+              "tar causes emphysema directly",
+              "cilia absorb oxygen from the alveoli"
             ]
           }
         }

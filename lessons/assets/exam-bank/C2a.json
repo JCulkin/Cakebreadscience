@@ -7,15 +7,24 @@
     {
       "id": "C2a-01",
       "title": "Family similarities when Group 1 metals react with water",
-      "spec": ["C2.1"],
+      "spec": [
+        "C2.1"
+      ],
       "level": "foundation",
       "stimulus": "A teacher drops small, freshly cut pieces of lithium, sodium and potassium separately into troughs of cold water containing universal indicator.",
-      "diagram": { "source": "dg", "maker": "alkali", "hard": false, "seed": 1 },
+      "diagram": {
+        "source": "dg",
+        "maker": "alkali",
+        "hard": false,
+        "seed": 1
+      },
       "parts": [
         {
           "label": "a",
           "command": "State",
-          "spec": ["C2.1"],
+          "spec": [
+            "C2.1"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -26,16 +35,37 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "All three <b>float</b> and move on the water surface (densities lower than water)" },
-              { "code": "MP2", "text": "All three <b>fizz / effervesce</b>, releasing colourless bubbles of hydrogen gas (as the metal disappears)" },
-              { "code": "MP3", "text": "Universal indicator turns from green to <b>purple / violet</b> (forming an alkaline metal hydroxide solution)" }
+              {
+                "code": "MP1",
+                "text": "All three <b>float</b> and move on the water surface (densities lower than water)"
+              },
+              {
+                "code": "MP2",
+                "text": "All three <b>fizz / effervesce</b>, releasing colourless bubbles of hydrogen gas (as the metal disappears)"
+              },
+              {
+                "code": "MP3",
+                "text": "Universal indicator turns from green to <b>purple / violet</b> (forming an alkaline metal hydroxide solution)"
+              }
+            ],
+            "accept": [
+              "metal gets smaller / disappears; moves rapidly across surface"
+            ],
+            "ignore": [
+              "universal indicator turns blue without purple/violet unless clearly alkaline"
+            ],
+            "reject": [
+              "all three burn with a lilac flame",
+              "oxygen gas bubbles are produced"
             ]
           }
         },
         {
           "label": "b",
           "command": "Write",
-          "spec": ["C2.1"],
+          "spec": [
+            "C2.1"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -46,10 +76,18 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Correct formulae and balancing: <b>2Na + 2H₂O → 2NaOH + H₂</b>" },
-              { "code": "MP2", "text": "Correct state symbols: <b>2Na(s) + 2H₂O(l) → 2NaOH(aq) + H₂(g)</b>" }
+              {
+                "code": "MP1",
+                "text": "Correct formulae and balancing: <b>2Na + 2H₂O → 2NaOH + H₂</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Correct state symbols: <b>2Na(s) + 2H₂O(l) → 2NaOH(aq) + H₂(g)</b>"
+              }
             ],
-            "reject": ["Na₂O or O₂ as products"]
+            "reject": [
+              "Na₂O or O₂ as products"
+            ]
           }
         }
       ],
@@ -61,14 +99,18 @@
     {
       "id": "C2a-02",
       "title": "Differences in reactions with air and water: Group 1 reactivity trend",
-      "spec": ["C2.2"],
+      "spec": [
+        "C2.2"
+      ],
       "level": "foundation",
       "stimulus": "Lithium, sodium and potassium are stored under oil in sealed bottles. When cut with a scalpel on a tile, each exposes a shiny silver surface that tarnishes in air at a different rate.",
       "parts": [
         {
           "label": "a",
           "command": "Explain",
-          "spec": ["C2.2"],
+          "spec": [
+            "C2.2"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -79,15 +121,31 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Oil prevents the metals reacting with <b>oxygen and water vapour</b> in the air" },
-              { "code": "MP2", "text": "<b>Potassium tarnishes much faster</b> (almost immediately) than lithium, showing reactivity increases down Group 1" }
-            ]
+              {
+                "code": "MP1",
+                "text": "Oil prevents the metals reacting with <b>oxygen and water vapour</b> in the air"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Potassium tarnishes much faster</b> (almost immediately) than lithium, showing reactivity increases down Group 1"
+              }
+            ],
+            "accept": [
+              "oil keeps out air/oxygen and moisture"
+            ],
+            "reject": [
+              "lithium tarnishes faster than potassium",
+              "oil stops the metals melting"
+            ],
+            "ora": true
           }
         },
         {
           "label": "b",
           "command": "Compare",
-          "spec": ["C2.2"],
+          "spec": [
+            "C2.2"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -98,9 +156,25 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "<b>Lithium</b> fizzes steadily and stays solid (does not melt)" },
-              { "code": "MP2", "text": "<b>Sodium</b> fizzes more rapidly and <b>melts into a silvery ball</b>" },
-              { "code": "MP3", "text": "<b>Potassium</b> reacts most violently, melts immediately and ignites with a <b>lilac flame</b>" }
+              {
+                "code": "MP1",
+                "text": "<b>Lithium</b> fizzes steadily and stays solid (does not melt)"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Sodium</b> fizzes more rapidly and <b>melts into a silvery ball</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Potassium</b> reacts most violently, melts immediately and ignites with a <b>lilac flame</b>"
+              }
+            ],
+            "accept": [
+              "sodium moves faster than lithium; potassium reacts most vigorously"
+            ],
+            "reject": [
+              "lithium melts into a ball",
+              "sodium burns with a lilac flame (that is potassium)"
             ]
           }
         }
@@ -113,23 +187,53 @@
     {
       "id": "C2a-03",
       "title": "Predicting physical and chemical properties of rubidium (Rb)",
-      "spec": ["C2.2", "C2.3"],
+      "spec": [
+        "C2.2",
+        "C2.3"
+      ],
       "level": "core",
       "stimulus": "Rubidium (Rb) sits directly below potassium in Group 1 of the Periodic Table. The table gives physical data for the first four Group 1 elements.",
       "table": {
-        "headers": ["Element", "Melting point (°C)", "Boiling point (°C)", "Density (g/cm³)"],
+        "headers": [
+          "Element",
+          "Melting point (°C)",
+          "Boiling point (°C)",
+          "Density (g/cm³)"
+        ],
         "rows": [
-          ["Lithium (Li)", "181", "1342", "0.53"],
-          ["Sodium (Na)", "98", "883", "0.97"],
-          ["Potassium (K)", "63", "759", "0.86"],
-          ["Rubidium (Rb)", "?", "688", "1.53"]
+          [
+            "Lithium (Li)",
+            "181",
+            "1342",
+            "0.53"
+          ],
+          [
+            "Sodium (Na)",
+            "98",
+            "883",
+            "0.97"
+          ],
+          [
+            "Potassium (K)",
+            "63",
+            "759",
+            "0.86"
+          ],
+          [
+            "Rubidium (Rb)",
+            "?",
+            "688",
+            "1.53"
+          ]
         ]
       },
       "parts": [
         {
           "label": "a",
           "command": "Predict",
-          "spec": ["C2.3"],
+          "spec": [
+            "C2.3"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -140,15 +244,30 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Any value between <b>30 °C and 55 °C</b> (actual value: 39 °C, continuing the downward trend)" },
-              { "code": "MP2", "text": "Rubidium <b>sinks</b> because its density (1.53 g/cm³) is <b>greater than water (1.00 g/cm³)</b>" }
+              {
+                "code": "MP1",
+                "text": "Any value between <b>30 °C and 55 °C</b> (actual value: 39 °C, continuing the downward trend)"
+              },
+              {
+                "code": "MP2",
+                "text": "Rubidium <b>sinks</b> because its density (1.53 g/cm³) is <b>greater than water (1.00 g/cm³)</b>"
+              }
+            ],
+            "accept": [
+              "melting point 30–55 °C; sinks as 1.53 > 1.00 g/cm³"
+            ],
+            "reject": [
+              "melting point above 64 °C",
+              "rubidium floats like sodium and potassium"
             ]
           }
         },
         {
           "label": "b",
           "command": "Predict",
-          "spec": ["C2.3"],
+          "spec": [
+            "C2.3"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -159,9 +278,27 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "Reacts <b>violently / explosively</b> (much faster than potassium), spitting sparks/flames immediately" },
-              { "code": "MP2", "text": "Products: <b>rubidium hydroxide</b> (RbOH)" },
-              { "code": "MP3", "text": "AND <b>hydrogen</b> gas (H₂)" }
+              {
+                "code": "MP1",
+                "text": "Reacts <b>violently / explosively</b> (much faster than potassium), spitting sparks/flames immediately"
+              },
+              {
+                "code": "MP2",
+                "text": "Products: <b>rubidium hydroxide</b> (RbOH)"
+              },
+              {
+                "code": "MP3",
+                "text": "AND <b>hydrogen</b> gas (H₂)"
+              }
+            ],
+            "accept": [
+              "fizzes violently, ignites/sparks, melts immediately"
+            ],
+            "ignore": [
+              "formulae RbOH and H₂ given alongside correct names"
+            ],
+            "reject": [
+              "products: rubidium oxide or oxygen gas"
             ]
           }
         }
@@ -174,15 +311,26 @@
     {
       "id": "C2a-04",
       "title": "Identifying unknown Group 1 metals from experimental observations",
-      "spec": ["C2.1", "C2.2"],
+      "spec": [
+        "C2.1",
+        "C2.2"
+      ],
       "level": "core",
       "stimulus": "A technician tests three unlabelled Group 1 samples (X, Y and Z) with cold water.",
-      "diagram": { "source": "dg", "maker": "alkali", "hard": true, "seed": 2 },
+      "diagram": {
+        "source": "dg",
+        "maker": "alkali",
+        "hard": true,
+        "seed": 2
+      },
       "parts": [
         {
           "label": "a",
           "command": "Explain",
-          "spec": ["C2.1", "C2.2"],
+          "spec": [
+            "C2.1",
+            "C2.2"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -193,15 +341,33 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "The reaction with water is <b>exothermic</b> (releases heat energy)" },
-              { "code": "MP2", "text": "Sodium has a <b>lower melting point</b> (98 °C vs 181 °C for lithium) and reacts faster, so enough heat is released to melt it" }
-            ]
+              {
+                "code": "MP1",
+                "text": "The reaction with water is <b>exothermic</b> (releases heat energy)"
+              },
+              {
+                "code": "MP2",
+                "text": "Sodium has a <b>lower melting point</b> (98 °C vs 181 °C for lithium) and reacts faster, so enough heat is released to melt it"
+              }
+            ],
+            "accept": [
+              "sodium's lower melting point is exceeded by heat released"
+            ],
+            "reject": [
+              "the reaction absorbs heat (endothermic)",
+              "lithium has a lower melting point than sodium"
+            ],
+            "ora": true
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["C1.19", "C1.23", "C2.2"],
+          "spec": [
+            "C1.19",
+            "C1.23",
+            "C2.2"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -213,10 +379,28 @@
             "style": "chain",
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "Lithium = <b>2.1</b> and potassium = <b>2.8.8.1</b> (both lose 1 outer electron to react)" },
-              { "code": "MP2", "text": "Potassium's outer electron is <b>further from the positive nucleus</b> with more inner electron shells shielding it", "link": "so" },
-              { "code": "MP3", "text": "Electrostatic attraction to the nucleus is <b>weaker</b>, meaning the outer electron is <b>lost more easily</b>" }
-            ]
+              {
+                "code": "MP1",
+                "text": "Lithium = <b>2.1</b> and potassium = <b>2.8.8.1</b> (both lose 1 outer electron to react)"
+              },
+              {
+                "code": "MP2",
+                "text": "Potassium's outer electron is <b>further from the positive nucleus</b> with more inner electron shells shielding it",
+                "link": "so"
+              },
+              {
+                "code": "MP3",
+                "text": "Electrostatic attraction to the nucleus is <b>weaker</b>, meaning the outer electron is <b>lost more easily</b>"
+              }
+            ],
+            "accept": [
+              "weaker nuclear attraction to outer electron down Group 1"
+            ],
+            "reject": [
+              "potassium gains electrons more easily",
+              "potassium has more outer-shell electrons"
+            ],
+            "ora": true
           }
         }
       ],
@@ -228,14 +412,19 @@
     {
       "id": "C2a-05",
       "title": "Reactions of Group 1 metals when heated in oxygen",
-      "spec": ["C2.2", "C2.3"],
+      "spec": [
+        "C2.2",
+        "C2.3"
+      ],
       "level": "core",
       "stimulus": "Small samples of lithium, sodium and caesium are heated on combustion spoons and lowered into gas jars of pure oxygen.",
       "parts": [
         {
           "label": "a",
           "command": "Describe",
-          "spec": ["C2.2"],
+          "spec": [
+            "C2.2"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -246,15 +435,30 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "A <b>white solid</b> (powder / smoke)" },
-              { "code": "MP2", "text": "<b>lithium + oxygen → lithium oxide</b>" }
+              {
+                "code": "MP1",
+                "text": "A <b>white solid</b> (powder / smoke)"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>lithium + oxygen → lithium oxide</b>"
+              }
+            ],
+            "accept": [
+              "white ash / white smoke; lithium + oxygen → lithium oxide"
+            ],
+            "reject": [
+              "lithium hydroxide as the product",
+              "symbol equation when word equation is asked"
             ]
           }
         },
         {
           "label": "b",
           "command": "Predict",
-          "spec": ["C2.3"],
+          "spec": [
+            "C2.3"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -265,8 +469,21 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "<b>Cs₂O</b> (since Cs⁺ and O²⁻)" },
-              { "code": "MP2", "text": "<b>pH 12–14</b> (strongly alkaline, forming CsOH)" }
+              {
+                "code": "MP1",
+                "text": "<b>Cs₂O</b> (since Cs⁺ and O²⁻)"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>pH 12–14</b> (strongly alkaline, forming CsOH)"
+              }
+            ],
+            "accept": [
+              "pH 11–14 (strongly alkaline)"
+            ],
+            "reject": [
+              "CsO or CsO₂",
+              "acidic pH (< 7)"
             ]
           }
         }
@@ -279,14 +496,21 @@
     {
       "id": "C2a-06",
       "title": "Safety precautions and gas collection with alkali metals",
-      "spec": ["C2.1", "C2.2", "C2.3"],
+      "spec": [
+        "C2.1",
+        "C2.2",
+        "C2.3"
+      ],
       "level": "higher",
       "stimulus": "A teacher demonstrates the reaction of potassium with water to a class, collecting a tube of the gas evolved to test it.",
       "parts": [
         {
           "label": "a",
           "command": "Explain",
-          "spec": ["C2.1", "C2.2"],
+          "spec": [
+            "C2.1",
+            "C2.2"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -297,16 +521,37 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "Use a <b>very small (pea-sized) piece</b> of potassium and place a <b>safety screen</b> between trough and students" },
-              { "code": "MP2", "text": "Handle the metal with <b>tweezers / forceps</b> (never bare fingers) and wear eye protection" },
-              { "code": "MP3", "text": "Reason: moisture on skin reacts to form <b>corrosive potassium hydroxide</b> (or violent reaction spits molten metal/alkali)" }
+              {
+                "code": "MP1",
+                "text": "Use a <b>very small (pea-sized) piece</b> of potassium and place a <b>safety screen</b> between trough and students"
+              },
+              {
+                "code": "MP2",
+                "text": "Handle the metal with <b>tweezers / forceps</b> (never bare fingers) and wear eye protection"
+              },
+              {
+                "code": "MP3",
+                "text": "Reason: moisture on skin reacts to form <b>corrosive potassium hydroxide</b> (or violent reaction spits molten metal/alkali)"
+              }
+            ],
+            "accept": [
+              "wear safety goggles; remove oil with filter paper; keep students back"
+            ],
+            "ignore": [
+              "general lab rules like 'tie hair back' unless linked to alkali-metal hazard"
+            ],
+            "reject": [
+              "use a large chunk of potassium",
+              "handle with bare dry fingers"
             ]
           }
         },
         {
           "label": "b",
           "command": "Predict",
-          "spec": ["C2.3"],
+          "spec": [
+            "C2.3"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -317,9 +562,22 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Francium is <b>much softer</b> (and has a lower melting point — nearly liquid at room temperature)" },
-              { "code": "MP2", "text": "Francium is <b>far more reactive</b> than sodium" }
-            ]
+              {
+                "code": "MP1",
+                "text": "Francium is <b>much softer</b> (and has a lower melting point — nearly liquid at room temperature)"
+              },
+              {
+                "code": "MP2",
+                "text": "Francium is <b>far more reactive</b> than sodium"
+              }
+            ],
+            "accept": [
+              "easier to cut with a knife; reacts explosively with water"
+            ],
+            "reject": [
+              "francium is harder or less reactive than sodium"
+            ],
+            "ora": true
           }
         }
       ],
@@ -331,24 +589,54 @@
     {
       "id": "C2a-07",
       "title": "Predicting caesium properties and evaluating an alkali-metal fair test",
-      "spec": ["C2.1", "C2.2", "C2.3"],
+      "spec": [
+        "C2.1",
+        "C2.2",
+        "C2.3"
+      ],
       "level": "stretch",
       "stimulus": "The table shows the melting points and reactions with cold water for four Group 1 alkali metals.",
       "table": {
-        "headers": ["Alkali metal", "Melting point (°C)", "Observation with cold water"],
+        "headers": [
+          "Alkali metal",
+          "Melting point (°C)",
+          "Observation with cold water"
+        ],
         "rows": [
-          ["Lithium, Li", "181", "Floats, fizzes steadily, moves slowly"],
-          ["Sodium, Na", "98", "Melts into a ball, fizzes rapidly, darts across surface"],
-          ["Potassium, K", "63", "Melts, fizzes violently, burns with a lilac flame"],
-          ["Rubidium, Rb", "39", "Instant violent fizzing and sparks"],
-          ["Caesium, Cs", "?", "?"]
+          [
+            "Lithium, Li",
+            "181",
+            "Floats, fizzes steadily, moves slowly"
+          ],
+          [
+            "Sodium, Na",
+            "98",
+            "Melts into a ball, fizzes rapidly, darts across surface"
+          ],
+          [
+            "Potassium, K",
+            "63",
+            "Melts, fizzes violently, burns with a lilac flame"
+          ],
+          [
+            "Rubidium, Rb",
+            "39",
+            "Instant violent fizzing and sparks"
+          ],
+          [
+            "Caesium, Cs",
+            "?",
+            "?"
+          ]
         ]
       },
       "parts": [
         {
           "label": "a",
           "command": "Predict",
-          "spec": ["C2.3"],
+          "spec": [
+            "C2.3"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -359,15 +647,31 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Melting point <b>below 39 °C</b> (accept <b>20 °C – 35 °C</b>; actual 29 °C) AND <b>explosive / extremely violent immediate reaction</b> with water (more vigorous than rubidium)" },
-              { "code": "MP2", "text": "<b>Caesium hydroxide</b> solution (CsOH)" }
+              {
+                "code": "MP1",
+                "text": "Melting point <b>below 39 °C</b> (accept <b>20 °C – 35 °C</b>; actual 29 °C) AND <b>explosive / extremely violent immediate reaction</b> with water (more vigorous than rubidium)"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Caesium hydroxide</b> solution (CsOH)"
+              }
+            ],
+            "accept": [
+              "melting point 20–35 °C; explodes/shatters trough on contact"
+            ],
+            "reject": [
+              "melting point above 39 °C",
+              "caesium oxide solution"
             ]
           }
         },
         {
           "label": "b",
           "command": "Write",
-          "spec": ["C2.1", "C2.2"],
+          "spec": [
+            "C2.1",
+            "C2.2"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -378,16 +682,38 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "<b>2K(s) + 2H₂O(l) → 2KOH(aq) + H₂(g)</b> (correct formulae, balancing and state symbols)" },
-              { "code": "MP2", "text": "Test gas with a <b>lit splint</b> → burns with a <b>squeaky pop</b> (confirming hydrogen)" },
-              { "code": "MP3", "text": "Add <b>universal indicator or red litmus</b> to the trough water → turns <b>purple / blue</b> (confirming alkaline potassium hydroxide solution)" }
+              {
+                "code": "MP1",
+                "text": "<b>2K(s) + 2H₂O(l) → 2KOH(aq) + H₂(g)</b> (correct formulae, balancing and state symbols)"
+              },
+              {
+                "code": "MP2",
+                "text": "Test gas with a <b>lit splint</b> → burns with a <b>squeaky pop</b> (confirming hydrogen)"
+              },
+              {
+                "code": "MP3",
+                "text": "Add <b>universal indicator or red litmus</b> to the trough water → turns <b>purple / blue</b> (confirming alkaline potassium hydroxide solution)"
+              }
+            ],
+            "accept": [
+              "red litmus turns blue; universal indicator turns purple"
+            ],
+            "ignore": [
+              "correct multiples of the balanced equation"
+            ],
+            "reject": [
+              "glowing splint relights (that tests oxygen)",
+              "H₂O(aq) state symbol"
             ]
           }
         },
         {
           "label": "c",
           "command": "Evaluate",
-          "spec": ["C2.1", "C2.2"],
+          "spec": [
+            "C2.1",
+            "C2.2"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -398,8 +724,21 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "<b>Unequal metal size / surface area:</b> use the <b>same small mass and identical piece size</b> (e.g. rice-grain size, oil blotted off) for every metal" },
-              { "code": "MP2", "text": "<b>Different water temperatures:</b> use the <b>same starting temperature and volume of water</b> in each trough (behind a safety screen)" }
+              {
+                "code": "MP1",
+                "text": "<b>Unequal metal size / surface area:</b> use the <b>same small mass and identical piece size</b> (e.g. rice-grain size, oil blotted off) for every metal"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Different water temperatures:</b> use the <b>same starting temperature and volume of water</b> in each trough (behind a safety screen)"
+              }
+            ],
+            "accept": [
+              "keep water volume and starting temperature identical for all metals"
+            ],
+            "reject": [
+              "use larger pieces of potassium to match lithium",
+              "ignoring surface area differences"
             ]
           }
         }

@@ -77,6 +77,17 @@
                 "code": "MP4",
                 "text": "(iv) <b>Puffin</b> OR <b>cod</b>"
               }
+            ],
+            "accept": [
+              "(i) phytoplankton / seaweed; (ii) krill / urchin / limpet",
+              "(iii) herring / crab; (iv) puffin / cod"
+            ],
+            "ignore": [
+              "capitalisation differences"
+            ],
+            "reject": [
+              "listing Sun as a producer",
+              "placing an organism at the wrong trophic level"
             ]
           }
         },
@@ -157,6 +168,17 @@
                 "code": "MP3",
                 "text": "<b>Giant kelp population decreases</b>"
               }
+            ],
+            "accept": [
+              "sea urchins increase (less predation by otters)",
+              "more grazing → giant kelp decreases"
+            ],
+            "ignore": [
+              "ecosystem becomes unbalanced"
+            ],
+            "reject": [
+              "kelp increases when sea urchins increase",
+              "arrows show who eats whom (they show energy flow)"
             ]
           }
         },
@@ -184,6 +206,17 @@
                 "code": "MP2",
                 "text": "Release / recycle <b>mineral ions</b> (and CO₂ via respiration) back into the environment for producers (kelp) to reuse"
               }
+            ],
+            "accept": [
+              "digest dead matter / faeces using enzymes",
+              "recycle mineral ions and CO2 for producers"
+            ],
+            "ignore": [
+              "clean up the seabed without naming recycling"
+            ],
+            "reject": [
+              "decomposers recycle energy back to kelp",
+              "decomposers turn dead matter straight into fossil fuels"
             ]
           }
         },
@@ -207,6 +240,17 @@
                 "code": "MP1",
                 "text": "Most organisms eat <b>more than one type of food</b> / are eaten by more than one predator, showing interdependence across linked chains"
               }
+            ],
+            "accept": [
+              "organisms eat multiple prey / have multiple predators",
+              "shows interconnected feeding links"
+            ],
+            "ignore": [
+              "food webs are bigger without explaining interdependence"
+            ],
+            "reject": [
+              "food webs show energy being recycled",
+              "food chains have no producers"
             ]
           }
         }
@@ -283,6 +327,17 @@
                 "code": "MP2",
                 "text": "Pyramids of numbers ignore the <b>size / mass of individual organisms</b> — one huge oak tree can support thousands of tiny caterpillars"
               }
+            ],
+            "accept": [
+              "narrow base (1 oak) with wide second bar (12 000)",
+              "numbers ignore organism size / mass"
+            ],
+            "ignore": [
+              "inverted pyramid alone without describing bars"
+            ],
+            "reject": [
+              "pyramids of numbers are always regular pyramids",
+              "caterpillars have more biomass than the oak tree"
             ]
           }
         },
@@ -314,6 +369,17 @@
                 "code": "MP3",
                 "text": "Dry mass measures only <b>organic tissue / chemical energy store</b> so comparisons are accurate and valid"
               }
+            ],
+            "accept": [
+              "organic biomass decreases at every level",
+              "water content fluctuates; dry mass gives valid comparison"
+            ],
+            "ignore": [
+              "wet mass is heavier without stating water varies"
+            ],
+            "reject": [
+              "dry mass includes water stored in cells",
+              "energy is recycled between trophic levels"
             ]
           }
         },
@@ -337,6 +403,15 @@
                 "code": "MP1",
                 "text": "Organisms must be <b>killed and dried in an oven</b> (destructive / unethical for wild animals like blue tits and sparrowhawks)"
               }
+            ],
+            "accept": [
+              "destructive / requires killing organisms to oven-dry"
+            ],
+            "ignore": [
+              "takes a long time alone without ethical/killing point"
+            ],
+            "reject": [
+              "dry mass is less accurate than wet mass"
             ]
           }
         }
@@ -396,7 +471,8 @@
             ],
             "reject": [
               "dividing lower by higher (e.g. 500%)"
-            ]
+            ],
+            "ecf": "Allow 1 mark for correct formula (higher ÷ lower × 100) if one calculation slips"
           }
         },
         {
@@ -502,7 +578,18 @@
                 "code": "A1",
                 "text": "= 0.08 × 100 = <b>8.0%</b>"
               }
-            ]
+            ],
+            "accept": [
+              "6400 ÷ 80 000 × 100 = 8.0%"
+            ],
+            "ignore": [
+              "8% without trailing zero"
+            ],
+            "reject": [
+              "dividing 80 000 by 6400",
+              "omitting × 100"
+            ],
+            "ecf": "Allow 1 mark for correct fraction 6400 / 80 000 shown"
           }
         },
         {
@@ -531,6 +618,17 @@
                 "code": "MP2",
                 "text": "After 4–5 levels there is <b>too little energy remaining</b> to support a viable population of another predator level"
               }
+            ],
+            "accept": [
+              "~90% energy lost at each trophic level",
+              "insufficient energy left to sustain another predator level"
+            ],
+            "ignore": [
+              "predators get too big"
+            ],
+            "reject": [
+              "energy is recycled back to producers",
+              "energy is destroyed at each level"
             ]
           }
         },
@@ -566,7 +664,19 @@
                 "code": "MP3",
                 "text": "Far more chemical energy from the original plant biomass is available to feed humans (over 10× more than the 512 kJ/m²/year from beef)"
               }
-            ]
+            ],
+            "accept": [
+              "shorter food chain (humans as primary consumers)",
+              "avoids ~92% energy loss via cattle respiration/heat/faeces"
+            ],
+            "ignore": [
+              "plants are cheaper to farm without energy argument"
+            ],
+            "reject": [
+              "cattle create energy from grass",
+              "beef gives more energy per m² than crops"
+            ],
+            "ora": true
           }
         }
       ],
@@ -611,6 +721,17 @@
                 "code": "MP2",
                 "text": "Energy is always lost at every transfer (respiration/heat/waste), so total energy transferred to consumers must always be less than energy captured by producers"
               }
+            ],
+            "accept": [
+              "measures total energy flow over a whole year",
+              "energy is always lost as heat/waste at each transfer"
+            ],
+            "ignore": [
+              "phytoplankton reproduce quickly (already stated)"
+            ],
+            "reject": [
+              "pyramids of energy can be inverted",
+              "zooplankton capture more energy than phytoplankton"
             ]
           }
         },
@@ -642,7 +763,19 @@
                 "code": "MP3",
                 "text": "Locusts do not regulate body temperature internally, so less energy is lost as heat from respiration and more is available for growth / biomass"
               }
-            ]
+            ],
+            "accept": [
+              "cattle maintain constant warm body temperature",
+              "cattle lose more energy as heat from respiration"
+            ],
+            "ignore": [
+              "cattle are bigger than locusts alone"
+            ],
+            "reject": [
+              "locusts do not carry out respiration",
+              "cattle do not lose energy in faeces"
+            ],
+            "ora": true
           }
         },
         {
@@ -670,6 +803,17 @@
                 "code": "MP2",
                 "text": "Energy lost as <b>heat from respiration</b> dissipates into the surroundings and cannot be reused by plants for photosynthesis (continuous sunlight input is required)"
               }
+            ],
+            "accept": [
+              "decomposers return carbon/minerals to soil and air",
+              "heat lost from respiration cannot be reused by plants"
+            ],
+            "ignore": [
+              "Sun keeps shining without linking to heat loss"
+            ],
+            "reject": [
+              "energy is recycled through food chains",
+              "matter flows in one direction and disappears"
             ]
           }
         }
@@ -716,7 +860,19 @@
                 "code": "A1",
                 "text": "Energy lost via <b>respiration (heat)</b>, <b>uneaten / indigestible parts (faeces)</b>, or <b>excretion (urine)</b>"
               }
-            ]
+            ],
+            "accept": [
+              "9% or 9.0%",
+              "lost via respiration (heat), faeces, or urine"
+            ],
+            "ignore": [
+              "movement alone without linking to respiration/heat"
+            ],
+            "reject": [
+              "dividing 12 000 by 1080",
+              "energy is destroyed or recycled"
+            ],
+            "ecf": "Allow 1 mark for correct energy-loss reason even if % calculation is wrong"
           }
         },
         {

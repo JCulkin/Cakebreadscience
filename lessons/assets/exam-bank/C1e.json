@@ -7,14 +7,19 @@
     {
       "id": "C1e-01",
       "title": "Balanced equations, state symbols and relative formula mass",
-      "spec": ["C1.25", "C1.26"],
+      "spec": [
+        "C1.25",
+        "C1.26"
+      ],
       "level": "foundation",
       "stimulus": "Solid calcium carbonate reacts with dilute hydrochloric acid to form aqueous calcium chloride, liquid water and carbon dioxide gas. (Aᵣ: H = 1, C = 12, O = 16, Cl = 35.5, Ca = 40)",
       "parts": [
         {
           "label": "a",
           "command": "Write",
-          "spec": ["C1.25"],
+          "spec": [
+            "C1.25"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO2",
@@ -24,17 +29,31 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "Correct formulae: CaCO₃ + HCl → CaCl₂ + H₂O + CO₂" },
-              { "code": "MP2", "text": "Correct balancing: <b>CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂</b>" },
-              { "code": "MP3", "text": "All four state symbols correct: <b>CaCO₃(s) + 2HCl(aq) → CaCl₂(aq) + H₂O(l) + CO₂(g)</b>" }
+              {
+                "code": "MP1",
+                "text": "Correct formulae: CaCO₃ + HCl → CaCl₂ + H₂O + CO₂"
+              },
+              {
+                "code": "MP2",
+                "text": "Correct balancing: <b>CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "All four state symbols correct: <b>CaCO₃(s) + 2HCl(aq) → CaCl₂(aq) + H₂O(l) + CO₂(g)</b>"
+              }
             ],
-            "reject": ["H₂O(aq)", "changing subscripts such as H₂Cl₂"]
+            "reject": [
+              "H₂O(aq)",
+              "changing subscripts such as H₂Cl₂"
+            ]
           }
         },
         {
           "label": "b",
           "command": "Calculate",
-          "spec": ["C1.26"],
+          "spec": [
+            "C1.26"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO2",
@@ -44,10 +63,18 @@
           "markScheme": {
             "rule": "1 mark each (max 2)",
             "points": [
-              { "code": "MP1", "text": "CaCO₃: 40 + 12 + (3 × 16) = <b>100</b>" },
-              { "code": "MP2", "text": "CaCl₂: 40 + (2 × 35.5) = <b>111</b>" }
+              {
+                "code": "MP1",
+                "text": "CaCO₃: 40 + 12 + (3 × 16) = <b>100</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "CaCl₂: 40 + (2 × 35.5) = <b>111</b>"
+              }
             ],
-            "reject": ["100 g / 111 g (Mr has no units)"]
+            "reject": [
+              "100 g / 111 g (Mr has no units)"
+            ]
           }
         }
       ],
@@ -58,14 +85,20 @@
     {
       "id": "C1e-02",
       "title": "Moles and reacting mass calculations",
-      "spec": ["C1.27", "C1.28", "C1.29"],
+      "spec": [
+        "C1.27",
+        "C1.28",
+        "C1.29"
+      ],
       "level": "core",
       "stimulus": "Titanium is extracted industrially by heating titanium(IV) chloride with magnesium: TiCl₄ + 2Mg → Ti + 2MgCl₂. (Aᵣ: Mg = 24, Cl = 35.5, Ti = 48)",
       "parts": [
         {
           "label": "a",
           "command": "Calculate",
-          "spec": ["C1.28"],
+          "spec": [
+            "C1.28"
+          ],
           "sa": false,
           "course": "DA",
           "ao": "AO2",
@@ -75,15 +108,33 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "n = mass ÷ M<sub>r</sub> = 38.0 ÷ 190" },
-              { "code": "MP2", "text": "<b>0.20 mol</b>" }
+              {
+                "code": "MP1",
+                "text": "n = mass ÷ M<sub>r</sub> = 38.0 ÷ 190"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>0.20 mol</b>"
+              }
+            ],
+            "accept": [
+              "0.2 mol"
+            ],
+            "ignore": [
+              "extra trailing zeros (0.200 mol)"
+            ],
+            "reject": [
+              "190 ÷ 38.0 = 5 mol",
+              "omitting unit mol if asked in moles"
             ]
           }
         },
         {
           "label": "b",
           "command": "Calculate",
-          "spec": ["C1.29"],
+          "spec": [
+            "C1.29"
+          ],
           "sa": false,
           "course": "DA",
           "ao": "AO2",
@@ -93,10 +144,27 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "Mole ratio TiCl₄ : Mg = 1 : 2, so moles of Mg = 2 × 0.20 = <b>0.40 mol</b>" },
-              { "code": "MP2", "text": "Mass of Mg = 0.40 × 24 = <b>9.6 g</b>" },
-              { "code": "MP3", "text": "Moles of Ti = 0.20 mol → mass of Ti = 0.20 × 48 = <b>9.6 g</b>" }
-            ]
+              {
+                "code": "MP1",
+                "text": "Mole ratio TiCl₄ : Mg = 1 : 2, so moles of Mg = 2 × 0.20 = <b>0.40 mol</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Mass of Mg = 0.40 × 24 = <b>9.6 g</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "Moles of Ti = 0.20 mol → mass of Ti = 0.20 × 48 = <b>9.6 g</b>"
+              }
+            ],
+            "accept": [
+              "direct mass-ratio method (190 g TiCl₄ : 48 g Mg : 48 g Ti)"
+            ],
+            "reject": [
+              "forgetting the 1 : 2 ratio (giving 4.8 g Mg)",
+              "multiplying Ti moles by 2"
+            ],
+            "ecf": "Allow full ECF using moles of TiCl₄ calculated in part (a)"
           }
         }
       ],
@@ -107,14 +175,19 @@
     {
       "id": "C1e-03",
       "title": "Percentage yield in an industrial synthesis",
-      "spec": ["C1.29", "C1.30"],
+      "spec": [
+        "C1.29",
+        "C1.30"
+      ],
       "level": "core",
       "stimulus": "Ammonia is manufactured from nitrogen and hydrogen: N₂(g) + 3H₂(g) ⇌ 2NH₃(g). (Mᵣ: N₂ = 28, NH₃ = 17)",
       "parts": [
         {
           "label": "a",
           "command": "Calculate",
-          "spec": ["C1.29"],
+          "spec": [
+            "C1.29"
+          ],
           "sa": false,
           "course": "DA",
           "ao": "AO2",
@@ -124,16 +197,35 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "Moles (or kmol) of N₂ = 56 000 ÷ 28 = 2000 mol (2.0 kmol)" },
-              { "code": "MP2", "text": "Ratio 1 : 2 → moles of NH₃ = 2 × 2000 = 4000 mol (4.0 kmol)" },
-              { "code": "MP3", "text": "Theoretical mass = 4000 × 17 = 68 000 g = <b>68 kg</b>" }
-            ]
+              {
+                "code": "MP1",
+                "text": "Moles (or kmol) of N₂ = 56 000 ÷ 28 = 2000 mol (2.0 kmol)"
+              },
+              {
+                "code": "MP2",
+                "text": "Ratio 1 : 2 → moles of NH₃ = 2 × 2000 = 4000 mol (4.0 kmol)"
+              },
+              {
+                "code": "MP3",
+                "text": "Theoretical mass = 4000 × 17 = 68 000 g = <b>68 kg</b>"
+              }
+            ],
+            "accept": [
+              "working directly in kg / kmol (2 kmol N₂ → 4 kmol NH₃)"
+            ],
+            "reject": [
+              "forgetting the 1 : 2 ratio (giving 34 kg)",
+              "using Ar = 14 instead of Mr = 28 for N₂"
+            ],
+            "ecf": "Allow M2/M3 for valid mole ratio and mass step from an incorrect N₂ moles value"
           }
         },
         {
           "label": "b",
           "command": "Calculate",
-          "spec": ["C1.30"],
+          "spec": [
+            "C1.30"
+          ],
           "sa": false,
           "course": "DA",
           "ao": "AO2",
@@ -143,10 +235,27 @@
           "markScheme": {
             "rule": "2 marks calculation + 1 mark reason",
             "points": [
-              { "code": "MP1", "text": "Percentage yield = (17 ÷ 68) × 100" },
-              { "code": "MP2", "text": "= <b>25%</b>" },
-              { "code": "MP3", "text": "Reason: the reaction is <b>reversible / incomplete</b> (or loss during separation/transfer)" }
-            ]
+              {
+                "code": "MP1",
+                "text": "Percentage yield = (17 ÷ 68) × 100"
+              },
+              {
+                "code": "MP2",
+                "text": "= <b>25%</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "Reason: the reaction is <b>reversible / incomplete</b> (or loss during separation/transfer)"
+              }
+            ],
+            "accept": [
+              "side reactions or product lost during separation/extraction"
+            ],
+            "reject": [
+              "(68 ÷ 17) × 100 = 400%",
+              "mass is destroyed during the reaction"
+            ],
+            "ecf": "Allow ECF for percentage yield using theoretical mass calculated in (a) if different"
           }
         }
       ],
@@ -157,14 +266,19 @@
     {
       "id": "C1e-04",
       "title": "Empirical and molecular formulae of an organic hydrocarbon",
-      "spec": ["C1.32", "C1.33"],
+      "spec": [
+        "C1.32",
+        "C1.33"
+      ],
       "level": "core",
       "stimulus": "A gaseous hydrocarbon contains 85.7% carbon and 14.3% hydrogen by mass, and has a relative molecular mass (Mᵣ) of 56. (Aᵣ: H = 1, C = 12)",
       "parts": [
         {
           "label": "a",
           "command": "Define",
-          "spec": ["C1.32"],
+          "spec": [
+            "C1.32"
+          ],
           "sa": false,
           "course": "DA",
           "ao": "AO1",
@@ -174,15 +288,32 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "<b>Empirical formula:</b> simplest whole-number ratio of atoms of each element in a compound" },
-              { "code": "MP2", "text": "<b>Molecular formula:</b> actual number of atoms of each element in one molecule" }
+              {
+                "code": "MP1",
+                "text": "<b>Empirical formula:</b> simplest whole-number ratio of atoms of each element in a compound"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Molecular formula:</b> actual number of atoms of each element in one molecule"
+              }
+            ],
+            "accept": [
+              "empirical = simplest whole-number ratio; molecular = actual atom numbers"
+            ],
+            "ignore": [
+              "named examples unless they also state the definitions"
+            ],
+            "reject": [
+              "empirical and molecular formulae are always identical"
             ]
           }
         },
         {
           "label": "b",
           "command": "Deduce",
-          "spec": ["C1.33"],
+          "spec": [
+            "C1.33"
+          ],
           "sa": false,
           "course": "DA",
           "ao": "AO2",
@@ -192,11 +323,31 @@
           "markScheme": {
             "rule": "4 marks",
             "points": [
-              { "code": "MP1", "text": "Moles in 100 g: C = 85.7 ÷ 12 = 7.14; H = 14.3 ÷ 1 = 14.3" },
-              { "code": "MP2", "text": "Simplest ratio = 7.14 : 14.3 = 1 : 2 → empirical formula <b>CH₂</b>" },
-              { "code": "MP3", "text": "Empirical mass of CH₂ = 14; multiplier = 56 ÷ 14 = 4" },
-              { "code": "MP4", "text": "Molecular formula = <b>C₄H₈</b>" }
-            ]
+              {
+                "code": "MP1",
+                "text": "Moles in 100 g: C = 85.7 ÷ 12 = 7.14; H = 14.3 ÷ 1 = 14.3"
+              },
+              {
+                "code": "MP2",
+                "text": "Simplest ratio = 7.14 : 14.3 = 1 : 2 → empirical formula <b>CH₂</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "Empirical mass of CH₂ = 14; multiplier = 56 ÷ 14 = 4"
+              },
+              {
+                "code": "MP4",
+                "text": "Molecular formula = <b>C₄H₈</b>"
+              }
+            ],
+            "accept": [
+              "C : H = 7.14 : 14.3 ≈ 1 : 2"
+            ],
+            "reject": [
+              "dividing by atomic numbers (6 and 1) instead of Ar",
+              "stopping at CH₂ without finding C₄H₈"
+            ],
+            "ecf": "Allow M3/M4 ECF for molecular formula from an incorrect empirical formula using 56 ÷ empirical mass"
           }
         }
       ],
@@ -207,14 +358,20 @@
     {
       "id": "C1e-05",
       "title": "Water of crystallisation in hydrated magnesium sulfate",
-      "spec": ["C1.31", "C1.33"],
+      "spec": [
+        "C1.31",
+        "C1.33"
+      ],
       "level": "stretch",
       "stimulus": "A student heats hydrated magnesium sulfate crystals, MgSO₄·xH₂O, in a crucible until no further mass is lost. Mass of empty crucible = 18.20 g; crucible + MgSO₄·xH₂O = 23.12 g; crucible + anhydrous MgSO₄ after heating = 20.60 g. (Mᵣ: MgSO₄ = 120, H₂O = 18)",
       "parts": [
         {
           "label": "a",
           "command": "Calculate",
-          "spec": ["C1.31", "C1.33"],
+          "spec": [
+            "C1.31",
+            "C1.33"
+          ],
           "sa": false,
           "course": "DA",
           "ao": "AO2",
@@ -224,17 +381,39 @@
           "markScheme": {
             "rule": "4 marks",
             "points": [
-              { "code": "MP1", "text": "Mass of anhydrous MgSO₄ = 20.60 − 18.20 = <b>2.40 g</b>; mass of H₂O lost = 23.12 − 20.60 = <b>2.52 g</b>" },
-              { "code": "MP2", "text": "Moles of MgSO₄ = 2.40 ÷ 120 = <b>0.020 mol</b>" },
-              { "code": "MP3", "text": "Moles of H₂O = 2.52 ÷ 18 = <b>0.140 mol</b>" },
-              { "code": "MP4", "text": "Ratio x = 0.140 ÷ 0.020 = <b>7</b> (MgSO₄·7H₂O)" }
-            ]
+              {
+                "code": "MP1",
+                "text": "Mass of anhydrous MgSO₄ = 20.60 − 18.20 = <b>2.40 g</b>; mass of H₂O lost = 23.12 − 20.60 = <b>2.52 g</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Moles of MgSO₄ = 2.40 ÷ 120 = <b>0.020 mol</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "Moles of H₂O = 2.52 ÷ 18 = <b>0.140 mol</b>"
+              },
+              {
+                "code": "MP4",
+                "text": "Ratio x = 0.140 ÷ 0.020 = <b>7</b> (MgSO₄·7H₂O)"
+              }
+            ],
+            "accept": [
+              "mass of water = 4.92 − 2.40 = 2.52 g"
+            ],
+            "reject": [
+              "using 23.12 g without subtracting crucible mass",
+              "dividing water mass by 16 instead of 18"
+            ],
+            "ecf": "Allow M2–M4 ECF from an incorrect subtraction in M1 if mole method is correct"
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["C1.31"],
+          "spec": [
+            "C1.31"
+          ],
           "sa": false,
           "course": "DA",
           "ao": "AO3",
@@ -244,8 +423,21 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Reheat, cool and reweigh repeatedly" },
-              { "code": "MP2", "text": "Until two consecutive readings agree (<b>heat to constant mass</b>)" }
+              {
+                "code": "MP1",
+                "text": "Reheat, cool and reweigh repeatedly"
+              },
+              {
+                "code": "MP2",
+                "text": "Until two consecutive readings agree (<b>heat to constant mass</b>)"
+              }
+            ],
+            "accept": [
+              "heat, cool and reweigh until mass stays constant"
+            ],
+            "reject": [
+              "heat for one fixed time only",
+              "weigh the crucible while still red hot"
             ]
           }
         }
@@ -257,14 +449,25 @@
     {
       "id": "C1e-06",
       "title": "Determining the empirical formula of magnesium oxide practically",
-      "spec": ["C1.36"],
+      "spec": [
+        "C1.36"
+      ],
       "level": "stretch",
       "stimulus": "A student cleans a strip of magnesium ribbon with emery paper, coils it inside a weighed porcelain crucible with a lid, and heats strongly.",
+      "diagram": {
+        "source": "dg",
+        "maker": "crucible",
+        "hard": false,
+        "seed": 2,
+        "daOnly": true
+      },
       "parts": [
         {
           "label": "a",
           "command": "Explain",
-          "spec": ["C1.36"],
+          "spec": [
+            "C1.36"
+          ],
           "sa": false,
           "course": "DA",
           "ao": "AO3",
@@ -274,17 +477,38 @@
           "markScheme": {
             "rule": "2 marks for (i) + 2 marks for (ii)",
             "points": [
-              { "code": "MP1", "text": "(i) Lets fresh <b>oxygen / air</b> into the crucible" },
-              { "code": "MP2", "text": "So all the magnesium reacts completely" },
-              { "code": "MP3", "text": "(ii) Prevents <b>white magnesium oxide smoke / fumes escaping</b>" },
-              { "code": "MP4", "text": "Which would make the recorded final mass of oxide too low" }
+              {
+                "code": "MP1",
+                "text": "(i) Lets fresh <b>oxygen / air</b> into the crucible"
+              },
+              {
+                "code": "MP2",
+                "text": "So all the magnesium reacts completely"
+              },
+              {
+                "code": "MP3",
+                "text": "(ii) Prevents <b>white magnesium oxide smoke / fumes escaping</b>"
+              },
+              {
+                "code": "MP4",
+                "text": "Which would make the recorded final mass of oxide too low"
+              }
+            ],
+            "accept": [
+              "(i) lets air/O₂ in; (ii) stops white MgO powder escaping"
+            ],
+            "reject": [
+              "(i) lets carbon dioxide escape",
+              "(ii) keeps heat in without mentioning MgO smoke"
             ]
           }
         },
         {
           "label": "b",
           "command": "Evaluate",
-          "spec": ["C1.36"],
+          "spec": [
+            "C1.36"
+          ],
           "sa": false,
           "course": "DA",
           "ao": "AO3",
@@ -294,8 +518,21 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Excludes oxygen / air from reaching the hot copper" },
-              { "code": "MP2", "text": "Prevents hot copper <b>re-oxidising</b> back into copper(II) oxide" }
+              {
+                "code": "MP1",
+                "text": "Excludes oxygen / air from reaching the hot copper"
+              },
+              {
+                "code": "MP2",
+                "text": "Prevents hot copper <b>re-oxidising</b> back into copper(II) oxide"
+              }
+            ],
+            "accept": [
+              "stops air re-entering and oxidising hot copper back to CuO"
+            ],
+            "reject": [
+              "keeps the copper warm",
+              "cools the copper faster without mentioning oxygen"
             ]
           }
         }
@@ -307,7 +544,10 @@
     {
       "id": "C1e-07",
       "title": "Crucible practical calculation and error analysis for magnesium oxide",
-      "spec": ["C1.33", "C1.36"],
+      "spec": [
+        "C1.33",
+        "C1.36"
+      ],
       "level": "stretch",
       "stimulus": "A student determines the empirical formula of magnesium oxide by burning coiled magnesium ribbon inside a porcelain crucible with a lid, lifting the lid briefly during heating and reheating to constant mass. The diagram shows the apparatus and the three balance readings recorded (A<sub>r</sub>: Mg = 24, O = 16).",
       "diagram": {
@@ -320,7 +560,10 @@
         {
           "label": "a",
           "command": "Calculate",
-          "spec": ["C1.33", "C1.36"],
+          "spec": [
+            "C1.33",
+            "C1.36"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -332,18 +575,36 @@
             "style": "calc",
             "rule": "4 marks (M1, M2, M3, A1)",
             "points": [
-              { "code": "M1", "text": "Mass of Mg = 25.44 − 25.20 = <b>0.24 g</b>; mass of O = 25.60 − 25.44 = <b>0.16 g</b>" },
-              { "code": "M2", "text": "Moles of Mg = <span class=\"eb-frac\"><span>0.24</span><span>24</span></span> = <b>0.010 mol</b>" },
-              { "code": "M3", "text": "Moles of O = <span class=\"eb-frac\"><span>0.16</span><span>16</span></span> = <b>0.010 mol</b>" },
-              { "code": "A1", "text": "Simplest whole-number mole ratio Mg : O = 1 : 1 → empirical formula <b>MgO</b>" }
+              {
+                "code": "M1",
+                "text": "Mass of Mg = 25.44 − 25.20 = <b>0.24 g</b>; mass of O = 25.60 − 25.44 = <b>0.16 g</b>"
+              },
+              {
+                "code": "M2",
+                "text": "Moles of Mg = <span class=\"eb-frac\"><span>0.24</span><span>24</span></span> = <b>0.010 mol</b>"
+              },
+              {
+                "code": "M3",
+                "text": "Moles of O = <span class=\"eb-frac\"><span>0.16</span><span>16</span></span> = <b>0.010 mol</b>"
+              },
+              {
+                "code": "A1",
+                "text": "Simplest whole-number mole ratio Mg : O = 1 : 1 → empirical formula <b>MgO</b>"
+              }
             ],
-            "reject": ["dividing oxygen mass by 32 instead of 16", "using 25.60 − 25.20 = 0.40 g as the mass of oxygen"]
+            "reject": [
+              "dividing oxygen mass by 32 instead of 16",
+              "using 25.60 − 25.20 = 0.40 g as the mass of oxygen"
+            ],
+            "ecf": "Allow M2–A1 ECF from an arithmetic slip in mass subtraction if dividing by Ar 24 and 16"
           }
         },
         {
           "label": "b",
           "command": "Evaluate",
-          "spec": ["C1.36"],
+          "spec": [
+            "C1.36"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -354,8 +615,21 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Escaping white magnesium oxide smoke lowers the final balance reading (+ MgO after), making the calculated <b>mass of oxygen too small</b>" },
-              { "code": "MP2", "text": "Therefore the calculated <b>O : Mg mole ratio is too low</b> (less than 1 : 1, e.g. appearing closer to Mg₂O than MgO)" }
+              {
+                "code": "MP1",
+                "text": "Escaping white magnesium oxide smoke lowers the final balance reading (+ MgO after), making the calculated <b>mass of oxygen too small</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Therefore the calculated <b>O : Mg mole ratio is too low</b> (less than 1 : 1, e.g. appearing closer to Mg₂O than MgO)"
+              }
+            ],
+            "accept": [
+              "calculated mass of oxygen is smaller than true value"
+            ],
+            "reject": [
+              "calculated mass of oxygen increases",
+              "ratio stays 1 : 1 because smoke is only air"
             ]
           }
         }
@@ -363,6 +637,290 @@
       "sa": false,
       "da": true,
       "course": "DA",
+      "marks": 6
+    },
+    {
+      "id": "C1e-08",
+      "title": "Balancing neutralisation and thermal decomposition equations with state symbols",
+      "spec": [
+        "C1.25",
+        "C1.26"
+      ],
+      "level": "core",
+      "stimulus": "A student warms solid calcium carbonate strongly to form solid calcium oxide and carbon dioxide gas, and separately neutralises aqueous sulfuric acid with aqueous sodium hydroxide to form aqueous sodium sulfate and liquid water.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Write",
+          "spec": [
+            "C1.25"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Write a <b>balanced chemical equation, including state symbols</b>, for the neutralisation of sulfuric acid (<b>H₂SO₄</b>) by sodium hydroxide (<b>NaOH</b>).",
+          "markScheme": {
+            "rule": "3 marks: 1 for formulae, 1 for balancing, 1 for all state symbols",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Correct formulae: <b>H₂SO₄ + NaOH → Na₂SO₄ + H₂O</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Correct balancing: <b>H₂SO₄ + 2NaOH → Na₂SO₄ + 2H₂O</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "Correct state symbols throughout: <b>H₂SO₄(aq) + 2NaOH(aq) → Na₂SO₄(aq) + 2H₂O(l)</b>"
+              }
+            ],
+            "accept": [
+              "multiples of the balanced equation if correctly balanced"
+            ],
+            "reject": [
+              "NaSO₄ as formula for sodium sulfate",
+              "H₂O(aq) instead of H₂O(l)"
+            ],
+            "ignore": [
+              "word equation if symbol equation is also correct"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Calculate",
+          "spec": [
+            "C1.26"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 3,
+          "text": "Calculate the <b>relative formula mass (Mᵣ)</b> of:<br>(i) calcium hydroxide, <b>Ca(OH)₂</b> [1]<br>(ii) ammonium sulfate, <b>(NH₄)₂SO₄</b> [2]<br><i>(Aᵣ values: H = 1, N = 14, O = 16, S = 32, Ca = 40)</i>",
+          "markScheme": {
+            "rule": "3 marks (1 + 2)",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "(i) 40 + 2 × (16 + 1) = <b>74</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "(ii) Correct expansion of bracketed atoms: 2 × (14 + 4) + 32 + 4 × 16 = 36 + 32 + 64"
+              },
+              {
+                "code": "MP3",
+                "text": "Final answer: <b>132</b>"
+              }
+            ],
+            "accept": [
+              "correct final value alone for full marks in each part"
+            ],
+            "reject": [
+              "57 for Ca(OH)₂ (forgetting to double O)",
+              "114 for (NH₄)₂SO₄ (forgetting to double NH₄)"
+            ],
+            "ignore": [
+              "units such as g/mol if correct number is given"
+            ],
+            "ecf": "Allow 1 mark in (ii) if one arithmetic slip is shown clearly in valid working"
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 6
+    },
+    {
+      "id": "C1e-09",
+      "title": "Interpreting state symbols and conservation of mass in balanced equations",
+      "spec": [
+        "C1.25",
+        "C1.26"
+      ],
+      "level": "higher",
+      "stimulus": "Propane gas (<b>C₃H₈</b>) burns completely in oxygen gas to form carbon dioxide gas and liquid water (after cooling to room temperature):<br><b>C₃H₈(g) + ___ O₂(g) → ___ CO₂(g) + ___ H₂O(l)</b>",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Complete",
+          "spec": [
+            "C1.25"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Balance the chemical equation for the complete combustion of propane and state what the symbol <b>(l)</b> indicates about water at room temperature.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>C₃H₈(g) + 5O₂(g) → 3CO₂(g) + 4H₂O(l)</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>(l)</b> means pure <b>liquid</b> (not dissolved in water)"
+              }
+            ],
+            "accept": [
+              "liquid state"
+            ],
+            "reject": [
+              "(l) means aqueous / dissolved in water",
+              "changing subscripts inside formulae such as C₃H₈ → C₃H₆"
+            ],
+            "ignore": [
+              "coefficients of 1 written explicitly in front of C₃H₈"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Show that",
+          "spec": [
+            "C1.26"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 3,
+          "text": "Using relative atomic masses (<b>H = 1, C = 12, O = 16</b>), show that the sum of the relative formula masses of the reactants equals the sum of the relative formula masses of the products in your balanced equation.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Reactants: Mᵣ(C₃H₈) = 3(12) + 8(1) = <b>44</b>; 5 × Mᵣ(O₂) = 5 × 32 = <b>160</b>; total = <b>204</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Products: 3 × Mᵣ(CO₂) = 3 × 44 = <b>132</b>; 4 × Mᵣ(H₂O) = 4 × 18 = <b>72</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "Product total = 132 + 72 = <b>204</b>, which equals the reactant total (<b>204 = 204</b>), demonstrating conservation of mass"
+              }
+            ],
+            "accept": [
+              "correctly summed multiples matching a correctly balanced multiple equation from part (a)"
+            ],
+            "reject": [
+              "summing unbalanced single formula masses (44 + 32 ≠ 44 + 18)"
+            ],
+            "ecf": "Allow consequential check only if balancing in (a) was clearly applied to both sides"
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 5
+    },
+    {
+      "id": "C1e-10",
+      "title": "Deducing an unknown element from relative formula mass and writing ionic-compound equations",
+      "spec": [
+        "C1.25",
+        "C1.26"
+      ],
+      "level": "stretch",
+      "stimulus": "An unknown Group 2 metal <b>M</b> forms a solid carbonate with formula <b>MCO₃</b> that has a relative formula mass (Mᵣ) of <b>84</b>. When <b>MCO₃</b> reacts with dilute hydrochloric acid, it forms aqueous <b>MCl₂</b>, liquid water and carbon dioxide gas.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": [
+            "C1.26"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 3,
+          "text": "Calculate the <b>relative atomic mass (Aᵣ)</b> of metal <b>M</b> and use the Periodic Table to identify <b>M</b>.<br><i>(Aᵣ values: C = 12, O = 16)</i>",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Mass of CO₃ group = 12 + (3 × 16) = <b>60</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Aᵣ(M) = 84 − 60 = <b>24</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "Metal M is <b>magnesium (Mg)</b>"
+              }
+            ],
+            "accept": [
+              "Mg alone for MP3"
+            ],
+            "reject": [
+              "carbon (12) or calcium (40)",
+              "subtracting only 12 + 16 = 28"
+            ],
+            "ecf": "Allow identification of the Periodic Table element matching an incorrectly calculated Aᵣ from MP2"
+          }
+        },
+        {
+          "label": "b",
+          "command": "Write",
+          "spec": [
+            "C1.25"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Using your identified metal <b>M</b>, write the <b>balanced chemical equation, including state symbols</b>, for the reaction of solid <b>MCO₃</b> with dilute hydrochloric acid (<b>HCl</b>).",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Correct formulae: <b>MgCO₃ + HCl → MgCl₂ + H₂O + CO₂</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Correct balancing: <b>MgCO₃ + 2HCl → MgCl₂ + H₂O + CO₂</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "Correct state symbols: <b>MgCO₃(s) + 2HCl(aq) → MgCl₂(aq) + H₂O(l) + CO₂(g)</b>"
+              }
+            ],
+            "accept": [
+              "MCO₃(s) + 2HCl(aq) → MCl₂(aq) + H₂O(l) + CO₂(g) if M not substituted"
+            ],
+            "reject": [
+              "MgCl instead of MgCl₂",
+              "H₂ as a product instead of H₂O + CO₂"
+            ],
+            "ecf": "Allow consequential Group 2 symbol from part (a) if correctly balanced"
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
       "marks": 6
     }
   ]

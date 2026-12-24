@@ -7,14 +7,20 @@
     {
       "id": "P4c-01",
       "title": "Work done and energy transferred",
-      "spec": ["P4.11", "P4.12"],
+      "spec": [
+        "P4.11",
+        "P4.12"
+      ],
       "level": "foundation",
       "stimulus": "A warehouse worker pushes a wheeled trolley along a flat corridor with a constant horizontal force of 45 N over a distance of 16 m.",
       "parts": [
         {
           "label": "a",
           "command": "Calculate",
-          "spec": ["P4.11", "P4.12"],
+          "spec": [
+            "P4.11",
+            "P4.12"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO2",
@@ -24,16 +30,35 @@
           "markScheme": {
             "rule": "2 marks work + 1 mark energy",
             "points": [
-              { "code": "MP1", "text": "W = F × d = 45 × 16" },
-              { "code": "MP2", "text": "<b>720 J</b>" },
-              { "code": "MP3", "text": "Energy transferred = work done = <b>720 J</b>" }
+              {
+                "code": "MP1",
+                "text": "W = F × d = 45 × 16"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>720 J</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "Energy transferred = work done = <b>720 J</b>"
+              }
+            ],
+            "ecf": "Allow MP3 ECF stating energy transferred equals student's work done",
+            "accept": [
+              "720 N m for work done (720 J preferred)"
+            ],
+            "reject": [
+              "45 ÷ 16 (dividing force by distance)",
+              "giving work done in watts instead of joules"
             ]
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["P4.11"],
+          "spec": [
+            "P4.11"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO2",
@@ -43,8 +68,21 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "<b>0 J (zero work)</b>" },
-              { "code": "MP2", "text": "Distance moved in the direction of the force is <b>zero</b> (W = F × 0 = 0)" }
+              {
+                "code": "MP1",
+                "text": "<b>0 J (zero work)</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Distance moved in the direction of the force is <b>zero</b> (W = F × 0 = 0)"
+              }
+            ],
+            "accept": [
+              "zero mechanical work because distance moved is 0 m"
+            ],
+            "reject": [
+              "150 × 10 = 1500 J (multiplying force by time)",
+              "holding a heavy box does large mechanical work"
             ]
           }
         }
@@ -56,14 +94,20 @@
     {
       "id": "P4c-02",
       "title": "Gravitational potential energy and power of a crane",
-      "spec": ["P4.13", "P4.16", "P4.17"],
+      "spec": [
+        "P4.13",
+        "P4.16",
+        "P4.17"
+      ],
       "level": "core",
       "stimulus": "An electric crane lifts a 450 kg steel beam vertically through a height of 18 m in 15 seconds. (g = 10 N/kg)",
       "parts": [
         {
           "label": "a",
           "command": "Calculate",
-          "spec": ["P4.13"],
+          "spec": [
+            "P4.13"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO2",
@@ -73,15 +117,32 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "GPE = m × g × h = 450 × 10 × 18" },
-              { "code": "MP2", "text": "<b>81 000 J</b> (81 kJ)" }
+              {
+                "code": "MP1",
+                "text": "GPE = m × g × h = 450 × 10 × 18"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>81 000 J</b> (81 kJ)"
+              }
+            ],
+            "accept": [
+              "81 kJ",
+              "8.1 × 10⁴ J"
+            ],
+            "reject": [
+              "8100 J (forgetting g = 10 N/kg)",
+              "wrong unit N or W instead of J"
             ]
           }
         },
         {
           "label": "b",
           "command": "Calculate",
-          "spec": ["P4.16", "P4.17"],
+          "spec": [
+            "P4.16",
+            "P4.17"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO1",
@@ -91,9 +152,27 @@
           "markScheme": {
             "rule": "1 mark definition + 2 marks calculation",
             "points": [
-              { "code": "MP1", "text": "Power is the <b>rate of energy transfer</b> (or rate of doing work)" },
-              { "code": "MP2", "text": "P = W ÷ t = 81 000 ÷ 15 = 5400 W" },
-              { "code": "MP3", "text": "<b>5.4 kW</b>" }
+              {
+                "code": "MP1",
+                "text": "Power is the <b>rate of energy transfer</b> (or rate of doing work)"
+              },
+              {
+                "code": "MP2",
+                "text": "P = W ÷ t = 81 000 ÷ 15 = 5400 W"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>5.4 kW</b>"
+              }
+            ],
+            "ecf": "Allow MP2–MP3 ECF using student's GPE from part (a) ÷ 15 s",
+            "accept": [
+              "energy transferred per second (P = E ÷ t)",
+              "5.4 kW"
+            ],
+            "reject": [
+              "leaving answer as 5400 W without converting to kW",
+              "power is force × speed or total energy"
             ]
           }
         }
@@ -105,14 +184,20 @@
     {
       "id": "P4c-03",
       "title": "Kinetic energy and braking work of a car",
-      "spec": ["P4.11", "P4.12", "P4.14"],
+      "spec": [
+        "P4.11",
+        "P4.12",
+        "P4.14"
+      ],
       "level": "core",
       "stimulus": "A 1100 kg car is travelling at 20 m/s along a level road before braking to a complete stop in 44 m.",
       "parts": [
         {
           "label": "a",
           "command": "Calculate",
-          "spec": ["P4.14"],
+          "spec": [
+            "P4.14"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO2",
@@ -122,16 +207,35 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "KE = ½ × m × v² = 0.5 × 1100 × 20²" },
-              { "code": "MP2", "text": "<b>220 000 J</b> (220 kJ)" }
+              {
+                "code": "MP1",
+                "text": "KE = ½ × m × v² = 0.5 × 1100 × 20²"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>220 000 J</b> (220 kJ)"
+              }
             ],
-            "reject": ["11 000 J (forgot to square v)", "440 000 J (forgot ½)"]
+            "reject": [
+              "11 000 J (forgot to square v)",
+              "440 000 J (forgot ½)"
+            ],
+            "accept": [
+              "220 kJ",
+              "2.2 × 10⁵ J"
+            ],
+            "ignore": [
+              "extra decimal places such as 220 000.0 J"
+            ]
           }
         },
         {
           "label": "b",
           "command": "Calculate",
-          "spec": ["P4.11", "P4.12"],
+          "spec": [
+            "P4.11",
+            "P4.12"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO2",
@@ -141,9 +245,26 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "Work done by brakes = loss of KE = <b>220 000 J</b>" },
-              { "code": "MP2", "text": "F = W ÷ d = 220 000 ÷ 44" },
-              { "code": "MP3", "text": "<b>5000 N</b> (5.0 kN)" }
+              {
+                "code": "MP1",
+                "text": "Work done by brakes = loss of KE = <b>220 000 J</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "F = W ÷ d = 220 000 ÷ 44"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>5000 N</b> (5.0 kN)"
+              }
+            ],
+            "ecf": "Allow MP1–MP3 ECF using student's KE from part (a) ÷ 44 m",
+            "accept": [
+              "5.0 kN",
+              "5 kN"
+            ],
+            "reject": [
+              "multiplying KE by 44 m instead of dividing"
             ]
           }
         }
@@ -155,14 +276,21 @@
     {
       "id": "P4c-04",
       "title": "Linking GPE and KE for a falling diver",
-      "spec": ["P4.13", "P4.14", "P4.15"],
+      "spec": [
+        "P4.13",
+        "P4.14",
+        "P4.15"
+      ],
       "level": "core",
       "stimulus": "A 60 kg platform diver steps off a 5.0 m high diving board from rest into a swimming pool. (g = 10 N/kg; ignore air resistance)",
       "parts": [
         {
           "label": "a",
           "command": "Calculate",
-          "spec": ["P4.13", "P4.15"],
+          "spec": [
+            "P4.13",
+            "P4.15"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO2",
@@ -172,16 +300,35 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "Loss of GPE = mgh = 60 × 10 × 5.0 = <b>3000 J</b> = gain in KE" },
-              { "code": "MP2", "text": "3000 = ½ × 60 × v² → v² = 3000 ÷ 30 = 100" },
-              { "code": "MP3", "text": "v = √100 = <b>10 m/s</b>" }
+              {
+                "code": "MP1",
+                "text": "Loss of GPE = mgh = 60 × 10 × 5.0 = <b>3000 J</b> = gain in KE"
+              },
+              {
+                "code": "MP2",
+                "text": "3000 = ½ × 60 × v² → v² = 3000 ÷ 30 = 100"
+              },
+              {
+                "code": "MP3",
+                "text": "v = √100 = <b>10 m/s</b>"
+              }
+            ],
+            "ecf": "Allow MP2–MP3 ECF using 3000 J (given) even if MP1 is incomplete",
+            "accept": [
+              "using v = √(2gh) directly to obtain 10 m/s"
+            ],
+            "reject": [
+              "forgetting square root (giving v = 100 m/s)",
+              "forgetting ½ in KE = ½mv²"
             ]
           }
         },
         {
           "label": "b",
           "command": "Predict",
-          "spec": ["P4.15"],
+          "spec": [
+            "P4.15"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO2",
@@ -191,8 +338,21 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "<b>Exact same speed (10 m/s)</b>" },
-              { "code": "MP2", "text": "Mass cancels out in mgh = ½mv² → v = √(2gh) is independent of mass" }
+              {
+                "code": "MP1",
+                "text": "<b>Exact same speed (10 m/s)</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Mass cancels out in mgh = ½mv² → v = √(2gh) is independent of mass"
+              }
+            ],
+            "accept": [
+              "same 10 m/s because mass cancels in mgh = ½mv²"
+            ],
+            "reject": [
+              "heavier diver hits the water faster (ignoring air resistance)",
+              "heavier diver has greater gravitational acceleration g"
             ]
           }
         }
@@ -204,14 +364,29 @@
     {
       "id": "P4c-05",
       "title": "Roller-coaster energy losses due to friction",
-      "spec": ["P4.11", "P4.13", "P4.14", "P4.15"],
+      "spec": [
+        "P4.11",
+        "P4.13",
+        "P4.14",
+        "P4.15"
+      ],
       "level": "stretch",
       "stimulus": "A 500 kg roller-coaster car passes the top of a 22 m high crest at negligible speed and descends 85 m of track to ground level, where its speed is measured as 18 m/s. (g = 10 N/kg)",
+      "diagram": {
+        "source": "dg",
+        "maker": "pendulum",
+        "hard": true,
+        "seed": 1
+      },
       "parts": [
         {
           "label": "a",
           "command": "Calculate",
-          "spec": ["P4.13", "P4.14", "P4.15"],
+          "spec": [
+            "P4.13",
+            "P4.14",
+            "P4.15"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO2",
@@ -221,17 +396,40 @@
           "markScheme": {
             "rule": "4 marks",
             "points": [
-              { "code": "MP1", "text": "GPE lost = 500 × 10 × 22 = <b>110 000 J</b>" },
-              { "code": "MP2", "text": "KE at bottom = 0.5 × 500 × 18² = <b>81 000 J</b>" },
-              { "code": "MP3", "text": "Thermal energy lost = 110 000 − 81 000" },
-              { "code": "MP4", "text": "= <b>29 000 J</b> (29 kJ)" }
+              {
+                "code": "MP1",
+                "text": "GPE lost = 500 × 10 × 22 = <b>110 000 J</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "KE at bottom = 0.5 × 500 × 18² = <b>81 000 J</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "Thermal energy lost = 110 000 − 81 000"
+              },
+              {
+                "code": "MP4",
+                "text": "= <b>29 000 J</b> (29 kJ)"
+              }
+            ],
+            "ecf": "Allow MP3–MP4 ECF for subtracting student's KE from student's GPE",
+            "accept": [
+              "29 kJ",
+              "2.9 × 10⁴ J"
+            ],
+            "reject": [
+              "forgetting to square 18 m/s in KE",
+              "adding GPE and KE instead of subtracting"
             ]
           }
         },
         {
           "label": "b",
           "command": "Calculate",
-          "spec": ["P4.11"],
+          "spec": [
+            "P4.11"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO3",
@@ -241,8 +439,22 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "F = W ÷ d = 29 000 ÷ 85 = 341.2 N" },
-              { "code": "MP2", "text": "<b>340 N</b> (to 2 s.f.)" }
+              {
+                "code": "MP1",
+                "text": "F = W ÷ d = 29 000 ÷ 85 = 341.2 N"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>340 N</b> (to 2 s.f.)"
+              }
+            ],
+            "ecf": "Allow MP1–MP2 ECF for dividing student's thermal loss from part (a) by 85 m",
+            "accept": [
+              "341 N shown clearly before rounding to 340 N"
+            ],
+            "reject": [
+              "dividing by vertical height 22 m instead of track length 85 m",
+              "using GPE 110 000 J instead of energy lost 29 000 J"
             ]
           }
         }
@@ -254,21 +466,40 @@
     {
       "id": "P4c-06",
       "title": "Comparing student stair-climbing power",
-      "spec": ["P4.13", "P4.16", "P4.17"],
+      "spec": [
+        "P4.13",
+        "P4.16",
+        "P4.17"
+      ],
       "level": "stretch",
       "stimulus": "Two students run up the same flight of stairs of vertical height 4.5 m (g = 10 N/kg).",
       "table": {
-        "headers": ["Student", "Mass (kg)", "Time taken (s)"],
+        "headers": [
+          "Student",
+          "Mass (kg)",
+          "Time taken (s)"
+        ],
         "rows": [
-          ["Student X", "52", "3.9"],
-          ["Student Y", "64", "4.8"]
+          [
+            "Student X",
+            "52",
+            "3.9"
+          ],
+          [
+            "Student Y",
+            "64",
+            "4.8"
+          ]
         ]
       },
       "parts": [
         {
           "label": "a",
           "command": "Calculate",
-          "spec": ["P4.13", "P4.17"],
+          "spec": [
+            "P4.13",
+            "P4.17"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO3",
@@ -278,17 +509,40 @@
           "markScheme": {
             "rule": "4 marks",
             "points": [
-              { "code": "MP1", "text": "W<sub>X</sub> = 52 × 10 × 4.5 = 2340 J → P<sub>X</sub> = 2340 ÷ 3.9 = <b>600 W</b>" },
-              { "code": "MP2", "text": "W<sub>Y</sub> = 64 × 10 × 4.5 = 2880 J → P<sub>Y</sub> = 2880 ÷ 4.8 = <b>600 W</b>" },
-              { "code": "MP3", "text": "Student X is <b>incorrect — both developed the exact same power (600 W)</b>" },
-              { "code": "MP4", "text": "Student Y had greater mass (did more work), offsetting the longer time" }
+              {
+                "code": "MP1",
+                "text": "W<sub>X</sub> = 52 × 10 × 4.5 = 2340 J → P<sub>X</sub> = 2340 ÷ 3.9 = <b>600 W</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "W<sub>Y</sub> = 64 × 10 × 4.5 = 2880 J → P<sub>Y</sub> = 2880 ÷ 4.8 = <b>600 W</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "Student X is <b>incorrect — both developed the exact same power (600 W)</b>"
+              },
+              {
+                "code": "MP4",
+                "text": "Student Y had greater mass (did more work), offsetting the longer time"
+              }
+            ],
+            "ecf": "Allow MP3 ECF for a conclusion consistent with two calculated powers",
+            "accept": [
+              "both develop 600 W so Student X is wrong"
+            ],
+            "reject": [
+              "forgetting g = 10 N/kg when finding work done",
+              "claiming shorter time always means greater power"
             ]
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["P4.11", "P4.13"],
+          "spec": [
+            "P4.11",
+            "P4.13"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO2",
@@ -298,7 +552,16 @@
           "markScheme": {
             "rule": "1 mark",
             "points": [
-              { "code": "MP1", "text": "Weight acts <b>vertically downwards</b>, and work done against gravity requires distance moved <b>in the direction of the force</b>" }
+              {
+                "code": "MP1",
+                "text": "Weight acts <b>vertically downwards</b>, and work done against gravity requires distance moved <b>in the direction of the force</b>"
+              }
+            ],
+            "accept": [
+              "gravity acts vertically so work against weight uses vertical height"
+            ],
+            "reject": [
+              "vertical height is easier to measure than diagonal length"
             ]
           }
         }
@@ -310,7 +573,12 @@
     {
       "id": "P4c-07",
       "title": "Energy transfers and friction losses on a curved track",
-      "spec": ["P4.11", "P4.13", "P4.14", "P4.15"],
+      "spec": [
+        "P4.11",
+        "P4.13",
+        "P4.14",
+        "P4.15"
+      ],
       "level": "stretch",
       "stimulus": "A 5 kg trolley is released from rest at point <b>A</b> (height 5 m) on the frictionless track shown in the diagram, passes through the lowest point <b>B</b>, and climbs through point <b>C</b> (height 2.5 m). Take <i>g</i> = 10 N/kg.",
       "diagram": {
@@ -323,7 +591,11 @@
         {
           "label": "a",
           "command": "Show that",
-          "spec": ["P4.13", "P4.14", "P4.15"],
+          "spec": [
+            "P4.13",
+            "P4.14",
+            "P4.15"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -335,17 +607,37 @@
             "style": "calc",
             "rule": "3 marks (M1, M2, A1)",
             "points": [
-              { "code": "M1", "text": "GPE at A = <i>m</i> × <i>g</i> × <i>h</i> = 5 × 10 × 5 = <b>250 J</b>; by conservation of energy, KE at B = 250 J" },
-              { "code": "M2", "text": "KE = ½ × <i>m</i> × <i>v</i>² → 250 = 0.5 × 5 × <i>v</i>² → <i>v</i>² = <span class=\"eb-frac\"><span>250</span><span>2.5</span></span> = 100" },
-              { "code": "A1", "text": "<i>v</i> = √100 = <b>10 m/s</b>" }
+              {
+                "code": "M1",
+                "text": "GPE at A = <i>m</i> × <i>g</i> × <i>h</i> = 5 × 10 × 5 = <b>250 J</b>; by conservation of energy, KE at B = 250 J"
+              },
+              {
+                "code": "M2",
+                "text": "KE = ½ × <i>m</i> × <i>v</i>² → 250 = 0.5 × 5 × <i>v</i>² → <i>v</i>² = <span class=\"eb-frac\"><span>250</span><span>2.5</span></span> = 100"
+              },
+              {
+                "code": "A1",
+                "text": "<i>v</i> = √100 = <b>10 m/s</b>"
+              }
             ],
-            "reject": ["forgetting to take the square root (100 m/s)", "omitting the ½ factor"]
+            "reject": [
+              "forgetting to take the square root (100 m/s)",
+              "omitting the ½ factor"
+            ],
+            "ecf": "Allow M2–A1 ECF for correct KE rearrangement using student's GPE",
+            "accept": [
+              "v = √(2gh) = √(2 × 10 × 5) = 10 m/s"
+            ]
           }
         },
         {
           "label": "b",
           "command": "Calculate",
-          "spec": ["P4.13", "P4.14", "P4.15"],
+          "spec": [
+            "P4.13",
+            "P4.14",
+            "P4.15"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -357,15 +649,32 @@
             "style": "calc",
             "rule": "2 marks (M1, A1)",
             "points": [
-              { "code": "M1", "text": "GPE at C = <i>m</i> × <i>g</i> × <i>h</i> = 5 × 10 × 2.5 = <b>125 J</b>" },
-              { "code": "A1", "text": "KE at C = total energy − GPE = 250 − 125 = <b>125 J</b>" }
+              {
+                "code": "M1",
+                "text": "GPE at C = <i>m</i> × <i>g</i> × <i>h</i> = 5 × 10 × 2.5 = <b>125 J</b>"
+              },
+              {
+                "code": "A1",
+                "text": "KE at C = total energy − GPE = 250 − 125 = <b>125 J</b>"
+              }
+            ],
+            "ecf": "Allow A1 ECF for student's total energy from (a) minus 125 J",
+            "accept": [
+              "half of total 250 J = 125 J (since height halved)"
+            ],
+            "reject": [
+              "250 J (forgetting to subtract remaining GPE at C)"
             ]
           }
         },
         {
           "label": "c",
           "command": "Evaluate",
-          "spec": ["P4.11", "P4.13", "P4.15"],
+          "spec": [
+            "P4.11",
+            "P4.13",
+            "P4.15"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -376,8 +685,21 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Work done against resistive forces = GPE lost = 5 × 10 × (5.0 − 4.2) = <b>40 J</b>" },
-              { "code": "MP2", "text": "Energy is dissipated into the <b>thermal store</b> of the track and surroundings as work is done against friction/air resistance, leaving less energy to transfer back into gravitational potential energy" }
+              {
+                "code": "MP1",
+                "text": "Work done against resistive forces = GPE lost = 5 × 10 × (5.0 − 4.2) = <b>40 J</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Energy is dissipated into the <b>thermal store</b> of the track and surroundings as work is done against friction/air resistance, leaving less energy to transfer back into gravitational potential energy"
+              }
+            ],
+            "accept": [
+              "subtracting final GPE (210 J) from initial GPE (250 J)"
+            ],
+            "reject": [
+              "energy is destroyed by friction",
+              "giving 210 J (final GPE) as work against friction"
             ]
           }
         }

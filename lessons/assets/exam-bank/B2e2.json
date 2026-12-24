@@ -365,6 +365,17 @@
                 "code": "MP3",
                 "text": "(iii) Needed to make <b>haemoglobin</b> in red blood cells to transport oxygen (<b>prevents anaemia</b>)"
               }
+            ],
+            "accept": [
+              "(i) prevents bleeding gums / scurvy",
+              "(ii) sunlight on skin / margarine; (iii) makes haemoglobin"
+            ],
+            "ignore": [
+              "keeps you healthy without specific role"
+            ],
+            "reject": [
+              "iron strengthens bones and teeth",
+              "vitamin D prevents scurvy / vitamin C prevents rickets"
             ]
           }
         },
@@ -396,7 +407,19 @@
                 "code": "MP3",
                 "text": "Extra <b>protein</b> is needed to build new fetal cells/tissues AND extra <b>calcium</b> is needed for fetal bones and teeth"
               }
-            ]
+            ],
+            "accept": [
+              "more muscle contraction → more respiration",
+              "calcium for fetal bones/teeth; protein for fetal growth"
+            ],
+            "ignore": [
+              "pregnant woman is eating for two without biology"
+            ],
+            "reject": [
+              "respiration creates or produces energy",
+              "calcium provides energy for growth"
+            ],
+            "ora": true
           }
         }
       ],
@@ -512,6 +535,17 @@
                 "code": "MP2",
                 "text": "(ii) Lipase digests lipids into <b>fatty acids and glycerol</b>"
               }
+            ],
+            "accept": [
+              "protease → amino acids",
+              "lipase → fatty acids and glycerol (both needed)"
+            ],
+            "ignore": [
+              "peptides as an intermediate"
+            ],
+            "reject": [
+              "lipase produces glucose or amino acids",
+              "protease produces fatty acids / glycerol"
             ]
           }
         }
@@ -562,6 +596,17 @@
                 "code": "MP4",
                 "text": "Central <b>lacteal</b> absorbs and transports digested lipids (<b>fatty acids and glycerol</b>)"
               }
+            ],
+            "accept": [
+              "thin wall (one cell thick) for short diffusion path",
+              "good blood supply maintains steep concentration gradient"
+            ],
+            "ignore": [
+              "villi have a thin cell wall"
+            ],
+            "reject": [
+              "villi are one cell thin / cell wall is one cell thick",
+              "blood capillaries absorb fatty acids directly (instead of lacteal)"
             ]
           }
         },
@@ -589,6 +634,17 @@
                 "code": "MP2",
                 "text": "Energy is needed for <b>active transport</b> to absorb glucose <b>against a concentration gradient</b> (from lower to higher concentration)"
               }
+            ],
+            "accept": [
+              "releases ATP by aerobic respiration",
+              "moves glucose from low to high concentration"
+            ],
+            "ignore": [
+              "mitochondria are the powerhouse of the cell"
+            ],
+            "reject": [
+              "mitochondria make / create energy",
+              "active transport moves glucose down a gradient"
             ]
           }
         }
@@ -663,7 +719,19 @@
                 "code": "M3",
                 "text": "The crisp has a much higher <b>lipid (fat)</b> content, and lipids store roughly <b>twice as much energy per gram</b> as carbohydrates"
               }
-            ]
+            ],
+            "accept": [
+              "2.52 kJ/g (with correct unit)",
+              "fats/lipids contain more energy per gram than carbs"
+            ],
+            "ignore": [
+              "crisps burn for longer"
+            ],
+            "reject": [
+              "using 0.80 g food mass as m in mcΔT",
+              "carbohydrates store more energy per gram than lipids"
+            ],
+            "ecf": "Allow ECF for M2 (M1 ÷ 0.80) from an incorrect M1 energy value"
           }
         },
         {
@@ -695,6 +763,17 @@
                 "code": "MP3",
                 "text": "Improvement 2: hold the burning food <b>close directly beneath</b> the tube / use a <b>metal calorimeter</b> / <b>stir the water</b> gently to ensure even temperature"
               }
+            ],
+            "accept": [
+              "heat lost to air / glass / needle",
+              "draught shield, lid, or oxygen-rich calorimeter"
+            ],
+            "ignore": [
+              "human error / misreading the thermometer"
+            ],
+            "reject": [
+              "energy was destroyed during burning",
+              "use less water to prevent heat loss"
             ]
           }
         }
@@ -813,6 +892,223 @@
       "da": true,
       "course": "DA",
       "marks": 8
+    },
+    {
+      "id": "B2e2-08",
+      "title": "Sites of digestive enzyme secretion and pH effects along the alimentary canal",
+      "spec": [
+        "B2.27",
+        "B2.29"
+      ],
+      "level": "core",
+      "stimulus": "A student chews a piece of plain bread for 30 seconds before swallowing it. The bread passes down the oesophagus into the stomach and then into the small intestine.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Describe",
+          "spec": [
+            "B2.29"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Describe how <b>starch</b> in the bread is completely digested into small, soluble molecules as it passes through the alimentary canal, naming the enzymes and products involved.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>Amylase</b> (from salivary glands / pancreas) breaks down starch into <b>maltose</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Maltase</b> (in the small intestine) breaks down maltose into <b>glucose</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Glucose</b> is small and <b>soluble</b> so it can be absorbed into the bloodstream"
+              }
+            ],
+            "accept": [
+              "carbohydrase breaks down starch into maltose/glucose (max 1 if neither amylase nor maltase named)"
+            ],
+            "reject": [
+              "amylase turns starch into amino acids or fatty acids",
+              "stomach produces amylase"
+            ],
+            "ignore": [
+              "mechanical chewing alone unless linked to enzyme action"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": [
+            "B2.27",
+            "B2.29"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Explain why digestion of starch by salivary amylase <b>stops in the stomach</b>, yet starch digestion <b>continues in the small intestine</b>.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "The stomach contains <b>hydrochloric acid</b> (very low pH / acidic pH ~2)"
+              },
+              {
+                "code": "MP2",
+                "text": "This low pH <b>denatures salivary amylase</b> (changes the shape of its active site so starch no longer fits)"
+              },
+              {
+                "code": "MP3",
+                "text": "In the small intestine, the <b>pancreas</b> secretes fresh <b>amylase</b> which works at neutral / slightly alkaline pH"
+              }
+            ],
+            "accept": [
+              "active site altered/destroyed so enzyme-substrate complexes cannot form"
+            ],
+            "reject": [
+              "acid kills the enzyme (enzymes are not alive)",
+              "salivary amylase recovers once it reaches the small intestine"
+            ],
+            "ignore": [
+              "reference to protease working in the stomach unless contrasting pH"
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 6
+    },
+    {
+      "id": "B2e2-09",
+      "title": "Digestion of proteins and lipids and roles of alimentary canal organs",
+      "spec": [
+        "B2.27",
+        "B2.29"
+      ],
+      "level": "higher",
+      "stimulus": "A meal contains grilled chicken (rich in protein), olive oil (rich in lipids) and boiled potatoes (rich in starch).",
+      "table": {
+        "headers": [
+          "Nutrient in meal",
+          "Digestive enzyme",
+          "Final soluble product(s)"
+        ],
+        "rows": [
+          [
+            "Protein",
+            "Protease",
+            ""
+          ],
+          [
+            "Lipid (fat / oil)",
+            "",
+            "Fatty acids and glycerol"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Complete",
+          "spec": [
+            "B2.29"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "State the missing entries in the table for the <b>final product of protein digestion</b> and the <b>enzyme that digests lipids</b>.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Protein final product: <b>amino acids</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Lipid enzyme: <b>lipase</b>"
+              }
+            ],
+            "accept": [
+              "named protease products only if amino acids stated"
+            ],
+            "reject": [
+              "glucose or glycerol for protein",
+              "bile as an enzyme (bile is NOT an enzyme)"
+            ],
+            "ignore": [
+              "peptides if amino acids also stated"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "State",
+          "spec": [
+            "B2.27"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 4,
+          "text": "State <b>one</b> main function in digestion or absorption for each of the following organs:<br>(i) <b>Stomach</b> [1]<br>(ii) <b>Pancreas</b> [1]<br>(iii) <b>Small intestine</b> [1]<br>(iv) <b>Large intestine</b> [1]",
+          "markScheme": {
+            "rule": "4 marks (1 per organ)",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Stomach: produces <b>protease</b> to digest protein / produces <b>hydrochloric acid</b> to kill bacteria and provide optimum acidic pH / churns food"
+              },
+              {
+                "code": "MP2",
+                "text": "Pancreas: produces and secretes <b>digestive enzymes</b> (amylase, protease and lipase) into the small intestine"
+              },
+              {
+                "code": "MP3",
+                "text": "Small intestine: completes <b>digestion</b> of food AND <b>absorbs</b> small soluble digested food molecules into the blood"
+              },
+              {
+                "code": "MP4",
+                "text": "Large intestine: <b>absorbs water</b> from undigested food (forming faeces)"
+              }
+            ],
+            "accept": [
+              "stores/moves faeces to rectum for large intestine only if water absorption is stated"
+            ],
+            "reject": [
+              "food passes through the pancreas",
+              "large intestine absorbs glucose/amino acids",
+              "stomach absorbs digested food into blood"
+            ],
+            "ignore": [
+              "egestion via anus unless linked to large intestine"
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 6
     }
   ]
 }

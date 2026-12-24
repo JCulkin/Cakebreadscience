@@ -45,7 +45,11 @@
               }
             ],
             "reject": [
-              "amplitude is distance from crest to trough"
+              "amplitude is distance from crest to trough",
+              "frequency is time for one wave (that is time period)"
+            ],
+            "accept": [
+              "number of oscillations per second for frequency"
             ]
           }
         },
@@ -72,6 +76,13 @@
                 "code": "MP2",
                 "text": "Waves transfer <b>energy (and information) without transferring matter</b>"
               }
+            ],
+            "accept": [
+              "cork oscillates vertically in place",
+              "energy moves forward without moving water forward"
+            ],
+            "reject": [
+              "waves carry water particles or the cork horizontally across the pond"
             ]
           }
         }
@@ -116,6 +127,16 @@
                 "code": "MP3",
                 "text": "Valid examples: transverse = light / EM / water ripples; longitudinal = <b>sound</b> (or seismic P-waves)"
               }
+            ],
+            "accept": [
+              "oscillations at 90° to wave travel (transverse) vs along wave travel (longitudinal)"
+            ],
+            "ignore": [
+              "references to \"up and down\" alone without stating perpendicular to wave travel"
+            ],
+            "reject": [
+              "sound as a transverse wave",
+              "light as a longitudinal wave"
             ]
           }
         },
@@ -142,6 +163,13 @@
                 "code": "MP2",
                 "text": "<b>Rarefaction:</b> coils are <b>spread further apart</b> (low pressure)"
               }
+            ],
+            "accept": [
+              "coils bunched / squashed together vs stretched / spaced out"
+            ],
+            "reject": [
+              "reversing compression and rarefaction",
+              "calling them crests and troughs"
             ]
           }
         }
@@ -191,7 +219,12 @@
               }
             ],
             "reject": [
-              "12 m/s (did not convert cm to m)"
+              "12 m/s (did not convert cm to m)",
+              "f = 3.0 ÷ 15 = 0.20 Hz (inverted frequency formula)"
+            ],
+            "ecf": "Allow MP2–MP3 ECF using student's frequency from (i)",
+            "accept": [
+              "f = 5 Hz and v = 0.12 m/s"
             ]
           }
         },
@@ -218,6 +251,14 @@
                 "code": "MP2",
                 "text": "<b>0.20 s</b>"
               }
+            ],
+            "ecf": "Allow MP1–MP2 ECF using T = 1 ÷ student's f from part (a)",
+            "accept": [
+              "T = 3.0 ÷ 15 = 0.20 s directly",
+              "0.2 s"
+            ],
+            "reject": [
+              "T = 5.0 s (confusing period with frequency)"
             ]
           }
         }
@@ -265,6 +306,15 @@
                 "code": "MP3",
                 "text": "<b>0.0375 m</b> (3.75 cm)"
               }
+            ],
+            "ecf": "Allow MP2–MP3 ECF for dividing 1500 by student's converted frequency",
+            "accept": [
+              "3.75 cm",
+              "0.038 m (2 s.f.)"
+            ],
+            "reject": [
+              "37.5 m (forgetting to convert 40 kHz to 40 000 Hz)",
+              "40 000 ÷ 1500 (inverted equation)"
             ]
           }
         },
@@ -294,7 +344,11 @@
               }
             ],
             "reject": [
-              "450 m (forgot to halve round-trip distance)"
+              "450 m (forgot to halve round-trip distance)",
+              "multiplying by 2 instead of dividing by 2 (900 m)"
+            ],
+            "accept": [
+              "using one-way time t = 0.15 s (1500 × 0.15)"
             ]
           }
         }
@@ -352,7 +406,12 @@
               }
             ],
             "reject": [
-              "loudness is the Doppler effect (confusing amplitude/loudness with frequency/pitch)"
+              "loudness is the Doppler effect (confusing amplitude/loudness with frequency/pitch)",
+              "speed of sound increases ahead of the ambulance"
+            ],
+            "ora": true,
+            "accept": [
+              "compressed wavefronts ahead give shorter λ and higher f"
             ]
           }
         },
@@ -375,6 +434,12 @@
                 "code": "MP1",
                 "text": "<b>800 Hz</b> (unchanged, because zero relative motion between source and driver)"
               }
+            ],
+            "accept": [
+              "same frequency (800 Hz) because driver moves with siren"
+            ],
+            "reject": [
+              "higher than 800 Hz because ambulance moves fast"
             ]
           }
         }
@@ -422,6 +487,15 @@
                 "code": "MP3",
                 "text": "<b>0.050 m</b> (5.0 cm, down from 8.0 cm in deep water)"
               }
+            ],
+            "ecf": "Allow MP2–MP3 ECF for λ = 0.20 ÷ student's stated frequency",
+            "accept": [
+              "5.0 cm",
+              "0.05 m"
+            ],
+            "reject": [
+              "frequency decreases when waves enter shallow water",
+              "using deep-water speed 0.32 m/s instead of 0.20 m/s"
             ]
           }
         },
@@ -448,6 +522,13 @@
                 "code": "MP2",
                 "text": "Solid barrier: waves are <b>reflected</b>"
               }
+            ],
+            "accept": [
+              "reflection at a solid barrier"
+            ],
+            "reject": [
+              "diffraction at the shallow-water boundary",
+              "refraction at the solid barrier"
             ]
           }
         }
@@ -501,7 +582,11 @@
               }
             ],
             "reject": [
-              "amplitude = 6.0 m (peak-to-trough height instead of equilibrium-to-peak)"
+              "amplitude = 6.0 m (peak-to-trough height instead of equilibrium-to-peak)",
+              "reading T = 1.0 s (half a wave cycle)"
+            ],
+            "accept": [
+              "amplitude = 3 m and T = 2 s"
             ]
           }
         },
@@ -537,7 +622,13 @@
                 "text": "<i>λ</i> = <b>12 m</b>"
               }
             ],
-            "ecf": "Allow ECF from student's T in part (a)"
+            "ecf": "Allow ECF from student's T in part (a)",
+            "accept": [
+              "f = 0.5 Hz and λ = 12.0 m"
+            ],
+            "reject": [
+              "λ = 6.0 × 0.50 = 3.0 m (multiplying instead of dividing)"
+            ]
           }
         },
         {
@@ -565,6 +656,14 @@
                 "code": "MP2",
                 "text": "Frequency is set solely by the <b>wave source</b> and does not change during refraction, so slowing down causes the <b>wavelength</b> (not the frequency) to decrease"
               }
+            ],
+            "ecf": "Allow MP1 ECF using λ = 3.6 ÷ student's f from part (b)",
+            "accept": [
+              "frequency is fixed by the source so only wavelength decreases"
+            ],
+            "reject": [
+              "frequency decreases when wave slows down",
+              "wavelength stays 12 m in shallow water"
             ]
           }
         }
@@ -617,7 +716,11 @@
               }
             ],
             "reject": [
-              "37.5 m (forgetting to convert kHz to Hz)"
+              "37.5 m (forgetting to convert kHz to Hz)",
+              "40 000 ÷ 1500 (inverted v = fλ)"
+            ],
+            "accept": [
+              "3.75 cm"
             ]
           }
         },
@@ -649,6 +752,10 @@
             ],
             "reject": [
               "720 m without halving (max 1 mark)"
+            ],
+            "ecf": "Allow A1 ECF for halving student's round-trip distance",
+            "accept": [
+              "d = 1500 × 0.24 = 360 m (using one-way time)"
             ]
           }
         },
@@ -680,7 +787,11 @@
               }
             ],
             "reject": [
-              "the speed of sound in air decreases"
+              "the speed of sound in air decreases",
+              "observed frequency increases as source moves away"
+            ],
+            "accept": [
+              "longer observed wavelength and lower observed frequency / pitch"
             ]
           }
         }

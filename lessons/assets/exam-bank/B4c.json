@@ -75,6 +75,17 @@
                 "code": "MP4",
                 "text": "(iv) <b>Combustion</b> (or burning)"
               }
+            ],
+            "accept": [
+              "(i) photosynthesis; (ii) feeding/consumption",
+              "(iii) decomposer respiration; (iv) combustion/burning"
+            ],
+            "ignore": [
+              "decay alone for (iii) unless respiration is stated"
+            ],
+            "reject": [
+              "photosynthesis releases CO2",
+              "fossilisation for arrow F"
             ]
           }
         },
@@ -102,6 +113,17 @@
                 "code": "MP2",
                 "text": "It converts CO₂ into <b>glucose</b> (and hence starch, cellulose, proteins and lipids in plant biomass)"
               }
+            ],
+            "accept": [
+              "only biological process removing atmospheric CO2",
+              "forms glucose / starch / cellulose / plant biomass"
+            ],
+            "ignore": [
+              "dissolving in oceans (physical, not biological)"
+            ],
+            "reject": [
+              "respiration removes CO2 from the atmosphere",
+              "plants get carbon directly from soil"
             ]
           }
         }
@@ -119,6 +141,12 @@
       ],
       "level": "core",
       "stimulus": "Fallen oak leaves on a warm, moist, well-aerated woodland floor completely break down within a few months. In contrast, dead sphagnum moss buried in a cold, acidic, waterlogged peat bog remains undecayed for thousands of years.",
+      "diagram": {
+        "source": "dg",
+        "maker": "cflux",
+        "hard": false,
+        "seed": 1
+      },
       "parts": [
         {
           "label": "a",
@@ -181,6 +209,17 @@
                 "code": "MP2",
                 "text": "<b>Fossil fuels</b> (specifically <b>coal</b>)"
               }
+            ],
+            "accept": [
+              "low O2, cold, acidic pH inhibit decomposers",
+              "forms fossil fuels / coal"
+            ],
+            "ignore": [
+              "peat itself as an intermediate store"
+            ],
+            "reject": [
+              "decomposers turn dead plants straight into coal",
+              "cold temperatures denature decomposer enzymes"
             ]
           }
         },
@@ -204,6 +243,16 @@
                 "code": "MP1",
                 "text": "<b>Combustion</b> (burning)"
               }
+            ],
+            "accept": [
+              "combustion / burning"
+            ],
+            "ignore": [
+              "oxidation alone without combustion/burning"
+            ],
+            "reject": [
+              "respiration",
+              "decomposition"
             ]
           }
         }
@@ -290,7 +339,17 @@
                 "code": "A1",
                 "text": "(iii) Net annual increase = 220.0 − 212.0 = <b>8.0 Gt/year</b>"
               }
-            ]
+            ],
+            "accept": [
+              "(i) 212 Gt/yr; (ii) 220 Gt/yr; (iii) +8.0 Gt/yr"
+            ],
+            "ignore": [
+              "omitting trailing .0"
+            ],
+            "reject": [
+              "subtracting in wrong order (−8 Gt/yr)"
+            ],
+            "ecf": "Allow ECF for (iii) = candidate’s (ii) − candidate’s (i)"
           }
         },
         {
@@ -317,6 +376,17 @@
                 "code": "MP2",
                 "text": "<b>Combustion of felled wood</b> (and/or aerobic respiration by decomposers breaking down left-over stumps and roots) releases large amounts of CO₂ directly into the air"
               }
+            ],
+            "accept": [
+              "fewer trees → less photosynthesis / CO2 uptake",
+              "burning wood and decomposer respiration release CO2"
+            ],
+            "ignore": [
+              "trees release oxygen (not directly about CO2 rise)"
+            ],
+            "reject": [
+              "only animals release CO2 into the atmosphere",
+              "burning trees destroys carbon atoms"
             ]
           }
         },
@@ -453,6 +523,17 @@
                 "code": "MP2",
                 "text": "Equals the CO₂ <b>absorbed by photosynthesis</b> of the pondweed, so there is no net change in dissolved CO₂"
               }
+            ],
+            "accept": [
+              "rate of CO2 uptake by photosynthesis equals respiration",
+              "no net change in dissolved CO2"
+            ],
+            "ignore": [
+              "indicator stays at neutral pH"
+            ],
+            "reject": [
+              "pondweed stops respiring in the light",
+              "only the snail carries out respiration"
             ]
           }
         },
@@ -480,6 +561,17 @@
                 "code": "MP2",
                 "text": "Without light, photosynthesis stops while <b>both the snail and pondweed respire</b>, releasing CO₂ into the water"
               }
+            ],
+            "accept": [
+              "turns yellow (higher CO2)",
+              "photosynthesis stops; snail and pondweed both respire"
+            ],
+            "ignore": [
+              "water becomes more acidic (true alongside CO2 rise)"
+            ],
+            "reject": [
+              "turns purple in the dark",
+              "pondweed stops respiring in the dark"
             ]
           }
         }
@@ -547,7 +639,19 @@
                 "code": "A1",
                 "text": "= <b>1.6%</b> (to 2 s.f.)"
               }
-            ]
+            ],
+            "accept": [
+              "peaks April (425 ppm), minimum October (418 ppm)",
+              "1.6% (to 2 s.f.)"
+            ],
+            "ignore": [
+              "unrounded 1.65% for M1 only (A1 requires 2 s.f.)"
+            ],
+            "reject": [
+              "dividing 7 by 418 instead of 425",
+              "stating CO2 stays constant all year"
+            ],
+            "ecf": "Allow ECF for A1 rounding to 2 s.f. from an incorrect M1 percentage"
           }
         },
         {
@@ -581,7 +685,19 @@
                 "code": "MP3",
                 "text": "<b>October–April (autumn/winter):</b> deciduous trees lose leaves and light/temperature fall, so photosynthesis drops while <b>respiration by organisms and decomposers</b> (breaking down fallen leaves) continues to release CO₂"
               }
-            ]
+            ],
+            "accept": [
+              "spring/summer: more light & leaves → photosynthesis > respiration",
+              "autumn/winter: leaves fall → respiration/decay > photosynthesis"
+            ],
+            "ignore": [
+              "more fossil fuels burned in winter (question asks biologically)"
+            ],
+            "reject": [
+              "plants do not respire in summer",
+              "decomposers stop releasing CO2 in autumn"
+            ],
+            "ora": true
           }
         }
       ],
@@ -640,6 +756,17 @@
                 "code": "S",
                 "text": "<b>Same:</b> keep <b>soil moisture content, oxygen supply / flask volume, pH and light conditions (darkness)</b> constant"
               }
+            ],
+            "accept": [
+              "water baths at 5 temperatures; sterile/boiled control",
+              "CO2 sensor or timed hydrogencarbonate colour change"
+            ],
+            "ignore": [
+              "limewater turning milky (accepted alongside indicator)"
+            ],
+            "reject": [
+              "no control or only 1–2 temperatures tested",
+              "changing leaf mass or moisture between flasks"
             ]
           }
         },
@@ -667,6 +794,17 @@
                 "code": "MP2",
                 "text": "High temperature <b>denatures the respiratory and digestive enzymes</b> of the soil decomposers (active sites change shape) and kills the microorganisms"
               }
+            ],
+            "accept": [
+              "zero / almost zero CO2 released",
+              "decomposer enzymes denature and microbes die"
+            ],
+            "ignore": [
+              "too hot for decomposers without naming enzymes/denaturing"
+            ],
+            "reject": [
+              "enzymes are killed / die",
+              "active site melts at 75 °C"
             ]
           }
         }
@@ -739,7 +877,17 @@
                 "code": "M2",
                 "text": "(ii) After clearance: −95 + 65 + 80 + 45 = <b>+95 Mt C/yr</b> (net release of 95 Mt C/yr to the atmosphere)"
               }
-            ]
+            ],
+            "accept": [
+              "(i) 0 Mt C/yr; (ii) +95 Mt C/yr (or 95 released)"
+            ],
+            "ignore": [
+              "omitting + sign if \"net release\" is stated"
+            ],
+            "reject": [
+              "adding photosynthesis as positive (+180 / +95)"
+            ],
+            "ecf": "Allow 1 mark for correct sign convention even with one arithmetic slip"
           }
         },
         {
@@ -773,6 +921,17 @@
                 "code": "MP3",
                 "text": "<b>Decomposers (bacteria and fungi)</b> break down dead roots/stumps and carry out <b>respiration</b>, releasing extra CO₂ (+65 to +80 Mt C/yr)"
               }
+            ],
+            "accept": [
+              "less photosynthesis (−180 to −95)",
+              "more combustion (+5 to +45) and decay respiration (+65 to +80)"
+            ],
+            "ignore": [
+              "general global warming effects"
+            ],
+            "reject": [
+              "only combustion increases CO2 (ignores photosynthesis & decay)",
+              "decomposers absorb CO2"
             ]
           }
         },
@@ -800,6 +959,16 @@
                 "code": "MP2",
                 "text": "Only half the cleared land is replanted and <b>decomposition of remaining dead wood</b> continues releasing CO₂, so returning to carbon balance will take <b>many decades</b>"
               }
+            ],
+            "accept": [
+              "saplings have tiny leaf area compared with mature trees",
+              "only half replanted + dead wood keeps decomposing"
+            ],
+            "ignore": [
+              "planting trees is good without evaluating the 1-year claim"
+            ],
+            "reject": [
+              "agreeing saplings immediately offset 95 Mt C/yr"
             ]
           }
         }

@@ -48,6 +48,12 @@
             "reject": [
               "field lines cross each other",
               "South to North"
+            ],
+            "accept": [
+              "closer / denser field lines show a stronger magnetic field"
+            ],
+            "ignore": [
+              "references to field lines inside the magnet"
             ]
           }
         },
@@ -79,6 +85,13 @@
                 "code": "MP3",
                 "text": "Repeat step-by-step around to the South pole, join the dots with a smooth curve, and add an <b>N → S arrow</b>"
               }
+            ],
+            "accept": [
+              "use several small plotting compasses placed end-to-end along the curve"
+            ],
+            "reject": [
+              "iron filings alone (they do not show field direction)",
+              "arrows drawn from S to N"
             ]
           }
         }
@@ -126,6 +139,14 @@
                 "code": "MP3",
                 "text": "Field lines are <b>equally spaced</b> (pointing from N to S)"
               }
+            ],
+            "accept": [
+              "unlike poles facing (N facing S)",
+              "straight, parallel, evenly spaced lines"
+            ],
+            "reject": [
+              "like poles facing (creates a neutral point, not uniform field)",
+              "curved lines in the gap"
             ]
           }
         },
@@ -153,6 +174,13 @@
                 "code": "MP2",
                 "text": "<b>Tap the card gently</b> so the filings align along the field lines (Note: compass still needed to find direction)"
               }
+            ],
+            "accept": [
+              "card over magnets, sprinkle filings lightly, tap gently to align"
+            ],
+            "reject": [
+              "iron filings show the N → S direction of the field",
+              "putting filings directly onto bare magnets"
             ]
           }
         }
@@ -225,6 +253,13 @@
                 "code": "MP2",
                 "text": "Both an unmagnetised magnetic material (soft iron, Rod Q) and an opposite pole are <b>attracted</b>"
               }
+            ],
+            "accept": [
+              "only repulsion proves an object is already a permanent magnet"
+            ],
+            "reject": [
+              "Rod Q is a permanent magnet because both ends attract",
+              "attraction proves magnetism"
             ]
           }
         },
@@ -255,7 +290,11 @@
               }
             ],
             "reject": [
-              "all metals are magnetic"
+              "all metals are magnetic",
+              "iron has two permanent South poles"
+            ],
+            "accept": [
+              "temporary opposite pole induced in soft iron; copper and aluminium are non-magnetic"
             ]
           }
         }
@@ -299,6 +338,13 @@
                 "code": "MP2",
                 "text": "Steel is <b>harder to magnetise</b> but <b>retains its magnetism permanently</b>"
               }
+            ],
+            "ora": true,
+            "accept": [
+              "soft iron magnetises and demagnetises easily; steel retains magnetism"
+            ],
+            "reject": [
+              "\"soft\" means physically bendy / squishy metal"
             ]
           }
         },
@@ -328,6 +374,13 @@
                 "code": "MP2",
                 "text": "The crane would be <b>unable to release / drop</b> the scrap iron load"
               }
+            ],
+            "accept": [
+              "steel stays magnetised after current stops so scrap metal stays stuck"
+            ],
+            "reject": [
+              "steel cannot be magnetised by an electromagnet",
+              "steel is non-magnetic"
             ]
           }
         }
@@ -381,6 +434,13 @@
                 "code": "MP3",
                 "text": "When the bar magnet is removed, soft iron <b>loses its induced magnetism immediately</b> and the paperclips fall apart"
               }
+            ],
+            "accept": [
+              "induced N at top, S at bottom; chain collapses when magnet leaves"
+            ],
+            "reject": [
+              "top of paperclip is South pole (like poles repel)",
+              "paperclips stay permanently magnetised"
             ]
           }
         },
@@ -404,6 +464,12 @@
                 "code": "MP1",
                 "text": "Magnetic field strength decreases with distance from the pole, so the magnetic force is weaker than the paperclip's weight"
               }
+            ],
+            "accept": [
+              "field weakens with distance so upward magnetic pull is less than weight"
+            ],
+            "reject": [
+              "magnetism runs out after three objects regardless of strength"
             ]
           }
         }
@@ -459,6 +525,13 @@
                 "code": "MP3",
                 "text": "At the exact midpoint there is a <b>neutral point</b> where the two opposite fields cancel to zero"
               }
+            ],
+            "accept": [
+              "arrows out of both N poles, curving outwards; zero-field neutral point midway"
+            ],
+            "reject": [
+              "field lines crossing each other",
+              "field lines joining straight from one N pole to the other"
             ]
           }
         },
@@ -482,6 +555,12 @@
                 "code": "MP1",
                 "text": "They <b>repel</b> (push each other apart)"
               }
+            ],
+            "accept": [
+              "push away from each other (repulsion)"
+            ],
+            "reject": [
+              "attract / pull together"
             ]
           }
         }
@@ -533,6 +612,13 @@
                 "code": "MP3",
                 "text": "Uniform field is shown by <b>straight, parallel, equally spaced field lines</b> across the gap between the two poles"
               }
+            ],
+            "accept": [
+              "multiple compasses lined up across the gap showing parallel lines"
+            ],
+            "reject": [
+              "using iron filings instead of plotting compasses (question specifies compasses)",
+              "arrows pointing S → N"
             ]
           }
         },
@@ -594,6 +680,13 @@
                 "code": "MP3",
                 "text": "<b>Rod Z = non-magnetic (copper/aluminium):</b> shows no magnetic attraction and zero induced magnetism (0 tacks)"
               }
+            ],
+            "accept": [
+              "soft iron loses all tacks; steel keeps most; non-magnetic lifts none"
+            ],
+            "reject": [
+              "identifying Rod X as steel or Rod Y as soft iron",
+              "calling Rod Z a magnet"
             ]
           }
         },
@@ -622,6 +715,12 @@
                 "code": "MP2",
                 "text": "<b>Repulsion</b> between two poles is the only sure test that an object is already a permanent magnet"
               }
+            ],
+            "accept": [
+              "unmagnetised iron also attracts via induced magnetism; repulsion is the only proof"
+            ],
+            "reject": [
+              "strong attraction proves Rod X is a permanent magnet"
             ]
           }
         }
@@ -678,6 +777,13 @@
                 "code": "A1",
                 "text": "<i>I</i> = <b>4.0 A</b>"
               }
+            ],
+            "accept": [
+              "I = 12 ÷ 3.0 = 4 A"
+            ],
+            "reject": [
+              "12 × 3.0 = 36 A",
+              "3.0 ÷ 12 = 0.25 A"
             ]
           }
         },
@@ -706,6 +812,14 @@
                 "code": "MP2",
                 "text": "The concentric magnetic field lines are <b>closer together at P</b> and spread further apart at Q"
               }
+            ],
+            "ora": true,
+            "accept": [
+              "stronger at P because concentric field lines are closer together"
+            ],
+            "reject": [
+              "field is uniform everywhere around a straight wire",
+              "stronger at Q because circles are larger"
             ]
           }
         },
@@ -734,6 +848,14 @@
                 "code": "MP2",
                 "text": "Halving the voltage halves the current (to 2.0 A), making the magnetic field <b>weaker</b> (field lines spaced further apart)"
               }
+            ],
+            "accept": [
+              "direction reverses to clockwise",
+              "field becomes weaker (wider circle spacing)"
+            ],
+            "reject": [
+              "field lines change from circles to straight lines",
+              "reversing terminals stops the magnetic field"
             ]
           }
         }

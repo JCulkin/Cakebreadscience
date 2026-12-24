@@ -77,6 +77,17 @@
                 "code": "MP4",
                 "text": "Diffusion alone would be <b>too slow</b> to supply oxygen/glucose and remove waste"
               }
+            ],
+            "accept": [
+              "low SA:V ratio and long diffusion distance",
+              "high metabolic demand for O2 and glucose"
+            ],
+            "ignore": [
+              "mammals are big without linking to SA:V or diffusion"
+            ],
+            "reject": [
+              "diffusion stops completely in large animals",
+              "cells do not need diffusion across capillaries"
             ]
           }
         }
@@ -175,6 +186,17 @@
                 "code": "MP2",
                 "text": "Cut <b>phloem</b> stops <b>sucrose / sugars</b> reaching the roots for respiration"
               }
+            ],
+            "accept": [
+              "xylem still carries water up to leaves",
+              "no sucrose reaches roots for respiration"
+            ],
+            "ignore": [
+              "phloem carries food without naming sugar/sucrose or respiration"
+            ],
+            "reject": [
+              "xylem transports sucrose or amino acids",
+              "roots photosynthesise to make their own glucose"
             ]
           }
         }
@@ -254,6 +276,17 @@
                 "code": "MP2",
                 "text": "<b>No nucleus</b> leaves more space for <b>haemoglobin</b>, which binds oxygen reversibly (oxyhaemoglobin)"
               }
+            ],
+            "accept": [
+              "biconcave shape increases SA:V ratio",
+              "no nucleus gives more room for haemoglobin"
+            ],
+            "ignore": [
+              "small and flexible (unless linked to capillaries)"
+            ],
+            "reject": [
+              "haemoglobin carries carbon dioxide only",
+              "red blood cells have a small nucleus"
             ]
           }
         },
@@ -448,6 +481,17 @@
                 "code": "MP2",
                 "text": "<b>Valves prevent backflow</b> of low-pressure blood returning to the heart"
               }
+            ],
+            "accept": [
+              "low blood pressure → less resistance in wide lumen",
+              "valves stop blood flowing backwards"
+            ],
+            "ignore": [
+              "veins have thin walls (not asked here)"
+            ],
+            "reject": [
+              "veins carry blue blood",
+              "all veins carry deoxygenated blood (forgets pulmonary vein)"
             ]
           }
         }
@@ -540,6 +584,17 @@
                 "code": "MP3",
                 "text": "Anaerobic respiration (lactic acid) so cardiac muscle cells <b>stop contracting / die</b>"
               }
+            ],
+            "accept": [
+              "fatty deposits / clot narrow or block coronary artery",
+              "less O2/glucose → heart muscle cells die"
+            ],
+            "ignore": [
+              "aorta or vena cava blocked"
+            ],
+            "reject": [
+              "coronary artery supplies blood to the lungs",
+              "heart muscle absorbs O2 directly from chambers"
             ]
           }
         }

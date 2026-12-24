@@ -7,15 +7,27 @@
     {
       "id": "C4d-01",
       "title": "Alkene functional group, general formula and unsaturation",
-      "spec": ["C4.23", "C4.24", "C4.25"],
+      "spec": [
+        "C4.23",
+        "C4.24",
+        "C4.25"
+      ],
       "level": "foundation",
       "stimulus": "The diagram shows the displayed formula of the simplest member of the alkene homologous series.",
-      "diagram": { "source": "dg", "maker": "displayed", "hard": false, "seed": 10 },
+      "diagram": {
+        "source": "dg",
+        "maker": "displayed",
+        "hard": false,
+        "seed": 10
+      },
       "parts": [
         {
           "label": "a",
           "command": "State",
-          "spec": ["C4.23", "C4.24"],
+          "spec": [
+            "C4.23",
+            "C4.24"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -26,16 +38,34 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "(i) <b>Ethene</b>" },
-              { "code": "MP2", "text": "(ii) Carbon–carbon double bond: <b>&gt;C=C&lt;</b> (or C=C)" },
-              { "code": "MP3", "text": "(iii) <b>CₙH₂ₙ</b>" }
+              {
+                "code": "MP1",
+                "text": "(i) <b>Ethene</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "(ii) Carbon–carbon double bond: <b>&gt;C=C&lt;</b> (or C=C)"
+              },
+              {
+                "code": "MP3",
+                "text": "(iii) <b>CₙH₂ₙ</b>"
+              }
+            ],
+            "accept": [
+              "(i) ethene; (ii) C=C double bond; (iii) CnH2n"
+            ],
+            "reject": [
+              "(i) ethane",
+              "(iii) CnH2n+2"
             ]
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["C4.25"],
+          "spec": [
+            "C4.25"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -46,15 +76,31 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "<b>Hydrocarbon</b>: made of carbon and hydrogen atoms <b>only</b>" },
-              { "code": "MP2", "text": "<b>Unsaturated</b>: contain at least one <b>C=C double covalent bond</b>" }
+              {
+                "code": "MP1",
+                "text": "<b>Hydrocarbon</b>: made of carbon and hydrogen atoms <b>only</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Unsaturated</b>: contain at least one <b>C=C double covalent bond</b>"
+              }
+            ],
+            "accept": [
+              "carbon and hydrogen only; contains at least one C=C double bond"
+            ],
+            "reject": [
+              "contains carbon and hydrogen (without 'only')",
+              "contains only single bonds"
             ]
           }
         },
         {
           "label": "c",
           "command": "Explain",
-          "spec": ["C4.23", "C4.24"],
+          "spec": [
+            "C4.23",
+            "C4.24"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -65,7 +111,16 @@
           "markScheme": {
             "rule": "1 mark",
             "points": [
-              { "code": "MP1", "text": "A <b>C=C double bond</b> requires at least <b>two carbon atoms</b>" }
+              {
+                "code": "MP1",
+                "text": "A <b>C=C double bond</b> requires at least <b>two carbon atoms</b>"
+              }
+            ],
+            "accept": [
+              "need at least 2 carbon atoms to form a C=C double bond"
+            ],
+            "reject": [
+              "carbon can only form two bonds"
             ]
           }
         }
@@ -78,15 +133,24 @@
     {
       "id": "C4d-02",
       "title": "Structures and isomers of alkenes up to C₄",
-      "spec": ["C4.26"],
+      "spec": [
+        "C4.26"
+      ],
       "level": "core",
       "stimulus": "The diagram shows the displayed formula of an alkene containing three carbon atoms.",
-      "diagram": { "source": "dg", "maker": "displayed", "hard": false, "seed": 5 },
+      "diagram": {
+        "source": "dg",
+        "maker": "displayed",
+        "hard": false,
+        "seed": 5
+      },
       "parts": [
         {
           "label": "a",
           "command": "Identify",
-          "spec": ["C4.26"],
+          "spec": [
+            "C4.26"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -97,15 +161,30 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Name: <b>propene</b>" },
-              { "code": "MP2", "text": "Structural formula: <b>CH₂=CHCH₃</b> (accept CH₃CH=CH₂)" }
+              {
+                "code": "MP1",
+                "text": "Name: <b>propene</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Structural formula: <b>CH₂=CHCH₃</b> (accept CH₃CH=CH₂)"
+              }
+            ],
+            "accept": [
+              "propene; CH₃CH=CH₂ or CH₂=CHCH₃"
+            ],
+            "reject": [
+              "propane (saturated alkane instead of alkene)",
+              "C₃H₆ (molecular, not structural formula)"
             ]
           }
         },
         {
           "label": "b",
           "command": "Write",
-          "spec": ["C4.26"],
+          "spec": [
+            "C4.26"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -116,17 +195,30 @@
           "markScheme": {
             "rule": "3 marks (1 mark for both names; 1 mark each for correct structural formula)",
             "points": [
-              { "code": "MP1", "text": "Names: <b>but-1-ene</b> AND <b>but-2-ene</b>" },
-              { "code": "MP2", "text": "but-1-ene: <b>CH₂=CHCH₂CH₃</b>" },
-              { "code": "MP3", "text": "but-2-ene: <b>CH₃CH=CHCH₃</b>" }
+              {
+                "code": "MP1",
+                "text": "Names: <b>but-1-ene</b> AND <b>but-2-ene</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "but-1-ene: <b>CH₂=CHCH₂CH₃</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "but-2-ene: <b>CH₃CH=CHCH₃</b>"
+              }
             ],
-            "accept": ["accurately drawn displayed formulae"]
+            "accept": [
+              "accurately drawn displayed formulae"
+            ]
           }
         },
         {
           "label": "c",
           "command": "Write",
-          "spec": ["C4.26"],
+          "spec": [
+            "C4.26"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -137,7 +229,17 @@
           "markScheme": {
             "rule": "1 mark",
             "points": [
-              { "code": "MP1", "text": "<b>CH₂=C(CH₃)₂</b> (methylpropene)" }
+              {
+                "code": "MP1",
+                "text": "<b>CH₂=C(CH₃)₂</b> (methylpropene)"
+              }
+            ],
+            "accept": [
+              "displayed formula of methylpropene"
+            ],
+            "reject": [
+              "unbranched but-1-ene or but-2-ene",
+              "carbon with 5 bonds"
             ]
           }
         }
@@ -150,21 +252,38 @@
     {
       "id": "C4d-03",
       "title": "Testing for unsaturation using bromine water",
-      "spec": ["C4.25", "C4.28"],
+      "spec": [
+        "C4.25",
+        "C4.28"
+      ],
       "level": "core",
       "stimulus": "Two unlabelled reagent bottles contain colourless liquid hydrocarbons: one is <b>hexane (C₆H₁₄)</b> and the other is <b>hex-1-ene (C₆H₁₂)</b>. A student adds 2 cm³ of bromine water to separate samples of Liquid P and Liquid Q and shakes both tubes.",
       "table": {
-        "headers": ["Sample", "Initial appearance of bromine water", "Final appearance after shaking"],
+        "headers": [
+          "Sample",
+          "Initial appearance of bromine water",
+          "Final appearance after shaking"
+        ],
         "rows": [
-          ["Liquid P", "Orange-brown", "Stays orange-brown"],
-          ["Liquid Q", "Orange-brown", "Turns colourless immediately"]
+          [
+            "Liquid P",
+            "Orange-brown",
+            "Stays orange-brown"
+          ],
+          [
+            "Liquid Q",
+            "Orange-brown",
+            "Turns colourless immediately"
+          ]
         ]
       },
       "parts": [
         {
           "label": "a",
           "command": "Deduce",
-          "spec": ["C4.28"],
+          "spec": [
+            "C4.28"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -175,16 +294,28 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "<b>Liquid Q</b> is hex-1-ene" },
-              { "code": "MP2", "text": "Alkenes <b>decolourise bromine water</b> (turns it from orange-brown to <b>colourless</b>), whereas alkanes (P) leave it orange-brown" }
+              {
+                "code": "MP1",
+                "text": "<b>Liquid Q</b> is hex-1-ene"
+              },
+              {
+                "code": "MP2",
+                "text": "Alkenes <b>decolourise bromine water</b> (turns it from orange-brown to <b>colourless</b>), whereas alkanes (P) leave it orange-brown"
+              }
             ],
-            "reject": ["turns clear", "becomes discoloured"]
+            "reject": [
+              "turns clear",
+              "becomes discoloured"
+            ]
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["C4.25", "C4.28"],
+          "spec": [
+            "C4.25",
+            "C4.28"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -195,9 +326,23 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Liquid Q (hex-1-ene) is <b>unsaturated</b> and contains a reactive <b>C=C double bond</b>" },
-              { "code": "MP2", "text": "Liquid P (hexane) is <b>saturated</b> and contains only C–C single bonds" }
-            ]
+              {
+                "code": "MP1",
+                "text": "Liquid Q (hex-1-ene) is <b>unsaturated</b> and contains a reactive <b>C=C double bond</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Liquid P (hexane) is <b>saturated</b> and contains only C–C single bonds"
+              }
+            ],
+            "accept": [
+              "hex-1-ene has a C=C double bond; hexane has only C–C single bonds"
+            ],
+            "reject": [
+              "hexane has a double bond",
+              "alkenes undergo substitution with bromine water"
+            ],
+            "ora": true
           }
         }
       ],
@@ -209,14 +354,18 @@
     {
       "id": "C4d-04",
       "title": "Addition reactions of alkenes with bromine",
-      "spec": ["C4.27"],
+      "spec": [
+        "C4.27"
+      ],
       "level": "core",
       "stimulus": "When gaseous alkenes are bubbled through bromine at room temperature, a rapid addition reaction produces a colourless dibromoalkane.",
       "parts": [
         {
           "label": "a",
           "command": "Write",
-          "spec": ["C4.27"],
+          "spec": [
+            "C4.27"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -227,15 +376,30 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "<b>C₂H₄ + Br₂ → C₂H₄Br₂</b>" },
-              { "code": "MP2", "text": "<b>1,2-dibromoethane</b> (accept dibromoethane)" }
+              {
+                "code": "MP1",
+                "text": "<b>C₂H₄ + Br₂ → C₂H₄Br₂</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>1,2-dibromoethane</b> (accept dibromoethane)"
+              }
+            ],
+            "accept": [
+              "dibromoethane; C₂H₄ + Br₂ → CH₂BrCH₂Br"
+            ],
+            "reject": [
+              "C₂H₄ + Br₂ → C₂H₃Br + HBr (substitution)",
+              "bromoethene (double bond has opened)"
             ]
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["C4.27"],
+          "spec": [
+            "C4.27"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -246,9 +410,25 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "Structural formula: <b>CH₃CHBrCH₂Br</b> (1,2-dibromopropane)" },
-              { "code": "MP2", "text": "The <b>C=C double bond opens up</b> into a C–C single bond and one Br atom bonds to each of the two carbon atoms" },
-              { "code": "MP3", "text": "<b>Only one product</b> is formed (no hydrogen atoms are replaced and no HBr is released)" }
+              {
+                "code": "MP1",
+                "text": "Structural formula: <b>CH₃CHBrCH₂Br</b> (1,2-dibromopropane)"
+              },
+              {
+                "code": "MP2",
+                "text": "The <b>C=C double bond opens up</b> into a C–C single bond and one Br atom bonds to each of the two carbon atoms"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Only one product</b> is formed (no hydrogen atoms are replaced and no HBr is released)"
+              }
+            ],
+            "accept": [
+              "C=C opens to C–C; two Br atoms add to give one product"
+            ],
+            "reject": [
+              "HBr is formed as a by-product",
+              "CH₃CH₂CHBr₂ (both Br on same carbon)"
             ]
           }
         }
@@ -261,14 +441,19 @@
     {
       "id": "C4d-05",
       "title": "Comparing bromine reactions of alkanes and alkenes",
-      "spec": ["C4.27", "C4.28"],
+      "spec": [
+        "C4.27",
+        "C4.28"
+      ],
       "level": "higher",
       "stimulus": "Both ethane (C₂H₆) and ethene (C₂H₄) can react with bromine under suitable conditions, but by different reaction types.",
       "parts": [
         {
           "label": "a",
           "command": "Complete",
-          "spec": ["C4.27"],
+          "spec": [
+            "C4.27"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -277,28 +462,69 @@
           "marks": 4,
           "text": "Complete the table comparing the reactions of <b>ethane</b> and <b>ethene</b> with bromine.",
           "table": {
-            "headers": ["Feature", "Ethane + bromine", "Ethene + bromine"],
+            "headers": [
+              "Feature",
+              "Ethane + bromine",
+              "Ethene + bromine"
+            ],
             "rows": [
-              ["Type of reaction", "(i) ………", "Addition"],
-              ["Condition required", "Ultraviolet (UV) radiation", "(ii) ………"],
-              ["Number of products formed", "2", "(iii) ………"],
-              ["Balanced equation", "C₂H₆ + Br₂ → C₂H₅Br + HBr", "(iv) ………"]
+              [
+                "Type of reaction",
+                "(i) ………",
+                "Addition"
+              ],
+              [
+                "Condition required",
+                "Ultraviolet (UV) radiation",
+                "(ii) ………"
+              ],
+              [
+                "Number of products formed",
+                "2",
+                "(iii) ………"
+              ],
+              [
+                "Balanced equation",
+                "C₂H₆ + Br₂ → C₂H₅Br + HBr",
+                "(iv) ………"
+              ]
             ]
           },
           "markScheme": {
             "rule": "1 mark per gap (max 4)",
             "points": [
-              { "code": "MP1", "text": "(i) <b>Substitution</b> (accept mono-substitution)" },
-              { "code": "MP2", "text": "(ii) <b>Room temperature / no UV light needed</b>" },
-              { "code": "MP3", "text": "(iii) <b>1</b>" },
-              { "code": "MP4", "text": "(iv) <b>C₂H₄ + Br₂ → C₂H₄Br₂</b>" }
+              {
+                "code": "MP1",
+                "text": "(i) <b>Substitution</b> (accept mono-substitution)"
+              },
+              {
+                "code": "MP2",
+                "text": "(ii) <b>Room temperature / no UV light needed</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "(iii) <b>1</b>"
+              },
+              {
+                "code": "MP4",
+                "text": "(iv) <b>C₂H₄ + Br₂ → C₂H₄Br₂</b>"
+              }
+            ],
+            "accept": [
+              "(ii) no UV / dark / room temp; (iv) C₂H₄ + Br₂ → CH₂BrCH₂Br"
+            ],
+            "reject": [
+              "(i) addition for ethane",
+              "(iii) 2 products for ethene"
             ]
           }
         },
         {
           "label": "b",
           "command": "Suggest",
-          "spec": ["C4.28"],
+          "spec": [
+            "C4.28"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -309,8 +535,21 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Alkenes decolourise bromine water <b>immediately</b> without UV light" },
-              { "code": "MP2", "text": "In direct sunlight (UV radiation), an <b>alkane would also slowly react and decolourise</b> the bromine, causing a false positive" }
+              {
+                "code": "MP1",
+                "text": "Alkenes decolourise bromine water <b>immediately</b> without UV light"
+              },
+              {
+                "code": "MP2",
+                "text": "In direct sunlight (UV radiation), an <b>alkane would also slowly react and decolourise</b> the bromine, causing a false positive"
+              }
+            ],
+            "accept": [
+              "sunlight supplies UV, making alkanes slowly decolourise bromine too"
+            ],
+            "reject": [
+              "alkenes need UV light to react",
+              "bromine water evaporates immediately in light"
             ]
           }
         }
@@ -323,14 +562,21 @@
     {
       "id": "C4d-06",
       "title": "Deducing an alkene from Mr and predicting its dibromoalkane",
-      "spec": ["C4.24", "C4.26", "C4.27"],
+      "spec": [
+        "C4.24",
+        "C4.26",
+        "C4.27"
+      ],
       "level": "higher",
       "stimulus": "An unbranched hydrocarbon <b>W</b> decolourises bromine water immediately and has a relative formula mass (Mᵣ) of <b>56</b>. (Relative atomic masses: C = 12, H = 1, Br = 80.)",
       "parts": [
         {
           "label": "a",
           "command": "Calculate",
-          "spec": ["C4.24", "C4.26"],
+          "spec": [
+            "C4.24",
+            "C4.26"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -342,16 +588,35 @@
             "style": "calc",
             "rule": "3 marks",
             "points": [
-              { "code": "M1", "text": "12n + 2n = 56 → <b>14n = 56</b>" },
-              { "code": "M2", "text": "<b>n = 4</b>, so molecular formula = <b>C₄H₈</b>" },
-              { "code": "M3", "text": "<b>but-1-ene</b> OR <b>but-2-ene</b>" }
-            ]
+              {
+                "code": "M1",
+                "text": "12n + 2n = 56 → <b>14n = 56</b>"
+              },
+              {
+                "code": "M2",
+                "text": "<b>n = 4</b>, so molecular formula = <b>C₄H₈</b>"
+              },
+              {
+                "code": "M3",
+                "text": "<b>but-1-ene</b> OR <b>but-2-ene</b>"
+              }
+            ],
+            "accept": [
+              "14n = 56 → n = 4; C₄H₈; but-1-ene or but-2-ene"
+            ],
+            "reject": [
+              "just 'butene' without position number",
+              "using 14n + 2 = 56"
+            ],
+            "ecf": "Allow M3 naming ECF for an unbranched alkene matching an integer n from M2"
           }
         },
         {
           "label": "b",
           "command": "Calculate",
-          "spec": ["C4.27"],
+          "spec": [
+            "C4.27"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -363,10 +628,27 @@
             "style": "calc",
             "rule": "3 marks",
             "points": [
-              { "code": "M1", "text": "Product formula is C₄H₈Br₂: Mᵣ = 56 + (2 × 80)" },
-              { "code": "M2", "text": "Mᵣ = <b>216</b>" },
-              { "code": "M3", "text": "Structural formula from but-2-ene: <b>CH₃CHBrCHBrCH₃</b> (2,3-dibromobutane)" }
-            ]
+              {
+                "code": "M1",
+                "text": "Product formula is C₄H₈Br₂: Mᵣ = 56 + (2 × 80)"
+              },
+              {
+                "code": "M2",
+                "text": "Mᵣ = <b>216</b>"
+              },
+              {
+                "code": "M3",
+                "text": "Structural formula from but-2-ene: <b>CH₃CHBrCHBrCH₃</b> (2,3-dibromobutane)"
+              }
+            ],
+            "accept": [
+              "Mr = 216 (no units); CH₃CHBrCHBrCH₃"
+            ],
+            "reject": [
+              "56 + 80 = 136 (only adding one Br atom)",
+              "216 g (Mr has no units)"
+            ],
+            "ecf": "Allow M1/M2 ECF using W's molecular formula from (a) + 160 for Br₂"
           }
         }
       ],
@@ -378,22 +660,41 @@
     {
       "id": "C4d-07",
       "title": "Quantitative bromine-water practical evaluation and alkene addition calculation",
-      "spec": ["C4.24", "C4.26", "C4.27", "C4.28"],
+      "spec": [
+        "C4.24",
+        "C4.26",
+        "C4.27",
+        "C4.28"
+      ],
       "level": "stretch",
       "stimulus": "A student compares the unsaturation of equal 2.0 cm³ samples of three colourless liquid hydrocarbons (<b>A</b>, <b>B</b> and <b>C</b>) in the dark by adding aqueous bromine water drop-by-drop from a dropping pipette, shaking after each drop until the orange-brown colour just persists.",
       "table": {
-        "headers": ["Hydrocarbon sample", "Drops of bromine water needed before orange colour persists"],
+        "headers": [
+          "Hydrocarbon sample",
+          "Drops of bromine water needed before orange colour persists"
+        ],
         "rows": [
-          ["A (saturated alkane)", "1"],
-          ["B (alkene with one C=C bond)", "18"],
-          ["C (polyunsaturated alkene with two C=C bonds)", "36"]
+          [
+            "A (saturated alkane)",
+            "1"
+          ],
+          [
+            "B (alkene with one C=C bond)",
+            "18"
+          ],
+          [
+            "C (polyunsaturated alkene with two C=C bonds)",
+            "36"
+          ]
         ]
       },
       "parts": [
         {
           "label": "a",
           "command": "Evaluate",
-          "spec": ["C4.28"],
+          "spec": [
+            "C4.28"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -404,17 +705,39 @@
           "markScheme": {
             "rule": "Any 3 from 4",
             "points": [
-              { "code": "MP1", "text": "<b>Dark / no UV light:</b> prevents saturated alkanes (A) undergoing UV substitution with bromine, avoiding a false positive" },
-              { "code": "MP2", "text": "<b>A vs B:</b> A is saturated (no C=C bond) so the first drop remains orange-brown, whereas B is unsaturated (C=C bond) and <b>decolourises bromine water</b> until all double bonds have reacted" },
-              { "code": "MP3", "text": "<b>Control variable:</b> keep the <b>concentration of bromine water</b>, <b>drop size (same pipette)</b>, or <b>moles/volume of hydrocarbon</b> identical across all samples (and repeat for a mean)" },
-              { "code": "MP4", "text": "Sample C requires twice as many drops (36 vs 18) because each molecule contains <b>two C=C double bonds</b>" }
+              {
+                "code": "MP1",
+                "text": "<b>Dark / no UV light:</b> prevents saturated alkanes (A) undergoing UV substitution with bromine, avoiding a false positive"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>A vs B:</b> A is saturated (no C=C bond) so the first drop remains orange-brown, whereas B is unsaturated (C=C bond) and <b>decolourises bromine water</b> until all double bonds have reacted"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Control variable:</b> keep the <b>concentration of bromine water</b>, <b>drop size (same pipette)</b>, or <b>moles/volume of hydrocarbon</b> identical across all samples (and repeat for a mean)"
+              },
+              {
+                "code": "MP4",
+                "text": "Sample C requires twice as many drops (36 vs 18) because each molecule contains <b>two C=C double bonds</b>"
+              }
+            ],
+            "accept": [
+              "dark stops UV alkane substitution; same pipette/bromine concentration"
+            ],
+            "reject": [
+              "Sample A is an alkene",
+              "bromine water turns clear instead of colourless"
             ]
           }
         },
         {
           "label": "b",
           "command": "Deduce",
-          "spec": ["C4.24", "C4.26"],
+          "spec": [
+            "C4.24",
+            "C4.26"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -425,14 +748,26 @@
           "markScheme": {
             "rule": "1 mark (both required)",
             "points": [
-              { "code": "MP1", "text": "Molecular formula: <b>C₃H₆</b> AND structural formula: <b>CH₂=CHCH₃</b> (accept CH₃CH=CH₂, propene)" }
+              {
+                "code": "MP1",
+                "text": "Molecular formula: <b>C₃H₆</b> AND structural formula: <b>CH₂=CHCH₃</b> (accept CH₃CH=CH₂, propene)"
+              }
+            ],
+            "accept": [
+              "C₃H₆ and CH₃CH=CH₂"
+            ],
+            "reject": [
+              "giving only one of the two formulae",
+              "C₃H₈ (alkane instead of alkene)"
             ]
           }
         },
         {
           "label": "c",
           "command": "Calculate",
-          "spec": ["C4.27"],
+          "spec": [
+            "C4.27"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -444,10 +779,27 @@
             "style": "calc",
             "rule": "3 marks (M1, M2, A1)",
             "points": [
-              { "code": "M1", "text": "Moles of propene = 8.4 ÷ 42 = <b>0.20 mol</b>" },
-              { "code": "M2", "text": "1 : 1 molar ratio → moles of C₃H₆Br₂ = 0.20 mol; mass = 0.20 × 202" },
-              { "code": "A1", "text": "Maximum mass = <b>40.4 g</b>" }
-            ]
+              {
+                "code": "M1",
+                "text": "Moles of propene = 8.4 ÷ 42 = <b>0.20 mol</b>"
+              },
+              {
+                "code": "M2",
+                "text": "1 : 1 molar ratio → moles of C₃H₆Br₂ = 0.20 mol; mass = 0.20 × 202"
+              },
+              {
+                "code": "A1",
+                "text": "Maximum mass = <b>40.4 g</b>"
+              }
+            ],
+            "accept": [
+              "40.4 g"
+            ],
+            "reject": [
+              "using Mr = 80 instead of 160/202",
+              "forgetting units (g)"
+            ],
+            "ecf": "Allow M2/A1 ECF using moles of propene calculated in M1 × 202"
           }
         }
       ],

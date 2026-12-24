@@ -50,6 +50,13 @@
                 "code": "MP3",
                 "text": "Releases a large amount of energy transferred into the <b>kinetic energy store</b> of the fission products"
               }
+            ],
+            "accept": [
+              "splitting into two daughter nuclei, 2–3 neutrons and kinetic energy"
+            ],
+            "reject": [
+              "fission joins two small nuclei together (that is fusion)",
+              "atoms split instead of nuclei splitting"
             ]
           }
         },
@@ -74,6 +81,13 @@
                 "code": "MP1",
                 "text": "The <b>daughter nuclei</b> formed by fission are <b>strongly radioactive</b> (emitting ionising radiation and heat)"
               }
+            ],
+            "accept": [
+              "daughter products are highly radioactive and emit intense ionising radiation / heat"
+            ],
+            "reject": [
+              "water stops all neutrons chemically",
+              "spent rods are only hot, not radioactive"
             ]
           }
         }
@@ -133,6 +147,12 @@
             "reject": [
               "control rods slow down neutrons",
               "moderator absorbs neutrons"
+            ],
+            "accept": [
+              "released neutrons trigger further fissions; moderator slows, control rods absorb"
+            ],
+            "ignore": [
+              "naming heavy water alongside graphite/water as moderator"
             ]
           }
         },
@@ -160,6 +180,13 @@
                 "code": "MP2",
                 "text": "Protecting power-station workers and the surrounding environment from ionising radiation"
               }
+            ],
+            "accept": [
+              "thick concrete/steel absorbs escaping gamma rays and neutrons to protect people"
+            ],
+            "reject": [
+              "concrete stops alpha particles only",
+              "shielding keeps heat inside to generate electricity"
             ]
           }
         }
@@ -205,6 +232,12 @@
             "reject": [
               "nuclear fission",
               "burning hydrogen"
+            ],
+            "accept": [
+              "fusion of hydrogen nuclei into helium"
+            ],
+            "ignore": [
+              "mentioning high temperature and pressure (not asked here)"
             ]
           }
         },
@@ -244,6 +277,13 @@
                 "code": "MP4",
                 "text": "Extremely <b>high pressure (density)</b> packs nuclei closely together so frequent collisions occur"
               }
+            ],
+            "accept": [
+              "mass defect converts to energy; high T and P overcome repulsion"
+            ],
+            "reject": [
+              "nuclei attract electrostatically",
+              "electrons repel to stop fusion"
             ]
           }
         }
@@ -321,6 +361,13 @@
                 "code": "MP2",
                 "text": "<b>Fusion</b> is the <b>joining (fusing)</b> of two small, light nuclei (e.g. ²H and ³H) to form a larger heavier nucleus (⁴He), with a small loss of mass converted into energy"
               }
+            ],
+            "accept": [
+              "fission splits a heavy nucleus; fusion joins two light nuclei"
+            ],
+            "reject": [
+              "swapping fission and fusion definitions",
+              "talking about splitting/joining atoms or molecules instead of nuclei"
             ]
           }
         },
@@ -348,6 +395,13 @@
                 "code": "MP2",
                 "text": "Any solid container wall would vaporise on contact, so hot plasma must be confined using <b>powerful magnetic fields</b> (requiring huge input energy)"
               }
+            ],
+            "accept": [
+              "magnetic containment needed because solid walls melt at ~10⁸ K"
+            ],
+            "reject": [
+              "lack of hydrogen fuel on Earth",
+              "fusion produces more long-lived radioactive waste than fission"
             ]
           }
         }
@@ -397,6 +451,13 @@
                 "code": "MP3",
                 "text": "They <b>absorb almost all free neutrons</b>, stopping the chain reaction immediately"
               }
+            ],
+            "accept": [
+              "rapid exponential fission rise; boron control rods lowered fully to absorb neutrons"
+            ],
+            "reject": [
+              "control rods slow neutrons down during shutdown",
+              "removing control rods stops the reaction"
             ]
           }
         },
@@ -424,6 +485,12 @@
                 "code": "MP2",
                 "text": "Hot coolant boils water in a heat exchanger into high-pressure steam that transfers energy mechanically to the <b>kinetic store</b> of the turbine"
               }
+            ],
+            "accept": [
+              "nuclear → kinetic (fragments) → thermal (coolant/steam) → kinetic (turbine)"
+            ],
+            "reject": [
+              "uranium is burned chemically to boil water"
             ]
           }
         }
@@ -479,6 +546,13 @@
                 "code": "MP4",
                 "text": "Disadvantage 2: High decommissioning / concrete shielding cost and risk of severe radiation release in an accident"
               }
+            ],
+            "accept": [
+              "zero CO₂ in operation, reliable output; radioactive waste, high decommissioning cost"
+            ],
+            "reject": [
+              "nuclear fission releases greenhouse gases like CO₂ during operation",
+              "uranium is a renewable resource"
             ]
           }
         }
@@ -527,6 +601,13 @@
                 "code": "MP2",
                 "text": "<b>Kinetic energy</b> of the daughter nuclei and emitted neutrons"
               }
+            ],
+            "accept": [
+              "X = 3 neutrons and kinetic energy store"
+            ],
+            "reject": [
+              "X = 2 (forgetting the absorbed neutron on the left)",
+              "chemical energy store"
             ]
           }
         },
@@ -563,6 +644,12 @@
             "reject": [
               "control rods slow down neutrons",
               "moderator absorbs neutrons"
+            ],
+            "accept": [
+              "lower control rods to absorb surplus neutrons; moderator slows fast neutrons"
+            ],
+            "ignore": [
+              "references to SCRAM if clearly describing lowering control rods"
             ]
           }
         },
@@ -593,6 +680,13 @@
                 "code": "MP2",
                 "text": "Creating a heavier nucleus results in a small <b>loss of mass</b> which is converted into a huge release of energy"
               }
+            ],
+            "accept": [
+              "high T & P overcome proton repulsion; mass loss releases energy"
+            ],
+            "reject": [
+              "nuclei are negatively charged",
+              "fusion splits heavy hydrogen nuclei"
             ]
           }
         }
@@ -647,6 +741,13 @@
                 "code": "A1",
                 "text": "Wasted thermal power = 3000 − 1050 = <b>1950 MW</b>"
               }
+            ],
+            "ecf": "Allow A1 ECF for 3000 − student's useful power",
+            "accept": [
+              "1.05 GW useful and 1.95 GW wasted"
+            ],
+            "reject": [
+              "3000 ÷ 0.35 = 8571 MW (dividing instead of multiplying)"
             ]
           }
         },
@@ -683,6 +784,12 @@
             "reject": [
               "moderator absorbs neutrons (that is the control rods)",
               "control rods slow down neutrons"
+            ],
+            "accept": [
+              "moderator slows fast neutrons for absorption; control rods absorb surplus neutrons"
+            ],
+            "ignore": [
+              "naming boron or graphite/water as extra detail"
             ]
           }
         },
@@ -710,6 +817,13 @@
                 "code": "MP2",
                 "text": "Absorbs penetrating <b>gamma radiation and stray neutrons</b> escaping the core to protect workers and the public from ionising radiation"
               }
+            ],
+            "accept": [
+              "thick concrete (with steel/lead lining) absorbs escaping gamma rays and neutrons"
+            ],
+            "reject": [
+              "paper or thin aluminium shielding",
+              "shielding only blocks alpha radiation"
             ]
           }
         }

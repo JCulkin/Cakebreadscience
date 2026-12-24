@@ -416,6 +416,12 @@
       ],
       "level": "core",
       "stimulus": "The human digestive system breaks down insoluble food molecules and absorbs soluble nutrients into the bloodstream.",
+      "diagram": {
+        "source": "dg",
+        "maker": "speccell",
+        "hard": false,
+        "seed": 1
+      },
       "parts": [
         {
           "label": "a",
@@ -551,7 +557,8 @@
             "reject": [
               "48 times (subtraction instead of division)",
               "110 000 000 mm (multiplied by 1000)"
-            ]
+            ],
+            "ecf": "Allow 1 mark for correct conversion or ratio if the other step contains an arithmetic slip"
           },
           "course": "SA+DA"
         },
@@ -585,6 +592,17 @@
                 "code": "MP4",
                 "text": "An <b>organ</b> (such as kidney Z) must contain <b>several different tissues</b> working together"
               }
+            ],
+            "accept": [
+              "W is only part of a cell",
+              "organ has two or more different tissues"
+            ],
+            "ignore": [
+              "references to organ systems"
+            ],
+            "reject": [
+              "an organ is one large cell",
+              "a tissue is made of different organs"
             ]
           },
           "course": "SA+DA"

@@ -50,6 +50,10 @@
             ],
             "reject": [
               "35° (measured to mirror surface instead of the normal)"
+            ],
+            "ecf": "Allow M2 ECF stating angle of reflection equals student's angle of incidence",
+            "accept": [
+              "i = 55° and r = 55°"
             ]
           }
         },
@@ -78,6 +82,14 @@
                 "code": "MP2",
                 "text": "Draw a 90° dashed <b>normal</b> at the point of incidence AND straight ruler rays with <b>arrows</b> at equal angles to the normal"
               }
+            ],
+            "accept": [
+              "ruler-drawn straight rays with directional arrows",
+              "equal angles i = r measured to the normal"
+            ],
+            "reject": [
+              "light is a longitudinal wave",
+              "omitting arrows on light rays"
             ]
           }
         }
@@ -136,6 +148,13 @@
             ],
             "reject": [
               "measure angles between the ray and the edge of the glass block"
+            ],
+            "accept": [
+              "use pins or ray-box crosses to trace incident and emergent rays",
+              "normal drawn at 90° to glass surface"
+            ],
+            "ignore": [
+              "mention of repeating for several angles (good practice, extra here)"
             ]
           }
         },
@@ -173,6 +192,10 @@
             "reject": [
               "1.66 (48 ÷ 29 without sine)",
               "0.65 (sin r ÷ sin i < 1)"
+            ],
+            "ecf": "Allow M3 ECF for correct rounding of student's sin i ÷ sin r",
+            "accept": [
+              "1.53 (dimensionless ratio)"
             ]
           }
         }
@@ -226,6 +249,13 @@
                 "code": "MP3",
                 "text": "Angle of incidence must be <b>greater than the critical angle</b> (i > c)"
               }
+            ],
+            "accept": [
+              "incident angle giving a 90° refracted ray along the boundary"
+            ],
+            "reject": [
+              "TIR occurs when light enters glass from air (less dense to denser)",
+              "angle of incidence equal to or less than critical angle"
             ]
           }
         },
@@ -254,6 +284,13 @@
                 "code": "M2",
                 "text": "c = <b>42.1°</b> (accept 42°)"
               }
+            ],
+            "accept": [
+              "42° (2 s.f.)"
+            ],
+            "reject": [
+              "leaving final answer as 0.671 without taking sin⁻¹",
+              "calculating sin(1.49)"
             ]
           }
         }
@@ -305,6 +342,13 @@
                 "code": "MP3",
                 "text": "The ray undergoes <b>repeated total internal reflections</b> all along the fibre"
               }
+            ],
+            "accept": [
+              "repeated total internal reflection along the glass core because i > c"
+            ],
+            "reject": [
+              "light reflects off a silver mirror coating inside the fibre",
+              "refraction keeps the light inside the core"
             ]
           }
         },
@@ -333,6 +377,13 @@
                 "code": "MP2",
                 "text": "Total internal reflection reflects the ray at <b>r = 45°</b> to the normal (45° + 45° = 90° turn)"
               }
+            ],
+            "accept": [
+              "TIR at 45° > 42° turns the ray through 90°"
+            ],
+            "reject": [
+              "light refracts out of the hypotenuse at 45°",
+              "angle of incidence is 90° at the hypotenuse"
             ]
           }
         }
@@ -378,6 +429,13 @@
                 "code": "MP2",
                 "text": "Angle of incidence i = 0°, so the ray slows down without bending"
               }
+            ],
+            "accept": [
+              "enters along a radius (90° normal) so i = 0°"
+            ],
+            "reject": [
+              "speed of light does not change on entering the glass",
+              "curved surface cannot refract light"
             ]
           }
         },
@@ -411,6 +469,14 @@
                 "code": "M3",
                 "text": "r = <b>30°</b>"
               }
+            ],
+            "ecf": "Allow M2–M3 ECF using n = 1.62 (given) even if M1 is missing",
+            "accept": [
+              "n = 1.623 → 1.62 and r = 29.9° or 30°"
+            ],
+            "reject": [
+              "sin r = 1.62 ÷ 0.809 (inverted equation)",
+              "using r = 54° ÷ 1.62 without sine"
             ]
           }
         }
@@ -462,6 +528,14 @@
                 "code": "MP2",
                 "text": "(ii) Curving in air layers of different speed: <b>refraction</b> of sound waves"
               }
+            ],
+            "accept": [
+              "(i) reflection",
+              "(ii) refraction"
+            ],
+            "reject": [
+              "(i) refraction for an echo",
+              "(ii) diffraction for curving in warm/cold air layers"
             ]
           }
         },
@@ -498,7 +572,11 @@
               }
             ],
             "reject": [
-              "oscillations are perpendicular to energy transfer (that is transverse Wave Q)"
+              "oscillations are perpendicular to energy transfer (that is transverse Wave Q)",
+              "f = 0.0025 Hz (confusing period with frequency)"
+            ],
+            "accept": [
+              "400 s⁻¹ or 400 Hz"
             ]
           }
         }
@@ -559,6 +637,13 @@
                 "code": "MP3",
                 "text": "Condition 2: the <b>angle of incidence is greater than the critical angle</b> (<i>i</i> &gt; <i>c</i>) at each boundary"
               }
+            ],
+            "accept": [
+              "higher-n core to lower-n cladding with i > c"
+            ],
+            "reject": [
+              "TIR occurs travelling from cladding into core",
+              "critical angle is when angle of incidence is 90°"
             ]
           }
         },
@@ -594,7 +679,12 @@
               }
             ],
             "reject": [
-              "dividing 48.6 ÷ 30.0 without taking sine"
+              "dividing 48.6 ÷ 30.0 without taking sine",
+              "leaving sin c = 0.667 without finding sin⁻¹"
+            ],
+            "ecf": "Allow M2–A1 ECF using n = 1.50 (given) even if M1 is incomplete",
+            "accept": [
+              "42° (2 s.f.)"
             ]
           }
         },
@@ -622,6 +712,14 @@
                 "code": "MP2",
                 "text": "Sound requires <b>particles (a medium)</b> to vibrate and pass on energy; a vacuum contains no particles"
               }
+            ],
+            "accept": [
+              "vibrations along the direction of wave travel",
+              "no particles / matter in a vacuum to vibrate"
+            ],
+            "reject": [
+              "oscillations perpendicular to energy transfer",
+              "sound slows down instead of stopping in a vacuum"
             ]
           }
         }

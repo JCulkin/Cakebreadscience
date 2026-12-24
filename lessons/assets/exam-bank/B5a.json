@@ -48,6 +48,17 @@
                 "code": "MP3",
                 "text": "Burn paraffin heaters or pump in bottled <b>CO₂</b> to raise glasshouse CO₂ concentration → faster <b>photosynthesis</b> → more glucose for growth / larger fruit yield"
               }
+            ],
+            "accept": [
+              "X: light intensity; Y: CO2 concentration",
+              "paraffin burner or bottled CO2 raises photosynthesis/yield"
+            ],
+            "ignore": [
+              "increase temperature at Y (curve shows CO2 effect)"
+            ],
+            "reject": [
+              "light intensity is still limiting at Y",
+              "CO2 is limiting at X"
             ]
           }
         },
@@ -106,6 +117,15 @@
                 "code": "MP1",
                 "text": "Protects crops from <b>wind damage / frost / heavy rain / insect pests</b> OR traps moisture / extends the growing season"
               }
+            ],
+            "accept": [
+              "protects from wind/frost/pests or reduces water loss"
+            ],
+            "ignore": [
+              "warmer temperature (explicitly excluded by question)"
+            ],
+            "reject": [
+              "increases sunlight intensity above outside levels"
             ]
           }
         }
@@ -173,6 +193,17 @@
                 "code": "MP2",
                 "text": "<b>Magnesium ions</b> are needed to make <b>chlorophyll</b>, absorbing more light energy for photosynthesis"
               }
+            ],
+            "accept": [
+              "nitrates → amino acids/proteins for growth",
+              "magnesium → chlorophyll for light absorption"
+            ],
+            "ignore": [
+              "plants grow bigger without naming biochemical role"
+            ],
+            "reject": [
+              "nitrates make chlorophyll / magnesium makes proteins",
+              "fertiliser supplies glucose to plants"
             ]
           }
         },
@@ -204,6 +235,17 @@
                 "code": "MP3",
                 "text": "<b>Disadvantage:</b> acts <b>more slowly</b> and never eradicates 100% of the pest (yield 11.0 vs 11.5 kg/m²), OR an introduced control species might itself become a pest if released into the wild"
               }
+            ],
+            "accept": [
+              "specific (no chemical residue/pollution); self-sustaining",
+              "disadvantage: slower, never 100% eradication, may become pest"
+            ],
+            "ignore": [
+              "natural / eco-friendly without explaining why"
+            ],
+            "reject": [
+              "biological control wipes out 100% of pests instantly",
+              "parasitic wasps cause chemical bioaccumulation"
             ]
           }
         },
@@ -235,6 +277,17 @@
                 "code": "MP3",
                 "text": "Persistent chemicals can <b>bioaccumulate</b> along food chains or wash into rivers causing water pollution (and must be reapplied repeatedly)"
               }
+            ],
+            "accept": [
+              "kills pollinators/beneficial insects; pest resistance evolves",
+              "bioaccumulation / water pollution / needs reapplying"
+            ],
+            "ignore": [
+              "expensive alone without ecological/biological point"
+            ],
+            "reject": [
+              "pests deliberately mutate to become immune",
+              "pesticides only kill target pests"
             ]
           }
         }
@@ -312,6 +365,17 @@
                 "code": "MP2",
                 "text": "(ii) The <b>ethanol evaporates</b> (boils off at ~78 °C), leaving virtually no alcohol in baked bread"
               }
+            ],
+            "accept": [
+              "(i) yeast enzymes denature and yeast dies",
+              "(ii) ethanol evaporates / boils off (~78 °C)"
+            ],
+            "ignore": [
+              "bread expands further in oven heat"
+            ],
+            "reject": [
+              "(i) enzymes are killed / die",
+              "(ii) ethanol turns into water or stays trapped"
             ]
           }
         },
@@ -405,6 +469,17 @@
                 "code": "MP2",
                 "text": "<b>Liquid paraffin forms an airtight barrier</b> stopping oxygen from entering from the air, ensuring respiration stays strictly <b>anaerobic</b>"
               }
+            ],
+            "accept": [
+              "boiling removes dissolved O2; cooling avoids killing yeast",
+              "paraffin seals out atmospheric O2 (anaerobic)"
+            ],
+            "ignore": [
+              "boiling dissolves sugar faster"
+            ],
+            "reject": [
+              "paraffin feeds the yeast",
+              "boiling kills the enzymes (say denatures enzymes)"
             ]
           }
         },
@@ -433,7 +508,19 @@
                 "code": "M2",
                 "text": "At 60 °C, yeast respiratory <b>enzymes are denatured</b> (active sites change shape) and the yeast cells die, so no respiration occurs"
               }
-            ]
+            ],
+            "accept": [
+              "2.8 cm³/min",
+              "enzymes denature (active site changes shape) and yeast dies"
+            ],
+            "ignore": [
+              "yeast is too hot without mentioning enzymes"
+            ],
+            "reject": [
+              "enzymes are killed at 60 °C",
+              "active site melts at 60 °C"
+            ],
+            "ecf": "Allow 1 mark for valid rate working (volume ÷ 10) even if explanation is incomplete"
           }
         },
         {
@@ -477,6 +564,17 @@
                 "code": "S",
                 "text": "<b>Same:</b> keep <b>temperature</b> constant using a thermostatically controlled water bath (e.g. 35 °C), use the <b>same concentration and volume of sugar solution</b>, and add the same <b>liquid paraffin layer</b> to ensure anaerobic conditions"
               }
+            ],
+            "accept": [
+              "test 4 sugars + water control; same yeast volume",
+              "measure CO2 volume in gas syringe over fixed time at 35 °C"
+            ],
+            "ignore": [
+              "counting bubbles (accepted if fixed time stated)"
+            ],
+            "reject": [
+              "omitting water bath / constant temperature",
+              "varying sugar concentration or omitting paraffin oil"
             ]
           }
         }
@@ -537,6 +635,17 @@
                 "code": "MP2",
                 "text": "<b>Cooling to 42 °C:</b> prevents high heat from killing / denaturing the added <i>Lactobacillus</i> and provides the <b>optimum temperature</b> for its enzymes"
               }
+            ],
+            "accept": [
+              "88 °C kills unwanted contaminating bacteria",
+              "42 °C prevents killing Lactobacillus / optimum for enzymes"
+            ],
+            "ignore": [
+              "sterilises milk at 88 °C"
+            ],
+            "reject": [
+              "88 °C kills Lactobacillus enzymes",
+              "42 °C is needed to kill pathogens"
             ]
           }
         },
@@ -602,6 +711,17 @@
                 "code": "MP2",
                 "text": "Also slows growth of any spoilage microorganisms (alongside the low pH), extending shelf life"
               }
+            ],
+            "accept": [
+              "slows Lactobacillus enzymes so yoghurt stays mild",
+              "slows spoilage microbes / extends shelf life"
+            ],
+            "ignore": [
+              "keeps it fresh without naming enzyme/microbe rate"
+            ],
+            "reject": [
+              "4 °C denatures Lactobacillus enzymes",
+              "chilling kills all Lactobacillus bacteria"
             ]
           }
         }
@@ -676,6 +796,17 @@
                 "code": "MP4",
                 "text": "(iv) Supplies raw materials (<b>glucose for respiration/energy</b> and <b>amino acids/nitrates for protein synthesis & growth</b>)"
               }
+            ],
+            "accept": [
+              "(i) kills contaminants; (ii) mixes microbes, O2, heat",
+              "(iii) sterile O2 for aerobic respiration; (iv) glucose/amino acids"
+            ],
+            "ignore": [
+              "stops bacteria sinking alone for (ii)"
+            ],
+            "reject": [
+              "air filter removes carbon dioxide",
+              "stirring paddles cool the liquid directly"
             ]
           }
         },
@@ -707,6 +838,17 @@
                 "code": "MP3",
                 "text": "Metabolic waste (e.g. CO₂ or organic acids) alters broth pH; pH probes trigger acid/alkali addition to maintain <b>optimum pH</b> so enzymes do not denature"
               }
+            ],
+            "accept": [
+              "respiration releases heat → jacket prevents denaturing",
+              "acid/alkali keeps optimum pH for microbial enzymes"
+            ],
+            "ignore": [
+              "paddles generate friction heat"
+            ],
+            "reject": [
+              "heat kills enzymes",
+              "cooling jacket warms the fermenter up"
             ]
           }
         }
@@ -784,7 +926,18 @@
                 "code": "A1",
                 "text": "<b>80%</b>"
               }
-            ]
+            ],
+            "accept": [
+              "80% (or 80.0%)"
+            ],
+            "ignore": [
+              "working shown via 21.6 ÷ 12.0 = 1.8 → +80%"
+            ],
+            "reject": [
+              "dividing 9.6 by 21.6 instead of 12.0",
+              "giving 180%"
+            ],
+            "ecf": "Allow 1 mark for (9.6 ÷ 12.0) × 100 shown clearly"
           }
         },
         {
@@ -812,6 +965,17 @@
                 "code": "MP2",
                 "text": "The extra <b>financial cost</b> of supplying/burning fuel for 0.12% CO₂ would likely exceed the small extra income, so 0.08% is more <b>cost-effective / profitable</b>"
               }
+            ],
+            "accept": [
+              "tiny extra yield (+0.3 kg/m²) as another factor limits",
+              "extra CO2 fuel cost outweighs extra profit"
+            ],
+            "ignore": [
+              "28 °C is optimum without evaluating 0.08% vs 0.12%"
+            ],
+            "reject": [
+              "CO2 is still the main limiting factor above 0.08%",
+              "0.12% CO2 poisons the tomato plants"
             ]
           }
         },
@@ -843,6 +1007,17 @@
                 "code": "MP3",
                 "text": "<b>Steam sterilisation (aseptic precautions):</b> kills unwanted contaminating microorganisms that would <b>compete for nutrients</b> or spoil / contaminate the product"
               }
+            ],
+            "accept": [
+              "X: mixes nutrients/O2/heat; Z: removes respiration heat",
+              "steam kills competing/contaminating microbes"
+            ],
+            "ignore": [
+              "keeps conditions right without naming each feature"
+            ],
+            "reject": [
+              "steam kills enzymes",
+              "cooling jacket adds nutrients to broth"
             ]
           }
         }

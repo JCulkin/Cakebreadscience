@@ -46,6 +46,13 @@
                 "code": "MP2",
                 "text": "It can only be <b>transferred</b> from one store to another (total energy stays constant)"
               }
+            ],
+            "accept": [
+              "total energy in a closed system stays constant"
+            ],
+            "reject": [
+              "energy is used up or destroyed",
+              "energy is created by power stations"
             ]
           }
         },
@@ -81,6 +88,11 @@
             "reject": [
               "24% (used wasted energy instead of useful)",
               "76 J (wrong unit)"
+            ],
+            "ecf": "Allow MP2–MP3 ECF for dividing student's useful energy by 50 J",
+            "accept": [
+              "76%",
+              "0.76 (no unit)"
             ]
           }
         }
@@ -127,6 +139,13 @@
                 "code": "MP3",
                 "text": "Some energy dissipates by heating/sound to the <b>thermal store of the surroundings</b>"
               }
+            ],
+            "accept": [
+              "chemical store → GPE store + thermal store of surroundings"
+            ],
+            "reject": [
+              "electrical energy is stored inside the battery",
+              "energy is lost / destroyed to air"
             ]
           }
         },
@@ -154,6 +173,13 @@
                 "code": "MP2",
                 "text": "In real devices some energy is always <b>dissipated / wasted thermally</b> (friction / resistance)"
               }
+            ],
+            "accept": [
+              "output cannot exceed input by conservation of energy",
+              "some energy always dissipates as thermal waste"
+            ],
+            "reject": [
+              "efficiency can exceed 100% if a machine uses less friction"
             ]
           }
         }
@@ -195,6 +221,14 @@
                 "code": "MP2",
                 "text": "Wood is a non-metal with <b>no free electrons</b> (and trapped air pockets), so conduction is slow"
               }
+            ],
+            "ora": true,
+            "accept": [
+              "delocalised / free electrons transfer thermal energy quickly in metals"
+            ],
+            "reject": [
+              "copper attracts heat better",
+              "wood has free electrons that move slowly"
             ]
           }
         },
@@ -232,6 +266,12 @@
             "reject": [
               "particles themselves expand",
               "heat rises (without fluid/density)"
+            ],
+            "accept": [
+              "warm liquid expands, becomes less dense and rises; cooler denser liquid sinks"
+            ],
+            "ignore": [
+              "references to conduction through the pan base first"
             ]
           }
         }
@@ -285,6 +325,14 @@
                 "code": "MP2",
                 "text": "<b>Shiny silver</b> surfaces are the <b>poorest emitters and poorest absorbers</b> (best reflectors) of infrared"
               }
+            ],
+            "ora": true,
+            "accept": [
+              "matt black is best emitter/absorber; shiny silver is worst emitter/absorber"
+            ],
+            "reject": [
+              "shiny silver absorbs infrared radiation well",
+              "black reflects more infrared than silver"
             ]
           }
         },
@@ -315,6 +363,15 @@
                 "code": "MP3",
                 "text": "Same <b>exposure time</b> / same surface area viewed by detector"
               }
+            ],
+            "accept": [
+              "same detector distance, same water temperature, same measurement time"
+            ],
+            "ignore": [
+              "vague \"same room\" without mentioning ambient temperature"
+            ],
+            "reject": [
+              "same colour of surface (that is the independent variable)"
             ]
           }
         }
@@ -369,6 +426,14 @@
                 "code": "MP4",
                 "text": "<b>Stopper lid</b> prevents warm air rising out by <b>convection</b> (and stops evaporation)"
               }
+            ],
+            "accept": [
+              "vacuum stops conduction and convection (no particles)",
+              "silvered glass reflects IR; stopper stops convection/evaporation"
+            ],
+            "reject": [
+              "vacuum stops infrared radiation (EM waves travel through a vacuum)",
+              "silvered surfaces stop conduction"
             ]
           }
         },
@@ -396,6 +461,13 @@
                 "code": "MP2",
                 "text": "Prevents <b>convection currents</b> forming in the cavity (and trapped air is a very poor conductor)"
               }
+            ],
+            "accept": [
+              "trapped pockets of still air stop convection currents forming"
+            ],
+            "reject": [
+              "fibreglass creates a vacuum inside the wall",
+              "air is a good thermal conductor"
             ]
           }
         }
@@ -442,6 +514,15 @@
                 "code": "MP3",
                 "text": "Use the <b>same thickness</b> of insulation and put <b>lids</b> on both cans"
               }
+            ],
+            "accept": [
+              "identical water volumes, starting temperatures, lids and insulation thickness"
+            ],
+            "ignore": [
+              "\"repeat the experiment\" unless paired with valid control variables"
+            ],
+            "reject": [
+              "using different thermometers for each can"
             ]
           }
         },
@@ -470,7 +551,11 @@
               }
             ],
             "reject": [
-              "19.36 MJ (multiplied instead of dividing)"
+              "19.36 MJ (multiplied instead of dividing)",
+              "0.25 MJ (forgetting to convert 88% to 0.88)"
+            ],
+            "accept": [
+              "25 000 000 J or 25 000 kJ"
             ]
           }
         }
@@ -522,6 +607,13 @@
                 "code": "A1",
                 "text": "By conservation of energy, wasted energy = 420 − 336 = <b>84 kJ</b>"
               }
+            ],
+            "ecf": "Allow A1 ECF for 420 − student's useful energy",
+            "accept": [
+              "336 000 J useful and 84 000 J wasted"
+            ],
+            "reject": [
+              "dividing 420 ÷ 0.80 = 525 kJ for useful energy"
             ]
           }
         },
@@ -553,6 +645,11 @@
             ],
             "reject": [
               "235.2 kJ (multiplying 336 × 0.70 instead of dividing)"
+            ],
+            "ecf": "Allow A1 ECF for dividing student's useful energy from (a) by 0.70",
+            "accept": [
+              "480 000 J",
+              "0.48 MJ"
             ]
           }
         },
@@ -581,6 +678,13 @@
                 "code": "MP2",
                 "text": "Shiny aluminium foil is a <b>poor emitter / good reflector of infrared radiation</b>, reducing heat loss by <b>radiation</b>"
               }
+            ],
+            "accept": [
+              "trapped air in foam cuts conduction/convection; shiny foil reduces IR radiation"
+            ],
+            "reject": [
+              "shiny foil prevents conduction",
+              "foam absorbs all heat so none escapes"
             ]
           }
         }

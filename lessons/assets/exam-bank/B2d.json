@@ -49,7 +49,8 @@
             ],
             "reject": [
               "dividing by final mass 2.20 g instead of initial mass 2.50 g"
-            ]
+            ],
+            "ecf": "Allow 1 mark for correct mass change (−0.30 g) divided by initial mass"
           },
           "course": "DA"
         },
@@ -304,7 +305,8 @@
             ],
             "reject": [
               "54 : 27 unsimplified for A1"
-            ]
+            ],
+            "ecf": "Allow ECF for ratio correctly simplified from incorrect SA or volume"
           },
           "course": "SA+DA"
         },
@@ -543,7 +545,8 @@
             ],
             "reject": [
               "60 ÷ 30 = 2 mm/min (ignoring start height 25 mm)"
-            ]
+            ],
+            "ecf": "Allow ECF for rise ÷ 30 if reading error made in initial or final height"
           },
           "course": "DA"
         },
@@ -765,7 +768,20 @@
                 "code": "M3",
                 "text": "Cube A also has a <b>shorter diffusion distance</b> from the outer surface to the centre of the cube"
               }
-            ]
+            ],
+            "accept": [
+              "Cube B ratio written as 3 or 3:1",
+              "larger SA:V means faster inward diffusion"
+            ],
+            "ignore": [
+              "Cube A is smaller without referencing SA:V or distance"
+            ],
+            "reject": [
+              "Cube A has a larger total surface area than Cube C",
+              "agar moved out by osmosis"
+            ],
+            "ecf": "Allow ECF for explanation if Cube B ratio is miscalculated",
+            "ora": true
           },
           "course": "SA+DA"
         },
@@ -791,6 +807,17 @@
                 "code": "MP2",
                 "text": "Nitrate ions move <b>against a concentration gradient</b> (from dilute soil to more concentrated cell) by <b>active transport</b>, using energy / ATP from respiration"
               }
+            ],
+            "accept": [
+              "ions move from low to high concentration",
+              "requires ATP released by respiration"
+            ],
+            "ignore": [
+              "naming other mineral ions"
+            ],
+            "reject": [
+              "osmosis moves nitrate ions or solutes",
+              "active transport goes down a concentration gradient"
             ]
           },
           "course": "SA+DA"
@@ -817,6 +844,17 @@
                 "code": "MP2",
                 "text": "Calculating <b>percentage change in mass</b> allows a valid comparison despite the cylinders having <b>different initial masses</b>"
               }
+            ],
+            "accept": [
+              "dry with paper towel to remove surface water",
+              "fair comparison between unequal starting masses"
+            ],
+            "ignore": [
+              "makes results more accurate without stating why"
+            ],
+            "reject": [
+              "blotting removes water from inside the cells",
+              "raw mass change is always more accurate"
             ]
           },
           "course": "DA"

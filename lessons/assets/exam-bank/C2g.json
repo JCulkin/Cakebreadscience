@@ -7,14 +7,18 @@
     {
       "id": "C2g-01",
       "title": "Laboratory tests for five common gases",
-      "spec": ["C2.44"],
+      "spec": [
+        "C2.44"
+      ],
       "level": "foundation",
       "stimulus": "Five unlabelled stoppered test tubes contain <b>hydrogen, oxygen, carbon dioxide, ammonia and chlorine</b> gases.",
       "parts": [
         {
           "label": "a",
           "command": "Describe",
-          "spec": ["C2.44"],
+          "spec": [
+            "C2.44"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -25,17 +29,31 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "Hydrogen: apply a <b>lighted splint</b> → burns with a <b>squeaky pop</b>" },
-              { "code": "MP2", "text": "Oxygen: insert a <b>glowing splint</b> → <b>relights</b>" },
-              { "code": "MP3", "text": "Carbon dioxide: bubble through <b>limewater</b> (aqueous calcium hydroxide) → turns <b>cloudy / milky</b>" }
+              {
+                "code": "MP1",
+                "text": "Hydrogen: apply a <b>lighted splint</b> → burns with a <b>squeaky pop</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Oxygen: insert a <b>glowing splint</b> → <b>relights</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "Carbon dioxide: bubble through <b>limewater</b> (aqueous calcium hydroxide) → turns <b>cloudy / milky</b>"
+              }
             ],
-            "reject": ["glowing splint for hydrogen", "burning splint blew out for CO₂"]
+            "reject": [
+              "glowing splint for hydrogen",
+              "burning splint blew out for CO₂"
+            ]
           }
         },
         {
           "label": "b",
           "command": "Compare",
-          "spec": ["C2.44"],
+          "spec": [
+            "C2.44"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -46,8 +64,21 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Water allows the gas to dissolve and form ions; <b>ammonia</b> turns damp red litmus <b>blue</b>" },
-              { "code": "MP2", "text": "<b>Chlorine</b> <b>bleaches</b> damp litmus paper <b>white</b>" }
+              {
+                "code": "MP1",
+                "text": "Water allows the gas to dissolve and form ions; <b>ammonia</b> turns damp red litmus <b>blue</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Chlorine</b> <b>bleaches</b> damp litmus paper <b>white</b>"
+              }
+            ],
+            "accept": [
+              "gas dissolves in water on damp paper; Cl₂ bleaches it white"
+            ],
+            "reject": [
+              "dry litmus paper reacts the same way",
+              "ammonia bleaches litmus white"
             ]
           }
         }
@@ -60,14 +91,21 @@
     {
       "id": "C2g-02",
       "title": "Flame tests and testing for carbonate ions",
-      "spec": ["C2.45", "C2.46", "C2.48"],
+      "spec": [
+        "C2.45",
+        "C2.46",
+        "C2.48"
+      ],
       "level": "foundation",
       "stimulus": "A student identifies an unknown white crystalline solid <b>X</b> that dissolves in water. She carries out a flame test followed by a carbonate test.",
       "parts": [
         {
           "label": "a",
           "command": "Describe",
-          "spec": ["C2.45", "C2.46"],
+          "spec": [
+            "C2.45",
+            "C2.46"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -78,16 +116,34 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "Clean a nichrome/platinum wire loop by dipping in <b>concentrated hydrochloric acid</b> and heating in a roaring Bunsen flame until no colour shows" },
-              { "code": "MP2", "text": "Dip the moistened loop into solid X and hold in the edge of a <b>non-luminous (blue/roaring) Bunsen flame</b>" },
-              { "code": "MP3", "text": "Lilac flame identifies the <b>potassium ion (K⁺)</b>" }
+              {
+                "code": "MP1",
+                "text": "Clean a nichrome/platinum wire loop by dipping in <b>concentrated hydrochloric acid</b> and heating in a roaring Bunsen flame until no colour shows"
+              },
+              {
+                "code": "MP2",
+                "text": "Dip the moistened loop into solid X and hold in the edge of a <b>non-luminous (blue/roaring) Bunsen flame</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "Lilac flame identifies the <b>potassium ion (K⁺)</b>"
+              }
+            ],
+            "accept": [
+              "clean wire in conc. HCl + roaring flame until colourless; lilac = K⁺"
+            ],
+            "reject": [
+              "use yellow safety flame",
+              "lilac flame = sodium (Na⁺ is yellow)"
             ]
           }
         },
         {
           "label": "b",
           "command": "Describe",
-          "spec": ["C2.48"],
+          "spec": [
+            "C2.48"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -98,8 +154,21 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Add <b>dilute hydrochloric acid</b> → fizzing / effervescence, and gas bubbled through <b>limewater turns it milky</b>" },
-              { "code": "MP2", "text": "Compound X is <b>potassium carbonate</b>" }
+              {
+                "code": "MP1",
+                "text": "Add <b>dilute hydrochloric acid</b> → fizzing / effervescence, and gas bubbled through <b>limewater turns it milky</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Compound X is <b>potassium carbonate</b>"
+              }
+            ],
+            "accept": [
+              "add any dilute acid → fizzing; gas turns limewater milky"
+            ],
+            "reject": [
+              "just fizzing without testing gas with limewater",
+              "potassium hydrogen carbonate"
             ]
           }
         }
@@ -112,15 +181,24 @@
     {
       "id": "C2g-03",
       "title": "Sodium hydroxide precipitate tests for cations (Cu²⁺, Fe²⁺, Fe³⁺, NH₄⁺)",
-      "spec": ["C2.47"],
+      "spec": [
+        "C2.47"
+      ],
       "level": "core",
       "stimulus": "Aqueous sodium hydroxide (NaOH) is added dropwise to four test tubes containing unknown cation solutions.",
-      "diagram": { "source": "dg", "maker": "iontest", "hard": false, "seed": 2 },
+      "diagram": {
+        "source": "dg",
+        "maker": "iontest",
+        "hard": false,
+        "seed": 2
+      },
       "parts": [
         {
           "label": "a",
           "command": "State",
-          "spec": ["C2.47"],
+          "spec": [
+            "C2.47"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -131,16 +209,34 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "Cu²⁺: <b>blue precipitate</b>" },
-              { "code": "MP2", "text": "Fe²⁺: <b>green precipitate</b>" },
-              { "code": "MP3", "text": "Fe³⁺: <b>orange-brown / reddish-brown precipitate</b>" }
+              {
+                "code": "MP1",
+                "text": "Cu²⁺: <b>blue precipitate</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Fe²⁺: <b>green precipitate</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "Fe³⁺: <b>orange-brown / reddish-brown precipitate</b>"
+              }
+            ],
+            "accept": [
+              "(i) blue ppt; (ii) green ppt; (iii) orange-brown / rust-brown ppt"
+            ],
+            "reject": [
+              "swapping Fe²⁺ (green) and Fe³⁺ (brown)",
+              "writing 'solution' instead of 'precipitate'"
             ]
           }
         },
         {
           "label": "b",
           "command": "Describe",
-          "spec": ["C2.47"],
+          "spec": [
+            "C2.47"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -151,8 +247,21 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "<b>Warm the mixture gently</b>" },
-              { "code": "MP2", "text": "Pungent ammonia gas is evolved that turns <b>damp red litmus paper blue</b>" }
+              {
+                "code": "MP1",
+                "text": "<b>Warm the mixture gently</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Pungent ammonia gas is evolved that turns <b>damp red litmus paper blue</b>"
+              }
+            ],
+            "accept": [
+              "warm with NaOH(aq) → gas turns damp red litmus paper blue"
+            ],
+            "reject": [
+              "dry litmus paper",
+              "ammonia turns blue litmus red"
             ]
           }
         }
@@ -165,14 +274,18 @@
     {
       "id": "C2g-04",
       "title": "Testing for halide and sulfate anions (and why never use HCl with AgNO₃)",
-      "spec": ["C2.48"],
+      "spec": [
+        "C2.48"
+      ],
       "level": "core",
       "stimulus": "A student tests aqueous solutions for chloride (Cl⁻), bromide (Br⁻), iodide (I⁻) and sulfate (SO₄²⁻) ions.",
       "parts": [
         {
           "label": "a",
           "command": "Explain",
-          "spec": ["C2.48"],
+          "spec": [
+            "C2.48"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -183,16 +296,34 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "Dilute nitric acid removes any <b>carbonate (CO₃²⁻) ions</b> that would otherwise form a false white precipitate of silver carbonate" },
-              { "code": "MP2", "text": "Hydrochloric acid contains <b>chloride (Cl⁻) ions</b>" },
-              { "code": "MP3", "text": "Which react with Ag⁺ to produce a <b>false positive white precipitate of silver chloride (AgCl)</b>" }
+              {
+                "code": "MP1",
+                "text": "Dilute nitric acid removes any <b>carbonate (CO₃²⁻) ions</b> that would otherwise form a false white precipitate of silver carbonate"
+              },
+              {
+                "code": "MP2",
+                "text": "Hydrochloric acid contains <b>chloride (Cl⁻) ions</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "Which react with Ag⁺ to produce a <b>false positive white precipitate of silver chloride (AgCl)</b>"
+              }
+            ],
+            "accept": [
+              "HNO₃ removes CO₃²⁻; HCl adds Cl⁻ causing false white AgCl ppt"
+            ],
+            "reject": [
+              "acidify halide test with HCl or H₂SO₄",
+              "HNO₃ reacts with chloride ions"
             ]
           }
         },
         {
           "label": "b",
           "command": "State",
-          "spec": ["C2.48"],
+          "spec": [
+            "C2.48"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -203,8 +334,21 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Br⁻ = <b>cream precipitate</b>; I⁻ = <b>yellow precipitate</b>" },
-              { "code": "MP2", "text": "Sulfate test: add dilute HCl (or HNO₃) + <b>barium chloride solution (BaCl₂)</b> → <b>white precipitate</b> (BaSO₄)" }
+              {
+                "code": "MP1",
+                "text": "Br⁻ = <b>cream precipitate</b>; I⁻ = <b>yellow precipitate</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Sulfate test: add dilute HCl (or HNO₃) + <b>barium chloride solution (BaCl₂)</b> → <b>white precipitate</b> (BaSO₄)"
+              }
+            ],
+            "accept": [
+              "Br⁻ cream, I⁻ yellow; HCl + BaCl₂(aq) → white ppt"
+            ],
+            "reject": [
+              "swapping cream (Br⁻) and yellow (I⁻)",
+              "using sulfuric acid to acidify the sulfate test"
             ]
           }
         }
@@ -217,14 +361,19 @@
     {
       "id": "C2g-05",
       "title": "Chemical test for presence of water vs physical test for purity",
-      "spec": ["C2.49", "C2.50"],
+      "spec": [
+        "C2.49",
+        "C2.50"
+      ],
       "level": "core",
       "stimulus": "A colourless liquid drips from a condenser during combustion of a fuel. A student wants to know (1) whether the liquid contains water, and (2) whether it is <b>pure</b> water.",
       "parts": [
         {
           "label": "a",
           "command": "Describe",
-          "spec": ["C2.49"],
+          "spec": [
+            "C2.49"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -235,16 +384,27 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Add a drop of the liquid to <b>white anhydrous copper(II) sulfate</b> powder" },
-              { "code": "MP2", "text": "Solid turns from <b>white to blue</b> (forming hydrated copper(II) sulfate)" }
+              {
+                "code": "MP1",
+                "text": "Add a drop of the liquid to <b>white anhydrous copper(II) sulfate</b> powder"
+              },
+              {
+                "code": "MP2",
+                "text": "Solid turns from <b>white to blue</b> (forming hydrated copper(II) sulfate)"
+              }
             ],
-            "reject": ["blue to white", "proves the water is pure"]
+            "reject": [
+              "blue to white",
+              "proves the water is pure"
+            ]
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["C2.50"],
+          "spec": [
+            "C2.50"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -255,8 +415,21 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Any aqueous mixture/salt solution also turns anhydrous CuSO₄ blue because water is present" },
-              { "code": "MP2", "text": "Heat the liquid and measure its <b>boiling point</b> (pure water boils at a sharp, fixed <b>100 °C</b>; or freezes at <b>0 °C</b>)" }
+              {
+                "code": "MP1",
+                "text": "Any aqueous mixture/salt solution also turns anhydrous CuSO₄ blue because water is present"
+              },
+              {
+                "code": "MP2",
+                "text": "Heat the liquid and measure its <b>boiling point</b> (pure water boils at a sharp, fixed <b>100 °C</b>; or freezes at <b>0 °C</b>)"
+              }
+            ],
+            "accept": [
+              "sharp boiling point of 100 °C or freezing point of 0 °C"
+            ],
+            "reject": [
+              "anhydrous CuSO₄ turning blue proves purity",
+              "blue cobalt chloride paper proves purity"
             ]
           }
         }
@@ -269,22 +442,44 @@
     {
       "id": "C2g-06",
       "title": "Identifying two unknown ionic compounds from analytical results",
-      "spec": ["C2.46", "C2.47", "C2.48"],
+      "spec": [
+        "C2.46",
+        "C2.47",
+        "C2.48"
+      ],
       "level": "higher",
       "stimulus": "A chemist analyses two soluble ionic solids, <b>Salt M</b> and <b>Salt N</b>, and records the test table below.",
       "table": {
-        "headers": ["Test carried out", "Observation with Salt M", "Observation with Salt N"],
+        "headers": [
+          "Test carried out",
+          "Observation with Salt M",
+          "Observation with Salt N"
+        ],
         "rows": [
-          ["Flame test", "Orange-red (brick-red) flame", "Blue-green flame"],
-          ["Add dilute HNO₃ + AgNO₃(aq)", "White precipitate", "No precipitate"],
-          ["Add dilute HCl + BaCl₂(aq)", "No precipitate", "White precipitate"]
+          [
+            "Flame test",
+            "Orange-red (brick-red) flame",
+            "Blue-green flame"
+          ],
+          [
+            "Add dilute HNO₃ + AgNO₃(aq)",
+            "White precipitate",
+            "No precipitate"
+          ],
+          [
+            "Add dilute HCl + BaCl₂(aq)",
+            "No precipitate",
+            "White precipitate"
+          ]
         ]
       },
       "parts": [
         {
           "label": "a",
           "command": "State",
-          "spec": ["C2.46"],
+          "spec": [
+            "C2.46"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -295,15 +490,31 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Salt M cation: <b>Ca²⁺</b> (calcium ion — orange-red flame)" },
-              { "code": "MP2", "text": "Salt N cation: <b>Cu²⁺</b> (copper(II) ion — blue-green flame)" }
+              {
+                "code": "MP1",
+                "text": "Salt M cation: <b>Ca²⁺</b> (calcium ion — orange-red flame)"
+              },
+              {
+                "code": "MP2",
+                "text": "Salt N cation: <b>Cu²⁺</b> (copper(II) ion — blue-green flame)"
+              }
+            ],
+            "accept": [
+              "M: Ca²⁺; N: Cu²⁺ (formula and charge required)"
+            ],
+            "reject": [
+              "Ca or Cu without charges",
+              "orange-red = lithium (Li⁺ is red/crimson)"
             ]
           }
         },
         {
           "label": "b",
           "command": "Deduce",
-          "spec": ["C2.47", "C2.48"],
+          "spec": [
+            "C2.47",
+            "C2.48"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -314,9 +525,25 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "Salt M = <b>calcium chloride (CaCl₂)</b>" },
-              { "code": "MP2", "text": "Salt N = <b>copper(II) sulfate (CuSO₄)</b>" },
-              { "code": "MP3", "text": "Adding NaOH(aq) to Salt N produces a <b>blue precipitate</b> of copper(II) hydroxide" }
+              {
+                "code": "MP1",
+                "text": "Salt M = <b>calcium chloride (CaCl₂)</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Salt N = <b>copper(II) sulfate (CuSO₄)</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "Adding NaOH(aq) to Salt N produces a <b>blue precipitate</b> of copper(II) hydroxide"
+              }
+            ],
+            "accept": [
+              "M: calcium chloride (CaCl₂); N: copper(II) sulfate (CuSO₄)"
+            ],
+            "reject": [
+              "CaCl or Cu₂SO₄",
+              "green precipitate with NaOH"
             ]
           }
         }
@@ -329,7 +556,10 @@
     {
       "id": "C2g-07",
       "title": "Identifying halide ions, evaluating acid errors and confirming ammonium sulfate",
-      "spec": ["C2.47", "C2.48"],
+      "spec": [
+        "C2.47",
+        "C2.48"
+      ],
       "level": "stretch",
       "stimulus": "A chemist tests four unlabelled aqueous salt solutions (<b>Tube P</b>, <b>Tube Q</b>, <b>Tube R</b> and <b>Tube S</b>) by adding dilute nitric acid (HNO₃) followed by aqueous silver nitrate (AgNO₃). The observations are shown in the diagram.",
       "diagram": {
@@ -342,7 +572,9 @@
         {
           "label": "a",
           "command": "Deduce",
-          "spec": ["C2.48"],
+          "spec": [
+            "C2.48"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -353,17 +585,31 @@
           "markScheme": {
             "rule": "2 marks for all 3 ions (1 mark for any 2) + 1 mark ionic equation",
             "points": [
-              { "code": "MP1", "text": "<b>Tube Q = chloride (Cl⁻)</b> (white AgCl precipitate) and <b>Tube R = bromide (Br⁻)</b> (cream AgBr precipitate)" },
-              { "code": "MP2", "text": "<b>Tube S = iodide (I⁻)</b> (yellow AgI precipitate)" },
-              { "code": "MP3", "text": "Ionic equation: <b>Ag⁺(aq) + I⁻(aq) → AgI(s)</b>" }
+              {
+                "code": "MP1",
+                "text": "<b>Tube Q = chloride (Cl⁻)</b> (white AgCl precipitate) and <b>Tube R = bromide (Br⁻)</b> (cream AgBr precipitate)"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Tube S = iodide (I⁻)</b> (yellow AgI precipitate)"
+              },
+              {
+                "code": "MP3",
+                "text": "Ionic equation: <b>Ag⁺(aq) + I⁻(aq) → AgI(s)</b>"
+              }
             ],
-            "reject": ["confusing cream (Br⁻) and yellow (I⁻)", "including spectator nitrate ions in the ionic equation"]
+            "reject": [
+              "confusing cream (Br⁻) and yellow (I⁻)",
+              "including spectator nitrate ions in the ionic equation"
+            ]
           }
         },
         {
           "label": "b",
           "command": "Evaluate",
-          "spec": ["C2.48"],
+          "spec": [
+            "C2.48"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -374,15 +620,31 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Dilute nitric acid reacts with and removes any interfering <b>carbonate ions (CO₃²⁻)</b> (which would otherwise form a false white precipitate of silver carbonate)" },
-              { "code": "MP2", "text": "Using HCl introduces <b>chloride ions (Cl⁻)</b>, producing a <b>false white precipitate (AgCl)</b> in Tube P even though no halide is present" }
+              {
+                "code": "MP1",
+                "text": "Dilute nitric acid reacts with and removes any interfering <b>carbonate ions (CO₃²⁻)</b> (which would otherwise form a false white precipitate of silver carbonate)"
+              },
+              {
+                "code": "MP2",
+                "text": "Using HCl introduces <b>chloride ions (Cl⁻)</b>, producing a <b>false white precipitate (AgCl)</b> in Tube P even though no halide is present"
+              }
+            ],
+            "accept": [
+              "HNO₃ removes interfering CO₃²⁻; HCl adds Cl⁻ giving false white ppt"
+            ],
+            "reject": [
+              "HCl leaves Tube P clear",
+              "nitric acid forms a white precipitate"
             ]
           }
         },
         {
           "label": "c",
           "command": "Design",
-          "spec": ["C2.47", "C2.48"],
+          "spec": [
+            "C2.47",
+            "C2.48"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -393,8 +655,22 @@
           "markScheme": {
             "rule": "2 marks (1 per ion: reagent + positive result)",
             "points": [
-              { "code": "MP1", "text": "<b>Ammonium ion (NH₄⁺):</b> add aqueous <b>sodium hydroxide (NaOH)</b> and warm gently → releases ammonia gas that turns <b>damp red litmus paper blue</b>" },
-              { "code": "MP2", "text": "<b>Sulfate ion (SO₄²⁻):</b> add <b>dilute hydrochloric acid (HCl)</b> followed by <b>barium chloride solution (BaCl₂)</b> → forms a <b>white precipitate</b> (barium sulfate, BaSO₄)" }
+              {
+                "code": "MP1",
+                "text": "<b>Ammonium ion (NH₄⁺):</b> add aqueous <b>sodium hydroxide (NaOH)</b> and warm gently → releases ammonia gas that turns <b>damp red litmus paper blue</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Sulfate ion (SO₄²⁻):</b> add <b>dilute hydrochloric acid (HCl)</b> followed by <b>barium chloride solution (BaCl₂)</b> → forms a <b>white precipitate</b> (barium sulfate, BaSO₄)"
+              }
+            ],
+            "accept": [
+              "NH₄⁺: warm NaOH → damp red litmus blue",
+              "SO₄²⁻: dilute HCl + BaCl₂ → white ppt"
+            ],
+            "reject": [
+              "forgetting to warm for the ammonium test",
+              "acidifying the sulfate test with H₂SO₄"
             ]
           }
         }

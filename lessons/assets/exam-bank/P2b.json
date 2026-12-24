@@ -7,14 +7,25 @@
     {
       "id": "P2b-01",
       "title": "Alternating current versus direct current",
-      "spec": ["P2.4", "P2.6"],
+      "spec": [
+        "P2.4",
+        "P2.6"
+      ],
       "level": "foundation",
       "stimulus": "Domestic wall sockets supply 230 V mains electricity, whereas a torch battery supplies 3.0 V.",
+      "diagram": {
+        "source": "dg",
+        "maker": "acdc",
+        "hard": false,
+        "seed": 1
+      },
       "parts": [
         {
           "label": "a",
           "command": "Compare",
-          "spec": ["P2.6"],
+          "spec": [
+            "P2.6"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO1",
@@ -24,15 +35,31 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "<b>d.c.:</b> current / charge flows in <b>one direction only</b>" },
-              { "code": "MP2", "text": "<b>a.c.:</b> current repeatedly <b>reverses direction</b> back and forth" }
+              {
+                "code": "MP1",
+                "text": "<b>d.c.:</b> current / charge flows in <b>one direction only</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>a.c.:</b> current repeatedly <b>reverses direction</b> back and forth"
+              }
+            ],
+            "ora": true,
+            "accept": [
+              "a.c. continuously changes direction; d.c. stays in one direction"
+            ],
+            "reject": [
+              "a.c. turns on and off repeatedly",
+              "d.c. has higher voltage than a.c."
             ]
           }
         },
         {
           "label": "b",
           "command": "Calculate",
-          "spec": ["P2.4"],
+          "spec": [
+            "P2.4"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO2",
@@ -42,8 +69,21 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "P = I × V = 0.40 × 3.0" },
-              { "code": "MP2", "text": "<b>1.2 W</b>" }
+              {
+                "code": "MP1",
+                "text": "P = I × V = 0.40 × 3.0"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>1.2 W</b>"
+              }
+            ],
+            "accept": [
+              "1.2 J/s"
+            ],
+            "reject": [
+              "3.0 ÷ 0.40 = 7.5 W (dividing instead of multiplying)",
+              "missing unit W"
             ]
           }
         }
@@ -55,7 +95,10 @@
     {
       "id": "P2b-02",
       "title": "Earthing and fuses in a metal-cased kettle",
-      "spec": ["P2.2", "P2.4"],
+      "spec": [
+        "P2.2",
+        "P2.4"
+      ],
       "level": "core",
       "stimulus": "A 2200 W stainless-steel electric kettle is connected to the 230 V mains supply via the three-pin plug shown in the diagram, with wires labelled <b>P</b> (blue), <b>Q</b> (brown) and <b>R</b> (green/yellow).",
       "diagram": {
@@ -68,7 +111,9 @@
         {
           "label": "a",
           "command": "Calculate",
-          "spec": ["P2.4"],
+          "spec": [
+            "P2.4"
+          ],
           "sa": false,
           "course": "DA",
           "ao": "AO2",
@@ -78,16 +123,35 @@
           "markScheme": {
             "rule": "2 marks current + 1 mark fuse",
             "points": [
-              { "code": "MP1", "text": "<i>P</i> = <i>I</i> × <i>V</i> → <i>I</i> = <i>P</i> ÷ <i>V</i> = 2200 ÷ 230 = <b>9.57 A</b> (9.6 A)" },
-              { "code": "MP2", "text": "Select <b>13 A</b> fuse" },
-              { "code": "MP3", "text": "Rated just above normal operating current (3 A and 5 A would melt in normal use)" }
+              {
+                "code": "MP1",
+                "text": "<i>P</i> = <i>I</i> × <i>V</i> → <i>I</i> = <i>P</i> ÷ <i>V</i> = 2200 ÷ 230 = <b>9.57 A</b> (9.6 A)"
+              },
+              {
+                "code": "MP2",
+                "text": "Select <b>13 A</b> fuse"
+              },
+              {
+                "code": "MP3",
+                "text": "Rated just above normal operating current (3 A and 5 A would melt in normal use)"
+              }
+            ],
+            "ecf": "Allow MP2–MP3 ECF for selecting the standard fuse just above student's I",
+            "accept": [
+              "I = 9.57 A or 9.6 A with 13 A fuse"
+            ],
+            "reject": [
+              "choosing a 10 A fuse (not a standard UK plug fuse)",
+              "choosing 5 A or 3 A fuse (blows in normal use)"
             ]
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["P2.2"],
+          "spec": [
+            "P2.2"
+          ],
           "sa": false,
           "course": "DA",
           "ao": "AO2",
@@ -98,11 +162,28 @@
             "style": "chain",
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "Earth wire (<b>R</b>) provides a <b>low-resistance path</b> from the metal casing to earth", "link": "causing…" },
-              { "code": "MP2", "text": "A <b>very large surge of current</b> to flow through the live wire (<b>Q</b>) and the fuse", "link": "which…" },
-              { "code": "MP3", "text": "<b>Melts (blows) the fuse</b>, disconnecting the 230 V live supply so the casing is no longer live" }
+              {
+                "code": "MP1",
+                "text": "Earth wire (<b>R</b>) provides a <b>low-resistance path</b> from the metal casing to earth",
+                "link": "causing…"
+              },
+              {
+                "code": "MP2",
+                "text": "A <b>very large surge of current</b> to flow through the live wire (<b>Q</b>) and the fuse",
+                "link": "which…"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Melts (blows) the fuse</b>, disconnecting the 230 V live supply so the casing is no longer live"
+              }
             ],
-            "reject": ["fuse stops current during normal use", "current flows down the earth wire instead of the fuse"]
+            "reject": [
+              "fuse stops current during normal use",
+              "current flows down the earth wire instead of the fuse"
+            ],
+            "accept": [
+              "earth wire creates a short circuit so large current melts fuse"
+            ]
           }
         }
       ],
@@ -113,14 +194,18 @@
     {
       "id": "P2b-03",
       "title": "Double insulation and circuit breakers",
-      "spec": ["P2.2"],
+      "spec": [
+        "P2.2"
+      ],
       "level": "core",
       "stimulus": "A hairdryer has a tough plastic outer casing and carries the double-insulation symbol (two concentric squares). Its mains cable has only two wires (live and neutral).",
       "parts": [
         {
           "label": "a",
           "command": "Explain",
-          "spec": ["P2.2"],
+          "spec": [
+            "P2.2"
+          ],
           "sa": false,
           "course": "DA",
           "ao": "AO2",
@@ -130,15 +215,30 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Outer casing is made of <b>plastic (an electrical insulator)</b> with no exposed metal parts" },
-              { "code": "MP2", "text": "Even if an internal live wire comes loose, the casing <b>cannot conduct / become live</b>" }
+              {
+                "code": "MP1",
+                "text": "Outer casing is made of <b>plastic (an electrical insulator)</b> with no exposed metal parts"
+              },
+              {
+                "code": "MP2",
+                "text": "Even if an internal live wire comes loose, the casing <b>cannot conduct / become live</b>"
+              }
+            ],
+            "accept": [
+              "plastic casing cannot conduct electricity to the user"
+            ],
+            "reject": [
+              "plastic stops any internal fault from ever happening",
+              "double insulation means two fuses inside"
             ]
           }
         },
         {
           "label": "b",
           "command": "Compare",
-          "spec": ["P2.2"],
+          "spec": [
+            "P2.2"
+          ],
           "sa": false,
           "course": "DA",
           "ao": "AO2",
@@ -148,8 +248,22 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Acts <b>much faster</b> to cut off the current" },
-              { "code": "MP2", "text": "Can simply be <b>reset by flicking a switch</b> rather than replacing a melted wire (and RCCBs detect tiny current imbalances)" }
+              {
+                "code": "MP1",
+                "text": "Acts <b>much faster</b> to cut off the current"
+              },
+              {
+                "code": "MP2",
+                "text": "Can simply be <b>reset by flicking a switch</b> rather than replacing a melted wire (and RCCBs detect tiny current imbalances)"
+              }
+            ],
+            "ora": true,
+            "accept": [
+              "trips / switches off faster than a fuse melts",
+              "no replacement fuse needed after a fault"
+            ],
+            "reject": [
+              "circuit breakers are cheaper than fuses"
             ]
           }
         }
@@ -161,14 +275,19 @@
     {
       "id": "P2b-04",
       "title": "Electrical heating in resistors and E = IVt",
-      "spec": ["P2.3", "P2.5"],
+      "spec": [
+        "P2.3",
+        "P2.5"
+      ],
       "level": "core",
       "stimulus": "An electric toaster contains coiled nichrome resistance wires that glow red-hot when a current of 4.0 A flows from the 230 V mains for 90 seconds.",
       "parts": [
         {
           "label": "a",
           "command": "Explain",
-          "spec": ["P2.3"],
+          "spec": [
+            "P2.3"
+          ],
           "sa": false,
           "course": "DA",
           "ao": "AO1",
@@ -179,15 +298,31 @@
             "style": "chain",
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Moving <b>electrons collide with metal ions</b> in the resistor lattice", "link": "transferring…" },
-              { "code": "MP2", "text": "Kinetic energy so the ions <b>vibrate faster</b> (increasing thermal energy)" }
+              {
+                "code": "MP1",
+                "text": "Moving <b>electrons collide with metal ions</b> in the resistor lattice",
+                "link": "transferring…"
+              },
+              {
+                "code": "MP2",
+                "text": "Kinetic energy so the ions <b>vibrate faster</b> (increasing thermal energy)"
+              }
+            ],
+            "accept": [
+              "electrons transfer kinetic energy to lattice ions on collision"
+            ],
+            "reject": [
+              "friction between electrons and atoms without mentioning collisions",
+              "electrons heat up and melt the wire"
             ]
           }
         },
         {
           "label": "b",
           "command": "Calculate",
-          "spec": ["P2.5"],
+          "spec": [
+            "P2.5"
+          ],
           "sa": false,
           "course": "DA",
           "ao": "AO2",
@@ -197,11 +332,28 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "E = I × V × t = 4.0 × 230 × 90" },
-              { "code": "MP2", "text": "= 82 800 J" },
-              { "code": "MP3", "text": "= <b>82.8 kJ</b> (accept 83 kJ)" }
+              {
+                "code": "MP1",
+                "text": "E = I × V × t = 4.0 × 230 × 90"
+              },
+              {
+                "code": "MP2",
+                "text": "= 82 800 J"
+              },
+              {
+                "code": "MP3",
+                "text": "= <b>82.8 kJ</b> (accept 83 kJ)"
+              }
             ],
-            "reject": ["1380 J (used 1.5 minutes instead of 90 s)"]
+            "reject": [
+              "1380 J (used 1.5 minutes instead of 90 s)",
+              "leaving answer as 82 800 J without converting to kJ"
+            ],
+            "ecf": "Allow MP3 ECF for dividing student's energy in joules by 1000",
+            "accept": [
+              "83 kJ (2 s.f.)",
+              "8.28 × 10⁴ J converted to 82.8 kJ"
+            ]
           }
         }
       ],
@@ -212,14 +364,18 @@
     {
       "id": "P2b-05",
       "title": "Positioning switches and fuses on the live wire",
-      "spec": ["P2.2"],
+      "spec": [
+        "P2.2"
+      ],
       "level": "stretch",
       "stimulus": "An amateur electrician wires a mains lamp with the switch and fuse placed in the neutral wire instead of the live wire.",
       "parts": [
         {
           "label": "a",
           "command": "Evaluate",
-          "spec": ["P2.2"],
+          "spec": [
+            "P2.2"
+          ],
           "sa": false,
           "course": "DA",
           "ao": "AO3",
@@ -229,16 +385,38 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "Opening the neutral switch breaks the complete loop so the lamp goes out" },
-              { "code": "MP2", "text": "However, the appliance / lamp holder stays connected to the <b>230 V live wire</b>" },
-              { "code": "MP3", "text": "Touching the socket provides a path to earth through the user's body, causing a <b>severe electric shock</b> (even if the fuse blows)" }
+              {
+                "code": "MP1",
+                "text": "Opening the neutral switch breaks the complete loop so the lamp goes out"
+              },
+              {
+                "code": "MP2",
+                "text": "However, the appliance / lamp holder stays connected to the <b>230 V live wire</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "Touching the socket provides a path to earth through the user's body, causing a <b>severe electric shock</b> (even if the fuse blows)"
+              }
+            ],
+            "accept": [
+              "bulb holder remains at 230 V potential even when switched off"
+            ],
+            "ignore": [
+              "references to earthing unless linked to shock path"
+            ],
+            "reject": [
+              "lamp will not turn off when neutral switch opens",
+              "neutral wire is at 230 V"
             ]
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["P2.2", "P2.3"],
+          "spec": [
+            "P2.2",
+            "P2.3"
+          ],
           "sa": false,
           "course": "DA",
           "ao": "AO2",
@@ -248,8 +426,23 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Exposed live conductor can give a direct <b>electric shock</b> if touched" },
-              { "code": "MP2", "text": "Live touching neutral causes a <b>short circuit</b> with huge current, overheating wires and starting a fire" }
+              {
+                "code": "MP1",
+                "text": "Exposed live conductor can give a direct <b>electric shock</b> if touched"
+              },
+              {
+                "code": "MP2",
+                "text": "Live touching neutral causes a <b>short circuit</b> with huge current, overheating wires and starting a fire"
+              }
+            ],
+            "accept": [
+              "exposed copper wire causes shock; live touching neutral causes fire"
+            ],
+            "ignore": [
+              "vague \"it is dangerous\" without stating shock or fire mechanism"
+            ],
+            "reject": [
+              "damaged insulation makes electricity leak into the air"
             ]
           }
         }
@@ -261,14 +454,19 @@
     {
       "id": "P2b-06",
       "title": "Comparing mains and low-voltage appliances",
-      "spec": ["P2.4", "P2.5"],
+      "spec": [
+        "P2.4",
+        "P2.5"
+      ],
       "level": "stretch",
       "stimulus": "A 12 V car Kettle and a 230 V household kettle both have a power rating of 1200 W.",
       "parts": [
         {
           "label": "a",
           "command": "Calculate",
-          "spec": ["P2.4"],
+          "spec": [
+            "P2.4"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO2",
@@ -278,16 +476,36 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "12 V kettle: I = 1200 ÷ 12 = <b>100 A</b>" },
-              { "code": "MP2", "text": "230 V kettle: I = 1200 ÷ 230 = <b>5.2 A</b>" },
-              { "code": "MP3", "text": "100 A would <b>overheat / melt</b> thin wires unless thick low-resistance copper cables are used" }
+              {
+                "code": "MP1",
+                "text": "12 V kettle: I = 1200 ÷ 12 = <b>100 A</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "230 V kettle: I = 1200 ÷ 230 = <b>5.2 A</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "100 A would <b>overheat / melt</b> thin wires unless thick low-resistance copper cables are used"
+              }
+            ],
+            "ecf": "Allow MP3 ECF if student compares two calculated currents consistently",
+            "accept": [
+              "5.22 A for 230 V kettle",
+              "thick wire has lower resistance so less heating"
+            ],
+            "reject": [
+              "higher voltage needs thicker cables",
+              "12 ÷ 1200 (inverted P = IV)"
             ]
           }
         },
         {
           "label": "b",
           "command": "Calculate",
-          "spec": ["P2.5"],
+          "spec": [
+            "P2.5"
+          ],
           "sa": false,
           "course": "DA",
           "ao": "AO2",
@@ -297,8 +515,22 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "t = E ÷ P = 360 000 ÷ 1200 = 300 s" },
-              { "code": "MP2", "text": "300 ÷ 60 = <b>5.0 minutes</b>" }
+              {
+                "code": "MP1",
+                "text": "t = E ÷ P = 360 000 ÷ 1200 = 300 s"
+              },
+              {
+                "code": "MP2",
+                "text": "300 ÷ 60 = <b>5.0 minutes</b>"
+              }
+            ],
+            "ecf": "Allow MP2 ECF for dividing student's time in seconds by 60",
+            "accept": [
+              "5 minutes"
+            ],
+            "reject": [
+              "leaving answer as 300 s instead of converting to minutes",
+              "360 000 × 1200"
             ]
           }
         }
@@ -310,22 +542,48 @@
     {
       "id": "P2b-07",
       "title": "Appliance power, energy transfer and electrical safety audit",
-      "spec": ["P2.2", "P2.4", "P2.5"],
+      "spec": [
+        "P2.2",
+        "P2.4",
+        "P2.5"
+      ],
       "level": "stretch",
       "stimulus": "Three kitchen appliances are operated from a <b>230 V</b> mains supply. Their specifications are shown in the table.",
       "table": {
-        "headers": ["Appliance", "Power rating (W)", "Outer casing", "Mains cable"],
+        "headers": [
+          "Appliance",
+          "Power rating (W)",
+          "Outer casing",
+          "Mains cable"
+        ],
         "rows": [
-          ["Slow cooker", "460", "Metal", "3-core"],
-          ["Coffee grinder", "230", "Plastic (double insulated)", "2-core"],
-          ["Deep-fat fryer", "2760", "Metal", "3-core"]
+          [
+            "Slow cooker",
+            "460",
+            "Metal",
+            "3-core"
+          ],
+          [
+            "Coffee grinder",
+            "230",
+            "Plastic (double insulated)",
+            "2-core"
+          ],
+          [
+            "Deep-fat fryer",
+            "2760",
+            "Metal",
+            "3-core"
+          ]
         ]
       },
       "parts": [
         {
           "label": "a",
           "command": "Show that",
-          "spec": ["P2.4"],
+          "spec": [
+            "P2.4"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -337,16 +595,34 @@
             "style": "calc",
             "rule": "3 marks (M1, M2, A1)",
             "points": [
-              { "code": "M1", "text": "Formula and rearrange: <i>P</i> = <i>I</i> × <i>V</i> → <i>I</i> = <span class=\"eb-frac\"><span><i>P</i></span><span><i>V</i></span></span>" },
-              { "code": "M2", "text": "Deep-fat fryer: <i>I</i> = <span class=\"eb-frac\"><span>2760</span><span>230</span></span> = <b>12 A</b>" },
-              { "code": "A1", "text": "Slow cooker: <i>I</i> = <span class=\"eb-frac\"><span>460</span><span>230</span></span> = <b>2.0 A</b>" }
+              {
+                "code": "M1",
+                "text": "Formula and rearrange: <i>P</i> = <i>I</i> × <i>V</i> → <i>I</i> = <span class=\"eb-frac\"><span><i>P</i></span><span><i>V</i></span></span>"
+              },
+              {
+                "code": "M2",
+                "text": "Deep-fat fryer: <i>I</i> = <span class=\"eb-frac\"><span>2760</span><span>230</span></span> = <b>12 A</b>"
+              },
+              {
+                "code": "A1",
+                "text": "Slow cooker: <i>I</i> = <span class=\"eb-frac\"><span>460</span><span>230</span></span> = <b>2.0 A</b>"
+              }
+            ],
+            "accept": [
+              "2 A for slow cooker"
+            ],
+            "reject": [
+              "230 ÷ 2760 (inverted rearrangement)",
+              "missing working for the 12 A show-that value"
             ]
           }
         },
         {
           "label": "b",
           "command": "Calculate",
-          "spec": ["P2.5"],
+          "spec": [
+            "P2.5"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -358,17 +634,32 @@
             "style": "calc",
             "rule": "2 marks (M1, A1)",
             "points": [
-              { "code": "M1", "text": "<i>t</i> = 2.5 × 3600 = 9000 s; <i>E</i> = <i>I</i> × <i>V</i> × <i>t</i> = 2.0 × 230 × 9000 = 4 140 000 J" },
-              { "code": "A1", "text": "<i>E</i> = <b>4.14 MJ</b>" }
+              {
+                "code": "M1",
+                "text": "<i>t</i> = 2.5 × 3600 = 9000 s; <i>E</i> = <i>I</i> × <i>V</i> × <i>t</i> = 2.0 × 230 × 9000 = 4 140 000 J"
+              },
+              {
+                "code": "A1",
+                "text": "<i>E</i> = <b>4.14 MJ</b>"
+              }
             ],
-            "accept": ["E = P × t = 460 × 9000 = 4.14 MJ", "4.1 MJ"],
-            "reject": ["using t = 2.5 instead of 9000 s (1150 J)"]
+            "accept": [
+              "E = P × t = 460 × 9000 = 4.14 MJ",
+              "4.1 MJ"
+            ],
+            "reject": [
+              "using t = 2.5 instead of 9000 s (1150 J)"
+            ],
+            "ecf": "Allow M1–A1 ECF using student's slow-cooker current from part (a)"
           }
         },
         {
           "label": "c",
           "command": "Evaluate",
-          "spec": ["P2.2", "P2.4"],
+          "spec": [
+            "P2.2",
+            "P2.4"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -379,8 +670,22 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "<b>13 A fuse on slow cooker is unsafe</b> (should be a <b>3 A</b> fuse for a 2.0 A appliance): a fault current between 3 A and 12 A will not blow the fuse, allowing cables to overheat and risk fire" },
-              { "code": "MP2", "text": "<b>2-core cable on metal-cased deep-fat fryer is dangerous:</b> without an earth wire, a loose live wire makes the metal casing live at 230 V without blowing the fuse, causing fatal electric shock (unlike the double-insulated plastic coffee grinder)" }
+              {
+                "code": "MP1",
+                "text": "<b>13 A fuse on slow cooker is unsafe</b> (should be a <b>3 A</b> fuse for a 2.0 A appliance): a fault current between 3 A and 12 A will not blow the fuse, allowing cables to overheat and risk fire"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>2-core cable on metal-cased deep-fat fryer is dangerous:</b> without an earth wire, a loose live wire makes the metal casing live at 230 V without blowing the fuse, causing fatal electric shock (unlike the double-insulated plastic coffee grinder)"
+              }
+            ],
+            "accept": [
+              "slow cooker needs a 3 A fuse",
+              "metal casing must be earthed with a 3-core cable"
+            ],
+            "reject": [
+              "13 A fuse is safer because it lasts longer",
+              "double-insulated appliances need an earth wire"
             ]
           }
         }
@@ -389,6 +694,101 @@
       "da": false,
       "course": "MIXED",
       "marks": 7
+    },
+    {
+      "id": "P2b-08",
+      "title": "Comparing a.c. mains and d.c. battery supplies and using P = IV",
+      "spec": [
+        "P2.4",
+        "P2.6"
+      ],
+      "level": "higher",
+      "stimulus": "A mains hairdryer operates from the <b>230 V</b> UK alternating current (a.c.) supply and has a power rating of <b>1840 W</b>. A portable LED torch operates from a <b>6.0 V</b> direct current (d.c.) battery pack and draws a current of <b>0.50 A</b>.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "State",
+          "spec": [
+            "P2.6"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "State the difference between the <b>alternating current (a.c.)</b> used by the hairdryer and the <b>direct current (d.c.)</b> supplied by the torch battery.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>Alternating current (a.c.)</b> continually <b>reverses / changes direction</b> back and forth"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Direct current (d.c.)</b> flows in <b>one direction only</b>"
+              }
+            ],
+            "accept": [
+              "a.c. changes direction 50 times per second (50 Hz) / d.c. flows continuously in a single direction"
+            ],
+            "reject": [
+              "a.c. flows faster than d.c.",
+              "a.c. turns on and off rather than reversing direction",
+              "d.c. has higher voltage than a.c."
+            ],
+            "ora": "Accept clearly paired comparison"
+          }
+        },
+        {
+          "label": "b",
+          "command": "Calculate",
+          "spec": [
+            "P2.4"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 4,
+          "text": "(i) Calculate the <b>current</b> flowing through the hairdryer when operating at 1840 W and 230 V. [2]<br>(ii) Calculate the <b>electrical power</b> of the LED torch operating at 6.0 V and 0.50 A. [2]",
+          "markScheme": {
+            "rule": "4 marks (2 + 2)",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "(i) Formula & rearrangement: <b>P = I × V → I = P ÷ V = 1840 ÷ 230</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Current = <b>8.0 A</b> (accept 8 A)"
+              },
+              {
+                "code": "MP3",
+                "text": "(ii) Formula & substitution: <b>P = I × V = 0.50 × 6.0</b>"
+              },
+              {
+                "code": "MP4",
+                "text": "Power = <b>3.0 W</b> (accept 3 W)"
+              }
+            ],
+            "accept": [
+              "8 A alone for 2 marks in (i); 3 W alone for 2 marks in (ii)"
+            ],
+            "reject": [
+              "multiplying 1840 × 230 in (i)",
+              "wrong units such as V or J instead of A and W"
+            ],
+            "ecf": "Allow 1 mark for correct formula and substitution even if arithmetic error occurs"
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 6
     }
   ]
 }

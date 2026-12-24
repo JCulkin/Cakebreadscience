@@ -51,6 +51,13 @@
             ],
             "reject": [
               "weigh the pebble wet after removing it from water"
+            ],
+            "accept": [
+              "use a displacement (eureka) can to collect displaced water",
+              "read meniscus at eye level"
+            ],
+            "ignore": [
+              "references to repeating with different stones"
             ]
           }
         },
@@ -85,7 +92,11 @@
               }
             ],
             "reject": [
-              "6750 (multiplied mass by volume)"
+              "6750 (multiplied mass by volume)",
+              "50 ÷ 135 = 0.37 g/cm³ (inverted formula)"
+            ],
+            "accept": [
+              "2700 kg/m³ if explicitly converted"
             ]
           }
         }
@@ -135,7 +146,12 @@
               }
             ],
             "reject": [
-              "28.8 Pa (720 × 0.040)"
+              "28.8 Pa (720 × 0.040)",
+              "missing or wrong unit (e.g. N instead of Pa)"
+            ],
+            "accept": [
+              "18 kPa",
+              "18 000 N/m²"
             ]
           }
         },
@@ -168,6 +184,10 @@
             ],
             "reject": [
               "snowshoes make the hiker weigh less"
+            ],
+            "ora": true,
+            "accept": [
+              "larger surface area reduces pressure for the same weight"
             ]
           }
         }
@@ -213,6 +233,13 @@
                 "code": "MP1",
                 "text": "It stays the <b>same</b> because pressure at a point in a liquid at rest acts <b>equally in all directions</b>"
               }
+            ],
+            "accept": [
+              "unchanged / constant because liquid pressure acts equally in all directions"
+            ],
+            "reject": [
+              "pressure is greatest facing downwards only",
+              "pressure drops when facing sideways"
             ]
           }
         },
@@ -247,7 +274,11 @@
               }
             ],
             "accept": [
-              "155 000 Pa (2–3 s.f.)"
+              "155 000 Pa (2–3 s.f.)",
+              "154.5 kPa"
+            ],
+            "reject": [
+              "15 × 1030 = 15 450 Pa (forgot g = 10 N/kg)"
             ]
           }
         }
@@ -297,6 +328,14 @@
                 "code": "M3",
                 "text": "<b>270 g</b>"
               }
+            ],
+            "ecf": "Allow M2–M3 ECF for m = 2.7 × student's calculated volume",
+            "accept": [
+              "0.27 kg if clearly converted to kg (g asked)"
+            ],
+            "reject": [
+              "mixing 2700 kg/m³ with 100 cm³ (giving 270 000 g)",
+              "dividing density by volume instead of multiplying"
             ]
           }
         },
@@ -324,6 +363,13 @@
                 "code": "MP2",
                 "text": "Check for <b>zero error</b> before measuring (or measure thickness in several places and calculate a mean)"
               }
+            ],
+            "accept": [
+              "digital vernier callipers or micrometer",
+              "repeat at different points and take a mean"
+            ],
+            "reject": [
+              "metre rule or tape measure (less precise than callipers)"
             ]
           }
         }
@@ -372,6 +418,13 @@
                 "code": "M3",
                 "text": "<b>14 400 N</b> (or 14.4 kN)"
               }
+            ],
+            "accept": [
+              "14.4 kN",
+              "1.44 × 10⁴ N"
+            ],
+            "reject": [
+              "(4.5 × 10⁵) ÷ 0.032 (dividing instead of multiplying)"
             ]
           }
         },
@@ -400,6 +453,14 @@
                 "code": "M2",
                 "text": "<b>4.0 × 10⁻⁴ m²</b> (or 0.0004 m²)"
               }
+            ],
+            "accept": [
+              "0.0004 m²",
+              "4.0 cm² if unit cm² is explicitly stated"
+            ],
+            "reject": [
+              "(4.5 × 10⁵) ÷ 180 = 2500 m² (inverted rearrangement)",
+              "180 × 4.5 × 10⁵"
             ]
           }
         }
@@ -465,6 +526,13 @@
                 "code": "MP2",
                 "text": "Both tanks have the same depth (1.8 m) of the same liquid (1000 kg/m³), so the pressure at the base is <b>equal</b> (extra weight in Y spreads over a proportionally larger base area)"
               }
+            ],
+            "accept": [
+              "pressure depends only on depth, density and g (p = hρg)"
+            ],
+            "reject": [
+              "wider tank always has greater pressure at the bottom",
+              "Tank X has higher pressure because it is narrower"
             ]
           }
         },
@@ -497,6 +565,15 @@
                 "code": "M3",
                 "text": "<b>119 000 Pa</b> (or 119 kPa)"
               }
+            ],
+            "ecf": "Allow M2–M3 ECF for adding 101 000 Pa to student's liquid pressure",
+            "accept": [
+              "119 kPa",
+              "1.19 × 10⁵ Pa"
+            ],
+            "reject": [
+              "stopping at 18 000 Pa (forgetting atmospheric pressure)",
+              "subtracting atmospheric pressure"
             ]
           }
         }
@@ -547,6 +624,13 @@
                 "code": "A1",
                 "text": "<i>p</i> = <b>256 250 Pa</b> (≈ 256 kPa)"
               }
+            ],
+            "accept": [
+              "256 kPa (3 s.f.) once 256 250 Pa is shown"
+            ],
+            "reject": [
+              "forgetting g = 10 N/kg (getting 25 625 Pa)",
+              "using cylinder volume 0.0040 m³ in p = hρg"
             ]
           }
         },
@@ -576,6 +660,15 @@
                 "code": "A1",
                 "text": "Pressure at a point in a liquid at rest acts <b>equally in all directions</b>"
               }
+            ],
+            "ecf": "Allow M1 ECF using student's pressure from part (a) × 0.015 m²",
+            "accept": [
+              "3.84 kN",
+              "using 256 250 × 0.015 = 3844 N"
+            ],
+            "reject": [
+              "dividing 256 000 ÷ 0.015 (inverted rearrangement)",
+              "saying force decreases when window faces sideways"
             ]
           }
         },
@@ -604,6 +697,13 @@
                 "code": "A1",
                 "text": "<i>m</i> = <b>18 kg</b>"
               }
+            ],
+            "accept": [
+              "18.0 kg"
+            ],
+            "reject": [
+              "4500 ÷ 0.0040 (dividing instead of multiplying)",
+              "unit g instead of kg"
             ]
           }
         }

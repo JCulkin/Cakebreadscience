@@ -7,7 +7,10 @@
     {
       "id": "C3c-01",
       "title": "Understanding the reversible symbol ⇌ and hydrated copper(II) sulfate",
-      "spec": ["C3.17", "C3.18"],
+      "spec": [
+        "C3.17",
+        "C3.18"
+      ],
       "level": "foundation",
       "stimulus": "When blue crystals of hydrated copper(II) sulfate are heated gently in a boiling tube, steam condenses near the mouth of the tube and a white powder remains:<br><b>CuSO₄·5H₂O(s) ⇌ CuSO₄(s) + 5H₂O(l)</b><br>The diagram summarises this reversible change, with the reverse addition of water labelled <b>Step Y</b>.",
       "diagram": {
@@ -20,7 +23,9 @@
         {
           "label": "a",
           "command": "State",
-          "spec": ["C3.17"],
+          "spec": [
+            "C3.17"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -31,15 +36,30 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "The reaction is <b>reversible</b>" },
-              { "code": "MP2", "text": "It can proceed in <b>both the forward direction AND the reverse (backward) direction</b> depending on conditions" }
+              {
+                "code": "MP1",
+                "text": "The reaction is <b>reversible</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "It can proceed in <b>both the forward direction AND the reverse (backward) direction</b> depending on conditions"
+              }
+            ],
+            "accept": [
+              "products can react to reform the original reactants"
+            ],
+            "reject": [
+              "reaction goes to completion one way only",
+              "reaction has stopped"
             ]
           }
         },
         {
           "label": "b",
           "command": "Describe",
-          "spec": ["C3.18"],
+          "spec": [
+            "C3.18"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -50,8 +70,21 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Solid changes colour from <b>white back to blue</b>" },
-              { "code": "MP2", "text": "Mixture gets <b>hot / steam is seen</b> (temperature rises because the reverse hydration reaction is exothermic)" }
+              {
+                "code": "MP1",
+                "text": "Solid changes colour from <b>white back to blue</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Mixture gets <b>hot / steam is seen</b> (temperature rises because the reverse hydration reaction is exothermic)"
+              }
+            ],
+            "accept": [
+              "turns white to blue; test tube feels warm / temperature rises"
+            ],
+            "reject": [
+              "blue to white",
+              "mixture gets cold (endothermic)"
             ]
           }
         }
@@ -64,14 +97,20 @@
     {
       "id": "C3c-02",
       "title": "Energy changes in forward and reverse reversible reactions",
-      "spec": ["C3.17", "C3.18"],
+      "spec": [
+        "C3.17",
+        "C3.18"
+      ],
       "level": "core",
       "stimulus": "Continuous heating with a Bunsen burner is required to dehydrate blue copper(II) sulfate crystals into white anhydrous copper(II) sulfate.",
       "parts": [
         {
           "label": "a",
           "command": "Explain",
-          "spec": ["C3.17", "C3.18"],
+          "spec": [
+            "C3.17",
+            "C3.18"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -82,15 +121,30 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Forward dehydration requires continuous heating so it is <b>endothermic</b>" },
-              { "code": "MP2", "text": "Therefore the reverse reaction (adding water) must be <b>exothermic</b> (releasing the exact same amount of heat energy)" }
+              {
+                "code": "MP1",
+                "text": "Forward dehydration requires continuous heating so it is <b>endothermic</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Therefore the reverse reaction (adding water) must be <b>exothermic</b> (releasing the exact same amount of heat energy)"
+              }
+            ],
+            "accept": [
+              "forward endothermic (takes heat in); reverse exothermic (gives heat out)"
+            ],
+            "reject": [
+              "both directions are endothermic",
+              "reverse reaction releases a different amount of heat"
             ]
           }
         },
         {
           "label": "b",
           "command": "Describe",
-          "spec": ["C3.18"],
+          "spec": [
+            "C3.18"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -101,8 +155,21 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Measure its <b>boiling point</b> (or freezing point)" },
-              { "code": "MP2", "text": "Pure water boils at a sharp, fixed <b>100 °C</b> (at 1 atm; or freezes sharply at <b>0 °C</b>)" }
+              {
+                "code": "MP1",
+                "text": "Measure its <b>boiling point</b> (or freezing point)"
+              },
+              {
+                "code": "MP2",
+                "text": "Pure water boils at a sharp, fixed <b>100 °C</b> (at 1 atm; or freezes sharply at <b>0 °C</b>)"
+              }
+            ],
+            "accept": [
+              "boils sharply at 100 °C (or freezes sharply at 0 °C)"
+            ],
+            "reject": [
+              "test with anhydrous CuSO₄ (proves presence, not purity)",
+              "test pH = 7 (salt water is also pH 7)"
             ]
           }
         }
@@ -115,14 +182,20 @@
     {
       "id": "C3c-03",
       "title": "Effect of heat on solid ammonium chloride",
-      "spec": ["C3.17", "C3.18"],
+      "spec": [
+        "C3.17",
+        "C3.18"
+      ],
       "level": "core",
       "stimulus": "White solid <b>ammonium chloride (NH₄Cl)</b> is heated gently at the bottom of a tilted boiling tube. The white solid disappears from the hot bottom, and a white ring of solid reforms higher up on the cooler glass walls.",
       "parts": [
         {
           "label": "a",
           "command": "Write",
-          "spec": ["C3.17", "C3.18"],
+          "spec": [
+            "C3.17",
+            "C3.18"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -133,16 +206,27 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "<b>Ammonia</b> and <b>hydrogen chloride</b>" },
-              { "code": "MP2", "text": "<b>NH₄Cl(s) ⇌ NH₃(g) + HCl(g)</b>" }
+              {
+                "code": "MP1",
+                "text": "<b>Ammonia</b> and <b>hydrogen chloride</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>NH₄Cl(s) ⇌ NH₃(g) + HCl(g)</b>"
+              }
             ],
-            "reject": ["chlorine gas Cl₂ or hydrogen gas H₂", "using a single one-way arrow → instead of ⇌"]
+            "reject": [
+              "chlorine gas Cl₂ or hydrogen gas H₂",
+              "using a single one-way arrow → instead of ⇌"
+            ]
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["C3.18"],
+          "spec": [
+            "C3.18"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -153,8 +237,20 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Hot NH₃(g) and HCl(g) diffuse up the tube and cool down near the top" },
-              { "code": "MP2", "text": "On cooling, the <b>reverse reaction occurs</b>: ammonia and hydrogen chloride recombine to form white solid <b>NH₄Cl(s)</b>" }
+              {
+                "code": "MP1",
+                "text": "Hot NH₃(g) and HCl(g) diffuse up the tube and cool down near the top"
+              },
+              {
+                "code": "MP2",
+                "text": "On cooling, the <b>reverse reaction occurs</b>: ammonia and hydrogen chloride recombine to form white solid <b>NH₄Cl(s)</b>"
+              }
+            ],
+            "accept": [
+              "gases cool and react together to reform solid NH₄Cl"
+            ],
+            "reject": [
+              "ammonium chloride vapour simply condenses/freezes physically"
             ]
           }
         }
@@ -167,7 +263,9 @@
     {
       "id": "C3c-04",
       "title": "Damp litmus test at the mouth of a heated ammonium chloride tube",
-      "spec": ["C3.18"],
+      "spec": [
+        "C3.18"
+      ],
       "level": "higher",
       "stimulus": "The diagram shows solid ammonium chloride heated at the bottom of a boiling tube. A teacher places a strip of damp universal indicator (or damp red and blue litmus) paper at the open top of the boiling tube while heating. Relative molecular masses: <b>NH₃ = 17</b>, <b>HCl = 36.5</b>.",
       "diagram": {
@@ -180,7 +278,9 @@
         {
           "label": "a",
           "command": "Explain",
-          "spec": ["C3.18"],
+          "spec": [
+            "C3.18"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -192,16 +292,37 @@
             "style": "chain",
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "Alkaline <b>ammonia (Mᵣ = 17)</b> is lighter than acidic <b>hydrogen chloride (Mᵣ = 36.5)</b>, so NH₃ diffuses faster up the tube", "link": "causing" },
-              { "code": "MP2", "text": "Damp litmus paper to turn <b>blue first</b>", "link": "followed by" },
-              { "code": "MP3", "text": "Slower HCl gas arriving shortly afterwards and turning the damp litmus <b>red</b>" }
-            ]
+              {
+                "code": "MP1",
+                "text": "Alkaline <b>ammonia (Mᵣ = 17)</b> is lighter than acidic <b>hydrogen chloride (Mᵣ = 36.5)</b>, so NH₃ diffuses faster up the tube",
+                "link": "causing"
+              },
+              {
+                "code": "MP2",
+                "text": "Damp litmus paper to turn <b>blue first</b>",
+                "link": "followed by"
+              },
+              {
+                "code": "MP3",
+                "text": "Slower HCl gas arriving shortly afterwards and turning the damp litmus <b>red</b>"
+              }
+            ],
+            "accept": [
+              "NH₃ (lower Mr) travels faster → blue first, then HCl → red"
+            ],
+            "reject": [
+              "turns red first then blue",
+              "HCl diffuses faster than NH₃"
+            ],
+            "ora": true
           }
         },
         {
           "label": "b",
           "command": "State",
-          "spec": ["C3.18"],
+          "spec": [
+            "C3.18"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -212,7 +333,16 @@
           "markScheme": {
             "rule": "1 mark",
             "points": [
-              { "code": "MP1", "text": "Perform in a <b>fume cupboard</b> (or plug loosely with mineral wool) because escaping NH₃ and HCl gases are corrosive/irritant" }
+              {
+                "code": "MP1",
+                "text": "Perform in a <b>fume cupboard</b> (or plug loosely with mineral wool) because escaping NH₃ and HCl gases are corrosive/irritant"
+              }
+            ],
+            "accept": [
+              "use a fume cupboard; wear eye protection"
+            ],
+            "reject": [
+              "seal the tube tightly with a solid bung (pressure hazard)"
             ]
           }
         }
@@ -225,21 +355,42 @@
     {
       "id": "C3c-05",
       "title": "Distinguishing reversible chemical reaction from physical sublimation",
-      "spec": ["C3.17", "C3.18"],
+      "spec": [
+        "C3.17",
+        "C3.18"
+      ],
       "level": "higher",
       "stimulus": "When dark-grey iodine crystals are heated in a tube, purple vapour forms and dark-grey crystals reform on the cold upper glass. When white ammonium chloride is heated, white crystals also reform on the cold upper glass.",
       "table": {
-        "headers": ["Solid heated", "Hot zone species", "Cold upper wall", "Type of change"],
+        "headers": [
+          "Solid heated",
+          "Hot zone species",
+          "Cold upper wall",
+          "Type of change"
+        ],
         "rows": [
-          ["Iodine", "I₂(g) purple vapour", "I₂(s) grey-black crystals", "Physical sublimation"],
-          ["Ammonium chloride", "NH₃(g) + HCl(g) colourless gases", "NH₄Cl(s) white solid", "Reversible chemical reaction"]
+          [
+            "Iodine",
+            "I₂(g) purple vapour",
+            "I₂(s) grey-black crystals",
+            "Physical sublimation"
+          ],
+          [
+            "Ammonium chloride",
+            "NH₃(g) + HCl(g) colourless gases",
+            "NH₄Cl(s) white solid",
+            "Reversible chemical reaction"
+          ]
         ]
       },
       "parts": [
         {
           "label": "a",
           "command": "Explain",
-          "spec": ["C3.17", "C3.18"],
+          "spec": [
+            "C3.17",
+            "C3.18"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -250,9 +401,25 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "Sublimation of iodine is a <b>physical state change</b> (I₂(s) ⇌ I₂(g)) with the <b>same chemical substance</b> throughout" },
-              { "code": "MP2", "text": "Heating ammonium chloride breaks chemical bonds to form <b>two completely new chemical substances</b> (NH₃ and HCl)" },
-              { "code": "MP3", "text": "Which chemically react together again on cooling to reform NH₄Cl (proven by the two sequential litmus changes)" }
+              {
+                "code": "MP1",
+                "text": "Sublimation of iodine is a <b>physical state change</b> (I₂(s) ⇌ I₂(g)) with the <b>same chemical substance</b> throughout"
+              },
+              {
+                "code": "MP2",
+                "text": "Heating ammonium chloride breaks chemical bonds to form <b>two completely new chemical substances</b> (NH₃ and HCl)"
+              },
+              {
+                "code": "MP3",
+                "text": "Which chemically react together again on cooling to reform NH₄Cl (proven by the two sequential litmus changes)"
+              }
+            ],
+            "accept": [
+              "thermal decomposition makes two new gases (NH₃ and HCl), unlike physical sublimation"
+            ],
+            "reject": [
+              "NH₄Cl sublimes without breaking bonds",
+              "iodine decomposes into two new elements"
             ]
           }
         }
@@ -265,14 +432,20 @@
     {
       "id": "C3c-06",
       "title": "Comparing reversible hydrated salt indicators for moisture detection",
-      "spec": ["C3.17", "C3.18"],
+      "spec": [
+        "C3.17",
+        "C3.18"
+      ],
       "level": "core",
       "stimulus": "Silica gel packets in electronics boxes often contain a reversible moisture-indicating salt that changes colour when damp and can be regenerated in a warm oven.",
       "parts": [
         {
           "label": "a",
           "command": "Explain",
-          "spec": ["C3.17", "C3.18"],
+          "spec": [
+            "C3.17",
+            "C3.18"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -283,16 +456,35 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "Turns from <b>white to blue</b> as it absorbs water vapour to form hydrated CuSO₄·5H₂O" },
-              { "code": "MP2", "text": "Heating in a warm oven drives the <b>endothermic reverse (dehydration) reaction</b>" },
-              { "code": "MP3", "text": "Removing the water of crystallisation as steam to restore white anhydrous CuSO₄" }
+              {
+                "code": "MP1",
+                "text": "Turns from <b>white to blue</b> as it absorbs water vapour to form hydrated CuSO₄·5H₂O"
+              },
+              {
+                "code": "MP2",
+                "text": "Heating in a warm oven drives the <b>endothermic reverse (dehydration) reaction</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "Removing the water of crystallisation as steam to restore white anhydrous CuSO₄"
+              }
+            ],
+            "accept": [
+              "white → blue in damp air; oven heating drives off water (endothermic)"
+            ],
+            "reject": [
+              "blue → white in damp air",
+              "heating in an oven is exothermic"
             ]
           }
         },
         {
           "label": "b",
           "command": "Calculate",
-          "spec": ["C1.26", "C3.18"],
+          "spec": [
+            "C1.26",
+            "C3.18"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -304,10 +496,18 @@
             "style": "calc",
             "rule": "2 marks",
             "points": [
-              { "code": "M1", "text": "160 + (5 × 18) = 160 + 90" },
-              { "code": "M2", "text": "<b>250</b>" }
+              {
+                "code": "M1",
+                "text": "160 + (5 × 18) = 160 + 90"
+              },
+              {
+                "code": "M2",
+                "text": "<b>250</b>"
+              }
             ],
-            "reject": ["160 × 90 (multiplying across the dot instead of adding)"]
+            "reject": [
+              "160 × 90 (multiplying across the dot instead of adding)"
+            ]
           }
         }
       ],
@@ -319,24 +519,49 @@
     {
       "id": "C3c-07",
       "title": "Quantitative reversible dehydration and experimental error analysis",
-      "spec": ["C1.28", "C3.17", "C3.18"],
+      "spec": [
+        "C1.28",
+        "C3.17",
+        "C3.18"
+      ],
       "level": "stretch",
       "stimulus": "A student investigates the reversible dehydration of blue hydrated copper(II) sulfate crystals (CuSO₄·5H₂O) by heating a weighed sample gently in a boiling tube, cooling in a dry desiccator, and reweighing after each heating cycle. Relative formula masses: <b>CuSO₄ = 160</b>, <b>H₂O = 18</b>.",
       "table": {
-        "headers": ["Stage of experiment", "Total mass (g)"],
+        "headers": [
+          "Stage of experiment",
+          "Total mass (g)"
+        ],
         "rows": [
-          ["Empty boiling tube", "24.00"],
-          ["Boiling tube + blue CuSO₄·5H₂O before heating", "29.00"],
-          ["After 1st heating and cooling", "27.60"],
-          ["After 2nd heating and cooling", "27.20"],
-          ["After 3rd heating and cooling", "27.20"]
+          [
+            "Empty boiling tube",
+            "24.00"
+          ],
+          [
+            "Boiling tube + blue CuSO₄·5H₂O before heating",
+            "29.00"
+          ],
+          [
+            "After 1st heating and cooling",
+            "27.60"
+          ],
+          [
+            "After 2nd heating and cooling",
+            "27.20"
+          ],
+          [
+            "After 3rd heating and cooling",
+            "27.20"
+          ]
         ]
       },
       "parts": [
         {
           "label": "a",
           "command": "Show that",
-          "spec": ["C1.28", "C3.18"],
+          "spec": [
+            "C1.28",
+            "C3.18"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -348,17 +573,31 @@
             "style": "calc",
             "rule": "3 marks (M1, M2, A1)",
             "points": [
-              { "code": "M1", "text": "Mass of anhydrous CuSO₄ = 27.20 − 24.00 = <b>3.20 g</b>; mass of H₂O lost = 29.00 − 27.20 = <b>1.80 g</b>" },
-              { "code": "M2", "text": "Moles of CuSO₄ = <span class=\"eb-frac\"><span>3.20</span><span>160</span></span> = <b>0.020 mol</b>; moles of H₂O = <span class=\"eb-frac\"><span>1.80</span><span>18</span></span> = <b>0.100 mol</b>" },
-              { "code": "A1", "text": "Mole ratio H₂O : CuSO₄ = <span class=\"eb-frac\"><span>0.100</span><span>0.020</span></span> = <b>5</b> → ratio <b>1 : 5</b> (CuSO₄·5H₂O)" }
+              {
+                "code": "M1",
+                "text": "Mass of anhydrous CuSO₄ = 27.20 − 24.00 = <b>3.20 g</b>; mass of H₂O lost = 29.00 − 27.20 = <b>1.80 g</b>"
+              },
+              {
+                "code": "M2",
+                "text": "Moles of CuSO₄ = <span class=\"eb-frac\"><span>3.20</span><span>160</span></span> = <b>0.020 mol</b>; moles of H₂O = <span class=\"eb-frac\"><span>1.80</span><span>18</span></span> = <b>0.100 mol</b>"
+              },
+              {
+                "code": "A1",
+                "text": "Mole ratio H₂O : CuSO₄ = <span class=\"eb-frac\"><span>0.100</span><span>0.020</span></span> = <b>5</b> → ratio <b>1 : 5</b> (CuSO₄·5H₂O)"
+              }
             ],
-            "reject": ["using 27.60 g instead of constant mass 27.20 g"]
+            "reject": [
+              "using 27.60 g instead of constant mass 27.20 g"
+            ],
+            "ecf": "Allow M2/A1 ECF from an arithmetic slip in mass subtraction if dividing by 160 and 18"
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["C3.18"],
+          "spec": [
+            "C3.18"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -369,15 +608,31 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "After the 1st heating (27.60 g), <b>0.40 g of water</b> was still trapped inside the crystals (dehydration was incomplete)" },
-              { "code": "MP2", "text": "Two consecutive identical readings at 27.20 g demonstrate <b>heating to constant mass</b>, proving all water of crystallisation has been removed" }
+              {
+                "code": "MP1",
+                "text": "After the 1st heating (27.60 g), <b>0.40 g of water</b> was still trapped inside the crystals (dehydration was incomplete)"
+              },
+              {
+                "code": "MP2",
+                "text": "Two consecutive identical readings at 27.20 g demonstrate <b>heating to constant mass</b>, proving all water of crystallisation has been removed"
+              }
+            ],
+            "accept": [
+              "proves heating to constant mass so all water has been driven off"
+            ],
+            "reject": [
+              "two equal readings mean the balance is broken",
+              "looking white guarantees all water is gone"
             ]
           }
         },
         {
           "label": "c",
           "command": "Evaluate",
-          "spec": ["C3.17", "C3.18"],
+          "spec": [
+            "C3.17",
+            "C3.18"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -388,16 +643,36 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "(i) Exposure to damp air triggers the <b>reverse hydration reaction</b> — absorbing water vapour so the solid turns <b>pale blue</b> and the recorded final mass is <b>too high</b>" },
-              { "code": "MP2", "text": "(ii) Fierce overheating causes <b>thermal decomposition</b> of CuSO₄ into <b>black copper(II) oxide (CuO)</b> (and sulfur trioxide gas)" },
-              { "code": "MP3", "text": "Loss of extra gas makes the recorded final mass <b>too low</b>, and the chemical change is no longer simple reversible dehydration" }
+              {
+                "code": "MP1",
+                "text": "(i) Exposure to damp air triggers the <b>reverse hydration reaction</b> — absorbing water vapour so the solid turns <b>pale blue</b> and the recorded final mass is <b>too high</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "(ii) Fierce overheating causes <b>thermal decomposition</b> of CuSO₄ into <b>black copper(II) oxide (CuO)</b> (and sulfur trioxide gas)"
+              },
+              {
+                "code": "MP3",
+                "text": "Loss of extra gas makes the recorded final mass <b>too low</b>, and the chemical change is no longer simple reversible dehydration"
+              }
+            ],
+            "accept": [
+              "(i) absorbs moisture → blue tint, mass high",
+              "(ii) decomposes to black CuO, mass low"
+            ],
+            "reject": [
+              "(i) mass decreases on a damp bench",
+              "(ii) black solid is carbon/soot"
             ]
           }
         },
         {
           "label": "d",
           "command": "Explain",
-          "spec": ["C3.17", "C3.18"],
+          "spec": [
+            "C3.17",
+            "C3.18"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -408,8 +683,21 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "The reverse reformation of solid NH₄Cl(s) is <b>exothermic</b> (releases heat energy)" },
-              { "code": "MP2", "text": "Because the forward decomposition requires continuous heating (is <b>endothermic</b>), and in any reversible reaction the reverse direction has the opposite energy change of equal magnitude" }
+              {
+                "code": "MP1",
+                "text": "The reverse reformation of solid NH₄Cl(s) is <b>exothermic</b> (releases heat energy)"
+              },
+              {
+                "code": "MP2",
+                "text": "Because the forward decomposition requires continuous heating (is <b>endothermic</b>), and in any reversible reaction the reverse direction has the opposite energy change of equal magnitude"
+              }
+            ],
+            "accept": [
+              "exothermic, because forward thermal decomposition is endothermic"
+            ],
+            "reject": [
+              "endothermic because cooling takes heat in",
+              "no energy change on recombination"
             ]
           }
         }

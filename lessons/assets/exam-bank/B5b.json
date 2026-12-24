@@ -7,7 +7,9 @@
     {
       "id": "B5b-01",
       "title": "Selective breeding in crop plants for higher wheat yield",
-      "spec": ["B5.10"],
+      "spec": [
+        "B5.10"
+      ],
       "level": "foundation",
       "stimulus": "Wild ancestral wheat produced small, sparse grains on tall stems that easily snapped in strong winds. Over centuries, farmers developed modern bread wheat with heavy grain heads on short, sturdy stalks. The diagram outlines the selective breeding cycle used to improve wheat grain yield.",
       "diagram": {
@@ -20,7 +22,9 @@
         {
           "label": "a",
           "command": "Describe",
-          "spec": ["B5.10"],
+          "spec": [
+            "B5.10"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -32,17 +36,45 @@
             "style": "chain",
             "rule": "4 marks",
             "points": [
-              { "code": "MP1", "text": "<b>Select parent plants</b> from the existing population that already show the largest grains and shortest stems", "link": "then…" },
-              { "code": "MP2", "text": "<b>Cross-pollinate (breed)</b> these selected parent plants together and collect/grow their seeds", "link": "next…" },
-              { "code": "MP3", "text": "<b>Select the best offspring</b> that inherit the desired alleles (largest grains and shortest stems) and breed them together", "link": "finally…" },
-              { "code": "MP4", "text": "<b>Repeat over many generations</b> until all plants consistently display the desired characteristics" }
+              {
+                "code": "MP1",
+                "text": "<b>Select parent plants</b> from the existing population that already show the largest grains and shortest stems",
+                "link": "then…"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Cross-pollinate (breed)</b> these selected parent plants together and collect/grow their seeds",
+                "link": "next…"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Select the best offspring</b> that inherit the desired alleles (largest grains and shortest stems) and breed them together",
+                "link": "finally…"
+              },
+              {
+                "code": "MP4",
+                "text": "<b>Repeat over many generations</b> until all plants consistently display the desired characteristics"
+              }
+            ],
+            "accept": [
+              "choose parents with largest grains & shortest stems",
+              "cross-pollinate, select best offspring, repeat many generations"
+            ],
+            "ignore": [
+              "self-pollination once pure-breeding"
+            ],
+            "reject": [
+              "use restriction enzymes or gene insertion",
+              "complete in a single generation"
             ]
           }
         },
         {
           "label": "b",
           "command": "State",
-          "spec": ["B5.10"],
+          "spec": [
+            "B5.10"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -53,9 +85,28 @@
           "markScheme": {
             "rule": "Any 2 from 4",
             "points": [
-              { "code": "MP1", "text": "<b>Disease / pest resistance</b> (e.g. resistance to fungal rust)" },
-              { "code": "MP2", "text": "<b>Tolerance to harsh climates</b> (drought resistance or frost tolerance)" },
-              { "code": "MP3", "text": "<b>Improved flavour, nutritional value or faster ripening / longer shelf life</b>" }
+              {
+                "code": "MP1",
+                "text": "<b>Disease / pest resistance</b> (e.g. resistance to fungal rust)"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Tolerance to harsh climates</b> (drought resistance or frost tolerance)"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Improved flavour, nutritional value or faster ripening / longer shelf life</b>"
+              }
+            ],
+            "accept": [
+              "disease/pest resistance, drought/frost tolerance",
+              "better flavour, nutrition, or shelf life"
+            ],
+            "ignore": [
+              "bigger grains / shorter stems (already in stem)"
+            ],
+            "reject": [
+              "inserting bacterial toxin genes (that is GM)"
             ]
           }
         }
@@ -68,20 +119,38 @@
     {
       "id": "B5b-02",
       "title": "Selective breeding in dairy cattle for higher milk yield",
-      "spec": ["B5.11"],
+      "spec": [
+        "B5.11"
+      ],
       "level": "core",
       "stimulus": "The table shows how the mean daily milk yield of cows in a large commercial dairy herd changed over 40 years of selective breeding.",
       "table": {
-        "headers": ["Year", "1985", "1995", "2005", "2015", "2025"],
+        "headers": [
+          "Year",
+          "1985",
+          "1995",
+          "2005",
+          "2015",
+          "2025"
+        ],
         "rows": [
-          ["Mean daily milk yield (dm³/day)", "16.0", "21.0", "26.5", "30.5", "32.0"]
+          [
+            "Mean daily milk yield (dm³/day)",
+            "16.0",
+            "21.0",
+            "26.5",
+            "30.5",
+            "32.0"
+          ]
         ]
       },
       "parts": [
         {
           "label": "a",
           "command": "Show that",
-          "spec": ["B5.11"],
+          "spec": [
+            "B5.11"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -93,15 +162,34 @@
             "style": "calc",
             "rule": "2 marks (M1, A1)",
             "points": [
-              { "code": "M1", "text": "Increase = 32.0 − 16.0 = 16.0 dm³/day; <span class=\"eb-frac\"><span>16.0</span><span>16.0</span></span> × 100" },
-              { "code": "A1", "text": "= 1.0 × 100 = <b>100%</b>" }
-            ]
+              {
+                "code": "M1",
+                "text": "Increase = 32.0 − 16.0 = 16.0 dm³/day; <span class=\"eb-frac\"><span>16.0</span><span>16.0</span></span> × 100"
+              },
+              {
+                "code": "A1",
+                "text": "= 1.0 × 100 = <b>100%</b>"
+              }
+            ],
+            "accept": [
+              "(32 − 16) ÷ 16 × 100 = 100%"
+            ],
+            "ignore": [
+              "doubling = 100% increase if subtraction shown"
+            ],
+            "reject": [
+              "dividing 16 by 32 (giving 50%)",
+              "stating 200% increase"
+            ],
+            "ecf": "Allow 1 mark for correct increase (16.0) ÷ 16.0 × 100"
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["B5.11"],
+          "spec": [
+            "B5.11"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -112,16 +200,38 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "Select <b>cows that produce the highest daily volume of milk</b>" },
-              { "code": "MP2", "text": "Select <b>bulls whose mothers and/or daughters have very high milk yields</b> (indicating the bull carries high-yield alleles)" },
-              { "code": "MP3", "text": "Mate these selected animals (or use artificial insemination), select the highest-yielding female offspring, and <b>repeat over many generations</b>" }
+              {
+                "code": "MP1",
+                "text": "Select <b>cows that produce the highest daily volume of milk</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Select <b>bulls whose mothers and/or daughters have very high milk yields</b> (indicating the bull carries high-yield alleles)"
+              },
+              {
+                "code": "MP3",
+                "text": "Mate these selected animals (or use artificial insemination), select the highest-yielding female offspring, and <b>repeat over many generations</b>"
+              }
+            ],
+            "accept": [
+              "choose highest-yielding cows",
+              "choose bulls with high-yielding mothers/daughters; repeat"
+            ],
+            "ignore": [
+              "artificial insemination (valid enhancement)"
+            ],
+            "reject": [
+              "test the bull’s own milk yield",
+              "clone the bull using restriction enzymes"
             ]
           }
         },
         {
           "label": "c",
           "command": "Suggest",
-          "spec": ["B5.11"],
+          "spec": [
+            "B5.11"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -132,7 +242,20 @@
           "markScheme": {
             "rule": "1 mark",
             "points": [
-              { "code": "MP1", "text": "<b>Less genetic variation</b> remains in the herd (most high-yield alleles are already fixed) OR cows are approaching their <b>physiological / biological limit</b> for milk production" }
+              {
+                "code": "MP1",
+                "text": "<b>Less genetic variation</b> remains in the herd (most high-yield alleles are already fixed) OR cows are approaching their <b>physiological / biological limit</b> for milk production"
+              }
+            ],
+            "accept": [
+              "reduced genetic variation (high-yield alleles fixed)",
+              "approaching biological / physiological limit"
+            ],
+            "ignore": [
+              "farmers stopped trying"
+            ],
+            "reject": [
+              "selective breeding increases genetic diversity"
             ]
           }
         }
@@ -145,14 +268,18 @@
     {
       "id": "B5b-03",
       "title": "Combining two desired plant characteristics by selective breeding",
-      "spec": ["B5.10"],
+      "spec": [
+        "B5.10"
+      ],
       "level": "core",
       "stimulus": "A horticulturalist grows two pure-breeding tomato varieties. <b>Variety P</b> produces large, sweet fruit but is easily killed by fungal blight. <b>Variety Q</b> produces small, sour fruit but is strongly resistant to fungal blight.",
       "parts": [
         {
           "label": "a",
           "command": "Explain",
-          "spec": ["B5.10"],
+          "spec": [
+            "B5.10"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -164,17 +291,45 @@
             "style": "chain",
             "rule": "4 marks",
             "points": [
-              { "code": "MP1", "text": "<b>Cross-pollinate Variety P with Variety Q</b> (transferring pollen from anthers of one onto the stigma of the other)", "link": "so…" },
-              { "code": "MP2", "text": "Collect and grow seeds from the cross, then test offspring for <b>blight resistance and fruit size/sweetness</b>", "link": "next…" },
-              { "code": "MP3", "text": "<b>Select only offspring plants showing BOTH large sweet fruit AND blight resistance</b> and interbreed them", "link": "and…" },
-              { "code": "MP4", "text": "<b>Repeat selection and breeding over many generations</b> until a pure-breeding variety with both traits is established" }
+              {
+                "code": "MP1",
+                "text": "<b>Cross-pollinate Variety P with Variety Q</b> (transferring pollen from anthers of one onto the stigma of the other)",
+                "link": "so…"
+              },
+              {
+                "code": "MP2",
+                "text": "Collect and grow seeds from the cross, then test offspring for <b>blight resistance and fruit size/sweetness</b>",
+                "link": "next…"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Select only offspring plants showing BOTH large sweet fruit AND blight resistance</b> and interbreed them",
+                "link": "and…"
+              },
+              {
+                "code": "MP4",
+                "text": "<b>Repeat selection and breeding over many generations</b> until a pure-breeding variety with both traits is established"
+              }
+            ],
+            "accept": [
+              "cross Variety P × Variety Q; test offspring for both traits",
+              "breed best offspring showing both traits over many generations"
+            ],
+            "ignore": [
+              "hand-pollinating with a paintbrush"
+            ],
+            "reject": [
+              "transfer blight gene with a plasmid (that is GM)",
+              "all F1 offspring automatically show both traits"
             ]
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["B5.10"],
+          "spec": [
+            "B5.10"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -185,8 +340,25 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Removing anthers prevents <b>self-pollination</b>" },
-              { "code": "MP2", "text": "Paper bags stop <b>insects or wind</b> bringing unwanted pollen from other plants, ensuring only pollen from the chosen male parent fertilises the ovules" }
+              {
+                "code": "MP1",
+                "text": "Removing anthers prevents <b>self-pollination</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Paper bags stop <b>insects or wind</b> bringing unwanted pollen from other plants, ensuring only pollen from the chosen male parent fertilises the ovules"
+              }
+            ],
+            "accept": [
+              "removing anthers stops self-pollination",
+              "paper bag blocks unwanted wind/insect pollen"
+            ],
+            "ignore": [
+              "keeps insects from eating petals"
+            ],
+            "reject": [
+              "bags stop photosynthesis in the flower",
+              "removing anthers stops fertilisation completely"
             ]
           }
         }
@@ -199,14 +371,18 @@
     {
       "id": "B5b-04",
       "title": "Inbreeding, reduced genetic diversity and animal welfare",
-      "spec": ["B5.11"],
+      "spec": [
+        "B5.11"
+      ],
       "level": "core",
       "stimulus": "Many pedigree dog breeds and intensively farmed livestock have been selectively bred for specific appearance or rapid meat growth by mating closely related individuals over many generations.",
       "parts": [
         {
           "label": "a",
           "command": "Explain",
-          "spec": ["B5.11"],
+          "spec": [
+            "B5.11"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -218,16 +394,40 @@
             "style": "chain",
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "Breeding from a small number of related parents <b>reduces the gene pool / genetic diversity</b>", "link": "so…" },
-              { "code": "MP2", "text": "Both parents are much more likely to carry the <b>same harmful recessive alleles</b>", "link": "increasing…" },
-              { "code": "MP3", "text": "Increases the probability that offspring inherit <b>two copies (homozygous recessive)</b> and express the inherited disorder" }
+              {
+                "code": "MP1",
+                "text": "Breeding from a small number of related parents <b>reduces the gene pool / genetic diversity</b>",
+                "link": "so…"
+              },
+              {
+                "code": "MP2",
+                "text": "Both parents are much more likely to carry the <b>same harmful recessive alleles</b>",
+                "link": "increasing…"
+              },
+              {
+                "code": "MP3",
+                "text": "Increases the probability that offspring inherit <b>two copies (homozygous recessive)</b> and express the inherited disorder"
+              }
+            ],
+            "accept": [
+              "narrows gene pool / reduces genetic diversity",
+              "higher chance offspring inherit two harmful recessive alleles"
+            ],
+            "ignore": [
+              "animals are closely related (restates stem)"
+            ],
+            "reject": [
+              "inbreeding directly causes new mutations",
+              "dominant alleles only appear when homozygous"
             ]
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["B5.11"],
+          "spec": [
+            "B5.11"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -238,15 +438,34 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Because all sheep have very similar alleles, there is a much lower chance that any individuals possess an <b>allele giving resistance</b> to the new virus" },
-              { "code": "MP2", "text": "The disease could therefore spread rapidly and <b>wipe out most or all of the flock</b>" }
+              {
+                "code": "MP1",
+                "text": "Because all sheep have very similar alleles, there is a much lower chance that any individuals possess an <b>allele giving resistance</b> to the new virus"
+              },
+              {
+                "code": "MP2",
+                "text": "The disease could therefore spread rapidly and <b>wipe out most or all of the flock</b>"
+              }
+            ],
+            "accept": [
+              "low genetic diversity → unlikely any carry resistance allele",
+              "virus could wipe out entire flock"
+            ],
+            "ignore": [
+              "sheep have weak immune systems without naming alleles"
+            ],
+            "reject": [
+              "sheep can choose to evolve resistance quickly",
+              "antibiotics will cure the viral disease"
             ]
           }
         },
         {
           "label": "c",
           "command": "State",
-          "spec": ["B5.11"],
+          "spec": [
+            "B5.11"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -257,7 +476,20 @@
           "markScheme": {
             "rule": "1 mark",
             "points": [
-              { "code": "MP1", "text": "Any valid example: e.g. <b>breathing difficulties</b> in flat-faced dogs (pugs/bulldogs), <b>hip dysplasia / joint failure</b> in fast-growing broiler chickens or large dogs, OR <b>difficult births</b> in heavily muscled cattle" }
+              {
+                "code": "MP1",
+                "text": "Any valid example: e.g. <b>breathing difficulties</b> in flat-faced dogs (pugs/bulldogs), <b>hip dysplasia / joint failure</b> in fast-growing broiler chickens or large dogs, OR <b>difficult births</b> in heavily muscled cattle"
+              }
+            ],
+            "accept": [
+              "breathing problems in flat-faced dogs",
+              "joint/hip failure in broilers/large dogs or calving difficulty"
+            ],
+            "ignore": [
+              "animals look strange without a welfare problem"
+            ],
+            "reject": [
+              "high milk yield alone without a welfare harm"
             ]
           }
         }
@@ -270,14 +502,27 @@
     {
       "id": "B5b-05",
       "title": "Comparing selective breeding with natural selection and genetic modification",
-      "spec": ["B5.10", "B5.11"],
+      "spec": [
+        "B5.10",
+        "B5.11"
+      ],
       "level": "higher",
       "stimulus": "Both selective breeding and natural selection change the frequency of alleles in a population over time, but they differ in how selection occurs and what traits are favoured.",
+      "diagram": {
+        "source": "dg",
+        "maker": "natsel",
+        "hard": false,
+        "seed": 1,
+        "daOnly": true
+      },
       "parts": [
         {
           "label": "a",
           "command": "Complete",
-          "spec": ["B5.10", "B5.11"],
+          "spec": [
+            "B5.10",
+            "B5.11"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -286,26 +531,65 @@
           "marks": 3,
           "text": "Complete the table to compare <b>selective breeding</b> with <b>natural selection</b>.",
           "table": {
-            "headers": ["Feature", "Selective breeding", "Natural selection"],
+            "headers": [
+              "Feature",
+              "Selective breeding",
+              "Natural selection"
+            ],
             "rows": [
-              ["What selects which individuals reproduce?", "(i) ………", "Environmental selection pressures (e.g. predators, disease)"],
-              ["Traits that become more common", "Traits useful to humans (e.g. high yield, docility)", "(ii) ………"],
-              ["Effect on genetic diversity of population", "(iii) ………", "Generally maintains greater genetic variation"]
+              [
+                "What selects which individuals reproduce?",
+                "(i) ………",
+                "Environmental selection pressures (e.g. predators, disease)"
+              ],
+              [
+                "Traits that become more common",
+                "Traits useful to humans (e.g. high yield, docility)",
+                "(ii) ………"
+              ],
+              [
+                "Effect on genetic diversity of population",
+                "(iii) ………",
+                "Generally maintains greater genetic variation"
+              ]
             ]
           },
           "markScheme": {
             "rule": "1 mark each (max 3)",
             "points": [
-              { "code": "MP1", "text": "(i) <b>Humans / farmers / breeders</b>" },
-              { "code": "MP2", "text": "(ii) Traits that improve <b>survival and reproductive success</b> in the wild" },
-              { "code": "MP3", "text": "(iii) <b>Reduces genetic diversity</b> (narrows the gene pool)" }
+              {
+                "code": "MP1",
+                "text": "(i) <b>Humans / farmers / breeders</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "(ii) Traits that improve <b>survival and reproductive success</b> in the wild"
+              },
+              {
+                "code": "MP3",
+                "text": "(iii) <b>Reduces genetic diversity</b> (narrows the gene pool)"
+              }
+            ],
+            "accept": [
+              "(i) humans/farmers; (ii) survival & reproduction in wild",
+              "(iii) reduces genetic diversity / narrows gene pool"
+            ],
+            "ignore": [
+              "natural selection takes longer (not asked in row)"
+            ],
+            "reject": [
+              "(i) nature/environment",
+              "(iii) increases genetic diversity"
             ]
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["B5.10", "B5.11"],
+          "spec": [
+            "B5.10",
+            "B5.11"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -316,15 +600,34 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Restriction enzymes and transferring genes between species describe <b>genetic modification</b>, not selective breeding" },
-              { "code": "MP2", "text": "Selective breeding uses <b>no laboratory gene editing</b> — it relies solely on natural existing alleles within the <b>same species</b> by choosing parents and breeding the best offspring over generations" }
+              {
+                "code": "MP1",
+                "text": "Restriction enzymes and transferring genes between species describe <b>genetic modification</b>, not selective breeding"
+              },
+              {
+                "code": "MP2",
+                "text": "Selective breeding uses <b>no laboratory gene editing</b> — it relies solely on natural existing alleles within the <b>same species</b> by choosing parents and breeding the best offspring over generations"
+              }
+            ],
+            "accept": [
+              "restriction enzymes / cross-species transfer = GM",
+              "selective breeding uses existing alleles within same species"
+            ],
+            "ignore": [
+              "mentioning DNA ligase as part of GM"
+            ],
+            "reject": [
+              "selective breeding edits DNA directly",
+              "selective breeding can cross unrelated species"
             ]
           }
         },
         {
           "label": "c",
           "command": "Suggest",
-          "spec": ["B5.11"],
+          "spec": [
+            "B5.11"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -335,9 +638,28 @@
           "markScheme": {
             "rule": "Any 2 from 3",
             "points": [
-              { "code": "MP1", "text": "Heavy fleece causes <b>overheating / heat stress</b> in summer and slows movement, making escape from predators harder" },
-              { "code": "MP2", "text": "Overgrown wool around the eyes can impair vision or become waterlogged/snagged on bushes" },
-              { "code": "MP3", "text": "Traps moisture and faeces, increasing risk of <b>parasite / flystrike infections</b>" }
+              {
+                "code": "MP1",
+                "text": "Heavy fleece causes <b>overheating / heat stress</b> in summer and slows movement, making escape from predators harder"
+              },
+              {
+                "code": "MP2",
+                "text": "Overgrown wool around the eyes can impair vision or become waterlogged/snagged on bushes"
+              },
+              {
+                "code": "MP3",
+                "text": "Traps moisture and faeces, increasing risk of <b>parasite / flystrike infections</b>"
+              }
+            ],
+            "accept": [
+              "overheating / slows escape from predators",
+              "blocked vision, waterlogged fleece, or flystrike parasites"
+            ],
+            "ignore": [
+              "wool gets dirty without linking to survival"
+            ],
+            "reject": [
+              "thick wool prevents sheep carrying out respiration"
             ]
           }
         }
@@ -350,20 +672,40 @@
     {
       "id": "B5b-06",
       "title": "Evaluating a selective breeding trial for drought-tolerant maize",
-      "spec": ["B5.10"],
+      "spec": [
+        "B5.10"
+      ],
       "level": "stretch",
       "stimulus": "Plant breeders ran a 6-generation selective breeding programme to raise maize grain yield in dry soil. In Generation 6, an unexpected outbreak of root-rot fungus struck both the selectively bred maize and a traditional mixed maize variety grown in adjacent plots.",
       "table": {
-        "headers": ["Generation", "1", "2", "3", "4", "5", "6"],
+        "headers": [
+          "Generation",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
         "rows": [
-          ["Mean grain mass per plant in dry soil (g)", "60", "71", "85", "98", "110", "120"]
+          [
+            "Mean grain mass per plant in dry soil (g)",
+            "60",
+            "71",
+            "85",
+            "98",
+            "110",
+            "120"
+          ]
         ]
       },
       "parts": [
         {
           "label": "a",
           "command": "Calculate",
-          "spec": ["B5.10"],
+          "spec": [
+            "B5.10"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -375,16 +717,27 @@
             "style": "calc",
             "rule": "2 marks (M1, A1)",
             "points": [
-              { "code": "M1", "text": "Total gain = 120 − 60 = 60 g over 5 steps (6 − 1 = 5)" },
-              { "code": "A1", "text": "Mean gain = 60 ÷ 5 = <b>12 g per generation</b>" }
+              {
+                "code": "M1",
+                "text": "Total gain = 120 − 60 = 60 g over 5 steps (6 − 1 = 5)"
+              },
+              {
+                "code": "A1",
+                "text": "Mean gain = 60 ÷ 5 = <b>12 g per generation</b>"
+              }
             ],
-            "reject": ["60 ÷ 6 = 10 g (divided by 6 generations instead of 5 steps between Gen 1 and Gen 6)"]
+            "reject": [
+              "60 ÷ 6 = 10 g (divided by 6 generations instead of 5 steps between Gen 1 and Gen 6)"
+            ],
+            "ecf": "Allow 1 mark for total gain (60 g) even if divided by 6 instead of 5"
           }
         },
         {
           "label": "b",
           "command": "Evaluate",
-          "spec": ["B5.10"],
+          "spec": [
+            "B5.10"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -395,16 +748,39 @@
           "markScheme": {
             "rule": "3 marks (positive + negative + biological link)",
             "points": [
-              { "code": "MP1", "text": "<b>Success:</b> doubled mean grain yield in dry soil from <b>60 g to 120 g per plant</b> (100% increase), improving drought food production" },
-              { "code": "MP2", "text": "<b>Drawback:</b> extreme vulnerability to root-rot fungus (only <b>12% survival vs 74%</b> in the traditional variety)" },
-              { "code": "MP3", "text": "<b>Biological reason:</b> selecting narrowly for drought yield <b>reduced genetic diversity</b>, accidentally losing alleles for fungal resistance" }
-            ]
+              {
+                "code": "MP1",
+                "text": "<b>Success:</b> doubled mean grain yield in dry soil from <b>60 g to 120 g per plant</b> (100% increase), improving drought food production"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Drawback:</b> extreme vulnerability to root-rot fungus (only <b>12% survival vs 74%</b> in the traditional variety)"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Biological reason:</b> selecting narrowly for drought yield <b>reduced genetic diversity</b>, accidentally losing alleles for fungal resistance"
+              }
+            ],
+            "accept": [
+              "success: yield doubled (60 → 120 g)",
+              "drawback: 12% vs 74% survival due to lost resistance alleles"
+            ],
+            "ignore": [
+              "giving only one side (max 2 without balanced evaluation)"
+            ],
+            "reject": [
+              "selective breeding increased genetic diversity",
+              "root-rot fungus caused the drought"
+            ],
+            "ora": true
           }
         },
         {
           "label": "c",
           "command": "Suggest",
-          "spec": ["B5.10"],
+          "spec": [
+            "B5.10"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -415,8 +791,24 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "<b>Outcross</b> the high-yielding Generation 6 maize with surviving root-rot resistant plants from the traditional variety to reintroduce resistance alleles" },
-              { "code": "MP2", "text": "Select offspring that combine <b>both high grain yield in dry soil and root-rot resistance</b> and continue selective breeding" }
+              {
+                "code": "MP1",
+                "text": "<b>Outcross</b> the high-yielding Generation 6 maize with surviving root-rot resistant plants from the traditional variety to reintroduce resistance alleles"
+              },
+              {
+                "code": "MP2",
+                "text": "Select offspring that combine <b>both high grain yield in dry soil and root-rot resistance</b> and continue selective breeding"
+              }
+            ],
+            "accept": [
+              "cross Gen 6 maize with resistant traditional plants",
+              "select offspring combining high yield and root-rot resistance"
+            ],
+            "ignore": [
+              "spray fungicide alone (does not restore genetic resistance)"
+            ],
+            "reject": [
+              "inbreed Gen 6 maize further to create resistance alleles"
             ]
           }
         }
@@ -429,14 +821,18 @@
     {
       "id": "B5b-07",
       "title": "Selective breeding of barley and CORMS multi-generation controlled yield trial",
-      "spec": ["B5.10"],
+      "spec": [
+        "B5.10"
+      ],
       "level": "stretch",
       "stimulus": "An agricultural research station wants to develop a selectively bred variety of spring barley with significantly higher dry grain yield per plant than an unselected baseline variety.",
       "parts": [
         {
           "label": "a",
           "command": "Explain",
-          "spec": ["B5.10"],
+          "spec": [
+            "B5.10"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -447,15 +843,34 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Breeders can only choose high-yielding parent plants if <b>alleles for higher grain yield already exist</b> in the starting population (genetic variation)" },
-              { "code": "MP2", "text": "Repeating selection and interbreeding over <b>many generations</b> steadily increases the <b>frequency of high-yield alleles</b> until offspring consistently inherit high yield" }
+              {
+                "code": "MP1",
+                "text": "Breeders can only choose high-yielding parent plants if <b>alleles for higher grain yield already exist</b> in the starting population (genetic variation)"
+              },
+              {
+                "code": "MP2",
+                "text": "Repeating selection and interbreeding over <b>many generations</b> steadily increases the <b>frequency of high-yield alleles</b> until offspring consistently inherit high yield"
+              }
+            ],
+            "accept": [
+              "high-yield alleles must already exist to select from",
+              "repeating generations increases frequency of high-yield alleles"
+            ],
+            "ignore": [
+              "takes time to grow barley"
+            ],
+            "reject": [
+              "selective breeding creates desired alleles on demand",
+              "one generation makes all offspring pure-breeding"
             ]
           }
         },
         {
           "label": "b",
           "command": "Design",
-          "spec": ["B5.10"],
+          "spec": [
+            "B5.10"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -467,16 +882,41 @@
             "style": "corms",
             "rule": "Any 5 from 7 (CORMS)",
             "points": [
-              { "code": "C", "text": "<b>Change:</b> compare <b>selectively bred barley stock</b> (e.g. Generations 1, 3 and 5, or Generation 5) against an <b>unselected baseline control variety</b> (Generation 0) grown side-by-side" },
-              { "code": "O", "text": "<b>Organism:</b> derive both lines from the <b>same original barley species and seed batch</b>, sown at the <b>same planting density / spacing</b> (and bag flowers during breeding to stop unwanted cross-pollination)" },
-              { "code": "R", "text": "<b>Repeat:</b> grow <b>multiple randomised replicate plots</b> (e.g. 5+ plots of 50+ plants per variety) and calculate the <b>mean dry grain mass per plant</b>" },
-              { "code": "M1", "text": "<b>Measure:</b> harvest mature grain heads, dry the grains to constant mass in a drying oven, and weigh the <b>dry grain mass per plant (g)</b> on a calibrated balance" },
-              { "code": "M2", "text": "<b>Time:</b> sow all plots on the <b>same date</b> and harvest after the <b>same fixed growing period</b> (e.g. 120 days to maturity)" },
-              { "code": "S1", "text": "<b>Same 1:</b> keep <b>soil type, soil pH and fertiliser (mineral ion) supply</b> identical across all plots" },
-              { "code": "S2", "text": "<b>Same 2:</b> keep <b>water supply (irrigation), light exposure, temperature/climate</b> (grown in the same field in the same season) and <b>pest/weed control</b> identical so yield gains are genetic rather than environmental" }
+              {
+                "code": "C",
+                "text": "<b>Change:</b> compare <b>selectively bred barley stock</b> (e.g. Generations 1, 3 and 5, or Generation 5) against an <b>unselected baseline control variety</b> (Generation 0) grown side-by-side"
+              },
+              {
+                "code": "O",
+                "text": "<b>Organism:</b> derive both lines from the <b>same original barley species and seed batch</b>, sown at the <b>same planting density / spacing</b> (and bag flowers during breeding to stop unwanted cross-pollination)"
+              },
+              {
+                "code": "R",
+                "text": "<b>Repeat:</b> grow <b>multiple randomised replicate plots</b> (e.g. 5+ plots of 50+ plants per variety) and calculate the <b>mean dry grain mass per plant</b>"
+              },
+              {
+                "code": "M1",
+                "text": "<b>Measure:</b> harvest mature grain heads, dry the grains to constant mass in a drying oven, and weigh the <b>dry grain mass per plant (g)</b> on a calibrated balance"
+              },
+              {
+                "code": "M2",
+                "text": "<b>Time:</b> sow all plots on the <b>same date</b> and harvest after the <b>same fixed growing period</b> (e.g. 120 days to maturity)"
+              },
+              {
+                "code": "S1",
+                "text": "<b>Same 1:</b> keep <b>soil type, soil pH and fertiliser (mineral ion) supply</b> identical across all plots"
+              },
+              {
+                "code": "S2",
+                "text": "<b>Same 2:</b> keep <b>water supply (irrigation), light exposure, temperature/climate</b> (grown in the same field in the same season) and <b>pest/weed control</b> identical so yield gains are genetic rather than environmental"
+              }
             ],
-            "ignore": ["use the same weighing scale"],
-            "reject": ["comparing Generation 5 grown in a sunny wet year against Generation 0 data from an earlier dry year"]
+            "ignore": [
+              "use the same weighing scale"
+            ],
+            "reject": [
+              "comparing Generation 5 grown in a sunny wet year against Generation 0 data from an earlier dry year"
+            ]
           }
         }
       ],

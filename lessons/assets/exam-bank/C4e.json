@@ -7,15 +7,25 @@
     {
       "id": "C4e-01",
       "title": "Addition polymerisation and the repeat unit of poly(ethene)",
-      "spec": ["C4.44", "C4.45"],
+      "spec": [
+        "C4.44",
+        "C4.45"
+      ],
       "level": "foundation",
       "stimulus": "Ethene molecules join together under high pressure with a catalyst to make poly(ethene). Four students drew candidate repeat units labelled <b>P, Q, R and S</b>.",
-      "diagram": { "source": "dg", "maker": "polymer", "hard": false, "seed": 7 },
+      "diagram": {
+        "source": "dg",
+        "maker": "polymer",
+        "hard": false,
+        "seed": 7
+      },
       "parts": [
         {
           "label": "a",
           "command": "Describe",
-          "spec": ["C4.44"],
+          "spec": [
+            "C4.44"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -26,15 +36,30 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "A very <b>long-chain molecule</b> formed by joining up <b>many small molecules (monomers)</b>" },
-              { "code": "MP2", "text": "Monomers are unsaturated (contain a C=C double bond) and join with <b>no other product formed</b>" }
+              {
+                "code": "MP1",
+                "text": "A very <b>long-chain molecule</b> formed by joining up <b>many small molecules (monomers)</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Monomers are unsaturated (contain a C=C double bond) and join with <b>no other product formed</b>"
+              }
+            ],
+            "accept": [
+              "long chain made from many C=C monomers with no by-product"
+            ],
+            "reject": [
+              "water is released during addition polymerisation",
+              "made from saturated alkane monomers"
             ]
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["C4.45"],
+          "spec": [
+            "C4.45"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -45,9 +70,25 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "Correct repeat unit = <b>S</b>" },
-              { "code": "MP2", "text": "<b>Q</b> is wrong because it still shows a <b>C=C double bond</b> (the double bond must open to a C–C single bond)" },
-              { "code": "MP3", "text": "<b>R</b> is wrong because it is missing the <b>continuation / extension bonds</b> passing through the brackets" }
+              {
+                "code": "MP1",
+                "text": "Correct repeat unit = <b>S</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Q</b> is wrong because it still shows a <b>C=C double bond</b> (the double bond must open to a C–C single bond)"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>R</b> is wrong because it is missing the <b>continuation / extension bonds</b> passing through the brackets"
+              }
+            ],
+            "accept": [
+              "S correct; Q keeps C=C double bond; R lacks continuation bonds"
+            ],
+            "reject": [
+              "choosing Q or R as correct",
+              "repeat unit should still have a C=C bond"
             ]
           }
         }
@@ -60,15 +101,24 @@
     {
       "id": "C4e-02",
       "title": "Repeat units of poly(chloroethene), poly(propene) and PTFE",
-      "spec": ["C4.45"],
+      "spec": [
+        "C4.45"
+      ],
       "level": "core",
       "stimulus": "Poly(chloroethene) (PVC), poly(propene) and poly(tetrafluoroethene) (PTFE) are widely used synthetic addition polymers. The diagram shows four candidate repeat units for poly(chloroethene).",
-      "diagram": { "source": "dg", "maker": "polymer", "hard": false, "seed": 1 },
+      "diagram": {
+        "source": "dg",
+        "maker": "polymer",
+        "hard": false,
+        "seed": 1
+      },
       "parts": [
         {
           "label": "a",
           "command": "Identify",
-          "spec": ["C4.45"],
+          "spec": [
+            "C4.45"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -79,15 +129,30 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Correct repeat unit = <b>S</b>" },
-              { "code": "MP2", "text": "<b>P</b> has a <b>fluorine (F) atom</b> instead of a <b>chlorine (Cl) atom</b>" }
+              {
+                "code": "MP1",
+                "text": "Correct repeat unit = <b>S</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>P</b> has a <b>fluorine (F) atom</b> instead of a <b>chlorine (Cl) atom</b>"
+              }
+            ],
+            "accept": [
+              "S correct; P has F instead of Cl"
+            ],
+            "reject": [
+              "choosing P, Q or R",
+              "saying P has the wrong carbon chain"
             ]
           }
         },
         {
           "label": "b",
           "command": "Describe",
-          "spec": ["C4.45"],
+          "spec": [
+            "C4.45"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -98,16 +163,26 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "A <b>C–C single bond</b> backbone with <b>continuation bonds</b> extending through square brackets (with subscript n)" },
-              { "code": "MP2", "text": "One carbon bonded to two <b>H</b> atoms and the other carbon bonded to one <b>H</b> atom and one <b>–CH₃</b> (methyl) group: <b>–[CH₂–CH(CH₃)]ₙ–</b>" }
+              {
+                "code": "MP1",
+                "text": "A <b>C–C single bond</b> backbone with <b>continuation bonds</b> extending through square brackets (with subscript n)"
+              },
+              {
+                "code": "MP2",
+                "text": "One carbon bonded to two <b>H</b> atoms and the other carbon bonded to one <b>H</b> atom and one <b>–CH₃</b> (methyl) group: <b>–[CH₂–CH(CH₃)]ₙ–</b>"
+              }
             ],
-            "reject": ["three carbon atoms in the backbone inside the brackets"]
+            "reject": [
+              "three carbon atoms in the backbone inside the brackets"
+            ]
           }
         },
         {
           "label": "c",
           "command": "Write",
-          "spec": ["C4.45"],
+          "spec": [
+            "C4.45"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -118,8 +193,21 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Repeat unit: <b>–[CF₂–CF₂]ₙ–</b> (C–C single bond, two F atoms on each carbon, continuation bonds through brackets)" },
-              { "code": "MP2", "text": "Monomer: <b>tetrafluoroethene</b> (C₂F₄)" }
+              {
+                "code": "MP1",
+                "text": "Repeat unit: <b>–[CF₂–CF₂]ₙ–</b> (C–C single bond, two F atoms on each carbon, continuation bonds through brackets)"
+              },
+              {
+                "code": "MP2",
+                "text": "Monomer: <b>tetrafluoroethene</b> (C₂F₄)"
+              }
+            ],
+            "accept": [
+              "displayed repeat unit with C–C single bond and four F atoms; tetrafluoroethene"
+            ],
+            "reject": [
+              "keeping C=C inside brackets",
+              "forgetting continuation bonds through brackets"
             ]
           }
         }
@@ -132,14 +220,19 @@
     {
       "id": "C4e-03",
       "title": "Deducing a monomer from a polymer chain",
-      "spec": ["C4.45", "C4.46"],
+      "spec": [
+        "C4.45",
+        "C4.46"
+      ],
       "level": "core",
       "stimulus": "A section of a synthetic addition polymer chain is shown below:<br><code>–CH₂–CH(CH₃)–CH₂–CH(CH₃)–CH₂–CH(CH₃)–</code>",
       "parts": [
         {
           "label": "a",
           "command": "Describe",
-          "spec": ["C4.46"],
+          "spec": [
+            "C4.46"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -150,15 +243,31 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Remove the brackets and the two <b>continuation / extension bonds</b>" },
-              { "code": "MP2", "text": "Convert the central <b>C–C single bond into a C=C double bond</b>, keeping all four attached atoms/groups unchanged" }
+              {
+                "code": "MP1",
+                "text": "Remove the brackets and the two <b>continuation / extension bonds</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Convert the central <b>C–C single bond into a C=C double bond</b>, keeping all four attached atoms/groups unchanged"
+              }
+            ],
+            "accept": [
+              "remove brackets/extension bonds and change C–C back to C=C"
+            ],
+            "reject": [
+              "leave the C–C single bond unchanged",
+              "add extra hydrogen atoms to the carbons"
             ]
           }
         },
         {
           "label": "b",
           "command": "Deduce",
-          "spec": ["C4.45", "C4.46"],
+          "spec": [
+            "C4.45",
+            "C4.46"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -169,9 +278,25 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "(i) Repeat unit: <b>–[CH₂–CH(CH₃)]–</b>" },
-              { "code": "MP2", "text": "(ii) Monomer structural formula: <b>CH₂=CHCH₃</b>" },
-              { "code": "MP3", "text": "(iii) Polymer name: <b>poly(propene)</b>" }
+              {
+                "code": "MP1",
+                "text": "(i) Repeat unit: <b>–[CH₂–CH(CH₃)]–</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "(ii) Monomer structural formula: <b>CH₂=CHCH₃</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "(iii) Polymer name: <b>poly(propene)</b>"
+              }
+            ],
+            "accept": [
+              "(i) –[CH₂–CH(CH₃)]–; (ii) CH₃CH=CH₂; (iii) poly(propene)"
+            ],
+            "reject": [
+              "(iii) poly(propane)",
+              "(ii) keeping continuation bonds on the monomer"
             ]
           }
         }
@@ -184,14 +309,18 @@
     {
       "id": "C4e-04",
       "title": "Environmental problems in the disposal of addition polymers",
-      "spec": ["C4.47"],
+      "spec": [
+        "C4.47"
+      ],
       "level": "core",
       "stimulus": "Each year, large quantities of discarded poly(ethene) packaging and PVC piping require disposal.",
       "parts": [
         {
           "label": "a",
           "command": "Explain",
-          "spec": ["C4.47"],
+          "spec": [
+            "C4.47"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -203,15 +332,31 @@
             "style": "chain",
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Addition polymers are <b>chemically inert / unreactive</b> (strong C–C single bonds)", "link": "so…" },
-              { "code": "MP2", "text": "They are <b>non-biodegradable</b> (cannot be broken down by decomposers/bacteria) and persist in landfill for hundreds of years" }
+              {
+                "code": "MP1",
+                "text": "Addition polymers are <b>chemically inert / unreactive</b> (strong C–C single bonds)",
+                "link": "so…"
+              },
+              {
+                "code": "MP2",
+                "text": "They are <b>non-biodegradable</b> (cannot be broken down by decomposers/bacteria) and persist in landfill for hundreds of years"
+              }
+            ],
+            "accept": [
+              "inert/unreactive; decomposers/microbes cannot break them down"
+            ],
+            "reject": [
+              "plastics rot quickly and release methane",
+              "plastics dissolve into groundwater"
             ]
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["C4.47"],
+          "spec": [
+            "C4.47"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -222,15 +367,30 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Burning polymers can release <b>toxic gases</b> (e.g. carbon monoxide, or hydrogen chloride from PVC)" },
-              { "code": "MP2", "text": "Combustion releases <b>carbon dioxide</b>, a greenhouse gas contributing to global warming" }
+              {
+                "code": "MP1",
+                "text": "Burning polymers can release <b>toxic gases</b> (e.g. carbon monoxide, or hydrogen chloride from PVC)"
+              },
+              {
+                "code": "MP2",
+                "text": "Combustion releases <b>carbon dioxide</b>, a greenhouse gas contributing to global warming"
+              }
+            ],
+            "accept": [
+              "releases CO₂ (greenhouse gas) and toxic gases like CO or HCl"
+            ],
+            "reject": [
+              "burning plastics makes oxygen",
+              "burning plastics causes the ozone hole"
             ]
           }
         },
         {
           "label": "c",
           "command": "Suggest",
-          "spec": ["C4.47"],
+          "spec": [
+            "C4.47"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -241,7 +401,16 @@
           "markScheme": {
             "rule": "1 mark",
             "points": [
-              { "code": "MP1", "text": "<b>Recycling</b> waste plastics / <b>reusing</b> plastic items / reducing single-use plastic consumption" }
+              {
+                "code": "MP1",
+                "text": "<b>Recycling</b> waste plastics / <b>reusing</b> plastic items / reducing single-use plastic consumption"
+              }
+            ],
+            "accept": [
+              "recycle, reuse, or reduce single-use plastics"
+            ],
+            "reject": [
+              "burn plastics in open air instead of landfill"
             ]
           }
         }
@@ -254,14 +423,21 @@
     {
       "id": "C4e-05",
       "title": "Unfamiliar monomers and comparing polymer properties",
-      "spec": ["C4.44", "C4.45", "C4.46", "C4.47"],
+      "spec": [
+        "C4.44",
+        "C4.45",
+        "C4.46",
+        "C4.47"
+      ],
       "level": "higher",
       "stimulus": "Expanded polystyrene packaging is made by addition polymerisation of the monomer <b>phenylethene</b>, whose formula can be written as <b>CH₂=CH(C₆H₅)</b>.",
       "parts": [
         {
           "label": "a",
           "command": "Deduce",
-          "spec": ["C4.46"],
+          "spec": [
+            "C4.46"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -272,15 +448,31 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Repeat unit: <b>–[CH₂–CH(C₆H₅)]–</b> (accept displayed form with C–C single bond and continuation bonds)" },
-              { "code": "MP2", "text": "<b>3</b> monomer units (each monomer contributes 2 backbone carbons)" }
+              {
+                "code": "MP1",
+                "text": "Repeat unit: <b>–[CH₂–CH(C₆H₅)]–</b> (accept displayed form with C–C single bond and continuation bonds)"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>3</b> monomer units (each monomer contributes 2 backbone carbons)"
+              }
+            ],
+            "accept": [
+              "displayed repeat unit with C₆H₅ side group; 3 monomers"
+            ],
+            "reject": [
+              "6 monomers (confusing backbone carbons with monomer count)",
+              "C=C bond inside brackets"
             ]
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["C4.44", "C4.47"],
+          "spec": [
+            "C4.44",
+            "C4.47"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -291,15 +483,31 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Phenylethene monomer is <b>unsaturated</b> and contains a <b>C=C double bond</b> that reacts with bromine" },
-              { "code": "MP2", "text": "In polystyrene, the double bonds have opened into <b>C–C single bonds</b> so the polymer backbone is saturated and inert" }
+              {
+                "code": "MP1",
+                "text": "Phenylethene monomer is <b>unsaturated</b> and contains a <b>C=C double bond</b> that reacts with bromine"
+              },
+              {
+                "code": "MP2",
+                "text": "In polystyrene, the double bonds have opened into <b>C–C single bonds</b> so the polymer backbone is saturated and inert"
+              }
+            ],
+            "accept": [
+              "monomer has C=C double bond; polymer has only C–C single bonds"
+            ],
+            "reject": [
+              "polystyrene still contains C=C double bonds",
+              "bromine water turns clear"
             ]
           }
         },
         {
           "label": "c",
           "command": "Compare",
-          "spec": ["C4.45", "C4.47"],
+          "spec": [
+            "C4.45",
+            "C4.47"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -310,8 +518,21 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Chloroethene = <b>C₂H₃Cl</b> AND tetrafluoroethene = <b>C₂F₄</b> (both required)" },
-              { "code": "MP2", "text": "Toxic acidic gas from burning PVC: <b>hydrogen chloride (HCl)</b>" }
+              {
+                "code": "MP1",
+                "text": "Chloroethene = <b>C₂H₃Cl</b> AND tetrafluoroethene = <b>C₂F₄</b> (both required)"
+              },
+              {
+                "code": "MP2",
+                "text": "Toxic acidic gas from burning PVC: <b>hydrogen chloride (HCl)</b>"
+              }
+            ],
+            "accept": [
+              "C₂H₃Cl and C₂F₄; hydrogen chloride / HCl"
+            ],
+            "reject": [
+              "chlorine gas Cl₂ alone instead of HCl",
+              "C₂H₄Cl for chloroethene"
             ]
           }
         }
@@ -324,22 +545,41 @@
     {
       "id": "C4e-06",
       "title": "Polymer chain calculations and evaluating disposal routes",
-      "spec": ["C4.44", "C4.46", "C4.47"],
+      "spec": [
+        "C4.44",
+        "C4.46",
+        "C4.47"
+      ],
       "level": "higher",
       "stimulus": "A sample of poly(ethene) has an average relative formula mass (Mᵣ) of <b>42 000</b>. A local council is comparing three disposal routes for collected poly(ethene) waste.",
       "table": {
-        "headers": ["Disposal route", "Key feature"],
+        "headers": [
+          "Disposal route",
+          "Key feature"
+        ],
         "rows": [
-          ["Landfill", "Buried underground in lined pits; no combustion gases released"],
-          ["Incineration", "Burned to generate electricity; reduces solid waste volume by >90%"],
-          ["Recycling", "Sorted, washed, melted and remoulded into new plastic items"]
+          [
+            "Landfill",
+            "Buried underground in lined pits; no combustion gases released"
+          ],
+          [
+            "Incineration",
+            "Burned to generate electricity; reduces solid waste volume by >90%"
+          ],
+          [
+            "Recycling",
+            "Sorted, washed, melted and remoulded into new plastic items"
+          ]
         ]
       },
       "parts": [
         {
           "label": "a",
           "command": "Calculate",
-          "spec": ["C4.44", "C4.46"],
+          "spec": [
+            "C4.44",
+            "C4.46"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -351,15 +591,31 @@
             "style": "calc",
             "rule": "2 marks",
             "points": [
-              { "code": "M1", "text": "Number of monomers = 42 000 ÷ 28 = <b>1500</b>" },
-              { "code": "M2", "text": "Addition polymerisation produces <b>only one product</b> (no atoms are lost / 100% atom economy)" }
-            ]
+              {
+                "code": "M1",
+                "text": "Number of monomers = 42 000 ÷ 28 = <b>1500</b>"
+              },
+              {
+                "code": "M2",
+                "text": "Addition polymerisation produces <b>only one product</b> (no atoms are lost / 100% atom economy)"
+              }
+            ],
+            "accept": [
+              "1500 monomers; no other product formed so all atoms conserved"
+            ],
+            "reject": [
+              "42 000 × 28",
+              "water is lost during addition polymerisation"
+            ],
+            "ecf": "Allow M1 if student divides 42 000 by an incorrectly calculated ethene Mr"
           }
         },
         {
           "label": "b",
           "command": "Evaluate",
-          "spec": ["C4.47"],
+          "spec": [
+            "C4.47"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -370,10 +626,29 @@
           "markScheme": {
             "rule": "Any 3 from 4 (must include points for both routes for full marks)",
             "points": [
-              { "code": "MP1", "text": "<b>Advantage of incineration:</b> saves landfill space AND transfers heat energy to generate electricity" },
-              { "code": "MP2", "text": "<b>Disadvantage of incineration:</b> releases greenhouse gas (CO₂) and potential toxic gases (e.g. CO from incomplete combustion)" },
-              { "code": "MP3", "text": "<b>Disadvantage of landfill:</b> poly(ethene) is inert and <b>non-biodegradable</b>, so it stays in the ground for centuries using up land" },
-              { "code": "MP4", "text": "<b>Advantage of landfill:</b> does not directly emit toxic combustion gases or CO₂ into the atmosphere" }
+              {
+                "code": "MP1",
+                "text": "<b>Advantage of incineration:</b> saves landfill space AND transfers heat energy to generate electricity"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Disadvantage of incineration:</b> releases greenhouse gas (CO₂) and potential toxic gases (e.g. CO from incomplete combustion)"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Disadvantage of landfill:</b> poly(ethene) is inert and <b>non-biodegradable</b>, so it stays in the ground for centuries using up land"
+              },
+              {
+                "code": "MP4",
+                "text": "<b>Advantage of landfill:</b> does not directly emit toxic combustion gases or CO₂ into the atmosphere"
+              }
+            ],
+            "accept": [
+              "balanced comparison citing both advantages and disadvantages of each"
+            ],
+            "reject": [
+              "giving only one side (no evaluation)",
+              "claiming landfill releases toxic smoke"
             ]
           }
         }
@@ -386,22 +661,46 @@
     {
       "id": "C4e-07",
       "title": "Addition polymerisation notation, monomer deduction and plastic waste evaluation",
-      "spec": ["C4.44", "C4.45", "C4.46", "C4.47"],
+      "spec": [
+        "C4.44",
+        "C4.45",
+        "C4.46",
+        "C4.47"
+      ],
       "level": "stretch",
       "stimulus": "Addition polymers are formed from unsaturated monomers. A city's waste authority records how <b>120 000 tonnes</b> of discarded synthetic addition polymers are processed each year.",
       "table": {
-        "headers": ["Disposal method", "Mass treated per year (tonnes)", "Key environmental data"],
+        "headers": [
+          "Disposal method",
+          "Mass treated per year (tonnes)",
+          "Key environmental data"
+        ],
         "rows": [
-          ["Landfill", "54 000", "Remains undecomposed > 500 years; uses finite land"],
-          ["Incineration (energy recovery)", "36 000", "Generates electricity; emits CO₂ and toxic flue gases"],
-          ["Mechanical recycling", "30 000", "Requires sorting and washing; conserves crude oil"]
+          [
+            "Landfill",
+            "54 000",
+            "Remains undecomposed > 500 years; uses finite land"
+          ],
+          [
+            "Incineration (energy recovery)",
+            "36 000",
+            "Generates electricity; emits CO₂ and toxic flue gases"
+          ],
+          [
+            "Mechanical recycling",
+            "30 000",
+            "Requires sorting and washing; conserves crude oil"
+          ]
         ]
       },
       "parts": [
         {
           "label": "a",
           "command": "Write",
-          "spec": ["C4.44", "C4.45"],
+          "spec": [
+            "C4.44",
+            "C4.45"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -412,15 +711,30 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Equation: <b>n CH₂=CH₂ → –[CH₂–CH₂]ₙ–</b> (C–C single bond, four H atoms, continuation bonds passing through brackets with subscript n)" },
-              { "code": "MP2", "text": "The <b>C=C double bond opens up</b> into a <b>C–C single bond</b> so many monomer molecules join end-to-end with no other product formed" }
+              {
+                "code": "MP1",
+                "text": "Equation: <b>n CH₂=CH₂ → –[CH₂–CH₂]ₙ–</b> (C–C single bond, four H atoms, continuation bonds passing through brackets with subscript n)"
+              },
+              {
+                "code": "MP2",
+                "text": "The <b>C=C double bond opens up</b> into a <b>C–C single bond</b> so many monomer molecules join end-to-end with no other product formed"
+              }
+            ],
+            "accept": [
+              "displayed repeat unit with brackets, continuation bonds and n; C=C opens to C–C"
+            ],
+            "reject": [
+              "drawing C=C inside the polymer brackets",
+              "omitting coefficient n or continuation bonds"
             ]
           }
         },
         {
           "label": "b",
           "command": "Deduce",
-          "spec": ["C4.46"],
+          "spec": [
+            "C4.46"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -431,15 +745,30 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Monomer structural formula: <b>CH₂=CHBr</b> (bromoethene; remove brackets/continuation bonds and restore central C=C double bond)" },
-              { "code": "MP2", "text": "Backbone consists solely of <b>C–C single bonds</b> with all four original side atoms (three H and one Br) retained unchanged across the opened double bond" }
+              {
+                "code": "MP1",
+                "text": "Monomer structural formula: <b>CH₂=CHBr</b> (bromoethene; remove brackets/continuation bonds and restore central C=C double bond)"
+              },
+              {
+                "code": "MP2",
+                "text": "Backbone consists solely of <b>C–C single bonds</b> with all four original side atoms (three H and one Br) retained unchanged across the opened double bond"
+              }
+            ],
+            "accept": [
+              "CH₂=CHBr (bromoethene); C–C backbone with same side atoms"
+            ],
+            "reject": [
+              "CH₃CH₂Br (saturated bromoethane)",
+              "keeping brackets on the monomer"
             ]
           }
         },
         {
           "label": "c",
           "command": "Evaluate",
-          "spec": ["C4.47"],
+          "spec": [
+            "C4.47"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -450,10 +779,27 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "Landfill percentage = (54 000 ÷ 120 000) × 100 = <b>45%</b>" },
-              { "code": "MP2", "text": "Recycling avoids <b>inert, non-biodegradable</b> waste filling landfill for centuries AND avoids <b>CO₂ and toxic gas emissions</b> from incineration while conserving finite crude oil" },
-              { "code": "MP3", "text": "<b>Limitation:</b> mixed plastics must be <b>sorted by polymer type</b> and washed (energy/cost), and repeated remelting reduces polymer quality" }
-            ]
+              {
+                "code": "MP1",
+                "text": "Landfill percentage = (54 000 ÷ 120 000) × 100 = <b>45%</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Recycling avoids <b>inert, non-biodegradable</b> waste filling landfill for centuries AND avoids <b>CO₂ and toxic gas emissions</b> from incineration while conserving finite crude oil"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Limitation:</b> mixed plastics must be <b>sorted by polymer type</b> and washed (energy/cost), and repeated remelting reduces polymer quality"
+              }
+            ],
+            "accept": [
+              "45%; saves crude oil/landfill/emissions; sorting/washing/degradation limits recycling"
+            ],
+            "reject": [
+              "(120 000 ÷ 54 000) × 100",
+              "claiming recycling uses zero energy"
+            ],
+            "ecf": "Allow MP2/MP3 marks independently even if percentage in MP1 is incorrect"
           }
         }
       ],

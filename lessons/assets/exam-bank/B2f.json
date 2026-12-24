@@ -171,7 +171,8 @@
             ],
             "accept": [
               "10"
-            ]
+            ],
+            "ecf": "Allow 1 mark for correct subtraction of values read from graph/table"
           },
           "course": "DA"
         },
@@ -326,7 +327,8 @@
             "reject": [
               "word equation only",
               "superscript numbers in formulae"
-            ]
+            ],
+            "ecf": "Allow 1 mark for correct chemical formulae even if balancing coefficients are wrong"
           },
           "course": "SA+DA"
         },
@@ -736,7 +738,8 @@
             ],
             "reject": [
               "glucose → ethanol + carbon dioxide (that is yeast/plants, not human muscle)"
-            ]
+            ],
+            "ecf": "Allow 1 mark for correct % change method with an arithmetic slip; M2 awarded independently"
           },
           "course": "SA+DA"
         },
@@ -771,6 +774,17 @@
                 "code": "MP3",
                 "text": "Extra oxygen continues to be taken in after exercise to <b>oxidise / break down the accumulated lactic acid</b> (repaying the oxygen debt)"
               }
+            ],
+            "accept": [
+              "insufficient oxygen reaches working muscles",
+              "oxygen debt repays / oxidises lactic acid in liver"
+            ],
+            "ignore": [
+              "breathing heavily to catch breath"
+            ],
+            "reject": [
+              "respiration makes or produces energy",
+              "human muscle anaerobic respiration produces CO2 or ethanol"
             ]
           },
           "course": "SA+DA"
@@ -797,6 +811,17 @@
                 "code": "MP2",
                 "text": "Airtight rubber bungs block <b>oxygen entry</b> needed for aerobic respiration (and allow CO₂ build-up) → should use <b>cotton wool plugs</b> instead"
               }
+            ],
+            "accept": [
+              "microorganisms / bacteria on dead peas respire",
+              "cotton wool lets O2 in while insulating"
+            ],
+            "ignore": [
+              "bleach cleans the peas without mentioning microbes"
+            ],
+            "reject": [
+              "boiled dead peas themselves carry out respiration",
+              "rubber bungs let oxygen diffuse in"
             ]
           },
           "course": "DA"

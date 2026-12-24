@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>Synthetic Exam Bank Preview · Cakebread Science</title>
+<title>Synthetic Exam Bank · Review &amp; Paper Builder · Cakebread Science</title>
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,24 +17,36 @@ body{font-family:'Barlow',Arial,sans-serif;background:var(--cream);color:var(--i
 body.subj-biology{--acc:#005e22}
 body.subj-chemistry{--acc:#c8001e}
 body.subj-physics{--acc:#d08000}
-.hd{background:#111;color:#eeeae0;padding:18px 20px;border-bottom:6px solid var(--acc)}
-.hd h1{font:900 clamp(26px,5vw,42px)/1 'Barlow Condensed',sans-serif;text-transform:uppercase}
-.hd p{color:#ccc;margin-top:6px;max-width:920px;font-size:15.5px}
-.legend{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px;font-size:13.5px;color:#e2e8f0}
-.bar{position:sticky;top:0;z-index:10;background:#fff;border-bottom:2px solid #111;padding:10px 20px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.hd{background:#111;color:#eeeae0;padding:16px 20px;border-bottom:6px solid var(--acc)}
+.hd-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.hd h1{font:900 clamp(24px,4.5vw,40px)/1 'Barlow Condensed',sans-serif;text-transform:uppercase}
+.hd p{color:#ccc;margin-top:5px;max-width:940px;font-size:15px}
+.legend{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:9px;font-size:13px;color:#e2e8f0}
+.bar{position:sticky;top:0;z-index:10;background:#fff;border-bottom:2px solid #111;padding:10px 20px;display:flex;flex-direction:column;gap:8px}
 @media(max-width:768px){.bar{position:static}}
-.bar button{font:700 14px 'Barlow',Arial,sans-serif;padding:7px 11px;border:2px solid #111;background:#fff;color:#111;border-radius:6px;cursor:pointer}
+.bar-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.bar button{font:700 13.5px 'Barlow',Arial,sans-serif;padding:6px 10px;border:2px solid #111;background:#fff;color:#111;border-radius:6px;cursor:pointer}
+.bar button:hover{background:#f3f4f6}
 .bar button.on{background:var(--acc);border-color:var(--acc);color:#fff}
 .bar button.f-sa.on{background:#0f766e;border-color:#0f766e;color:#fff}
 .bar button.f-da.on{background:#b45309;border-color:#b45309;color:#fff}
-.bar .sep{width:2px;height:24px;background:#ddd;margin:0 4px}
-.seg{display:inline-flex;gap:4px;flex-wrap:wrap}
-.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 64px}
-.topic-meta{background:#fff8d6;border-left:6px solid #c9a000;padding:12px 15px;margin-bottom:18px;font-size:15px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.bar button.s-bio.on{background:#005e22;border-color:#005e22;color:#fff}
+.bar button.s-chem.on{background:#c8001e;border-color:#c8001e;color:#fff}
+.bar button.s-phys.on{background:#d08000;border-color:#d08000;color:#fff}
+.bar button.m-paper.on{background:#111;border-color:#111;color:#facc15}
+.bar .sep{width:2px;height:22px;background:#ddd;margin:0 2px}
+.seg{display:inline-flex;gap:4px;flex-wrap:wrap;align-items:center}
+.q-search{font:600 13.5px 'Barlow',Arial,sans-serif;padding:6px 10px;border:2px solid #111;border-radius:6px;min-width:190px;background:#fff}
+.topic-row{display:flex;flex-wrap:wrap;gap:5px}
+.topic-row button{font:700 12.5px 'Barlow',Arial,sans-serif;padding:4px 8px;border:1.5px solid #444}
+.wrap{max-width:1080px;margin:0 auto;padding:18px 16px 84px}
+.topic-meta{background:#fff8d6;border-left:6px solid #c9a000;padding:11px 14px;margin-bottom:16px;font-size:14.5px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 .meta-pills{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .embed-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#f5f2e9;border:1.5px solid #111;border-top:none;padding:7px 14px;margin:-18px 0 22px;border-radius:0 0 8px 8px;font:600 13px/1.3 'Barlow',Arial,sans-serif}
 .embed-bar code{background:#fff;border:1px solid #bbb;padding:2px 6px;border-radius:4px;font-size:12.5px}
-.embed-bar button{font:700 13px 'Barlow',Arial,sans-serif;padding:4px 10px;border:1.5px solid #111;background:#fff;border-radius:5px;cursor:pointer}
+.embed-bar .eb-actions{display:flex;gap:6px;flex-wrap:wrap}
+.embed-bar button,.meta-btn{font:700 13px 'Barlow',Arial,sans-serif;padding:4px 10px;border:1.5px solid #111;background:#fff;border-radius:5px;cursor:pointer}
+.embed-bar button.in-paper{background:#005e22;border-color:#005e22;color:#fff}
 .empty-msg{background:#fff;border:2px dashed #888;border-radius:10px;padding:28px;text-align:center;font-size:16px;color:#444}
 /* Scaled 16:9 projector preview frame */
 .slide-shell{background:#111;padding:14px;border-radius:12px;margin-bottom:24px}
@@ -45,13 +57,77 @@ body.subj-physics{--acc:#d08000}
 .slide-ctrl button.on{background:#1b5e20;border-color:#1b5e20}
 .slide-inner [data-s]{opacity:0;transition:opacity .18s}
 .slide-inner.revealed [data-s],.slide-inner [data-s].on{opacity:1}
+
+/* Paper Builder Tray & Printable Paper Views */
+.tray{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#111;color:#eeeae0;border-top:4px solid #facc15;padding:10px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 -4px 18px rgba(0,0,0,.25)}
+.tray.hidden{display:none}
+.tray-info{font-size:14.5px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.tray-info b{color:#facc15}
+.tray-btns{display:flex;flex-wrap:wrap;gap:6px}
+.tray button{font:700 13.5px 'Barlow',Arial,sans-serif;padding:6px 12px;border:2px solid #eeeae0;background:#222;color:#eeeae0;border-radius:6px;cursor:pointer}
+.tray button.pri{background:#facc15;border-color:#facc15;color:#111}
+.pb-panel{background:#fff;border:2px solid #111;border-radius:10px;padding:18px;margin-bottom:20px}
+.pb-ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px;padding-bottom:12px;border-bottom:1.5px solid #ddd}
+.pb-ctrl input[type=text]{font:700 15px 'Barlow',Arial,sans-serif;padding:7px 11px;border:2px solid #111;border-radius:6px;flex:1;min-width:240px}
+.pb-ctrl select{font:700 14px 'Barlow',Arial,sans-serif;padding:7px 10px;border:2px solid #111;border-radius:6px;background:#fff}
+.pb-ctrl button{font:700 14px 'Barlow',Arial,sans-serif;padding:7px 13px;border:2px solid #111;border-radius:6px;background:#fff;cursor:pointer}
+.pb-ctrl button.pri{background:#111;color:#facc15}
+.pb-list{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.pb-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:6px;font-size:14px}
+.pb-item-btns{display:flex;gap:4px}
+.pb-item-btns button{font:700 12px 'Barlow',Arial,sans-serif;padding:3px 8px;border:1.5px solid #444;background:#fff;border-radius:4px;cursor:pointer}
+
+/* Printable A4 Exam Sheet & Mark Scheme */
+.paper-sheet{background:#fff;border:2px solid #111;padding:28px 32px;border-radius:8px;color:#111}
+.paper-hdr{border:2px solid #111;padding:14px 18px;margin-bottom:20px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:start}
+.paper-hdr h2{font:900 26px/1.05 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.3px}
+.paper-sub{font-size:13.5px;color:#333;margin-top:4px}
+.paper-meta-box{text-align:right;font-size:13.5px;line-height:1.45}
+.paper-meta-box .time-main{font-weight:800;font-size:15px}
+.paper-meta-box .time-et{font-size:12.5px;color:#444}
+.paper-student-row{grid-column:1/-1;display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px;padding-top:10px;margin-top:6px;border-top:1.5px solid #111;font-size:13.5px;font-weight:700}
+.paper-student-row span{border-bottom:1px solid #555;padding-bottom:2px}
+.pq-block{margin-bottom:22px;padding-bottom:16px;border-bottom:1.5px solid #d4d4d8;page-break-inside:avoid}
+.pq-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
+.pq-head h3{font:800 17px/1.2 'Barlow',Arial,sans-serif}
+.pq-tot{font:800 13.5px 'Barlow',Arial,sans-serif;background:#f3f4f6;border:1.5px solid #111;padding:2px 8px;border-radius:4px}
+.pq-stim{margin-bottom:10px;font-size:14.5px}
+.pq-vis{margin:10px 0 12px;max-width:540px}
+.pq-vis svg{width:100%;height:auto;display:block}
+.pq-part{margin:10px 0 14px;page-break-inside:avoid}
+.pq-part-txt{display:flex;justify-content:space-between;gap:12px;font-size:14.5px;margin-bottom:6px}
+.pq-mk{font-weight:800;white-space:nowrap}
+.pq-lines{margin-top:4px}
+.pq-line{height:24px;border-bottom:1px dotted #666}
+.pms-block{margin-bottom:18px;padding:12px 14px;border:1.5px solid #111;border-radius:6px;page-break-inside:avoid}
+.pms-part{margin-top:8px;padding-top:8px;border-top:1px solid #e2e8f0;font-size:13.5px}
+.pms-pts{margin:4px 0 4px 18px}
+.pms-pts li{margin-bottom:2px}
+.pms-note{font-size:12.5px;color:#333;margin-top:3px}
+.pms-rej{font-size:12.5px;color:#991b1b;font-weight:600;margin-top:3px}
+.end-banner{text-align:center;font:900 16px/1.2 'Barlow Condensed',sans-serif;letter-spacing:2px;text-transform:uppercase;margin-top:26px;padding-top:14px;border-top:2px solid #111}
+
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background:#fff}
+  .hd,.bar,.tray,.pb-no-print,.topic-meta,.embed-bar,.home-link{display:none!important}
+  .wrap{max-width:none;padding:0}
+  .pb-panel{border:none;padding:0;margin:0}
+  .paper-sheet{border:none;padding:0}
+}
 </style>
 </head>
 <body class="subj-biology">
 <header class="hd">
-  <div style="margin-bottom:6px"><a href="/staging-review/#showcases" style="color:#facc15;text-decoration:none;font:700 13.5px 'Barlow',Arial,sans-serif;border:1.5px solid #555;padding:4px 10px;border-radius:6px">← Staging Review Hub</a> <a href="/quiz/diagram-lab.html" style="color:#eeeae0;text-decoration:none;font:700 13.5px 'Barlow',Arial,sans-serif;border:1.5px solid #555;padding:4px 10px;border-radius:6px;margin-left:6px">Diagram Lab ↗</a></div>
-  <h1>Synthetic Exam Bank · Review &amp; Filter</h1>
-  <p>100% original Edexcel-style questions and mark schemes for Class Slides and Revision Notes. All diagrams are rendered live by <code>diagrams.js</code> — zero past-paper material.</p>
+  <div class="hd-top">
+    <div>
+      <a href="/staging-review/#showcases" style="color:#facc15;text-decoration:none;font:700 13.5px 'Barlow',Arial,sans-serif;border:1.5px solid #555;padding:4px 10px;border-radius:6px">← Staging Review Hub</a>
+      <a href="/quiz/diagram-lab.html" style="color:#eeeae0;text-decoration:none;font:700 13.5px 'Barlow',Arial,sans-serif;border:1.5px solid #555;padding:4px 10px;border-radius:6px;margin-left:6px">Diagram Lab ↗</a>
+    </div>
+    <div id="bankSummary" style="font:700 13.5px 'Barlow',Arial,sans-serif;color:#facc15"></div>
+  </div>
+  <h1>Synthetic Exam Bank · Review &amp; Paper Builder</h1>
+  <p>100% original Edexcel-style questions and mark schemes for Class Slides, Revision Notes, and instant printable practice papers. All diagrams are rendered live by <code>diagrams.js</code> — zero past-paper material.</p>
   <div class="legend">
     <span>Course labels:</span>
     <span class="eb-badge course-sa">Single + Double Award</span>
@@ -60,24 +136,35 @@ body.subj-physics{--acc:#d08000}
   </div>
 </header>
 
-<div style="background:#fffdf4;border-bottom:2px solid #111;border-left:10px solid #eab308;padding:10px 20px;font-size:14.5px;color:#222">
-  <b style="font-family:'Barlow Condensed',sans-serif;font-size:17px;text-transform:uppercase;letter-spacing:.3px">⚑ Needs Check &amp; Sign-Off First:</b>
-  Check the pilot exam-style questions &amp; live <code>diagrams.js</code> makers below in both <b>Revision Notes</b> and <b>Class Slides (16:9)</b> views, then use the topic buttons to review the full bank at a glance.
-</div>
-
 <div class="bar" id="bar">
-  <div id="topicBtns" style="display:flex;flex-wrap:wrap;gap:6px"></div>
-  <span class="sep"></span>
-  <div class="seg">
-    <button type="button" id="mNotes" class="on">Revision Notes view</button>
-    <button type="button" id="mSlides">Class Slides (16:9) view</button>
+  <div class="bar-row">
+    <div class="seg" role="group" aria-label="Subject">
+      <button type="button" id="sBio" class="s-bio on">Biology</button>
+      <button type="button" id="sChem" class="s-chem">Chemistry</button>
+      <button type="button" id="sPhys" class="s-phys">Physics</button>
+    </div>
+    <span class="sep"></span>
+    <div class="seg" role="group" aria-label="View mode">
+      <button type="button" id="mNotes" class="on">Revision Notes</button>
+      <button type="button" id="mSlides">Class Slides (16:9)</button>
+      <button type="button" id="mPaper" class="m-paper">Paper Builder (0)</button>
+    </div>
+    <span class="sep"></span>
+    <div class="seg" role="group" aria-label="Course filter">
+      <button type="button" id="fAll" class="on">All courses</button>
+      <button type="button" id="fSA" class="f-sa">Single Award (SA+DA)</button>
+      <button type="button" id="fDA" class="f-da">Double Award only</button>
+    </div>
+    <span class="sep"></span>
+    <div class="seg" role="group" aria-label="Question type filter">
+      <button type="button" id="kAll" class="on">All types</button>
+      <button type="button" id="kDiag">Has Diagram</button>
+      <button type="button" id="kCorms">CORMS / Practical</button>
+      <button type="button" id="kShow">Show that</button>
+    </div>
+    <input type="search" id="qSearch" class="q-search" placeholder="Filter ID, spec, or word…">
   </div>
-  <span class="sep"></span>
-  <div class="seg" role="group" aria-label="Course filter">
-    <button type="button" id="fAll" class="on">All courses</button>
-    <button type="button" id="fSA" class="f-sa">Single Award (SA+DA)</button>
-    <button type="button" id="fDA" class="f-da">Double Award only (DA)</button>
-  </div>
+  <div class="topic-row" id="topicBtns"></div>
 </div>
 
 <main class="wrap">
@@ -85,32 +172,175 @@ body.subj-physics{--acc:#d08000}
   <div id="out"></div>
 </main>
 
+<div class="tray hidden" id="tray">
+  <div class="tray-info" id="trayInfo"></div>
+  <div class="tray-btns">
+    <button type="button" id="trayOpen" class="pri">Open Paper Builder</button>
+    <button type="button" id="trayPrintQ">Print Paper</button>
+    <button type="button" id="trayPrintMS">Print Mark Scheme</button>
+    <button type="button" id="trayClear">Clear</button>
+  </div>
+</div>
+
 <script src="/js/cells.js"></script>
 <script src="/js/diagrams.js"></script>
 <script src="/lessons/assets/exam-bank.js"></script>
 <script>
 (async function () {
   const manifest = await CBSExamBank.loadManifest();
-  let curTopic = manifest.topics[0].code;
-  let mode = 'notes';
-  let courseFilter = 'all'; // 'all' | 'sa' | 'da'
+  const STORE_KEY = 'cbs.eb.paper.v1';
+  const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-  const btns = document.getElementById('topicBtns');
-  manifest.topics.forEach(t => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.dataset.code = t.code;
-    b.textContent = `${t.code} (${t.questions}Q · ${t.marks}m)`;
-    b.title = `${t.title} — SA+DA: ${t.saMarks ?? '?'}m, DA-only: ${t.daOnlyMarks ?? 0}m`;
-    b.onclick = () => { curTopic = t.code; render(); };
-    btns.appendChild(b);
-  });
+  const totalQs = manifest.topics.reduce((s, t) => s + (t.questions || 0), 0);
+  const totalMs = manifest.topics.reduce((s, t) => s + (t.marks || 0), 0);
+  document.getElementById('bankSummary').textContent = `${manifest.topics.length} topics · ${totalQs} questions · ${totalMs.toLocaleString('en-GB')} marks`;
 
+  let curSubj = 'biology';
+  let curTopic = manifest.topics.find(t => t.subject === 'biology').code;
+  let mode = 'notes';        // 'notes' | 'slides' | 'paper'
+  let paperTab = 'student';  // 'student' | 'ms'
+  let courseFilter = 'all';  // 'all' | 'sa' | 'da'
+  let kindFilter = 'all';    // 'all' | 'diag' | 'corms' | 'show'
+  let searchQ = '';
+  let paperTitle = 'IGCSE Science Practice Paper';
+  let paperCourse = 'da';    // 'da' | 'sa'
+  let selected = [];         // [{ topic, id }]
+  const cache = {};
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
+    if (saved && Array.isArray(saved.selected)) {
+      selected = saved.selected.filter(x => x && x.topic && x.id);
+      if (saved.title) paperTitle = String(saved.title);
+      if (saved.course === 'sa' || saved.course === 'da') paperCourse = saved.course;
+    }
+  } catch (e) {}
+
+  function savePaper() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify({ selected, title: paperTitle, course: paperCourse })); } catch (e) {}
+  }
+
+  async function getTopic(code) {
+    if (!cache[code]) cache[code] = await CBSExamBank.loadTopic(code);
+    return cache[code];
+  }
+
+  function exactTimings(marks) {
+    const base = Math.max(1, Math.round(marks * 120 / 110));
+    const et = Math.round(base * 1.25);
+    return { base, et };
+  }
+
+  function hasKind(q, kind) {
+    if (kind === 'all') return true;
+    if (kind === 'diag') return !!q.diagram;
+    if (kind === 'corms') return q.parts.some(p => p.kind === 'corms' || (p.markScheme && p.markScheme.style === 'corms') || /corms|design|investigat/i.test((p.command || '') + ' ' + (p.text || '')));
+    if (kind === 'show') return q.parts.some(p => p.kind === 'show-that' || /show that/i.test((p.command || '') + ' ' + (p.text || '')));
+    return true;
+  }
+
+  function matchesSearch(q) {
+    if (!searchQ) return true;
+    const hay = [q.id, q.title, q.stimulus, ...(q.spec || []), ...q.parts.map(p => (p.text || '') + ' ' + (p.spec || []).join(' '))].join(' ').toLowerCase();
+    return hay.includes(searchQ);
+  }
+
+  function filterQuestions(questions) {
+    return questions.filter(q => {
+      if (courseFilter === 'sa' && !q.parts.some(p => CBSExamBank.partCourse(p) === 'SA+DA')) return false;
+      if (courseFilter === 'da' && !q.parts.some(p => CBSExamBank.partCourse(p) === 'DA')) return false;
+      if (!hasKind(q, kindFilter)) return false;
+      if (!matchesSearch(q)) return false;
+      return true;
+    });
+  }
+
+  function filteredParts(q, cf) {
+    const f = cf || courseFilter;
+    if (f === 'sa') return q.parts.filter(p => CBSExamBank.partCourse(p) === 'SA+DA');
+    if (f === 'da') return q.parts.filter(p => CBSExamBank.partCourse(p) === 'DA');
+    return q.parts;
+  }
+
+  function isSelected(id) { return selected.some(x => x.id === id); }
+  function toggleSelect(topic, id) {
+    const idx = selected.findIndex(x => x.id === id);
+    if (idx >= 0) selected.splice(idx, 1);
+    else selected.push({ topic, id });
+    savePaper();
+    updateTray();
+  }
+
+  async function resolveSelected() {
+    const items = [];
+    for (const s of selected) {
+      try {
+        const td = await getTopic(s.topic);
+        const q = (td.questions || []).find(x => x.id === s.id);
+        if (!q) continue;
+        const parts = paperCourse === 'sa' ? q.parts.filter(p => CBSExamBank.partCourse(p) === 'SA+DA') : q.parts;
+        if (!parts.length) continue;
+        const marks = parts.reduce((a, p) => a + (Number(p.marks) || 0), 0);
+        items.push({ topic: s.topic, td, q, parts, marks });
+      } catch (e) {}
+    }
+    return items;
+  }
+
+  async function updateTray() {
+    const btn = document.getElementById('mPaper');
+    btn.textContent = `Paper Builder (${selected.length})`;
+    const tray = document.getElementById('tray');
+    if (!selected.length) { tray.classList.add('hidden'); return; }
+    const items = await resolveSelected();
+    const totM = items.reduce((s, it) => s + it.marks, 0);
+    const { base, et } = exactTimings(totM);
+    tray.classList.remove('hidden');
+    document.getElementById('trayInfo').innerHTML = `<span><b>${items.length}</b> ${items.length === 1 ? 'question' : 'questions'} · <b>${totM} marks</b></span><span>DA time: <b>${base} min</b> (+25% ET: <b>${et} min</b>)</span>`;
+  }
+
+  function renderTopicBtns() {
+    const btns = document.getElementById('topicBtns');
+    btns.innerHTML = '';
+    manifest.topics.filter(t => t.subject === curSubj).forEach(t => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.dataset.code = t.code;
+      b.className = (mode !== 'paper' && t.code === curTopic) ? 'on' : '';
+      b.textContent = `${t.code} (${t.questions}Q · ${t.marks}m)`;
+      b.title = `${t.title} — SA+DA: ${t.saMarks ?? '?'}m, DA-only: ${t.daOnlyMarks ?? 0}m`;
+      b.onclick = () => { curTopic = t.code; if (mode === 'paper') mode = 'notes'; render(); };
+      btns.appendChild(b);
+    });
+  }
+
+  function setSubject(s) {
+    curSubj = s;
+    const first = manifest.topics.find(t => t.subject === s);
+    if (first && (!manifest.topics.find(t => t.code === curTopic && t.subject === s))) curTopic = first.code;
+    if (mode === 'paper') mode = 'notes';
+    render();
+  }
+
+  document.getElementById('sBio').onclick = () => setSubject('biology');
+  document.getElementById('sChem').onclick = () => setSubject('chemistry');
+  document.getElementById('sPhys').onclick = () => setSubject('physics');
   document.getElementById('mNotes').onclick = () => { mode = 'notes'; render(); };
   document.getElementById('mSlides').onclick = () => { mode = 'slides'; render(); };
+  document.getElementById('mPaper').onclick = () => { mode = 'paper'; render(); };
   document.getElementById('fAll').onclick = () => { courseFilter = 'all'; render(); };
   document.getElementById('fSA').onclick = () => { courseFilter = 'sa'; render(); };
   document.getElementById('fDA').onclick = () => { courseFilter = 'da'; render(); };
+  document.getElementById('kAll').onclick = () => { kindFilter = 'all'; render(); };
+  document.getElementById('kDiag').onclick = () => { kindFilter = 'diag'; render(); };
+  document.getElementById('kCorms').onclick = () => { kindFilter = 'corms'; render(); };
+  document.getElementById('kShow').onclick = () => { kindFilter = 'show'; render(); };
+  document.getElementById('qSearch').oninput = e => { searchQ = (e.target.value || '').trim().toLowerCase(); if (mode === 'paper') mode = 'notes'; render(); };
+
+  document.getElementById('trayOpen').onclick = () => { mode = 'paper'; render(); scrollTo(0, 0); };
+  document.getElementById('trayPrintQ').onclick = async () => { mode = 'paper'; paperTab = 'student'; await render(); setTimeout(() => window.print(), 120); };
+  document.getElementById('trayPrintMS').onclick = async () => { mode = 'paper'; paperTab = 'ms'; await render(); setTimeout(() => window.print(), 120); };
+  document.getElementById('trayClear').onclick = () => { selected = []; savePaper(); updateTray(); render(); };
 
   function fitSlides() {
     document.querySelectorAll('.slide-frame').forEach(f => {
@@ -120,52 +350,161 @@ body.subj-physics{--acc:#d08000}
   }
   addEventListener('resize', fitSlides);
 
-  function filterQuestions(questions) {
-    if (courseFilter === 'all') return questions;
-    if (courseFilter === 'sa') return questions.filter(q => q.parts.some(p => CBSExamBank.partCourse(p) === 'SA+DA'));
-    return questions.filter(q => q.parts.some(p => CBSExamBank.partCourse(p) === 'DA'));
+  function renderDiagSvg(q) {
+    if (!q.diagram || !q.diagram.maker || typeof DG === 'undefined') return '';
+    try { return DG.make(q.diagram.maker, !!q.diagram.hard, q.diagram.seed || 1).svg || ''; } catch (e) { return ''; }
   }
 
-  function filteredParts(q) {
-    if (courseFilter === 'sa') return q.parts.filter(p => CBSExamBank.partCourse(p) === 'SA+DA');
-    if (courseFilter === 'da') return q.parts.filter(p => CBSExamBank.partCourse(p) === 'DA');
-    return q.parts;
+  function renderSimpleTable(tbl) {
+    if (!tbl || !tbl.headers) return '';
+    const th = tbl.headers.map(h => `<th style="border:1px solid #333;padding:4px 8px;background:#f3f4f6;text-align:left">${h}</th>`).join('');
+    const trs = (tbl.rows || []).map(r => `<tr>${r.map(c => `<td style="border:1px solid #333;padding:4px 8px">${c}</td>`).join('')}</tr>`).join('');
+    return `<table style="border-collapse:collapse;font-size:13.5px;margin:8px 0;width:100%"><thead><tr>${th}</tr></thead><tbody>${trs}</tbody></table>`;
+  }
+
+  async function renderPaperBuilder() {
+    const items = await resolveSelected();
+    const totM = items.reduce((s, it) => s + it.marks, 0);
+    const { base, et } = exactTimings(totM);
+    document.getElementById('meta').innerHTML = `<div><b>Custom Synthetic Practice Paper Builder</b> — select questions from any Biology, Chemistry, or Physics topic, then print a clean A4 student paper and matching mark scheme.</div>`;
+    const out = document.getElementById('out');
+    if (!selected.length) {
+      out.innerHTML = `<div class="empty-msg">Your paper is currently empty. Browse any topic and click <b>+ Add to Paper</b> on questions you want to include.</div>`;
+      return;
+    }
+
+    const listHtml = selected.map((s, idx) => {
+      const it = items.find(x => x.q.id === s.id);
+      const label = it ? `${it.q.id} — ${it.q.title} (${it.marks}m)` : `${s.id} (hidden under Single Award filter)`;
+      return `<div class="pb-item"><span><b>Q${idx + 1}.</b> ${esc(label)}</span><div class="pb-item-btns"><button type="button" data-up="${idx}" ${idx === 0 ? 'disabled' : ''}>↑</button><button type="button" data-dn="${idx}" ${idx === selected.length - 1 ? 'disabled' : ''}>↓</button><button type="button" data-rm="${idx}">✕</button></div></div>`;
+    }).join('');
+
+    let sheetHtml = '';
+    if (paperTab === 'student') {
+      const qBlocks = items.map((it, idx) => {
+        const svg = (it.q.diagram && !(paperCourse === 'sa' && it.q.diagram.daOnly)) ? renderDiagSvg(it.q) : '';
+        const tbl = it.q.table ? renderSimpleTable(it.q.table) : '';
+        const partsHtml = it.parts.map((p, pi) => {
+          const lbl = it.parts.length > 1 ? `<b>(${esc(p.label || String.fromCharCode(97 + pi))})</b> ` : '';
+          const nLines = Math.min(9, Math.max(2, (Number(p.marks) || 1) + 1));
+          const lines = Array.from({ length: nLines }, () => '<div class="pq-line"></div>').join('');
+          const pTbl = p.table ? renderSimpleTable(p.table) : '';
+          return `<div class="pq-part"><div class="pq-part-txt"><div>${lbl}${p.text}</div><span class="pq-mk">[${p.marks}]</span></div>${pTbl}<div class="pq-lines">${lines}</div></div>`;
+        }).join('');
+        return `<section class="pq-block">
+          <div class="pq-head"><h3>Question ${idx + 1} · ${esc(it.q.title)}</h3><span class="pq-tot">Total: ${it.marks} marks</span></div>
+          <div class="pq-stim">${it.q.stimulus || ''}</div>
+          ${svg ? `<div class="pq-vis">${svg}</div>` : ''}${tbl}
+          ${partsHtml}
+        </section>`;
+      }).join('');
+      sheetHtml = `<div class="paper-sheet">
+        <div class="paper-hdr">
+          <div><h2>${esc(paperTitle)}</h2><div class="paper-sub">${paperCourse === 'sa' ? 'IGCSE Single Award Science (SA+DA core)' : 'IGCSE Double Award Science'} · 100% Synthetic Practice Paper</div></div>
+          <div class="paper-meta-box"><div class="time-main">Time: ${base} minutes · ${totM} marks</div><div class="time-et">Extra time (+25%): ${et} minutes</div></div>
+          <div class="paper-student-row"><span>Name:</span><span>Class:</span><span>Score: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; / ${totM}</span></div>
+        </div>
+        ${qBlocks}
+        <div class="end-banner">END OF EXAM</div>
+      </div>`;
+    } else {
+      const msBlocks = items.map((it, idx) => {
+        const partsHtml = it.parts.map((p, pi) => {
+          const ms = p.markScheme || {};
+          const pts = (ms.points || []).map((pt, k) => `<li><b>${esc(pt.code || ('MP' + (k + 1)))}:</b> ${pt.text}</li>`).join('');
+          const acc = ms.accept && ms.accept.length ? `<div class="pms-note"><b>Accept:</b> ${ms.accept.map(esc).join('; ')}</div>` : '';
+          const ign = ms.ignore && ms.ignore.length ? `<div class="pms-note"><b>Ignore:</b> ${ms.ignore.map(esc).join('; ')}</div>` : '';
+          const ecf = ms.ecf ? `<div class="pms-note"><b>ECF:</b> ${esc(ms.ecf)}</div>` : '';
+          const rej = ms.reject && ms.reject.length ? `<div class="pms-rej"><b>Reject / Watch out:</b> ${ms.reject.map(esc).join('; ')}</div>` : '';
+          return `<div class="pms-part"><b>(${esc(p.label || String.fromCharCode(97 + pi))}) [${p.marks} ${p.marks === 1 ? 'mark' : 'marks'}]</b>${ms.ora ? ' <i>(ORA)</i>' : ''}<ul class="pms-pts">${pts}</ul>${acc}${ign}${ecf}${rej}</div>`;
+        }).join('');
+        return `<section class="pms-block"><div class="pq-head"><h3>Question ${idx + 1} (${esc(it.q.id)}) · ${esc(it.q.title)}</h3><span class="pq-tot">${it.marks} marks</span></div>${partsHtml}</section>`;
+      }).join('');
+      sheetHtml = `<div class="paper-sheet">
+        <div class="paper-hdr">
+          <div><h2>${esc(paperTitle)} — MARK SCHEME</h2><div class="paper-sub">${paperCourse === 'sa' ? 'Single Award (SA+DA core)' : 'Double Award'} · ${items.length} questions</div></div>
+          <div class="paper-meta-box"><div class="time-main">Total: ${totM} marks</div><div class="time-et">Timing: ${base} min / ET ${et} min</div></div>
+        </div>
+        ${msBlocks}
+        <div class="end-banner">END OF MARK SCHEME</div>
+      </div>`;
+    }
+
+    out.innerHTML = `<div class="pb-panel">
+      <div class="pb-ctrl pb-no-print">
+        <input type="text" id="pbTitle" value="${esc(paperTitle)}" aria-label="Paper title">
+        <select id="pbCourse" aria-label="Paper course">
+          <option value="da"${paperCourse === 'da' ? ' selected' : ''}>Double Award (all parts)</option>
+          <option value="sa"${paperCourse === 'sa' ? ' selected' : ''}>Single Award (SA+DA parts only)</option>
+        </select>
+        <button type="button" id="pbTabQ" class="${paperTab === 'student' ? 'pri' : ''}">Student Paper</button>
+        <button type="button" id="pbTabMS" class="${paperTab === 'ms' ? 'pri' : ''}">Mark Scheme</button>
+        <button type="button" id="pbPrint" class="pri">Print Current View</button>
+      </div>
+      <div class="pb-list pb-no-print">${listHtml}</div>
+      ${sheetHtml}
+    </div>`;
+
+    document.getElementById('pbTitle').oninput = e => { paperTitle = e.target.value; savePaper(); const h2 = out.querySelector('.paper-hdr h2'); if (h2) h2.textContent = paperTab === 'ms' ? `${paperTitle} — MARK SCHEME` : paperTitle; };
+    document.getElementById('pbCourse').onchange = e => { paperCourse = e.target.value; savePaper(); updateTray(); renderPaperBuilder(); };
+    document.getElementById('pbTabQ').onclick = () => { paperTab = 'student'; renderPaperBuilder(); };
+    document.getElementById('pbTabMS').onclick = () => { paperTab = 'ms'; renderPaperBuilder(); };
+    document.getElementById('pbPrint').onclick = () => window.print();
+    out.querySelectorAll('[data-up]').forEach(b => b.onclick = () => { const i = +b.dataset.up; [selected[i - 1], selected[i]] = [selected[i], selected[i - 1]]; savePaper(); renderPaperBuilder(); });
+    out.querySelectorAll('[data-dn]').forEach(b => b.onclick = () => { const i = +b.dataset.dn; [selected[i], selected[i + 1]] = [selected[i + 1], selected[i]]; savePaper(); renderPaperBuilder(); });
+    out.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { selected.splice(+b.dataset.rm, 1); savePaper(); updateTray(); renderPaperBuilder(); });
   }
 
   async function render() {
-    const tMeta = manifest.topics.find(t => t.code === curTopic);
-    document.body.className = 'subj-' + tMeta.subject;
-    btns.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.code === curTopic));
+    document.getElementById('sBio').classList.toggle('on', curSubj === 'biology');
+    document.getElementById('sChem').classList.toggle('on', curSubj === 'chemistry');
+    document.getElementById('sPhys').classList.toggle('on', curSubj === 'physics');
     document.getElementById('mNotes').classList.toggle('on', mode === 'notes');
     document.getElementById('mSlides').classList.toggle('on', mode === 'slides');
+    document.getElementById('mPaper').classList.toggle('on', mode === 'paper');
     document.getElementById('fAll').classList.toggle('on', courseFilter === 'all');
     document.getElementById('fSA').classList.toggle('on', courseFilter === 'sa');
     document.getElementById('fDA').classList.toggle('on', courseFilter === 'da');
+    document.getElementById('kAll').classList.toggle('on', kindFilter === 'all');
+    document.getElementById('kDiag').classList.toggle('on', kindFilter === 'diag');
+    document.getElementById('kCorms').classList.toggle('on', kindFilter === 'corms');
+    document.getElementById('kShow').classList.toggle('on', kindFilter === 'show');
+    renderTopicBtns();
+    await updateTray();
 
-    const data = await CBSExamBank.loadTopic(curTopic);
+    if (mode === 'paper') { await renderPaperBuilder(); return; }
+
+    const tMeta = manifest.topics.find(t => t.code === curTopic);
+    document.body.className = 'subj-' + tMeta.subject;
+    const data = await getTopic(curTopic);
     const allSA = data.questions.reduce((s, q) => s + q.parts.filter(p => CBSExamBank.partCourse(p) === 'SA+DA').reduce((a, p) => a + p.marks, 0), 0);
     const allDA = data.questions.reduce((s, q) => s + q.parts.filter(p => CBSExamBank.partCourse(p) === 'DA').reduce((a, p) => a + p.marks, 0), 0);
     const qs = filterQuestions(data.questions);
     const shownMarks = qs.reduce((s, q) => s + filteredParts(q).reduce((a, p) => a + p.marks, 0), 0);
     const filterLbl = courseFilter === 'sa' ? 'Single Award (SA+DA)' : courseFilter === 'da' ? 'Double Award only' : 'All courses';
 
-    document.getElementById('meta').innerHTML = `<div><b>${data.topic} — ${data.title}</b> (${data.spec}) · Filter: <b>${filterLbl}</b> — showing <b>${qs.length}</b> ${qs.length === 1 ? 'question' : 'questions'} (<b>${shownMarks} marks</b>).</div>
+    document.getElementById('meta').innerHTML = `<div><b>${esc(data.topic)} — ${esc(data.title)}</b> (${esc(data.spec)}) · Filter: <b>${esc(filterLbl)}</b> — showing <b>${qs.length}</b> ${qs.length === 1 ? 'question' : 'questions'} (<b>${shownMarks} marks</b>).</div>
       <div class="meta-pills">
         <span class="eb-badge course-sa">SA+DA: ${allSA}m</span>
         <span class="eb-badge course-da">DA only: ${allDA}m</span>
+        ${qs.length ? `<button type="button" class="meta-btn" id="addAllBtn">+ Add all ${qs.length} to Paper</button>` : ''}
       </div>`;
+
+    const addAllBtn = document.getElementById('addAllBtn');
+    if (addAllBtn) addAllBtn.onclick = () => { qs.forEach(q => { if (!isSelected(q.id)) selected.push({ topic: curTopic, id: q.id }); }); savePaper(); render(); };
 
     const out = document.getElementById('out');
     if (!qs.length) {
-      out.innerHTML = `<div class="empty-msg">No <b>${filterLbl}</b> questions in ${data.topic} — all specification points in this topic are assessed on both Single Award and Double Award.</div>`;
+      out.innerHTML = `<div class="empty-msg">No matching questions in ${esc(data.topic)} for the active filters.</div>`;
       return;
     }
 
     if (mode === 'notes') {
       out.innerHTML = qs.map(q => {
         const snippet = `<div data-comp="examq" data-id="${q.id}"></div>`;
+        const picked = isSelected(q.id);
         return `<div class="eb-wrap">${CBSExamBank.renderNotesQuestion(q, '', { courseFilter })}</div>
-          <div class="embed-bar"><span>Lesson embed: <code>${snippet.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</code></span><button type="button" data-copy="${snippet.replace(/"/g, '&quot;')}">Copy tag</button></div>`;
+          <div class="embed-bar"><span>Lesson embed: <code>${esc(snippet)}</code></span><div class="eb-actions"><button type="button" class="${picked ? 'in-paper' : ''}" data-pick="${esc(q.id)}">${picked ? '✓ In Paper' : '+ Add to Paper'}</button><button type="button" data-copy="${esc(snippet)}">Copy tag</button></div></div>`;
       }).join('');
       CBSExamBank.wireSelfMark(out);
     } else {
@@ -173,12 +512,14 @@ body.subj-physics{--acc:#d08000}
         const fps = filteredParts(q);
         const fLabels = fps.map(p => p.label);
         const qCourse = CBSExamBank.questionCourse(q, fps);
-        const partBtns = fps.map(p => `<button type="button" data-part="${p.label}">(${p.label}) [${p.marks}]${CBSExamBank.partCourse(p) === 'DA' ? ' DA' : ''}</button>`).join('');
-        return `<div class="slide-shell" data-qid="${q.id}">
+        const picked = isSelected(q.id);
+        const partBtns = fps.map(p => `<button type="button" data-part="${esc(p.label)}">(${esc(p.label)}) [${p.marks}]${CBSExamBank.partCourse(p) === 'DA' ? ' DA' : ''}</button>`).join('');
+        return `<div class="slide-shell" data-qid="${esc(q.id)}">
           <div class="slide-frame"><div class="slide-inner">${CBSExamBank.renderSlideQuestion(q, '', false, false, 'question', fLabels)}</div></div>
           <div class="slide-ctrl">
-            <span><b>${q.id}</b> · ${q.title} · <b>${qCourse === 'DA' ? 'Double Award only' : qCourse === 'MIXED' ? 'Single + Double (+ DA parts)' : 'Single + Double Award'}</b></span>
+            <span><b>${esc(q.id)}</b> · ${esc(q.title)} · <b>${qCourse === 'DA' ? 'Double Award only' : qCourse === 'MIXED' ? 'Single + Double (+ DA parts)' : 'Single + Double Award'}</b></span>
             <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <button type="button" data-pick="${esc(q.id)}" class="${picked ? 'on' : ''}">${picked ? '✓ In Paper' : '+ Paper'}</button>
               <button type="button" data-view="question" class="on">Question slide</button>
               <button type="button" data-view="answer">Answer slide</button>
               <button type="button" data-part="" class="on">All shown</button>${partBtns}
@@ -214,6 +555,12 @@ body.subj-physics{--acc:#d08000}
       fitSlides();
     }
 
+    out.querySelectorAll('[data-pick]').forEach(b => b.onclick = () => {
+      toggleSelect(curTopic, b.dataset.pick);
+      const on = isSelected(b.dataset.pick);
+      if (mode === 'notes') { b.classList.toggle('in-paper', on); b.textContent = on ? '✓ In Paper' : '+ Add to Paper'; }
+      else { b.classList.toggle('on', on); b.textContent = on ? '✓ In Paper' : '+ Paper'; }
+    });
     out.querySelectorAll('[data-copy]').forEach(b => b.onclick = () => {
       navigator.clipboard && navigator.clipboard.writeText(b.dataset.copy);
       const old = b.textContent; b.textContent = 'Copied ✓'; setTimeout(() => b.textContent = old, 1200);

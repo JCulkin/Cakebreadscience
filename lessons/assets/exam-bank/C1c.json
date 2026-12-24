@@ -7,14 +7,19 @@
     {
       "id": "C1c-01",
       "title": "Subatomic particles in an atom",
-      "spec": ["C1.14", "C1.15"],
+      "spec": [
+        "C1.14",
+        "C1.15"
+      ],
       "level": "foundation",
       "stimulus": "Atoms are made up of protons, neutrons and electrons.",
       "parts": [
         {
           "label": "a",
           "command": "Complete",
-          "spec": ["C1.15"],
+          "spec": [
+            "C1.15"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO1",
@@ -22,27 +27,61 @@
           "marks": 3,
           "text": "Complete the table showing the relative masses and relative charges of the three subatomic particles.",
           "table": {
-            "headers": ["Particle", "Position in atom", "Relative mass", "Relative charge"],
+            "headers": [
+              "Particle",
+              "Position in atom",
+              "Relative mass",
+              "Relative charge"
+            ],
             "rows": [
-              ["Proton", "Nucleus", "1", "(i) ………"],
-              ["Neutron", "Nucleus", "(ii) ………", "0"],
-              ["Electron", "(iii) ………", "1/1836 (negligible)", "−1"]
+              [
+                "Proton",
+                "Nucleus",
+                "1",
+                "(i) ………"
+              ],
+              [
+                "Neutron",
+                "Nucleus",
+                "(ii) ………",
+                "0"
+              ],
+              [
+                "Electron",
+                "(iii) ………",
+                "1/1836 (negligible)",
+                "−1"
+              ]
             ]
           },
           "markScheme": {
             "rule": "1 mark per gap (max 3)",
             "points": [
-              { "code": "MP1", "text": "(i) <b>+1</b> (must include + sign)" },
-              { "code": "MP2", "text": "(ii) <b>1</b>" },
-              { "code": "MP3", "text": "(iii) <b>In shells / energy levels</b> orbiting the nucleus" }
+              {
+                "code": "MP1",
+                "text": "(i) <b>+1</b> (must include + sign)"
+              },
+              {
+                "code": "MP2",
+                "text": "(ii) <b>1</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "(iii) <b>In shells / energy levels</b> orbiting the nucleus"
+              }
             ],
-            "reject": ["(i) 1 without + sign", "(i) positive without 1"]
+            "reject": [
+              "(i) 1 without + sign",
+              "(i) positive without 1"
+            ]
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["C1.15"],
+          "spec": [
+            "C1.15"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO2",
@@ -52,8 +91,21 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Contains <b>equal numbers of protons and electrons</b>" },
-              { "code": "MP2", "text": "Positive (+1) charges on protons cancel out negative (−1) charges on electrons" }
+              {
+                "code": "MP1",
+                "text": "Contains <b>equal numbers of protons and electrons</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Positive (+1) charges on protons cancel out negative (−1) charges on electrons"
+              }
+            ],
+            "accept": [
+              "total positive charge equals total negative charge"
+            ],
+            "reject": [
+              "neutrons cancel out the protons",
+              "equal numbers of protons and neutrons"
             ]
           }
         }
@@ -65,14 +117,19 @@
     {
       "id": "C1c-02",
       "title": "Atoms versus molecules",
-      "spec": ["C1.14", "C1.15"],
+      "spec": [
+        "C1.14",
+        "C1.15"
+      ],
       "level": "foundation",
       "stimulus": "Helium exists as single He particles, oxygen exists as O₂, and water exists as H₂O.",
       "parts": [
         {
           "label": "a",
           "command": "Define",
-          "spec": ["C1.14"],
+          "spec": [
+            "C1.14"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO1",
@@ -82,16 +139,27 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "<b>Atom:</b> smallest particle of an element that can take part in chemical reactions" },
-              { "code": "MP2", "text": "<b>Molecule:</b> particle made of <b>two or more atoms chemically bonded</b> together" }
+              {
+                "code": "MP1",
+                "text": "<b>Atom:</b> smallest particle of an element that can take part in chemical reactions"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Molecule:</b> particle made of <b>two or more atoms chemically bonded</b> together"
+              }
             ],
-            "reject": ["a molecule must contain different elements (O₂ is a molecule of an element)"]
+            "reject": [
+              "a molecule must contain different elements (O₂ is a molecule of an element)"
+            ]
           }
         },
         {
           "label": "b",
           "command": "Calculate",
-          "spec": ["C1.14", "C1.15"],
+          "spec": [
+            "C1.14",
+            "C1.15"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO2",
@@ -101,10 +169,18 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "2 × 1 (from two H atoms) + 8 (from one O atom)" },
-              { "code": "MP2", "text": "<b>10 electrons</b>" }
+              {
+                "code": "MP1",
+                "text": "2 × 1 (from two H atoms) + 8 (from one O atom)"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>10 electrons</b>"
+              }
             ],
-            "reject": ["9 electrons (forgot the second H)"]
+            "reject": [
+              "9 electrons (forgot the second H)"
+            ]
           }
         }
       ],
@@ -115,15 +191,26 @@
     {
       "id": "C1c-03",
       "title": "Atomic number, mass number and nuclear symbols",
-      "spec": ["C1.15", "C1.16"],
+      "spec": [
+        "C1.15",
+        "C1.16"
+      ],
       "level": "core",
       "stimulus": "The diagram represents the nucleus and electrons of a light element.",
-      "diagram": { "source": "dg", "maker": "nucleus", "hard": false, "seed": 7 },
+      "diagram": {
+        "source": "dg",
+        "maker": "nucleus",
+        "hard": false,
+        "seed": 7
+      },
       "parts": [
         {
           "label": "a",
           "command": "Deduce",
-          "spec": ["C1.15", "C1.16"],
+          "spec": [
+            "C1.15",
+            "C1.16"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO2",
@@ -133,17 +220,30 @@
           "markScheme": {
             "rule": "1 mark each (max 3)",
             "points": [
-              { "code": "MP1", "text": "Protons: <b>9</b>" },
-              { "code": "MP2", "text": "Neutrons: 19 − 9 = <b>10</b>" },
-              { "code": "MP3", "text": "Electrons: <b>9</b>" }
+              {
+                "code": "MP1",
+                "text": "Protons: <b>9</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Neutrons: 19 − 9 = <b>10</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "Electrons: <b>9</b>"
+              }
             ],
-            "reject": ["19 neutrons"]
+            "reject": [
+              "19 neutrons"
+            ]
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["C1.15"],
+          "spec": [
+            "C1.15"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO2",
@@ -153,8 +253,24 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Nucleus contains all the <b>protons and neutrons</b> (relative mass 1 each)" },
-              { "code": "MP2", "text": "Orbiting <b>electrons have negligible mass</b> (1/1836)" }
+              {
+                "code": "MP1",
+                "text": "Nucleus contains all the <b>protons and neutrons</b> (relative mass 1 each)"
+              },
+              {
+                "code": "MP2",
+                "text": "Orbiting <b>electrons have negligible mass</b> (1/1836)"
+              }
+            ],
+            "accept": [
+              "electrons have almost zero relative mass"
+            ],
+            "ignore": [
+              "exact decimal mass of an electron"
+            ],
+            "reject": [
+              "electrons have no mass at all",
+              "neutrons orbit in the outer shells"
             ]
           }
         }
@@ -166,14 +282,25 @@
     {
       "id": "C1c-04",
       "title": "Isotopes of copper and relative atomic mass",
-      "spec": ["C1.16", "C1.17"],
+      "spec": [
+        "C1.16",
+        "C1.17"
+      ],
       "level": "core",
       "stimulus": "Naturally occurring copper consists of two stable isotopes: 69.2% is <sup>63</sup><sub>29</sub>Cu and 30.8% is <sup>65</sup><sub>29</sub>Cu.",
+      "diagram": {
+        "source": "dg",
+        "maker": "isotopes",
+        "hard": false,
+        "seed": 1
+      },
       "parts": [
         {
           "label": "a",
           "command": "Define",
-          "spec": ["C1.16"],
+          "spec": [
+            "C1.16"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO1",
@@ -183,16 +310,26 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Atoms of the <b>same element</b> with the <b>same number of protons</b> (atomic number)" },
-              { "code": "MP2", "text": "But <b>different numbers of neutrons</b> (different mass numbers)" }
+              {
+                "code": "MP1",
+                "text": "Atoms of the <b>same element</b> with the <b>same number of protons</b> (atomic number)"
+              },
+              {
+                "code": "MP2",
+                "text": "But <b>different numbers of neutrons</b> (different mass numbers)"
+              }
             ],
-            "reject": ["different numbers of electrons"]
+            "reject": [
+              "different numbers of electrons"
+            ]
           }
         },
         {
           "label": "b",
           "command": "Calculate",
-          "spec": ["C1.17"],
+          "spec": [
+            "C1.17"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO2",
@@ -202,11 +339,24 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "(69.2 × 63) + (30.8 × 65) = 4359.6 + 2002.0 = 6361.6" },
-              { "code": "MP2", "text": "6361.6 ÷ 100 = 63.616" },
-              { "code": "MP3", "text": "<b>63.6</b> (to 1 d.p., no units)" }
+              {
+                "code": "MP1",
+                "text": "(69.2 × 63) + (30.8 × 65) = 4359.6 + 2002.0 = 6361.6"
+              },
+              {
+                "code": "MP2",
+                "text": "6361.6 ÷ 100 = 63.616"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>63.6</b> (to 1 d.p., no units)"
+              }
             ],
-            "reject": ["64.0 (simple mean of 63 and 65)", "63.6 g (Ar has no units)"]
+            "reject": [
+              "64.0 (simple mean of 63 and 65)",
+              "63.6 g (Ar has no units)"
+            ],
+            "ecf": "Allow 2 marks max for correct division by 100 and rounding from one arithmetic slip in numerator"
           }
         }
       ],
@@ -217,22 +367,39 @@
     {
       "id": "C1c-05",
       "title": "Three isotopes of magnesium",
-      "spec": ["C1.16", "C1.17"],
+      "spec": [
+        "C1.16",
+        "C1.17"
+      ],
       "level": "stretch",
       "stimulus": "A mass spectrometer analyses a sample of magnesium and detects three isotopes.",
       "table": {
-        "headers": ["Isotope", "Percentage abundance (%)"],
+        "headers": [
+          "Isotope",
+          "Percentage abundance (%)"
+        ],
         "rows": [
-          ["Magnesium-24", "79.0"],
-          ["Magnesium-25", "10.0"],
-          ["Magnesium-26", "11.0"]
+          [
+            "Magnesium-24",
+            "79.0"
+          ],
+          [
+            "Magnesium-25",
+            "10.0"
+          ],
+          [
+            "Magnesium-26",
+            "11.0"
+          ]
         ]
       },
       "parts": [
         {
           "label": "a",
           "command": "Calculate",
-          "spec": ["C1.17"],
+          "spec": [
+            "C1.17"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO2",
@@ -242,16 +409,35 @@
           "markScheme": {
             "rule": "3 marks (working required for show-that)",
             "points": [
-              { "code": "MP1", "text": "(79.0 × 24) + (10.0 × 25) + (11.0 × 26)" },
-              { "code": "MP2", "text": "= (1896 + 250 + 286) ÷ 100 = 2432 ÷ 100" },
-              { "code": "MP3", "text": "= <b>24.32</b> → 24.3 (to 1 d.p.)" }
-            ]
+              {
+                "code": "MP1",
+                "text": "(79.0 × 24) + (10.0 × 25) + (11.0 × 26)"
+              },
+              {
+                "code": "MP2",
+                "text": "= (1896 + 250 + 286) ÷ 100 = 2432 ÷ 100"
+              },
+              {
+                "code": "MP3",
+                "text": "= <b>24.32</b> → 24.3 (to 1 d.p.)"
+              }
+            ],
+            "accept": [
+              "0.79×24 + 0.10×25 + 0.11×26 = 24.32"
+            ],
+            "reject": [
+              "simple average (24 + 25 + 26) ÷ 3 = 25",
+              "giving units such as g for Ar"
+            ],
+            "ecf": "Allow M2/M3 for correct division by 100 and rounding to 1 d.p. from one slip in M1"
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["C1.16"],
+          "spec": [
+            "C1.16"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO2",
@@ -261,8 +447,24 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "All three isotopes have the <b>same number of electrons / same electronic configuration</b> (2.8.2)" },
-              { "code": "MP2", "text": "Neutrons do not affect chemical bonding / outer-shell electron loss" }
+              {
+                "code": "MP1",
+                "text": "All three isotopes have the <b>same number of electrons / same electronic configuration</b> (2.8.2)"
+              },
+              {
+                "code": "MP2",
+                "text": "Neutrons do not affect chemical bonding / outer-shell electron loss"
+              }
+            ],
+            "accept": [
+              "same number of outer-shell electrons (2)"
+            ],
+            "ignore": [
+              "same number of protons alone without linking to electrons"
+            ],
+            "reject": [
+              "same number of neutrons",
+              "same mass number"
             ]
           }
         }
@@ -274,14 +476,19 @@
     {
       "id": "C1c-06",
       "title": "Deducing isotopic abundances from Ar",
-      "spec": ["C1.16", "C1.17"],
+      "spec": [
+        "C1.16",
+        "C1.17"
+      ],
       "level": "stretch",
       "stimulus": "Boron has only two natural isotopes, <sup>10</sup><sub>5</sub>B and <sup>11</sup><sub>5</sub>B, and its relative atomic mass (A<sub>r</sub>) is 10.8.",
       "parts": [
         {
           "label": "a",
           "command": "Deduce",
-          "spec": ["C1.17"],
+          "spec": [
+            "C1.17"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO3",
@@ -291,16 +498,35 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "Let % of <sup>11</sup>B = x, so % of <sup>10</sup>B = (100 − x)" },
-              { "code": "MP2", "text": "[11x + 10(100 − x)] ÷ 100 = 10.8 → 1000 + x = 1080" },
-              { "code": "MP3", "text": "x = <b>80%</b> <sup>11</sup>B (and 20% <sup>10</sup>B)" }
-            ]
+              {
+                "code": "MP1",
+                "text": "Let % of <sup>11</sup>B = x, so % of <sup>10</sup>B = (100 − x)"
+              },
+              {
+                "code": "MP2",
+                "text": "[11x + 10(100 − x)] ÷ 100 = 10.8 → 1000 + x = 1080"
+              },
+              {
+                "code": "MP3",
+                "text": "x = <b>80%</b> <sup>11</sup>B (and 20% <sup>10</sup>B)"
+              }
+            ],
+            "accept": [
+              "ratio method: 10.8 is 0.8 of the way from 10 to 11 → 80%"
+            ],
+            "reject": [
+              "50% of each isotope",
+              "giving 20% as the abundance of 11B"
+            ],
+            "ecf": "Allow M3 if algebra in M2 is solved accurately from a minor setup slip"
           }
         },
         {
           "label": "b",
           "command": "Evaluate",
-          "spec": ["C1.16"],
+          "spec": [
+            "C1.16"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO3",
@@ -310,8 +536,21 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Individual atoms can only contain <b>whole numbers of neutrons</b>" },
-              { "code": "MP2", "text": "35.5 is the <b>weighted mean</b> of 75% <sup>35</sup>Cl (18 n) and 25% <sup>37</sup>Cl (20 n)" }
+              {
+                "code": "MP1",
+                "text": "Individual atoms can only contain <b>whole numbers of neutrons</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "35.5 is the <b>weighted mean</b> of 75% <sup>35</sup>Cl (18 n) and 25% <sup>37</sup>Cl (20 n)"
+              }
+            ],
+            "accept": [
+              "neutrons cannot exist as fractions or halves"
+            ],
+            "reject": [
+              "atoms can share half a neutron",
+              "35.5 is the mass of one chlorine isotope"
             ]
           }
         }
@@ -323,21 +562,46 @@
     {
       "id": "C1c-07",
       "title": "Isotope data, relative atomic mass and evaluating misconceptions about gallium",
-      "spec": ["C1.15", "C1.16", "C1.17"],
+      "spec": [
+        "C1.15",
+        "C1.16",
+        "C1.17"
+      ],
       "level": "stretch",
       "stimulus": "A naturally occurring sample of gallium (atomic number 31) consists of two stable isotopes, ⁶⁹₃₁Ga and ⁷¹₃₁Ga, as shown in the table.",
       "table": {
-        "headers": ["Isotope", "Protons", "Neutrons", "Electrons", "Relative abundance (%)"],
+        "headers": [
+          "Isotope",
+          "Protons",
+          "Neutrons",
+          "Electrons",
+          "Relative abundance (%)"
+        ],
         "rows": [
-          ["⁶⁹₃₁Ga", "31", "(i) ………", "31", "60.0"],
-          ["⁷¹₃₁Ga", "31", "40", "(ii) ………", "40.0"]
+          [
+            "⁶⁹₃₁Ga",
+            "31",
+            "(i) ………",
+            "31",
+            "60.0"
+          ],
+          [
+            "⁷¹₃₁Ga",
+            "31",
+            "40",
+            "(ii) ………",
+            "40.0"
+          ]
         ]
       },
       "parts": [
         {
           "label": "a",
           "command": "Complete",
-          "spec": ["C1.15", "C1.16"],
+          "spec": [
+            "C1.15",
+            "C1.16"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -348,15 +612,30 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "<b>(i) = 38</b> (69 − 31 = 38) and <b>(ii) = 31</b> (neutral atom has equal protons and electrons)" },
-              { "code": "MP2", "text": "Both atoms have the <b>same number of protons (31)</b> (same atomic number), but <b>different numbers of neutrons</b> (38 vs 40)" }
+              {
+                "code": "MP1",
+                "text": "<b>(i) = 38</b> (69 − 31 = 38) and <b>(ii) = 31</b> (neutral atom has equal protons and electrons)"
+              },
+              {
+                "code": "MP2",
+                "text": "Both atoms have the <b>same number of protons (31)</b> (same atomic number), but <b>different numbers of neutrons</b> (38 vs 40)"
+              }
+            ],
+            "accept": [
+              "same atomic number (31) but different mass numbers (69 and 71)"
+            ],
+            "reject": [
+              "(i) 69 neutrons",
+              "different numbers of protons or electrons"
             ]
           }
         },
         {
           "label": "b",
           "command": "Show that",
-          "spec": ["C1.17"],
+          "spec": [
+            "C1.17"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -368,17 +647,32 @@
             "style": "calc",
             "rule": "3 marks (M1, M2, A1)",
             "points": [
-              { "code": "M1", "text": "A<sub>r</sub> = <span class=\"eb-frac\"><span>(69 × 60.0) + (71 × 40.0)</span><span>100</span></span>" },
-              { "code": "M2", "text": "= <span class=\"eb-frac\"><span>4140 + 2840</span><span>100</span></span> = <span class=\"eb-frac\"><span>6980</span><span>100</span></span>" },
-              { "code": "A1", "text": "= <b>69.8</b>" }
+              {
+                "code": "M1",
+                "text": "A<sub>r</sub> = <span class=\"eb-frac\"><span>(69 × 60.0) + (71 × 40.0)</span><span>100</span></span>"
+              },
+              {
+                "code": "M2",
+                "text": "= <span class=\"eb-frac\"><span>4140 + 2840</span><span>100</span></span> = <span class=\"eb-frac\"><span>6980</span><span>100</span></span>"
+              },
+              {
+                "code": "A1",
+                "text": "= <b>69.8</b>"
+              }
             ],
-            "reject": ["simple mean (69 + 71) ÷ 2 = 70.0"]
+            "reject": [
+              "simple mean (69 + 71) ÷ 2 = 70.0"
+            ],
+            "ecf": "Allow M2/A1 for correct division by 100 from a minor arithmetic error in M1"
           }
         },
         {
           "label": "c",
           "command": "Evaluate",
-          "spec": ["C1.15", "C1.16"],
+          "spec": [
+            "C1.15",
+            "C1.16"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -389,8 +683,24 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "<b>Neutrons claim is incorrect:</b> individual atoms can only contain whole numbers of neutrons (38 or 40); 69.8 is a <b>weighted mean</b> of the isotopic masses" },
-              { "code": "MP2", "text": "<b>Reactivity claim is incorrect:</b> both isotopes have the <b>same number of electrons (31)</b> (identical electron arrangement), so they have identical chemical properties" }
+              {
+                "code": "MP1",
+                "text": "<b>Neutrons claim is incorrect:</b> individual atoms can only contain whole numbers of neutrons (38 or 40); 69.8 is a <b>weighted mean</b> of the isotopic masses"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Reactivity claim is incorrect:</b> both isotopes have the <b>same number of electrons (31)</b> (identical electron arrangement), so they have identical chemical properties"
+              }
+            ],
+            "accept": [
+              "identical electronic configuration gives identical chemical reactions"
+            ],
+            "ignore": [
+              "slight physical density differences between isotopes"
+            ],
+            "reject": [
+              "heavier isotopes react slower chemically",
+              "atoms can contain 38.8 neutrons"
             ]
           }
         }

@@ -571,7 +571,15 @@
                 "code": "MP3",
                 "text": "A furnace lining must stay solid to hold molten metal safely"
               }
-            ]
+            ],
+            "accept": [
+              "NaCl melts below 1600 °C; MgO stays solid above 1600 °C"
+            ],
+            "reject": [
+              "NaCl evaporates at 801 °C",
+              "MgO does not conduct heat"
+            ],
+            "ora": true
           },
           "course": "SA+DA"
         }

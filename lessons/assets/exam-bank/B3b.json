@@ -41,6 +41,17 @@
                 "code": "MP2",
                 "text": "<b>Gene:</b> a <b>section of a molecule of DNA</b> that codes for a <b>specific protein</b>"
               }
+            ],
+            "accept": [
+              "genome: entire DNA of an organism",
+              "gene: DNA section coding for a specific protein"
+            ],
+            "ignore": [
+              "gene controls a characteristic without mentioning protein"
+            ],
+            "reject": [
+              "gene is an entire chromosome",
+              "genome is one single gene"
             ]
           }
         },
@@ -69,6 +80,17 @@
                 "code": "MP2",
                 "text": "<b>Allele:</b> an <b>alternative form (version) of a gene</b>"
               }
+            ],
+            "accept": [
+              "cell → nucleus → chromosome → gene",
+              "allele: different version / form of a gene"
+            ],
+            "ignore": [
+              "DNA placed between chromosome and gene"
+            ],
+            "reject": [
+              "chromosome larger than nucleus",
+              "allele defined as a whole chromosome"
             ]
           }
         },
@@ -96,6 +118,17 @@
                 "code": "MP2",
                 "text": "<b>Heterozygous</b> because it carries <b>two different alleles</b> of the gene (one dominant L and one recessive l)"
               }
+            ],
+            "accept": [
+              "short fur (L is dominant)",
+              "two different alleles (L and l)"
+            ],
+            "ignore": [
+              "carrier of long fur"
+            ],
+            "reject": [
+              "dominant means the allele is more common",
+              "heterozygous means two identical alleles"
             ]
           }
         },
@@ -119,6 +152,16 @@
                 "code": "MP1",
                 "text": "<b>Polygenic</b> inheritance"
               }
+            ],
+            "accept": [
+              "polygenic / polygenic inheritance"
+            ],
+            "ignore": [
+              "continuous variation (describes data, not genetic term)"
+            ],
+            "reject": [
+              "codominance",
+              "monohybrid inheritance"
             ]
           }
         }
@@ -204,6 +247,17 @@
                 "code": "MP3",
                 "text": "A <b>small sample size</b> (only 4 offspring) means actual ratios often differ from predicted theoretical ratios"
               }
+            ],
+            "accept": [
+              "25% / 1/4 / 0.25",
+              "fertilisation is random; small sample size (4 pups)"
+            ],
+            "ignore": [
+              "mutations occurring in the litter"
+            ],
+            "reject": [
+              "ratios are always exact in small litters",
+              "previous pups change probability for the next pup"
             ]
           }
         },
@@ -232,7 +286,19 @@
                 "code": "MP2",
                 "text": "Probability of white pup (bb) = <b>50%</b> (or 1 in 2 / 0.5)"
               }
-            ]
+            ],
+            "accept": [
+              "gametes B, b and b (or b, b)",
+              "50% / 1/2 / 0.5 / 1 in 2"
+            ],
+            "ignore": [
+              "1:1 written without stating probability"
+            ],
+            "reject": [
+              "gametes written as pairs (Bb or bb)",
+              "25% probability"
+            ],
+            "ecf": "Allow ECF for probability correctly deduced from candidate’s Punnett square"
           }
         }
       ],
@@ -334,6 +400,17 @@
                 "code": "MP3",
                 "text": "Body mass is also influenced by <b>environmental factors</b> such as diet and exercise level"
               }
+            ],
+            "accept": [
+              "blood group: genetic; scar: environmental; height: both",
+              "twins share identical DNA; body mass affected by diet/exercise"
+            ],
+            "ignore": [
+              "naming other environmental factors like illness"
+            ],
+            "reject": [
+              "identical twins have different alleles",
+              "scars are inherited genetically"
             ]
           }
         }
@@ -386,6 +463,17 @@
                 "code": "MP2",
                 "text": "Both parents must be <b>heterozygous carriers (Nn)</b> passing on a hidden recessive allele (<b>n</b>) to child 3 (<b>nn</b>)"
               }
+            ],
+            "accept": [
+              "unaffected parents (1 & 2) have affected child (3)",
+              "both parents are heterozygous carriers (Nn)"
+            ],
+            "ignore": [
+              "condition skips a generation alone without genotypes"
+            ],
+            "reject": [
+              "a dominant allele can hide in unaffected parents",
+              "child 3 must be heterozygous"
             ]
           }
         },
@@ -417,6 +505,17 @@
                 "code": "MP3",
                 "text": "Individual 4 could be <b>NN</b> or <b>Nn</b>"
               }
+            ],
+            "accept": [
+              "1: Nn, 2: Nn, 3: nn",
+              "4: NN or Nn (both required)"
+            ],
+            "ignore": [
+              "using alternative clear letter symbols (e.g. Aa)"
+            ],
+            "reject": [
+              "4 can only be NN",
+              "1 or 2 written as NN or nn"
             ]
           }
         },
@@ -450,7 +549,8 @@
             ],
             "reject": [
               "1/4 + 1/2 = 3/4"
-            ]
+            ],
+            "ecf": "Allow ECF for multiplying candidate’s P(nn) by 1/2"
           }
         }
       ],
@@ -600,6 +700,17 @@
                 "code": "MP2",
                 "text": "<b>Any male gamete can fuse randomly with any female gamete</b>, creating a unique new combination of alleles in every zygote"
               }
+            ],
+            "accept": [
+              "each gamete has a unique allele combination",
+              "any sperm can fuse randomly with any egg"
+            ],
+            "ignore": [
+              "meiosis creates gamete variation"
+            ],
+            "reject": [
+              "mitosis produces haploid gametes",
+              "all sperm from one father are genetically identical"
             ]
           }
         }
@@ -664,6 +775,17 @@
                 "code": "MP2",
                 "text": "That <b>can be inherited</b> (passed on to offspring / daughter cells)"
               }
+            ],
+            "accept": [
+              "rare, random change in DNA / base sequence",
+              "can be inherited / passed to offspring"
+            ],
+            "ignore": [
+              "mutations are always harmful"
+            ],
+            "reject": [
+              "mutations happen on purpose to help survival",
+              "mutations are caused by organisms trying to adapt"
             ]
           }
         },

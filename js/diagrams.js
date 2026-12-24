@@ -4210,14 +4210,509 @@ const DG = (() => {
       x: 'Induced magnetism always creates the opposite pole closest to the magnetising pole: near an N pole, X becomes S (attracting the magnet) and far end Y becomes N.' };
   };
 
+  /* ---------- specialised cells structure -> function (B2a/B2b: B2.1 / B2.3) ---------- */
+  M.speccell = r => {
+    const W = 480, H = 228;
+    const cells = sh([
+      { kind: 'root', sub: 'Long thin projection', sub2: 'No chloroplasts · large SA' },
+      { kind: 'pal', sub: 'Packed with chloroplasts', sub2: 'Tall box shape · near top' },
+      { kind: 'cil', sub: 'Tiny beating hairs (cilia)', sub2: 'Lines trachea & bronchi' }
+    ], r);
+    const labs = ['Cell X', 'Cell Y', 'Cell Z'];
+    let g = T(W / 2, 18, 'Three specialised eukaryotic cells (not to scale)', { size: 12, w: 700 });
+    cells.forEach((c, i) => {
+      c.lab = labs[i];
+      const x = 12 + i * 156, cx = x + 74;
+      g += `<rect x="${x}" y="34" width="148" height="162" rx="8" fill="#fff" stroke="${INK}" stroke-width="1.6"/>`;
+      g += T(cx, 54, labs[i], { size: 12, w: 700 });
+      if (c.kind === 'root') {
+        g += `<path d="M${cx - 38} 76H${cx - 6}V94H${cx + 46}V110H${cx - 6}V128H${cx - 38}Z" fill="#fef3c7" stroke="${INK}" stroke-width="1.8"/>`;
+        g += `<circle cx="${cx - 22}" cy="102" r="6" fill="#475569"/>`;
+      } else if (c.kind === 'pal') {
+        g += `<rect x="${cx - 22}" y="68" width="44" height="64" rx="4" fill="#dcfce7" stroke="#166534" stroke-width="2"/>`;
+        [[-10,80],[10,80],[-10,96],[10,96],[-10,112],[10,112],[0,122]].forEach(([dx,y]) => {
+          g += `<ellipse cx="${cx + dx}" cy="${y}" rx="5" ry="3.5" fill="#16a34a"/>`;
+        });
+      } else {
+        g += `<rect x="${cx - 28}" y="86" width="56" height="44" rx="4" fill="#fee2e2" stroke="${INK}" stroke-width="1.8"/>`;
+        for (let k = -22; k <= 22; k += 8) g += `<line x1="${cx + k}" y1="86" x2="${cx + k + 3}" y2="70" stroke="${INK}" stroke-width="1.8"/>`;
+        g += `<circle cx="${cx}" cy="112" r="7" fill="#7f1d1d"/>`;
+      }
+      g += T(cx, 154, c.sub, { size: 9.8, w: 700 });
+      g += T(cx, 172, c.sub2, { size: 9, fill: '#444' });
+    });
+    g += T(W / 2, 214, 'Cell differentiation adapts each cell’s shape and organelles for one specific job', { size: 9.8, fill: '#444' });
+    const svg = wrap(W, H, g);
+    const root = cells.find(x => x.kind === 'root'), pal = cells.find(x => x.kind === 'pal'), cil = cells.find(x => x.kind === 'cil');
+    if (r.hard) return { title: 'Root hair cell adaptations and missing chloroplasts', spec: 'B2.3', kind: 'diagram', svg,
+      q: `Which cell is a root hair cell, and why does it contain NO chloroplasts despite being a plant cell?`,
+      o: [
+        `${root.lab}: roots grow underground in darkness so chloroplasts cannot photosynthesise there`,
+        `${pal.lab}: roots reflect sunlight away so chloroplasts would overheat the soil around them`,
+        `${root.lab}: root cells do not respire so they never need glucose or any green organelles`,
+        `${cil.lab}: cilia sweep water out of the soil so chloroplasts are replaced by mitochondria`
+      ],
+      x: `Root hair cells (${root.lab}) have a long extension for a large surface area to absorb water and mineral ions; because they live underground in the dark, chloroplasts would serve no purpose.` };
+    return { title: 'Matching specialised cells to functions', spec: 'B2.1', kind: 'diagram', svg,
+      q: 'Which cell is a ciliated epithelial cell, and what is its role in the gas exchange system?',
+      o: [
+        `${cil.lab}: cilia sweep mucus containing trapped dust and bacteria up and out of the airways`,
+        `${root.lab}: long projection absorbs oxygen gas directly from the soil into the bloodstream`,
+        `${pal.lab}: packed chloroplasts release oxygen directly into the trachea during breathing`,
+        `${cil.lab}: beating hairs pump blood through pulmonary capillaries around the alveoli`
+      ],
+      x: `Ciliated epithelial cells (${cil.lab}) line the trachea and bronchi; their hair-like cilia beat rhythmically to sweep trapped mucus, dust and pathogens up away from the lungs.` };
+  };
+
+  /* ---------- genome, chromosome, DNA & gene hierarchy (B3b: B3.14) ---------- */
+  M.dnagene = r => {
+    const W = 480, H = 228;
+    const boxes = [
+      ['1. Nucleus', 'Contains full\ngenome (DNA)', '#f8fafc'],
+      ['2. Chromosome', 'Long coiled\nDNA molecule', '#dbeafe'],
+      ['3. Gene (X)', 'Short section\ncoding 1 protein', '#fef3c7'],
+      ['4. Protein', 'Folded chain of\namino acids', '#dcfce7']
+    ];
+    let g = T(W / 2, 18, 'Hierarchy from cell nucleus down to genes and proteins', { size: 12, w: 700 });
+    boxes.forEach(([h, b, fill], i) => {
+      const x = 10 + i * 118;
+      g += `<rect x="${x}" y="46" width="106" height="122" rx="8" fill="${fill}" stroke="${INK}" stroke-width="${i === 2 ? 2.2 : 1.5}"/>`;
+      g += T(x + 53, 70, h, { size: 10.8, w: 700 });
+      b.split('\n').forEach((ln, k) => { g += T(x + 53, 108 + k * 18, ln, { size: 9.8, fill: '#222' }); });
+      if (i < 3) g += arrow(x + 106, 107, x + 118, 107, INK, 2);
+    });
+    g += T(W / 2, 198, 'Genome = the entire DNA of an organism · Alleles = different versions of a gene', { size: 9.8, fill: '#444' });
+    const svg = wrap(W, H, g);
+    if (r.hard) return { title: 'Distinguishing genome, chromosome, gene and allele', spec: 'B3.14', kind: 'diagram', svg,
+      q: 'What is the difference between an organism’s genome and a single gene (Box 3)?',
+      o: [
+        'The genome is the entire DNA of an organism, whereas a gene is one section of DNA coding for a specific protein',
+        'A gene is the entire DNA inside all body cells, whereas the genome is one single chromosome pair',
+        'A genome contains only recessive alleles, whereas a gene contains only dominant alleles in gametes',
+        'A gene is made of folded amino acids, whereas the genome is made of starch stored in the nucleus'
+      ],
+      x: 'The genome is the entire genetic material (DNA) of an organism; chromosomes are long DNA molecules carrying many genes, and each gene is a specific section of DNA coding for a specific protein.' };
+    return { title: 'Role of a gene in coding for proteins', spec: 'B3.14', kind: 'diagram', svg,
+      q: 'What does Box 3 (a gene) directly code for inside a cell?',
+      o: [
+        'A specific protein (such as an enzyme or hormone)',
+        'An entire diploid chromosome inside every red blood cell',
+        'Simple glucose molecules produced during photosynthesis',
+        'Mineral ions absorbed from soil water by root hairs'
+      ],
+      x: 'A gene is a section of a molecule of DNA that codes for a specific protein.' };
+  };
+
+  /* ---------- belt transect: abiotic factor & distribution (B4a: B4.5) ---------- */
+  M.abiotic = r => {
+    const W = 480, H = 228;
+    const x0 = 54, y0 = 178, gw = 386, gh = 118;
+    const px = d => x0 + (d / 20) * gw, py = v => y0 - (v / 100) * gh;
+    let g = T(W / 2, 18, 'Belt transect from shaded woodland edge (0 m) into open meadow (20 m)', { size: 11.5, w: 700 });
+    g += `<line x1="${x0}" y1="48" x2="${x0}" y2="${y0}" stroke="${INK}" stroke-width="1.8"/>`;
+    g += `<line x1="${x0}" y1="${y0}" x2="${x0 + gw + 6}" y2="${y0}" stroke="${INK}" stroke-width="1.8"/>`;
+    for (let d = 0; d <= 20; d += 5) g += `<line x1="${px(d)}" y1="${y0}" x2="${px(d)}" y2="${y0 + 5}" stroke="${INK}"/>` + T(px(d), y0 + 18, `${d} m`, { size: 10 });
+    g += T(x0 + gw / 2, y0 + 34, 'Distance along transect from tree canopy (m)', { size: 10.5, w: 700 });
+    g += T(18, 114, '% ground cover', { size: 10.5, w: 700, rot: -90 });
+    // Daisies (rise with light) & Moss (falls with light)
+    const daisy = [[0,4],[5,12],[10,38],[15,72],[20,86]];
+    const moss  = [[0,82],[5,68],[10,36],[15,14],[20,6]];
+    const poly = pts => pts.map(([d,v],i) => `${i?'L':'M'}${px(d).toFixed(1)} ${py(v).toFixed(1)}`).join('');
+    g += `<path d="${poly(daisy)}" fill="none" stroke="#166534" stroke-width="2.6"/>`;
+    g += `<path d="${poly(moss)}" fill="none" stroke="#1d4ed8" stroke-width="2.6" stroke-dasharray="7 4"/>`;
+    g += T(px(17.5), py(88), 'Daisies', { size: 10.5, w: 700, fill: '#166534' });
+    g += T(px(2.5), py(86), 'Moss', { size: 10.5, w: 700, fill: '#1d4ed8' });
+    g += T(x0 + 48, 56, 'Under trees (low light)', { size: 9.2, fill: '#444' }) + T(x0 + gw - 52, 56, 'Open field (high light)', { size: 9.2, fill: '#444' });
+    const svg = wrap(W, H, g);
+    if (r.hard) return { title: 'Distinguishing abiotic and biotic ecological factors', spec: 'B4.5', kind: 'graph', svg,
+      q: 'Light intensity is an ABIOTIC factor affecting daisies along this transect. Which of these is a BIOTIC factor?',
+      o: [
+        'Competition from tall grasses or grazing by rabbits',
+        'Soil pH and mineral ion concentration in the meadow',
+        'Mean air temperature and annual rainfall across the field',
+        'Wind speed and moisture content of the woodland soil'
+      ],
+      x: 'Biotic factors are living factors (predators, grazers, pathogens, competition between organisms), whereas abiotic factors are non-living physical/chemical conditions (light, temperature, water, soil pH).' };
+    return { title: 'Abiotic light gradient and plant distribution', spec: 'B4.5', kind: 'graph', svg,
+      q: 'Why does percentage cover of daisies increase from 4% at 0 m to 86% at 20 m?',
+      o: [
+        'Higher light intensity in the open meadow increases photosynthesis rate, supporting more daisy growth',
+        'Tree roots at 20 m release extra oxygen gas that daisies absorb through their flowers',
+        'Daisies migrate actively away from moss using muscular stems whenever soil gets damp',
+        'Lower light intensity at 20 m stops daisies respiring so they store more starch'
+      ],
+      x: 'Moving away from the tree canopy increases light intensity (an abiotic factor), allowing daisies to photosynthesise faster and outgrow shaded areas.' };
+  };
+
+  /* ---------- quantitative carbon cycle fluxes (B4c: B4.10) ---------- */
+  M.cflux = r => {
+    const W = 480, H = 228;
+    const pIn = 120, rOut = 60, dOut = 52, cOut = r.pick([12, 16, 20]);
+    const net = rOut + dOut + cOut - pIn;
+    let g = T(W / 2, 18, 'Global annual carbon fluxes into and out of the atmosphere (Gt C/year)', { size: 11.5, w: 700 });
+    g += `<rect x="44" y="34" width="392" height="38" rx="8" fill="#dbeafe" stroke="${INK}" stroke-width="2"/>` + T(240, 58, 'Atmosphere (CO₂)', { size: 12.5, w: 700 });
+    g += `<rect x="44" y="162" width="392" height="38" rx="8" fill="#dcfce7" stroke="${INK}" stroke-width="2"/>` + T(240, 186, 'Plants, Animals, Decomposers & Fossil Fuels', { size: 11.5, w: 700 });
+    // Down arrow: Photosynthesis
+    g += arrow(96, 74, 96, 158, '#166534', 3) + `<rect x="48" y="97" width="96" height="35" rx="5" fill="#fff" stroke="#bbf7d0" stroke-width="1.2"/>` + T(96, 111, 'Photosynthesis', { size: 9.5, w: 700, fill: '#166534' }) + T(96, 125, `−${pIn}`, { size: 11, w: 700, fill: '#166534' });
+    // Up arrows: Respiration, Decomposition, Combustion
+    g += arrow(204, 158, 204, 74, '#991b1b', 2.4) + `<rect x="162" y="97" width="84" height="35" rx="5" fill="#fff" stroke="#fecaca" stroke-width="1.2"/>` + T(204, 111, 'Respiration', { size: 9.5, w: 700, fill: '#991b1b' }) + T(204, 125, `+${rOut}`, { size: 11, w: 700, fill: '#991b1b' });
+    g += arrow(304, 158, 304, 74, '#991b1b', 2.4) + `<rect x="258" y="97" width="92" height="35" rx="5" fill="#fff" stroke="#fecaca" stroke-width="1.2"/>` + T(304, 111, 'Decomposers', { size: 9.5, w: 700, fill: '#991b1b' }) + T(304, 125, `+${dOut}`, { size: 11, w: 700, fill: '#991b1b' });
+    g += arrow(396, 158, 396, 74, '#c8001e', 2.6) + `<rect x="356" y="97" width="80" height="35" rx="5" fill="#fff" stroke="#fecaca" stroke-width="1.2"/>` + T(396, 111, 'Combustion', { size: 9.5, w: 700, fill: '#c8001e' }) + T(396, 125, `+${cOut}`, { size: 11, w: 700, fill: '#c8001e' });
+    g += T(W / 2, 218, 'Photosynthesis is the ONLY biological process removing CO₂ from air', { size: 9.8, fill: '#444' });
+    const svg = wrap(W, H, g);
+    if (r.hard) return { title: 'Calculating net atmospheric carbon balance', spec: 'B4.10', kind: 'diagram', svg,
+      q: 'From the fluxes shown, what is the NET annual change in atmospheric carbon (in Gt C/year)?',
+      o: [
+        `+${net} Gt C/year (more CO₂ is released than removed)`,
+        `−${net} Gt C/year (photosynthesis removes more than all releases)`,
+        `+${rOut + dOut + cOut} Gt C/year (ignoring photosynthesis completely)`,
+        `0 Gt C/year (fluxes always stay perfectly balanced regardless of combustion)`
+      ],
+      x: `Total CO₂ added = ${rOut} + ${dOut} + ${cOut} = ${rOut + dOut + cOut} Gt/yr; removed by photosynthesis = ${pIn} Gt/yr. Net change = +${net} Gt C/year, raising atmospheric CO₂.` };
+    return { title: 'Role of decomposers in the carbon cycle', spec: 'B4.10', kind: 'diagram', svg,
+      q: 'How do decomposers (bacteria and fungi) return carbon to the atmosphere (+52 Gt C/year)?',
+      o: [
+        'They break down dead organic matter and respire, releasing carbon dioxide into the air',
+        'They carry out photosynthesis inside dead leaves to convert carbon dioxide into oxygen',
+        'They burn fossil fuels underground through high-temperature chemical combustion',
+        'They absorb atmospheric nitrogen and convert it directly into solid carbonate rock'
+      ],
+      x: 'Decomposers feed on dead organisms and waste, releasing carbon back into the atmosphere as CO₂ when they carry out cellular respiration.' };
+  };
+
+  /* ---------- isotopes comparison: Cl-35 vs Cl-37 (C1c: C1.16) ---------- */
+  M.isotopes = r => {
+    const W = 480, H = 228;
+    const pair = r.pick([
+      { sym: 'Cl', Z: 17, A1: 35, A2: 37, cfg: '2, 8, 7' },
+      { sym: 'C', Z: 6, A1: 12, A2: 14, cfg: '2, 4' },
+      { sym: 'Li', Z: 3, A1: 6, A2: 7, cfg: '2, 1' }
+    ]);
+    const n1 = pair.A1 - pair.Z, n2 = pair.A2 - pair.Z;
+    let g = T(W / 2, 18, `Comparing two neutral atoms (isotopes) of element ${pair.sym}`, { size: 12, w: 700 });
+    [[18, `Atom 1 (${pair.sym}-${pair.A1})`, pair.A1, n1], [250, `Atom 2 (${pair.sym}-${pair.A2})`, pair.A2, n2]].forEach(([x, hd, A, N]) => {
+      g += `<rect x="${x}" y="36" width="212" height="154" rx="8" fill="#f8fafc" stroke="${INK}" stroke-width="1.6"/>`;
+      g += T(x + 106, 58, hd, { size: 12, w: 700 });
+      g += `<circle cx="${x + 106}" cy="100" r="24" fill="#dbeafe" stroke="${INK}" stroke-width="1.8"/>`;
+      g += T(x + 106, 97, `${pair.Z} p⁺`, { size: 10.5, w: 700 }) + T(x + 106, 111, `${N} n⁰`, { size: 10.5, w: 700, fill: '#c8001e' });
+      g += T(x + 106, 148, `Mass number = ${A} · Atomic number = ${pair.Z}`, { size: 9.5, w: 600 });
+      g += T(x + 106, 168, `Electrons: ${pair.Z} (${pair.cfg})`, { size: 10, w: 700, fill: '#166534' });
+    });
+    g += T(W / 2, 212, 'Isotopes are atoms of the same element with different numbers of neutrons', { size: 9.8, fill: '#444' });
+    const svg = wrap(W, H, g);
+    if (r.hard) return { title: 'Chemical properties of isotopes', spec: 'C1.16', kind: 'diagram', svg,
+      q: `Why do Atom 1 (${pair.sym}-${pair.A1}) and Atom 2 (${pair.sym}-${pair.A2}) have IDENTICAL chemical reactions?`,
+      o: [
+        `They have the same electronic configuration (${pair.cfg}) and therefore the same number of outer-shell electrons`,
+        'They have the same number of neutrons in the nucleus, which controls every chemical bond formed',
+        'Neutrons carry a positive charge that cancels out any mass difference during chemical reactions',
+        'Both atoms have the exact same mass number so they diffuse at identical speeds in reactions'
+      ],
+      x: `Chemical reactions depend on electron configuration (outer-shell electrons). Because isotopes have the same proton number (${pair.Z}), neutral atoms have the same electron arrangement (${pair.cfg}) and identical chemical properties.` };
+    return { title: 'Definition of isotopes from subatomic particles', spec: 'C1.16', kind: 'diagram', svg,
+      q: `What makes Atom 1 (${pair.sym}-${pair.A1}) and Atom 2 (${pair.sym}-${pair.A2}) isotopes of the same element?`,
+      o: [
+        `Same number of protons (${pair.Z}) but different numbers of neutrons (${n1} vs ${n2})`,
+        `Same number of neutrons (${n1}) but different numbers of protons (${pair.Z} vs ${pair.Z + 2})`,
+        `Different numbers of electrons (${pair.Z} vs ${pair.Z + 2}) with identical mass numbers`,
+        `Same mass number (${pair.A1}) but different atomic numbers in the Periodic Table`
+      ],
+      x: `Isotopes are atoms of the same element with the same number of protons (${pair.Z}) but different numbers of neutrons (${n1} and ${n2}), giving different mass numbers (${pair.A1} and ${pair.A2}).` };
+  };
+
+  /* ---------- Periodic Table group & period shell map (C1d: C1.23) ---------- */
+  M.grptrend = r => {
+    const W = 480, H = 228;
+    let g = T(W / 2, 18, 'Electronic configurations across Groups 1, 7 and 0 of the Periodic Table', { size: 11.6, w: 700 });
+    const cols = [
+      ['Group 1', [['Li', '2, 1'], ['Na', '2, 8, 1'], ['K', '2, 8, 8, 1']], '#fee2e2'],
+      ['Group 7', [['F', '2, 7'], ['Cl', '2, 8, 7'], ['Br', '…, 7']], '#fef3c7'],
+      ['Group 0', [['He', '2'], ['Ne', '2, 8'], ['Ar', '2, 8, 8']], '#dcfce7']
+    ];
+    cols.forEach(([hd, rows, fill], ci) => {
+      const x = 16 + ci * 154;
+      g += `<rect x="${x}" y="36" width="140" height="154" rx="8" fill="${fill}" stroke="${INK}" stroke-width="1.6"/>`;
+      g += T(x + 70, 56, hd, { size: 12, w: 700 });
+      g += `<line x1="${x + 12}" y1="65" x2="${x + 128}" y2="65" stroke="#94a3b8"/>`;
+      rows.forEach(([el, cfg], ri) => {
+        const y = 92 + ri * 34;
+        g += `<rect x="${x + 14}" y="${y - 16}" width="112" height="24" rx="5" fill="#fff" stroke="#cbd5e1"/>`;
+        g += T(x + 36, y, el, { size: 11.5, w: 700 }) + T(x + 88, y, cfg, { size: 10.5, w: 600 });
+      });
+    });
+    g += T(W / 2, 212, 'Group number = outer-shell electrons · Period number = number of occupied shells', { size: 9.8, fill: '#444' });
+    const svg = wrap(W, H, g);
+    if (r.hard) return { title: 'Why noble gases in Group 0 are unreactive', spec: 'C1.23', kind: 'diagram', svg,
+      q: 'Why are Group 0 elements (He, Ne, Ar) chemically unreactive compared with Group 1 and Group 7?',
+      o: [
+        'Their atoms already have full outer electron shells, so they do not easily lose, gain or share electrons',
+        'Their atoms have zero protons in the nucleus so they cannot attract any other elements',
+        'All Group 0 atoms have exactly eight electrons in total across their first shell',
+        'They form giant metallic lattices whose strong bonds prevent any gas collisions'
+      ],
+      x: 'Noble gases (Group 0) have stable full outer electron shells (2 for He; 8 for Ne, Ar), so they have no tendency to lose, gain or share electrons in chemical reactions.' };
+    return { title: 'Why elements in the same group have similar chemical properties', spec: 'C1.23', kind: 'diagram', svg,
+      q: 'Why do lithium (2, 1), sodium (2, 8, 1) and potassium (2, 8, 8, 1) all react in a similar way with water?',
+      o: [
+        'All three atoms have 1 electron in their outer shell, which they lose to form 1+ ions',
+        'All three atoms have the exact same total number of occupied electron shells',
+        'All three atoms have full outer shells so they only share pairs of electrons with water',
+        'All three elements are in the same horizontal period of the Periodic Table'
+      ],
+      x: 'Elements in the same vertical group have the same number of outer-shell electrons (1 for Group 1), so they undergo similar electron transfers and have similar chemical properties.' };
+  };
+
+  /* ---------- thermal decomposition of copper(II) carbonate (C2c: C2.12) ---------- */
+  M.carbonate = r => {
+    const W = 480, H = 228;
+    let g = T(W / 2, 18, 'Thermal decomposition of green copper(II) carbonate (CuCO₃)', { size: 12, w: 700 });
+    // Left boiling tube tilted slightly with green powder + Bunsen flame
+    g += `<rect x="52" y="76" width="128" height="34" rx="14" fill="#f8fafc" stroke="${INK}" stroke-width="2"/>`;
+    g += `<rect x="58" y="84" width="44" height="20" rx="6" fill="#86efac" stroke="#166534" stroke-width="1.4"/>`;
+    g += `<rect x="174" y="79" width="12" height="28" fill="#64748b" stroke="${INK}"/>`;
+    g += `<path d="M84 116Q74 136 84 154Q94 136 84 116Z" fill="#fde047" stroke="#b45309" stroke-width="1.4"/>` + T(84, 172, 'Bunsen heat', { size: 9.8, w: 700 });
+    // Delivery tube into limewater test tube
+    g += `<path d="M186 93H316V158" fill="none" stroke="${INK}" stroke-width="2.2"/>`;
+    g += `<path d="M294 84V174A22 22 0 0 0 338 174V84" fill="#fff" stroke="${INK}" stroke-width="2"/>`;
+    g += `<path d="M296 124V172A20 20 0 0 0 336 172V124Z" fill="#e2e8f0" opacity=".85"/>`;
+    [152, 140, 128].forEach(by => { g += `<circle cx="316" cy="${by}" r="2.8" fill="#fff" stroke="${INK}"/>`; });
+    // Labels
+    g += T(106, 56, 'Green CuCO₃(s) → Black Solid X', { size: 10.5, w: 700, fill: '#166534' });
+    g += T(392, 138, 'Limewater', { size: 10.5, w: 700 }) + T(392, 152, '(turns milky', { size: 9.5, fill: '#444' }) + T(392, 165, 'with Gas Y)', { size: 9.5, fill: '#444' });
+    g += T(W / 2, 212, 'Thermal decomposition breaks one compound down using heat alone', { size: 9.8, fill: '#444' });
+    const svg = wrap(W, H, g);
+    if (r.hard) return { title: 'Balanced equation and mass change in thermal decomposition', spec: 'C2.12', kind: 'diagram', svg,
+      q: 'Why does the mass of solid inside the heated tube DECREASE during this thermal decomposition?',
+      o: [
+        'Carbon dioxide gas (Gas Y) escapes into the delivery tube, leaving only solid copper(II) oxide behind',
+        'Copper atoms are destroyed by the Bunsen flame so total mass is not conserved in the reaction',
+        'Oxygen gas from the air dissolves the solid green powder into colourless liquid water',
+        'Copper(II) carbonate turns into lighter solid carbon while limewater absorbs all copper ions'
+      ],
+      x: 'CuCO₃(s) → CuO(s) + CO₂(g). Total mass is conserved, but the gaseous CO₂ escapes from the boiling tube so the remaining black solid CuO has a lower mass than the starting CuCO₃.' };
+    return { title: 'Products of thermal decomposition of copper(II) carbonate', spec: 'C2.12', kind: 'diagram', svg,
+      q: 'What are Black Solid X and Gas Y formed when green copper(II) carbonate is heated strongly?',
+      o: [
+        'Solid X is copper(II) oxide (CuO) and Gas Y is carbon dioxide (CO₂)',
+        'Solid X is pure copper metal (Cu) and Gas Y is oxygen (O₂)',
+        'Solid X is carbon (C) and Gas Y is hydrogen (H₂)',
+        'Solid X is copper(II) hydroxide and Gas Y is sulfur dioxide (SO₂)'
+      ],
+      x: 'Heating green copper(II) carbonate thermally decomposes it into black copper(II) oxide (CuO) and carbon dioxide gas (CO₂), which turns colourless limewater milky/cloudy.' };
+  };
+
+  /* ---------- acid-alkali titration apparatus (C2e: C2.32 — DA only) ---------- */
+  M.titration = r => {
+    const W = 480, H = 228;
+    const v1 = r.pick([0.50, 1.20, 2.00]), titre = r.pick([22.40, 23.60, 24.15]);
+    const v2 = +(v1 + titre).toFixed(2);
+    let g = T(W / 2, 18, 'Acid–alkali titration apparatus (burette + conical flask)', { size: 12, w: 700 });
+    // Burette (left)
+    g += `<rect x="132" y="34" width="14" height="82" fill="#dbeafe" stroke="${INK}" stroke-width="1.8"/>`;
+    g += `<line x1="139" y1="116" x2="139" y2="134" stroke="${INK}" stroke-width="2"/>`;
+    g += `<rect x="128" y="114" width="22" height="6" rx="2" fill="#64748b" stroke="${INK}"/>`; // tap
+    // Conical flask below burette on white tile
+    g += `<path d="M128 138H150L174 188H104Z" fill="#fce7f3" stroke="${INK}" stroke-width="2"/>`;
+    g += `<rect x="92" y="190" width="94" height="8" rx="2" fill="#fff" stroke="${INK}" stroke-width="1.5"/>`;
+    // Labels
+    g += `<line x1="132" y1="68" x2="96" y2="68" stroke="#555" stroke-dasharray="3 2"/>` + T(92, 66, 'Burette', { size: 10.5, w: 700, a: 'end' }) + T(92, 79, '(dilute acid)', { size: 9, a: 'end', fill: '#444' });
+    g += `<line x1="168" y1="168" x2="206" y2="168" stroke="#555" stroke-dasharray="3 2"/>` + T(210, 166, 'Conical flask', { size: 10, w: 700, a: 'start' }) + T(210, 179, '25.0 cm³ alkali + indicator', { size: 9, a: 'start', fill: '#444' });
+    g += T(139, 212, 'White tile', { size: 9.5, w: 600, fill: '#444' });
+    // Burette readings box (right)
+    g += `<rect x="306" y="46" width="160" height="110" rx="8" fill="#fff" stroke="${INK}" stroke-width="1.5"/>`;
+    g += T(386, 66, 'Burette readings', { size: 11, w: 700 });
+    g += `<line x1="306" y1="76" x2="466" y2="76" stroke="#cbd5e1"/>`;
+    g += T(316, 102, 'Start reading', { size: 10, a: 'start', fill: '#333' }) + T(456, 102, `${v1.toFixed(2)} cm³`, { size: 10.5, w: 700, a: 'end' });
+    g += `<line x1="314" y1="112" x2="458" y2="112" stroke="#e2e8f0"/>`;
+    g += T(316, 134, 'End reading', { size: 10, a: 'start', fill: '#333' }) + T(456, 134, `${v2.toFixed(2)} cm³`, { size: 10.5, w: 700, a: 'end' });
+    const svg = wrap(W, H, g);
+    if (r.hard) return { title: 'Calculating titre and titration accuracy technique', spec: 'C2.32', kind: 'diagram', svg,
+      q: 'What is the titre (volume of acid added), and why is a single indicator like phenolphthalein used instead of universal indicator?',
+      o: [
+        `${titre.toFixed(2)} cm³; phenolphthalein gives a sharp single colour change at the end-point, not gradual shades`,
+        `${v2.toFixed(2)} cm³; universal indicator cannot change colour in any aqueous sodium hydroxide solution`,
+        `${(v2 + v1).toFixed(2)} cm³; phenolphthalein neutralises the alkali twice as fast as universal indicator`,
+        `${titre.toFixed(2)} cm³; universal indicator boils away when swirled over a white ceramic tile`
+      ],
+      x: `Titre = end − start = ${v2.toFixed(2)} − ${v1.toFixed(2)} = ${titre.toFixed(2)} cm³. Universal indicator changes gradually through many shades so the exact end-point is hard to spot, whereas phenolphthalein or methyl orange gives a sharp colour change.` };
+    return { title: 'Purpose of the white tile and swirling in a titration', spec: 'C2.32', kind: 'diagram', svg,
+      q: 'Why is the conical flask placed on a white tile and swirled continuously as acid is added dropwise near the end-point?',
+      o: [
+        'To see the exact indicator colour change clearly and mix the acid and alkali thoroughly',
+        'To heat the alkali from underneath so neutralisation happens without needing any indicator',
+        'To prevent acid evaporating out of the burette while measuring volume with a beaker',
+        'To make the indicator turn gradually through every colour of the rainbow before neutralising'
+      ],
+      x: 'A white tile provides clear contrast to spot the sharp colour change at the end-point, and swirling ensures complete mixing so the first permanent colour change marks exact neutralisation.' };
+  };
+
+  /* ---------- exothermic vs endothermic bond energy balance (C3a: C3.1) ---------- */
+  M.bonden = r => {
+    const W = 480, H = 228;
+    const isExo = !r.hard;
+    const brk = isExo ? 436 : 520, mk = isExo ? 610 : 390;
+    const diff = Math.abs(brk - mk);
+    let g = T(W / 2, 18, `Energy absorbed breaking bonds vs released making bonds (${isExo ? 'Reaction P' : 'Reaction Q'})`, { size: 11.4, w: 700 });
+    const bh = +(brk / 8.5).toFixed(1), mh = +(mk / 8.5).toFixed(1);
+    g += `<rect x="28" y="40" width="196" height="146" rx="8" fill="#fef3c7" stroke="${INK}" stroke-width="1.6"/>`;
+    g += T(126, 62, 'Bond breaking (IN)', { size: 11.5, w: 700, fill: '#b45309' });
+    g += `<rect x="86" y="${(160 - bh).toFixed(1)}" width="80" height="${bh}" fill="#f59e0b" stroke="${INK}" stroke-width="1.5"/>`;
+    g += T(126, 177, `${brk} kJ (endothermic)`, { size: 10, w: 700 });
+    g += `<rect x="256" y="40" width="196" height="146" rx="8" fill="#dbeafe" stroke="${INK}" stroke-width="1.6"/>`;
+    g += T(354, 62, 'Bond making (OUT)', { size: 11.5, w: 700, fill: '#1d4ed8' });
+    g += `<rect x="314" y="${(160 - mh).toFixed(1)}" width="80" height="${mh}" fill="#3b82f6" stroke="${INK}" stroke-width="1.5"/>`;
+    g += T(354, 177, `${mk} kJ (exothermic)`, { size: 10, w: 700 });
+    g += T(W / 2, 210, 'Overall ΔH = energy absorbed breaking bonds − energy released making bonds', { size: 9.8, fill: '#444' });
+    const svg = wrap(W, H, g);
+    if (!isExo) return { title: 'Endothermic reaction in terms of bond breaking and making', spec: 'C3.1', kind: 'diagram', svg,
+      q: 'Is Reaction Q exothermic or endothermic, and what happens to the temperature of the surroundings?',
+      o: [
+        `Endothermic (ΔH = +${diff} kJ); temperature of surroundings falls because more energy is absorbed breaking bonds than released making them`,
+        `Exothermic (ΔH = −${diff} kJ); temperature of surroundings rises because bond breaking always releases heat`,
+        `Endothermic (ΔH = −${diff} kJ); temperature rises because making new bonds absorbs heat from the thermometer`,
+        `Exothermic (ΔH = +${diff} kJ); temperature stays constant because breaking and making cancel completely`
+      ],
+      x: `Bond breaking absorbs ${brk} kJ while bond making releases only ${mk} kJ: ΔH = ${brk} − ${mk} = +${diff} kJ (endothermic), so thermal energy is taken in from the surroundings and temperature drops.` };
+    return { title: 'Exothermic reaction in terms of bond breaking and making', spec: 'C3.1', kind: 'diagram', svg,
+      q: 'Is Reaction P exothermic or endothermic, and why?',
+      o: [
+        `Exothermic (ΔH = −${diff} kJ); more energy is released making product bonds (${mk} kJ) than absorbed breaking reactant bonds (${brk} kJ)`,
+        `Endothermic (ΔH = +${diff} kJ); bond breaking always releases energy while bond making absorbs energy`,
+        `Exothermic (ΔH = +${diff} kJ); no bonds are broken in an exothermic reaction, only new ones are made`,
+        `Endothermic (ΔH = −${diff} kJ); products store more thermal energy than reactants so the flask freezes`
+      ],
+      x: `Bond breaking absorbs ${brk} kJ (endothermic) and bond making releases ${mk} kJ (exothermic): ΔH = ${brk} − ${mk} = −${diff} kJ (exothermic), releasing net heat to the surroundings.` };
+  };
+
+  /* ---------- alkane UV substitution with bromine (C4c: C4.22) ---------- */
+  M.alkaneuv = r => {
+    const W = 480, H = 228;
+    let g = T(W / 2, 18, 'Testing methane (alkane) + bromine water in darkness vs UV light', { size: 11.8, w: 700 });
+    g += `<rect x="20" y="38" width="208" height="148" rx="8" fill="#f1f5f9" stroke="${INK}" stroke-width="1.6"/>`;
+    g += T(124, 58, 'Tube A: Kept in darkness', { size: 11, w: 700 });
+    g += `<rect x="96" y="76" width="56" height="68" rx="12" fill="#fb923c" stroke="${INK}" stroke-width="1.8"/>`;
+    g += T(124, 114, 'Stays', { size: 10, w: 700 }) + T(124, 127, 'orange', { size: 10, w: 700 });
+    g += T(124, 168, 'No reaction (saturated C–H)', { size: 9.5, fill: '#444' });
+    g += `<rect x="252" y="38" width="208" height="148" rx="8" fill="#fefce8" stroke="${INK}" stroke-width="1.6"/>`;
+    g += T(356, 58, 'Tube B: Exposed to UV light', { size: 11, w: 700 });
+    g += `<rect x="328" y="76" width="56" height="68" rx="12" fill="#f8fafc" stroke="${INK}" stroke-width="1.8"/>`;
+    g += T(356, 114, 'Turns', { size: 10, w: 700 }) + T(356, 127, 'colourless', { size: 10, w: 700, fill: '#166534' });
+    g += T(356, 168, 'CH₄ + Br₂ → CH₃Br + HBr', { size: 9.8, w: 700, fill: '#166534' });
+    g += T(W / 2, 210, 'Alkanes react with halogens ONLY by substitution in ultraviolet (UV) radiation', { size: 9.8, fill: '#444' });
+    const svg = wrap(W, H, g);
+    if (r.hard) return { title: 'Distinguishing alkane substitution from alkene addition', spec: 'C4.22', kind: 'diagram', svg,
+      q: 'Why is the reaction in Tube B classified as a SUBSTITUTION reaction rather than an addition reaction?',
+      o: [
+        'One hydrogen atom in CH₄ is replaced by a bromine atom, forming TWO products (CH₃Br + HBr)',
+        'The C=C double bond in methane opens up so both bromine atoms join to make one single product',
+        'UV light splits methane completely into solid black carbon and gaseous hydrogen bromide only',
+        'Bromine acts only as a catalyst in Tube B and remains chemically unchanged at the end'
+      ],
+      x: 'Alkanes are saturated (single bonds only): in UV light, a bromine atom substitutes (replaces) one H atom, producing bromomethane (CH₃Br) plus hydrogen bromide (HBr) — two products, unlike alkene addition which forms one product.' };
+    return { title: 'Condition needed for alkane + bromine reaction', spec: 'C4.22', kind: 'diagram', svg,
+      q: 'What condition is required for methane to react with bromine in Tube B, and what products form?',
+      o: [
+        'Ultraviolet (UV) radiation; forms bromomethane (CH₃Br) and hydrogen bromide (HBr)',
+        'Room temperature in complete darkness; forms dibromomethane as the only product',
+        'A nickel catalyst at 60 °C; forms poly(methane) and colourless water vapour',
+        'Strong heating at 700 °C without light; forms ethene and solid carbon'
+      ],
+      x: 'Alkanes react with bromine only in the presence of ultraviolet (UV) radiation via substitution: CH₄ + Br₂ → CH₃Br + HBr.' };
+  };
+
+  /* ---------- alternating current (a.c.) vs direct current (d.c.) (P2b: P2.6) ---------- */
+  M.acdc = r => {
+    const W = 480, H = 228;
+    let g = T(W / 2, 18, 'Comparing voltage–time graphs for Supply P and Supply Q', { size: 12, w: 700 });
+    // Left box: AC sine wave
+    g += `<rect x="18" y="36" width="212" height="154" rx="8" fill="#f8fafc" stroke="${INK}" stroke-width="1.6"/>`;
+    g += T(124, 54, 'Supply P (UK mains)', { size: 11, w: 700 });
+    g += `<line x1="34" y1="114" x2="214" y2="114" stroke="#64748b" stroke-width="1.3" stroke-dasharray="5,4"/>`;
+    g += `<line x1="34" y1="68" x2="34" y2="160" stroke="${INK}" stroke-width="1.5"/>` + T(26, 78, '+', { size: 11, w: 700 }) + T(26, 154, '−', { size: 11, w: 700 });
+    let acD = 'M34 114';
+    for (let x = 34; x <= 214; x += 3) { const y = 114 - 32 * Math.sin((x - 34) * 4 * Math.PI / 180); acD += `L${x} ${y.toFixed(1)}`; }
+    g += `<path d="${acD}" fill="none" stroke="#c8001e" stroke-width="2.5"/>`;
+    g += T(124, 178, '230 V · 50 Hz (reverses direction)', { size: 9.5, w: 600, fill: '#991b1b' });
+    // Right box: DC flat line
+    g += `<rect x="250" y="36" width="212" height="154" rx="8" fill="#f8fafc" stroke="${INK}" stroke-width="1.6"/>`;
+    g += T(356, 54, 'Supply Q (battery / cell)', { size: 11, w: 700 });
+    g += `<line x1="266" y1="114" x2="446" y2="114" stroke="#64748b" stroke-width="1.3" stroke-dasharray="5,4"/>`;
+    g += `<line x1="266" y1="68" x2="266" y2="160" stroke="${INK}" stroke-width="1.5"/>` + T(258, 78, '+', { size: 11, w: 700 }) + T(258, 154, '−', { size: 11, w: 700 });
+    g += `<line x1="266" y1="84" x2="446" y2="84" stroke="#1d4ed8" stroke-width="2.8"/>`;
+    g += T(356, 178, 'Constant voltage (one direction)', { size: 9.5, w: 600, fill: '#1d4ed8' });
+    g += T(W / 2, 212, 'Horizontal dashed line = 0 V · Vertical axis = voltage · Horizontal axis = time', { size: 9.8, fill: '#444' });
+    const svg = wrap(W, H, g);
+    if (r.hard) return { title: 'Frequency and meaning of UK 50 Hz a.c. mains', spec: 'P2.6', kind: 'graph', svg,
+      q: 'Supply P is UK mains alternating current (50 Hz). What does 50 Hz mean for the current in a mains wire?',
+      o: [
+        'The current completes 50 full back-and-forth cycles every second (period = 0.02 s)',
+        'The current flows in one steady direction at a speed of 50 metres per second',
+        'Exactly 50 electrons pass through the live pin every hour before stopping at 0 V',
+        'The voltage stays fixed at +50 V and never becomes negative at any time'
+      ],
+      x: 'Alternating current (a.c.) continually reverses direction; a frequency of 50 Hz means 50 complete cycles per second (T = 1/f = 1/50 = 0.02 s).' };
+    return { title: 'Difference between alternating current (a.c.) and direct current (d.c.)', spec: 'P2.6', kind: 'graph', svg,
+      q: 'How does the current from Supply P (a.c. mains) differ from Supply Q (d.c. cell)?',
+      o: [
+        'Supply P continually reverses direction back and forth, whereas Supply Q flows in one direction only',
+        'Supply P flows in one steady direction, whereas Supply Q reverses direction 50 times each second',
+        'Supply P carries zero voltage while Supply Q alternates between positive and negative peaks',
+        'Supply P uses only a neutral wire whereas Supply Q requires an earth wire to complete a circuit'
+      ],
+      x: 'Mains electricity (Supply P) is alternating current (a.c.), which continuously changes direction; cells and batteries (Supply Q) supply direct current (d.c.), flowing in one direction only.' };
+  };
+
+  /* ---------- swinging pendulum: GPE <-> KE conservation (P4c: P4.15) ---------- */
+  M.pendulum = r => {
+    const W = 480, H = 228;
+    const gpeMax = r.pick([20, 40, 60, 80]);
+    let g = T(W / 2, 18, `Swinging pendulum bob (total initial GPE at A = ${gpeMax} J)`, { size: 11.8, w: 700 });
+    // Pivot + strings + bobs at A (left high), B (centre low), C (right high)
+    g += `<line x1="90" y1="36" x2="270" y2="36" stroke="${INK}" stroke-width="3"/>`;
+    g += `<line x1="180" y1="36" x2="96" y2="112" stroke="#64748b" stroke-width="1.6" stroke-dasharray="4 3"/>`;
+    g += `<line x1="180" y1="36" x2="180" y2="152" stroke="${INK}" stroke-width="2"/>`;
+    g += `<line x1="180" y1="36" x2="264" y2="112" stroke="#64748b" stroke-width="1.6" stroke-dasharray="4 3"/>`;
+    g += `<circle cx="96" cy="112" r="11" fill="#fef3c7" stroke="${INK}" stroke-width="1.8"/>` + T(96, 116, 'A', { size: 11, w: 700 });
+    g += `<circle cx="180" cy="152" r="11" fill="#dbeafe" stroke="${INK}" stroke-width="2"/>` + T(180, 156, 'B', { size: 11, w: 700 });
+    g += `<circle cx="264" cy="112" r="11" fill="#fef3c7" stroke="${INK}" stroke-width="1.8"/>` + T(264, 116, 'C', { size: 11, w: 700 });
+    g += T(96, 138, 'Released', { size: 9, fill: '#444' }) + T(180, 178, 'Lowest (fastest)', { size: 9.5, w: 700, fill: '#1d4ed8' }) + T(264, 138, 'Highest right', { size: 9, fill: '#444' });
+    // Energy bar summary on right
+    g += `<rect x="308" y="46" width="156" height="136" rx="8" fill="#f8fafc" stroke="${INK}" stroke-width="1.5"/>`;
+    g += T(386, 66, 'Ideal (no friction)', { size: 10.5, w: 700 });
+    g += `<line x1="320" y1="74" x2="452" y2="74" stroke="#cbd5e1"/>`;
+    g += T(320, 96, `At A: GPE = ${gpeMax} J`, { size: 9.8, a: 'start', w: 600 }) + T(320, 110, 'KE = 0 J', { size: 9.5, a: 'start', fill: '#444' });
+    g += T(320, 136, 'At B: GPE = 0 J', { size: 9.8, a: 'start', w: 600 }) + T(320, 150, `KE = ${gpeMax} J`, { size: 9.8, a: 'start', w: 700, fill: '#1d4ed8' });
+    g += T(320, 172, `At C: GPE = ${gpeMax} J`, { size: 9.5, a: 'start', fill: '#333' });
+    g += T(W / 2, 212, 'Conservation of energy: energy cannot be created or destroyed', { size: 9.8, fill: '#444' });
+    const svg = wrap(W, H, g);
+    if (r.hard) return { title: 'Why a real pendulum gradually loses height', spec: 'P4.15', kind: 'diagram', svg,
+      q: 'In real air (with air resistance and pivot friction), why does the bob reach a slightly LOWER height at C than at A?',
+      o: [
+        'Some mechanical energy is transferred to the thermal store of the surroundings by work done against air resistance and friction',
+        'Energy is destroyed permanently each time the bob passes through the lowest point B',
+        'Gravity pulls harder on the right side C than on the left side A so weight increases',
+        'Kinetic energy at B turns into electrical energy inside the string rather than GPE'
+      ],
+      x: 'Total energy is still conserved, but work done against air resistance and pivot friction dissipates energy into the thermal store of the air and pivot, leaving less GPE at C.' };
+    return { title: 'GPE and KE energy transfer in a swinging pendulum', spec: 'P4.15', kind: 'diagram', svg,
+      q: `Ignoring air resistance, what is the bob’s kinetic energy halfway down from A to B (when GPE has fallen to ${gpeMax / 2} J)?`,
+      o: [
+        `${gpeMax / 2} J (because GPE + KE stays constant at ${gpeMax} J)`,
+        `${gpeMax} J (because KE equals the full starting GPE everywhere)`,
+        '0 J (because kinetic energy only appears at the very bottom B)',
+        `${gpeMax * 2} J (because GPE and KE double each time the bob falls)`
+      ],
+      x: `By conservation of energy, total mechanical energy stays ${gpeMax} J: when GPE = ${gpeMax / 2} J, KE = ${gpeMax} − ${gpeMax / 2} = ${gpeMax / 2} J.` };
+  };
+
   const MAKERS = [
-    ['vt', 'P1.8'], ['dt', 'P1.3'], ['forces', 'P1.15'], ['stopping', 'P1.19'], ['termvel', 'P1.21'], ['fe', 'P1.23'], ['scales', 'P5.4'], ['density', 'P5.3'], ['mainsplug', 'P2.2'], ['circuit', 'P2.19'], ['iv', 'P2.9'],
-    ['wave', 'P3.3'], ['longwave', 'P3.23'], ['doppler', 'P3.8'], ['emspec', 'P3.11'], ['emhazard', 'P3.10'], ['reflect', 'P3.15'], ['ray', 'P3.16'], ['tir', 'P3.21'], ['fibreprism', 'P3.20'], ['sankey', 'P4.4'], ['convect', 'P4.7'], ['thermal', 'P4.8'], ['gpeke', 'P4.12'], ['pressure', 'P5.7'], ['gaslaw', 'P5.20'],
+    ['vt', 'P1.8'], ['dt', 'P1.3'], ['forces', 'P1.15'], ['stopping', 'P1.19'], ['termvel', 'P1.21'], ['fe', 'P1.23'], ['scales', 'P5.4'], ['density', 'P5.3'], ['mainsplug', 'P2.2'], ['acdc', 'P2.6'], ['circuit', 'P2.19'], ['iv', 'P2.9'],
+    ['wave', 'P3.3'], ['longwave', 'P3.23'], ['doppler', 'P3.8'], ['emspec', 'P3.11'], ['emhazard', 'P3.10'], ['reflect', 'P3.15'], ['ray', 'P3.16'], ['tir', 'P3.21'], ['fibreprism', 'P3.20'], ['sankey', 'P4.4'], ['convect', 'P4.7'], ['thermal', 'P4.8'], ['gpeke', 'P4.12'], ['pendulum', 'P4.15'], ['pressure', 'P5.7'], ['gaslaw', 'P5.20'],
     ['magnet', 'P6.4'], ['indmag', 'P6.5'], ['wirefield', 'P6.8'], ['motor', 'P6.13'], ['generator', 'P6.15'], ['dynamo', 'P6.16'], ['penetration', 'P7.5'], ['half', 'P7.13'], ['fission', 'P7.18'], ['fusion', 'P7.24'], ['orbit', 'P8.5'], ['starlife', 'P8.9'],
-    ['particles', 'C1.1'], ['cool', 'C1.1'], ['diffusion', 'C1.3'], ['separation', 'C1.10'], ['chrom', 'C1.12'], ['nucleus', 'C1.16'], ['atom', 'C1.22'], ['crucible', 'C1.36'], ['ionic', 'C1.40'], ['bondtype', 'C1.42'], ['covalent', 'C1.46'], ['allotropes', 'C1.50'],
-    ['alkali', 'C2.1'], ['halogens', 'C2.5'], ['airO2', 'C2.14'], ['displace', 'C2.16'], ['rusting', 'C2.18'], ['ph', 'C2.29'], ['indicators', 'C2.32'], ['solubility', 'C2.34'], ['saltprep', 'C2.39'], ['iontest', 'C2.47'], ['calorim', 'C3.3'], ['profile', 'C3.1'], ['rate', 'C3.10'], ['collisions', 'C3.11'], ['table', 'C3.15'], ['reversible', 'C3.17'], ['isomers', 'C4.3'], ['fraccol', 'C4.8'], ['cracking', 'C4.17'], ['displayed', 'C4.21'], ['polymer', 'C4.46'],
-    ['mrsgren', 'B1.1'], ['kingdoms', 'B1.2'], ['orglevel', 'B2.1'], ['cell', 'B2.2'], ['foodtest', 'B2.9'], ['enzyme', 'B2.11'], ['enzymeph', 'B2.13'], ['visking', 'B2.17'], ['osmosis', 'B2.17'], ['photo', 'B2.20'], ['leaf', 'B2.21'], ['starchleaf', 'B2.23'], ['gut', 'B2.27'], ['villus', 'B2.32'], ['respiration', 'B2.39'], ['thorax', 'B2.46'], ['alveolus', 'B2.48'], ['xylem', 'B2.54'], ['bloodcells', 'B2.61'], ['heart', 'B2.65'], ['vessels', 'B2.68'], ['excrete', 'B2.70'], ['tropism', 'B2.85'], ['synapse', 'B2.89'], ['hormone', 'B2.94'], ['reflex', 'B2.90'], ['eye', 'B2.91'],
-    ['flower', 'B3.3'], ['germinate', 'B3.5'], ['menstrual', 'B3.9'], ['punnett', 'B3.23'], ['pedigree', 'B3.24'], ['celldiv', 'B3.28'], ['natsel', 'B3.38'], ['quadrat', 'B4.2'], ['foodweb', 'B4.6'], ['pyramid', 'B4.9'], ['carbon', 'B4.10'], ['eutroph', 'B4.17'], ['fermenter', 'B5.8'], ['selbreed', 'B5.10'], ['gmod', 'B5.12'], ['bars', '—']];
+    ['particles', 'C1.1'], ['cool', 'C1.1'], ['diffusion', 'C1.3'], ['separation', 'C1.10'], ['chrom', 'C1.12'], ['nucleus', 'C1.16'], ['isotopes', 'C1.16'], ['atom', 'C1.22'], ['grptrend', 'C1.23'], ['crucible', 'C1.36'], ['ionic', 'C1.40'], ['bondtype', 'C1.42'], ['covalent', 'C1.46'], ['allotropes', 'C1.50'],
+    ['alkali', 'C2.1'], ['halogens', 'C2.5'], ['carbonate', 'C2.12'], ['airO2', 'C2.14'], ['displace', 'C2.16'], ['rusting', 'C2.18'], ['ph', 'C2.29'], ['indicators', 'C2.32'], ['titration', 'C2.32'], ['solubility', 'C2.34'], ['saltprep', 'C2.39'], ['iontest', 'C2.47'], ['calorim', 'C3.3'], ['bonden', 'C3.1'], ['profile', 'C3.1'], ['rate', 'C3.10'], ['collisions', 'C3.11'], ['table', 'C3.15'], ['reversible', 'C3.17'], ['isomers', 'C4.3'], ['fraccol', 'C4.8'], ['cracking', 'C4.17'], ['displayed', 'C4.21'], ['alkaneuv', 'C4.22'], ['polymer', 'C4.46'],
+    ['mrsgren', 'B1.1'], ['kingdoms', 'B1.2'], ['orglevel', 'B2.1'], ['speccell', 'B2.1'], ['cell', 'B2.2'], ['foodtest', 'B2.9'], ['enzyme', 'B2.11'], ['enzymeph', 'B2.13'], ['visking', 'B2.17'], ['osmosis', 'B2.17'], ['photo', 'B2.20'], ['leaf', 'B2.21'], ['starchleaf', 'B2.23'], ['gut', 'B2.27'], ['villus', 'B2.32'], ['respiration', 'B2.39'], ['thorax', 'B2.46'], ['alveolus', 'B2.48'], ['xylem', 'B2.54'], ['bloodcells', 'B2.61'], ['heart', 'B2.65'], ['vessels', 'B2.68'], ['excrete', 'B2.70'], ['tropism', 'B2.85'], ['synapse', 'B2.89'], ['hormone', 'B2.94'], ['reflex', 'B2.90'], ['eye', 'B2.91'],
+    ['flower', 'B3.3'], ['germinate', 'B3.5'], ['menstrual', 'B3.9'], ['dnagene', 'B3.14'], ['punnett', 'B3.23'], ['pedigree', 'B3.24'], ['celldiv', 'B3.28'], ['natsel', 'B3.38'], ['quadrat', 'B4.2'], ['abiotic', 'B4.5'], ['foodweb', 'B4.6'], ['pyramid', 'B4.9'], ['carbon', 'B4.10'], ['cflux', 'B4.10'], ['eutroph', 'B4.17'], ['fermenter', 'B5.8'], ['selbreed', 'B5.10'], ['gmod', 'B5.12'], ['bars', '—']];
   /* DG.make(name, hard, seed): seed (a whole number) picks the drawing and the question; leave it out for a random one. The result carries its seed. */
   const newSeed = () => 1 + Math.floor(Math.random() * 2147483646);
   function make(name, hard, seed) { seed = seed || newSeed(); const r = rnd(seed); r.hard = !!hard; const q = M[name](r); q.o = q.o.slice(0, 4); q.seed = seed; q.maker = name; q.hard = !!hard; return q; }

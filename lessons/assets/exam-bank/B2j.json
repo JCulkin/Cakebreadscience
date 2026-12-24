@@ -49,6 +49,17 @@
                 "code": "MP2",
                 "text": "A <b>stimulus</b>, a <b>receptor</b> and an <b>effector</b> (all three required)"
               }
+            ],
+            "accept": [
+              "keeping internal environment constant",
+              "example: temperature, water content, or blood glucose"
+            ],
+            "ignore": [
+              "keeping the body the same without \"internal\""
+            ],
+            "reject": [
+              "omitting any of stimulus, receptor, effector",
+              "external environment kept constant"
             ]
           }
         },
@@ -77,6 +88,17 @@
                 "code": "MP2",
                 "text": "(ii) <b>Positive geotropism</b> (anchors plant and reaches water/mineral ions in soil)"
               }
+            ],
+            "accept": [
+              "(i) positive phototropism",
+              "(ii) positive geotropism / gravitropism"
+            ],
+            "ignore": [
+              "negative geotropism for shoot (not asked)"
+            ],
+            "reject": [
+              "phototropism / geotropism without \"positive\"",
+              "auxin kills cells on the lit side"
             ]
           }
         },
@@ -228,6 +250,17 @@
                 "code": "MP2",
                 "text": "Stimulation of <b>receptors</b> in sense organs sends <b>electrical impulses along nerves into the CNS</b> and then out to <b>effectors</b> (muscles/glands)"
               }
+            ],
+            "accept": [
+              "CNS: brain and spinal cord",
+              "electrical impulses travel along neurones to effectors"
+            ],
+            "ignore": [
+              "nerves carry messages without \"electrical impulses\""
+            ],
+            "reject": [
+              "CNS includes sensory/motor nerves in limbs",
+              "impulses travel as hormones in blood"
             ]
           }
         },
@@ -318,6 +351,17 @@
                 "code": "MP3",
                 "text": "Order: <b>receptor → sensory neurone (A) → relay neurone (D) in spinal cord (C) → motor neurone (E) → effector (muscle)</b>"
               }
+            ],
+            "accept": [
+              "D: interneurone / connector neurone",
+              "receptor → sensory → relay → motor → effector"
+            ],
+            "ignore": [
+              "naming the spinal cord as CNS"
+            ],
+            "reject": [
+              "impulses travel from motor to sensory neurone",
+              "messages instead of electrical impulses"
             ]
           }
         },
@@ -378,6 +422,15 @@
                 "code": "MP1",
                 "text": "Makes the response <b>much faster</b>, protecting the hand from serious tissue damage / burning"
               }
+            ],
+            "accept": [
+              "faster response prevents injury / tissue damage"
+            ],
+            "ignore": [
+              "saves thinking time alone without protection/speed"
+            ],
+            "reject": [
+              "reflexes never reach the brain at all (awareness still follows)"
             ]
           }
         }
@@ -427,6 +480,17 @@
                 "code": "MP2",
                 "text": "<b>D = cornea</b>: transparent front layer that <b>refracts / bends light</b> entering the eye"
               }
+            ],
+            "accept": [
+              "A: retina detects light (rods & cones)",
+              "D: cornea bends / refracts incoming light"
+            ],
+            "ignore": [
+              "cornea protects the eye alone (without refraction)"
+            ],
+            "reject": [
+              "cornea focuses light by changing shape",
+              "lens labelled as cornea or retina"
             ]
           }
         },
@@ -454,7 +518,19 @@
                 "code": "MP2",
                 "text": "The <b>pupil becomes smaller (constricts)</b> so less light enters the eye, protecting the retina from damage"
               }
-            ]
+            ],
+            "accept": [
+              "circular muscles contract, radial relax",
+              "pupil constricts / narrows to protect retina"
+            ],
+            "ignore": [
+              "iris gets bigger"
+            ],
+            "reject": [
+              "pupil itself has muscles that contract",
+              "circular muscles relax in bright light"
+            ],
+            "ora": true
           }
         },
         {
@@ -626,6 +702,17 @@
                 "code": "MP1",
                 "text": "37 °C is the <b>optimum temperature for human enzymes</b>; overheating denatures enzymes and cooling slows metabolic reactions too much"
               }
+            ],
+            "accept": [
+              "37 °C is optimum for human enzymes",
+              "too hot denatures enzymes; too cold slows reactions"
+            ],
+            "ignore": [
+              "body works best at 37 °C without mentioning enzymes"
+            ],
+            "reject": [
+              "high temperature kills enzymes",
+              "low temperature denatures enzymes"
             ]
           }
         }
@@ -705,6 +792,17 @@
                 "code": "MP4",
                 "text": "(iv) <b>Ovaries</b> (also placenta during pregnancy)"
               }
+            ],
+            "accept": [
+              "(i) raises heart rate / blood glucose for fight-or-flight",
+              "(ii) pancreas; (iii) male secondary traits; (iv) ovaries"
+            ],
+            "ignore": [
+              "testes for testosterone (already given)"
+            ],
+            "reject": [
+              "liver secretes insulin",
+              "progesterone secreted by pituitary gland"
             ]
           }
         },
@@ -732,6 +830,17 @@
                 "code": "MP2",
                 "text": "Role 2: causes <b>repair and thickening of the uterus lining</b> during the menstrual cycle"
               }
+            ],
+            "accept": [
+              "ovaries; female secondary sexual traits",
+              "repairs / thickens uterus lining"
+            ],
+            "ignore": [
+              "triggers LH surge"
+            ],
+            "reject": [
+              "oestrogen maintains lining after ovulation (that is progesterone)",
+              "oestrogen produced by the uterus"
             ]
           }
         }

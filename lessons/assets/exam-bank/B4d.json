@@ -44,6 +44,17 @@
                 "code": "MP3",
                 "text": "<b>Lowers the pH of rivers and lakes</b>, damaging fish gills / killing aquatic organisms and reducing biodiversity"
               }
+            ],
+            "accept": [
+              "SO2 + rainwater → acid rain",
+              "leaches soil minerals / damages leaves & fish gills"
+            ],
+            "ignore": [
+              "damages limestone buildings (not biological)"
+            ],
+            "reject": [
+              "SO2 causes global warming / ozone hole",
+              "acid rain directly causes eutrophication"
             ]
           }
         },
@@ -158,6 +169,17 @@
                 "code": "MP4",
                 "text": "(iv) <b>Chlorofluorocarbons (CFCs)</b>"
               }
+            ],
+            "accept": [
+              "(i) CO2; (ii) CH4 / methane",
+              "(iii) N2O / nitrous oxide; (iv) CFCs"
+            ],
+            "ignore": [
+              "water vapour"
+            ],
+            "reject": [
+              "sulfur dioxide or oxygen as greenhouse gases",
+              "ozone hole gases confused with CO2"
             ]
           }
         },
@@ -185,6 +207,17 @@
                 "code": "MP2",
                 "text": "<b>Anaerobic bacteria</b> decomposing organic matter in waterlogged (oxygen-poor) rice paddy mud also produce methane"
               }
+            ],
+            "accept": [
+              "anaerobic bacteria in cattle guts",
+              "anaerobic decay in waterlogged rice paddy mud"
+            ],
+            "ignore": [
+              "cattle belching / flatulence (valid alongside bacteria)"
+            ],
+            "reject": [
+              "aerobic respiration produces methane",
+              "rice plants release methane by photosynthesis"
             ]
           }
         }
@@ -268,6 +301,16 @@
                 "code": "MP1",
                 "text": "Without it, too much heat would escape to space and Earth's surface would be <b>far too cold</b> (frozen) to support most living organisms"
               }
+            ],
+            "accept": [
+              "traps warmth so Earth stays habitable (not frozen)"
+            ],
+            "ignore": [
+              "keeps Earth warm alone without linking to life/survival"
+            ],
+            "reject": [
+              "the greenhouse effect is entirely harmful",
+              "ozone layer causes the greenhouse effect"
             ]
           }
         },
@@ -303,6 +346,17 @@
                 "code": "MP4",
                 "text": "<b>Loss of biodiversity / extinction</b> of species unable to adapt or migrate rapidly enough (e.g. coral bleaching, polar species)"
               }
+            ],
+            "accept": [
+              "melting ice → sea-level rise / coastal flooding",
+              "droughts/storms, shifting species ranges, biodiversity loss"
+            ],
+            "ignore": [
+              "Earth gets hotter (restates stem)"
+            ],
+            "reject": [
+              "skin cancer from UV through the ozone hole",
+              "acid rain destroying lakes"
             ]
           }
         }
@@ -386,7 +440,18 @@
                 "code": "A1",
                 "text": "= <b>75%</b>"
               }
-            ]
+            ],
+            "accept": [
+              "75% (or 75.0%)"
+            ],
+            "ignore": [
+              "−75%"
+            ],
+            "reject": [
+              "dividing 7.5 by 2.5 instead of 10.0",
+              "giving 25% (remaining instead of decrease)"
+            ],
+            "ecf": "Allow 1 mark for (7.5 ÷ 10.0) × 100 with arithmetic slip"
           }
         },
         {
@@ -425,6 +490,17 @@
                 "code": "MP4",
                 "text": "Oxygen-sensitive animals (brown trout and mayfly nymphs) cannot respire aerobically fast enough and <b>suffocate / die</b> (or migrate away)"
               }
+            ],
+            "accept": [
+              "sewage feeds aerobic bacteria (0.2 → 9.4 million/cm³)",
+              "bacterial respiration uses O2 (10.0 → 2.5) → fish suffocate"
+            ],
+            "ignore": [
+              "water becomes cloudy / dirty"
+            ],
+            "reject": [
+              "sewage directly poisons trout without linking to O2 loss",
+              "bacteria photosynthesise using up oxygen"
             ]
           }
         },
@@ -452,6 +528,17 @@
                 "code": "MP2",
                 "text": "Oxygen dissolves back into the flowing water from the <b>atmosphere</b> (turbulence) and is released by <b>photosynthesising aquatic plants</b>"
               }
+            ],
+            "accept": [
+              "organic matter broken down → fewer bacteria respiring",
+              "O2 re-dissolves from air and plant photosynthesis"
+            ],
+            "ignore": [
+              "river flows faster without linking to aeration"
+            ],
+            "reject": [
+              "bacteria start producing oxygen downstream",
+              "fish release oxygen into the water"
             ]
           }
         }
@@ -551,6 +638,17 @@
                 "code": "MP3",
                 "text": "Leave an unfertilised <b>grassland buffer strip</b> along the lake edge to absorb runoff minerals"
               }
+            ],
+            "accept": [
+              "avoid spreading before rain; use exact crop dose",
+              "use organic manure / slow-release fertiliser / buffer strips"
+            ],
+            "ignore": [
+              "stop farming completely"
+            ],
+            "reject": [
+              "add pesticides to stop leaching",
+              "add extra water to wash fertiliser into soil"
             ]
           }
         }
@@ -610,6 +708,17 @@
                 "code": "S",
                 "text": "<b>Same:</b> keep <b>light intensity, temperature, total water volume, starting pH and CO₂/aeration</b> constant across all flasks"
               }
+            ],
+            "accept": [
+              "5 nitrate concentrations + 0 control; same Chlorella volume",
+              "measure turbidity/absorbance/cell count over fixed days"
+            ],
+            "ignore": [
+              "count algae with naked eye"
+            ],
+            "reject": [
+              "changing light intensity or temperature between flasks",
+              "no 0 mg/dm³ control or no repeats"
             ]
           }
         },
@@ -637,6 +746,17 @@
                 "code": "MP2",
                 "text": "Severe oxygen depletion only occurs later when dense algae shade submerged plants and die, so <b>aerobic decomposer bacteria</b> multiply and consume oxygen during decay"
               }
+            ],
+            "accept": [
+              "living algae photosynthesise and release O2 in light",
+              "O2 drops later when dead plants/algae are decomposed aerobically"
+            ],
+            "ignore": [
+              "algae also respire"
+            ],
+            "reject": [
+              "fertilisers poison fish directly",
+              "algae consume all oxygen while alive in bright light"
             ]
           }
         }
@@ -722,7 +842,18 @@
                 "code": "A1",
                 "text": "<b>80%</b> (accept 80.0%)"
               }
-            ]
+            ],
+            "accept": [
+              "80% or 80.0%"
+            ],
+            "ignore": [
+              "−80%"
+            ],
+            "reject": [
+              "dividing 7.6 by 1.9 instead of 9.5",
+              "giving 20% (remaining O2)"
+            ],
+            "ecf": "Allow 1 mark for correct decrease (7.6) ÷ 9.5 × 100"
           }
         },
         {
@@ -793,6 +924,17 @@
                 "code": "MP3",
                 "text": "One valid biological consequence: e.g. <b>loss of habitats</b> (melting polar ice / sea-level rise), <b>changes in species distribution / migration patterns</b>, or <b>extreme weather / drought reducing crop yields and biodiversity</b>"
               }
+            ],
+            "accept": [
+              "any 2 of CO2, water vapour, CFCs",
+              "traps more infrared radiation → enhanced greenhouse effect"
+            ],
+            "ignore": [
+              "ozone as a minor greenhouse gas"
+            ],
+            "reject": [
+              "ozone hole causes global warming",
+              "greenhouse gases trap incoming UV light"
             ]
           }
         }

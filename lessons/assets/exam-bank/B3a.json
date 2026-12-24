@@ -127,6 +127,17 @@
                 "code": "MP2",
                 "text": "All offspring are <b>genetically identical clones</b> so desired traits (e.g. flower colour / yield) are guaranteed, OR faster / cheaper than growing from seed"
               }
+            ],
+            "accept": [
+              "artificial asexual reproduction",
+              "clones keep desired traits / faster than seed"
+            ],
+            "ignore": [
+              "easier to do without biological reason"
+            ],
+            "reject": [
+              "cuttings produce genetic variation",
+              "cuttings are a natural method like runners"
             ]
           }
         }
@@ -319,6 +330,17 @@
                 "code": "MP3",
                 "text": "<b>Small, dull petals (D)</b> (and no nectary) because there is no need to attract insects"
               }
+            ],
+            "accept": [
+              "feathery stigma catches airborne pollen",
+              "exposed anthers on long filaments; small dull petals"
+            ],
+            "ignore": [
+              "no scent or nectar (not visible on diagram)"
+            ],
+            "reject": [
+              "large brightly coloured petals",
+              "sticky/spiky pollen clinging to insects"
             ]
           }
         },
@@ -350,7 +372,19 @@
                 "code": "MP3",
                 "text": "<b>Quantity:</b> wind-pollinated flowers produce <b>vastly larger quantities</b> of pollen because much is wasted and never lands on another stigma"
               }
-            ]
+            ],
+            "accept": [
+              "wind: light, smooth, huge numbers",
+              "insect: heavier, spiky/sticky, smaller numbers"
+            ],
+            "ignore": [
+              "references to petal colour"
+            ],
+            "reject": [
+              "wind pollen is heavy and sticky",
+              "insect flowers make more pollen than wind flowers"
+            ],
+            "ora": true
           }
         },
         {
@@ -373,6 +407,16 @@
                 "code": "MP1",
                 "text": "Grass is wind-pollinated so it releases huge clouds of tiny, light pollen grains into the air that are easily inhaled (rose pollen is heavy/sticky and carried by insects)"
               }
+            ],
+            "accept": [
+              "grass releases huge amounts of light airborne pollen"
+            ],
+            "ignore": [
+              "grass is more common than roses alone"
+            ],
+            "reject": [
+              "rose pollen is wind-blown",
+              "grass pollen is sticky so it sticks to noses"
             ]
           }
         }
@@ -456,6 +500,17 @@
                 "code": "MP2",
                 "text": "The <b>oil layer prevents atmospheric oxygen</b> from dissolving back into the water (so seeds lack oxygen for aerobic respiration)"
               }
+            ],
+            "accept": [
+              "boiling drives out dissolved O2; cooling protects enzymes",
+              "oil blocks O2 re-entering from air"
+            ],
+            "ignore": [
+              "boiling sterilises the water alone"
+            ],
+            "reject": [
+              "boiling kills enzymes (say denatures enzymes / kills seeds)",
+              "oil stops water evaporating"
             ]
           }
         },
@@ -490,6 +545,17 @@
                 "code": "MP3",
                 "text": "After day 7: green leaves emerge above ground and carry out <b>photosynthesis</b> faster than respiration, producing new glucose/biomass"
               }
+            ],
+            "accept": [
+              "starch digested to glucose for respiration (CO2 lost)",
+              "leaves emerge → photosynthesis exceeds respiration"
+            ],
+            "ignore": [
+              "water uptake (question asks about dry mass)"
+            ],
+            "reject": [
+              "seed photosynthesises underground in the dark",
+              "dry mass drops because water evaporates"
             ]
           }
         }
@@ -592,6 +658,17 @@
                 "code": "MP3",
                 "text": "Head tip (acrosome) contains <b>digestive enzymes</b> to penetrate the jelly coat/membrane of the egg (or streamlined head to reduce drag)"
               }
+            ],
+            "accept": [
+              "tail/flagellum for swimming; mitochondria release ATP",
+              "acrosome enzymes digest egg jelly coat"
+            ],
+            "ignore": [
+              "haploid nucleus (unless linked to restoring diploid number)"
+            ],
+            "reject": [
+              "mitochondria make or produce energy",
+              "sperm carries large food store (that is the egg)"
             ]
           }
         },
@@ -706,6 +783,17 @@
                 "code": "MP2",
                 "text": "So the <b>uterus lining is maintained</b> (no menstruation) to support the developing embryo"
               }
+            ],
+            "accept": [
+              "progesterone stays high / does not drop",
+              "maintains uterus lining / prevents menstruation"
+            ],
+            "ignore": [
+              "placenta later takes over progesterone production"
+            ],
+            "reject": [
+              "progesterone triggers ovulation",
+              "progesterone drops after implantation"
             ]
           }
         },

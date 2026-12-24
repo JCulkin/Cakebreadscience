@@ -7,23 +7,43 @@
     {
       "id": "C2c-01",
       "title": "Composition of dry air and carbon dioxide as a greenhouse gas",
-      "spec": ["C2.9", "C2.13"],
+      "spec": [
+        "C2.9",
+        "C2.13"
+      ],
       "level": "foundation",
       "stimulus": "Clean, dry air in Earth's lower atmosphere is a mixture of several gases.",
       "table": {
-        "headers": ["Gas in dry air", "Approximate percentage by volume (%)"],
+        "headers": [
+          "Gas in dry air",
+          "Approximate percentage by volume (%)"
+        ],
         "rows": [
-          ["Nitrogen (N₂)", "?"],
-          ["Oxygen (O₂)", "?"],
-          ["Argon (Ar)", "0.9"],
-          ["Carbon dioxide (CO₂)", "?"]
+          [
+            "Nitrogen (N₂)",
+            "?"
+          ],
+          [
+            "Oxygen (O₂)",
+            "?"
+          ],
+          [
+            "Argon (Ar)",
+            "0.9"
+          ],
+          [
+            "Carbon dioxide (CO₂)",
+            "?"
+          ]
         ]
       },
       "parts": [
         {
           "label": "a",
           "command": "State",
-          "spec": ["C2.9"],
+          "spec": [
+            "C2.9"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -34,16 +54,37 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "Nitrogen: <b>78%</b>" },
-              { "code": "MP2", "text": "Oxygen: <b>21%</b>" },
-              { "code": "MP3", "text": "Carbon dioxide: <b>0.04%</b> (accept 0.03–0.04%)" }
+              {
+                "code": "MP1",
+                "text": "Nitrogen: <b>78%</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Oxygen: <b>21%</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "Carbon dioxide: <b>0.04%</b> (accept 0.03–0.04%)"
+              }
+            ],
+            "accept": [
+              "(iii) 0.03% to 0.04%"
+            ],
+            "ignore": [
+              "argon ~0.9% if mentioned as extra"
+            ],
+            "reject": [
+              "oxygen 78% and nitrogen 21% (swapped)",
+              "carbon dioxide 1% or 4%"
             ]
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["C2.13"],
+          "spec": [
+            "C2.13"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -54,10 +95,18 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Carbon dioxide is a <b>greenhouse gas</b> that absorbs/traps infrared (thermal) radiation from Earth" },
-              { "code": "MP2", "text": "Increasing levels enhance the greenhouse effect, leading to <b>global warming and climate change</b> (e.g. ice-cap melting, sea-level rise)" }
+              {
+                "code": "MP1",
+                "text": "Carbon dioxide is a <b>greenhouse gas</b> that absorbs/traps infrared (thermal) radiation from Earth"
+              },
+              {
+                "code": "MP2",
+                "text": "Increasing levels enhance the greenhouse effect, leading to <b>global warming and climate change</b> (e.g. ice-cap melting, sea-level rise)"
+              }
             ],
-            "reject": ["carbon dioxide destroys the ozone layer"]
+            "reject": [
+              "carbon dioxide destroys the ozone layer"
+            ]
           }
         }
       ],
@@ -69,15 +118,26 @@
     {
       "id": "C2c-02",
       "title": "Practical: finding the percentage of oxygen in air using heated copper",
-      "spec": ["C2.10", "C2.14"],
+      "spec": [
+        "C2.10",
+        "C2.14"
+      ],
       "level": "core",
       "stimulus": "Two gas syringes are connected across a silica tube packed with excess pink-brown copper turnings. Initially, one syringe holds <b>100 cm³ of dry air</b> and the other is empty. The copper is heated strongly while the air is pushed back and forth repeatedly.",
-      "diagram": { "source": "dg", "maker": "airO2", "hard": false, "seed": 1 },
+      "diagram": {
+        "source": "dg",
+        "maker": "airO2",
+        "hard": false,
+        "seed": 1
+      },
       "parts": [
         {
           "label": "a",
           "command": "Describe",
-          "spec": ["C2.10", "C2.14"],
+          "spec": [
+            "C2.10",
+            "C2.14"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -88,16 +148,35 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "Pink-brown copper turns <b>black</b> as copper(II) oxide (2Cu + O₂ → 2CuO) forms" },
-              { "code": "MP2", "text": "Excess copper ensures <b>all the oxygen</b> in the 100 cm³ of air reacts completely" },
-              { "code": "MP3", "text": "Hot gas expands to occupy a larger volume, so reading it hot would give a <b>falsely low percentage of oxygen</b>" }
+              {
+                "code": "MP1",
+                "text": "Pink-brown copper turns <b>black</b> as copper(II) oxide (2Cu + O₂ → 2CuO) forms"
+              },
+              {
+                "code": "MP2",
+                "text": "Excess copper ensures <b>all the oxygen</b> in the 100 cm³ of air reacts completely"
+              },
+              {
+                "code": "MP3",
+                "text": "Hot gas expands to occupy a larger volume, so reading it hot would give a <b>falsely low percentage of oxygen</b>"
+              }
+            ],
+            "accept": [
+              "red-brown/orange-brown copper turns black; hot gas has larger volume"
+            ],
+            "reject": [
+              "copper turns green",
+              "reading hot gives a higher % of oxygen"
             ]
           }
         },
         {
           "label": "b",
           "command": "Calculate",
-          "spec": ["C2.10", "C2.14"],
+          "spec": [
+            "C2.10",
+            "C2.14"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -109,9 +188,22 @@
             "style": "calc",
             "rule": "2 marks",
             "points": [
-              { "code": "M1", "text": "Volume of oxygen reacted = 80 − 63.2 = <b>16.8 cm³</b>" },
-              { "code": "M2", "text": "Percentage O₂ = (16.8 ÷ 80) × 100 = <b>21%</b>" }
-            ]
+              {
+                "code": "M1",
+                "text": "Volume of oxygen reacted = 80 − 63.2 = <b>16.8 cm³</b>"
+              },
+              {
+                "code": "M2",
+                "text": "Percentage O₂ = (16.8 ÷ 80) × 100 = <b>21%</b>"
+              }
+            ],
+            "accept": [
+              "21.0% (or 21% O₂)"
+            ],
+            "reject": [
+              "(63.2 ÷ 80) × 100 = 79% (calculating remaining gas instead of oxygen)"
+            ],
+            "ecf": "Allow M2 for (volume reacted ÷ 80) × 100 from an arithmetic slip in M1"
           }
         }
       ],
@@ -123,14 +215,18 @@
     {
       "id": "C2c-03",
       "title": "Combustion of magnesium, hydrogen and sulfur in oxygen",
-      "spec": ["C2.11"],
+      "spec": [
+        "C2.11"
+      ],
       "level": "core",
       "stimulus": "Separate samples of <b>magnesium ribbon</b>, <b>hydrogen gas</b> and <b>sulfur powder</b> are burned in gas jars of pure oxygen, and a few drops of water and universal indicator are shaken in each jar afterwards.",
       "parts": [
         {
           "label": "a",
           "command": "Describe",
-          "spec": ["C2.11"],
+          "spec": [
+            "C2.11"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -141,16 +237,34 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "Magnesium burns with a dazzling <b>bright white light/flame</b> forming a white powder (MgO)" },
-              { "code": "MP2", "text": "Sulfur burns with a <b>bright blue flame</b> forming colourless, choking sulfur dioxide gas (SO₂)" },
-              { "code": "MP3", "text": "Hydrogen burns with a <b>pale blue flame</b> (or squeaky pop) forming water droplets (H₂O)" }
+              {
+                "code": "MP1",
+                "text": "Magnesium burns with a dazzling <b>bright white light/flame</b> forming a white powder (MgO)"
+              },
+              {
+                "code": "MP2",
+                "text": "Sulfur burns with a <b>bright blue flame</b> forming colourless, choking sulfur dioxide gas (SO₂)"
+              },
+              {
+                "code": "MP3",
+                "text": "Hydrogen burns with a <b>pale blue flame</b> (or squeaky pop) forming water droplets (H₂O)"
+              }
+            ],
+            "accept": [
+              "(i) intense white flame; (ii) blue flame; (iii) pale blue flame"
+            ],
+            "reject": [
+              "sulfur burns with a white flame",
+              "magnesium burns with a blue flame"
             ]
           }
         },
         {
           "label": "b",
           "command": "Compare",
-          "spec": ["C2.11"],
+          "spec": [
+            "C2.11"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -161,9 +275,23 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Magnesium oxide (metal oxide) is <b>basic / slightly alkaline</b> — turns universal indicator <b>blue</b>" },
-              { "code": "MP2", "text": "Sulfur dioxide (non-metal oxide) is <b>acidic</b> — dissolves to form sulfurous acid, turning universal indicator <b>red / orange</b>" }
-            ]
+              {
+                "code": "MP1",
+                "text": "Magnesium oxide (metal oxide) is <b>basic / slightly alkaline</b> — turns universal indicator <b>blue</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Sulfur dioxide (non-metal oxide) is <b>acidic</b> — dissolves to form sulfurous acid, turning universal indicator <b>red / orange</b>"
+              }
+            ],
+            "accept": [
+              "MgO is alkaline (pH 9–10); SO₂ is acidic (pH 1–3)"
+            ],
+            "reject": [
+              "non-metal oxide SO₂ is alkaline",
+              "metal oxide MgO turns indicator red"
+            ],
+            "ora": true
           }
         }
       ],
@@ -175,14 +303,26 @@
     {
       "id": "C2c-04",
       "title": "Thermal decomposition of metal carbonates (copper(II) carbonate)",
-      "spec": ["C2.12", "C2.13"],
+      "spec": [
+        "C2.12",
+        "C2.13"
+      ],
       "level": "core",
       "stimulus": "A student heats 2.5 g of green <b>copper(II) carbonate</b> powder strongly in a boiling tube fitted with a delivery tube bubbling into limewater.",
+      "diagram": {
+        "source": "dg",
+        "maker": "carbonate",
+        "hard": false,
+        "seed": 1,
+        "daOnly": true
+      },
       "parts": [
         {
           "label": "a",
           "command": "Describe",
-          "spec": ["C2.12"],
+          "spec": [
+            "C2.12"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -193,16 +333,34 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "Solid changes from <b>green</b> (CuCO₃) to <b>black</b> (copper(II) oxide, CuO)" },
-              { "code": "MP2", "text": "Limewater turns <b>cloudy / milky</b> (carbon dioxide evolved)" },
-              { "code": "MP3", "text": "<b>CuCO₃(s) → CuO(s) + CO₂(g)</b>" }
+              {
+                "code": "MP1",
+                "text": "Solid changes from <b>green</b> (CuCO₃) to <b>black</b> (copper(II) oxide, CuO)"
+              },
+              {
+                "code": "MP2",
+                "text": "Limewater turns <b>cloudy / milky</b> (carbon dioxide evolved)"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>CuCO₃(s) → CuO(s) + CO₂(g)</b>"
+              }
+            ],
+            "accept": [
+              "limewater turns cloudy white; green solid turns black"
+            ],
+            "reject": [
+              "CuCO₃ → Cu + CO₂ + O₂",
+              "blue solid turns white"
             ]
           }
         },
         {
           "label": "b",
           "command": "State",
-          "spec": ["C2.12"],
+          "spec": [
+            "C2.12"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -213,7 +371,17 @@
           "markScheme": {
             "rule": "1 mark",
             "points": [
-              { "code": "MP1", "text": "To prevent cold limewater <b>sucking back</b> into the hot glass boiling tube and cracking it" }
+              {
+                "code": "MP1",
+                "text": "To prevent cold limewater <b>sucking back</b> into the hot glass boiling tube and cracking it"
+              }
+            ],
+            "accept": [
+              "avoids suck-back of cold water cracking hot glass"
+            ],
+            "reject": [
+              "stops carbon dioxide escaping",
+              "stops limewater turning clear again"
             ]
           }
         }
@@ -226,20 +394,40 @@
     {
       "id": "C2c-05",
       "title": "Wet iron filings in an inverted measuring cylinder",
-      "spec": ["C2.10", "C2.14"],
+      "spec": [
+        "C2.10",
+        "C2.14"
+      ],
       "level": "higher",
       "stimulus": "A student packs damp iron wool at the top of a <b>50.0 cm³</b> measuring cylinder, inverts it into a trough of water so the initial trapped air column reads <b>45.0 cm³</b>, and records the water level every two days.",
       "table": {
-        "headers": ["Day", "0", "2", "4", "6", "8"],
+        "headers": [
+          "Day",
+          "0",
+          "2",
+          "4",
+          "6",
+          "8"
+        ],
         "rows": [
-          ["Volume of trapped gas (cm³)", "45.0", "39.4", "36.2", "35.6", "35.6"]
+          [
+            "Volume of trapped gas (cm³)",
+            "45.0",
+            "39.4",
+            "36.2",
+            "35.6",
+            "35.6"
+          ]
         ]
       },
       "parts": [
         {
           "label": "a",
           "command": "Calculate",
-          "spec": ["C2.10", "C2.14"],
+          "spec": [
+            "C2.10",
+            "C2.14"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -251,16 +439,35 @@
             "style": "calc",
             "rule": "3 marks",
             "points": [
-              { "code": "M1", "text": "Two consecutive identical readings (35.6 cm³ on Days 6 and 8) show <b>all oxygen had reacted</b>" },
-              { "code": "M2", "text": "Volume of O₂ used = 45.0 − 35.6 = 9.4 cm³" },
-              { "code": "M3", "text": "(9.4 ÷ 45.0) × 100 = <b>20.9%</b>" }
-            ]
+              {
+                "code": "M1",
+                "text": "Two consecutive identical readings (35.6 cm³ on Days 6 and 8) show <b>all oxygen had reacted</b>"
+              },
+              {
+                "code": "M2",
+                "text": "Volume of O₂ used = 45.0 − 35.6 = 9.4 cm³"
+              },
+              {
+                "code": "M3",
+                "text": "(9.4 ÷ 45.0) × 100 = <b>20.9%</b>"
+              }
+            ],
+            "accept": [
+              "20.89% rounded to 20.9%"
+            ],
+            "reject": [
+              "(35.6 ÷ 45.0) × 100 = 79.1%",
+              "stopping on Day 4 while volume is still falling"
+            ],
+            "ecf": "Allow M3 for (O₂ volume ÷ 45.0) × 100 to 3 s.f. from an arithmetic slip in M2"
           }
         },
         {
           "label": "b",
           "command": "Evaluate",
-          "spec": ["C2.14"],
+          "spec": [
+            "C2.14"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -271,8 +478,21 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Iron was the limiting reactant (not in excess), so <b>some oxygen remained unreacted</b>" },
-              { "code": "MP2", "text": "Adjust cylinder height so inside and outside water levels match (atmospheric pressure) and read bottom of meniscus at eye level" }
+              {
+                "code": "MP1",
+                "text": "Iron was the limiting reactant (not in excess), so <b>some oxygen remained unreacted</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Adjust cylinder height so inside and outside water levels match (atmospheric pressure) and read bottom of meniscus at eye level"
+              }
+            ],
+            "accept": [
+              "not enough iron to react with all O₂; read meniscus at eye level"
+            ],
+            "reject": [
+              "iron wool absorbed nitrogen gas",
+              "read top of the meniscus"
             ]
           }
         }
@@ -285,14 +505,21 @@
     {
       "id": "C2c-06",
       "title": "Phosphorus bell-jar method and mass loss on heating carbonates",
-      "spec": ["C2.10", "C2.11", "C2.12"],
+      "spec": [
+        "C2.10",
+        "C2.11",
+        "C2.12"
+      ],
       "level": "higher",
       "stimulus": "White phosphorus smoulders spontaneously in air to form solid phosphorus(V) oxide, removing oxygen from air trapped inside a graduated bell jar over water.",
       "parts": [
         {
           "label": "a",
           "command": "Explain",
-          "spec": ["C2.10", "C2.11"],
+          "spec": [
+            "C2.10",
+            "C2.11"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -303,15 +530,30 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Burning hydrocarbon wax produces <b>carbon dioxide gas</b> in place of oxygen consumed (whereas phosphorus oxide is a soluble solid)" },
-              { "code": "MP2", "text": "Also the candle extinguishes before all oxygen is used up" }
+              {
+                "code": "MP1",
+                "text": "Burning hydrocarbon wax produces <b>carbon dioxide gas</b> in place of oxygen consumed (whereas phosphorus oxide is a soluble solid)"
+              },
+              {
+                "code": "MP2",
+                "text": "Also the candle extinguishes before all oxygen is used up"
+              }
+            ],
+            "accept": [
+              "CO₂ gas produced replaces O₂ used up"
+            ],
+            "reject": [
+              "candle produces oxygen gas",
+              "phosphorus produces CO₂ gas"
             ]
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["C2.12"],
+          "spec": [
+            "C2.12"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -322,8 +564,21 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "<b>Carbon dioxide gas escapes</b> from the open crucible into the air" },
-              { "code": "MP2", "text": "By conservation of mass: 12.4 − 8.0 = <b>4.4 g</b> of CO₂" }
+              {
+                "code": "MP1",
+                "text": "<b>Carbon dioxide gas escapes</b> from the open crucible into the air"
+              },
+              {
+                "code": "MP2",
+                "text": "By conservation of mass: 12.4 − 8.0 = <b>4.4 g</b> of CO₂"
+              }
+            ],
+            "accept": [
+              "mass is conserved; 4.4 g CO₂ escaped to air"
+            ],
+            "reject": [
+              "mass is destroyed during heating",
+              "copper oxide weighs less because atoms shrink"
             ]
           }
         }
@@ -336,22 +591,49 @@
     {
       "id": "C2c-07",
       "title": "Evaluating errors in oxygen-in-air syringe trials and carbonate decomposition",
-      "spec": ["C2.10", "C2.12", "C2.14"],
+      "spec": [
+        "C2.10",
+        "C2.12",
+        "C2.14"
+      ],
       "level": "stretch",
       "stimulus": "Three students carry out the heated-copper gas-syringe experiment (2Cu(s) + O₂(g) → 2CuO(s)) to determine the percentage of oxygen in <b>100.0 cm³</b> of dry air. Their final syringe readings and notes are shown in the table.",
       "table": {
-        "headers": ["Trial", "Initial air volume (cm³)", "Final gas volume (cm³)", "Method note"],
+        "headers": [
+          "Trial",
+          "Initial air volume (cm³)",
+          "Final gas volume (cm³)",
+          "Method note"
+        ],
         "rows": [
-          ["Trial 1", "100.0", "79.0", "Excess copper; cooled to room temperature"],
-          ["Trial 2", "100.0", "86.0", "Excess copper; volume read while tube still hot"],
-          ["Trial 3", "100.0", "88.0", "Small mass of copper; cooled to room temperature"]
+          [
+            "Trial 1",
+            "100.0",
+            "79.0",
+            "Excess copper; cooled to room temperature"
+          ],
+          [
+            "Trial 2",
+            "100.0",
+            "86.0",
+            "Excess copper; volume read while tube still hot"
+          ],
+          [
+            "Trial 3",
+            "100.0",
+            "88.0",
+            "Small mass of copper; cooled to room temperature"
+          ]
         ]
       },
       "parts": [
         {
           "label": "a",
           "command": "Calculate",
-          "spec": ["C2.10", "C2.14"],
+          "spec": [
+            "C2.10",
+            "C2.14"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -363,15 +645,32 @@
             "style": "calc",
             "rule": "2 marks",
             "points": [
-              { "code": "M1", "text": "Volume of O₂ used = 100.0 − 79.0 = 21.0 cm³ → % O₂ = <span class=\"eb-frac\"><span>21.0</span><span>100.0</span></span> × 100 = <b>21%</b>" },
-              { "code": "MP2", "text": "Copper changes from <b>pink-brown / orange-brown</b> solid to <b>black</b> (copper(II) oxide)" }
-            ]
+              {
+                "code": "M1",
+                "text": "Volume of O₂ used = 100.0 − 79.0 = 21.0 cm³ → % O₂ = <span class=\"eb-frac\"><span>21.0</span><span>100.0</span></span> × 100 = <b>21%</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Copper changes from <b>pink-brown / orange-brown</b> solid to <b>black</b> (copper(II) oxide)"
+              }
+            ],
+            "accept": [
+              "21.0%; copper turns black"
+            ],
+            "reject": [
+              "79% oxygen",
+              "copper turns blue or green"
+            ],
+            "ecf": "Allow % O₂ calculation from an arithmetic slip in O₂ volume"
           }
         },
         {
           "label": "b",
           "command": "Evaluate",
-          "spec": ["C2.10", "C2.14"],
+          "spec": [
+            "C2.10",
+            "C2.14"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -382,16 +681,34 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "<b>Trial 2:</b> reading the syringe while hot means the remaining gas is <b>thermally expanded</b> (larger volume), making the apparent volume of oxygen removed too small" },
-              { "code": "MP2", "text": "<b>Trial 3:</b> copper was <b>not in excess</b>, so it ran out before reacting with all of the oxygen in the air sample" },
-              { "code": "MP3", "text": "Additional precaution: ensure all joints are <b>airtight</b> (no gas leaks), OR pass air back and forth until <b>no further decrease in volume</b> occurs, OR include the dead-space air in the glass tube in the starting volume" }
+              {
+                "code": "MP1",
+                "text": "<b>Trial 2:</b> reading the syringe while hot means the remaining gas is <b>thermally expanded</b> (larger volume), making the apparent volume of oxygen removed too small"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Trial 3:</b> copper was <b>not in excess</b>, so it ran out before reacting with all of the oxygen in the air sample"
+              },
+              {
+                "code": "MP3",
+                "text": "Additional precaution: ensure all joints are <b>airtight</b> (no gas leaks), OR pass air back and forth until <b>no further decrease in volume</b> occurs, OR include the dead-space air in the glass tube in the starting volume"
+              }
+            ],
+            "accept": [
+              "check syringes are airtight / repeat passes until volume stops falling"
+            ],
+            "reject": [
+              "Trial 2 is low because gas shrank on heating",
+              "copper is a catalyst so amount does not matter"
             ]
           }
         },
         {
           "label": "c",
           "command": "Calculate",
-          "spec": ["C2.12"],
+          "spec": [
+            "C2.12"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -402,8 +719,21 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Mass of CO₂ = 6.20 − 4.00 = <b>2.20 g</b> (by conservation of mass)" },
-              { "code": "MP2", "text": "Bubble the gas through <b>limewater</b> (aqueous calcium hydroxide) → turns <b>cloudy / milky</b>" }
+              {
+                "code": "MP1",
+                "text": "Mass of CO₂ = 6.20 − 4.00 = <b>2.20 g</b> (by conservation of mass)"
+              },
+              {
+                "code": "MP2",
+                "text": "Bubble the gas through <b>limewater</b> (aqueous calcium hydroxide) → turns <b>cloudy / milky</b>"
+              }
+            ],
+            "accept": [
+              "2.2 g; limewater turns milky/cloudy white"
+            ],
+            "reject": [
+              "6.20 + 4.00 = 10.20 g",
+              "glowing splint test for CO₂"
             ]
           }
         }

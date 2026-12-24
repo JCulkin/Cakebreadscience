@@ -39,6 +39,13 @@
                 "code": "MP2",
                 "text": "Each collision exerts a <b>force</b> on the wall, and total force per unit area equals <b>pressure</b> (p = F ÷ A)"
               }
+            ],
+            "accept": [
+              "molecules hit walls exerting a force over the wall area"
+            ],
+            "reject": [
+              "collisions between gas molecules themselves cause wall pressure",
+              "gas molecules push walls due to gravity"
             ]
           }
         },
@@ -76,7 +83,11 @@
               }
             ],
             "reject": [
-              "molecules expand or get bigger when heated"
+              "molecules expand or get bigger when heated",
+              "more gas molecules are created on heating"
+            ],
+            "accept": [
+              "faster molecules hit walls harder and more often"
             ]
           }
         }
@@ -127,6 +138,14 @@
                 "code": "MP2",
                 "text": "At absolute zero molecules have <b>minimum / zero kinetic energy</b> (stop random motion), so no further kinetic energy can be removed"
               }
+            ],
+            "accept": [
+              "−273.15 °C",
+              "particles stop moving / zero kinetic energy"
+            ],
+            "reject": [
+              "0 °C for absolute zero",
+              "particles shrink to zero volume / disappear"
             ]
           }
         },
@@ -163,6 +182,10 @@
             ],
             "reject": [
               "increases by a factor of 12 (using 327 ÷ 27 in °C)"
+            ],
+            "ecf": "Allow M3 ECF for ratio T₂ ÷ T₁ using student's converted Kelvin temperatures",
+            "accept": [
+              "factor of 2 / doubles (600 K ÷ 300 K)"
             ]
           }
         }
@@ -219,6 +242,10 @@
             ],
             "reject": [
               "608 kPa (using °C instead of K: 220 × 47 ÷ 17)"
+            ],
+            "ecf": "Allow M2–M4 ECF for correct p₁/T₁ = p₂/T₂ working with one conversion slip",
+            "accept": [
+              "243 000 Pa if converted correctly"
             ]
           }
         },
@@ -242,6 +269,13 @@
                 "code": "MP1",
                 "text": "The <b>mass</b> (or number of moles / molecules) of trapped air (no air leaks)"
               }
+            ],
+            "accept": [
+              "number of gas particles / fixed mass of air"
+            ],
+            "reject": [
+              "temperature (temperature is changing)",
+              "pressure (pressure is changing)"
             ]
           }
         }
@@ -293,7 +327,11 @@
               }
             ],
             "reject": [
-              "molecules move faster when compressed at constant temperature"
+              "molecules move faster when compressed at constant temperature",
+              "molecules hit walls harder (speed is unchanged at constant T)"
+            ],
+            "accept": [
+              "smaller volume gives more frequent wall collisions at same speed"
             ]
           }
         },
@@ -326,6 +364,13 @@
                 "code": "M3",
                 "text": "Pushing slowly allows heat transfer with the room so the gas <b>temperature remains constant</b>"
               }
+            ],
+            "accept": [
+              "slow compression prevents gas heating up (stays at room temperature)"
+            ],
+            "reject": [
+              "40 kPa (inverted ratio; pressure must increase)",
+              "pushing slowly to stop air escaping"
             ]
           }
         }
@@ -398,6 +443,13 @@
                 "code": "MP2",
                 "text": "A smooth downward-sloping <b>curve</b> that never touches either axis"
               }
+            ],
+            "accept": [
+              "p is inversely proportional to V (curve asymptotic to both axes)"
+            ],
+            "reject": [
+              "straight line sloping downwards",
+              "curve touches or crosses either axis"
             ]
           }
         },
@@ -426,6 +478,12 @@
                 "code": "M2",
                 "text": "<b>12.0 cm³</b>"
               }
+            ],
+            "accept": [
+              "12 cm³"
+            ],
+            "reject": [
+              "using p₁ ÷ V₁ = p₂ ÷ V₂ (direct proportion)"
             ]
           }
         }
@@ -475,6 +533,12 @@
                 "code": "M3",
                 "text": "<b>15 m³</b>"
               }
+            ],
+            "accept": [
+              "15.0 m³"
+            ],
+            "reject": [
+              "0.384 m³ (inverted ratio; volume must increase at lower pressure)"
             ]
           }
         },
@@ -508,6 +572,14 @@
                 "code": "M3",
                 "text": "<b>−33 °C</b>"
               }
+            ],
+            "ecf": "Allow M2–M3 ECF for subtracting 273 from student's Kelvin T₂",
+            "accept": [
+              "−33.0 °C"
+            ],
+            "reject": [
+              "leaving answer as 240 K instead of converting to °C",
+              "adding 273 instead of subtracting 273 (513 °C)"
             ]
           }
         }
@@ -559,6 +631,13 @@
                 "code": "A1",
                 "text": "<i>V</i><sub>2</sub> = <b>2400 dm³</b>"
               }
+            ],
+            "accept": [
+              "2.4 m³ if clearly converted from 2400 dm³"
+            ],
+            "reject": [
+              "dividing 100 ÷ 20 000 instead of 20 000 ÷ 100",
+              "converting 17 °C unnecessarily into Boyle's law"
             ]
           }
         },
@@ -591,6 +670,11 @@
             ],
             "reject": [
               "54 118 kPa (using °C instead of kelvin)"
+            ],
+            "ecf": "Allow A1 ECF for p₂ = 20 000 × (student's T₂ ÷ student's T₁)",
+            "accept": [
+              "22 MPa",
+              "2.2 × 10⁴ kPa"
             ]
           }
         },
@@ -623,7 +707,11 @@
               }
             ],
             "reject": [
-              "molecules expand / get bigger when heated"
+              "molecules expand / get bigger when heated",
+              "cylinder shrinks to increase pressure"
+            ],
+            "accept": [
+              "faster molecules collide harder and more often with walls"
             ]
           }
         }

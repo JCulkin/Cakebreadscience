@@ -596,7 +596,8 @@
             "reject": [
               "6.75 (45 × 0.15)",
               "×300 mm (magnification has no units)"
-            ]
+            ],
+            "ecf": "Allow 1 mark for correct formula (I ÷ A) with an arithmetic slip"
           },
           "course": "SA+DA"
         },

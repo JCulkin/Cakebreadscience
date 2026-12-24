@@ -543,7 +543,19 @@
                 "code": "MP2",
                 "text": "Less light energy is absorbed for <b>photosynthesis</b>, producing less glucose / biomass"
               }
-            ]
+            ],
+            "accept": [
+              "chlorosis / yellow leaves due to lack of chlorophyll",
+              "less light absorbed → slower photosynthesis"
+            ],
+            "ignore": [
+              "plants look unhealthy / weak"
+            ],
+            "reject": [
+              "magnesium is needed to make amino acids",
+              "plants absorb glucose directly from the soil"
+            ],
+            "ora": true
           }
         },
         {
@@ -602,6 +614,17 @@
                 "code": "MP2",
                 "text": "Keeping light intensity and temperature constant ensures a <b>fair test</b> so only mineral availability affects growth"
               }
+            ],
+            "accept": [
+              "stops algae competing for mineral ions",
+              "keeps other limiting factors constant"
+            ],
+            "ignore": [
+              "fair test alone without naming a variable"
+            ],
+            "reject": [
+              "roots need darkness to carry out photosynthesis",
+              "foil keeps oxygen out of the solution"
             ]
           }
         }
@@ -670,7 +693,19 @@
                 "code": "M2",
                 "text": "Between 10 cm and 5 cm, light intensity is no longer limiting; another factor (<b>temperature or CO₂ concentration</b>) is now limiting the rate"
               }
-            ]
+            ],
+            "accept": [
+              "CO2 concentration or temperature becomes limiting",
+              "accept −75% for percentage decrease"
+            ],
+            "ignore": [
+              "the plant is at maximum rate without naming a factor"
+            ],
+            "reject": [
+              "light intensity is still limiting at 5 cm",
+              "dividing by 12 instead of initial rate 48"
+            ],
+            "ecf": "Allow 1 mark for correct difference (36) ÷ 48 if % calculation slips"
           }
         },
         {
@@ -701,6 +736,17 @@
                 "code": "MP3",
                 "text": "The control leaf turns <b>blue-black</b> (starch made), whereas the soda-lime leaf stays <b>orange-brown</b> (no starch without CO₂)"
               }
+            ],
+            "accept": [
+              "potassium hydroxide / sodium hydroxide instead of soda lime",
+              "use water bath (no naked flame) for ethanol"
+            ],
+            "ignore": [
+              "leave in dark for 24–48 hours (valid destarching detail)"
+            ],
+            "reject": [
+              "heat ethanol directly over a Bunsen flame",
+              "iodine turns purple or brick-red for starch"
             ]
           }
         },
@@ -724,6 +770,16 @@
                 "code": "MP1",
                 "text": "<b>Light energy</b> is converted into <b>chemical energy</b> (stored in glucose)"
               }
+            ],
+            "accept": [
+              "solar / radiant energy → chemical energy"
+            ],
+            "ignore": [
+              "heat energy released"
+            ],
+            "reject": [
+              "chemical energy → light energy",
+              "chloroplasts create or make energy"
             ]
           }
         }
@@ -807,6 +863,17 @@
                 "code": "MP2",
                 "text": "(ii) <b>Temperature</b> — increasing light from 40 to 60 or 80 a.u. gives no increase at 15 °C (stays at 36 mm³/min), whereas raising temperature to 25 °C increases rate to 68 mm³/min"
               }
+            ],
+            "accept": [
+              "(ii) quoting rate plateau of 36 mm³/min at 15 °C",
+              "rate rises to 68 mm³/min at 25 °C"
+            ],
+            "ignore": [
+              "general definitions of limiting factors"
+            ],
+            "reject": [
+              "light intensity is limiting at 60 a.u. (15 °C)",
+              "CO2 is limiting without evidence from the table"
             ]
           }
         },
@@ -838,6 +905,17 @@
                 "code": "MP3",
                 "text": "Collect gas in a <b>gas syringe or inverted measuring cylinder</b> to measure volume accurately, because bubbles vary in size and rapid streams are hard to count accurately"
               }
+            ],
+            "accept": [
+              "NaHCO3 / baking soda supplies excess CO2",
+              "heat shield / LED stops water warming up"
+            ],
+            "ignore": [
+              "repeat the experiment to calculate a mean"
+            ],
+            "reject": [
+              "tap water already contains excess CO2",
+              "bubbles are all identical in volume"
             ]
           }
         },
@@ -865,6 +943,17 @@
                 "code": "MP2",
                 "text": "(ii) <b>Nitrate ions (NO₃⁻)</b> are required to make <b>amino acids</b> for <b>protein synthesis</b> needed for cell growth and repair"
               }
+            ],
+            "accept": [
+              "(i) Mg2+ makes chlorophyll; (ii) NO3− makes amino acids",
+              "proteins needed for new cells / growth"
+            ],
+            "ignore": [
+              "plants die without minerals"
+            ],
+            "reject": [
+              "nitrates make chlorophyll / magnesium makes proteins",
+              "plants absorb proteins directly from soil"
             ]
           }
         }

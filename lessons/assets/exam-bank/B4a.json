@@ -99,6 +99,17 @@
                 "code": "MP2",
                 "text": "An <b>ecosystem</b> includes the community <b>plus all the non-living (abiotic) factors</b> interacting together"
               }
+            ],
+            "accept": [
+              "community: all living populations in an area",
+              "ecosystem: community plus abiotic / non-living factors"
+            ],
+            "ignore": [
+              "habitat definition alone"
+            ],
+            "reject": [
+              "population is all living species in a habitat",
+              "ecosystem means only the non-living parts"
             ]
           }
         }
@@ -155,7 +166,8 @@
             ],
             "reject": [
               "6 × (25 + 10) = 210 (used perimeter instead of area)"
-            ]
+            ],
+            "ecf": "Allow ECF for total population = candidate’s mean × 250 m²"
           }
         },
         {
@@ -182,6 +194,17 @@
                 "code": "MP2",
                 "text": "Ensures a <b>representative sample</b> of the whole meadow so the population estimate is valid"
               }
+            ],
+            "accept": [
+              "prevents sampling bias",
+              "gives a representative, valid sample of the whole field"
+            ],
+            "ignore": [
+              "makes it a fair test alone"
+            ],
+            "reject": [
+              "place quadrats where flowers are thickest",
+              "throwing a quadrat by eye is truly random"
             ]
           }
         },
@@ -205,6 +228,16 @@
                 "code": "MP1",
                 "text": "Sample a <b>larger number of random quadrats</b> (e.g. 15–20 instead of 5) and calculate a new mean"
               }
+            ],
+            "accept": [
+              "place more random quadrats (e.g. 15–20) and recalculate mean"
+            ],
+            "ignore": [
+              "use a bigger quadrat alone without repeating"
+            ],
+            "reject": [
+              "choose areas with more buttercups",
+              "repeat once in the exact same spot"
             ]
           }
         }
@@ -292,7 +325,8 @@
             ],
             "reject": [
               "1.5 plants/m² (forgot to scale from 0.25 m² to 1 m²)"
-            ]
+            ],
+            "ecf": "Allow 1 mark for mean per quadrat = 1.5 before scaling ×4 to per m²"
           }
         },
         {
@@ -320,7 +354,18 @@
                 "code": "A1",
                 "text": "Ratio = 30.0 ÷ 6.0 = <b>5 times greater</b>"
               }
-            ]
+            ],
+            "accept": [
+              "30 plants/m²; ratio = 5 (or 5×)"
+            ],
+            "ignore": [
+              "working shown via total count 60 ÷ 12 = 5"
+            ],
+            "reject": [
+              "forgetting to multiply 0.25 m² mean by 4",
+              "dividing Area A by Area B (0.2)"
+            ],
+            "ecf": "Allow ECF for ratio = candidate’s Area B density ÷ 6.0"
           }
         },
         {
@@ -351,6 +396,17 @@
                 "code": "MP3",
                 "text": "Use of <b>selective weedkillers / herbicides</b> or intense competition from dense turf grass"
               }
+            ],
+            "accept": [
+              "mowing / trampling damages plants",
+              "compacted soil, herbicides, or grass competition"
+            ],
+            "ignore": [
+              "humans walk on it without stating biological effect"
+            ],
+            "reject": [
+              "sports field receives no sunlight",
+              "dandelions cannot grow in soil with grass"
             ]
           }
         }
@@ -368,6 +424,12 @@
       ],
       "level": "core",
       "stimulus": "The distribution and population size of bluebells on a deciduous woodland floor are controlled by both non-living (abiotic) and living (biotic) environmental factors.",
+      "diagram": {
+        "source": "dg",
+        "maker": "abiotic",
+        "hard": false,
+        "seed": 1
+      },
       "parts": [
         {
           "label": "a",
@@ -405,6 +467,17 @@
                 "code": "MP2",
                 "text": "(ii) <b>Biotic:</b> grazing by rabbits, fungal disease, competition from brambles"
               }
+            ],
+            "accept": [
+              "abiotic: light, soil pH, soil water",
+              "biotic: grazing, fungal disease, bramble competition"
+            ],
+            "ignore": [
+              "brief shortened names from the prompt list"
+            ],
+            "reject": [
+              "soil pH or light listed as biotic",
+              "fungal disease or grazing listed as abiotic"
             ]
           }
         },
@@ -439,6 +512,17 @@
                 "code": "MP3",
                 "text": "Less <b>glucose</b> is made for respiration and building new biomass / growth"
               }
+            ],
+            "accept": [
+              "oak canopy shades floor → less light",
+              "slower photosynthesis → less glucose for growth"
+            ],
+            "ignore": [
+              "oak trees absorb water (not the main June canopy change)"
+            ],
+            "reject": [
+              "bluebells stop respiring in the shade",
+              "bluebells get their food from the soil"
             ]
           }
         },
@@ -466,6 +550,16 @@
                 "code": "MP2",
                 "text": "Outcompetes bluebells for <b>light, water, space and soil mineral ions</b> (e.g. nitrates)"
               }
+            ],
+            "accept": [
+              "interspecific competition for light, water, minerals, space"
+            ],
+            "ignore": [
+              "shrub eats or poisons bluebells"
+            ],
+            "reject": [
+              "competition is an abiotic factor",
+              "plants compete for food from the soil"
             ]
           }
         }
@@ -517,6 +611,17 @@
                 "code": "MP4",
                 "text": "<b>No abiotic measurements</b> → measure light intensity and soil pH/moisture in each quadrat to link differences to environmental factors"
               }
+            ],
+            "accept": [
+              "use random coordinates (tape measures + RNG)",
+              "use 10+ quadrats; apply consistent edge rule / % cover"
+            ],
+            "ignore": [
+              "measure soil temperature alone"
+            ],
+            "reject": [
+              "throw quadrat randomly over shoulder",
+              "pick greenest patches for better accuracy"
             ]
           }
         },
@@ -549,6 +654,17 @@
                 "code": "MP3",
                 "text": "<b>Acidic soil pH</b> (from decaying pine needles) or <b>lower soil water</b> availability under tree roots"
               }
+            ],
+            "accept": [
+              "beetles move away (use pitfall traps instead)",
+              "abiotic: low light, acidic soil pH, or low soil moisture"
+            ],
+            "ignore": [
+              "clover needs warm weather"
+            ],
+            "reject": [
+              "competition or grazing (these are biotic, not abiotic)",
+              "quadrats kill the beetles"
             ]
           }
         }
@@ -639,7 +755,19 @@
                 "code": "MP2",
                 "text": "Higher <b>light intensity</b> enables a faster rate of <b>photosynthesis</b>, producing more glucose for growth and reproduction"
               }
-            ]
+            ],
+            "accept": [
+              "sunlit lawn has larger population",
+              "more light → faster photosynthesis → more glucose"
+            ],
+            "ignore": [
+              "daisies like the sun without mentioning photosynthesis"
+            ],
+            "reject": [
+              "shaded daisies do not respire",
+              "sunlight turns straight into biomass without photosynthesis"
+            ],
+            "ora": true
           }
         }
       ],
@@ -716,7 +844,8 @@
             ],
             "reject": [
               "15 × 400 = 6000 (forgetting the quadrat area is 0.25 m², not 1 m²)"
-            ]
+            ],
+            "ecf": "Allow ECF for total population = candidate’s mean × 1600 (or per-m² mean × 400)"
           }
         },
         {
@@ -743,6 +872,17 @@
                 "code": "MP2",
                 "text": "<b>Biotic factor:</b> higher <b>rabbit grazing</b> (herbivory / predation of plants) removes leaves and kills young clover plants (also accept competition from woodland trees)"
               }
+            ],
+            "accept": [
+              "abiotic: lower light intensity (4200 vs 38 000 lux)",
+              "biotic: higher rabbit grazing / tree competition"
+            ],
+            "ignore": [
+              "woodland edge is colder (not in table)"
+            ],
+            "reject": [
+              "swapping abiotic and biotic labels",
+              "citing grazing as an abiotic factor"
             ]
           }
         },
@@ -770,6 +910,17 @@
                 "code": "MP2",
                 "text": "<b>Three quadrats is too small a sample</b> to be representative → take a <b>larger number of random quadrats</b> (e.g. 10 or more) to obtain a more reliable mean"
               }
+            ],
+            "accept": [
+              "random coordinates avoid bias",
+              "use 10+ quadrats for a reliable mean"
+            ],
+            "ignore": [
+              "do it more carefully"
+            ],
+            "reject": [
+              "place quadrats where clover is thickest",
+              "3 quadrats is enough if placed randomly"
             ]
           }
         }

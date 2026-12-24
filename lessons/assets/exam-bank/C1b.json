@@ -42,6 +42,16 @@
                 "code": "MP2",
                 "text": "A <b>mixture</b> contains two or more substances <b>not chemically joined</b> (separable physically)"
               }
+            ],
+            "accept": [
+              "compound elements have fixed ratio; mixture ratios can vary"
+            ],
+            "ignore": [
+              "named examples alone without particle explanation"
+            ],
+            "reject": [
+              "compounds can be separated by filtration",
+              "mixtures have chemically bonded atoms"
             ]
           }
         },
@@ -138,7 +148,14 @@
                 "code": "MP3",
                 "text": "Sample X melts <b>over a range</b> (129–134 °C, and below 136 °C), showing it is an impure mixture"
               }
-            ]
+            ],
+            "accept": [
+              "Y has a fixed melting point of 136 °C"
+            ],
+            "reject": [
+              "Sample X is pure because it melts faster"
+            ],
+            "ora": true
           }
         },
         {
@@ -250,6 +267,16 @@
                 "code": "MP3",
                 "text": "<b>Filter</b> off crystals and pat dry between filter papers (or warm place)"
               }
+            ],
+            "accept": [
+              "evaporate until crystals appear on a cold glass rod"
+            ],
+            "ignore": [
+              "references to a Bunsen flame without mentioning gentle heating"
+            ],
+            "reject": [
+              "heat the solution completely to dryness",
+              "dry crystals in a hot oven"
             ]
           }
         }
@@ -301,7 +328,8 @@
             "reject": [
               "1.54 (8.0 ÷ 5.2; Rf can never exceed 1)",
               "0.65 cm (Rf has no units)"
-            ]
+            ],
+            "ecf": "Allow ECF if student divides spot distance by an incorrect solvent-front reading using spot ÷ solvent"
           }
         },
         {
@@ -331,6 +359,16 @@
                 "code": "MP3",
                 "text": "(ii) That substance is <b>insoluble</b> in the chosen solvent"
               }
+            ],
+            "accept": [
+              "(ii) dye does not dissolve in that solvent"
+            ],
+            "ignore": [
+              "references to solvent polarity"
+            ],
+            "reject": [
+              "(i) one spot always proves 100% purity",
+              "(ii) the spot is too heavy to rise"
             ]
           }
         }
@@ -379,6 +417,16 @@
                 "code": "MP4",
                 "text": "Ink spots <b>wash / dissolve directly into the water</b> in the beaker instead of travelling up the paper"
               }
+            ],
+            "accept": [
+              "graphite in pencil is insoluble in water"
+            ],
+            "ignore": [
+              "references to pen colour without stating it dissolves"
+            ],
+            "reject": [
+              "pencil ink reacts with the dyes",
+              "submerging the line speeds up separation"
             ]
           }
         },
@@ -405,6 +453,15 @@
                 "code": "MP2",
                 "text": "Saturates the air with vapour so the solvent front rises evenly (and reduces flammable fumes)"
               }
+            ],
+            "accept": [
+              "keeps ethanol vapour inside the beaker"
+            ],
+            "ignore": [
+              "stops dust falling in"
+            ],
+            "reject": [
+              "stops oxygen reacting with the ink spots"
             ]
           }
         }
@@ -455,6 +512,16 @@
                 "code": "MP4",
                 "text": "Filter off sodium chloride crystals and dry between filter papers"
               }
+            ],
+            "accept": [
+              "warm water to dissolve salt faster before filtering"
+            ],
+            "ignore": [
+              "minor variations in drying method once crystals are filtered"
+            ],
+            "reject": [
+              "filter dry rock salt directly",
+              "boil salty filtrate completely to dryness"
             ]
           }
         },
@@ -481,6 +548,16 @@
                 "code": "MP2",
                 "text": "Otherwise salt crystallises on drying, making the sand mass artificially high / impure"
               }
+            ],
+            "accept": [
+              "removes dissolved salt trapped on the wet sand"
+            ],
+            "ignore": [
+              "references to cleaning mud off sand"
+            ],
+            "reject": [
+              "washes away the sand itself",
+              "tap water instead of distilled water"
             ]
           }
         }
@@ -545,7 +622,15 @@
                 "code": "MP2",
                 "text": "A <b>fractionating column</b> provides a temperature gradient (cooler at the top) and large surface area for repeated condensation and evaporation so the liquid with the lower boiling point distils over first"
               }
-            ]
+            ],
+            "accept": [
+              "fractionating column gives repeated vaporisation and condensation"
+            ],
+            "reject": [
+              "simple distillation separates miscible liquids with close boiling points",
+              "Fraction 2 is pure because it boils near 100 °C"
+            ],
+            "ora": true
           }
         },
         {
@@ -581,7 +666,8 @@
             "reject": [
               "adding units such as cm to Rf",
               "inverting the fraction (8.0 ÷ 5.2 = 1.54)"
-            ]
+            ],
+            "ecf": "Allow ECF for composition deduction if an incorrect Rf value still matches Fraction 1's spot"
           }
         },
         {
@@ -607,6 +693,13 @@
                 "code": "MP2",
                 "text": "The <b>solvent level (1.5 cm) is above the baseline (0.5 cm)</b>, so the sample spots would dissolve directly into the water reservoir instead of travelling up the paper"
               }
+            ],
+            "accept": [
+              "felt-tip ink is soluble and contaminates the chromatogram"
+            ],
+            "reject": [
+              "draw the baseline in ballpoint pen instead",
+              "solvent depth does not affect the baseline"
             ]
           }
         }
