@@ -7,7 +7,7 @@
 <title>Breadventure Land · Modular Showcase Hub</title>
 <link rel="icon" type="image/png" href="/favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/admin/showcase/showcase.css?v=20261224">
+<link rel="stylesheet" href="/admin/showcase/showcase.css?v=20261224b">
 </head>
 <body>
 <header>
@@ -18,7 +18,7 @@
   <a class="hsite" href="/">← Website</a>
 </header>
 <nav class="view-nav" id="viewNav" aria-label="Showcase Wings">
-  <a href="?view=hub" data-v="hub">🏠 Hub &amp; Decisions <span class="v-cnt">9</span></a>
+  <a href="?view=hub" data-v="hub">🏠 Hub &amp; Decisions <span class="v-cnt">32</span></a>
   <a href="?view=quests" data-v="quests">🌳 Quests &amp; Tree</a>
   <a href="?view=maps" data-v="maps">🗺️ Maps &amp; World</a>
   <a href="?view=story" data-v="story">📖 Story, Popups &amp; Comics</a>
@@ -60,7 +60,7 @@
 <script src="/js/diagrams.js"></script>
 <script src="/js/diagq.js"></script>
 <script src="/quiz/cards.js"></script>
-<script src="/breadventure/questing-engine.js?v=20261217b"></script>
+<script src="/breadventure/questing-engine.js?v=20261224"></script>
 <script src="/breadventure/adventurer-items.js?v=20261219"></script>
 <script src="/breadventure/adventurer-pixel.js?v=20261219"></script>
 <script src="/breadventure/bland.js?v=20261224"></script>
@@ -69,7 +69,7 @@
 <script src="/breadventure/exp-systems.js?v=20261224"></script>
 <script src="/breadventure/exp-dungeons.js?v=20261219"></script>
 <script src="/breadventure/exp-endgame.js?v=20261224"></script>
-<script src="/breadventure/adventurer-shell.js?v=20261219"></script>
+<script src="/breadventure/adventurer-shell.js?v=20261224b"></script>
 <script src="/breadventure/misconceptions.js?v=20261214b"></script>
 <script src="/admin/quest-tree-widget.js?v=20261219"></script>
 <script src="/admin/showcase/core.js?v=20261224"></script>
@@ -91,7 +91,7 @@
   document.querySelectorAll('#viewNav a[data-v]').forEach(a => a.classList.toggle('on', a.dataset.v === view));
 
   const s = document.createElement('script');
-  s.src = `/admin/showcase/view-${view}.js?v=20261224`;
+  s.src = `/admin/showcase/view-${view}.js?v=20261224b`;
   s.onload = () => {
     if (window.SC_VIEWS && typeof window.SC_VIEWS[view] === 'function') {
       window.SC_VIEWS[view]();

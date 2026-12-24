@@ -297,7 +297,7 @@ img.ui-svg{display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.18em;
 .advnav .acct .sv{font-size:11px;color:#888;font-weight:600}
 .advnav .soon{background:#111;color:#4ade80;border-radius:10px;font-size:11px;font-weight:900;padding:0 6px;line-height:17px;text-transform:uppercase;letter-spacing:.5px}
 @media(max-width:640px){.advnav{flex-wrap:wrap;overflow-x:visible;gap:4px;padding:6px 8px}.advnav .brand,.advnav .acct .nm,.advnav .acct .sv,.advnav .gap{display:none}.advnav .tab{padding:5px 7px}.advnav .tab .lbl{display:none}.advnav .cta .lbl{display:inline}.advnav .cta{font-size:14px;padding:5px 9px}.advnav .acct{margin-left:auto;padding-left:4px;border-left:0}}`;
-    document.head.appendChild(css);
+    if (!css.parentNode) document.head.appendChild(css);
     const noMission = !QE.revisedToday();   // the "!" goes once the day's revision is done: a mission or today's flashcards
     const n = document.createElement('nav');
     n.className = 'advnav';
@@ -375,8 +375,9 @@ img.ui-svg{display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.18em;
   /* ---------- story & dialogue pop-ups (Chapters 1–3, landmarks, NPC cameos & clues) ---------- */
   function storyModal(html, btn, onClose) {
     const css = document.getElementById('advStoryCss') || Object.assign(document.createElement('style'), { id: 'advStoryCss', textContent: `.advstory{position:fixed;inset:0;background:rgba(12,11,18,.78);backdrop-filter:blur(2px);z-index:200;display:flex;align-items:center;justify-content:center;padding:16px}
-.advstory .bx{background:#fffaf0;color:#111;border:4px solid #111;box-shadow:8px 8px 0 #0009;max-width:620px;width:100%;max-height:90vh;overflow:auto;padding:20px 22px;font-family:Barlow,Arial,sans-serif;animation:advPop .18s ease-out}
-@keyframes advPop{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+.advstory .bx{background:#fffaf0;color:#111;border:4px solid #111;box-shadow:8px 8px 0 #0009;max-width:620px;width:100%;max-height:90vh;overflow:auto;padding:20px 22px;font-family:Barlow,Arial,sans-serif;opacity:1;animation:advPop .18s ease-out}
+@keyframes advPop{from{transform:translateY(8px) scale(.98)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){.advstory .bx{animation:none}}
 .advstory .ch{font-weight:800;letter-spacing:2px;font-size:12px;text-transform:uppercase;color:#b45309}
 .advstory h2{font:900 30px 'Barlow Condensed',Arial;text-transform:uppercase;line-height:1;margin:3px 0 10px;color:#111}
 .advstory .pics{display:flex;align-items:flex-end;justify-content:center;gap:14px;background:linear-gradient(#cfe8f7 0 60%,#b9d77f 60%);border:2.5px solid #111;padding:12px;margin-bottom:12px;min-height:110px}
@@ -406,7 +407,7 @@ img.ui-svg{display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.18em;
 .advstory .go{display:block;width:100%;margin-top:14px;background:#facc15;color:#111;border:2.5px solid #111;box-shadow:0 3px 0 #000;font:800 18px Barlow,Arial;padding:10px;cursor:pointer}
 .advstory .go:hover{background:#fde047}
 .advstory .mk{margin-top:10px;font-size:12px;color:#777;text-align:center}.advstory .mk button{font:inherit;background:none;border:1px solid #aaa;padding:2px 6px;cursor:pointer}` });
-    document.head.appendChild(css);
+    if (!css.parentNode) document.head.appendChild(css);
     const m = document.createElement('div');
     m.className = 'advstory'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true');
     m.innerHTML = `<div class="bx">${html}<button class="go">${btn}</button></div>`;

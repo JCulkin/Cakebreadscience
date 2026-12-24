@@ -446,3 +446,26 @@ body{padding-bottom:72px}
 .wb-bar i{display:block;height:100%;background:#e11d48}
 .wb-vs{position:relative;z-index:1;font:900 28px/1 'Barlow Condensed',sans-serif;color:#fff;-webkit-text-stroke:1.5px #111;text-shadow:2px 2px 0 #111;align-self:center}
 .wb-quote{position:absolute;top:8px;right:10px;z-index:2;max-width:min(70%,330px);background:#fff;border:2px solid #111;border-radius:10px;padding:4px 10px;font:700 13px/1.25 Barlow,Arial;font-style:italic;color:#111;box-shadow:2px 2px 0 rgba(0,0,0,.28)}
+/* Decisions Quick-Jump Pills + Wave E Interactive Prototypes */
+.dec-jumps{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.dec-jumps a{text-decoration:none;font:800 12px Barlow,Arial;padding:4px 10px;border:2px solid #111;background:#fff;color:#111;border-radius:999px;box-shadow:2px 2px 0 #111;transition:transform .1s}
+.dec-jumps a:hover{background:#facc15;transform:translate(-1px,-1px)}
+.boss-stage-demo{position:relative;min-height:200px;border:2.5px solid #111;border-radius:3px;background-size:cover;background-position:center;image-rendering:pixelated;display:flex;flex-direction:column;justify-content:space-between;padding:10px 12px;overflow:hidden}
+.boss-stage-demo::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,18,.38) 0%,rgba(10,10,18,.08) 45%,rgba(10,10,18,.68) 100%);pointer-events:none}
+.boss-stage-demo>*{position:relative;z-index:1}
+.dex-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:9px}
+.dex-card{border:2.5px solid #111;border-radius:5px;background:#fffdf5;padding:9px;display:flex;flex-direction:column;gap:5px;position:relative;box-shadow:3px 3px 0 #111}
+.dex-card.locked{background:#18181b;color:#a1a1aa;border-color:#3f3f46}
+.dex-card .dex-art{height:82px;display:grid;place-items:center;background:radial-gradient(circle,#fef9c3 0%,#e2e8f0 100%);border:1.5px solid #111;border-radius:3px;overflow:hidden;position:relative}
+.dex-card.locked .dex-art{background:#09090b;border-color:#3f3f46}
+.dex-card.locked .dex-art img{filter:brightness(0) invert(.2);opacity:.75}
+.dex-stamp{position:absolute;top:5px;right:5px;font:900 9.5px ui-monospace,monospace;padding:2px 5px;border-radius:3px;border:1.5px solid #111;transform:rotate(4deg)}
+.dex-stamp.ok{background:#86efac;color:#14532d}
+.dex-stamp.live{background:#fde047;color:#713f12}
+.dex-stamp.unk{background:#27272a;color:#a1a1aa;border-color:#52525b}
+.gazette{background:#fbf5e6;border:3px solid #111;box-shadow:4px 4px 0 #111;padding:12px 14px;color:#1c1917}
+.gazette-mast{border-top:3px double #111;border-bottom:3px double #111;padding:5px 0;text-align:center;margin-bottom:9px}
+.gazette-mast b{display:block;font:900 24px/1 'Barlow Condensed',serif;letter-spacing:1.2px;text-transform:uppercase}
+.gazette-mast span{font:700 11px ui-monospace,monospace;color:#57534e;text-transform:uppercase}
+.gazette-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:9px;margin-top:8px}
+.gazette-box{background:#fffdf9;border:1.5px solid #111;padding:7px 9px;font-size:12.5px}
