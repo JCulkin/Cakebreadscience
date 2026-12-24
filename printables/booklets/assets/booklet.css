@@ -5,8 +5,8 @@
 .ps .cover { justify-content: flex-start; }
 .ps .cv-band {
   position: relative; overflow: hidden;
-  margin: -9mm -12mm 0; padding: 10mm 92mm 8mm 12mm;
-  min-height: 58mm;
+  margin: -9mm -12mm 0; padding: 7.5mm 92mm 6.5mm 12mm;
+  min-height: 49mm;
   display: flex; flex-direction: column; justify-content: center;
   background: var(--primary-color); color: #fff;
   -webkit-print-color-adjust: exact; print-color-adjust: exact;
@@ -33,20 +33,55 @@
   .ps .cv-strip i:nth-child(2), .ps .cv-strip i:nth-child(4) { background: #666 !important; }
   .ps .cv-strip i:nth-child(3) { background: #ccc !important; }
 }
-.ps .cv-name { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 6mm; margin: 5mm 0 4mm; font-size: 10.5pt; }
-.ps .cv-name div { border-bottom: 1px solid #111; padding-bottom: 1mm; }
-.ps .cv-cols { display: grid; grid-template-columns: 1.15fr 1fr; gap: 7mm; }
-.ps .cv-box { border: 1.5px solid var(--accent-color); border-radius: 2mm; padding: 2.5mm 3.5mm; }
-.ps .cv-box h3 { margin: 0 0 1.5mm; font-size: 10.5pt; color: var(--primary-color); text-transform: uppercase; letter-spacing: .5px; }
-.ps .contents { width: 100%; font-size: 10pt; }
-.ps .contents td { padding: 1.1mm 0; border-bottom: 1px dotted #bbb; vertical-align: top; }
-.ps .contents td.l { font-weight: bold; color: var(--primary-color); width: 7mm; }
-.ps .contents td.p { text-align: right; width: 12mm; font-weight: bold; }
-.ps .contents td.s { color: #555; font-size: 8.5pt; width: 22mm; }
-.ps .speclist { font-size: 8.6pt; line-height: 1.3; margin: 0; padding-left: 4mm; }
-.ps .speclist li { margin-bottom: .9mm; }
+.ps .cv-name { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 6mm; margin: 3.5mm 0 2.8mm; font-size: 10pt; }
+.ps .cv-name div { border-bottom: 1px solid #111; padding-bottom: .8mm; }
+.ps .cv-cols { display: grid; grid-template-columns: 1.32fr 1fr; gap: 5mm; }
+.ps .cv-box { border: 1.5px solid var(--accent-color); border-radius: 2mm; padding: 2mm 3mm; }
+.ps .cv-box h3 { margin: 0 0 1.2mm; font-size: 10pt; color: var(--primary-color); text-transform: uppercase; letter-spacing: .5px; }
+.ps .contents { width: 100%; font-size: 9.1pt; border: none; border-collapse: collapse; margin: 0; display: table; }
+.ps .contents td, .ps .contents th { border: none; padding: .75mm .7mm; border-bottom: 1px dotted #bbb; vertical-align: top; }
+.ps .contents tr:last-child td { border-bottom: none; }
+.ps .contents td.l { font-weight: bold; color: var(--primary-color); width: 8mm; }
+.ps .contents td.m { text-align: right; width: 13mm; color: #444; font-size: 8.6pt; white-space: nowrap; }
+.ps .contents td.p { text-align: right; width: 10mm; font-weight: bold; }
+.ps .contents td.s { color: #555; font-size: 8.4pt; width: 22mm; white-space: nowrap; }
+.ps:not(.ps-ms) table { display: table; overflow: visible; }
+.ps:not(.ps-ms) .mk { float: right; }
+
+/* Exam-bridge cover timing & part banners */
+.ps .timing-strip {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5mm;
+  margin: 0 0 2.8mm; padding: 1.6mm 2.8mm;
+  border: 1.5px solid #111; border-radius: 1.8mm; background: #f8f7f3;
+  font-size: 8.5pt; line-height: 1.22;
+}
+.ps .timing-strip b { display: block; font-size: 10pt; color: #111; }
+.ps .timing-strip span { color: #444; font-size: 8pt; text-transform: uppercase; letter-spacing: .4px; font-weight: 700; }
+.ps .part-ban {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 3mm;
+  background: #111; color: #fff; padding: 1.3mm 3mm; margin: 0 0 2.2mm;
+  font-size: 9.5pt; font-weight: 800; letter-spacing: .4px; text-transform: uppercase;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.ps .part-ban small { font-weight: 600; font-size: 8.2pt; text-transform: none; letter-spacing: 0; color: #e5e5e5; }
+@media print {
+  .ps .part-ban { background: #eee !important; color: #111 !important; border: 1.5pt solid #111; }
+  .ps .part-ban small { color: #222 !important; }
+}
+.ps .trap-q {
+  border: 1px solid #666; border-left: 3.5px solid var(--primary-color);
+  background: #fafafa; border-radius: 1.2mm; padding: 1.4mm 2.5mm; margin: 1.4mm 0 0; font-size: 9.3pt;
+}
+.ps .trap-q .claim { font-style: italic; color: #222; margin: .5mm 0; }
+.ps .end-exam {
+  text-align: center; font-weight: 800; font-size: 9.5pt; letter-spacing: 1.5px;
+  text-transform: uppercase; border-top: 1.5px solid #111; border-bottom: 1.5px solid #111;
+  padding: 1.2mm 0; margin: 3mm auto 2mm; width: 64mm; color: #111;
+}
+.ps .speclist { font-size: 8.2pt; line-height: 1.24; margin: 0; padding-left: 4mm; }
+.ps .speclist li { margin-bottom: .55mm; }
 .ps .speclist b { color: var(--primary-color); }
-.ps .legend { font-size: 9pt; display: grid; gap: 1.2mm; }
+.ps .legend { font-size: 8.7pt; display: grid; gap: 1mm; }
 .ps .tracker { width: 100%; font-size: 9pt; margin-top: 2mm; }
 .ps .tracker th, .ps .tracker td { border: 1px solid #888; padding: 1mm 1.5mm; text-align: center; }
 .ps .tracker th { background: var(--accent-light); color: var(--primary-color); }
@@ -93,6 +128,14 @@
 .ps.ps-ms .msq li { margin-bottom: .3mm; }
 .ps.ps-ms .cols { column-count: 2; column-gap: 6mm; }
 .ps.ps-ms .tab td.a { color: var(--ps-answer); font-weight: bold; background: var(--ps-answer-bg); }
+.ps.ps-ms .bdg {
+  display: inline-block; font-size: 8pt; font-weight: 800; text-transform: uppercase;
+  letter-spacing: .4px; padding: 0 1.4mm; border-radius: .8mm; border: 1px solid #444;
+  margin-right: .8mm; color: #111; background: #f3f3f3;
+}
+.ps.ps-ms .bdg.rej { border-color: #8a1c1c; color: #8a1c1c; background: #fff5f5; }
+.ps.ps-ms .bdg.acc { border-color: #1a6b2a; color: #1a6b2a; background: #f2fbf4; }
+.ps .dg svg { max-width: 100%; max-height: 100%; width: auto; height: auto; display: block; margin: 0 auto; }
 .ps .dc svg { width: 100%; height: 100%; }
 .ps .nacl svg { max-height: 44mm !important; }
 .ps .lat-bar { display: none !important; }

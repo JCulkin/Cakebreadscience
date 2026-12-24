@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" width="800" height="300" role="img" aria-label="Simple line art of a plant cell and an enzyme active site">
+  <g fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round" opacity="0.34">
+    <!-- Left motif: Minimalist plant cell (B2.2) with cell wall, vacuole, nucleus and chloroplasts -->
+    <g transform="translate(534,150)">
+      <rect x="-58" y="-76" width="116" height="152" rx="18" stroke-width="4.5"/>
+      <rect x="-48" y="-66" width="96" height="132" rx="12" stroke-width="2.8"/>
+      <!-- Central permanent vacuole -->
+      <rect x="-26" y="-42" width="44" height="84" rx="14" stroke-width="3.2"/>
+      <!-- Nucleus -->
+      <circle cx="30" cy="-26" r="13" stroke-width="3.4"/>
+      <circle cx="30" cy="-26" r="3.6" fill="#ffffff" stroke="none"/>
+      <!-- Chloroplasts -->
+      <ellipse cx="-34" cy="-48" rx="9" ry="5" transform="rotate(-25 -34 -48)" stroke-width="2.6"/>
+      <ellipse cx="28" cy="36" rx="9" ry="5" transform="rotate(20 28 36)" stroke-width="2.6"/>
+      <ellipse cx="-30" cy="50" rx="9" ry="5" transform="rotate(12 -30 50)" stroke-width="2.6"/>
+    </g>
+
+    <!-- Right motif: Enzyme active-site lock-and-key (B2.10) -->
+    <g transform="translate(702,154)">
+      <!-- Enzyme body with complementary V-notch active site -->
+      <path d="M -38 -42 A 54 54 0 1 0 38 -42 L 18 -14 L 0 -30 L -18 -14 Z" stroke-width="4.4"/>
+      <!-- Substrate poised above active site -->
+      <path d="M -22 -58 L 0 -76 L 22 -58 L 14 -38 L 0 -50 L -14 -38 Z" stroke-width="3.6" stroke-dasharray="1 0"/>
+      <!-- Directional docking arrow -->
+      <path d="M 0 -34 L 0 -22 M -5 -27 L 0 -21 L 5 -27" stroke-width="2.8"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" width="800" height="300" role="img" aria-label="Greyscale line art of a dicot leaf and gas-evolution flask">
+  <g fill="none" stroke="#1a1a1a" stroke-linecap="round" stroke-linejoin="round" opacity="0.28">
+    <g transform="translate(536,152) rotate(-18)">
+      <path d="M 0 -78 C 48 -46 52 28 0 72 C -52 28 -48 -46 0 -78 Z" stroke-width="4.5"/>
+      <path d="M 0 -74 L 0 92" stroke-width="3.6"/>
+      <path d="M 0 -36 L 28 -52 M 0 -32 L -28 -48 M 0 0 L 34 -18 M 0 4 L -34 -14 M 0 36 L 26 20 M 0 40 L -26 24" stroke-width="2.8"/>
+    </g>
+    <g transform="translate(700,152)">
+      <path d="M -18 -72 L 18 -72 M -13 -72 L -13 -32 L -52 54 A 12 12 0 0 0 -41 72 L 41 72 A 12 12 0 0 0 52 54 L 13 -32 L 13 -72" stroke-width="4.4"/>
+      <path d="M -36 22 Q -18 17 0 22 T 36 22" stroke-width="2.8"/>
+      <circle cx="-10" cy="48" r="5.5" stroke-width="2.8"/>
+      <circle cx="12" cy="36" r="4.5" stroke-width="2.6"/>
+      <circle cx="-2" cy="4" r="4" stroke-width="2.6"/>
+      <circle cx="4" cy="-20" r="3.4" fill="#1a1a1a" stroke="none"/>
+    </g>
+  </g>
+</svg>

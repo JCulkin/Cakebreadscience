@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=820">
+<meta name="robots" content="noindex, nofollow">
+<meta name="author" content="Cakebread Science">
+<link rel="icon" type="image/png" href="/favicon.png">
+<title>1c2 · Vehicle Stopping Distances</title>
+<link rel="stylesheet" href="../../../../css/physics.css">
+<link rel="stylesheet" href="../../../../css/print-sheet.css">
+<style>
+  .ps .grid td.ka { color: var(--ps-answer); font-weight: bold; background: var(--ps-answer-bg); }
+  .ps .grid td.ex, .ps .ex { color: var(--ps-example); font-style: italic; }
+  .ps .grid td.l, .ps .grid th.l { text-align: left; }
+  .ps .rule { font-size: 9.4pt; line-height: 1.32; }
+  .ps .rule b { color: var(--primary-color); }
+  .ps .bank { display: inline-block; border: 1px solid var(--accent-border); background: var(--accent-lighter); padding: .35mm 2mm; margin: .4mm .5mm; font-weight: bold; font-size: 8.9pt; }
+  .ps .gap { display: inline-block; border-bottom: 1px solid #111; width: 24mm; }
+  .ps .gap.s { width: 14mm; } .ps .gap.l { width: 38mm; }
+  .ps .fill { line-height: 2.0; font-size: 9.8pt; }
+  .ps .fig { text-align: center; margin: 1mm 0; }
+  .ps .q2 { margin-top: 1.5mm; font-size: 9.7pt; }
+  .ps .qn { font-weight: bold; color: var(--primary-color); }
+  .ps .example { border: 1.5px solid var(--ps-example); border-radius: 1.8mm; padding: 1.3mm 2.8mm; color: #111; font-size: 9.2pt; margin: 1.2mm 0; }
+  .ps .example .t { font-weight: bold; font-size: 8.6pt; text-transform: uppercase; letter-spacing: .5px; color: var(--ps-example); }
+  .ps .mk { float: right; font-size: 8.5pt; color: #333; font-weight: bold; }
+  .ps .grid.h7 td { height: 7mm; } .ps .grid.h8 td { height: 8mm; } .ps .grid.h9 td { height: 9mm; } .ps .grid.h10 td { height: 10mm; } .ps .grid.h12 td { height: 12mm; }
+  .ps .lines-b i { display: block; height: 6.6mm; border-bottom: 1px dotted #555; }
+  .ps .lines-b.grow { flex: 1 1 0; min-height: 13mm; overflow: hidden; }
+  .ps .mistake.grow { flex: 1 1 auto; display: flex; flex-direction: column; }
+  .ps .mistake.grow .lines-b { flex: 1 1 0; min-height: 13mm; overflow: hidden; }
+  .ps .work.grow { flex: 1 1 auto; min-height: 22mm; }
+  .ps .pill-choice { border: 1px solid #777; padding: 0 2mm; border-radius: 3mm; display: inline-block; margin: 0 .5mm; }
+</style>
+</head>
+<body class="ps">
+<div class="screen-links"><a href="../../ks4.html">← KS4 worksheets</a><a href="1c2_terminal_velocity_springs_sa_ms.html">Mark scheme →</a><span class="review-chip"></span></div>
+
+<!-- ================= SIDE 1 ================= -->
+<div class="page">
+  <div class="header">
+    <div class="titles">
+      <h1>1c2 · Vehicle Stopping Distances</h1>
+      <div class="ps-sub">IGCSE Edexcel Physics · KS4 · <span class="ctag">Single Award</span></div>
+      <div class="ps-spec">1.19–1.20 · Single Award: thinking distance, braking distance and factors affecting stopping distance</div>
+    </div>
+    <div class="name">Name: <span></span></div>
+  </div>
+
+  <div class="reminder">
+    <div class="rule"><b>stopping distance = thinking distance + braking distance</b><br>
+    <b>Thinking distance:</b> distance travelled during the driver’s reaction time (before hitting the brakes).<br>
+    <b>Braking distance:</b> distance travelled while the brakes are slowing the car down to a stop.</div>
+  </div>
+  <h2>A &nbsp;Complete the Highway Code table <small>first row done for you</small></h2>
+  <div class="fig"><svg viewBox="0 0 420 228" xmlns="http://www.w3.org/2000/svg" style="width:96mm;height:auto;display:block;margin:0 auto"><line x1="80" y1="10" x2="80" y2="162" stroke="#d8d3c4" stroke-width="1"/><text x="80" y="178" font-size="11" text-anchor="middle" style="font-family:Barlow,Arial,sans-serif">0</text><line x1="112" y1="10" x2="112" y2="162" stroke="#d8d3c4" stroke-width="0.5"/><line x1="144" y1="10" x2="144" y2="162" stroke="#d8d3c4" stroke-width="1"/><text x="144" y="178" font-size="11" text-anchor="middle" style="font-family:Barlow,Arial,sans-serif">20</text><line x1="176" y1="10" x2="176" y2="162" stroke="#d8d3c4" stroke-width="0.5"/><line x1="208" y1="10" x2="208" y2="162" stroke="#d8d3c4" stroke-width="1"/><text x="208" y="178" font-size="11" text-anchor="middle" style="font-family:Barlow,Arial,sans-serif">40</text><line x1="240" y1="10" x2="240" y2="162" stroke="#d8d3c4" stroke-width="0.5"/><line x1="272" y1="10" x2="272" y2="162" stroke="#d8d3c4" stroke-width="1"/><text x="272" y="178" font-size="11" text-anchor="middle" style="font-family:Barlow,Arial,sans-serif">60</text><line x1="304" y1="10" x2="304" y2="162" stroke="#d8d3c4" stroke-width="0.5"/><line x1="336" y1="10" x2="336" y2="162" stroke="#d8d3c4" stroke-width="1"/><text x="336" y="178" font-size="11" text-anchor="middle" style="font-family:Barlow,Arial,sans-serif">80</text><line x1="368" y1="10" x2="368" y2="162" stroke="#d8d3c4" stroke-width="0.5"/><line x1="400" y1="10" x2="400" y2="162" stroke="#d8d3c4" stroke-width="1"/><text x="400" y="178" font-size="11" text-anchor="middle" style="font-family:Barlow,Arial,sans-serif">100</text><text x="72" y="39" font-size="12" text-anchor="end" font-weight="700" style="font-family:Barlow,Arial,sans-serif">30 mph</text><rect x="80" y="22" width="28.799999999999997" height="24" fill="#fde68a" stroke="#111"/><rect x="108.8" y="22" width="44.800000000000026" height="24" fill="#fca5a5" stroke="#111"/><text x="72" y="83" font-size="12" text-anchor="end" font-weight="700" style="font-family:Barlow,Arial,sans-serif">60 mph</text><rect x="80" y="66" width="57.599999999999994" height="24" fill="#fde68a" stroke="#111"/><rect x="137.6" y="66" width="176.00000000000003" height="24" fill="#fca5a5" stroke="#111"/><text x="72" y="127" font-size="12" text-anchor="end" font-weight="700" style="font-family:Barlow,Arial,sans-serif">70 mph</text><rect x="80" y="110" width="67.19999999999999" height="24" fill="#fde68a" stroke="#111"/><rect x="147.2" y="110" width="240" height="24" fill="#fca5a5" stroke="#111"/><text x="250" y="198" font-size="12" text-anchor="middle" font-weight="600" style="font-family:Barlow,Arial,sans-serif">Distance (m)</text><rect x="80" y="208" width="14" height="12" fill="#fde68a" stroke="#111"/><text x="100" y="218" font-size="11" text-anchor="start" style="font-family:Barlow,Arial,sans-serif">thinking distance</text><rect x="230" y="208" width="14" height="12" fill="#fca5a5" stroke="#111"/><text x="250" y="218" font-size="11" text-anchor="start" style="font-family:Barlow,Arial,sans-serif">braking distance</text></svg></div>
+  <table class="grid h9" style="margin-top:1mm">
+    <tr><th>Speed</th><th>Thinking distance (m)</th><th>Braking distance (m)</th><th>Total stopping distance (m)</th></tr>
+    <tr><td class="ex">30 mph (13 m/s)</td><td class="ex">9 m</td><td class="ex">14 m</td><td class="ex">23 m</td></tr>
+    <tr><td>40 mph (18 m/s)</td><td>12 m</td><td>24 m</td><td></td></tr>
+    <tr><td>50 mph (22 m/s)</td><td>15 m</td><td></td><td>53 m</td></tr>
+    <tr><td>60 mph (27 m/s)</td><td></td><td>55 m</td><td>73 m</td></tr>
+    <tr><td>70 mph (31 m/s)</td><td>21 m</td><td>75 m</td><td></td></tr>
+  </table>
+  <div class="foot">Side 1 of 2 · Turn over →</div>
+</div>
+
+<!-- ================= SIDE 2 ================= -->
+<div class="page">
+
+  <h2 style="margin-top:0">B &nbsp;Which distance does each factor affect? <small>tick one column per row</small></h2>
+  <table class="grid h9">
+    <tr><th class="l">Factor</th><th>Increases thinking distance</th><th>Increases braking distance</th><th>Increases BOTH</th></tr>
+    <tr><td class="l ex">1. Driver has drunk alcohol</td><td class="ex">✓</td><td></td><td></td></tr>
+    <tr><td class="l">2. Wet or icy road surface</td><td></td><td></td><td></td></tr>
+    <tr><td class="l">3. Car travelling at higher speed</td><td></td><td></td><td></td></tr>
+    <tr><td class="l">4. Driver is tired or looking at a phone</td><td></td><td></td><td></td></tr>
+    <tr><td class="l">5. Worn brake pads or bald tyres</td><td></td><td></td><td></td></tr>
+    <tr><td class="l">6. Heavy load of passengers and suitcases</td><td></td><td></td><td></td></tr>
+  </table>
+  <h2>C &nbsp;Reaction-time calculations <small>thinking distance = speed × reaction time</small></h2>
+  <div class="example"><div class="t">Worked example</div>At <b>20 m/s</b> with a reaction time of <b>0.60 s</b>: &nbsp; thinking distance = 20 × 0.60 = <b>12 m</b>.</div>
+  <div class="q2"><span class="qn">C1.</span> An alert driver travels at <b>15 m/s</b> with a reaction time of <b>0.60 s</b>. Calculate her thinking distance. If braking takes <b>18 m</b>, find her total stopping distance.</div>
+  <div class="work" style="height:20mm"></div>
+  <div class="final">thinking = <span style="width:22mm"></span> m &nbsp;·&nbsp; stopping = <span style="width:22mm"></span> m</div>
+  <div class="q2"><span class="qn">C2.</span> When tired, the same driver’s reaction time doubles to <b>1.20 s</b> at 15 m/s on the same dry road (braking still 18 m). Calculate her new thinking distance and total stopping distance.</div>
+  <div class="work grow" style="height:20mm"></div>
+  <div class="final">thinking = <span style="width:22mm"></span> m &nbsp;·&nbsp; stopping = <span style="width:22mm"></span> m</div>
+  <h2>D &nbsp;Spot the mistake</h2>
+  <div class="mistake">
+    A student says: <span class="student">“Rain makes the road slippery, so the driver takes longer to react and thinking distance gets longer.”</span>
+    Complete the correction using the word bank: <span class="bank">braking</span> <span class="bank">friction</span> <span class="bank">unchanged</span><br>
+    <div class="fill">Rain does not change the driver’s brain, so thinking distance is <span class="gap"></span>. Rain reduces <span class="gap"></span> between tyres and road, which increases <span class="gap"></span> distance.</div>
+  </div>
+  <div class="foot">Side 2 of 2</div>
+</div>
+<script src="/js/home-link.js" data-back="/printables/worksheets/science.html#ks4" data-back-label="Science worksheets"></script>
+<script src="/printables/worksheets/sheet-links.js" defer></script>
+</body>
+</html>

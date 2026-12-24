@@ -86,6 +86,14 @@
       try { el.innerHTML = graph(JSON.parse(el.dataset.g)); }
       catch (e) { el.textContent = "Graph error: " + e.message; console.error(e, el.dataset.g); }
     });
+    if (typeof DG !== "undefined" && DG && typeof DG.make === "function") {
+      (root || document).querySelectorAll(".dg[data-dg]").forEach(el => {
+        try {
+          const d = DG.make(el.dataset.dg, el.dataset.hard === "1" || el.dataset.hard === "true", Number(el.dataset.seed) || 1);
+          if (d && d.svg) el.innerHTML = d.svg;
+        } catch (e) { console.error("DG.make error", el.dataset.dg, e); }
+      });
+    }
     const L = window.Lesson;
     if (L && L.molSVG) {
       (root || document).querySelectorAll(".dc[data-mol]").forEach(el => {

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=820">
+<meta name="robots" content="noindex, nofollow">
+<meta name="author" content="Cakebread Science">
+<link rel="icon" type="image/png" href="/favicon.png">
+<title>1c2 · Stopping Distance, Terminal Velocity &amp; Springs</title>
+<link rel="stylesheet" href="../../../../css/physics.css">
+<link rel="stylesheet" href="../../../../css/print-sheet.css">
+<style>
+  .ps .grid td.ka { color: var(--ps-answer); font-weight: bold; background: var(--ps-answer-bg); }
+  .ps .grid td.ex, .ps .ex { color: var(--ps-example); font-style: italic; }
+  .ps .grid td.l, .ps .grid th.l { text-align: left; }
+  .ps .rule { font-size: 9.4pt; line-height: 1.32; }
+  .ps .rule b { color: var(--primary-color); }
+  .ps .bank { display: inline-block; border: 1px solid var(--accent-border); background: var(--accent-lighter); padding: .35mm 2mm; margin: .4mm .5mm; font-weight: bold; font-size: 8.9pt; }
+  .ps .gap { display: inline-block; border-bottom: 1px solid #111; width: 24mm; }
+  .ps .gap.s { width: 14mm; } .ps .gap.l { width: 38mm; }
+  .ps .fill { line-height: 2.0; font-size: 9.8pt; }
+  .ps .fig { text-align: center; margin: 1mm 0; }
+  .ps .q2 { margin-top: 1.5mm; font-size: 9.7pt; }
+  .ps .qn { font-weight: bold; color: var(--primary-color); }
+  .ps .example { border: 1.5px solid var(--ps-example); border-radius: 1.8mm; padding: 1.3mm 2.8mm; color: #111; font-size: 9.2pt; margin: 1.2mm 0; }
+  .ps .example .t { font-weight: bold; font-size: 8.6pt; text-transform: uppercase; letter-spacing: .5px; color: var(--ps-example); }
+  .ps .mk { float: right; font-size: 8.5pt; color: #333; font-weight: bold; }
+  .ps .grid.h7 td { height: 7mm; } .ps .grid.h8 td { height: 8mm; } .ps .grid.h9 td { height: 9mm; } .ps .grid.h10 td { height: 10mm; } .ps .grid.h12 td { height: 12mm; }
+  .ps .lines-b i { display: block; height: 6.6mm; border-bottom: 1px dotted #555; }
+  .ps .lines-b.grow { flex: 1 1 0; min-height: 13mm; overflow: hidden; }
+  .ps .mistake.grow { flex: 1 1 auto; display: flex; flex-direction: column; }
+  .ps .mistake.grow .lines-b { flex: 1 1 0; min-height: 13mm; overflow: hidden; }
+  .ps .work.grow { flex: 1 1 auto; min-height: 22mm; }
+  .ps .pill-choice { border: 1px solid #777; padding: 0 2mm; border-radius: 3mm; display: inline-block; margin: 0 .5mm; }
+</style>
+</head>
+<body class="ps">
+<div class="screen-links"><a href="../../ks4.html">← KS4 worksheets</a><a href="1c2_terminal_velocity_springs_ms.html">Mark scheme →</a><a href="1c2_terminal_velocity_springs_sa.html">Single Award version →</a><span class="review-chip"></span></div>
+
+<!-- ================= SIDE 1 ================= -->
+<div class="page">
+  <div class="header">
+    <div class="titles">
+      <h1>1c2 · Stopping Distance, Terminal Velocity &amp; Springs</h1>
+      <div class="ps-sub">IGCSE Edexcel Physics · KS4 · <span class="ctag">Double Award</span></div>
+      <div class="ps-spec">1.19–1.24 · stopping distances, falling objects and terminal velocity, Hooke’s law practical and elasticity</div>
+    </div>
+    <div class="name">Name: <span></span></div>
+  </div>
+
+  <div class="reminder">
+    <div class="rule"><b>stopping distance = thinking distance + braking distance</b> &nbsp;·&nbsp; <b>Terminal velocity:</b> upward drag = downward weight (zero resultant force) &nbsp;·&nbsp; <b>Hooke’s law:</b> extension is proportional to force in the initial straight-line region (extension = stretched length − unstretched length).</div>
+  </div>
+  <h2>A &nbsp;Stopping distances &amp; road safety</h2>
+  <div class="two" style="grid-template-columns:86mm 1fr;align-items:center">
+    <div class="fig"><svg viewBox="0 0 420 228" xmlns="http://www.w3.org/2000/svg" style="width:84mm;height:auto;display:block;margin:0 auto"><line x1="80" y1="10" x2="80" y2="162" stroke="#d8d3c4" stroke-width="1"/><text x="80" y="178" font-size="11" text-anchor="middle" style="font-family:Barlow,Arial,sans-serif">0</text><line x1="112" y1="10" x2="112" y2="162" stroke="#d8d3c4" stroke-width="0.5"/><line x1="144" y1="10" x2="144" y2="162" stroke="#d8d3c4" stroke-width="1"/><text x="144" y="178" font-size="11" text-anchor="middle" style="font-family:Barlow,Arial,sans-serif">20</text><line x1="176" y1="10" x2="176" y2="162" stroke="#d8d3c4" stroke-width="0.5"/><line x1="208" y1="10" x2="208" y2="162" stroke="#d8d3c4" stroke-width="1"/><text x="208" y="178" font-size="11" text-anchor="middle" style="font-family:Barlow,Arial,sans-serif">40</text><line x1="240" y1="10" x2="240" y2="162" stroke="#d8d3c4" stroke-width="0.5"/><line x1="272" y1="10" x2="272" y2="162" stroke="#d8d3c4" stroke-width="1"/><text x="272" y="178" font-size="11" text-anchor="middle" style="font-family:Barlow,Arial,sans-serif">60</text><line x1="304" y1="10" x2="304" y2="162" stroke="#d8d3c4" stroke-width="0.5"/><line x1="336" y1="10" x2="336" y2="162" stroke="#d8d3c4" stroke-width="1"/><text x="336" y="178" font-size="11" text-anchor="middle" style="font-family:Barlow,Arial,sans-serif">80</text><line x1="368" y1="10" x2="368" y2="162" stroke="#d8d3c4" stroke-width="0.5"/><line x1="400" y1="10" x2="400" y2="162" stroke="#d8d3c4" stroke-width="1"/><text x="400" y="178" font-size="11" text-anchor="middle" style="font-family:Barlow,Arial,sans-serif">100</text><text x="72" y="39" font-size="12" text-anchor="end" font-weight="700" style="font-family:Barlow,Arial,sans-serif">30 mph</text><rect x="80" y="22" width="28.799999999999997" height="24" fill="#fde68a" stroke="#111"/><rect x="108.8" y="22" width="44.800000000000026" height="24" fill="#fca5a5" stroke="#111"/><text x="72" y="83" font-size="12" text-anchor="end" font-weight="700" style="font-family:Barlow,Arial,sans-serif">60 mph</text><rect x="80" y="66" width="57.599999999999994" height="24" fill="#fde68a" stroke="#111"/><rect x="137.6" y="66" width="176.00000000000003" height="24" fill="#fca5a5" stroke="#111"/><text x="72" y="127" font-size="12" text-anchor="end" font-weight="700" style="font-family:Barlow,Arial,sans-serif">70 mph</text><rect x="80" y="110" width="67.19999999999999" height="24" fill="#fde68a" stroke="#111"/><rect x="147.2" y="110" width="240" height="24" fill="#fca5a5" stroke="#111"/><text x="250" y="198" font-size="12" text-anchor="middle" font-weight="600" style="font-family:Barlow,Arial,sans-serif">Distance (m)</text><rect x="80" y="208" width="14" height="12" fill="#fde68a" stroke="#111"/><text x="100" y="218" font-size="11" text-anchor="start" style="font-family:Barlow,Arial,sans-serif">thinking distance</text><rect x="230" y="208" width="14" height="12" fill="#fca5a5" stroke="#111"/><text x="250" y="218" font-size="11" text-anchor="start" style="font-family:Barlow,Arial,sans-serif">braking distance</text></svg></div>
+    <div>
+      <div class="q2"><span class="qn">A1.</span> Sort these factors into whether they increase <b>thinking distance only</b>, <b>braking distance only</b>, or <b>both</b>:<br><i>icy road · tired driver · higher speed · worn tyres · alcohol · heavier load</i></div>
+      <table class="grid h8" style="margin-top:1mm;font-size:8.8pt">
+        <tr><th>Thinking only</th><th>Braking only</th><th>Both</th></tr>
+        <tr><td></td><td></td><td></td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="q2"><span class="qn">A2.</span> A car travels at <b>22 m/s</b>. The driver has a reaction time of <b>0.70 s</b> and the braking distance is <b>34 m</b>. Calculate the thinking distance and the total stopping distance.</div>
+  <div class="lines-b"><i></i><i></i></div>
+  <h2>B &nbsp;Falling objects &amp; terminal velocity</h2>
+  <div class="q2"><span class="qn">B1.</span> A skydiver of mass <b>70 kg</b> (weight = 700 N) jumps from a plane. Describe and explain how the forces and acceleration change from the moment she jumps until she reaches her first <b>terminal velocity</b>, and right after her parachute opens.</div>
+  <div class="lines-b"><i></i><i></i><i></i><i></i></div>
+  <div class="mistake grow" style="margin-top:1.5mm">
+    <b>B2. Spot the mistake:</b> <i>“When the skydiver opens her parachute, air resistance exceeds weight so she shoots upwards into the air.”</i> Explain why she does <b>not</b> move upwards.
+    <div class="lines-b grow"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="foot">Side 1 of 2 · Turn over →</div>
+</div>
+
+<!-- ================= SIDE 2 ================= -->
+<div class="page">
+
+  <h2 style="margin-top:0">C &nbsp;Practical: Hooke’s law &amp; elastic behaviour (1.22–1.24)</h2>
+  <div class="two" style="grid-template-columns:84mm 1fr;align-items:center">
+    <div class="fig"><svg viewBox="0 0 380 260" xmlns="http://www.w3.org/2000/svg" style="width:82mm;height:auto;display:block;margin:0 auto"><line x1="52" y1="218" x2="52" y2="14" stroke="#d8d3c4" stroke-width="1"/><line x1="78.16666666666666" y1="218" x2="78.16666666666666" y2="14" stroke="#d8d3c4" stroke-width="0.5"/><line x1="104.33333333333333" y1="218" x2="104.33333333333333" y2="14" stroke="#d8d3c4" stroke-width="1"/><line x1="130.5" y1="218" x2="130.5" y2="14" stroke="#d8d3c4" stroke-width="0.5"/><line x1="156.66666666666666" y1="218" x2="156.66666666666666" y2="14" stroke="#d8d3c4" stroke-width="1"/><line x1="182.83333333333334" y1="218" x2="182.83333333333334" y2="14" stroke="#d8d3c4" stroke-width="0.5"/><line x1="209" y1="218" x2="209" y2="14" stroke="#d8d3c4" stroke-width="1"/><line x1="235.16666666666669" y1="218" x2="235.16666666666669" y2="14" stroke="#d8d3c4" stroke-width="0.5"/><line x1="261.3333333333333" y1="218" x2="261.3333333333333" y2="14" stroke="#d8d3c4" stroke-width="1"/><line x1="287.5" y1="218" x2="287.5" y2="14" stroke="#d8d3c4" stroke-width="0.5"/><line x1="313.6666666666667" y1="218" x2="313.6666666666667" y2="14" stroke="#d8d3c4" stroke-width="1"/><line x1="339.8333333333333" y1="218" x2="339.8333333333333" y2="14" stroke="#d8d3c4" stroke-width="0.5"/><line x1="366" y1="218" x2="366" y2="14" stroke="#d8d3c4" stroke-width="1"/><line x1="52" y1="218" x2="366" y2="218" stroke="#d8d3c4" stroke-width="1"/><line x1="52" y1="205.25" x2="366" y2="205.25" stroke="#d8d3c4" stroke-width="0.5"/><line x1="52" y1="192.5" x2="366" y2="192.5" stroke="#d8d3c4" stroke-width="1"/><line x1="52" y1="179.75" x2="366" y2="179.75" stroke="#d8d3c4" stroke-width="0.5"/><line x1="52" y1="167" x2="366" y2="167" stroke="#d8d3c4" stroke-width="1"/><line x1="52" y1="154.25" x2="366" y2="154.25" stroke="#d8d3c4" stroke-width="0.5"/><line x1="52" y1="141.5" x2="366" y2="141.5" stroke="#d8d3c4" stroke-width="1"/><line x1="52" y1="128.75" x2="366" y2="128.75" stroke="#d8d3c4" stroke-width="0.5"/><line x1="52" y1="116" x2="366" y2="116" stroke="#d8d3c4" stroke-width="1"/><line x1="52" y1="103.25" x2="366" y2="103.25" stroke="#d8d3c4" stroke-width="0.5"/><line x1="52" y1="90.5" x2="366" y2="90.5" stroke="#d8d3c4" stroke-width="1"/><line x1="52" y1="77.75" x2="366" y2="77.75" stroke="#d8d3c4" stroke-width="0.5"/><line x1="52" y1="65" x2="366" y2="65" stroke="#d8d3c4" stroke-width="1"/><line x1="52" y1="52.25" x2="366" y2="52.25" stroke="#d8d3c4" stroke-width="0.5"/><line x1="52" y1="39.5" x2="366" y2="39.5" stroke="#d8d3c4" stroke-width="1"/><line x1="52" y1="26.75" x2="366" y2="26.75" stroke="#d8d3c4" stroke-width="0.5"/><line x1="52" y1="14" x2="366" y2="14" stroke="#d8d3c4" stroke-width="1"/><text x="52" y="233" font-size="11" text-anchor="middle" style="font-family:Barlow,Arial,sans-serif">0</text><text x="104.33333333333333" y="233" font-size="11" text-anchor="middle" style="font-family:Barlow,Arial,sans-serif">2</text><text x="156.66666666666666" y="233" font-size="11" text-anchor="middle" style="font-family:Barlow,Arial,sans-serif">4</text><text x="209" y="233" font-size="11" text-anchor="middle" style="font-family:Barlow,Arial,sans-serif">6</text><text x="261.3333333333333" y="233" font-size="11" text-anchor="middle" style="font-family:Barlow,Arial,sans-serif">8</text><text x="313.6666666666667" y="233" font-size="11" text-anchor="middle" style="font-family:Barlow,Arial,sans-serif">10</text><text x="366" y="233" font-size="11" text-anchor="middle" style="font-family:Barlow,Arial,sans-serif">12</text><text x="46" y="222" font-size="11" text-anchor="end" style="font-family:Barlow,Arial,sans-serif">0</text><text x="46" y="196.5" font-size="11" text-anchor="end" style="font-family:Barlow,Arial,sans-serif">1</text><text x="46" y="171" font-size="11" text-anchor="end" style="font-family:Barlow,Arial,sans-serif">2</text><text x="46" y="145.5" font-size="11" text-anchor="end" style="font-family:Barlow,Arial,sans-serif">3</text><text x="46" y="120" font-size="11" text-anchor="end" style="font-family:Barlow,Arial,sans-serif">4</text><text x="46" y="94.5" font-size="11" text-anchor="end" style="font-family:Barlow,Arial,sans-serif">5</text><text x="46" y="69" font-size="11" text-anchor="end" style="font-family:Barlow,Arial,sans-serif">6</text><text x="46" y="43.5" font-size="11" text-anchor="end" style="font-family:Barlow,Arial,sans-serif">7</text><text x="46" y="18" font-size="11" text-anchor="end" style="font-family:Barlow,Arial,sans-serif">8</text><line x1="52" y1="218" x2="366" y2="218" stroke="#111" stroke-width="1.6"/><line x1="52" y1="218" x2="52" y2="14" stroke="#111" stroke-width="1.6"/><text x="209" y="252" font-size="12" text-anchor="middle" font-weight="600" style="font-family:Barlow,Arial,sans-serif">Force (N)</text><text x="14" y="116" font-size="12" text-anchor="middle" font-weight="600" transform="rotate(-90 14 116)" style="font-family:Barlow,Arial,sans-serif">Extension (cm)</text><polyline points="52.0,218.0 57.2,215.4 62.5,212.9 67.7,210.3 72.9,207.8 78.2,205.3 83.4,202.7 88.6,200.2 93.9,197.6 99.1,195.1 104.3,192.5 109.6,189.9 114.8,187.4 120.0,184.8 125.3,182.3 130.5,179.8 135.7,177.2 141.0,174.7 146.2,172.1 151.4,169.6 156.7,167.0 161.9,164.4 167.1,161.9 172.4,159.3 177.6,156.8 182.8,154.3 188.1,151.7 193.3,149.1 198.5,146.6 203.8,144.1 209.0,141.5 214.2,138.9 219.5,136.4 224.7,133.9 229.9,131.3 235.2,128.8 240.4,126.2 245.6,123.6 250.9,121.1 256.1,118.5 261.3,116.0 266.6,115.4 271.8,114.2 277.0,112.6 282.3,110.6 287.5,108.4 292.7,105.8 298.0,102.9 303.2,99.8 308.4,96.4 313.7,92.8 318.9,89.0 324.1,85.0 329.4,80.7 334.6,76.3 339.8,71.6 345.1,66.8 350.3,61.8 355.5,56.6 360.8,51.2 366.0,45.7" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/><circle cx="261.3333333333333" cy="116" r="3" fill="#111"/><text x="251.33333333333331" y="108" font-size="12" text-anchor="middle" font-weight="700" style="font-family:Barlow,Arial,sans-serif">P</text></svg></div>
+    <div>
+      <div class="q2"><span class="qn">C1.</span> Read from the force–extension graph:<br>
+        (a) the extension when the applied force is <b>6.0 N</b>: <span class="gap s"></span> cm<br>
+        (b) the force at the limit of proportionality <b>P</b>: <span class="gap s"></span> N</div>
+      <div class="q2"><span class="qn">C2.</span> State two features of the graph below <b>P</b> that prove the spring obeys <b>Hooke’s law</b>.</div>
+      <div class="lines-b"><i></i><i></i></div>
+      <div class="q2"><span class="qn">C3.</span> Define <b>elastic behaviour</b>.</div>
+      <div class="lines-b"><i></i><i></i></div>
+    </div>
+  </div>
+  <h2>D &nbsp;Spring, metal wire &amp; rubber band investigation</h2>
+  <div class="q2"><span class="qn">D1.</span> A steel spring has an unstretched length of <b>5.0 cm</b>. Complete the table and state between which two loads the spring passed its limit of proportionality.</div>
+  <table class="grid h8" style="margin-top:1mm">
+    <tr><th>Applied load (N)</th><td>0.0</td><td>2.0</td><td>4.0</td><td>6.0</td><td>8.0</td><td>10.0</td></tr>
+    <tr><th>Total length (cm)</th><td>5.0</td><td>7.5</td><td>10.0</td><td>12.5</td><td>16.2</td><td>21.8</td></tr>
+    <tr><th>Extension (cm)</th><td class="ex">0.0</td><td></td><td></td><td></td><td></td><td></td></tr>
+  </table>
+  <div class="q2"><span class="qn">D2.</span> Passed limit of proportionality between <span class="gap s"></span> N and <span class="gap s"></span> N. Explain how you can tell from the extensions without plotting a graph.</div>
+  <div class="lines-b"><i></i><i></i></div>
+  <div class="q2"><span class="qn">D3.</span> Compare the force–extension behaviour of a <b>rubber band</b> and a <b>copper wire</b> stretched beyond its elastic limit with a steel spring in its Hooke’s law region.</div>
+  <div class="lines-b grow"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="foot">Side 2 of 2</div>
+</div>
+<script src="/js/home-link.js" data-back="/printables/worksheets/science.html#ks4" data-back-label="Science worksheets"></script>
+<script src="/printables/worksheets/sheet-links.js" defer></script>
+</body>
+</html>

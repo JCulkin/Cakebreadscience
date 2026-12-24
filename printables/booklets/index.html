@@ -52,7 +52,7 @@ section{margin-top:40px}
 .book:not(.soon):hover .cover .art{transform:scale(1.03)}
 .book .cover > :not(.art){position:relative;z-index:2}
 .book .cover .kicker{font-size:11.5px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;opacity:.9;max-width:62%}
-.book .cover h3{font-family:'Barlow Condensed',sans-serif;font-weight:900;text-transform:uppercase;font-size:31px;line-height:.94;margin-top:14px;max-width:56%}
+.book .cover h3{font-family:'Barlow Condensed',sans-serif;font-weight:900;text-transform:uppercase;font-size:28px;line-height:.95;margin-top:10px;max-width:54%}
 .book .cover .pill{align-self:flex-start;margin-top:12px;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:3px 8px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.3);color:#fff}
 .book .body{padding:12px 16px 16px;display:flex;flex-direction:column;gap:12px;flex:1}
 .book .body p{font-size:15px;color:#333}
@@ -62,6 +62,7 @@ section{margin-top:40px}
 .btn{display:block;text-align:center;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:19px;text-transform:uppercase;letter-spacing:.5px;text-decoration:none;padding:9px 12px;border:2px solid var(--ink);background:var(--ink);color:var(--cream)}
 .btn:hover{background:var(--k);border-color:var(--k)}
 .prints{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.prints.two{grid-template-columns:1fr 1fr}
 .prints a{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;font-weight:600;font-size:14px;line-height:1.15;text-decoration:none;padding:8px 6px;border:1px solid var(--line);background:var(--soft)}
 .prints a:hover{border-color:var(--ink);background:#fff}
 .prints a small{font-weight:400;color:var(--muted);font-size:12px}
@@ -169,20 +170,44 @@ footer{margin-top:48px;font-size:14px;color:var(--muted)}
 
   <!-- ===================== Topic booklets ===================== -->
   <section id="topic">
-    <div class="shead"><h2>Topic booklets</h2><p>One booklet per topic, from short recall to exam-style questions.</p></div>
+    <div class="shead"><h2>Topic booklets</h2><p>Exam-bridge workbooks (10–14 A4 pages): diagnostic traps, core exam questions and Double Award synthesis.</p></div>
     <div class="grid">
 
-      <div class="book soon" style="--k:var(--bio)">
+      <div class="book" style="--k:var(--bio)">
         <div class="cover">
-          <img class="art" src="assets/covers/soon-biology.svg" alt="">
+          <img class="art" src="assets/covers/cells-molecules-transport.svg" alt="">
           <div>
-            <div class="kicker">Biology</div>
-            <h3>Biology<br>topic booklets</h3>
+            <div class="kicker">Biology · Spec 2.1–2.17</div>
+            <h3>Cells, molecules<br>&amp; transport</h3>
           </div>
+          <span class="pill">80 marks · 12 A4 pages</span>
         </div>
         <div class="body">
-          <span class="badge">Coming soon</span>
-          <p>1 Living organisms · 2 Structure and functions · 3 Reproduction and inheritance · 4 Ecology · 5 Biological resources</p>
+          <span class="rev-pill">Under review</span>
+          <p>Levels of organisation, plant and animal cells, food tests, enzyme temperature and pH curves, CORMS plans, SA : V cubes, potato osmosis and Visking tubing.</p>
+          <div class="prints two">
+            <a href="/printables/booklets/biology/cells-molecules-transport.html"><img class="ic" src="/img/icons/ui-print.svg" alt="">Booklet<small>12 A4 pages</small></a>
+            <a href="/printables/booklets/biology/cells-molecules-transport_ms.html"><img class="ic" src="/img/icons/ui-check.svg" alt="">Mark scheme<small>6 pages</small></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="book" style="--k:var(--bio)">
+        <div class="cover">
+          <img class="art" src="assets/covers/nutrition-and-respiration.svg" alt="">
+          <div>
+            <div class="kicker">Biology · Spec 2.18–2.39</div>
+            <h3>Nutrition and<br>respiration</h3>
+          </div>
+          <span class="pill">80 marks · 12 A4 pages</span>
+        </div>
+        <div class="body">
+          <span class="rev-pill">Under review</span>
+          <p>Leaf adaptations, photosynthesis limiting-factor graphs, variegated-leaf and pondweed practicals, alimentary canal, bile, villi, ATP and aerobic vs anaerobic respiration.</p>
+          <div class="prints two">
+            <a href="/printables/booklets/biology/nutrition-and-respiration.html"><img class="ic" src="/img/icons/ui-print.svg" alt="">Booklet<small>12 A4 pages</small></a>
+            <a href="/printables/booklets/biology/nutrition-and-respiration_ms.html"><img class="ic" src="/img/icons/ui-check.svg" alt="">Mark scheme<small>6 pages</small></a>
+          </div>
         </div>
       </div>
 
@@ -193,16 +218,15 @@ footer{margin-top:48px;font-size:14px;color:var(--muted)}
             <div class="kicker">Chemistry · Spec 1.37–1.51</div>
             <h3>Ionic and<br>covalent bonding</h3>
           </div>
-          <span class="pill">12 A4 pages</span>
+          <span class="pill">80 marks · 12 A4 pages</span>
         </div>
         <div class="body">
           <span class="rev-pill">Under review</span>
-          <p>Ions, formulae, dot-and-cross diagrams, giant and simple structures, and a boiling-point graph to plot. Starts with recall and builds up to exam-style questions.</p>
-          <div class="prints">
+          <p>Diagnostic bonding traps, ionic and covalent dot-and-cross diagrams, giant lattices, relative molecular mass boiling-point graphs, structure deduction and carbon allotropes.</p>
+          <div class="prints two">
             <a href="/printables/booklets/chemistry/ionic-covalent-bonding.html"><img class="ic" src="/img/icons/ui-print.svg" alt="">Booklet<small>12 A4 pages</small></a>
-            <a href="/printables/booklets/chemistry/ionic-covalent-bonding_ms.html"><img class="ic" src="/img/icons/ui-check.svg" alt="">Mark scheme<small>5 pages</small></a>
+            <a href="/printables/booklets/chemistry/ionic-covalent-bonding_ms.html"><img class="ic" src="/img/icons/ui-check.svg" alt="">Mark scheme<small>6 pages</small></a>
           </div>
-          <p class="small">More chemistry topics coming: 1 Principles · 2 Inorganic · 3 Physical · 4 Organic.</p>
         </div>
       </div>
 
@@ -213,16 +237,34 @@ footer{margin-top:48px;font-size:14px;color:var(--muted)}
             <div class="kicker">Physics · Spec 1.3–1.24</div>
             <h3>Forces and<br>motion</h3>
           </div>
-          <span class="pill">14 A4 pages</span>
+          <span class="pill">100 marks · 14 A4 pages</span>
         </div>
         <div class="body">
           <span class="rev-pill">Under review</span>
-          <p>The whole of Section 1: speed, acceleration, motion graphs to read and plot, v² = u² + 2as, resultant forces, F = ma, stopping distances, terminal velocity and springs.</p>
-          <div class="prints">
+          <p>Distance–time and velocity–time graphs, light-gate ramp practical, F = ma, stopping distances, v² = u² + 2as, skydiver terminal-velocity curves and Hooke’s law.</p>
+          <div class="prints two">
             <a href="/printables/booklets/physics/forces-and-motion.html"><img class="ic" src="/img/icons/ui-print.svg" alt="">Booklet<small>14 A4 pages</small></a>
             <a href="/printables/booklets/physics/forces-and-motion_ms.html"><img class="ic" src="/img/icons/ui-check.svg" alt="">Mark scheme<small>6 pages</small></a>
           </div>
-          <p class="small">More physics topics coming: 2 Electricity · 3 Waves · 4 Energy · 5 Solids, liquids and gases · 6 Magnetism · 7 Radioactivity · 8 Astrophysics.</p>
+        </div>
+      </div>
+
+      <div class="book" style="--k:var(--phys-topic)">
+        <div class="cover">
+          <img class="art" src="assets/covers/astrophysics.svg" alt="">
+          <div>
+            <div class="kicker">Physics · Spec 8.2–8.10</div>
+            <h3>Astrophysics</h3>
+          </div>
+          <span class="pill">60 marks · 10 A4 pages</span>
+        </div>
+        <div class="body">
+          <span class="rev-pill">Under review</span>
+          <p>The Milky Way and Universe, why g varies across worlds, circular planetary orbits vs elliptical comet orbits, star colour temperatures, v = 2πr / T and stellar evolution.</p>
+          <div class="prints two">
+            <a href="/printables/booklets/physics/astrophysics.html"><img class="ic" src="/img/icons/ui-print.svg" alt="">Booklet<small>10 A4 pages</small></a>
+            <a href="/printables/booklets/physics/astrophysics_ms.html"><img class="ic" src="/img/icons/ui-check.svg" alt="">Mark scheme<small>4 pages</small></a>
+          </div>
         </div>
       </div>
 

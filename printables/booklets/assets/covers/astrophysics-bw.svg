@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" width="800" height="300" role="img" aria-label="Greyscale line art of circular planetary orbit and elliptical comet orbit around a star">
+  <g fill="none" stroke="#1a1a1a" stroke-linecap="round" stroke-linejoin="round" opacity="0.28">
+    <g transform="translate(604,152)">
+      <circle cx="0" cy="0" r="66" stroke-width="3.6"/>
+      <circle cx="0" cy="0" r="15" stroke-width="4.4"/>
+      <path d="M 0 -26 L 0 -33 M 0 26 L 0 33 M -26 0 L -33 0 M 26 0 L 33 0 M -18 -18 L -23 -23 M 18 -18 L 23 -23 M -18 18 L -23 23 M 18 18 L 23 23" stroke-width="2.8"/>
+      <circle cx="-47" cy="-47" r="8.5" fill="#1a1a1a" stroke="none"/>
+      <circle cx="-47" cy="-47" r="18" stroke-width="2.2" stroke-dasharray="4 5"/>
+    </g>
+    <g transform="translate(646,152) rotate(-18)">
+      <ellipse cx="0" cy="0" rx="126" ry="46" stroke-width="3.6" stroke-dasharray="9 7"/>
+      <circle cx="98" cy="-29" r="6.5" fill="#1a1a1a" stroke="none"/>
+      <path d="M 103 -31 Q 124 -40 138 -49 M 104 -27 Q 126 -30 142 -34" stroke-width="2.8"/>
+    </g>
+  </g>
+</svg>
