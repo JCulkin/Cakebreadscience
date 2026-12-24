@@ -13,15 +13,22 @@
 <link rel="stylesheet" href="/lessons/tags.css">
 <link rel="stylesheet" href="/lessons/assets/exam-bank.css">
 <style>
+.photo-bare{width:100%;object-fit:cover;border-radius:16px;box-shadow:0 8px 22px rgba(0,0,0,.15);display:block}
+.photo-cut{display:block;max-width:100%;object-fit:contain;mix-blend-mode:multiply;background:transparent;box-shadow:none;border-radius:0}
+.ps .cap-txt{font:700 28px/1.2 'Barlow',sans-serif;color:#475569;text-align:center}
 .ps .ke-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 .ps .ke-b{font:800 28px/1 'Barlow',Arial,sans-serif;padding:12px 22px;border-radius:12px;border:3px solid #cbd5e1;background:#fff;color:#1e293b;cursor:pointer}
 .ps .ke-b.on{background:#111;color:#fff;border-color:#111}
 .ps .ke-panel{background:#fff;border:4px solid #0284c7;border-radius:18px;padding:24px 36px;width:100%;max-width:1160px;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.07)}
 .ps .ke-bar{height:44px;background:#e2e8f0;border-radius:12px;overflow:hidden;margin:16px 0}
 .ps .ke-fill{height:100%;transition:width .45s ease,background .45s ease;border-radius:12px}
+.ps .ep-ex{background:#fff;border:4px solid #0284c7;border-radius:18px;padding:22px 28px;display:flex;flex-direction:column;gap:14px}
+.ps .ep-ex .ep-h{font:900 34px/1.1 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;color:#0284c7}
+.ps .ep-ex .ep-step{font:600 32px/1.28 'Barlow',Arial,sans-serif;color:#1e293b}
+.ps .ep-ex .ep-ans{font:900 36px/1.15 'Barlow',Arial,sans-serif;color:#15803d;padding-top:8px;border-top:3px solid #e2e8f0}
 </style>
 </head>
-<body class="subj-physics" data-status="draft" data-updated="2026-12-21" data-topic="physics/4c" data-deck-ui="v2">
+<body class="subj-physics" data-status="draft" data-updated="2026-12-24" data-topic="physics/4c" data-deck-ui="v2">
 <div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
 <header class="lhead">
   <div class="kick">IGCSE Physics · 4 Energy resources and energy transfers · Class Slides</div>
@@ -33,7 +40,7 @@
 <main class="launcher-wrap">
   <div class="launcher">
     <h2>Class Slides</h2>
-    <p>Work done (W = F × d), gravitational potential energy (GPE = mgh), kinetic energy (KE = ½mv²), conservation between GPE and KE, and mechanical power (P = W ÷ t) (100% Single &amp; Double Award). (Edexcel IGCSE specification 4.11–4.17). Click <b>Start presentation</b> below, or press <b>F</b> once presenting for full screen.</p>
+    <p>Work done (W = F × d), gravitational potential energy (GPE = mgh), kinetic energy (KE = ½mv²), conservation between GPE and KE, and mechanical power (P = W ÷ t). Click <b>Start presentation</b> below, or press <b>F</b> once presenting for full screen.</p>
     <div class="l-acts">
       <button type="button" class="l-btn main" id="launchPresent">▶ Start presentation</button>
       <button type="button" class="l-btn" id="launchOverview">▦ All slides</button>
@@ -52,97 +59,114 @@
 </div>
 
 <div id="deck-src">
-  <!-- S1: TITLE -->
-  <section class="ps tslide" data-nomatch>
-    <img class="tbg" src="img/p4c-hero.webp" alt="Stylised rollercoaster curve illustrating gravitational potential and kinetic energy conservation">
+  <!-- S1: TITLE (REAL 2026 GD NASCAR CRASH!) -->
+  <section class="ps tslide" style="background:#0a0b0e" data-nomatch>
+    <img class="tbg" src="img/pptx-nascar-crash.webp" alt="High-speed NASCAR racing cars colliding and launching into the air" style="object-position:center;object-fit:cover">
     <div class="tbox" style="max-width:740px">
       <div class="tkick">IGCSE Physics · Topic 4c</div>
       <h1>Work &amp;<br><span class="em">Power</span></h1>
     </div>
   </section>
 
-  <!-- S2: PHOTO OPENER — CRANE DOING WORK -->
+  <!-- S2: WHAT IS WORK? (2026 GD SISYPHUS BOULDER HOOK!) -->
   <section class="ps" data-nomatch>
-    <h2>Doing <span class="em">work</span> against gravity</h2>
-    <div style="display:flex;gap:34px;align-items:center;flex:1;min-height:0">
-      <div style="flex:1.1">
-        <img src="img/p4c-crane.webp" alt="Yellow construction crane hoisting a massive steel I-beam high into a blue sky" style="width:100%;max-height:500px;object-fit:cover;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.16)">
+    <h2>What is <span class="em">work done</span>?</h2>
+    <div style="display:flex;gap:36px;align-items:center;flex:1;min-height:0">
+      <div style="flex:1.08;text-align:center">
+        <img class="photo-bare" src="img/pptx-sisyphus.webp" alt="Silhouette of Sisyphus pushing a huge boulder uphill" style="max-height:420px">
+        <div class="cap-txt" style="margin-top:8px">Where does the energy come from?</div>
       </div>
-      <div class="pt-stack" style="flex:0.9;gap:22px">
-        <div class="pt-item" style="--pc:#d97706"><div class="pt-b">In physics, <b>work is done</b> whenever a <b>force moves an object</b> in the direction of that force!</div></div>
-        <div class="pt-item" style="--pc:#0284c7" data-s="1"><div class="pt-b"><b>Work done = energy transferred</b> (both measured in <b>joules, J</b>).</div></div>
-        <div class="pt-item" style="--pc:#15803d" data-s="2"><div class="pt-b">Lifting a steel beam transfers energy mechanically into its <b>gravitational potential store (GPE)</b>!</div></div>
+      <div class="pt-stack" style="flex:0.92;gap:20px">
+        <div class="pt-item" style="--pc:#d97706"><div class="pt-b"><b>Work is done</b> when a <b>force moves an object</b> in its direction!</div></div>
+        <div class="pt-item" style="--pc:#0284c7" data-s="1"><div class="pt-b"><b>Work done = energy transferred</b> (both in <b>joules, J</b>).</div></div>
+        <div class="pt-item" style="--pc:#dc2626" data-s="2"><div class="pt-b">Holding a heavy boulder still = <b>0 m moved → 0 J work!</b></div></div>
       </div>
     </div>
   </section>
 
-  <!-- S3: WORK DONE EQUATION -->
+  <!-- S3: WORK DONE EQUATION (+ CRANE PHOTO) -->
   <section class="ps" data-nomatch>
     <h2><span class="em">Work done</span>: <span class="nt"><i>W</i> = <i>F</i> × <i>d</i></span></h2>
-    <div class="mid" style="font-size:33px;margin-bottom:14px">Distance <b><i>d</i></b> MUST be measured <b>in the direction of the force</b> (holding a heavy bag still = <b>0 J</b> work!):</div>
-    <div class="eq-card learn" style="margin-bottom:18px">
-      <div class="eq-words"><span>work done (J) = force (N) × distance moved (m)</span></div>
-      <div class="eq-sym"><i>W</i> = <i>F</i> × <i>d</i></div>
-    </div>
-    <div class="eq-vars" data-s="1" style="grid-template-columns:1fr 1fr">
-      <div style="--vc:#005e22"><b><i>W</i></b> = work done = <b>energy transferred (J)</b></div>
-      <div style="--vc:#1565c0"><b>Rearranged:</b> <b><i>F</i> = <i>W</i> ÷ <i>d</i></b> &nbsp;|&nbsp; <b><i>d</i> = <i>W</i> ÷ <i>F</i></b></div>
-      <div style="--vc:#a85d00"><b>Unit traps:</b> <b>cm</b> → ÷ 100 m &nbsp;|&nbsp; <b>kJ</b> → × 1000 J</div>
-      <div style="--vc:#c62828"><b>Quick check:</b> 150 N pushed 4.0 m → <b><i>W</i> = 600 J</b></div>
+    <div style="display:flex;gap:32px;align-items:center;flex:1;min-height:0">
+      <div style="flex:1.25;display:flex;flex-direction:column;gap:18px">
+        <div class="eq-card learn">
+          <div class="eq-words"><span>work done (J) = force (N) × distance (m)</span></div>
+          <div class="eq-sym"><i>W</i> = <i>F</i> × <i>d</i></div>
+        </div>
+        <div class="pt-stack" data-s="1" style="gap:14px">
+          <div class="pt-item" style="--pc:#1565c0"><div class="pt-b"><b>Rearranged:</b> <i>F</i> = <i>W</i> ÷ <i>d</i> &nbsp;|&nbsp; <i>d</i> = <i>W</i> ÷ <i>F</i></div></div>
+          <div class="pt-item" style="--pc:#c62828"><div class="pt-b"><b>Traps:</b> cm → ÷ 100 m · 150 N × 4.0 m = <b>600 J</b></div></div>
+        </div>
+      </div>
+      <div style="flex:0.75">
+        <img class="photo-bare" src="img/p4c-crane.webp" alt="Construction crane lifting a heavy steel beam vertically" style="max-height:420px">
+      </div>
     </div>
   </section>
 
-  <!-- S4: GRAVITATIONAL POTENTIAL ENERGY -->
+  <!-- S4: GRAVITATIONAL POTENTIAL ENERGY (2026 GD PIANO DROP + MOON!) -->
   <section class="ps" data-nomatch>
     <h2><span class="em">Gravitational</span> potential energy</h2>
-    <div class="mid" style="font-size:33px;margin-bottom:14px">Lifting mass <b><i>m</i></b> vertically by height <b><i>h</i></b> does work against weight (<i>mg</i>) into the <b>GPE store</b>:</div>
-    <div class="eq-card learn" style="margin-bottom:18px">
-      <div class="eq-words"><span>GPE (J) = mass (kg) × <i>g</i> (N/kg) × height (m)</span></div>
-      <div class="eq-sym">GPE = <i>m</i> × <i>g</i> × <i>h</i></div>
-    </div>
-    <div class="eq-vars" data-s="1" style="grid-template-columns:1fr 1fr">
-      <div style="--vc:#005e22"><b><i>g</i></b> = <b>10 N/kg</b> on Earth (IGCSE Physics)</div>
-      <div style="--vc:#1565c0"><b>Rearranged:</b> <b><i>h</i> = GPE ÷ (<i>m</i> × <i>g</i>)</b> &nbsp;|&nbsp; <b><i>m</i> = GPE ÷ (<i>g</i> × <i>h</i>)</b></div>
-      <div style="--vc:#a85d00"><b>Mass trap:</b> <b>grams (g)</b> → ÷ 1000 kg!</div>
-      <div style="--vc:#c62828"><b>Quick check:</b> 60 kg climbed 5.0 m → <b>3,000 J</b></div>
+    <div style="display:flex;gap:30px;align-items:center;flex:1;min-height:0">
+      <div style="flex:0.72;display:flex;flex-direction:column;gap:12px">
+        <img class="photo-bare" src="img/pptx-piano-drop.webp" alt="Grand piano suspended high above a street" style="max-height:245px">
+        <img class="photo-bare" src="img/pptx-moon.webp" alt="Full Moon where gravitational field strength is only 1.6 N per kg" style="max-height:175px;object-fit:contain;background:#0a0b0e">
+      </div>
+      <div style="flex:1.28;display:flex;flex-direction:column;gap:18px">
+        <div class="eq-card learn">
+          <div class="eq-words"><span>GPE (J) = mass (kg) × <i>g</i> (N/kg) × height (m)</span></div>
+          <div class="eq-sym">GPE = <i>m</i> × <i>g</i> × <i>h</i></div>
+        </div>
+        <div class="pt-stack" data-s="1" style="gap:14px">
+          <div class="pt-item" style="--pc:#005e22"><div class="pt-b"><b>Earth:</b> <i>g</i> = <b>10 N/kg</b> · Moon: 1.6 N/kg (6× less GPE!)</div></div>
+          <div class="pt-item" style="--pc:#c62828"><div class="pt-b"><b>Mass trap:</b> grams → ÷ 1000 kg · 60 kg × 10 × 5 m = <b>3,000 J</b></div></div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- S5: PHOTO OPENER — SPRINTER & KINETIC ENERGY -->
+  <!-- S5: WHAT'S WORSE — HEAVIER OR FASTER? (2026 GD VAN VS ASTEROID!) -->
   <section class="ps" data-nomatch>
-    <h2>Speed, <span class="em">kinetic energy</span> &amp; power</h2>
+    <h2>Heavier or <span class="em">faster</span>?</h2>
     <div style="display:flex;gap:34px;align-items:center;flex:1;min-height:0">
-      <div style="flex:1.1">
-        <img src="img/p4c-sprinter.webp" alt="Track sprinter launching explosively from starting blocks in golden morning light" style="width:100%;max-height:500px;object-fit:cover;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.16)">
+      <div style="flex:0.95;display:flex;flex-direction:column;gap:14px;align-items:center">
+        <img class="photo-cut" src="img/pptx-white-van.webp" alt="Heavy white delivery van" style="max-height:195px;margin:0 auto">
+        <img class="photo-bare" src="img/pptx-asteroid.webp" alt="Fast-moving asteroid blazing into Earth's atmosphere" style="max-height:215px;width:auto">
       </div>
-      <div class="pt-stack" style="flex:0.9;gap:22px">
-        <div class="pt-item" style="--pc:#dc2626"><div class="pt-b">Driving off the blocks transfers chemical energy into the sprinter’s <b>kinetic energy store (KE)</b>!</div></div>
-        <div class="pt-item" style="--pc:#d97706" data-s="1"><div class="pt-b">Because KE depends on <b>speed squared (<i>v</i><sup>2</sup>)</b>, running twice as fast takes <b>4× the energy</b>!</div></div>
-        <div class="pt-item" style="--pc:#0284c7" data-s="2"><div class="pt-b">Transferring that energy in a <b>shorter time</b> demands far greater <b>power</b>!</div></div>
+      <div class="pt-stack" style="flex:1.05;gap:20px">
+        <div class="pt-item" style="--pc:#1565c0"><div class="pt-b">Doubling <b>mass</b> → <b>2×</b> kinetic energy.</div></div>
+        <div class="pt-item" style="--pc:#dc2626" data-s="1"><div class="pt-b">Doubling <b>speed</b> → <b>4×</b> kinetic energy (because <b><i>v</i><sup>2</sup></b>)!</div></div>
+        <div class="pt-item" style="--pc:#d97706" data-s="2"><div class="pt-b">Small rock at huge speed (asteroid!) carries catastrophic KE!</div></div>
       </div>
     </div>
   </section>
 
-  <!-- S6: KINETIC ENERGY EQUATION -->
+  <!-- S6: KINETIC ENERGY EQUATION (+ 2026 GD RED MINI!) -->
   <section class="ps" data-nomatch>
     <h2><span class="em">Kinetic</span> energy</h2>
-    <div class="mid" style="font-size:33px;margin-bottom:14px">Moving objects store kinetic energy — because speed is <b>squared</b>, doubling speed gives <b>4× the KE</b>:</div>
-    <div class="eq-card learn" style="margin-bottom:18px">
-      <div class="eq-words"><span>kinetic energy (J) = ½ × mass (kg) × speed² ((m/s)²)</span></div>
-      <div class="eq-sym">KE = ½ × <i>m</i> × <i>v</i><sup>2</sup></div>
-    </div>
-    <div class="eq-vars" data-s="1" style="grid-template-columns:1fr 1fr">
-      <div style="--vc:#005e22"><b>Example:</b> 1000 kg at 20 m/s → <b>200,000 J</b></div>
-      <div style="--vc:#1565c0"><b>Rearranged:</b> <b><i>v</i> = √(2 × KE ÷ <i>m</i>)</b></div>
-      <div style="--vc:#a85d00"><b>Mass trap:</b> <b>grams (g)</b> → ÷ 1000 kg!</div>
-      <div style="--vc:#c62828"><b>Exam trap:</b> square ONLY <b><i>v</i></b> — NEVER (½<i>mv</i>)!</div>
+    <div style="display:flex;gap:30px;align-items:center;flex:1;min-height:0">
+      <div style="flex:1.3;display:flex;flex-direction:column;gap:18px">
+        <div class="eq-card learn">
+          <div class="eq-words"><span>kinetic energy (J) = ½ × mass (kg) × speed²</span></div>
+          <div class="eq-sym">KE = ½ × <i>m</i> × <i>v</i><sup>2</sup></div>
+        </div>
+        <div class="pt-stack" data-s="1" style="gap:14px">
+          <div class="pt-item" style="--pc:#1565c0"><div class="pt-b"><b>Rearranged:</b> <i>v</i> = √(2 × KE ÷ <i>m</i>) · 1000 kg at 20 m/s → <b>200 kJ</b></div></div>
+          <div class="pt-item" style="--pc:#c62828"><div class="pt-b"><b>Trap:</b> square ONLY <b><i>v</i></b> — NEVER square (½<i>mv</i>)!</div></div>
+        </div>
+      </div>
+      <div style="flex:0.65;text-align:center">
+        <img class="photo-cut" src="img/pptx-red-mini.webp" alt="Classic red Mini car representing a 1000 kg vehicle" style="max-height:300px;margin:0 auto">
+        <div class="cap-txt" style="margin-top:8px">m = 1000 kg</div>
+      </div>
     </div>
   </section>
 
-  <!-- S7: INTERACTIVE KE SPEED EXPLORER -->
+  <!-- S7: INTERACTIVE KE SPEED EXPLORER (+ 2026 GD MINI COOPERS!) -->
   <section class="ps" data-nomatch>
     <h2>Try it: <span class="em">speed vs kinetic energy</span></h2>
-    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:22px">
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px">
+      <img class="photo-bare" src="img/pptx-mini-coopers.webp" alt="Two Mini Cooper cars comparing speed and kinetic energy" style="max-height:135px;width:auto">
       <div class="ke-row nonav" id="keBtns">
         <button type="button" class="ke-b on" data-k="10">10 m/s (1× speed)</button>
         <button type="button" class="ke-b" data-k="20">20 m/s (2× speed)</button>
@@ -171,80 +195,97 @@
           <text x="765" y="68" fill="#7c3aed">GPE rises again</text>
         </g>
       </svg>
-      <div class="pt-item" style="--pc:#15803d" data-s="1">
-        <div class="pt-b">Ignoring air resistance &amp; friction: <b>GPE lost = KE gained</b> → <b><i>mgh</i> = ½<i>mv</i><sup>2</sup></b>. With friction, some energy dissipates thermally so final KE is lower!</div>
-      </div>
+      <div class="rule-strip" data-s="1">Ignoring air resistance: <b>GPE lost = KE gained</b> (<b><i>mgh</i> = ½<i>mv</i><sup>2</sup></b>). Friction dissipates some thermally!</div>
     </div>
   </section>
 
-  <!-- S9: POWER EQUATION -->
+  <!-- S9: POWER EQUATION (2026 GD FERRARI + JAMES WATT!) -->
   <section class="ps" data-nomatch>
     <h2><span class="em">Power</span> = rate of doing work</h2>
-    <div class="mid" style="font-size:33px;margin-bottom:14px"><b>Power</b> is the <b>rate of transfer of energy</b> — doing the same work in half the time requires <b>twice the power</b>:</div>
-    <div class="eq-card learn" style="margin-bottom:18px">
-      <div class="eq-words">
-        <span>power (W) =</span>
-        <span class="eq-frac"><span>work done (J)</span><span>time taken (s)</span></span>
+    <div style="display:flex;gap:30px;align-items:center;flex:1;min-height:0">
+      <div style="flex:0.82;display:flex;flex-direction:column;gap:12px;align-items:center">
+        <img class="photo-bare" src="img/pptx-ferrari.webp" alt="High-power red Ferrari supercar" style="max-height:240px">
+        <div class="cap-txt">Same work in less time = MORE power!</div>
       </div>
-      <div class="eq-sym">
-        <span><i>P</i> =</span>
-        <span class="eq-frac"><span><i>W</i></span><span><i>t</i></span></span>
+      <div style="flex:1.18;display:flex;flex-direction:column;gap:18px">
+        <div class="eq-card learn">
+          <div class="eq-words">
+            <span>power (W) =</span>
+            <span class="eq-frac"><span>work done (J)</span><span>time (s)</span></span>
+          </div>
+          <div class="eq-sym">
+            <span><i>P</i> =</span>
+            <span class="eq-frac"><span><i>W</i></span><span><i>t</i></span></span>
+          </div>
+        </div>
+        <div class="pt-stack" data-s="1" style="gap:14px">
+          <div class="pt-item" style="--pc:#005e22"><div class="pt-b"><b>1 watt (1 W)</b> = <b>1 joule per second (1 J/s)</b></div></div>
+          <div class="pt-item" style="--pc:#1565c0"><div class="pt-b"><b>Rearranged:</b> <i>W</i> = <i>P</i> × <i>t</i> · <i>t</i> = <i>W</i> ÷ <i>P</i> · <b>kW → × 1000 W</b></div></div>
+        </div>
       </div>
-    </div>
-    <div class="eq-vars" data-s="1" style="grid-template-columns:1fr 1fr">
-      <div style="--vc:#005e22"><b>1 watt (1 W)</b> = <b>1 joule per second (1 J/s)</b></div>
-      <div style="--vc:#1565c0"><b>Rearranged:</b> <b><i>W</i> = <i>P</i> × <i>t</i></b> &nbsp;|&nbsp; <b><i>t</i> = <i>W</i> ÷ <i>P</i></b></div>
-      <div style="--vc:#a85d00"><b>Unit traps:</b> <b>kW</b> → × 1000 W &nbsp;|&nbsp; <b>min</b> → × 60 s</div>
-      <div style="--vc:#c62828"><b>Quick check:</b> 2400 J in 3.0 s → <b><i>P</i> = 800 W</b></div>
     </div>
   </section>
 
-  <!-- S10: YOUR TURN (.ep-pair) -->
+  <!-- S10: WORKED EXAMPLE — FALLING OBJECT (STANDALONE .ep-ex + 2026 GD GRAND PIANO!) -->
+  <section class="ps" data-nomatch>
+    <h2>Worked model: <span class="em">GPE → KE</span></h2>
+    <div style="display:flex;gap:34px;align-items:center;flex:1;min-height:0">
+      <div class="ep-ex" style="flex:1.25">
+        <div class="ep-h">Worked example (stone)</div>
+        <div class="ep-step"><b>0.50 kg</b> falls <b>20 m</b> (<i>g</i> = 10). Find impact speed <b><i>v</i></b>.</div>
+        <div class="ep-step" data-s="1">GPE = 0.50 × 10 × 20 = <b>100 J</b> → KE = <b>100 J</b></div>
+        <div class="ep-step" data-s="2">100 = 0.25 × <i>v</i><sup>2</sup> → <i>v</i><sup>2</sup> = 400</div>
+        <div class="ep-ans" data-s="2"><i>v</i> = 20 m/s</div>
+      </div>
+      <div style="flex:0.65;text-align:center">
+        <img class="photo-bare" src="img/pptx-grand-piano.webp" alt="Black grand piano on dark backdrop" style="max-height:390px;width:auto;margin:0 auto">
+        <div class="cap-txt" style="margin-top:8px">Mass cancels in mgh = ½mv²!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S11: WHITEBOARDS — GPE & KE DRILL -->
   <section class="ps" data-nomatch>
     <i class="sico wb"></i>
-    <h2>GPE, KE &amp; power: <span class="em">your turn</span></h2>
-    <div class="ep-pair">
-      <div class="ep-ex">
-        <div class="ep-h">Worked example <span class="nt">(falling stone)</span></div>
-        <div class="ep-step">A <b>0.50 kg</b> stone falls <b>20 m</b> (<i>g</i> = 10 N/kg). Find impact speed <b><i>v</i></b>.</div>
-        <div class="ep-step">GPE = 0.50 × 10 × 20 = <b>100 J</b> → KE = <b>100 J</b></div>
-        <div class="ep-step">100 = 0.5 × 0.50 × <i>v</i><sup>2</sup> → <i>v</i><sup>2</sup> = 400</div>
-        <div class="ep-ans"><i>v</i> = 20 m/s</div>
+    <h2>Whiteboards: <span class="em">GPE &amp; KE</span></h2>
+    <div class="calc-drill">
+      <div class="calc-drill-row" style="--pc:#1565c0">
+        <div class="calc-drill-q"><b>1.</b> 500 kg lifted 12 m (<i>g</i> = 10) → <b>GPE</b>?</div>
+        <div class="calc-drill-a" data-s="1"><b>60,000 J</b> (60 kJ)</div>
       </div>
-      <div class="ep-try">
-        <div class="ep-h">Your turn (whiteboards)</div>
-        <div class="ep-step"><b>1.</b> A <span class="ep-chg">2.0 kg</span> ball moves at <span class="ep-chg">6.0 m/s</span>. Find <b>KE</b>.<div data-s="1" style="color:#005e22;font-weight:800;margin-top:4px">→ 0.5 × 2.0 × 36 = <b>36 J</b></div></div>
-        <div class="ep-step"><b>2.</b> Same <span class="ep-chg">2.0 kg</span> ball at <span class="ep-chg">12 m/s</span>. Find <b>KE</b>.<div data-s="2" style="color:#005e22;font-weight:800;margin-top:4px">→ 0.5 × 2.0 × 144 = <b>144 J</b> (4× larger!)</div></div>
-        <div class="ep-step"><b>3.</b> A <span class="ep-chg">400 N</span> load lifted <span class="ep-chg">3.0 m</span> in <span class="ep-chg">6.0 s</span>. Find <b><i>P</i></b>.<div data-s="3" style="color:#005e22;font-weight:800;margin-top:4px">→ <i>W</i> = 1200 J → <i>P</i> = 1200 ÷ 6.0 = <b>200 W</b></div></div>
+      <div class="calc-drill-row" style="--pc:#005e22">
+        <div class="calc-drill-q"><b>2.</b> 2.0 kg at 6.0 m/s, then 12 m/s → <b>KE</b>?</div>
+        <div class="calc-drill-a" data-s="2"><b>36 J</b> → <b>144 J</b> (4×!)</div>
+      </div>
+      <div class="calc-drill-row" style="--pc:#a85d00">
+        <div class="calc-drill-q"><b>3.</b> 400 g ball at 10 m/s → <b>KE</b>?</div>
+        <div class="calc-drill-a" data-s="3">0.40 kg → <b>20 J</b></div>
       </div>
     </div>
   </section>
 
-  <!-- S11: WHITEBOARDS DRILL -->
+  <!-- S12: WHITEBOARDS — WORK & POWER (+ SPRINTER PHOTO!) -->
   <section class="ps" data-nomatch>
     <i class="sico wb"></i>
     <h2>Whiteboards: <span class="em">work &amp; power</span></h2>
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:16px">
-      <div style="font:700 31px/1.25 'Barlow',sans-serif;color:#222">Solve <b>1 → 3</b> on your whiteboard — use <b><i>g</i> = 10 N/kg</b> and convert units first!</div>
-      <span class="eq-pill learn"><i>W</i>=<i>Fd</i> · KE=½<i>mv</i>²</span>
-    </div>
-    <div class="calc-drill">
-      <div class="calc-drill-row" style="--pc:#1565c0">
-        <div class="calc-drill-q"><b>1. Direct SI:</b> A crane lifts a <b>500 kg</b> girder by <b>12 m</b>. Calculate GPE gained.</div>
-        <div class="calc-drill-a" data-s="1">GPE = 500 × 10 × 12 = <b>60,000 J</b> (60 kJ)</div>
+    <div style="display:flex;gap:30px;align-items:center;flex:1;min-height:0">
+      <div class="calc-drill" style="flex:1.25">
+        <div class="calc-drill-row" style="--pc:#1565c0">
+          <div class="calc-drill-q"><b>1.</b> 400 N load lifted 3.0 m in 6.0 s. Find <b><i>P</i></b>.</div>
+          <div class="calc-drill-a" data-s="1"><i>W</i> = 1200 J → <i>P</i> = <b>200 W</b></div>
+        </div>
+        <div class="calc-drill-row" style="--pc:#6a1b9a">
+          <div class="calc-drill-q"><b>2.</b> 2.0 kW winch does 30,000 J work. Find <b><i>t</i></b>.</div>
+          <div class="calc-drill-a" data-s="2"><i>t</i> = 30,000 ÷ 2000 = <b>15 s</b></div>
+        </div>
       </div>
-      <div class="calc-drill-row" style="--pc:#a85d00">
-        <div class="calc-drill-q"><b>2. Unit trap:</b> A <b>400 g</b> football flies at <b>10 m/s</b>. Calculate its kinetic energy.</div>
-        <div class="calc-drill-a" data-s="2"><i>m</i> = 0.40 kg → KE = 0.5 × 0.40 × 100 = <b>20 J</b></div>
-      </div>
-      <div class="calc-drill-row" style="--pc:#6a1b9a">
-        <div class="calc-drill-q"><b>3. Rearrange:</b> A <b>2.0 kW</b> winch transfers <b>30,000 J</b> of work. How long does it take?</div>
-        <div class="calc-drill-a" data-s="3"><i>P</i> = 2000 W → <i>t</i> = 30,000 ÷ 2000 = <b>15 s</b></div>
+      <div style="flex:0.75">
+        <img class="photo-bare" src="img/p4c-sprinter.webp" alt="Sprinter exploding from starting blocks with high mechanical power" style="max-height:360px">
       </div>
     </div>
   </section>
 
-  <!-- S12: TRUE OR FALSE -->
+  <!-- S13: TRUE OR FALSE -->
   <section class="ps" data-nomatch>
     <h2>True or false: <span class="em">work &amp; power</span></h2>
     <div class="tfmid">
@@ -258,7 +299,7 @@
     </div>
   </section>
 
-  <!-- S13: HINGE CHECK -->
+  <!-- S14: HINGE CHECK -->
   <section class="ps" data-nomatch>
     <i class="sico qc"></i>
     <h2>Check: <span class="em">kinetic energy &amp; speed</span></h2>
@@ -269,10 +310,10 @@
       <div class="opt correct" data-s="1"><b>C</b> <span>9 times larger — because KE ∝ v² and 3² = 9</span></div>
       <div class="opt"><b>D</b> <span>1.5 times larger — because of the ½ in ½mv²</span></div>
     </div>
-    <div class="rule-strip" data-s="1">✓ Since KE = ½<i>mv</i><sup>2</sup>, tripling speed multiplies kinetic energy by <b>3<sup>2</sup> = 9×</b> (why braking distances soar at high speed)!</div>
+    <div class="rule-strip" data-s="1">✓ Since KE = ½<i>mv</i><sup>2</sup>, tripling speed multiplies KE by <b>3<sup>2</sup> = 9×</b>!</div>
   </section>
 
-  <!-- S14–S22: LIVE EXAM BANK (P4c-02, P4c-03, P4c-04) -->
+  <!-- S15–S23: LIVE EXAM BANK (P4c-02, P4c-03, P4c-04) -->
   <section class="ps" data-nomatch><h2>Exam Q1: <span class="em">crane GPE &amp; power</span></h2><div data-comp="examq" data-id="P4c-02" data-view="question" data-nohd="1"></div></section>
   <section class="ps" data-nomatch><h2>Mark scheme: <span class="em">crane (a)</span></h2><div data-comp="examq" data-id="P4c-02" data-part="a" data-view="answer" data-nohd="1"></div></section>
   <section class="ps" data-nomatch><h2>Mark scheme: <span class="em">crane (b)</span></h2><div data-comp="examq" data-id="P4c-02" data-part="b" data-view="answer" data-nohd="1"></div></section>
