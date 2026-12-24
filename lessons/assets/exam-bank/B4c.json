@@ -7,15 +7,24 @@
     {
       "id": "B4c-01",
       "title": "Identifying stages of the carbon cycle",
-      "spec": ["B4.10"],
+      "spec": [
+        "B4.10"
+      ],
       "level": "foundation",
       "stimulus": "The diagram summarises the main carbon stores and transfer processes in the global carbon cycle.",
-      "diagram": { "source": "dg", "maker": "carbon", "hard": false, "seed": 1 },
+      "diagram": {
+        "source": "dg",
+        "maker": "carbon",
+        "hard": false,
+        "seed": 1
+      },
       "parts": [
         {
           "label": "a",
           "command": "Complete",
-          "spec": ["B4.10"],
+          "spec": [
+            "B4.10"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -24,28 +33,57 @@
           "marks": 4,
           "text": "Complete the table to name the carbon cycle process shown by arrows <b>H</b>, <b>B</b>, <b>A</b> and <b>F</b> on the diagram.",
           "table": {
-            "headers": ["Arrow", "Process"],
+            "headers": [
+              "Arrow",
+              "Process"
+            ],
             "rows": [
-              ["H", "(i) ………"],
-              ["B", "(ii) ………"],
-              ["A", "(iii) ………"],
-              ["F", "(iv) ………"]
+              [
+                "H",
+                "(i) ………"
+              ],
+              [
+                "B",
+                "(ii) ………"
+              ],
+              [
+                "A",
+                "(iii) ………"
+              ],
+              [
+                "F",
+                "(iv) ………"
+              ]
             ]
           },
           "markScheme": {
             "rule": "1 mark each (max 4)",
             "points": [
-              { "code": "MP1", "text": "(i) <b>Photosynthesis</b>" },
-              { "code": "MP2", "text": "(ii) <b>Feeding</b> (or consumption / nutrition)" },
-              { "code": "MP3", "text": "(iii) <b>Respiration</b> (by decomposers)" },
-              { "code": "MP4", "text": "(iv) <b>Combustion</b> (or burning)" }
+              {
+                "code": "MP1",
+                "text": "(i) <b>Photosynthesis</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "(ii) <b>Feeding</b> (or consumption / nutrition)"
+              },
+              {
+                "code": "MP3",
+                "text": "(iii) <b>Respiration</b> (by decomposers)"
+              },
+              {
+                "code": "MP4",
+                "text": "(iv) <b>Combustion</b> (or burning)"
+              }
             ]
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["B4.10"],
+          "spec": [
+            "B4.10"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -56,8 +94,14 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Photosynthesis (arrow H) is the <b>only biological process that removes carbon dioxide from the atmosphere</b>" },
-              { "code": "MP2", "text": "It converts CO₂ into <b>glucose</b> (and hence starch, cellulose, proteins and lipids in plant biomass)" }
+              {
+                "code": "MP1",
+                "text": "Photosynthesis (arrow H) is the <b>only biological process that removes carbon dioxide from the atmosphere</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "It converts CO₂ into <b>glucose</b> (and hence starch, cellulose, proteins and lipids in plant biomass)"
+              }
             ]
           }
         }
@@ -70,14 +114,18 @@
     {
       "id": "B4c-02",
       "title": "Decomposers, decay and fossil fuel formation",
-      "spec": ["B4.10"],
+      "spec": [
+        "B4.10"
+      ],
       "level": "core",
       "stimulus": "Fallen oak leaves on a warm, moist, well-aerated woodland floor completely break down within a few months. In contrast, dead sphagnum moss buried in a cold, acidic, waterlogged peat bog remains undecayed for thousands of years.",
       "parts": [
         {
           "label": "a",
           "command": "Explain",
-          "spec": ["B4.10"],
+          "spec": [
+            "B4.10"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -89,17 +137,32 @@
             "style": "chain",
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "<b>Decomposers</b> (bacteria and fungi) secrete extracellular digestive enzymes onto dead leaves to break down complex organic molecules (e.g. cellulose/starch)", "link": "then…" },
-              { "code": "MP2", "text": "Decomposers absorb the soluble organic products (e.g. glucose)", "link": "and…" },
-              { "code": "MP3", "text": "Carry out <b>aerobic respiration</b>, releasing <b>carbon dioxide</b> gas back into the atmosphere" }
+              {
+                "code": "MP1",
+                "text": "<b>Decomposers</b> (bacteria and fungi) secrete extracellular digestive enzymes onto dead leaves to break down complex organic molecules (e.g. cellulose/starch)",
+                "link": "then…"
+              },
+              {
+                "code": "MP2",
+                "text": "Decomposers absorb the soluble organic products (e.g. glucose)",
+                "link": "and…"
+              },
+              {
+                "code": "MP3",
+                "text": "Carry out <b>aerobic respiration</b>, releasing <b>carbon dioxide</b> gas back into the atmosphere"
+              }
             ],
-            "reject": ["decomposers turn dead leaves directly into fossil fuels"]
+            "reject": [
+              "decomposers turn dead leaves directly into fossil fuels"
+            ]
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["B4.10"],
+          "spec": [
+            "B4.10"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -110,15 +173,23 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Waterlogged peat lacks <b>oxygen</b> (for aerobic decomposer respiration) and low temperature / acidic pH slows or inhibits decomposer <b>enzymes</b>" },
-              { "code": "MP2", "text": "<b>Fossil fuels</b> (specifically <b>coal</b>)" }
+              {
+                "code": "MP1",
+                "text": "Waterlogged peat lacks <b>oxygen</b> (for aerobic decomposer respiration) and low temperature / acidic pH slows or inhibits decomposer <b>enzymes</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Fossil fuels</b> (specifically <b>coal</b>)"
+              }
             ]
           }
         },
         {
           "label": "c",
           "command": "State",
-          "spec": ["B4.10"],
+          "spec": [
+            "B4.10"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -129,7 +200,10 @@
           "markScheme": {
             "rule": "1 mark",
             "points": [
-              { "code": "MP1", "text": "<b>Combustion</b> (burning)" }
+              {
+                "code": "MP1",
+                "text": "<b>Combustion</b> (burning)"
+              }
             ]
           }
         }
@@ -142,25 +216,57 @@
     {
       "id": "B4c-03",
       "title": "Quantifying global carbon fluxes and deforestation",
-      "spec": ["B4.10"],
+      "spec": [
+        "B4.10"
+      ],
       "level": "core",
       "stimulus": "The table shows simplified annual global carbon transfers into and out of the atmosphere, measured in gigatonnes of carbon per year (Gt/year).",
       "table": {
-        "headers": ["Carbon transfer process", "Direction relative to atmosphere", "Annual transfer (Gt/year)"],
+        "headers": [
+          "Carbon transfer process",
+          "Direction relative to atmosphere",
+          "Annual transfer (Gt/year)"
+        ],
         "rows": [
-          ["Photosynthesis by land plants", "Removed from air", "120.0"],
-          ["Dissolving into oceans & marine photosynthesis", "Removed from air", "92.0"],
-          ["Respiration by land plants, animals & soil decomposers", "Released to air", "119.0"],
-          ["Release from ocean surfaces", "Released to air", "90.0"],
-          ["Combustion of fossil fuels", "Released to air", "9.5"],
-          ["Deforestation and burning cleared timber", "Released to air", "1.5"]
+          [
+            "Photosynthesis by land plants",
+            "Removed from air",
+            "120.0"
+          ],
+          [
+            "Dissolving into oceans & marine photosynthesis",
+            "Removed from air",
+            "92.0"
+          ],
+          [
+            "Respiration by land plants, animals & soil decomposers",
+            "Released to air",
+            "119.0"
+          ],
+          [
+            "Release from ocean surfaces",
+            "Released to air",
+            "90.0"
+          ],
+          [
+            "Combustion of fossil fuels",
+            "Released to air",
+            "9.5"
+          ],
+          [
+            "Deforestation and burning cleared timber",
+            "Released to air",
+            "1.5"
+          ]
         ]
       },
       "parts": [
         {
           "label": "a",
           "command": "Calculate",
-          "spec": ["B4.10"],
+          "spec": [
+            "B4.10"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -172,16 +278,27 @@
             "style": "calc",
             "rule": "3 marks (M1, M2, A1)",
             "points": [
-              { "code": "M1", "text": "(i) Total removed = 120.0 + 92.0 = <b>212.0 Gt/year</b>" },
-              { "code": "M2", "text": "(ii) Total released = 119.0 + 90.0 + 9.5 + 1.5 = <b>220.0 Gt/year</b>" },
-              { "code": "A1", "text": "(iii) Net annual increase = 220.0 − 212.0 = <b>8.0 Gt/year</b>" }
+              {
+                "code": "M1",
+                "text": "(i) Total removed = 120.0 + 92.0 = <b>212.0 Gt/year</b>"
+              },
+              {
+                "code": "M2",
+                "text": "(ii) Total released = 119.0 + 90.0 + 9.5 + 1.5 = <b>220.0 Gt/year</b>"
+              },
+              {
+                "code": "A1",
+                "text": "(iii) Net annual increase = 220.0 − 212.0 = <b>8.0 Gt/year</b>"
+              }
             ]
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["B4.10"],
+          "spec": [
+            "B4.10"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -192,15 +309,23 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "<b>Fewer trees remain to photosynthesise</b>, so less CO₂ is absorbed from the atmosphere" },
-              { "code": "MP2", "text": "<b>Combustion of felled wood</b> (and/or aerobic respiration by decomposers breaking down left-over stumps and roots) releases large amounts of CO₂ directly into the air" }
+              {
+                "code": "MP1",
+                "text": "<b>Fewer trees remain to photosynthesise</b>, so less CO₂ is absorbed from the atmosphere"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Combustion of felled wood</b> (and/or aerobic respiration by decomposers breaking down left-over stumps and roots) releases large amounts of CO₂ directly into the air"
+              }
             ]
           }
         },
         {
           "label": "c",
           "command": "State",
-          "spec": ["B4.10"],
+          "spec": [
+            "B4.10"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -211,9 +336,14 @@
           "markScheme": {
             "rule": "1 mark",
             "points": [
-              { "code": "MP1", "text": "<b>Respiration</b>" }
+              {
+                "code": "MP1",
+                "text": "<b>Respiration</b>"
+              }
             ],
-            "reject": ["breathing (plants and bacteria do not breathe)"]
+            "reject": [
+              "breathing (plants and bacteria do not breathe)"
+            ]
           }
         }
       ],
@@ -225,23 +355,52 @@
     {
       "id": "B4c-04",
       "title": "Carbon exchange in aquatic organisms: light versus dark",
-      "spec": ["B4.10"],
+      "spec": [
+        "B4.10"
+      ],
       "level": "core",
       "stimulus": "A student seals four boiling tubes containing pond water and orange hydrogencarbonate indicator (orange = normal CO₂, yellow = increased CO₂, purple = decreased CO₂) and leaves them for 2 hours.",
       "table": {
-        "headers": ["Tube", "Contents", "Lighting condition", "Indicator colour after 2 hours"],
+        "headers": [
+          "Tube",
+          "Contents",
+          "Lighting condition",
+          "Indicator colour after 2 hours"
+        ],
         "rows": [
-          ["1", "Pondweed", "Bright lamp", "Purple"],
-          ["2", "Pondweed", "Wrapped in black foil", "Yellow"],
-          ["3", "Water snail", "Bright lamp", "Yellow"],
-          ["4", "Pondweed + water snail", "Bright lamp", "Orange"]
+          [
+            "1",
+            "Pondweed",
+            "Bright lamp",
+            "Purple"
+          ],
+          [
+            "2",
+            "Pondweed",
+            "Wrapped in black foil",
+            "Yellow"
+          ],
+          [
+            "3",
+            "Water snail",
+            "Bright lamp",
+            "Yellow"
+          ],
+          [
+            "4",
+            "Pondweed + water snail",
+            "Bright lamp",
+            "Orange"
+          ]
         ]
       },
       "parts": [
         {
           "label": "a",
           "command": "Explain",
-          "spec": ["B4.10"],
+          "spec": [
+            "B4.10"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -252,17 +411,30 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "<b>Tube 1 (light):</b> rate of <b>photosynthesis exceeds rate of respiration</b> in the pondweed" },
-              { "code": "MP2", "text": "There is a net <b>uptake of CO₂</b> from the water, so CO₂ concentration falls and the indicator turns purple" },
-              { "code": "MP3", "text": "<b>Tube 2 (dark):</b> photosynthesis stops without light, while the pondweed continues <b>respiring</b>, releasing CO₂ so concentration rises (yellow)" }
+              {
+                "code": "MP1",
+                "text": "<b>Tube 1 (light):</b> rate of <b>photosynthesis exceeds rate of respiration</b> in the pondweed"
+              },
+              {
+                "code": "MP2",
+                "text": "There is a net <b>uptake of CO₂</b> from the water, so CO₂ concentration falls and the indicator turns purple"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Tube 2 (dark):</b> photosynthesis stops without light, while the pondweed continues <b>respiring</b>, releasing CO₂ so concentration rises (yellow)"
+              }
             ],
-            "reject": ["pondweed only respires at night / does not respire in the light"]
+            "reject": [
+              "pondweed only respires at night / does not respire in the light"
+            ]
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["B4.10"],
+          "spec": [
+            "B4.10"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -273,15 +445,23 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "CO₂ <b>released by respiration</b> of both the water snail and the pondweed" },
-              { "code": "MP2", "text": "Equals the CO₂ <b>absorbed by photosynthesis</b> of the pondweed, so there is no net change in dissolved CO₂" }
+              {
+                "code": "MP1",
+                "text": "CO₂ <b>released by respiration</b> of both the water snail and the pondweed"
+              },
+              {
+                "code": "MP2",
+                "text": "Equals the CO₂ <b>absorbed by photosynthesis</b> of the pondweed, so there is no net change in dissolved CO₂"
+              }
             ]
           }
         },
         {
           "label": "c",
           "command": "Predict",
-          "spec": ["B4.10"],
+          "spec": [
+            "B4.10"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -292,8 +472,14 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Turns <b>yellow</b>" },
-              { "code": "MP2", "text": "Without light, photosynthesis stops while <b>both the snail and pondweed respire</b>, releasing CO₂ into the water" }
+              {
+                "code": "MP1",
+                "text": "Turns <b>yellow</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Without light, photosynthesis stops while <b>both the snail and pondweed respire</b>, releasing CO₂ into the water"
+              }
             ]
           }
         }
@@ -306,20 +492,38 @@
     {
       "id": "B4c-05",
       "title": "Seasonal oscillation of atmospheric carbon dioxide",
-      "spec": ["B4.10"],
+      "spec": [
+        "B4.10"
+      ],
       "level": "higher",
       "stimulus": "Because most of Earth's landmass and deciduous forest lies in the Northern Hemisphere, atmospheric carbon dioxide concentration rises and falls in a regular seasonal wave each year. The table shows mean readings from a Northern Hemisphere monitoring station.",
       "table": {
-        "headers": ["Month", "January", "April", "July", "October", "December"],
+        "headers": [
+          "Month",
+          "January",
+          "April",
+          "July",
+          "October",
+          "December"
+        ],
         "rows": [
-          ["Atmospheric CO₂ (ppm)", "422", "425", "420", "418", "423"]
+          [
+            "Atmospheric CO₂ (ppm)",
+            "422",
+            "425",
+            "420",
+            "418",
+            "423"
+          ]
         ]
       },
       "parts": [
         {
           "label": "a",
           "command": "Calculate",
-          "spec": ["B4.10"],
+          "spec": [
+            "B4.10"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -331,16 +535,27 @@
             "style": "calc",
             "rule": "3 marks (MP1, M1, A1)",
             "points": [
-              { "code": "MP1", "text": "Atmospheric CO₂ rises to a peak in spring (April, 425 ppm), falls through summer to a low in autumn (October, 418 ppm), then rises again in winter" },
-              { "code": "M1", "text": "Decrease = 425 − 418 = 7 ppm; percentage decrease = (7 ÷ 425) × 100 = 1.647..." },
-              { "code": "A1", "text": "= <b>1.6%</b> (to 2 s.f.)" }
+              {
+                "code": "MP1",
+                "text": "Atmospheric CO₂ rises to a peak in spring (April, 425 ppm), falls through summer to a low in autumn (October, 418 ppm), then rises again in winter"
+              },
+              {
+                "code": "M1",
+                "text": "Decrease = 425 − 418 = 7 ppm; percentage decrease = (7 ÷ 425) × 100 = 1.647..."
+              },
+              {
+                "code": "A1",
+                "text": "= <b>1.6%</b> (to 2 s.f.)"
+              }
             ]
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["B4.10"],
+          "spec": [
+            "B4.10"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -352,9 +567,20 @@
             "style": "chain",
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "<b>April–October (spring/summer):</b> longer daylight hours, higher temperatures and full leaf cover increase the global rate of <b>photosynthesis</b>", "link": "so…" },
-              { "code": "MP2", "text": "Total CO₂ uptake by photosynthesis exceeds total CO₂ release by respiration and decomposition, lowering atmospheric CO₂", "link": "whereas…" },
-              { "code": "MP3", "text": "<b>October–April (autumn/winter):</b> deciduous trees lose leaves and light/temperature fall, so photosynthesis drops while <b>respiration by organisms and decomposers</b> (breaking down fallen leaves) continues to release CO₂" }
+              {
+                "code": "MP1",
+                "text": "<b>April–October (spring/summer):</b> longer daylight hours, higher temperatures and full leaf cover increase the global rate of <b>photosynthesis</b>",
+                "link": "so…"
+              },
+              {
+                "code": "MP2",
+                "text": "Total CO₂ uptake by photosynthesis exceeds total CO₂ release by respiration and decomposition, lowering atmospheric CO₂",
+                "link": "whereas…"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>October–April (autumn/winter):</b> deciduous trees lose leaves and light/temperature fall, so photosynthesis drops while <b>respiration by organisms and decomposers</b> (breaking down fallen leaves) continues to release CO₂"
+              }
             ]
           }
         }
@@ -367,14 +593,18 @@
     {
       "id": "B4c-06",
       "title": "CORMS investigation: effect of temperature on decomposer CO₂ release",
-      "spec": ["B4.10"],
+      "spec": [
+        "B4.10"
+      ],
       "level": "stretch",
       "stimulus": "Soil bacteria and fungi break down dead leaf litter and release carbon dioxide as part of the carbon cycle. A student wants to investigate how soil temperature affects the rate of carbon dioxide release during decomposition.",
       "parts": [
         {
           "label": "a",
           "command": "Design",
-          "spec": ["B4.10"],
+          "spec": [
+            "B4.10"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -386,19 +616,39 @@
             "style": "corms",
             "rule": "Any 5 from 6 (CORMS)",
             "points": [
-              { "code": "C", "text": "<b>Change:</b> incubate sealed flasks at at least <b>5 different temperatures</b> using thermostatically controlled water baths or incubators (e.g. 5 °C, 15 °C, 25 °C, 35 °C, 45 °C)" },
-              { "code": "O", "text": "<b>Organism / substrate:</b> use the <b>same mass and type of damp leaf litter and soil</b> (containing natural decomposers) in every flask, plus a sterile/boiled control" },
-              { "code": "R", "text": "<b>Repeat:</b> set up at least <b>3 replicate flasks</b> at each temperature and calculate a mean" },
-              { "code": "M1", "text": "<b>Measure:</b> measure <b>CO₂ concentration</b> with a CO₂ data-logger/sensor OR time taken for a fixed volume of hydrogencarbonate indicator / limewater to change colour" },
-              { "code": "M2", "text": "<b>Time:</b> record CO₂ released over a <b>fixed period of time</b> (e.g. 2 hours or 24 hours) to calculate rate" },
-              { "code": "S", "text": "<b>Same:</b> keep <b>soil moisture content, oxygen supply / flask volume, pH and light conditions (darkness)</b> constant" }
+              {
+                "code": "C",
+                "text": "<b>Change:</b> incubate sealed flasks at at least <b>5 different temperatures</b> using thermostatically controlled water baths or incubators (e.g. 5 °C, 15 °C, 25 °C, 35 °C, 45 °C)"
+              },
+              {
+                "code": "O",
+                "text": "<b>Organism / substrate:</b> use the <b>same mass and type of damp leaf litter and soil</b> (containing natural decomposers) in every flask, plus a sterile/boiled control"
+              },
+              {
+                "code": "R",
+                "text": "<b>Repeat:</b> set up at least <b>3 replicate flasks</b> at each temperature and calculate a mean"
+              },
+              {
+                "code": "M1",
+                "text": "<b>Measure:</b> measure <b>CO₂ concentration</b> with a CO₂ data-logger/sensor OR time taken for a fixed volume of hydrogencarbonate indicator / limewater to change colour"
+              },
+              {
+                "code": "M2",
+                "text": "<b>Time:</b> record CO₂ released over a <b>fixed period of time</b> (e.g. 2 hours or 24 hours) to calculate rate"
+              },
+              {
+                "code": "S",
+                "text": "<b>Same:</b> keep <b>soil moisture content, oxygen supply / flask volume, pH and light conditions (darkness)</b> constant"
+              }
             ]
           }
         },
         {
           "label": "b",
           "command": "Predict",
-          "spec": ["B4.10"],
+          "spec": [
+            "B4.10"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -409,8 +659,147 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "CO₂ release drops to <b>zero / very close to zero</b>" },
-              { "code": "MP2", "text": "High temperature <b>denatures the respiratory and digestive enzymes</b> of the soil decomposers (active sites change shape) and kills the microorganisms" }
+              {
+                "code": "MP1",
+                "text": "CO₂ release drops to <b>zero / very close to zero</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "High temperature <b>denatures the respiratory and digestive enzymes</b> of the soil decomposers (active sites change shape) and kills the microorganisms"
+              }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 7
+    },
+    {
+      "id": "B4c-07",
+      "title": "Ecosystem carbon-flux budget, deforestation and carbon-neutrality evaluation",
+      "spec": [
+        "B4.10"
+      ],
+      "level": "stretch",
+      "stimulus": "Ecologists estimated the annual carbon fluxes (in million tonnes of carbon per year, <b>Mt C/yr</b>) between the atmosphere and a large river-basin forest before and after extensive logging and timber burning. Negative values show carbon removed from the atmosphere; positive values show carbon released into the atmosphere.",
+      "table": {
+        "headers": [
+          "Carbon cycle process",
+          "Before clearance (Mt C/yr)",
+          "After clearance (Mt C/yr)"
+        ],
+        "rows": [
+          [
+            "Photosynthesis by trees and plants",
+            "−180",
+            "−95"
+          ],
+          [
+            "Respiration by living plants and animals",
+            "+110",
+            "+65"
+          ],
+          [
+            "Decomposition of dead wood and leaf litter",
+            "+65",
+            "+80"
+          ],
+          [
+            "Combustion of cleared timber and fuel",
+            "+5",
+            "+45"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": [
+            "B4.10"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 2,
+          "text": "Calculate the <b>net annual carbon flux</b> to the atmosphere (in <b>Mt C/yr</b>) (i) <b>before</b> clearance and (ii) <b>after</b> clearance.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "M1",
+                "text": "(i) Before clearance: −180 + 110 + 65 + 5 = <b>0 Mt C/yr</b> (balanced)"
+              },
+              {
+                "code": "M2",
+                "text": "(ii) After clearance: −95 + 65 + 80 + 45 = <b>+95 Mt C/yr</b> (net release of 95 Mt C/yr to the atmosphere)"
+              }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": [
+            "B4.10"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "chain",
+          "marks": 3,
+          "text": "Using all <b>three</b> changed processes in the table, explain how clearing and burning the forest increases atmospheric carbon dioxide concentration.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Fewer trees carry out <b>photosynthesis</b> (−180 to −95 Mt C/yr), so much <b>less CO₂ is absorbed</b> from the atmosphere",
+                "link": "while…"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Combustion</b> of felled timber and machinery fuel (+5 to +45 Mt C/yr) directly <b>oxidises carbon compounds, releasing CO₂</b>",
+                "link": "and…"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Decomposers (bacteria and fungi)</b> break down dead roots/stumps and carry out <b>respiration</b>, releasing extra CO₂ (+65 to +80 Mt C/yr)"
+              }
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Evaluate",
+          "spec": [
+            "B4.10"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 2,
+          "text": "A logging company claims that planting young tree saplings across half of the cleared area will restore the basin to <b>0 Mt C/yr</b> net flux within <b>one year</b>. Evaluate this claim using the data.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Claim is <b>not supported / unrealistic</b>: young saplings have far less leaf surface area than mature trees, so photosynthesis will not increase by 95 Mt C/yr in one year"
+              },
+              {
+                "code": "MP2",
+                "text": "Only half the cleared land is replanted and <b>decomposition of remaining dead wood</b> continues releasing CO₂, so returning to carbon balance will take <b>many decades</b>"
+              }
             ]
           }
         }

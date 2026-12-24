@@ -507,6 +507,129 @@
       "da": false,
       "course": "MIXED",
       "marks": 5
+    },
+    {
+      "id": "P3d-07",
+      "title": "Optical fibre TIR, refractive index, critical angle and longitudinal sound",
+      "spec": [
+        "P3.18",
+        "P3.20",
+        "P3.21",
+        "P3.22",
+        "P3.23"
+      ],
+      "level": "stretch",
+      "stimulus": "High-speed broadband cables send pulses of light along thin glass optical fibres. The diagram shows a light ray travelling through the glass core surrounded by lower-refractive-index cladding.",
+      "diagram": {
+        "source": "dg",
+        "maker": "fibreprism",
+        "hard": false,
+        "seed": 1
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": [
+            "P3.20",
+            "P3.21"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "chain",
+          "marks": 3,
+          "text": "Define the <b>critical angle <i>c</i></b>, and use the diagram to state the <b>two conditions</b> required for light to stay trapped inside the glass core by <b>total internal reflection</b>.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>Critical angle <i>c</i>:</b> the angle of incidence in the optically denser medium for which the <b>angle of refraction is 90°</b> (refracted ray travels along the boundary)",
+                "link": "TIR occurs when…"
+              },
+              {
+                "code": "MP2",
+                "text": "Condition 1: light is travelling from an <b>optically denser medium (higher <i>n</i> glass core)</b> towards a <b>less dense medium (lower <i>n</i> cladding)</b>",
+                "link": "and…"
+              },
+              {
+                "code": "MP3",
+                "text": "Condition 2: the <b>angle of incidence is greater than the critical angle</b> (<i>i</i> &gt; <i>c</i>) at each boundary"
+              }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Show that",
+          "spec": [
+            "P3.18",
+            "P3.22"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "show-that",
+          "marks": 3,
+          "text": "A light ray enters a block of this core glass from air at an angle of incidence <b><i>i</i> = 48.6°</b> and refracts at <b><i>r</i> = 30.0°</b>. Show that the <b>refractive index <i>n</i></b> of the glass is <b>1.50</b>, and hence calculate its <b>critical angle <i>c</i></b> at a glass–air boundary.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "3 marks (M1, M2, A1)",
+            "points": [
+              {
+                "code": "M1",
+                "text": "<i>n</i> = <span class=\"eb-frac\"><span>sin <i>i</i></span><span>sin <i>r</i></span></span> = <span class=\"eb-frac\"><span>sin 48.6°</span><span>sin 30.0°</span></span> = <span class=\"eb-frac\"><span>0.750</span><span>0.500</span></span> = <b>1.50</b>"
+              },
+              {
+                "code": "M2",
+                "text": "sin <i>c</i> = <span class=\"eb-frac\"><span>1</span><span><i>n</i></span></span> = <span class=\"eb-frac\"><span>1</span><span>1.50</span></span> = 0.667"
+              },
+              {
+                "code": "A1",
+                "text": "<i>c</i> = sin⁻¹(0.667) = <b>41.8°</b> (accept 42°)"
+              }
+            ],
+            "reject": [
+              "dividing 48.6 ÷ 30.0 without taking sine"
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Explain",
+          "spec": [
+            "P3.23"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Unlike light waves, <b>sound waves</b> are <b>longitudinal waves</b>. State how air particles oscillate relative to the direction of energy transfer in a sound wave, and explain why sound cannot travel through a vacuum.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Air particles oscillate / vibrate <b>parallel</b> to the direction of wave travel / energy transfer (creating regions of compression and rarefaction)"
+              },
+              {
+                "code": "MP2",
+                "text": "Sound requires <b>particles (a medium)</b> to vibrate and pass on energy; a vacuum contains no particles"
+              }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "MIXED",
+      "marks": 8
     }
   ]
 }

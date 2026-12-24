@@ -7,14 +7,18 @@
     {
       "id": "B4d-01",
       "title": "Air pollution by sulfur dioxide and carbon monoxide",
-      "spec": ["B4.12"],
+      "spec": [
+        "B4.12"
+      ],
       "level": "foundation",
       "stimulus": "Burning sulfur-containing coal in industrial furnaces releases sulfur dioxide (SO₂), while incomplete combustion of petrol in car engines produces carbon monoxide (CO).",
       "parts": [
         {
           "label": "a",
           "command": "Explain",
-          "spec": ["B4.12"],
+          "spec": [
+            "B4.12"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -26,16 +30,29 @@
             "style": "chain",
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "Sulfur dioxide dissolves in rainwater clouds to form <b>acid rain</b> (sulfurous/sulfuric acid)", "link": "which…" },
-              { "code": "MP2", "text": "<b>Damages tree leaves / waxy cuticles</b> directly and <b>leaches essential mineral ions</b> (e.g. Mg²⁺, Ca²⁺) from soil while mobilising toxic aluminium ions, killing trees", "link": "and…" },
-              { "code": "MP3", "text": "<b>Lowers the pH of rivers and lakes</b>, damaging fish gills / killing aquatic organisms and reducing biodiversity" }
+              {
+                "code": "MP1",
+                "text": "Sulfur dioxide dissolves in rainwater clouds to form <b>acid rain</b> (sulfurous/sulfuric acid)",
+                "link": "which…"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Damages tree leaves / waxy cuticles</b> directly and <b>leaches essential mineral ions</b> (e.g. Mg²⁺, Ca²⁺) from soil while mobilising toxic aluminium ions, killing trees",
+                "link": "and…"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Lowers the pH of rivers and lakes</b>, damaging fish gills / killing aquatic organisms and reducing biodiversity"
+              }
             ]
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["B4.12"],
+          "spec": [
+            "B4.12"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -47,11 +64,25 @@
             "style": "chain",
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "Carbon monoxide binds <b>irreversibly to haemoglobin</b> in red blood cells (forming carboxyhaemoglobin)", "link": "reducing…" },
-              { "code": "MP2", "text": "<b>Reduces the oxygen-carrying capacity</b> of the blood", "link": "so…" },
-              { "code": "MP3", "text": "Body tissues (especially brain and heart) receive <b>less oxygen for aerobic respiration</b>, releasing less ATP / causing unconsciousness or death" }
+              {
+                "code": "MP1",
+                "text": "Carbon monoxide binds <b>irreversibly to haemoglobin</b> in red blood cells (forming carboxyhaemoglobin)",
+                "link": "reducing…"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Reduces the oxygen-carrying capacity</b> of the blood",
+                "link": "so…"
+              },
+              {
+                "code": "MP3",
+                "text": "Body tissues (especially brain and heart) receive <b>less oxygen for aerobic respiration</b>, releasing less ATP / causing unconsciousness or death"
+              }
             ],
-            "reject": ["carbon monoxide causes acid rain", "carbon monoxide blocks alveoli"]
+            "reject": [
+              "carbon monoxide causes acid rain",
+              "carbon monoxide blocks alveoli"
+            ]
           }
         }
       ],
@@ -63,14 +94,20 @@
     {
       "id": "B4d-02",
       "title": "Greenhouse gases and human activities",
-      "spec": ["B4.13", "B4.14"],
+      "spec": [
+        "B4.13",
+        "B4.14"
+      ],
       "level": "core",
       "stimulus": "Five main gases act as greenhouse gases in Earth's atmosphere: water vapour, carbon dioxide, nitrous oxide, methane and chlorofluorocarbons (CFCs).",
       "parts": [
         {
           "label": "a",
           "command": "Complete",
-          "spec": ["B4.13", "B4.14"],
+          "spec": [
+            "B4.13",
+            "B4.14"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -79,28 +116,57 @@
           "marks": 4,
           "text": "Complete the table by naming the greenhouse gas mainly released by each human activity.",
           "table": {
-            "headers": ["Human activity", "Main greenhouse gas released"],
+            "headers": [
+              "Human activity",
+              "Main greenhouse gas released"
+            ],
             "rows": [
-              ["Burning coal, oil and natural gas in power stations", "(i) ………"],
-              ["Intensive cattle farming and flooded rice paddy fields", "(ii) ………"],
-              ["Use of nitrogen-based fertilisers in soils and high-temperature car engines", "(iii) ………"],
-              ["Older aerosol propellants, foam packaging and refrigeration units", "(iv) ………"]
+              [
+                "Burning coal, oil and natural gas in power stations",
+                "(i) ………"
+              ],
+              [
+                "Intensive cattle farming and flooded rice paddy fields",
+                "(ii) ………"
+              ],
+              [
+                "Use of nitrogen-based fertilisers in soils and high-temperature car engines",
+                "(iii) ………"
+              ],
+              [
+                "Older aerosol propellants, foam packaging and refrigeration units",
+                "(iv) ………"
+              ]
             ]
           },
           "markScheme": {
             "rule": "1 mark each (max 4)",
             "points": [
-              { "code": "MP1", "text": "(i) <b>Carbon dioxide</b> (CO₂)" },
-              { "code": "MP2", "text": "(ii) <b>Methane</b> (CH₄)" },
-              { "code": "MP3", "text": "(iii) <b>Nitrous oxide</b> (N₂O)" },
-              { "code": "MP4", "text": "(iv) <b>Chlorofluorocarbons (CFCs)</b>" }
+              {
+                "code": "MP1",
+                "text": "(i) <b>Carbon dioxide</b> (CO₂)"
+              },
+              {
+                "code": "MP2",
+                "text": "(ii) <b>Methane</b> (CH₄)"
+              },
+              {
+                "code": "MP3",
+                "text": "(iii) <b>Nitrous oxide</b> (N₂O)"
+              },
+              {
+                "code": "MP4",
+                "text": "(iv) <b>Chlorofluorocarbons (CFCs)</b>"
+              }
             ]
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["B4.14"],
+          "spec": [
+            "B4.14"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -111,8 +177,14 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "<b>Anaerobic bacteria</b> living in the gut of cattle break down cellulose and release methane" },
-              { "code": "MP2", "text": "<b>Anaerobic bacteria</b> decomposing organic matter in waterlogged (oxygen-poor) rice paddy mud also produce methane" }
+              {
+                "code": "MP1",
+                "text": "<b>Anaerobic bacteria</b> living in the gut of cattle break down cellulose and release methane"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Anaerobic bacteria</b> decomposing organic matter in waterlogged (oxygen-poor) rice paddy mud also produce methane"
+              }
             ]
           }
         }
@@ -125,7 +197,10 @@
     {
       "id": "B4d-03",
       "title": "Enhanced greenhouse effect and global warming",
-      "spec": ["B4.13", "B4.15"],
+      "spec": [
+        "B4.13",
+        "B4.15"
+      ],
       "level": "core",
       "stimulus": "Between 1960 and 2024, atmospheric carbon dioxide rose from 317 ppm to 424 ppm, while the global mean surface temperature increased by approximately 1.2 °C. The diagram shows how greenhouse gases in Earth's atmosphere interact with incoming solar radiation and outgoing infrared radiation (<b>Ray X</b>).",
       "diagram": {
@@ -138,7 +213,9 @@
         {
           "label": "a",
           "command": "Explain",
-          "spec": ["B4.15"],
+          "spec": [
+            "B4.15"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -150,17 +227,33 @@
             "style": "chain",
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "Short-wavelength solar radiation passes through the atmosphere and <b>warms the Earth's surface</b>", "link": "which then…" },
-              { "code": "MP2", "text": "Earth's surface emits longer-wavelength <b>infrared (heat) radiation</b> back towards space", "link": "which is…" },
-              { "code": "MP3", "text": "Higher concentrations of greenhouse gases <b>absorb and re-emit more infrared radiation back towards Earth (Ray X)</b>, trapping extra heat and raising mean global temperatures" }
+              {
+                "code": "MP1",
+                "text": "Short-wavelength solar radiation passes through the atmosphere and <b>warms the Earth's surface</b>",
+                "link": "which then…"
+              },
+              {
+                "code": "MP2",
+                "text": "Earth's surface emits longer-wavelength <b>infrared (heat) radiation</b> back towards space",
+                "link": "which is…"
+              },
+              {
+                "code": "MP3",
+                "text": "Higher concentrations of greenhouse gases <b>absorb and re-emit more infrared radiation back towards Earth (Ray X)</b>, trapping extra heat and raising mean global temperatures"
+              }
             ],
-            "reject": ["hole in the ozone layer lets more heat in", "greenhouse gases block sunlight from entering"]
+            "reject": [
+              "hole in the ozone layer lets more heat in",
+              "greenhouse gases block sunlight from entering"
+            ]
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["B4.15"],
+          "spec": [
+            "B4.15"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -171,14 +264,19 @@
           "markScheme": {
             "rule": "1 mark",
             "points": [
-              { "code": "MP1", "text": "Without it, too much heat would escape to space and Earth's surface would be <b>far too cold</b> (frozen) to support most living organisms" }
+              {
+                "code": "MP1",
+                "text": "Without it, too much heat would escape to space and Earth's surface would be <b>far too cold</b> (frozen) to support most living organisms"
+              }
             ]
           }
         },
         {
           "label": "c",
           "command": "Describe",
-          "spec": ["B4.15"],
+          "spec": [
+            "B4.15"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -189,10 +287,22 @@
           "markScheme": {
             "rule": "Any 3 from 4",
             "points": [
-              { "code": "MP1", "text": "<b>Melting polar ice caps and glaciers</b> (plus thermal expansion of oceans) causing <b>rising sea levels</b> and flooding of low-lying coastal habitats" },
-              { "code": "MP2", "text": "<b>More frequent extreme weather events</b> (droughts, heatwaves, storms) reducing agricultural crop yields" },
-              { "code": "MP3", "text": "<b>Changes in species distribution / migration patterns</b> (e.g. malaria mosquitoes or warm-climate pests spreading polewards)" },
-              { "code": "MP4", "text": "<b>Loss of biodiversity / extinction</b> of species unable to adapt or migrate rapidly enough (e.g. coral bleaching, polar species)" }
+              {
+                "code": "MP1",
+                "text": "<b>Melting polar ice caps and glaciers</b> (plus thermal expansion of oceans) causing <b>rising sea levels</b> and flooding of low-lying coastal habitats"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>More frequent extreme weather events</b> (droughts, heatwaves, storms) reducing agricultural crop yields"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Changes in species distribution / migration patterns</b> (e.g. malaria mosquitoes or warm-climate pests spreading polewards)"
+              },
+              {
+                "code": "MP4",
+                "text": "<b>Loss of biodiversity / extinction</b> of species unable to adapt or migrate rapidly enough (e.g. coral bleaching, polar species)"
+              }
             ]
           }
         }
@@ -205,24 +315,58 @@
     {
       "id": "B4d-04",
       "title": "Water pollution by untreated sewage",
-      "spec": ["B4.16"],
+      "spec": [
+        "B4.16"
+      ],
       "level": "core",
       "stimulus": "A damaged pipe leaks untreated domestic sewage into a fast-flowing chalk stream. Environmental scientists sample the river upstream and at four distances downstream from the leak.",
       "table": {
-        "headers": ["Distance from sewage pipe (m)", "Dissolved O₂ (mg/dm³)", "Aerobic bacteria (millions/cm³)", "Dominant aquatic animals"],
+        "headers": [
+          "Distance from sewage pipe (m)",
+          "Dissolved O₂ (mg/dm³)",
+          "Aerobic bacteria (millions/cm³)",
+          "Dominant aquatic animals"
+        ],
         "rows": [
-          ["Upstream (−100 m)", "10.0", "0.2", "Brown trout, mayfly nymphs"],
-          ["+200 m", "2.5", "9.4", "None (fish kill observed)"],
-          ["+600 m", "4.0", "5.8", "Bloodworms, rat-tailed maggots"],
-          ["+1800 m", "7.5", "1.6", "Water hoglice, perch"],
-          ["+4000 m", "9.8", "0.3", "Brown trout, mayfly nymphs"]
+          [
+            "Upstream (−100 m)",
+            "10.0",
+            "0.2",
+            "Brown trout, mayfly nymphs"
+          ],
+          [
+            "+200 m",
+            "2.5",
+            "9.4",
+            "None (fish kill observed)"
+          ],
+          [
+            "+600 m",
+            "4.0",
+            "5.8",
+            "Bloodworms, rat-tailed maggots"
+          ],
+          [
+            "+1800 m",
+            "7.5",
+            "1.6",
+            "Water hoglice, perch"
+          ],
+          [
+            "+4000 m",
+            "9.8",
+            "0.3",
+            "Brown trout, mayfly nymphs"
+          ]
         ]
       },
       "parts": [
         {
           "label": "a",
           "command": "Calculate",
-          "spec": ["B4.16"],
+          "spec": [
+            "B4.16"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -234,15 +378,23 @@
             "style": "calc",
             "rule": "2 marks (M1, A1)",
             "points": [
-              { "code": "M1", "text": "Decrease = 10.0 − 2.5 = 7.5 mg/dm³; <span class=\"eb-frac\"><span>7.5</span><span>10.0</span></span> × 100" },
-              { "code": "A1", "text": "= <b>75%</b>" }
+              {
+                "code": "M1",
+                "text": "Decrease = 10.0 − 2.5 = 7.5 mg/dm³; <span class=\"eb-frac\"><span>7.5</span><span>10.0</span></span> × 100"
+              },
+              {
+                "code": "A1",
+                "text": "= <b>75%</b>"
+              }
             ]
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["B4.16"],
+          "spec": [
+            "B4.16"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -254,17 +406,34 @@
             "style": "chain",
             "rule": "4 marks",
             "points": [
-              { "code": "MP1", "text": "Untreated sewage contains abundant <b>organic matter</b> (a rich food source)", "link": "causing…" },
-              { "code": "MP2", "text": "<b>Aerobic decomposer bacteria multiply rapidly</b> (rising from 0.2 to 9.4 million/cm³)", "link": "which…" },
-              { "code": "MP3", "text": "Bacteria carry out <b>aerobic respiration</b>, using up large quantities of <b>dissolved oxygen</b> (falling from 10.0 to 2.5 mg/dm³)", "link": "so…" },
-              { "code": "MP4", "text": "Oxygen-sensitive animals (brown trout and mayfly nymphs) cannot respire aerobically fast enough and <b>suffocate / die</b> (or migrate away)" }
+              {
+                "code": "MP1",
+                "text": "Untreated sewage contains abundant <b>organic matter</b> (a rich food source)",
+                "link": "causing…"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Aerobic decomposer bacteria multiply rapidly</b> (rising from 0.2 to 9.4 million/cm³)",
+                "link": "which…"
+              },
+              {
+                "code": "MP3",
+                "text": "Bacteria carry out <b>aerobic respiration</b>, using up large quantities of <b>dissolved oxygen</b> (falling from 10.0 to 2.5 mg/dm³)",
+                "link": "so…"
+              },
+              {
+                "code": "MP4",
+                "text": "Oxygen-sensitive animals (brown trout and mayfly nymphs) cannot respire aerobically fast enough and <b>suffocate / die</b> (or migrate away)"
+              }
             ]
           }
         },
         {
           "label": "c",
           "command": "Explain",
-          "spec": ["B4.16"],
+          "spec": [
+            "B4.16"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -275,8 +444,14 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Most sewage organic matter has been broken down and diluted, so the <b>bacterial population falls</b> (to 0.3 million/cm³) and less oxygen is consumed" },
-              { "code": "MP2", "text": "Oxygen dissolves back into the flowing water from the <b>atmosphere</b> (turbulence) and is released by <b>photosynthesising aquatic plants</b>" }
+              {
+                "code": "MP1",
+                "text": "Most sewage organic matter has been broken down and diluted, so the <b>bacterial population falls</b> (to 0.3 million/cm³) and less oxygen is consumed"
+              },
+              {
+                "code": "MP2",
+                "text": "Oxygen dissolves back into the flowing water from the <b>atmosphere</b> (turbulence) and is released by <b>photosynthesising aquatic plants</b>"
+              }
             ]
           }
         }
@@ -289,7 +464,9 @@
     {
       "id": "B4d-05",
       "title": "Eutrophication from leached fertiliser minerals",
-      "spec": ["B4.17"],
+      "spec": [
+        "B4.17"
+      ],
       "level": "higher",
       "stimulus": "After a farmer spreads excess nitrate fertiliser on a sloping wheat field, heavy rain washes mineral ions into a slow-moving freshwater river. Within two weeks, a thick green mat covers the water surface and dead fish begin washing ashore. The diagram summarises the four main stages of eutrophication, with <b>Stage X</b> left incomplete.",
       "diagram": {
@@ -302,7 +479,9 @@
         {
           "label": "a",
           "command": "Explain",
-          "spec": ["B4.17"],
+          "spec": [
+            "B4.17"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -314,19 +493,42 @@
             "style": "chain",
             "rule": "5 marks",
             "points": [
-              { "code": "MP1", "text": "Rainwater <b>leaches excess nitrate (and phosphate) ions</b> from the soil into the river", "link": "stimulating…" },
-              { "code": "MP2", "text": "Rapid growth of surface algae forming an <b>algal bloom</b>", "link": "which…" },
-              { "code": "MP3", "text": "Algal bloom <b>blocks sunlight</b> from reaching submerged aquatic plants, so they <b>cannot photosynthesise and die</b> (and surface algae later die too)", "link": "providing…" },
-              { "code": "MP4", "text": "At <b>Stage X</b>, <b>aerobic decomposer bacteria</b> multiply rapidly as they feed on the dead plant/algal biomass and use up <b>dissolved oxygen</b> in aerobic respiration", "link": "causing…" },
-              { "code": "MP5", "text": "Water becomes <b>anoxic / oxygen-depleted</b>, so fish and other aquatic animals <b>suffocate and die</b>" }
+              {
+                "code": "MP1",
+                "text": "Rainwater <b>leaches excess nitrate (and phosphate) ions</b> from the soil into the river",
+                "link": "stimulating…"
+              },
+              {
+                "code": "MP2",
+                "text": "Rapid growth of surface algae forming an <b>algal bloom</b>",
+                "link": "which…"
+              },
+              {
+                "code": "MP3",
+                "text": "Algal bloom <b>blocks sunlight</b> from reaching submerged aquatic plants, so they <b>cannot photosynthesise and die</b> (and surface algae later die too)",
+                "link": "providing…"
+              },
+              {
+                "code": "MP4",
+                "text": "At <b>Stage X</b>, <b>aerobic decomposer bacteria</b> multiply rapidly as they feed on the dead plant/algal biomass and use up <b>dissolved oxygen</b> in aerobic respiration",
+                "link": "causing…"
+              },
+              {
+                "code": "MP5",
+                "text": "Water becomes <b>anoxic / oxygen-depleted</b>, so fish and other aquatic animals <b>suffocate and die</b>"
+              }
             ],
-            "reject": ["nitrates directly poison the fish"]
+            "reject": [
+              "nitrates directly poison the fish"
+            ]
           }
         },
         {
           "label": "b",
           "command": "Suggest",
-          "spec": ["B4.17"],
+          "spec": [
+            "B4.17"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -337,9 +539,18 @@
           "markScheme": {
             "rule": "Any 2 from 3",
             "points": [
-              { "code": "MP1", "text": "Apply fertiliser only in the <b>exact quantities needed</b> during active crop growth (avoid applying just before heavy rain)" },
-              { "code": "MP2", "text": "Use <b>organic manure / slow-release fertilisers</b> which release mineral ions gradually rather than washing away rapidly" },
-              { "code": "MP3", "text": "Leave an unfertilised <b>grassland buffer strip</b> along the lake edge to absorb runoff minerals" }
+              {
+                "code": "MP1",
+                "text": "Apply fertiliser only in the <b>exact quantities needed</b> during active crop growth (avoid applying just before heavy rain)"
+              },
+              {
+                "code": "MP2",
+                "text": "Use <b>organic manure / slow-release fertilisers</b> which release mineral ions gradually rather than washing away rapidly"
+              },
+              {
+                "code": "MP3",
+                "text": "Leave an unfertilised <b>grassland buffer strip</b> along the lake edge to absorb runoff minerals"
+              }
             ]
           }
         }
@@ -352,14 +563,18 @@
     {
       "id": "B4d-06",
       "title": "CORMS investigation: modelling algal blooms with nitrate fertiliser",
-      "spec": ["B4.17"],
+      "spec": [
+        "B4.17"
+      ],
       "level": "stretch",
       "stimulus": "A biology student models the first stage of eutrophication in the laboratory by growing a unicellular green alga (<i>Chlorella</i>) in clear glass flasks containing pond water and different concentrations of nitrate fertiliser.",
       "parts": [
         {
           "label": "a",
           "command": "Design",
-          "spec": ["B4.17"],
+          "spec": [
+            "B4.17"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -371,19 +586,39 @@
             "style": "corms",
             "rule": "Any 5 from 6 (CORMS)",
             "points": [
-              { "code": "C", "text": "<b>Change:</b> prepare at least <b>5 nitrate concentrations</b> (e.g. 0, 5, 10, 20, 40 mg/dm³) including a 0 mg/dm³ control" },
-              { "code": "O", "text": "<b>Organism:</b> add the <b>same starting volume and cell density</b> of the same species of algae (<i>Chlorella</i>) to each flask" },
-              { "code": "R", "text": "<b>Repeat:</b> set up at least <b>3 replicate flasks</b> at each nitrate concentration and calculate a mean" },
-              { "code": "M1", "text": "<b>Measure:</b> measure algal growth via <b>light absorbance / turbidity</b> (colorimeter), dry mass filtered, or cell count under a microscope" },
-              { "code": "M2", "text": "<b>Time:</b> take measurements after a <b>fixed growth period</b> (e.g. 7 days)" },
-              { "code": "S", "text": "<b>Same:</b> keep <b>light intensity, temperature, total water volume, starting pH and CO₂/aeration</b> constant across all flasks" }
+              {
+                "code": "C",
+                "text": "<b>Change:</b> prepare at least <b>5 nitrate concentrations</b> (e.g. 0, 5, 10, 20, 40 mg/dm³) including a 0 mg/dm³ control"
+              },
+              {
+                "code": "O",
+                "text": "<b>Organism:</b> add the <b>same starting volume and cell density</b> of the same species of algae (<i>Chlorella</i>) to each flask"
+              },
+              {
+                "code": "R",
+                "text": "<b>Repeat:</b> set up at least <b>3 replicate flasks</b> at each nitrate concentration and calculate a mean"
+              },
+              {
+                "code": "M1",
+                "text": "<b>Measure:</b> measure algal growth via <b>light absorbance / turbidity</b> (colorimeter), dry mass filtered, or cell count under a microscope"
+              },
+              {
+                "code": "M2",
+                "text": "<b>Time:</b> take measurements after a <b>fixed growth period</b> (e.g. 7 days)"
+              },
+              {
+                "code": "S",
+                "text": "<b>Same:</b> keep <b>light intensity, temperature, total water volume, starting pH and CO₂/aeration</b> constant across all flasks"
+              }
             ]
           }
         },
         {
           "label": "b",
           "command": "Evaluate",
-          "spec": ["B4.17"],
+          "spec": [
+            "B4.17"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -394,8 +629,14 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "In the illuminated flasks, living algae carry out <b>photosynthesis</b> and release <b>oxygen</b> into the water" },
-              { "code": "MP2", "text": "Severe oxygen depletion only occurs later when dense algae shade submerged plants and die, so <b>aerobic decomposer bacteria</b> multiply and consume oxygen during decay" }
+              {
+                "code": "MP1",
+                "text": "In the illuminated flasks, living algae carry out <b>photosynthesis</b> and release <b>oxygen</b> into the water"
+              },
+              {
+                "code": "MP2",
+                "text": "Severe oxygen depletion only occurs later when dense algae shade submerged plants and die, so <b>aerobic decomposer bacteria</b> multiply and consume oxygen during decay"
+              }
             ]
           }
         }
@@ -404,6 +645,162 @@
       "da": true,
       "course": "DA",
       "marks": 7
+    },
+    {
+      "id": "B4d-07",
+      "title": "River eutrophication time-series data and greenhouse gas evaluation",
+      "spec": [
+        "B4.13",
+        "B4.14",
+        "B4.15",
+        "B4.17"
+      ],
+      "level": "stretch",
+      "stimulus": "Environmental scientists monitored a slow-flowing river downstream from an arable farm for 6 weeks after heavy spring rain washed soluble nitrogen fertiliser off the fields.",
+      "table": {
+        "headers": [
+          "Time after heavy rain",
+          "Nitrate conc. (mg/dm³)",
+          "Algal density (cells/cm³)",
+          "Dissolved O₂ (mg/dm³)",
+          "Live fish count"
+        ],
+        "rows": [
+          [
+            "Week 0 (before rain)",
+            "2.0",
+            "120",
+            "9.5",
+            "48"
+          ],
+          [
+            "Week 2",
+            "18.5",
+            "2 400",
+            "7.8",
+            "44"
+          ],
+          [
+            "Week 4",
+            "6.0",
+            "950",
+            "1.9",
+            "9"
+          ],
+          [
+            "Week 6",
+            "3.0",
+            "310",
+            "4.6",
+            "14"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": [
+            "B4.17"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 2,
+          "text": "Calculate the <b>percentage decrease</b> in dissolved oxygen concentration in the river between <b>Week 0</b> and <b>Week 4</b>.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "2 marks (M1, A1)",
+            "points": [
+              {
+                "code": "M1",
+                "text": "Decrease = 9.5 − 1.9 = 7.6 mg/dm³ → <span class=\"eb-frac\"><span>7.6</span><span>9.5</span></span> × 100"
+              },
+              {
+                "code": "A1",
+                "text": "<b>80%</b> (accept 80.0%)"
+              }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": [
+            "B4.17"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "chain",
+          "marks": 3,
+          "text": "Explain why dissolved oxygen concentration dropped to its lowest value in <b>Week 4</b> (1.9 mg/dm³) and caused most of the fish to die, even though nitrate levels had already fallen from their Week 2 peak.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Leached nitrates caused rapid algal growth (<b>algal bloom</b> in Week 2), which <b>blocked sunlight</b> from reaching submerged aquatic plants so they could not photosynthesise and died",
+                "link": "then…"
+              },
+              {
+                "code": "MP2",
+                "text": "As nitrates were used up, many algae also died; <b>aerobic decomposer bacteria</b> multiplied rapidly feeding on the dead plants and algae",
+                "link": "causing…"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Aerobic respiration by the bacteria</b> used up dissolved oxygen (anoxia), so fish could no longer respire aerobically and died"
+              }
+            ],
+            "reject": [
+              "the fertiliser directly poisoned the fish",
+              "algae used up all the oxygen by photosynthesis"
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Evaluate",
+          "spec": [
+            "B4.13",
+            "B4.14",
+            "B4.15"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 3,
+          "text": "Intensive livestock and fertiliser farming also increases atmospheric <b>methane</b> and <b>nitrous oxide</b>. Name <b>two</b> other greenhouse gases and explain how rising greenhouse gas levels lead to <b>global warming</b> and <b>one</b> biological consequence for ecosystems.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Any two other greenhouse gases from: <b>carbon dioxide (CO₂)</b>, <b>water vapour</b>, <b>chlorofluorocarbons (CFCs)</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Higher greenhouse gas concentrations cause an <b>enhanced greenhouse effect</b>, absorbing / trapping more long-wavelength infrared radiation emitted from Earth’s surface and raising mean global temperatures"
+              },
+              {
+                "code": "MP3",
+                "text": "One valid biological consequence: e.g. <b>loss of habitats</b> (melting polar ice / sea-level rise), <b>changes in species distribution / migration patterns</b>, or <b>extreme weather / drought reducing crop yields and biodiversity</b>"
+              }
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 8
     }
   ]
 }

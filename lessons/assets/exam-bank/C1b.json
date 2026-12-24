@@ -7,15 +7,24 @@
     {
       "id": "C1b-01",
       "title": "Classifying elements, compounds and mixtures",
-      "spec": ["C1.8"],
+      "spec": [
+        "C1.8"
+      ],
       "level": "foundation",
       "stimulus": "The diagram shows particle models in four sealed gas jars.",
-      "diagram": { "source": "dg", "maker": "particles", "hard": false, "seed": 4 },
+      "diagram": {
+        "source": "dg",
+        "maker": "particles",
+        "hard": false,
+        "seed": 4
+      },
       "parts": [
         {
           "label": "a",
           "command": "Explain",
-          "spec": ["C1.8"],
+          "spec": [
+            "C1.8"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO1",
@@ -25,15 +34,23 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "A <b>compound</b> contains two or more different elements <b>chemically bonded</b> in fixed proportions" },
-              { "code": "MP2", "text": "A <b>mixture</b> contains two or more substances <b>not chemically joined</b> (separable physically)" }
+              {
+                "code": "MP1",
+                "text": "A <b>compound</b> contains two or more different elements <b>chemically bonded</b> in fixed proportions"
+              },
+              {
+                "code": "MP2",
+                "text": "A <b>mixture</b> contains two or more substances <b>not chemically joined</b> (separable physically)"
+              }
             ]
           }
         },
         {
           "label": "b",
           "command": "Classify",
-          "spec": ["C1.8"],
+          "spec": [
+            "C1.8"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO2",
@@ -43,11 +60,22 @@
           "markScheme": {
             "rule": "1 mark each (max 3)",
             "points": [
-              { "code": "MP1", "text": "(i) O₂: <b>element</b> (only one type of atom)" },
-              { "code": "MP2", "text": "(ii) Sea water: <b>mixture</b>" },
-              { "code": "MP3", "text": "(iii) MgO: <b>compound</b>" }
+              {
+                "code": "MP1",
+                "text": "(i) O₂: <b>element</b> (only one type of atom)"
+              },
+              {
+                "code": "MP2",
+                "text": "(ii) Sea water: <b>mixture</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "(iii) MgO: <b>compound</b>"
+              }
             ],
-            "reject": ["(i) compound (because it is diatomic)"]
+            "reject": [
+              "(i) compound (because it is diatomic)"
+            ]
           }
         }
       ],
@@ -58,21 +86,37 @@
     {
       "id": "C1b-02",
       "title": "Testing purity from melting and boiling temperatures",
-      "spec": ["C1.9"],
+      "spec": [
+        "C1.9"
+      ],
       "level": "core",
       "stimulus": "A pharmaceutical chemist tests two white painkiller samples (Sample X and Sample Y). Pure aspirin melts sharply at 136 °C.",
       "table": {
-        "headers": ["Sample", "Temperature when melting starts (°C)", "Temperature when completely liquid (°C)"],
+        "headers": [
+          "Sample",
+          "Temperature when melting starts (°C)",
+          "Temperature when completely liquid (°C)"
+        ],
         "rows": [
-          ["Sample X", "129", "134"],
-          ["Sample Y", "136", "136"]
+          [
+            "Sample X",
+            "129",
+            "134"
+          ],
+          [
+            "Sample Y",
+            "136",
+            "136"
+          ]
         ]
       },
       "parts": [
         {
           "label": "a",
           "command": "Deduce",
-          "spec": ["C1.9"],
+          "spec": [
+            "C1.9"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO2",
@@ -82,16 +126,27 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "<b>Sample Y</b> is pure aspirin" },
-              { "code": "MP2", "text": "Y melts at a <b>sharp, fixed temperature</b> matching 136 °C" },
-              { "code": "MP3", "text": "Sample X melts <b>over a range</b> (129–134 °C, and below 136 °C), showing it is an impure mixture" }
+              {
+                "code": "MP1",
+                "text": "<b>Sample Y</b> is pure aspirin"
+              },
+              {
+                "code": "MP2",
+                "text": "Y melts at a <b>sharp, fixed temperature</b> matching 136 °C"
+              },
+              {
+                "code": "MP3",
+                "text": "Sample X melts <b>over a range</b> (129–134 °C, and below 136 °C), showing it is an impure mixture"
+              }
             ]
           }
         },
         {
           "label": "b",
           "command": "Predict",
-          "spec": ["C1.9"],
+          "spec": [
+            "C1.9"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO2",
@@ -101,10 +156,18 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Boiling point rises <b>above 100 °C</b>" },
-              { "code": "MP2", "text": "Boils <b>over a range of temperatures</b> rather than sharply at 100 °C" }
+              {
+                "code": "MP1",
+                "text": "Boiling point rises <b>above 100 °C</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Boils <b>over a range of temperatures</b> rather than sharply at 100 °C"
+              }
             ],
-            "reject": ["lowers the boiling point (impurities lower freezing point, raise boiling point)"]
+            "reject": [
+              "lowers the boiling point (impurities lower freezing point, raise boiling point)"
+            ]
           }
         }
       ],
@@ -115,15 +178,24 @@
     {
       "id": "C1b-03",
       "title": "Choosing separation techniques",
-      "spec": ["C1.10"],
+      "spec": [
+        "C1.10"
+      ],
       "level": "core",
       "stimulus": "The diagram shows laboratory apparatus used to separate mixtures.",
-      "diagram": { "source": "dg", "maker": "separation", "hard": false, "seed": 3 },
+      "diagram": {
+        "source": "dg",
+        "maker": "separation",
+        "hard": false,
+        "seed": 3
+      },
       "parts": [
         {
           "label": "a",
           "command": "State",
-          "spec": ["C1.10"],
+          "spec": [
+            "C1.10"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO1",
@@ -133,17 +205,30 @@
           "markScheme": {
             "rule": "1 mark each (max 3)",
             "points": [
-              { "code": "MP1", "text": "(i) <b>Simple distillation</b>" },
-              { "code": "MP2", "text": "(ii) <b>Filtration</b>" },
-              { "code": "MP3", "text": "(iii) <b>Fractional distillation</b>" }
+              {
+                "code": "MP1",
+                "text": "(i) <b>Simple distillation</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "(ii) <b>Filtration</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "(iii) <b>Fractional distillation</b>"
+              }
             ],
-            "reject": ["(i) crystallisation / evaporation (loses the water vapour)"]
+            "reject": [
+              "(i) crystallisation / evaporation (loses the water vapour)"
+            ]
           }
         },
         {
           "label": "b",
           "command": "Describe",
-          "spec": ["C1.10"],
+          "spec": [
+            "C1.10"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO1",
@@ -153,9 +238,18 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "Heat solution in an evaporating basin to evaporate water until the <b>crystallisation point</b>" },
-              { "code": "MP2", "text": "Leave to <b>cool</b> so crystals form" },
-              { "code": "MP3", "text": "<b>Filter</b> off crystals and pat dry between filter papers (or warm place)" }
+              {
+                "code": "MP1",
+                "text": "Heat solution in an evaporating basin to evaporate water until the <b>crystallisation point</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Leave to <b>cool</b> so crystals form"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Filter</b> off crystals and pat dry between filter papers (or warm place)"
+              }
             ]
           }
         }
@@ -167,15 +261,25 @@
     {
       "id": "C1b-04",
       "title": "Interpreting a paper chromatogram and calculating Rf",
-      "spec": ["C1.11", "C1.12"],
+      "spec": [
+        "C1.11",
+        "C1.12"
+      ],
       "level": "core",
       "stimulus": "The chromatogram shows a sweet coating extract tested alongside known food colourings.",
-      "diagram": { "source": "dg", "maker": "chrom", "hard": false, "seed": 5 },
+      "diagram": {
+        "source": "dg",
+        "maker": "chrom",
+        "hard": false,
+        "seed": 5
+      },
       "parts": [
         {
           "label": "a",
           "command": "Calculate",
-          "spec": ["C1.12"],
+          "spec": [
+            "C1.12"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO2",
@@ -185,16 +289,27 @@
           "markScheme": {
             "rule": "2 marks for correct answer; 1 mark for substitution",
             "points": [
-              { "code": "MP1", "text": "R<sub>f</sub> = 5.2 ÷ 8.0" },
-              { "code": "MP2", "text": "<b>0.65</b> (no units)" }
+              {
+                "code": "MP1",
+                "text": "R<sub>f</sub> = 5.2 ÷ 8.0"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>0.65</b> (no units)"
+              }
             ],
-            "reject": ["1.54 (8.0 ÷ 5.2; Rf can never exceed 1)", "0.65 cm (Rf has no units)"]
+            "reject": [
+              "1.54 (8.0 ÷ 5.2; Rf can never exceed 1)",
+              "0.65 cm (Rf has no units)"
+            ]
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["C1.11"],
+          "spec": [
+            "C1.11"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO2",
@@ -204,9 +319,18 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "(i) Sample contains <b>at least one dye / may be a pure single substance</b>" },
-              { "code": "MP2", "text": "(Accept: two dyes might share the same R<sub>f</sub> in that solvent)" },
-              { "code": "MP3", "text": "(ii) That substance is <b>insoluble</b> in the chosen solvent" }
+              {
+                "code": "MP1",
+                "text": "(i) Sample contains <b>at least one dye / may be a pure single substance</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "(Accept: two dyes might share the same R<sub>f</sub> in that solvent)"
+              },
+              {
+                "code": "MP3",
+                "text": "(ii) That substance is <b>insoluble</b> in the chosen solvent"
+              }
             ]
           }
         }
@@ -218,14 +342,18 @@
     {
       "id": "C1b-05",
       "title": "Paper chromatography practical errors",
-      "spec": ["C1.13"],
+      "spec": [
+        "C1.13"
+      ],
       "level": "stretch",
       "stimulus": "A student sets up a paper chromatography practical using black felt-tip inks, draws the start line in blue biro pen, and pours water into the beaker until the start line is 1 cm underwater.",
       "parts": [
         {
           "label": "a",
           "command": "Evaluate",
-          "spec": ["C1.13"],
+          "spec": [
+            "C1.13"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO3",
@@ -235,17 +363,31 @@
           "markScheme": {
             "rule": "2 marks per mistake + explanation (max 4)",
             "points": [
-              { "code": "MP1", "text": "<b>Biro pen baseline</b> (instead of pencil)" },
-              { "code": "MP2", "text": "Biro ink <b>dissolves and moves up the paper</b>, contaminating the sample spots (pencil graphite is insoluble)" },
-              { "code": "MP3", "text": "<b>Start line submerged below the solvent level</b>" },
-              { "code": "MP4", "text": "Ink spots <b>wash / dissolve directly into the water</b> in the beaker instead of travelling up the paper" }
+              {
+                "code": "MP1",
+                "text": "<b>Biro pen baseline</b> (instead of pencil)"
+              },
+              {
+                "code": "MP2",
+                "text": "Biro ink <b>dissolves and moves up the paper</b>, contaminating the sample spots (pencil graphite is insoluble)"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Start line submerged below the solvent level</b>"
+              },
+              {
+                "code": "MP4",
+                "text": "Ink spots <b>wash / dissolve directly into the water</b> in the beaker instead of travelling up the paper"
+              }
             ]
           }
         },
         {
           "label": "b",
           "command": "Suggest",
-          "spec": ["C1.13"],
+          "spec": [
+            "C1.13"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO3",
@@ -255,8 +397,14 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Prevents volatile <b>solvent evaporating</b> from the paper / beaker" },
-              { "code": "MP2", "text": "Saturates the air with vapour so the solvent front rises evenly (and reduces flammable fumes)" }
+              {
+                "code": "MP1",
+                "text": "Prevents volatile <b>solvent evaporating</b> from the paper / beaker"
+              },
+              {
+                "code": "MP2",
+                "text": "Saturates the air with vapour so the solvent front rises evenly (and reduces flammable fumes)"
+              }
             ]
           }
         }
@@ -268,14 +416,19 @@
     {
       "id": "C1b-06",
       "title": "Multi-step separation of rock salt",
-      "spec": ["C1.8", "C1.10"],
+      "spec": [
+        "C1.8",
+        "C1.10"
+      ],
       "level": "stretch",
       "stimulus": "Rock salt is a natural mixture of soluble sodium chloride and insoluble rock fragments (sand and clay).",
       "parts": [
         {
           "label": "a",
           "command": "Describe",
-          "spec": ["C1.10"],
+          "spec": [
+            "C1.10"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO2",
@@ -286,17 +439,31 @@
             "style": "chain",
             "rule": "4 marks",
             "points": [
-              { "code": "MP1", "text": "Stir crushed rock salt with warm <b>distilled water</b> to dissolve all sodium chloride" },
-              { "code": "MP2", "text": "<b>Filter</b>: insoluble sand stays on filter paper (residue); <b>rinse with distilled water</b> and dry" },
-              { "code": "MP3", "text": "Heat the salty <b>filtrate</b> in an evaporating basin to the crystallisation point and cool" },
-              { "code": "MP4", "text": "Filter off sodium chloride crystals and dry between filter papers" }
+              {
+                "code": "MP1",
+                "text": "Stir crushed rock salt with warm <b>distilled water</b> to dissolve all sodium chloride"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Filter</b>: insoluble sand stays on filter paper (residue); <b>rinse with distilled water</b> and dry"
+              },
+              {
+                "code": "MP3",
+                "text": "Heat the salty <b>filtrate</b> in an evaporating basin to the crystallisation point and cool"
+              },
+              {
+                "code": "MP4",
+                "text": "Filter off sodium chloride crystals and dry between filter papers"
+              }
             ]
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["C1.10"],
+          "spec": [
+            "C1.10"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO3",
@@ -306,8 +473,14 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Removes trapped <b>sodium chloride solution</b> clinging to the wet sand" },
-              { "code": "MP2", "text": "Otherwise salt crystallises on drying, making the sand mass artificially high / impure" }
+              {
+                "code": "MP1",
+                "text": "Removes trapped <b>sodium chloride solution</b> clinging to the wet sand"
+              },
+              {
+                "code": "MP2",
+                "text": "Otherwise salt crystallises on drying, making the sand mass artificially high / impure"
+              }
             ]
           }
         }
@@ -315,6 +488,132 @@
       "sa": true,
       "course": "SA+DA",
       "marks": 6
+    },
+    {
+      "id": "C1b-07",
+      "title": "Fractional distillation purity data, Rf calculation and chromatography evaluation",
+      "spec": [
+        "C1.9",
+        "C1.10",
+        "C1.11",
+        "C1.12",
+        "C1.13"
+      ],
+      "level": "stretch",
+      "stimulus": "A chemist separates a miscible liquid plant extract by <b>fractional distillation</b> into two liquid fractions and measures their boiling temperatures. Fraction 2 is then analysed by paper chromatography using water as the solvent (solvent front moved <b>8.0 cm</b> from the baseline).",
+      "table": {
+        "headers": [
+          "Sample",
+          "Observed boiling temperature (°C)",
+          "Chromatography spots from baseline (cm)"
+        ],
+        "rows": [
+          [
+            "Fraction 1",
+            "78 (constant)",
+            "1 spot at 5.2 cm"
+          ],
+          [
+            "Fraction 2",
+            "98 – 104 (range)",
+            "2 spots at 5.2 cm and 2.0 cm"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": [
+            "C1.9",
+            "C1.10"
+          ],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Use the boiling temperature data to identify which fraction is a <b>pure substance</b>, and explain why <b>fractional distillation</b> (rather than simple distillation) is used to separate miscible liquids with similar boiling points.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>Fraction 1</b> is pure because it boils at a <b>sharp, fixed temperature (78 °C)</b>, whereas Fraction 2 boils over a temperature range (98–104 °C) proving it is still a mixture"
+              },
+              {
+                "code": "MP2",
+                "text": "A <b>fractionating column</b> provides a temperature gradient (cooler at the top) and large surface area for repeated condensation and evaporation so the liquid with the lower boiling point distils over first"
+              }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Calculate",
+          "spec": [
+            "C1.11",
+            "C1.12"
+          ],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 3,
+          "text": "Calculate the <b><i>R</i><sub>f</sub> value</b> of the spot at <b>5.2 cm</b>, and deduce what the chromatogram proves about the composition of <b>Fraction 2</b>.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "2 marks calculation + 1 mark deduction (max 3)",
+            "points": [
+              {
+                "code": "M1",
+                "text": "<i>R</i><sub>f</sub> = <span class=\"eb-frac\"><span>distance moved by spot</span><span>distance moved by solvent front</span></span> = <span class=\"eb-frac\"><span>5.2</span><span>8.0</span></span>"
+              },
+              {
+                "code": "M2",
+                "text": "<i>R</i><sub>f</sub> = <b>0.65</b> (no units)"
+              },
+              {
+                "code": "M3",
+                "text": "Fraction 2 is a <b>mixture of at least two soluble substances</b>, and <b>one of them is the same substance as Fraction 1</b> (same <i>R</i><sub>f</sub> value of 0.65)"
+              }
+            ],
+            "reject": [
+              "adding units such as cm to Rf",
+              "inverting the fraction (8.0 ÷ 5.2 = 1.54)"
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Evaluate",
+          "spec": [
+            "C1.13"
+          ],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 2,
+          "text": "A student repeated the paper chromatography test by drawing the baseline in <b>black felt-tip pen</b> 0.5 cm from the bottom edge of the paper and placing the paper into <b>1.5 cm depth</b> of water. Explain <b>two</b> reasons why this chromatogram would fail.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>Ink from the felt-tip pen is soluble</b> in water and would run up the paper, interfering with the sample spots → must draw baseline in <b>pencil</b> (insoluble graphite)"
+              },
+              {
+                "code": "MP2",
+                "text": "The <b>solvent level (1.5 cm) is above the baseline (0.5 cm)</b>, so the sample spots would dissolve directly into the water reservoir instead of travelling up the paper"
+              }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "course": "SA+DA",
+      "marks": 7
     }
   ]
 }

@@ -732,6 +732,147 @@
       "da": false,
       "course": "SA+DA",
       "marks": 6
+    },
+    {
+      "id": "B2e1-07",
+      "title": "Photosynthesis limiting-factor data, practical evaluation and mineral ions",
+      "spec": [
+        "B2.20",
+        "B2.22",
+        "B2.23"
+      ],
+      "level": "stretch",
+      "stimulus": "A biology class measured the volume of oxygen gas collected per minute from submerged pondweed (<i>Elodea</i>) across five light intensities at <b>15 °C</b> and at <b>25 °C</b>. Excess sodium hydrogencarbonate was dissolved in the water throughout.",
+      "table": {
+        "headers": [
+          "Light intensity (a.u.)",
+          "Rate of O₂ evolved at 15 °C (mm³/min)",
+          "Rate of O₂ evolved at 25 °C (mm³/min)"
+        ],
+        "rows": [
+          [
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "10",
+            "14",
+            "14"
+          ],
+          [
+            "20",
+            "28",
+            "30"
+          ],
+          [
+            "40",
+            "36",
+            "54"
+          ],
+          [
+            "60",
+            "36",
+            "68"
+          ],
+          [
+            "80",
+            "36",
+            "68"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Deduce",
+          "spec": [
+            "B2.20"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Using the table, identify the <b>limiting factor</b> of photosynthesis at (i) light intensity <b>10 a.u.</b> and (ii) light intensity <b>60 a.u. at 15 °C</b>, giving evidence from the data for (ii).",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "(i) <b>Light intensity</b> (raising temperature from 15 °C to 25 °C does not increase rate, whereas doubling light intensity to 20 a.u. doubles rate)"
+              },
+              {
+                "code": "MP2",
+                "text": "(ii) <b>Temperature</b> — increasing light from 40 to 60 or 80 a.u. gives no increase at 15 °C (stays at 36 mm³/min), whereas raising temperature to 25 °C increases rate to 68 mm³/min"
+              }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Evaluate",
+          "spec": [
+            "B2.23"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 3,
+          "text": "Another group tried the same experiment using plain tap water, a hot filament desk lamp moved close to the beaker, and counted oxygen bubbles by eye instead of collecting gas volume. Explain <b>three</b> improvements needed to obtain valid, accurate results.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Add <b>sodium hydrogencarbonate solution</b> (instead of plain tap water) so <b>carbon dioxide is in excess</b> and does not become a limiting factor"
+              },
+              {
+                "code": "MP2",
+                "text": "Place a <b>glass tank of water (heat shield)</b> between the lamp and beaker, or use an <b>LED lamp</b>, so lamp heat does not raise water temperature"
+              },
+              {
+                "code": "MP3",
+                "text": "Collect gas in a <b>gas syringe or inverted measuring cylinder</b> to measure volume accurately, because bubbles vary in size and rapid streams are hard to count accurately"
+              }
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Explain",
+          "spec": [
+            "B2.22"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain why crop plants grown in mineral-deficient soils show (i) <b>yellow leaves</b> when lacking <b>magnesium ions (Mg²⁺)</b> and (ii) <b>stunted growth</b> when lacking <b>nitrate ions (NO₃⁻)</b>.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "(i) <b>Magnesium ions (Mg²⁺)</b> are required to make <b>chlorophyll</b>; without chlorophyll, leaves turn yellow and absorb less light for photosynthesis"
+              },
+              {
+                "code": "MP2",
+                "text": "(ii) <b>Nitrate ions (NO₃⁻)</b> are required to make <b>amino acids</b> for <b>protein synthesis</b> needed for cell growth and repair"
+              }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "MIXED",
+      "marks": 7
     }
   ]
 }

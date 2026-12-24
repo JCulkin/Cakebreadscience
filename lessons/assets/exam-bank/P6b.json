@@ -273,7 +273,7 @@
         "P6.5"
       ],
       "level": "core",
-      "stimulus": "An engineer is choosing between <b>pure soft iron</b> and <b>hardened steel</b> for two jobs: (1) a permanent compass needle, and (2) the core of an electromagnet crane in a scrapyard.",
+      "stimulus": "An engineer is choosing between <b>pure soft iron (Bar P)</b> and <b>hardened steel (Bar Q)</b> for two jobs: (1) a permanent compass needle, and (2) the core of an electromagnet crane in a scrapyard. The diagram shows induced magnetism when a permanent magnet is held near ends <b>X</b> and <b>Y</b> of each metal bar and then removed.",
       "parts": [
         {
           "label": "a",
@@ -287,7 +287,7 @@
           "ao": "AO1",
           "kind": "standard",
           "marks": 2,
-          "text": "Compare the magnetic properties of a <b>magnetically soft</b> material (soft iron) and a <b>magnetically hard</b> material (steel).",
+          "text": "Using <b>Bar P</b> and <b>Bar Q</b> in the diagram, compare the magnetic properties of a <b>magnetically soft</b> material (soft iron) and a <b>magnetically hard</b> material (steel).",
           "markScheme": {
             "rule": "2 marks",
             "points": [
@@ -314,7 +314,7 @@
           "ao": "AO2",
           "kind": "standard",
           "marks": 2,
-          "text": "Explain why <b>steel would be unsuitable</b> for the core of the scrapyard electromagnet crane.",
+          "text": "Explain why <b>steel (Bar Q)</b> would be unsuitable for the core of the scrapyard electromagnet crane.",
           "markScheme": {
             "style": "chain",
             "rule": "2 marks",
@@ -335,7 +335,13 @@
       "sa": false,
       "da": true,
       "course": "DA",
-      "marks": 4
+      "marks": 4,
+      "diagram": {
+        "source": "dg",
+        "maker": "indmag",
+        "hard": true,
+        "seed": 1
+      }
     },
     {
       "id": "P6b-05",

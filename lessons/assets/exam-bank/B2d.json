@@ -690,6 +690,141 @@
       "sa": false,
       "course": "DA",
       "marks": 6
+    },
+    {
+      "id": "B2d-07",
+      "title": "Surface area to volume ratio in agar cubes, active transport and osmosis evaluation",
+      "spec": [
+        "B2.15",
+        "B2.16",
+        "B2.17"
+      ],
+      "level": "stretch",
+      "stimulus": "A student cuts three cubes of alkaline pink agar jelly of different side lengths and places all three cubes into identical beakers of dilute hydrochloric acid at 25 °C. Acid diffuses into the agar and turns the pink indicator colourless.",
+      "table": {
+        "headers": [
+          "Cube",
+          "Side length (cm)",
+          "Surface area (cm²)",
+          "Volume (cm³)",
+          "SA : V ratio",
+          "Time to turn fully colourless (min)"
+        ],
+        "rows": [
+          [
+            "A",
+            "1.0",
+            "6",
+            "1",
+            "6 : 1",
+            "3.5"
+          ],
+          [
+            "B",
+            "2.0",
+            "24",
+            "8",
+            "………",
+            "11.0"
+          ],
+          [
+            "C",
+            "4.0",
+            "96",
+            "64",
+            "1.5 : 1",
+            "38.0"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": [
+            "B2.16"
+          ],
+          "sa": true,
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 3,
+          "text": "Calculate the missing <b>SA : V ratio</b> for <b>Cube B</b>, and explain why <b>Cube A</b> turned completely colourless much faster than <b>Cube C</b>.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "1 mark ratio + 2 marks explanation (max 3)",
+            "points": [
+              {
+                "code": "M1",
+                "text": "Cube B SA : V = 24 ÷ 8 = <b>3 : 1</b> (accept 3)"
+              },
+              {
+                "code": "M2",
+                "text": "Cube A has a <b>much larger surface area to volume ratio</b> (6 : 1 vs 1.5 : 1), giving a faster rate of diffusion relative to its volume"
+              },
+              {
+                "code": "M3",
+                "text": "Cube A also has a <b>shorter diffusion distance</b> from the outer surface to the centre of the cube"
+              }
+            ]
+          },
+          "course": "SA+DA"
+        },
+        {
+          "label": "b",
+          "command": "Evaluate",
+          "spec": [
+            "B2.15"
+          ],
+          "sa": true,
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 2,
+          "text": "A student writes: <i>\"Root hair cells absorb nitrate ions from very dilute soil water by osmosis down a concentration gradient.\"</i> Evaluate this statement by correcting <b>two</b> scientific errors.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>Osmosis is the net movement of water molecules only</b> (across a partially permeable membrane), not dissolved mineral ions"
+              },
+              {
+                "code": "MP2",
+                "text": "Nitrate ions move <b>against a concentration gradient</b> (from dilute soil to more concentrated cell) by <b>active transport</b>, using energy / ATP from respiration"
+              }
+            ]
+          },
+          "course": "SA+DA"
+        },
+        {
+          "label": "c",
+          "command": "Evaluate",
+          "spec": [
+            "B2.17"
+          ],
+          "sa": false,
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 2,
+          "text": "In a separate osmosis investigation, a student immerses five potato cylinders of slightly different starting masses in sucrose solutions of different concentrations for 45 minutes. Explain why the student must <b>blot each cylinder dry</b> before re-weighing and calculate the <b>percentage change in mass</b> rather than raw change in mass.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Blotting removes <b>excess surface solution / water</b> so it does not add error to the final mass reading"
+              },
+              {
+                "code": "MP2",
+                "text": "Calculating <b>percentage change in mass</b> allows a valid comparison despite the cylinders having <b>different initial masses</b>"
+              }
+            ]
+          },
+          "course": "DA"
+        }
+      ],
+      "sa": true,
+      "course": "MIXED",
+      "marks": 7
     }
   ]
 }

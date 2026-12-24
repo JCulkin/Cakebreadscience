@@ -732,6 +732,125 @@
       "sa": true,
       "course": "SA+DA",
       "marks": 6
+    },
+    {
+      "id": "B2c-07",
+      "title": "Digestive enzyme pH profiles, denaturation and practical evaluation",
+      "spec": [
+        "B2.9",
+        "B2.11",
+        "B2.12",
+        "B2.13"
+      ],
+      "level": "stretch",
+      "stimulus": "The graph shows how pH affects the rate of reaction of two human digestive enzymes: <b>Enzyme X</b> (a protease secreted in the stomach) and <b>Enzyme Y</b> (salivary amylase, which digests starch into simple sugars).",
+      "diagram": {
+        "source": "dg",
+        "maker": "enzymeph",
+        "hard": true,
+        "seed": 1
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "State",
+          "spec": [
+            "B2.13"
+          ],
+          "sa": true,
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Use the graph to state the <b>optimum pH</b> of <b>Enzyme X</b> and <b>Enzyme Y</b>, and explain why <b>Enzyme X</b> works efficiently in the stomach.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Optimum pH of <b>Enzyme X = pH 2</b> and <b>Enzyme Y = pH 7</b> (both required)"
+              },
+              {
+                "code": "MP2",
+                "text": "Stomach secretes <b>hydrochloric acid</b> (strongly acidic, ~pH 2), matching the optimum pH of Enzyme X"
+              }
+            ]
+          },
+          "course": "SA+DA"
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": [
+            "B2.11",
+            "B2.13"
+          ],
+          "sa": true,
+          "ao": "AO2",
+          "kind": "chain",
+          "marks": 3,
+          "text": "Explain why the rate of reaction of <b>Enzyme Y</b> falls to zero at <b>pH 2</b> and <b>pH 11</b>.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Extreme pH (too acidic or too alkaline) disrupts bonds in the enzyme protein and <b>changes the 3D shape of the active site</b>",
+                "link": "so…"
+              },
+              {
+                "code": "MP2",
+                "text": "The enzyme is <b>denatured</b> and the substrate (starch) is <b>no longer complementary / can no longer fit</b> into the active site",
+                "link": "meaning…"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Enzyme–substrate complexes cannot form</b>, so the reaction stops (rate drops to zero)"
+              }
+            ],
+            "reject": [
+              "the enzyme is killed / dies (enzymes are non-living protein molecules)",
+              "the active site is destroyed / melts"
+            ]
+          },
+          "course": "SA+DA"
+        },
+        {
+          "label": "c",
+          "command": "Evaluate",
+          "spec": [
+            "B2.9",
+            "B2.12",
+            "B2.13"
+          ],
+          "sa": true,
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 2,
+          "text": "A student investigated the effect of pH on <b>Enzyme Y</b> by mixing starch and amylase at room temperature on a sunny windowsill, adding acid or alkali by eye, and testing only at the end with <b>Biuret reagent</b>. Evaluate <b>two</b> flaws in this method and state how each should be corrected.",
+          "markScheme": {
+            "rule": "Any 2 valid flaws with matching correction (max 2)",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>Temperature not controlled</b> (sunny windowsill fluctuates) → place all tubes in a <b>thermostatically controlled water bath</b> (e.g. at 37 °C) and equilibrate before mixing"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Biuret reagent tests for protein</b> (not starch or glucose) → use <b>iodine solution</b> (blue-black to orange-brown) to track starch breakdown or heated <b>Benedict’s solution</b> (brick-red) to confirm reducing sugar formed"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>pH not fixed accurately</b> → use measured volumes of <b>buffer solutions</b> of known pH values (e.g. pH 3, 5, 7, 9, 11)"
+              }
+            ]
+          },
+          "course": "SA+DA"
+        }
+      ],
+      "sa": true,
+      "course": "SA+DA",
+      "marks": 7
     }
   ]
 }

@@ -722,7 +722,7 @@
           "ao": "AO2",
           "kind": "chain",
           "marks": 3,
-          "text": "Using the hospital data, explain how antibiotic resistance increases in a bacterial population and why this makes bacterial infections harder to control.",
+          "text": "Using the hospital data and <b>Stages 1–4</b> in the diagram, explain how antibiotic resistance increases in a bacterial population and why this makes bacterial infections harder to control.",
           "markScheme": {
             "style": "chain",
             "rule": "3 marks",
@@ -752,7 +752,14 @@
       "sa": true,
       "da": false,
       "course": "MIXED",
-      "marks": 9
+      "marks": 9,
+      "diagram": {
+        "source": "dg",
+        "maker": "natsel",
+        "hard": false,
+        "seed": 1,
+        "daOnly": true
+      }
     },
     {
       "id": "B3b-07",

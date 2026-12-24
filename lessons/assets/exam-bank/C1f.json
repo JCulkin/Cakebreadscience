@@ -676,6 +676,141 @@
       "sa": false,
       "course": "DA",
       "marks": 6
+    },
+    {
+      "id": "C1f-07",
+      "title": "Ionic formulae, giant lattice melting points and conductivity evaluation",
+      "spec": [
+        "C1.38",
+        "C1.39",
+        "C1.40",
+        "C1.41",
+        "C1.42",
+        "C1.43"
+      ],
+      "level": "stretch",
+      "stimulus": "Ionic compounds form giant three-dimensional lattices of oppositely charged ions. The table gives the melting points of two white crystalline ionic solids.",
+      "table": {
+        "headers": [
+          "Ionic compound",
+          "Ions present",
+          "Melting point (°C)"
+        ],
+        "rows": [
+          [
+            "Potassium bromide (KBr)",
+            "K⁺ and Br⁻",
+            "734"
+          ],
+          [
+            "Magnesium oxide (MgO)",
+            "Mg²⁺ and O²⁻",
+            "2852"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Deduce",
+          "spec": [
+            "C1.38",
+            "C1.39"
+          ],
+          "sa": true,
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Using ion charges, deduce the chemical formulae of (i) <b>magnesium nitrate</b> and (ii) <b>aluminium oxide</b>.",
+          "markScheme": {
+            "rule": "1 mark each (max 2)",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "(i) Mg²⁺ and NO₃⁻ → <b>Mg(NO₃)₂</b> (brackets essential)"
+              },
+              {
+                "code": "MP2",
+                "text": "(ii) Al³⁺ and O²⁻ → <b>Al₂O₃</b>"
+              }
+            ],
+            "reject": [
+              "MgNO32 without brackets",
+              "Al3O2"
+            ]
+          },
+          "course": "SA+DA"
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": [
+            "C1.41",
+            "C1.42"
+          ],
+          "sa": true,
+          "ao": "AO2",
+          "kind": "chain",
+          "marks": 2,
+          "text": "Explain why <b>magnesium oxide (MgO)</b> has a much higher melting point than <b>potassium bromide (KBr)</b>.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Mg²⁺ and O²⁻ ions carry <b>larger (2+ / 2−) ionic charges</b> than K⁺ and Br⁻ (1+ / 1−), producing <b>stronger electrostatic forces of attraction</b> between oppositely charged ions in the giant ionic lattice",
+                "link": "so…"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Much more thermal energy</b> is required to overcome these stronger electrostatic attractions and break down the lattice"
+              }
+            ],
+            "reject": [
+              "stronger intermolecular forces between MgO molecules (ionic lattices are not made of molecules)"
+            ]
+          },
+          "course": "SA+DA"
+        },
+        {
+          "label": "c",
+          "command": "Evaluate",
+          "spec": [
+            "C1.40",
+            "C1.43"
+          ],
+          "sa": false,
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 3,
+          "text": "A student draws a dot-and-cross diagram for <b>MgO</b> showing magnesium and oxygen <i>sharing</i> two pairs of electrons, and claims that <b>solid</b> MgO conducts electricity because it contains charged ions. Evaluate and correct <b>both</b> errors in the student’s answer.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>Bonding error:</b> ionic bonding occurs by <b>electron transfer</b>, not sharing — each Mg atom (2.8.2) <b>loses 2 outer electrons</b> to form <b>[Mg]²⁺</b> and each O atom (2.6) <b>gains 2 electrons</b> to form <b>[O]²⁻</b> (full outer shells)"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Solid conductivity error:</b> solid MgO does <b>not</b> conduct electricity because its ions are held in <b>fixed positions</b> in the giant lattice and cannot move"
+              },
+              {
+                "code": "MP3",
+                "text": "Ionic compounds only conduct electricity when <b>molten</b> (or in aqueous solution), because the <b>ions are free to move</b> and carry charge"
+              }
+            ],
+            "reject": [
+              "delocalised / free electrons move through molten MgO to carry current"
+            ]
+          },
+          "course": "DA"
+        }
+      ],
+      "sa": true,
+      "course": "MIXED",
+      "marks": 7
     }
   ]
 }

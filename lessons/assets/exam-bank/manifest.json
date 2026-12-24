@@ -48,11 +48,11 @@
       "title": "Biological molecules & enzymes",
       "spec": "B2.7–B2.13",
       "file": "B2c.json",
-      "questions": 6,
-      "marks": 36,
-      "saQuestions": 6,
+      "questions": 7,
+      "marks": 43,
+      "saQuestions": 7,
       "daOnlyQuestions": 0,
-      "saMarks": 36,
+      "saMarks": 43,
       "daOnlyMarks": 0
     },
     {
@@ -61,12 +61,12 @@
       "title": "Movement of substances into and out of cells",
       "spec": "B2.15–B2.17",
       "file": "B2d.json",
-      "questions": 6,
-      "marks": 35,
-      "saQuestions": 3,
+      "questions": 7,
+      "marks": 42,
+      "saQuestions": 4,
       "daOnlyQuestions": 3,
-      "saMarks": 17,
-      "daOnlyMarks": 18
+      "saMarks": 22,
+      "daOnlyMarks": 20
     },
     {
       "code": "B2e1",
@@ -74,12 +74,12 @@
       "title": "Nutrition in plants",
       "spec": "B2.18–B2.23",
       "file": "B2e1.json",
-      "questions": 6,
-      "marks": 39,
-      "saQuestions": 5,
+      "questions": 7,
+      "marks": 46,
+      "saQuestions": 6,
       "daOnlyQuestions": 1,
-      "saMarks": 30,
-      "daOnlyMarks": 9
+      "saMarks": 35,
+      "daOnlyMarks": 11
     },
     {
       "code": "B2e2",
@@ -100,12 +100,12 @@
       "title": "Respiration",
       "spec": "B2.34–B2.39",
       "file": "B2f.json",
-      "questions": 6,
-      "marks": 31,
-      "saQuestions": 4,
+      "questions": 7,
+      "marks": 38,
+      "saQuestions": 5,
       "daOnlyQuestions": 2,
-      "saMarks": 20,
-      "daOnlyMarks": 11
+      "saMarks": 25,
+      "daOnlyMarks": 13
     },
     {
       "code": "B2g",
@@ -113,12 +113,12 @@
       "title": "Gas exchange",
       "spec": "B2.46–B2.50",
       "file": "B2g.json",
-      "questions": 6,
-      "marks": 37,
-      "saQuestions": 3,
+      "questions": 7,
+      "marks": 45,
+      "saQuestions": 4,
       "daOnlyQuestions": 3,
-      "saMarks": 18,
-      "daOnlyMarks": 19
+      "saMarks": 23,
+      "daOnlyMarks": 22
     },
     {
       "code": "B2h",
@@ -153,11 +153,11 @@
       "spec": "B2.80–B2.94",
       "file": "B2j.json",
       "questions": 7,
-      "marks": 47,
+      "marks": 49,
       "saQuestions": 0,
       "daOnlyQuestions": 7,
       "saMarks": 0,
-      "daOnlyMarks": 47
+      "daOnlyMarks": 49
     },
     {
       "code": "B3a",
@@ -191,11 +191,11 @@
       "title": "The organism in the environment",
       "spec": "B4.1–B4.5",
       "file": "B4a.json",
-      "questions": 6,
-      "marks": 38,
-      "saQuestions": 6,
+      "questions": 7,
+      "marks": 45,
+      "saQuestions": 7,
       "daOnlyQuestions": 0,
-      "saMarks": 38,
+      "saMarks": 45,
       "daOnlyMarks": 0
     },
     {
@@ -217,11 +217,11 @@
       "title": "Cycles within ecosystems",
       "spec": "B4.10",
       "file": "B4c.json",
-      "questions": 6,
-      "marks": 38,
-      "saQuestions": 6,
+      "questions": 7,
+      "marks": 45,
+      "saQuestions": 7,
       "daOnlyQuestions": 0,
-      "saMarks": 38,
+      "saMarks": 45,
       "daOnlyMarks": 0
     },
     {
@@ -230,12 +230,12 @@
       "title": "Human influences on the environment",
       "spec": "B4.12–B4.17",
       "file": "B4d.json",
-      "questions": 6,
-      "marks": 41,
+      "questions": 7,
+      "marks": 49,
       "saQuestions": 0,
-      "daOnlyQuestions": 6,
+      "daOnlyQuestions": 7,
       "saMarks": 0,
-      "daOnlyMarks": 41
+      "daOnlyMarks": 49
     },
     {
       "code": "B5a",
@@ -243,12 +243,12 @@
       "title": "Food production",
       "spec": "B5.1–B5.8",
       "file": "B5a.json",
-      "questions": 6,
-      "marks": 44,
-      "saQuestions": 3,
+      "questions": 7,
+      "marks": 51,
+      "saQuestions": 4,
       "daOnlyQuestions": 3,
-      "saMarks": 23,
-      "daOnlyMarks": 21
+      "saMarks": 27,
+      "daOnlyMarks": 24
     },
     {
       "code": "B5b",
@@ -269,12 +269,12 @@
       "title": "Genetic modification (genetic engineering)",
       "spec": "B5.12–B5.16",
       "file": "B5c.json",
-      "questions": 6,
-      "marks": 40,
-      "saQuestions": 6,
+      "questions": 7,
+      "marks": 47,
+      "saQuestions": 7,
       "daOnlyQuestions": 0,
-      "saMarks": 36,
-      "daOnlyMarks": 4
+      "saMarks": 41,
+      "daOnlyMarks": 6
     },
     {
       "code": "C1a",
@@ -295,11 +295,11 @@
       "title": "Elements, compounds and mixtures",
       "spec": "C1.8–C1.13",
       "file": "C1b.json",
-      "questions": 6,
-      "marks": 33,
-      "saQuestions": 6,
+      "questions": 7,
+      "marks": 40,
+      "saQuestions": 7,
       "daOnlyQuestions": 0,
-      "saMarks": 33,
+      "saMarks": 40,
       "daOnlyMarks": 0
     },
     {
@@ -347,12 +347,12 @@
       "title": "Ionic bonding",
       "spec": "C1.37–C1.43",
       "file": "C1f.json",
-      "questions": 6,
-      "marks": 32,
-      "saQuestions": 5,
+      "questions": 7,
+      "marks": 39,
+      "saQuestions": 6,
       "daOnlyQuestions": 1,
-      "saMarks": 16,
-      "daOnlyMarks": 16
+      "saMarks": 20,
+      "daOnlyMarks": 19
     },
     {
       "code": "C1g",
@@ -568,12 +568,12 @@
       "title": "Movement and position",
       "spec": "P1.3–P1.10",
       "file": "P1b.json",
-      "questions": 6,
-      "marks": 32,
-      "saQuestions": 6,
+      "questions": 7,
+      "marks": 40,
+      "saQuestions": 7,
       "daOnlyQuestions": 0,
-      "saMarks": 26,
-      "daOnlyMarks": 6
+      "saMarks": 32,
+      "daOnlyMarks": 8
     },
     {
       "code": "P1c",
@@ -646,12 +646,12 @@
       "title": "Light and sound",
       "spec": "P3.14–P3.23",
       "file": "P3d.json",
-      "questions": 6,
-      "marks": 30,
-      "saQuestions": 6,
+      "questions": 7,
+      "marks": 38,
+      "saQuestions": 7,
       "daOnlyQuestions": 0,
-      "saMarks": 17,
-      "daOnlyMarks": 13
+      "saMarks": 20,
+      "daOnlyMarks": 18
     },
     {
       "code": "P4b",

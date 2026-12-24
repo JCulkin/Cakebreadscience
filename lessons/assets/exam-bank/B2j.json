@@ -126,14 +126,15 @@
     },
     {
       "id": "B2j-02",
-      "title": "Nervous versus hormonal communication and the CNS",
+      "title": "Nervous versus hormonal communication, CNS and synapses",
       "spec": [
         "B2.86",
         "B2.87",
-        "B2.88"
+        "B2.88",
+        "B2.89"
       ],
       "level": "core",
-      "stimulus": "Humans co-ordinate internal and external responses using two communication systems: the nervous system and the hormonal (endocrine) system.",
+      "stimulus": "Humans co-ordinate internal and external responses using two communication systems: the nervous system and the hormonal (endocrine) system. The diagram shows how a nerve signal crosses a <b>synapse</b> between two neurones.",
       "parts": [
         {
           "label": "a",
@@ -229,12 +230,48 @@
               }
             ]
           }
+        },
+        {
+          "label": "c",
+          "command": "Explain",
+          "spec": [
+            "B2.89"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Using the diagram, identify <b>Chemical X</b> and explain why nerve impulses travel in <b>only one direction</b> across the synaptic cleft.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>Chemical X</b> is a <b>neurotransmitter</b> released from the first neurone, which diffuses across the synaptic cleft"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Receptors</b> for the neurotransmitter are present <b>only on the next neurone</b> (and neurotransmitter is released only from the first neurone), triggering a new electrical impulse in one direction only"
+              }
+            ],
+            "reject": [
+              "electrical current jumps directly across the synaptic gap"
+            ]
+          }
         }
       ],
       "sa": false,
       "da": true,
       "course": "DA",
-      "marks": 6
+      "marks": 8,
+      "diagram": {
+        "source": "dg",
+        "maker": "synapse",
+        "hard": false,
+        "seed": 1
+      }
     },
     {
       "id": "B2j-03",

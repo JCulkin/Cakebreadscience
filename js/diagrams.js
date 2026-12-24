@@ -3842,14 +3842,369 @@ const DG = (() => {
       x: 'Nuclear fusion joins smaller light nuclei (e.g. hydrogen isotopes) into a larger nucleus (helium), resulting in a small loss of mass that is released as huge amounts of energy — the energy source for stars.' };
   };
 
+  /* ---------- enzyme activity vs pH curves: pepsin vs amylase (B2c: B2.13) ---------- */
+  M.enzymeph = r => {
+    const W = 480, H = 232;
+    const x0 = 56, y0 = 186, gw = 380, gh = 132;
+    const px = ph => x0 + (ph / 12) * gw, py = act => y0 - act * gh;
+    const bell = (opt, spread) => {
+      let d = '';
+      for (let ph = Math.max(0, opt - spread * 2.2); ph <= Math.min(12, opt + spread * 2.2); ph += 0.25) {
+        const y = Math.max(0, Math.exp(-0.5 * ((ph - opt) / spread) ** 2));
+        d += (d ? 'L' : 'M') + `${px(ph).toFixed(1)} ${py(y).toFixed(1)}`;
+      }
+      return d;
+    };
+    let g = T(W / 2, 18, 'Effect of pH on the rate of reaction of two human digestive enzymes', { size: 11.8, w: 700 });
+    g += `<line x1="${x0}" y1="42" x2="${x0}" y2="${y0}" stroke="${INK}" stroke-width="1.8"/>`;
+    g += `<line x1="${x0}" y1="${y0}" x2="${x0 + gw + 8}" y2="${y0}" stroke="${INK}" stroke-width="1.8"/>`;
+    for (let ph = 0; ph <= 12; ph += 2) {
+      g += `<line x1="${px(ph)}" y1="${y0}" x2="${px(ph)}" y2="${y0 + 5}" stroke="${INK}"/>` + T(px(ph), y0 + 18, String(ph), { size: 10.5 });
+      if (ph > 0) g += `<line x1="${px(ph)}" y1="46" x2="${px(ph)}" y2="${y0}" stroke="${GRID}"/>`;
+    }
+    g += T(x0 + gw / 2, y0 + 36, 'pH of solution', { size: 11, w: 700 });
+    g += T(18, 114, 'Rate of reaction', { size: 11, w: 700, rot: -90 });
+    // Enzyme X (pepsin, opt pH 2) & Enzyme Y (amylase, opt pH 7)
+    g += `<path d="${bell(2, 0.9)}" fill="none" stroke="#c8001e" stroke-width="2.6"/>`;
+    g += `<path d="${bell(7, 1.1)}" fill="none" stroke="#1d4ed8" stroke-width="2.6" stroke-dasharray="7 4"/>`;
+    g += T(px(2.4), 50, 'Enzyme X', { size: 11, w: 700, fill: '#c8001e', a: 'start' });
+    g += T(px(7.4), 50, 'Enzyme Y', { size: 11, w: 700, fill: '#1d4ed8', a: 'start' });
+    const svg = wrap(W, H, g);
+    if (r.hard) return { title: 'Enzyme denaturation outside optimum pH', spec: 'B2.13', kind: 'graph', svg,
+      q: 'Why does the rate of reaction of Enzyme Y fall to zero at pH 2 and pH 11?',
+      o: [
+        'Extreme pH alters the 3D shape of the active site so the substrate no longer fits (denaturation)',
+        'Extreme pH kills the living enzyme cells so they stop respiring and producing substrate',
+        'Extreme pH freezes the substrate molecules solid so they cannot collide with the enzyme',
+        'Extreme pH dissolves all product molecules back into reactants faster than Enzyme Y works'
+      ],
+      x: 'At extreme pH values far from its optimum (pH 7), bonds holding Enzyme Y’s active site break, changing its shape so the substrate no longer fits — the enzyme is denatured (never "killed").' };
+    return { title: 'Optimum pH of digestive enzymes', spec: 'B2.13', kind: 'graph', svg,
+      q: 'Which enzyme works best in the acidic conditions of the stomach, and what is its optimum pH?',
+      o: [
+        'Enzyme X (pepsin); optimum pH 2',
+        'Enzyme Y (amylase); optimum pH 7',
+        'Enzyme X (amylase); optimum pH 7',
+        'Enzyme Y (pepsin); optimum pH 10'
+      ],
+      x: 'Enzyme X reaches its maximum reaction rate at pH 2 (strongly acidic), matching protease/pepsin in the stomach where hydrochloric acid provides the optimum pH.' };
+  };
+
+  /* ---------- blood vessels cross-sections: artery, vein, capillary (B2h: B2.68) ---------- */
+  M.vessels = r => {
+    const W = 480, H = 228;
+    const vs = sh([
+      { kind: 'art', sub: 'Thick muscle & elastic wall', sub2: 'Small lumen · high pressure' },
+      { kind: 'vein', sub: 'Thinner wall + valves', sub2: 'Large lumen · low pressure' },
+      { kind: 'cap', sub: 'Wall 1 cell thick', sub2: 'Tiny lumen · exchange' }
+    ], r);
+    const labs = ['Vessel P', 'Vessel Q', 'Vessel R'];
+    let g = T(W / 2, 18, 'Cross-sections of the three types of human blood vessel (not to scale)', { size: 11.8, w: 700 });
+    vs.forEach((v, i) => {
+      v.lab = labs[i];
+      const x = 12 + i * 156, cx = x + 74;
+      g += `<rect x="${x}" y="34" width="148" height="162" rx="8" fill="#fff" stroke="${INK}" stroke-width="1.6"/>`;
+      g += T(cx, 54, labs[i], { size: 12, w: 700 });
+      if (v.kind === 'art') {
+        g += `<circle cx="${cx}" cy="102" r="32" fill="#fca5a5" stroke="#991b1b" stroke-width="2"/>`;
+        g += `<circle cx="${cx}" cy="102" r="13" fill="#fff" stroke="#991b1b" stroke-width="1.6"/>`;
+      } else if (v.kind === 'vein') {
+        g += `<ellipse cx="${cx}" cy="102" rx="34" ry="26" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2"/>`;
+        g += `<ellipse cx="${cx}" cy="102" rx="26" ry="18" fill="#fff" stroke="#1d4ed8" stroke-width="1.4"/>`;
+        g += `<path d="M${cx - 10} 94L${cx} 104L${cx + 10} 94" fill="none" stroke="#1d4ed8" stroke-width="2"/>`;
+      } else {
+        g += `<circle cx="${cx}" cy="102" r="17" fill="#fef3c7" stroke="${INK}" stroke-width="2" stroke-dasharray="6 3"/>`;
+        g += `<circle cx="${cx}" cy="102" r="11" fill="#fff" stroke="${INK}" stroke-width="1.2"/>`;
+      }
+      g += T(cx, 152, v.sub, { size: 9.8, w: 700 });
+      g += T(cx, 170, v.sub2, { size: 9, fill: '#444' });
+    });
+    g += T(W / 2, 214, 'Arteries leave the heart · capillaries exchange · veins return blood to heart', { size: 9.8, fill: '#444' });
+    const svg = wrap(W, H, g);
+    const art = vs.find(x => x.kind === 'art'), vein = vs.find(x => x.kind === 'vein'), cap = vs.find(x => x.kind === 'cap');
+    if (r.hard) return { title: 'Role of valves in veins and wall thickness in capillaries', spec: 'B2.68', kind: 'diagram', svg,
+      q: 'Why does the vein contain valves, whereas the capillary wall is only a single cell thick?',
+      o: [
+        `${vein.lab} (vein) carries low-pressure blood so valves prevent backflow; ${cap.lab} (capillary) gives a short diffusion distance`,
+        `${art.lab} (vein) carries high-pressure blood so valves slow it down; ${vein.lab} (capillary) pumps blood to the lungs`,
+        `${vein.lab} (vein) pumps blood using valves; ${cap.lab} (capillary) has a thick muscular wall to resist bursting`,
+        `${cap.lab} (vein) prevents backflow with valves; ${art.lab} (capillary) lets red blood cells diffuse out into tissues`
+      ],
+      x: `Veins (${vein.lab}) carry blood back to the heart at low pressure, so valves prevent backflow; capillaries (${cap.lab}) have walls one cell thick to minimise diffusion distance for O₂, glucose and CO₂.` };
+    return { title: 'Structure of arteries related to blood pressure', spec: 'B2.68', kind: 'diagram', svg,
+      q: 'Which vessel is an artery, and why does it have thick muscular and elastic walls with a narrow lumen?',
+      o: [
+        `${art.lab}: thick muscular elastic walls withstand and maintain high blood pressure pumped from the heart`,
+        `${vein.lab}: thick elastic walls prevent backflow of low-pressure blood returning from the legs`,
+        `${cap.lab}: narrow walls allow oxygen and glucose to diffuse rapidly into every body cell`,
+        `${art.lab}: thick walls allow glucose and carbon dioxide to diffuse quickly across the artery wall`
+      ],
+      x: `Arteries (${art.lab}) carry blood away from the heart at high pressure; thick muscular and elastic walls resist bursting and stretch/recoil to maintain high pressure.` };
+  };
+
+  /* ---------- synapse & neurotransmitter diffusion (B2j: B2.89) ---------- */
+  M.synapse = r => {
+    const W = 480, H = 228;
+    let g = T(W / 2, 18, 'Transmission of a nerve signal across a synapse between two neurones', { size: 11.8, w: 700 });
+    // Left presynaptic neurone bulb
+    g += `<path d="M18 88H146Q194 88 194 118Q194 148 146 148H18" fill="#fef9c3" stroke="${INK}" stroke-width="2"/>`;
+    g += arrow(36, 118, 126, 118, '#c8001e', 2.4) + T(82, 106, 'Impulse in', { size: 10, w: 700, fill: '#c8001e' });
+    // Vesicles inside knob
+    [[162, 102], [174, 118], [162, 134]].forEach(([vx, vy]) => {
+      g += `<circle cx="${vx}" cy="${vy}" r="7" fill="#fff" stroke="${INK}" stroke-width="1.3"/>`;
+      g += `<circle cx="${vx - 2}" cy="${vy}" r="1.5" fill="#1d4ed8"/><circle cx="${vx + 2}" cy="${vy + 1}" r="1.5" fill="#1d4ed8"/>`;
+    });
+    // Synaptic cleft with diffusing chemical X dots
+    g += T(240, 56, 'Synaptic cleft', { size: 10.5, w: 700 }) + T(240, 69, '(microscopic gap)', { size: 9, fill: '#444' });
+    [[212,102],[226,112],[238,100],[250,118],[222,130],[244,132],[264,108],[266,128]].forEach(([dx, dy]) => {
+      g += `<circle cx="${dx}" cy="${dy}" r="3.2" fill="#1d4ed8"/>`;
+    });
+    g += arrow(210, 148, 270, 148, '#1d4ed8', 2) + T(240, 164, 'Chemical X diffuses', { size: 9.8, w: 700, fill: '#1d4ed8' });
+    // Right postsynaptic neurone with receptors
+    g += `<path d="M462 88H318Q286 88 286 118Q286 148 318 148H462" fill="#dbeafe" stroke="${INK}" stroke-width="2"/>`;
+    [102, 118, 134].forEach(ry => { g += `<rect x="281" y="${ry - 4}" width="8" height="8" rx="1" fill="#166534"/>`; });
+    g += arrow(346, 118, 440, 118, '#c8001e', 2.4) + T(394, 106, 'New impulse', { size: 10, w: 700, fill: '#c8001e' });
+    g += T(354, 166, 'Receptors on next neurone', { size: 9.5, w: 600, fill: '#166534' });
+    g += T(W / 2, 212, 'Not to scale · Impulses travel along neurones; chemicals cross the gap', { size: 9.8, fill: '#444' });
+    const svg = wrap(W, H, g);
+    if (r.hard) return { title: 'One-way impulse travel across a synapse', spec: 'B2.89', kind: 'diagram', svg,
+      q: 'Why do nerve impulses travel in ONLY ONE direction across a synapse?',
+      o: [
+        'Neurotransmitters are released only from the presynaptic neurone and bind only to receptors on the postsynaptic neurone',
+        'Electrical sparks can jump forwards across the air gap but are blocked by insulation going backwards',
+        'Valves inside the axon close immediately behind every impulse just like valves inside human veins',
+        'Receptors destroy the presynaptic neurone as soon as one chemical messenger crosses the gap'
+      ],
+      x: 'Only the presynaptic side releases neurotransmitters (Chemical X) and only the postsynaptic membrane has complementary receptors, ensuring impulses travel strictly in one direction.' };
+    return { title: 'Role of neurotransmitters at a synapse', spec: 'B2.89', kind: 'diagram', svg,
+      q: 'What is Chemical X, and how does it pass the signal across the synaptic cleft to the next neurone?',
+      o: [
+        'A neurotransmitter; it diffuses across the gap and binds to receptors, triggering a new electrical impulse',
+        'A hormone; it travels through the bloodstream around the body before entering the next axon',
+        'An enzyme; it carries an electrical spark directly across the gap without touching any membrane',
+        'Glucose; it provides ATP so the two neurones physically touch and fuse into a single cell'
+      ],
+      x: 'When an electrical impulse arrives, vesicles release neurotransmitter molecules (Chemical X) which diffuse across the synaptic cleft and bind to receptors on the next neurone to trigger a new electrical impulse.' };
+  };
+
+  /* ---------- natural selection & antibiotic resistance (B3b: B3.38) ---------- */
+  M.natsel = r => {
+    const W = 480, H = 228;
+    let g = T(W / 2, 18, 'Evolution of antibiotic resistance in a bacterial population', { size: 12, w: 700 });
+    const stages = [
+      ['1. Variation', 'Random mutation\ngives 1 resistant cell', '#f8fafc', 1],
+      ['2. Selection', 'Antibiotic kills\nnon-resistant cells', '#fee2e2', 2],
+      ['3. Survival', 'Resistant bacterium\nsurvives & divides', '#fef3c7', 3],
+      ['4. New pop.', 'Most bacteria now\ncarry resistant allele', '#dcfce7', 4]
+    ];
+    stages.forEach(([h, txt, fill, st], i) => {
+      const x = 10 + i * 118;
+      g += `<rect x="${x}" y="38" width="106" height="148" rx="8" fill="${fill}" stroke="${INK}" stroke-width="${i === 3 ? 2 : 1.5}"/>`;
+      g += T(x + 53, 58, h, { size: 10.5, w: 700 });
+      // Mini bacteria dots (white = susceptible, dark = resistant)
+      const dots = st === 1 ? [[0,0],[1,0],[2,0],[0,1],[1,1,1],[2,1]]
+        : st === 2 ? [[1,1,1]]
+        : st === 3 ? [[0,0,1],[1,1,1],[2,0,1]]
+        : [[0,0,1],[1,0,1],[2,0,1],[0,1,1],[1,1,1],[2,1,1]];
+      dots.forEach(([dc, dr, res]) => {
+        g += `<circle cx="${x + 29 + dc * 24}" cy="${82 + dr * 22}" r="7" fill="${res ? '#166534' : '#fff'}" stroke="${INK}" stroke-width="1.4"/>`;
+      });
+      txt.split('\n').forEach((ln, k) => { g += T(x + 53, 144 + k * 15, ln, { size: 9, fill: '#222' }); });
+      if (i < 3) g += arrow(x + 106, 112, x + 118, 112, INK, 2);
+    });
+    g += T(W / 2, 210, 'Filled circles = resistant bacteria · Open circles = non-resistant bacteria', { size: 9.8, fill: '#444' });
+    const svg = wrap(W, H, g);
+    if (r.hard) return { title: 'Natural selection vs misconception about antibiotic resistance', spec: 'B3.38', kind: 'diagram', svg,
+      q: 'Why is it INCORRECT to say "the bacteria became immune because they got used to the antibiotic"?',
+      o: [
+        'Resistance arose from a random mutation BEFORE exposure; the antibiotic merely selected survivors to reproduce',
+        'Antibiotics directly rewrite bacterial DNA on purpose so every single bacterium survives Stage 2',
+        'Antibiotics kill resistant bacteria first and leave susceptible bacteria to pass on their alleles',
+        'Bacteria learn to avoid antibiotics through nervous reflexes and teach their offspring in Stage 4'
+      ],
+      x: 'Resistant alleles arise by random mutation (Stage 1), NOT because bacteria "try" or "get used" to antibiotics. The antibiotic acts as a selection pressure killing non-resistant cells so resistant ones survive and reproduce.' };
+    return { title: 'Darwin’s theory of evolution by natural selection', spec: 'B3.38', kind: 'diagram', svg,
+      q: 'Why does the frequency of the resistant allele increase dramatically between Stage 1 and Stage 4?',
+      o: [
+        'Resistant bacteria survive the antibiotic, reproduce and pass the resistant allele to their offspring',
+        'Non-resistant bacteria transform into resistant bacteria after dying in Stage 2',
+        'The antibiotic adds extra chromosomes to every surviving bacterium in Stage 3',
+        'Resistant bacteria stop mutating and prevent any cell division from occurring in Stage 4'
+      ],
+      x: 'Individuals with the advantageous resistant allele survive selection (Stage 2), reproduce (Stage 3), and pass that allele to offspring, raising its frequency in the population (Stage 4).' };
+  };
+
+  /* ---------- collision theory: concentration & surface area (C3b: C3.11) ---------- */
+  M.collisions = r => {
+    const W = 480, H = 228;
+    const mode = r.hard ? 'sa' : 'conc';
+    let g = T(W / 2, 18, mode === 'conc' ? 'Collision theory: low vs high acid concentration (same volume)' : 'Collision theory: large lump vs crushed powder (same mass of solid)', { size: 11.5, w: 700 });
+    g += `<rect x="18" y="36" width="212" height="156" rx="8" fill="#f8fafc" stroke="${INK}" stroke-width="1.6"/>`;
+    g += `<rect x="250" y="36" width="212" height="156" rx="8" fill="#f8fafc" stroke="${INK}" stroke-width="1.6"/>`;
+    if (mode === 'conc') {
+      g += T(124, 56, 'Beaker A (dilute acid)', { size: 11, w: 700 }) + T(356, 56, 'Beaker B (concentrated acid)', { size: 11, w: 700 });
+      [[68,94],[152,112],[98,144],[178,154]].forEach(([x,y]) => { g += `<circle cx="${x}" cy="${y}" r="6.5" fill="#1d4ed8" stroke="${INK}"/>`; });
+      [[284,84],[318,98],[352,82],[392,94],[426,86],[296,126],[336,122],[374,132],[416,124],[310,158],[356,156],[404,158]].forEach(([x,y]) => { g += `<circle cx="${x}" cy="${y}" r="6.5" fill="#1d4ed8" stroke="${INK}"/>`; });
+      g += T(124, 182, 'Fewer acid particles per cm³', { size: 9.5, fill: '#444' }) + T(356, 182, 'More acid particles per cm³', { size: 9.5, w: 600, fill: '#1d4ed8' });
+    } else {
+      g += T(124, 56, 'Flask A (1 large marble lump)', { size: 11, w: 700 }) + T(356, 56, 'Flask B (crushed powder)', { size: 11, w: 700 });
+      g += `<rect x="88" y="88" width="72" height="60" rx="4" fill="#cbd5e1" stroke="${INK}" stroke-width="2"/>`;
+      [[294,88],[334,88],[374,88],[404,104],[314,124],[354,124],[394,134],[294,134]].forEach(([x,y]) => { g += `<rect x="${x}" y="${y}" width="18" height="16" rx="2" fill="#cbd5e1" stroke="${INK}" stroke-width="1.4"/>`; });
+      g += T(124, 182, 'Small exposed surface area', { size: 9.5, fill: '#444' }) + T(356, 182, 'Much larger surface area', { size: 9.5, w: 600, fill: '#166534' });
+    }
+    g += T(W / 2, 214, 'Rate of reaction depends on the frequency of successful collisions', { size: 9.8, fill: '#444' });
+    const svg = wrap(W, H, g);
+    if (mode === 'sa') return { title: 'Surface area and collision frequency', spec: 'C3.11', kind: 'diagram', svg,
+      q: 'Why does the crushed marble powder in Flask B react faster than the same mass lump in Flask A?',
+      o: [
+        'Crushing exposes a larger surface area so acid particles make more frequent successful collisions',
+        'Crushing gives each marble particle much higher kinetic energy so collisions are more energetic',
+        'Crushing lowers the activation energy of the reaction in the exact same way as adding a catalyst',
+        'Crushing increases the total mass of calcium carbonate so twice as much carbon dioxide is made'
+      ],
+      x: 'Crushing a solid increases its exposed surface area without changing particle kinetic energy or activation energy — leading to more frequent successful collisions per second.' };
+    return { title: 'Concentration and collision frequency', spec: 'C3.11', kind: 'diagram', svg,
+      q: 'Why does the more concentrated acid in Beaker B give a faster rate of reaction than Beaker A?',
+      o: [
+        'There are more acid particles per unit volume, giving more frequent successful collisions per second',
+        'Each acid particle in Beaker B moves much faster and has higher kinetic energy at the same temperature',
+        'Concentrated acid lowers the activation energy barrier by providing an alternative reaction pathway',
+        'Beaker B has larger particles that collide less often but release double the energy every time'
+      ],
+      x: 'Higher concentration means more reactant particles per unit volume (more crowded), increasing the frequency of successful collisions per second (kinetic energy does not change at constant temperature).' };
+  };
+
+  /* ---------- falling skydiver & terminal velocity (P1c: P1.21) ---------- */
+  M.termvel = r => {
+    const W = 480, H = 228;
+    let g = T(W / 2, 18, 'Vertical forces on an 800 N skydiver falling through air', { size: 12, w: 700 });
+    const stages = [
+      ['A: Just jumped', 0, 'v = 0 m/s'],
+      ['B: Speeding up', 350, 'v rising'],
+      ['C: Terminal v', 800, 'v steady'],
+      ['D: Chute opens', 1200, 'v slowing']
+    ];
+    stages.forEach(([lbl, drag, sub], i) => {
+      const cx = 66 + i * 116, cy = 122;
+      g += `<rect x="${cx - 50}" y="34" width="100" height="156" rx="7" fill="#f8fafc" stroke="${INK}" stroke-width="1.4"/>`;
+      g += T(cx, 50, lbl, { size: 9.8, w: 700 });
+      // Skydiver dot
+      g += `<circle cx="${cx}" cy="${cy}" r="8" fill="#111"/>`;
+      // Constant downward weight arrow (800 N = 26px)
+      g += arrow(cx, cy + 8, cx, cy + 34, '#c8001e', 2.4) + T(cx, cy + 47, 'W = 800 N', { size: 9.2, w: 700, fill: '#c8001e' });
+      // Upward air resistance arrow proportional to drag (1200 N = 39px -> tip y=75, label y=68)
+      if (drag > 0) {
+        const len = Math.round(drag / 800 * 26);
+        g += arrow(cx, cy - 8, cx, cy - 8 - len, '#1d4ed8', 2.4);
+        g += T(cx, cy - 14 - len, `D = ${drag} N`, { size: 9.2, w: 700, fill: '#1d4ed8' });
+      } else {
+        g += T(cx, cy - 18, 'D = 0 N', { size: 9.2, fill: '#444' });
+      }
+      g += T(cx, 183, sub, { size: 9.2, w: 600, fill: '#333' });
+    });
+    g += T(W / 2, 212, 'W = weight (downwards, constant) · D = air resistance / drag (upwards)', { size: 9.8, fill: '#444' });
+    const svg = wrap(W, H, g);
+    if (r.hard) return { title: 'Resultant force when parachute opens', spec: 'P1.21', kind: 'diagram', svg,
+      q: 'At Stage D (just after the parachute opens), what is the resultant force and which way does the skydiver move?',
+      o: [
+        '400 N upwards; the skydiver still moves downwards while decelerating to a lower terminal velocity',
+        '400 N upwards; the skydiver immediately shoots upwards back into the sky',
+        '2000 N downwards; opening the parachute adds drag to weight so the skydiver speeds up',
+        '0 N; opening the parachute makes weight disappear so the skydiver hovers in mid-air'
+      ],
+      x: 'Resultant force = 1200 − 800 = 400 N upwards. An upward resultant force opposes downward motion, causing the skydiver to decelerate (still moving downwards, never upwards!) until drag falls back to 800 N.' };
+    return { title: 'Balanced forces at terminal velocity', spec: 'P1.21', kind: 'diagram', svg,
+      q: 'Why does the skydiver reach a steady terminal velocity at Stage C?',
+      o: [
+        'Air resistance increases with speed until it equals the 800 N weight, making resultant force zero',
+        'Gravity switches off at high speed so the skydiver stops experiencing any downward weight',
+        'Air resistance becomes zero once the skydiver reaches maximum speed through the atmosphere',
+        'The skydiver’s mass decreases as they fall until weight matches the small initial air drag'
+      ],
+      x: 'As speed increases, air resistance (D) increases until D = W (800 N) at Stage C. With zero resultant force, acceleration becomes zero and the skydiver falls at constant terminal velocity.' };
+  };
+
+  /* ---------- convection current in a room (P4b: P4.7) ---------- */
+  M.convect = r => {
+    const W = 480, H = 228;
+    let g = T(W / 2, 18, 'Convection current heating air inside a room', { size: 12, w: 700 });
+    // Room box
+    g += `<rect x="36" y="34" width="408" height="156" rx="6" fill="#f8fafc" stroke="${INK}" stroke-width="2"/>`;
+    // Heater / radiator on bottom-left
+    g += `<rect x="52" y="138" width="64" height="44" rx="4" fill="#fca5a5" stroke="#991b1b" stroke-width="2"/>` + T(84, 164, 'Heater', { size: 11, w: 700, fill: '#7f1d1d' });
+    // Convection arrows (up left, right top, down right, left bottom)
+    g += arrow(84, 130, 84, 62, '#c8001e', 2.8) + T(100, 96, '1. Warm air', { size: 10, w: 700, a: 'start', fill: '#c8001e' }) + T(100, 110, 'rises (less dense)', { size: 9, a: 'start', fill: '#c8001e' });
+    g += arrow(120, 52, 360, 52, '#c8001e', 2.4) + T(240, 68, '2. Flows across ceiling & cools', { size: 10, w: 600 });
+    g += arrow(396, 62, 396, 156, '#1d4ed8', 2.8) + T(380, 108, '3. Cool air', { size: 10, w: 700, a: 'end', fill: '#1d4ed8' }) + T(380, 122, 'sinks (denser)', { size: 9, a: 'end', fill: '#1d4ed8' });
+    g += arrow(360, 172, 132, 172, '#1d4ed8', 2.4) + T(248, 162, '4. Cool air moves in to replace warm air', { size: 9.8, w: 600, fill: '#1d4ed8' });
+    g += T(W / 2, 212, 'Convection transfers thermal energy only in fluids (liquids and gases)', { size: 9.8, fill: '#444' });
+    const svg = wrap(W, H, g);
+    if (r.hard) return { title: 'Why convection cannot occur in solids', spec: 'P4.7', kind: 'diagram', svg,
+      q: 'Why can convection currents form in room air or kettle water, yet CANNOT occur inside a solid brick wall?',
+      o: [
+        'Particles in a solid are held in fixed positions and cannot flow from place to place to carry energy',
+        'Solid particles cannot vibrate when heated so thermal energy never enters a solid brick wall',
+        'Air is denser than brick so convection only happens in materials with the highest possible density',
+        'Radiation completely blocks convection currents whenever two solid surfaces touch each other'
+      ],
+      x: 'Convection requires bulk movement of fluid particles (less dense warm fluid rising, denser cool fluid sinking). In solids, particles vibrate around fixed positions and cannot flow.' };
+    return { title: 'Explaining convection using density changes', spec: 'P4.7', kind: 'diagram', svg,
+      q: 'Why does the warmed air above the heater rise to the ceiling (Step 1)?',
+      o: [
+        'Heating makes the air expand so its density decreases, causing the less dense warm air to rise',
+        'Heating makes individual air molecules get larger and lighter so gravity stops pulling on them',
+        'Heat energy itself is a weightless fluid that floats upwards pulling air particles behind it',
+        'Warm air becomes denser than cold air so it pushes the cooler ceiling air downwards first'
+      ],
+      x: 'Heating gives air particles more kinetic energy so they move further apart (the air expands); this decreases its density, so the less dense warm air rises while denser cool air sinks to replace it.' };
+  };
+
+  /* ---------- induced magnetism: soft iron vs hard steel (P6b: P6.5) ---------- */
+  M.indmag = r => {
+    const W = 480, H = 228;
+    let g = T(W / 2, 18, 'Induced magnetism in two metal bars held near a permanent magnet', { size: 11.8, w: 700 });
+    // Top row: magnet near bar (both attract paperclips)
+    g += `<rect x="18" y="36" width="444" height="72" rx="7" fill="#f8fafc" stroke="${INK}" stroke-width="1.4"/>`;
+    g += T(30, 54, '1. Magnet nearby:', { size: 10, w: 700, a: 'start' });
+    g += `<rect x="132" y="54" width="54" height="28" fill="#dbeafe" stroke="${INK}" stroke-width="1.8"/>` + T(159, 73, 'S', { size: 13, w: 700 });
+    g += `<rect x="186" y="54" width="54" height="28" fill="#fecaca" stroke="${INK}" stroke-width="1.8"/>` + T(213, 73, 'N', { size: 13, w: 700 });
+    g += `<rect x="256" y="56" width="118" height="24" fill="#e2e8f0" stroke="${INK}" stroke-width="1.8"/>` + T(272, 72, 'X', { size: 12, w: 700, fill: '#1d4ed8' }) + T(358, 72, 'Y', { size: 12, w: 700, fill: '#c8001e' }) + T(315, 72, 'Metal bar', { size: 9.5, w: 600 });
+    g += T(390, 72, 'Attracts pins', { size: 10, w: 700, a: 'start', fill: '#166534' });
+    // Bottom row: magnet removed (soft iron drops pins, steel keeps pins)
+    g += `<rect x="18" y="118" width="214" height="74" rx="7" fill="#fff" stroke="${INK}" stroke-width="1.5"/>`;
+    g += T(125, 138, 'Magnet removed: Bar P (Iron)', { size: 10.5, w: 700 }) + T(125, 160, 'Pins immediately fall off', { size: 10, fill: '#991b1b', w: 600 }) + T(125, 178, '(loses magnetism quickly)', { size: 9, fill: '#444' });
+    g += `<rect x="248" y="118" width="214" height="74" rx="7" fill="#fff" stroke="${INK}" stroke-width="1.5"/>`;
+    g += T(355, 138, 'Magnet removed: Bar Q (Steel)', { size: 10.5, w: 700 }) + T(355, 160, 'Pins stay attached', { size: 10, fill: '#166534', w: 600 }) + T(355, 178, '(retains magnetism)', { size: 9, fill: '#444' });
+    g += T(W / 2, 212, 'Induced magnetism always creates an attracting opposite pole at the near end', { size: 9.8, fill: '#444' });
+    const svg = wrap(W, H, g);
+    if (r.hard) return { title: 'Magnetically soft iron vs magnetically hard steel', spec: 'P6.5', kind: 'diagram', svg,
+      q: 'Why is Bar P (soft iron) chosen for an electromagnet core, whereas Bar Q (steel) is used for permanent bar magnets?',
+      o: [
+        'Soft iron magnetises and demagnetises easily when current switches on/off; steel stays magnetised permanently',
+        'Soft iron stays permanently magnetised forever; steel loses its magnetism as soon as the magnet moves away',
+        'Soft iron is a non-magnetic insulator; steel conducts higher electric current around the electromagnet coil',
+        'Soft iron repels the permanent magnet at X; steel only attracts paperclips when heated above 500 °C'
+      ],
+      x: 'Soft iron is magnetically soft (easy to magnetise and demagnetise, ideal for electromagnets that must switch off), whereas steel is magnetically hard (keeps its magnetism to make permanent magnets).' };
+    return { title: 'Poles formed by induced magnetism', spec: 'P6.5', kind: 'diagram', svg,
+      q: 'When the N pole of the magnet is held near end X of the metal bar, which poles are induced at X and Y?',
+      o: [
+        'X becomes a South (S) pole and Y becomes a North (N) pole, causing attraction',
+        'X becomes a North (N) pole and Y becomes a South (S) pole, causing repulsion',
+        'Both X and Y become South (S) poles so the whole bar pulls towards the N pole',
+        'No poles form in the bar because magnetism cannot pass across an air gap'
+      ],
+      x: 'Induced magnetism always creates the opposite pole closest to the magnetising pole: near an N pole, X becomes S (attracting the magnet) and far end Y becomes N.' };
+  };
+
   const MAKERS = [
-    ['vt', 'P1.8'], ['dt', 'P1.3'], ['forces', 'P1.15'], ['stopping', 'P1.19'], ['fe', 'P1.23'], ['scales', 'P5.4'], ['density', 'P5.3'], ['mainsplug', 'P2.2'], ['circuit', 'P2.19'], ['iv', 'P2.9'],
-    ['wave', 'P3.3'], ['longwave', 'P3.23'], ['doppler', 'P3.8'], ['emspec', 'P3.11'], ['emhazard', 'P3.10'], ['reflect', 'P3.15'], ['ray', 'P3.16'], ['tir', 'P3.21'], ['fibreprism', 'P3.20'], ['sankey', 'P4.4'], ['thermal', 'P4.8'], ['gpeke', 'P4.12'], ['pressure', 'P5.7'], ['gaslaw', 'P5.20'],
-    ['magnet', 'P6.4'], ['wirefield', 'P6.8'], ['motor', 'P6.13'], ['generator', 'P6.15'], ['dynamo', 'P6.16'], ['penetration', 'P7.5'], ['half', 'P7.13'], ['fission', 'P7.18'], ['fusion', 'P7.24'], ['orbit', 'P8.5'], ['starlife', 'P8.9'],
+    ['vt', 'P1.8'], ['dt', 'P1.3'], ['forces', 'P1.15'], ['stopping', 'P1.19'], ['termvel', 'P1.21'], ['fe', 'P1.23'], ['scales', 'P5.4'], ['density', 'P5.3'], ['mainsplug', 'P2.2'], ['circuit', 'P2.19'], ['iv', 'P2.9'],
+    ['wave', 'P3.3'], ['longwave', 'P3.23'], ['doppler', 'P3.8'], ['emspec', 'P3.11'], ['emhazard', 'P3.10'], ['reflect', 'P3.15'], ['ray', 'P3.16'], ['tir', 'P3.21'], ['fibreprism', 'P3.20'], ['sankey', 'P4.4'], ['convect', 'P4.7'], ['thermal', 'P4.8'], ['gpeke', 'P4.12'], ['pressure', 'P5.7'], ['gaslaw', 'P5.20'],
+    ['magnet', 'P6.4'], ['indmag', 'P6.5'], ['wirefield', 'P6.8'], ['motor', 'P6.13'], ['generator', 'P6.15'], ['dynamo', 'P6.16'], ['penetration', 'P7.5'], ['half', 'P7.13'], ['fission', 'P7.18'], ['fusion', 'P7.24'], ['orbit', 'P8.5'], ['starlife', 'P8.9'],
     ['particles', 'C1.1'], ['cool', 'C1.1'], ['diffusion', 'C1.3'], ['separation', 'C1.10'], ['chrom', 'C1.12'], ['nucleus', 'C1.16'], ['atom', 'C1.22'], ['crucible', 'C1.36'], ['ionic', 'C1.40'], ['bondtype', 'C1.42'], ['covalent', 'C1.46'], ['allotropes', 'C1.50'],
-    ['alkali', 'C2.1'], ['halogens', 'C2.5'], ['airO2', 'C2.14'], ['displace', 'C2.16'], ['rusting', 'C2.18'], ['ph', 'C2.29'], ['indicators', 'C2.32'], ['solubility', 'C2.34'], ['saltprep', 'C2.39'], ['iontest', 'C2.47'], ['calorim', 'C3.3'], ['profile', 'C3.1'], ['rate', 'C3.10'], ['table', 'C3.15'], ['reversible', 'C3.17'], ['isomers', 'C4.3'], ['fraccol', 'C4.8'], ['cracking', 'C4.17'], ['displayed', 'C4.21'], ['polymer', 'C4.46'],
-    ['mrsgren', 'B1.1'], ['kingdoms', 'B1.2'], ['orglevel', 'B2.1'], ['cell', 'B2.2'], ['foodtest', 'B2.9'], ['enzyme', 'B2.11'], ['visking', 'B2.17'], ['osmosis', 'B2.17'], ['photo', 'B2.20'], ['leaf', 'B2.21'], ['starchleaf', 'B2.23'], ['gut', 'B2.27'], ['villus', 'B2.32'], ['respiration', 'B2.39'], ['thorax', 'B2.46'], ['alveolus', 'B2.48'], ['xylem', 'B2.54'], ['bloodcells', 'B2.61'], ['heart', 'B2.65'], ['excrete', 'B2.70'], ['tropism', 'B2.85'], ['hormone', 'B2.94'], ['reflex', 'B2.90'], ['eye', 'B2.91'],
-    ['flower', 'B3.3'], ['germinate', 'B3.5'], ['menstrual', 'B3.9'], ['punnett', 'B3.23'], ['pedigree', 'B3.24'], ['celldiv', 'B3.28'], ['quadrat', 'B4.2'], ['foodweb', 'B4.6'], ['pyramid', 'B4.9'], ['carbon', 'B4.10'], ['eutroph', 'B4.17'], ['fermenter', 'B5.8'], ['selbreed', 'B5.10'], ['gmod', 'B5.12'], ['bars', '—']];
+    ['alkali', 'C2.1'], ['halogens', 'C2.5'], ['airO2', 'C2.14'], ['displace', 'C2.16'], ['rusting', 'C2.18'], ['ph', 'C2.29'], ['indicators', 'C2.32'], ['solubility', 'C2.34'], ['saltprep', 'C2.39'], ['iontest', 'C2.47'], ['calorim', 'C3.3'], ['profile', 'C3.1'], ['rate', 'C3.10'], ['collisions', 'C3.11'], ['table', 'C3.15'], ['reversible', 'C3.17'], ['isomers', 'C4.3'], ['fraccol', 'C4.8'], ['cracking', 'C4.17'], ['displayed', 'C4.21'], ['polymer', 'C4.46'],
+    ['mrsgren', 'B1.1'], ['kingdoms', 'B1.2'], ['orglevel', 'B2.1'], ['cell', 'B2.2'], ['foodtest', 'B2.9'], ['enzyme', 'B2.11'], ['enzymeph', 'B2.13'], ['visking', 'B2.17'], ['osmosis', 'B2.17'], ['photo', 'B2.20'], ['leaf', 'B2.21'], ['starchleaf', 'B2.23'], ['gut', 'B2.27'], ['villus', 'B2.32'], ['respiration', 'B2.39'], ['thorax', 'B2.46'], ['alveolus', 'B2.48'], ['xylem', 'B2.54'], ['bloodcells', 'B2.61'], ['heart', 'B2.65'], ['vessels', 'B2.68'], ['excrete', 'B2.70'], ['tropism', 'B2.85'], ['synapse', 'B2.89'], ['hormone', 'B2.94'], ['reflex', 'B2.90'], ['eye', 'B2.91'],
+    ['flower', 'B3.3'], ['germinate', 'B3.5'], ['menstrual', 'B3.9'], ['punnett', 'B3.23'], ['pedigree', 'B3.24'], ['celldiv', 'B3.28'], ['natsel', 'B3.38'], ['quadrat', 'B4.2'], ['foodweb', 'B4.6'], ['pyramid', 'B4.9'], ['carbon', 'B4.10'], ['eutroph', 'B4.17'], ['fermenter', 'B5.8'], ['selbreed', 'B5.10'], ['gmod', 'B5.12'], ['bars', '—']];
   /* DG.make(name, hard, seed): seed (a whole number) picks the drawing and the question; leave it out for a random one. The result carries its seed. */
   const newSeed = () => 1 + Math.floor(Math.random() * 2147483646);
   function make(name, hard, seed) { seed = seed || newSeed(); const r = rnd(seed); r.hard = !!hard; const q = M[name](r); q.o = q.o.slice(0, 4); q.seed = seed; q.maker = name; q.hard = !!hard; return q; }

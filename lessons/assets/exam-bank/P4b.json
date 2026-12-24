@@ -170,7 +170,7 @@
         "P4.7"
       ],
       "level": "core",
-      "stimulus": "A pan of soup is heated from underneath on a stove.",
+      "stimulus": "A pan of soup is heated from underneath on a stove. Convection transfers thermal energy in fluids (liquids and gases); the diagram illustrates the four steps (<b>1–4</b>) of a convection current heating air in a room.",
       "parts": [
         {
           "label": "a",
@@ -209,7 +209,7 @@
           "ao": "AO2",
           "kind": "chain",
           "marks": 3,
-          "text": "Explain how a <b>convection current</b> heats all the liquid soup when heated only at the bottom.",
+          "text": "Using the same density mechanism shown in <b>Steps 1–4</b> of the diagram, explain how a <b>convection current</b> heats all the liquid soup when heated only at the bottom.",
           "markScheme": {
             "style": "chain",
             "rule": "3 marks",
@@ -238,7 +238,13 @@
       ],
       "sa": false,
       "course": "DA",
-      "marks": 5
+      "marks": 5,
+      "diagram": {
+        "source": "dg",
+        "maker": "convect",
+        "hard": false,
+        "seed": 1
+      }
     },
     {
       "id": "P4b-04",

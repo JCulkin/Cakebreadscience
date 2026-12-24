@@ -7,14 +7,21 @@
     {
       "id": "B5c-01",
       "title": "Enzymes, vectors and transgenic terminology",
-      "spec": ["B5.12", "B5.13", "B5.16"],
+      "spec": [
+        "B5.12",
+        "B5.13",
+        "B5.16"
+      ],
       "level": "foundation",
       "stimulus": "Genetic modification transfers a desired gene from one organism into the DNA of a different organism using specialist enzymes and molecular vectors.",
       "parts": [
         {
           "label": "a",
           "command": "Complete",
-          "spec": ["B5.12", "B5.13"],
+          "spec": [
+            "B5.12",
+            "B5.13"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -23,29 +30,61 @@
           "marks": 4,
           "text": "Complete the table by matching each genetic modification term to its exact role.",
           "table": {
-            "headers": ["Role in genetic modification", "Term"],
+            "headers": [
+              "Role in genetic modification",
+              "Term"
+            ],
             "rows": [
-              ["Enzyme used to cut DNA at specific base sequences", "(i) ………"],
-              ["Enzyme used to join (splice) two pieces of DNA together", "(ii) ………"],
-              ["Small circular ring of bacterial DNA used as a vector to carry a gene", "(iii) ………"],
-              ["DNA molecule formed by combining DNA from two different sources", "(iv) ………"]
+              [
+                "Enzyme used to cut DNA at specific base sequences",
+                "(i) ………"
+              ],
+              [
+                "Enzyme used to join (splice) two pieces of DNA together",
+                "(ii) ………"
+              ],
+              [
+                "Small circular ring of bacterial DNA used as a vector to carry a gene",
+                "(iii) ………"
+              ],
+              [
+                "DNA molecule formed by combining DNA from two different sources",
+                "(iv) ………"
+              ]
             ]
           },
           "markScheme": {
             "rule": "1 mark each (max 4)",
             "points": [
-              { "code": "MP1", "text": "(i) <b>Restriction enzyme</b>" },
-              { "code": "MP2", "text": "(ii) <b>DNA ligase</b> (accept ligase)" },
-              { "code": "MP3", "text": "(iii) <b>Plasmid</b>" },
-              { "code": "MP4", "text": "(iv) <b>Recombinant DNA</b>" }
+              {
+                "code": "MP1",
+                "text": "(i) <b>Restriction enzyme</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "(ii) <b>DNA ligase</b> (accept ligase)"
+              },
+              {
+                "code": "MP3",
+                "text": "(iii) <b>Plasmid</b>"
+              },
+              {
+                "code": "MP4",
+                "text": "(iv) <b>Recombinant DNA</b>"
+              }
             ],
-            "reject": ["swapping restriction enzyme and ligase"]
+            "reject": [
+              "swapping restriction enzyme and ligase"
+            ]
           }
         },
         {
           "label": "b",
           "command": "Define",
-          "spec": ["B5.13", "B5.16"],
+          "spec": [
+            "B5.13",
+            "B5.16"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -56,8 +95,14 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "<b>Transgenic:</b> an organism that contains <b>genetic material (DNA / genes) transferred from a different species</b>" },
-              { "code": "MP2", "text": "Other vector: a <b>virus</b>" }
+              {
+                "code": "MP1",
+                "text": "<b>Transgenic:</b> an organism that contains <b>genetic material (DNA / genes) transferred from a different species</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Other vector: a <b>virus</b>"
+              }
             ]
           }
         }
@@ -70,7 +115,11 @@
     {
       "id": "B5c-02",
       "title": "Manufacturing human insulin using genetically modified bacteria",
-      "spec": ["B5.12", "B5.13", "B5.14"],
+      "spec": [
+        "B5.12",
+        "B5.13",
+        "B5.14"
+      ],
       "level": "core",
       "stimulus": "People with type 1 diabetes require regular injections of insulin. Today, almost all medical insulin is manufactured using genetically modified bacteria rather than extracted from the pancreases of pigs or cows. The diagram summarises the four steps used to produce recombinant DNA using <b>Enzyme P</b> and <b>Enzyme Q</b>.",
       "diagram": {
@@ -83,7 +132,11 @@
         {
           "label": "a",
           "command": "Describe",
-          "spec": ["B5.12", "B5.13", "B5.14"],
+          "spec": [
+            "B5.12",
+            "B5.13",
+            "B5.14"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -95,18 +148,38 @@
             "style": "chain",
             "rule": "4 marks",
             "points": [
-              { "code": "MP1", "text": "<b>Enzyme P = restriction enzyme</b>, which cuts out the <b>human insulin gene</b> from human DNA", "link": "and…" },
-              { "code": "MP2", "text": "The same <b>restriction enzyme (Enzyme P)</b> cuts open a circular bacterial <b>plasmid</b> (vector)", "link": "then…" },
-              { "code": "MP3", "text": "<b>Enzyme Q = DNA ligase</b>, which joins the human insulin gene into the open plasmid to form a <b>recombinant plasmid (recombinant DNA)</b>", "link": "finally…" },
-              { "code": "MP4", "text": "The recombinant plasmid is <b>inserted back into host bacteria</b>, forming transgenic bacteria that multiply and express the gene to synthesise human insulin" }
+              {
+                "code": "MP1",
+                "text": "<b>Enzyme P = restriction enzyme</b>, which cuts out the <b>human insulin gene</b> from human DNA",
+                "link": "and…"
+              },
+              {
+                "code": "MP2",
+                "text": "The same <b>restriction enzyme (Enzyme P)</b> cuts open a circular bacterial <b>plasmid</b> (vector)",
+                "link": "then…"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Enzyme Q = DNA ligase</b>, which joins the human insulin gene into the open plasmid to form a <b>recombinant plasmid (recombinant DNA)</b>",
+                "link": "finally…"
+              },
+              {
+                "code": "MP4",
+                "text": "The recombinant plasmid is <b>inserted back into host bacteria</b>, forming transgenic bacteria that multiply and express the gene to synthesise human insulin"
+              }
             ],
-            "reject": ["ligase cuts the DNA", "restriction enzyme glues the gene in"]
+            "reject": [
+              "ligase cuts the DNA",
+              "restriction enzyme glues the gene in"
+            ]
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["B5.14"],
+          "spec": [
+            "B5.14"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -117,16 +190,27 @@
           "markScheme": {
             "rule": "Any 2 from 4",
             "points": [
-              { "code": "MP1", "text": "Chemically <b>identical to human insulin</b>, reducing the risk of allergic reactions or immune rejection" },
-              { "code": "MP2", "text": "Can be produced <b>rapidly in large, pure quantities</b> at lower cost (no risk of transmitting animal pathogens)" },
-              { "code": "MP3", "text": "Avoids <b>ethical or religious objections</b> to using animal-derived products" }
+              {
+                "code": "MP1",
+                "text": "Chemically <b>identical to human insulin</b>, reducing the risk of allergic reactions or immune rejection"
+              },
+              {
+                "code": "MP2",
+                "text": "Can be produced <b>rapidly in large, pure quantities</b> at lower cost (no risk of transmitting animal pathogens)"
+              },
+              {
+                "code": "MP3",
+                "text": "Avoids <b>ethical or religious objections</b> to using animal-derived products"
+              }
             ]
           }
         },
         {
           "label": "c",
           "command": "Explain",
-          "spec": ["B5.14"],
+          "spec": [
+            "B5.14"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -137,9 +221,18 @@
           "markScheme": {
             "rule": "Any 2 from 4 (condition + linked reason)",
             "points": [
-              { "code": "MP1", "text": "<b>Optimum temperature</b> (via cooling jacket) so bacterial enzymes work at maximum rate without denaturing" },
-              { "code": "MP2", "text": "<b>Optimum pH</b> (via pH probe and buffers) so enzymes are not denatured" },
-              { "code": "MP3", "text": "<b>Sterile / aseptic conditions</b> so competing bacteria do not contaminate the culture, OR <b>oxygen and nutrient supply + stirring paddles</b> for rapid aerobic growth" }
+              {
+                "code": "MP1",
+                "text": "<b>Optimum temperature</b> (via cooling jacket) so bacterial enzymes work at maximum rate without denaturing"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Optimum pH</b> (via pH probe and buffers) so enzymes are not denatured"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Sterile / aseptic conditions</b> so competing bacteria do not contaminate the culture, OR <b>oxygen and nutrient supply + stirring paddles</b> for rapid aerobic growth"
+              }
             ]
           }
         }
@@ -152,14 +245,21 @@
     {
       "id": "B5c-03",
       "title": "Restriction specificity and why bacteria express human genes",
-      "spec": ["B5.12", "B5.13", "B5.14", "B5.16"],
+      "spec": [
+        "B5.12",
+        "B5.13",
+        "B5.14",
+        "B5.16"
+      ],
       "level": "core",
       "stimulus": "When engineering recombinant plasmids, scientists always cut both the donor human DNA and the bacterial plasmid with the exact same restriction enzyme.",
       "parts": [
         {
           "label": "a",
           "command": "Explain",
-          "spec": ["B5.12"],
+          "spec": [
+            "B5.12"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -170,15 +270,24 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "The same restriction enzyme cuts at the same specific recognition site, leaving <b>complementary sticky ends</b> on both the gene and the plasmid" },
-              { "code": "MP2", "text": "This allows the exposed bases to pair up accurately so <b>DNA ligase</b> can join the gene cleanly into the plasmid" }
+              {
+                "code": "MP1",
+                "text": "The same restriction enzyme cuts at the same specific recognition site, leaving <b>complementary sticky ends</b> on both the gene and the plasmid"
+              },
+              {
+                "code": "MP2",
+                "text": "This allows the exposed bases to pair up accurately so <b>DNA ligase</b> can join the gene cleanly into the plasmid"
+              }
             ]
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["B5.14", "B5.16"],
+          "spec": [
+            "B5.14",
+            "B5.16"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -189,15 +298,24 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "DNA uses the <b>same four bases / universal genetic code</b> in all living organisms" },
-              { "code": "MP2", "text": "Therefore bacterial cells read the inserted human DNA sequence to assemble the <b>exact same sequence of amino acids</b> into human insulin" }
+              {
+                "code": "MP1",
+                "text": "DNA uses the <b>same four bases / universal genetic code</b> in all living organisms"
+              },
+              {
+                "code": "MP2",
+                "text": "Therefore bacterial cells read the inserted human DNA sequence to assemble the <b>exact same sequence of amino acids</b> into human insulin"
+              }
             ]
           }
         },
         {
           "label": "c",
           "command": "State",
-          "spec": ["B5.13", "B5.14"],
+          "spec": [
+            "B5.13",
+            "B5.14"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -208,9 +326,18 @@
           "markScheme": {
             "rule": "Any 2 from 3",
             "points": [
-              { "code": "MP1", "text": "They <b>reproduce very rapidly</b> (asexually), quickly producing huge numbers of identical insulin-making cells" },
-              { "code": "MP2", "text": "They naturally contain <b>plasmids</b> that are easy to extract, modify and reinsert" },
-              { "code": "MP3", "text": "They have simple nutrient requirements and raise fewer ethical objections than genetically modifying animals" }
+              {
+                "code": "MP1",
+                "text": "They <b>reproduce very rapidly</b> (asexually), quickly producing huge numbers of identical insulin-making cells"
+              },
+              {
+                "code": "MP2",
+                "text": "They naturally contain <b>plasmids</b> that are easy to extract, modify and reinsert"
+              },
+              {
+                "code": "MP3",
+                "text": "They have simple nutrient requirements and raise fewer ethical objections than genetically modifying animals"
+              }
             ]
           }
         }
@@ -223,21 +350,41 @@
     {
       "id": "B5c-04",
       "title": "Genetically modified Bt maize and food production",
-      "spec": ["B5.15", "B5.16"],
+      "spec": [
+        "B5.15",
+        "B5.16"
+      ],
       "level": "core",
       "stimulus": "Scientists inserted a gene from the soil bacterium <i>Bacillus thuringiensis</i> into maize plants to create <b>Bt maize</b>. The gene codes for a protein that is toxic to stem-borer caterpillars but harmless to humans and livestock. The table shows data from a field trial.",
       "table": {
-        "headers": ["Crop type", "Mean grain yield (tonnes/hectare)", "Insecticide sprays per season", "Stalks damaged by caterpillars (%)"],
+        "headers": [
+          "Crop type",
+          "Mean grain yield (tonnes/hectare)",
+          "Insecticide sprays per season",
+          "Stalks damaged by caterpillars (%)"
+        ],
         "rows": [
-          ["Conventional non-GM maize", "6.0", "5", "34"],
-          ["GM Bt maize", "8.1", "1", "4"]
+          [
+            "Conventional non-GM maize",
+            "6.0",
+            "5",
+            "34"
+          ],
+          [
+            "GM Bt maize",
+            "8.1",
+            "1",
+            "4"
+          ]
         ]
       },
       "parts": [
         {
           "label": "a",
           "command": "Calculate",
-          "spec": ["B5.15"],
+          "spec": [
+            "B5.15"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -249,15 +396,24 @@
             "style": "calc",
             "rule": "2 marks (M1, A1)",
             "points": [
-              { "code": "M1", "text": "Increase = 8.1 − 6.0 = 2.1 tonnes/hectare; <span class=\"eb-frac\"><span>2.1</span><span>6.0</span></span> × 100" },
-              { "code": "A1", "text": "= <b>35%</b>" }
+              {
+                "code": "M1",
+                "text": "Increase = 8.1 − 6.0 = 2.1 tonnes/hectare; <span class=\"eb-frac\"><span>2.1</span><span>6.0</span></span> × 100"
+              },
+              {
+                "code": "A1",
+                "text": "= <b>35%</b>"
+              }
             ]
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["B5.15", "B5.16"],
+          "spec": [
+            "B5.15",
+            "B5.16"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -268,16 +424,27 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "<b>Transgenic:</b> it contains a gene transferred from a <b>different species</b> (a soil bacterium into a maize plant)" },
-              { "code": "MP2", "text": "<b>Higher food yield:</b> far less caterpillar damage (4% vs 34%) increases yield by 35% (8.1 vs 6.0 tonnes/ha)" },
-              { "code": "MP3", "text": "<b>Reduced chemical pollution:</b> requires far fewer insecticide sprays (1 vs 5 per season), lowering farmer costs and harm to non-target insects / waterways" }
+              {
+                "code": "MP1",
+                "text": "<b>Transgenic:</b> it contains a gene transferred from a <b>different species</b> (a soil bacterium into a maize plant)"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Higher food yield:</b> far less caterpillar damage (4% vs 34%) increases yield by 35% (8.1 vs 6.0 tonnes/ha)"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Reduced chemical pollution:</b> requires far fewer insecticide sprays (1 vs 5 per season), lowering farmer costs and harm to non-target insects / waterways"
+              }
             ]
           }
         },
         {
           "label": "c",
           "command": "State",
-          "spec": ["B5.15"],
+          "spec": [
+            "B5.15"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -288,7 +455,10 @@
           "markScheme": {
             "rule": "1 mark",
             "points": [
-              { "code": "MP1", "text": "Any valid example: <b>herbicide resistance</b>, <b>drought / frost / salt tolerance</b>, <b>disease (viral/fungal) resistance</b>, <b>longer shelf life</b>, or <b>improved nutritional content</b> (e.g. Golden Rice enriched with beta-carotene / vitamin A)" }
+              {
+                "code": "MP1",
+                "text": "Any valid example: <b>herbicide resistance</b>, <b>drought / frost / salt tolerance</b>, <b>disease (viral/fungal) resistance</b>, <b>longer shelf life</b>, or <b>improved nutritional content</b> (e.g. Golden Rice enriched with beta-carotene / vitamin A)"
+              }
             ]
           }
         }
@@ -301,14 +471,19 @@
     {
       "id": "B5c-05",
       "title": "Evaluating herbicide-resistant GM crops versus selective breeding",
-      "spec": ["B5.15", "B5.16"],
+      "spec": [
+        "B5.15",
+        "B5.16"
+      ],
       "level": "higher",
       "stimulus": "A farming co-operative is deciding whether to plant genetically modified <b>herbicide-resistant soya</b>, which survives being sprayed with a broad-spectrum weedkiller.",
       "parts": [
         {
           "label": "a",
           "command": "Explain",
-          "spec": ["B5.15"],
+          "spec": [
+            "B5.15"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -320,15 +495,24 @@
             "style": "chain",
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Farmers can spray herbicide to <b>kill competing weeds without harming the GM soya</b>", "link": "reducing…" },
-              { "code": "MP2", "text": "Less competition for <b>light, water and soil mineral ions</b> allows the soya plants to photosynthesise and grow faster" }
+              {
+                "code": "MP1",
+                "text": "Farmers can spray herbicide to <b>kill competing weeds without harming the GM soya</b>",
+                "link": "reducing…"
+              },
+              {
+                "code": "MP2",
+                "text": "Less competition for <b>light, water and soil mineral ions</b> allows the soya plants to photosynthesise and grow faster"
+              }
             ]
           }
         },
         {
           "label": "b",
           "command": "Evaluate",
-          "spec": ["B5.15"],
+          "spec": [
+            "B5.15"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -339,17 +523,32 @@
           "markScheme": {
             "rule": "Any 3 from 4",
             "points": [
-              { "code": "MP1", "text": "<b>Gene escape:</b> pollen from GM crops could cross-pollinate with wild relatives, creating herbicide-resistant <b>'superweeds'</b>" },
-              { "code": "MP2", "text": "<b>Loss of biodiversity:</b> heavier herbicide spraying kills wild plants and removes food/habitats for farmland insects and birds" },
-              { "code": "MP3", "text": "<b>Economic dependency:</b> patented GM seeds are expensive and farmers may have to repurchase new seed every year" },
-              { "code": "MP4", "text": "<b>Health / ethical concerns:</b> public worry over possible unknown allergens or long-term effects of eating GM food" }
+              {
+                "code": "MP1",
+                "text": "<b>Gene escape:</b> pollen from GM crops could cross-pollinate with wild relatives, creating herbicide-resistant <b>'superweeds'</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Loss of biodiversity:</b> heavier herbicide spraying kills wild plants and removes food/habitats for farmland insects and birds"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Economic dependency:</b> patented GM seeds are expensive and farmers may have to repurchase new seed every year"
+              },
+              {
+                "code": "MP4",
+                "text": "<b>Health / ethical concerns:</b> public worry over possible unknown allergens or long-term effects of eating GM food"
+              }
             ]
           }
         },
         {
           "label": "c",
           "command": "Compare",
-          "spec": ["B5.15", "B5.16"],
+          "spec": [
+            "B5.15",
+            "B5.16"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -360,8 +559,14 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Can transfer a frost-tolerance gene from an <b>unrelated species</b> (e.g. an Arctic fish or cold-adapted plant) that could never cross-breed naturally with tomatoes" },
-              { "code": "MP2", "text": "Much <b>faster</b> (introduces the specific trait in one step rather than many generations) and avoids transferring unwanted linked alleles" }
+              {
+                "code": "MP1",
+                "text": "Can transfer a frost-tolerance gene from an <b>unrelated species</b> (e.g. an Arctic fish or cold-adapted plant) that could never cross-breed naturally with tomatoes"
+              },
+              {
+                "code": "MP2",
+                "text": "Much <b>faster</b> (introduces the specific trait in one step rather than many generations) and avoids transferring unwanted linked alleles"
+              }
             ]
           }
         }
@@ -374,20 +579,37 @@
     {
       "id": "B5c-06",
       "title": "Optimising fermenter insulin yield and CORMS GM crop trial",
-      "spec": ["B5.14", "B5.15"],
+      "spec": [
+        "B5.14",
+        "B5.15"
+      ],
       "level": "stretch",
       "stimulus": "A biotechnology company tested the effect of temperature inside an industrial fermenter on the yield of human insulin produced by genetically modified <i>E. coli</i> bacteria.",
       "table": {
-        "headers": ["Fermenter temperature (°C)", "20", "30", "37", "45"],
+        "headers": [
+          "Fermenter temperature (°C)",
+          "20",
+          "30",
+          "37",
+          "45"
+        ],
         "rows": [
-          ["Human insulin yield (g/dm³)", "0.8", "2.6", "4.5", "0.4"]
+          [
+            "Human insulin yield (g/dm³)",
+            "0.8",
+            "2.6",
+            "4.5",
+            "0.4"
+          ]
         ]
       },
       "parts": [
         {
           "label": "a",
           "command": "Explain",
-          "spec": ["B5.14"],
+          "spec": [
+            "B5.14"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -398,15 +620,23 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "<b>37 °C</b> is the <b>optimum temperature</b> for <i>E. coli</i> enzymes, giving the fastest rate of bacterial growth and protein synthesis" },
-              { "code": "MP2", "text": "At <b>45 °C</b>, bacterial enzymes begin to <b>denature</b> (active sites change shape), slowing metabolism and killing many bacteria" }
+              {
+                "code": "MP1",
+                "text": "<b>37 °C</b> is the <b>optimum temperature</b> for <i>E. coli</i> enzymes, giving the fastest rate of bacterial growth and protein synthesis"
+              },
+              {
+                "code": "MP2",
+                "text": "At <b>45 °C</b>, bacterial enzymes begin to <b>denature</b> (active sites change shape), slowing metabolism and killing many bacteria"
+              }
             ]
           }
         },
         {
           "label": "b",
           "command": "Design",
-          "spec": ["B5.15"],
+          "spec": [
+            "B5.15"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -418,12 +648,165 @@
             "style": "corms",
             "rule": "Any 5 from 6 (CORMS)",
             "points": [
-              { "code": "C", "text": "<b>Change:</b> grow two groups of plants — <b>GM drought-tolerant wheat</b> and <b>conventional non-GM wheat</b> (same parent variety without the gene) under low-water conditions" },
-              { "code": "O", "text": "<b>Organism:</b> start with wheat seedlings of the <b>same age, initial height and health</b>" },
-              { "code": "R", "text": "<b>Repeat:</b> grow a large number of replicate plants (e.g. <b>20+ plants</b> of each type) and calculate a <b>mean</b> grain mass per plant" },
-              { "code": "M1", "text": "<b>Measure:</b> harvest and weigh the <b>dry mass of grain</b> produced per plant using a digital balance" },
-              { "code": "M2", "text": "<b>Time:</b> grow both varieties for the <b>same full growing period</b> until mature harvest (e.g. 16 weeks)" },
-              { "code": "S", "text": "<b>Same:</b> supply the <b>exact same low volume of water</b> to each pot, and keep <b>soil type, mineral fertiliser, pot size, temperature, light intensity and CO₂ concentration</b> identical (in an enclosed glasshouse so pollen cannot escape)" }
+              {
+                "code": "C",
+                "text": "<b>Change:</b> grow two groups of plants — <b>GM drought-tolerant wheat</b> and <b>conventional non-GM wheat</b> (same parent variety without the gene) under low-water conditions"
+              },
+              {
+                "code": "O",
+                "text": "<b>Organism:</b> start with wheat seedlings of the <b>same age, initial height and health</b>"
+              },
+              {
+                "code": "R",
+                "text": "<b>Repeat:</b> grow a large number of replicate plants (e.g. <b>20+ plants</b> of each type) and calculate a <b>mean</b> grain mass per plant"
+              },
+              {
+                "code": "M1",
+                "text": "<b>Measure:</b> harvest and weigh the <b>dry mass of grain</b> produced per plant using a digital balance"
+              },
+              {
+                "code": "M2",
+                "text": "<b>Time:</b> grow both varieties for the <b>same full growing period</b> until mature harvest (e.g. 16 weeks)"
+              },
+              {
+                "code": "S",
+                "text": "<b>Same:</b> supply the <b>exact same low volume of water</b> to each pot, and keep <b>soil type, mineral fertiliser, pot size, temperature, light intensity and CO₂ concentration</b> identical (in an enclosed glasshouse so pollen cannot escape)"
+              }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "MIXED",
+      "marks": 7
+    },
+    {
+      "id": "B5c-07",
+      "title": "Recombinant DNA enzymes, GM drought-tolerant wheat trial and insulin scale-up",
+      "spec": [
+        "B5.12",
+        "B5.13",
+        "B5.14",
+        "B5.15",
+        "B5.16"
+      ],
+      "level": "stretch",
+      "stimulus": "Biotechnologists transferred a drought-tolerance gene from a desert bacterium into wheat plants. Field trials compared this <b>transgenic wheat</b> with a conventional wheat variety under normal rainfall and drought conditions.",
+      "table": {
+        "headers": [
+          "Wheat variety",
+          "Normal rainfall yield (t/ha)",
+          "Drought yield (t/ha)",
+          "Seed cost (£/ha)"
+        ],
+        "rows": [
+          [
+            "Conventional wheat",
+            "8.0",
+            "3.2",
+            "60"
+          ],
+          [
+            "Transgenic wheat",
+            "8.2",
+            "6.4",
+            "110"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": [
+            "B5.12",
+            "B5.13",
+            "B5.16"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "chain",
+          "marks": 3,
+          "text": "State why this wheat is classified as <b>transgenic</b>, and describe the roles of <b>restriction enzymes</b>, <b>DNA ligase</b> and a <b>plasmid vector</b> in making recombinant DNA.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>Transgenic</b> means genetic material (a gene) has been transferred from <b>one species to a different species</b> (bacterium to wheat)",
+                "link": "made using…"
+              },
+              {
+                "code": "MP2",
+                "text": "The same <b>restriction enzyme</b> cuts the desired gene from donor DNA and opens the <b>plasmid (vector)</b> at specific sites (creating complementary sticky ends)",
+                "link": "joined by…"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>DNA ligase</b> joins the gene into the plasmid to form <b>recombinant DNA</b>, which the vector carries into host cells"
+              }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Evaluate",
+          "spec": [
+            "B5.15"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 2,
+          "text": "Using the trial data and your biological knowledge, evaluate whether farmers in a region prone to <b>frequent droughts</b> should switch to the transgenic wheat.",
+          "markScheme": {
+            "rule": "1 mark advantage with data + 1 mark disadvantage/concern (max 2)",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>Advantage:</b> in drought conditions yield <b>doubles from 3.2 to 6.4 t/ha (+100%)</b>, improving food supply and reducing risk of crop failure"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Disadvantage / risk:</b> seed cost is nearly double (£110 vs £60/ha) with negligible benefit in normal rainfall (8.2 vs 8.0 t/ha), plus ecological concerns over gene transfer to wild relatives or reduced biodiversity"
+              }
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Explain",
+          "spec": [
+            "B5.14"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Genetically modified bacteria carrying the human insulin gene are grown on an industrial scale inside a <b>fermenter</b>. Explain <b>two</b> conditions controlled inside the fermenter to maximise human insulin production.",
+          "markScheme": {
+            "rule": "Any 2 conditions with matching explanation (max 2)",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>Temperature (cooling water jacket):</b> keeps bacteria at optimum temperature for rapid growth/reproduction and prevents enzymes denaturing"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Oxygen supply / agitation (sterile air & paddles):</b> ensures aerobic respiration and even distribution of nutrients/oxygen to all bacteria"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>pH control (probes + acid/alkali) or aseptic steam sterilisation:</b> maintains optimum pH for enzymes / prevents contaminating microbes competing for nutrients"
+              }
             ]
           }
         }

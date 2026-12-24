@@ -671,6 +671,140 @@
       "sa": false,
       "course": "DA",
       "marks": 6
+    },
+    {
+      "id": "B2f-07",
+      "title": "Sprint lactic acid data, aerobic vs anaerobic respiration and seed practical",
+      "spec": [
+        "B2.34",
+        "B2.35",
+        "B2.36",
+        "B2.38",
+        "B2.39"
+      ],
+      "level": "stretch",
+      "stimulus": "Sports scientists monitored an athlete’s blood lactic acid concentration and oxygen uptake rate before, immediately after, and 15 minutes after running a maximum-effort 400 m sprint.",
+      "table": {
+        "headers": [
+          "Stage",
+          "Blood lactic acid (mmol/dm³)",
+          "Oxygen uptake (dm³/min)"
+        ],
+        "rows": [
+          [
+            "At rest (before sprint)",
+            "2.0",
+            "0.35"
+          ],
+          [
+            "Immediately after 400 m sprint",
+            "11.0",
+            "3.40"
+          ],
+          [
+            "15 minutes into recovery",
+            "3.2",
+            "0.85"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": [
+            "B2.36",
+            "B2.38"
+          ],
+          "sa": true,
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 2,
+          "text": "Calculate the <b>percentage increase</b> in blood lactic acid concentration between rest and immediately after the sprint, and write the <b>word equation</b> for anaerobic respiration in human muscle cells.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "M1",
+                "text": "Percentage increase = <span class=\"eb-frac\"><span>11.0 − 2.0</span><span>2.0</span></span> × 100 = <span class=\"eb-frac\"><span>9.0</span><span>2.0</span></span> × 100 = <b>450%</b>"
+              },
+              {
+                "code": "M2",
+                "text": "<b>glucose → lactic acid</b> (+ small amount of energy / ATP)"
+              }
+            ],
+            "reject": [
+              "glucose → ethanol + carbon dioxide (that is yeast/plants, not human muscle)"
+            ]
+          },
+          "course": "SA+DA"
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": [
+            "B2.34",
+            "B2.35",
+            "B2.36"
+          ],
+          "sa": true,
+          "ao": "AO2",
+          "kind": "chain",
+          "marks": 3,
+          "text": "Explain why muscle cells respire partly anaerobically during the sprint and why the athlete’s <b>oxygen uptake remains elevated</b> after the race ends.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "During intense sprinting, blood cannot supply <b>enough oxygen</b> fast enough to meet the high demand for <b>ATP</b> (for muscle contraction)",
+                "link": "so…"
+              },
+              {
+                "code": "MP2",
+                "text": "Muscles carry out <b>anaerobic respiration</b> (incomplete breakdown of glucose), releasing less ATP per glucose molecule and forming <b>lactic acid</b>",
+                "link": "afterwards…"
+              },
+              {
+                "code": "MP3",
+                "text": "Extra oxygen continues to be taken in after exercise to <b>oxidise / break down the accumulated lactic acid</b> (repaying the oxygen debt)"
+              }
+            ]
+          },
+          "course": "SA+DA"
+        },
+        {
+          "label": "c",
+          "command": "Evaluate",
+          "spec": [
+            "B2.39"
+          ],
+          "sa": false,
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 2,
+          "text": "In a laboratory investigation into heat released by respiring seeds, a student places germinating peas in Vacuum Flask A and boiled (dead) peas in Vacuum Flask B, sealing both with airtight rubber bungs, and forgets to rinse the boiled peas in dilute disinfectant. Explain <b>two</b> faults with this setup.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Without <b>disinfectant / dilute bleach</b>, <b>bacteria or fungi (microorganisms)</b> on the dead peas respire and release heat, causing a false temperature rise in control Flask B"
+              },
+              {
+                "code": "MP2",
+                "text": "Airtight rubber bungs block <b>oxygen entry</b> needed for aerobic respiration (and allow CO₂ build-up) → should use <b>cotton wool plugs</b> instead"
+              }
+            ]
+          },
+          "course": "DA"
+        }
+      ],
+      "sa": true,
+      "course": "MIXED",
+      "marks": 7
     }
   ]
 }

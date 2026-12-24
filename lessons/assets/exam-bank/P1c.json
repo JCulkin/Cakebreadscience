@@ -256,7 +256,7 @@
         "P1.21"
       ],
       "level": "stretch",
-      "stimulus": "A skydiver steps out of a hovering helicopter and falls vertically before opening a parachute.",
+      "stimulus": "An <b>800 N</b> skydiver steps out of a hovering helicopter and falls vertically before opening a parachute. The diagram shows the vertical forces — weight (<b>W</b>) and air resistance / drag (<b>D</b>) — at <b>Stages A–D</b>.",
       "parts": [
         {
           "label": "a",
@@ -269,7 +269,7 @@
           "ao": "AO2",
           "kind": "chain",
           "marks": 4,
-          "text": "Explain, in terms of forces, why the skydiver accelerates at first and then reaches a steady <b>terminal velocity</b>.",
+          "text": "Using <b>Stages A, B and C</b> in the diagram, explain, in terms of forces, why the skydiver accelerates at first and then reaches a steady <b>terminal velocity</b>.",
           "markScheme": {
             "style": "chain",
             "rule": "4 marks",
@@ -307,7 +307,7 @@
           "ao": "AO2",
           "kind": "standard",
           "marks": 2,
-          "text": "Explain why the skydiver slows down to a <b>lower</b> terminal velocity immediately after opening the parachute.",
+          "text": "Using <b>Stage D</b> in the diagram, explain why the skydiver slows down to a <b>lower</b> terminal velocity immediately after opening the parachute.",
           "markScheme": {
             "rule": "2 marks",
             "points": [
@@ -328,7 +328,13 @@
       ],
       "sa": false,
       "course": "DA",
-      "marks": 6
+      "marks": 6,
+      "diagram": {
+        "source": "dg",
+        "maker": "termvel",
+        "hard": false,
+        "seed": 1
+      }
     },
     {
       "id": "P1c-05",

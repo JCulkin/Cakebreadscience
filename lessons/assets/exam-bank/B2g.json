@@ -682,6 +682,151 @@
       "sa": false,
       "course": "DA",
       "marks": 7
+    },
+    {
+      "id": "B2g-07",
+      "title": "Ventilation pressure–volume data, alveolar exchange and smoking damage",
+      "spec": [
+        "B2.47",
+        "B2.48",
+        "B2.49"
+      ],
+      "level": "stretch",
+      "stimulus": "Sensors recorded the volume of air inside a resting adult’s lungs and the air pressure inside the lungs during one quiet breathing cycle. Atmospheric air pressure outside the body was <b>101.3 kPa</b>.",
+      "table": {
+        "headers": [
+          "Time (s)",
+          "Lung volume (dm³)",
+          "Air pressure inside lungs (kPa)"
+        ],
+        "rows": [
+          [
+            "0.0 (start of breath in)",
+            "2.40",
+            "101.3"
+          ],
+          [
+            "1.0 (mid-inhalation)",
+            "2.72",
+            "101.0"
+          ],
+          [
+            "2.0 (peak inhalation)",
+            "2.95",
+            "101.3"
+          ],
+          [
+            "3.0 (mid-exhalation)",
+            "2.65",
+            "101.6"
+          ],
+          [
+            "4.0 (end of breath out)",
+            "2.40",
+            "101.3"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": [
+            "B2.47"
+          ],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "chain",
+          "marks": 3,
+          "text": "Using the measurements between <b>0.0 s and 1.0 s</b>, explain how muscles of the thorax cause air to flow into the lungs.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>External intercostal muscles contract</b> (pulling the ribcage upwards and outwards) and the <b>diaphragm contracts and flattens</b>",
+                "link": "causing…"
+              },
+              {
+                "code": "MP2",
+                "text": "The <b>volume of the thorax increases</b> (from 2.40 to 2.72 dm³)",
+                "link": "so…"
+              },
+              {
+                "code": "MP3",
+                "text": "Air pressure inside the lungs <b>falls below atmospheric pressure</b> (101.0 kPa vs 101.3 kPa), forcing air down a pressure gradient into the lungs"
+              }
+            ],
+            "reject": [
+              "lungs actively suck air in by contracting"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Calculate",
+          "spec": [
+            "B2.48"
+          ],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 2,
+          "text": "Calculate the <b>volume of air inhaled</b> in this single breath (in <b>dm³</b>), and explain <b>one</b> way alveoli maintain a steep concentration gradient for oxygen diffusion into the blood.",
+          "markScheme": {
+            "rule": "1 mark calculation + 1 mark adaptation (max 2)",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Volume inhaled = 2.95 − 2.40 = <b>0.55 dm³</b> (accept 550 cm³ if unit stated)"
+              },
+              {
+                "code": "MP2",
+                "text": "A <b>rich network of capillaries</b> continually carries oxygenated blood away and brings deoxygenated blood (OR continuous <b>ventilation</b> refreshes oxygen-rich air in alveoli)"
+              }
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Explain",
+          "spec": [
+            "B2.49"
+          ],
+          "sa": false,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "chain",
+          "marks": 3,
+          "text": "Long-term cigarette smoking damages the <b>cilia</b> lining the airways and breaks down the walls between <b>alveoli</b> (emphysema). Explain how both forms of damage reduce a smoker’s stamina during exercise.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Damaged <b>cilia</b> can no longer sweep mucus and trapped bacteria out of the trachea/bronchi, causing <b>mucus accumulation, narrowed airways and lung infections</b> (chronic bronchitis)",
+                "link": "while…"
+              },
+              {
+                "code": "MP2",
+                "text": "Broken-down alveolar walls fuse into fewer, larger air spaces, greatly <b>reducing the total surface area for gas exchange</b>",
+                "link": "resulting in…"
+              },
+              {
+                "code": "MP3",
+                "text": "Less <b>oxygen diffuses into the blood</b>, limiting <b>aerobic respiration</b> (and ATP release) in working muscles"
+              }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "course": "MIXED",
+      "marks": 8
     }
   ]
 }
