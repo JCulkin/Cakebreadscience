@@ -11,24 +11,22 @@
 <link rel="stylesheet" href="/lessons/tags.css">
 <link rel="stylesheet" href="/lessons/assets/exam-bank.css">
 <style>
-.ps .eq-hero{display:flex;align-items:center;justify-content:center;gap:14px;background:#111;color:#fff;padding:24px 36px;border-radius:18px;font:900 66px/1 'Barlow Condensed',Arial Narrow,sans-serif;letter-spacing:.02em;box-shadow:0 8px 24px rgba(0,0,0,.18)}
-.ps .var-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;width:100%}
-.ps .var-card{background:#fff;border-top:8px solid var(--vc,#c8001e);border-radius:14px;padding:18px 16px;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.07)}
-.ps .var-sym{font:900 50px/1 'Barlow Condensed',Arial Narrow,sans-serif;color:var(--vc,#c8001e)}
-.ps .var-name{font:800 30px/1.15 'Barlow',Arial,sans-serif;color:#111;margin-top:8px}
-.ps .var-unit{font:600 28px/1.2 'Barlow',Arial,sans-serif;color:#475569;margin-top:4px}
+.photo-bare{width:100%;object-fit:cover;border-radius:16px;box-shadow:0 8px 22px rgba(0,0,0,.15);display:block}
+.photo-cut{display:block;max-width:100%;object-fit:contain;mix-blend-mode:multiply;background:transparent;box-shadow:none;border-radius:0}
+.ps .cap-txt{font:700 28px/1.2 'Barlow',sans-serif;color:#475569;text-align:center}
+.ps .eq-hero{display:flex;align-items:center;justify-content:center;gap:14px;background:#111;color:#fff;padding:22px 34px;border-radius:18px;font:900 62px/1 'Barlow Condensed',Arial Narrow,sans-serif;letter-spacing:.02em;box-shadow:0 8px 24px rgba(0,0,0,.18)}
 .ps .calc-steps{display:flex;flex-direction:column;gap:16px;flex:1;justify-content:center}
 .ps .cstep{display:flex;align-items:center;gap:18px;background:#fff;border-left:8px solid var(--sc,#c8001e);padding:16px 22px;border-radius:12px;box-shadow:0 3px 10px rgba(0,0,0,.06);font:600 32px/1.28 'Barlow',Arial,sans-serif}
 .ps .cstep .sn{flex:0 0 48px;height:48px;border-radius:50%;background:var(--sc,#c8001e);color:#fff;display:flex;align-items:center;justify-content:center;font:900 30px/1 'Barlow Condensed',Arial Narrow,sans-serif}
 .ps .pin-wrap{position:relative;display:flex;align-items:center;justify-content:center}
 .ps .pin-wrap img{display:block;max-width:100%;mix-blend-mode:multiply}
 .ps .pin-lbl{position:absolute;font:700 28px/1.1 'Barlow',Arial,sans-serif;color:#111;background:rgba(255,253,245,.94);padding:4px 12px;border-radius:8px;border:2px solid var(--lc,#c8001e);white-space:nowrap}
-.ps .prof-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;flex:1;align-items:stretch}
-.ps .prof-box{background:#fff;border:2px solid #d6d3c9;border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;box-shadow:0 4px 12px rgba(0,0,0,.06)}
-  .ps .eba-ref-box svg{max-height:520px!important}
+.ps .prof-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;flex:1;align-items:center}
+.ps .prof-col{display:flex;flex-direction:column;align-items:center;gap:8px}
+.ps .eba-ref-box svg{max-height:520px!important}
 </style>
 </head>
-<body class="subj-chemistry" data-status="draft" data-updated="2026-12-20" data-topic="chemistry/3a" data-deck-ui="v2">
+<body class="subj-chemistry" data-status="draft" data-updated="2026-12-24" data-topic="chemistry/3a" data-deck-ui="v2">
 <div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
 <header class="lhead">
   <div class="kick">IGCSE Chemistry · 3 Physical chemistry · Class Slides</div>
@@ -58,55 +56,70 @@
 
 <div id="deck-src">
 
-  <!-- S1: HERO TITLE SLIDE -->
+  <!-- S1: HERO TITLE SLIDE (2026 GD REAL THERMAL CAMERA REACTION!) -->
   <section class="ps tslide" style="background:#0a0a0c">
-    <img class="tbg" src="img/c3a-hero.webp" alt="Glowing orange exothermic sparks erupting from a crucible against dark background" style="object-position:center;object-fit:cover">
+    <img class="tbg" src="img/pptx-thermal-flame.webp" alt="Infrared thermal camera showing an exothermic chemical reaction glowing bright yellow-orange at over 213 degrees Celsius" style="object-position:75% center">
     <div class="tbox" style="max-width:650px">
       <div class="tkick">IGCSE Chemistry · Topic 3a</div>
       <h1>Energetics</h1>
     </div>
   </section>
 
-  <!-- S2: EXOTHERMIC VS ENDOTHERMIC (SA+DA, PPTX S4–S6) -->
+  <!-- S2: EXOTHERMIC REACTIONS (2026 GD REAL THERMAL FLASK + FIREWORKS!) -->
   <section class="ps" data-nomatch>
-    <h2><span class="em">Exothermic</span> vs <span class="em">endothermic</span></h2>
-    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:20px">
-      <img src="img/c3a-exo-endo.webp" alt="Split photo: warm orange campfire flame on left (exothermic) and frosted ice-covered beaker on right (endothermic)" style="width:100%;max-height:330px;object-fit:cover;border-radius:16px;box-shadow:0 8px 22px rgba(0,0,0,.16)">
-      <div class="row" style="gap:32px;align-items:stretch">
-        <div class="pt-item" style="--pc:#c8001e;flex:1">
-          <div class="pt-b"><b style="color:var(--pc)">Exothermic (heat exits)</b><br><b>Gives out</b> heat → surroundings get <b>hotter</b> (T ↑)<br>Combustion, neutralisation, displacement, respiration</div>
-        </div>
-        <div class="pt-item" style="--pc:#0284c7;flex:1" data-s="1">
-          <div class="pt-b"><b style="color:var(--pc)">Endothermic (heat enters)</b><br><b>Takes in</b> heat → surroundings get <b>colder</b> (T ↓)<br>Thermal decomposition, photosynthesis, NH<sub>4</sub>NO<sub>3</sub> dissolving</div>
-        </div>
+    <h2><span class="em">Exothermic</span> reactions</h2>
+    <div style="display:flex;gap:34px;align-items:center;flex:1;min-height:0">
+      <div style="flex:1.12;display:flex;flex-direction:column;gap:16px">
+        <img class="photo-bare" src="img/pptx-thermal-flask.webp" alt="Real exothermic reaction foaming from a conical flask beside its thermal camera image reading +92.9 °C" style="max-height:255px">
+        <img class="photo-bare" src="img/wiki-fireworks.webp" alt="Bright exothermic fireworks exploding over Sydney Harbour" style="max-height:215px">
+      </div>
+      <div class="pt-stack" style="flex:0.88;gap:22px">
+        <div class="pt-item" style="--pc:#c8001e"><div class="pt-b"><b>Gives out</b> heat energy to the surroundings!</div></div>
+        <div class="pt-item" style="--pc:#d97706" data-s="1"><div class="pt-b">Thermometer reading <b>rises (T ↑)</b>.</div></div>
+        <div class="pt-item" style="--pc:#15803d" data-s="2"><div class="pt-b">Examples: <b>combustion</b>, <b>neutralisation</b>, <b>displacement</b>, respiration.</div></div>
       </div>
     </div>
   </section>
 
-  <!-- S3: ENTHALPY CHANGE ΔH & SIGN (DA ONLY, PPTX S11 — FIXED WORDING!) -->
+  <!-- S3: ENDOTHERMIC REACTIONS (REAL ICE PACK + EXO/ENDO PHOTO) -->
+  <section class="ps" data-nomatch>
+    <h2><span class="em">Endothermic</span> reactions</h2>
+    <div style="display:flex;gap:34px;align-items:center;flex:1;min-height:0">
+      <div style="flex:1.05;display:flex;flex-direction:column;align-items:center;gap:14px">
+        <img class="photo-cut" src="img/wiki-ice-pack.webp" alt="Instant cold pack that cools down rapidly using an endothermic dissolving reaction" style="max-height:360px">
+        <div class="cap-txt">Instant cold pack (NH<sub>4</sub>NO<sub>3</sub> dissolving)</div>
+      </div>
+      <div class="pt-stack" style="flex:0.95;gap:22px">
+        <div class="pt-item" style="--pc:#0284c7"><div class="pt-b"><b>Takes in</b> heat energy from the surroundings!</div></div>
+        <div class="pt-item" style="--pc:#1d4ed8" data-s="1"><div class="pt-b">Thermometer reading <b>falls (T ↓)</b>.</div></div>
+        <div class="pt-item" style="--pc:#7c3aed" data-s="2"><div class="pt-b">Examples: <b>thermal decomposition</b>, <b>photosynthesis</b>, instant cold packs.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S4: ENTHALPY CHANGE ΔH & SIGN (DA ONLY, DE-BOXED + PHOTO) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <h2>Enthalpy change (<span class="em">ΔH</span>)</h2>
-    <div class="row" style="flex:1;align-items:center;gap:36px">
-      <div style="flex:1;background:#fff;border:3px solid #c8001e;border-radius:18px;padding:28px 30px;display:flex;flex-direction:column;gap:14px;box-shadow:0 6px 18px rgba(0,0,0,.06)">
-        <div style="font:900 44px/1 'Barlow Condensed',Arial Narrow,sans-serif;color:#c8001e">EXOTHERMIC → ΔH IS NEGATIVE (−)</div>
-        <div style="font:600 32px/1.3 'Barlow',Arial,sans-serif">Heat flows <b>OUT</b> of the reacting chemicals into the surroundings.</div>
-        <div style="font:700 32px/1.25 'Barlow',Arial,sans-serif;color:#b91c1c">• Thermometer rises (T ↑)<br>• Chemicals lose stored energy → <b>ΔH &lt; 0</b></div>
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:20px">
+      <img class="photo-bare" src="img/c3a-exo-endo.webp" alt="Warm campfire exothermic on left versus frosted ice-cold beaker endothermic on right" style="max-height:290px">
+      <div class="row" style="gap:34px;align-items:flex-start">
+        <div class="pt-item" style="--pc:#c8001e;flex:1">
+          <div class="pt-b"><b style="color:var(--pc)">Exothermic → ΔH is NEGATIVE (−)</b><br>Chemicals lose stored heat to surroundings (<b>T ↑</b>).</div>
+        </div>
+        <div class="pt-item" style="--pc:#0284c7;flex:1" data-s="1">
+          <div class="pt-b"><b style="color:var(--pc)">Endothermic → ΔH is POSITIVE (+)</b><br>Chemicals gain heat from surroundings (<b>T ↓</b>).</div>
+        </div>
       </div>
-      <div style="flex:1;background:#fff;border:3px solid #0284c7;border-radius:18px;padding:28px 30px;display:flex;flex-direction:column;gap:14px;box-shadow:0 6px 18px rgba(0,0,0,.06)" data-s="1">
-        <div style="font:900 44px/1 'Barlow Condensed',Arial Narrow,sans-serif;color:#0284c7">ENDOTHERMIC → ΔH IS POSITIVE (+)</div>
-        <div style="font:600 32px/1.3 'Barlow',Arial,sans-serif">Heat flows <b>IN</b> from the surroundings into the reacting chemicals.</div>
-        <div style="font:700 32px/1.25 'Barlow',Arial,sans-serif;color:#0369a1">• Thermometer falls (T ↓)<br>• Chemicals gain stored energy → <b>ΔH &gt; 0</b></div>
-      </div>
+      <div class="rule-strip" data-s="2"><b>ΔH</b> = heat energy transferred per mole, measured in <b>kJ/mol</b>.</div>
     </div>
-    <div class="rule-strip" data-s="2">Enthalpy change (ΔH) = heat energy transferred per mole of reaction, measured in <b>kJ/mol</b>.</div>
     <aside class="t-note">
       <h4>Wording fixed from source PPTX</h4>
       <p>Your original PPTX Slide 11 said exothermic reactions have negative ΔH "since they take heat away" — clarified here: exothermic reactions <b>release heat to the surroundings</b>, so the reacting system loses stored enthalpy (ΔH &lt; 0) while the surroundings heat up!</p>
     </aside>
   </section>
 
-  <!-- S4: HINGE 1 — EXO VS ENDO (SA+DA) -->
+  <!-- S5: HINGE 1 — EXO VS ENDO -->
   <section class="ps" data-nomatch>
     <i class="sico qc"></i>
     <h2>Check: <span class="em">exo vs endo</span></h2>
@@ -122,7 +135,7 @@
     </div>
   </section>
 
-  <!-- S5: POLYSTYRENE-CUP CALORIMETRY (SA+DA, PPTX S12–S13) -->
+  <!-- S6: POLYSTYRENE-CUP CALORIMETRY -->
   <section class="ps" data-nomatch>
     <h2>Calorimetry: <span class="em">solutions</span></h2>
     <div class="row" style="flex:1;align-items:center;gap:36px">
@@ -134,20 +147,14 @@
         <span class="pin-lbl" style="--lc:#15803d;bottom:14%;left:0%">Polystyrene cup</span>
       </div>
       <div class="pt-stack" style="flex:1.05;gap:22px">
-        <div class="pt-item" style="--pc:#c8001e">
-          <div class="pt-b">Used for <b>neutralisation</b>, <b>displacement</b> and <b>dissolving</b> reactions in solution.</div>
-        </div>
-        <div class="pt-item" style="--pc:#0284c7" data-s="1">
-          <div class="pt-b"><b>Polystyrene cup + lid</b> insulate the mixture to minimise heat loss (glass beaker stops it tipping).</div>
-        </div>
-        <div class="pt-item" style="--pc:#15803d" data-s="2">
-          <div class="pt-b">Record initial temp, stir continuously, and record the <b>highest</b> (or <b>lowest</b>) temperature reached.</div>
-        </div>
+        <div class="pt-item" style="--pc:#c8001e"><div class="pt-b">Used for <b>neutralisation</b>, <b>displacement</b> &amp; <b>dissolving</b> in solution.</div></div>
+        <div class="pt-item" style="--pc:#0284c7" data-s="1"><div class="pt-b"><b>Polystyrene cup + lid</b> insulate to reduce heat loss.</div></div>
+        <div class="pt-item" style="--pc:#15803d" data-s="2"><div class="pt-b">Stir and record the <b>highest</b> (or <b>lowest</b>) temperature!</div></div>
       </div>
     </div>
   </section>
 
-  <!-- S6: COMBUSTION CALORIMETRY (SA+DA, PPTX S14–S15) -->
+  <!-- S7: COMBUSTION CALORIMETRY -->
   <section class="ps" data-nomatch>
     <h2>Calorimetry: <span class="em">combustion</span></h2>
     <div class="row" style="flex:1;align-items:center;gap:36px">
@@ -159,94 +166,69 @@
         <span class="pin-lbl" style="--lc:#15803d;bottom:8%;right:2%">Spirit burner</span>
       </div>
       <div class="pt-stack" style="flex:1.05;gap:22px">
-        <div class="pt-item" style="--pc:#b45309">
-          <div class="pt-b">Burn fuel beneath a <b>copper can</b> (good conductor) holding a known volume of water (1 cm<sup>3</sup> = 1 g).</div>
-        </div>
-        <div class="pt-item" style="--pc:#0284c7" data-s="1">
-          <div class="pt-b">Weigh the spirit burner <b>before &amp; after</b> to find the exact <b>mass of fuel burned</b>.</div>
-        </div>
-        <div class="pt-item" style="--pc:#c8001e" data-s="2">
-          <div class="pt-b"><b>Biggest errors:</b> huge <b>heat loss to air</b> (add a draught shield!) and <b>incomplete combustion</b> (soot).</div>
-        </div>
+        <div class="pt-item" style="--pc:#b45309"><div class="pt-b">Burn fuel under a <b>copper can</b> holding known water (1 cm<sup>3</sup> = 1 g).</div></div>
+        <div class="pt-item" style="--pc:#0284c7" data-s="1"><div class="pt-b">Weigh burner <b>before &amp; after</b> for <b>mass of fuel burned</b>.</div></div>
+        <div class="pt-item" style="--pc:#c8001e" data-s="2"><div class="pt-b"><b>Errors:</b> heat loss to air (use draught shield) &amp; incomplete combustion.</div></div>
       </div>
     </div>
   </section>
 
-  <!-- S7: Q = mcΔT FORMULA (SA+DA, PPTX S16) -->
+  <!-- S8: Q = mcΔT FORMULA (2026 GD BOILING PAN PHOTO + DE-BOXED!) -->
   <section class="ps" data-nomatch>
-    <h2>Calculating heat energy: <span class="em">Q = mcΔT</span></h2>
-    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:24px">
-      <div class="eq-hero">
-        <span style="color:#f87171">Q</span> = <span style="color:#38bdf8">m</span> × <span style="color:#4ade80">c</span> × <span style="color:#fbbf24">ΔT</span>
-      </div>
-      <div class="var-grid">
-        <div class="var-card" style="--vc:#c8001e">
-          <div class="var-sym">Q</div>
-          <div class="var-name">Heat energy</div>
-          <div class="var-unit">joules (J)</div>
+    <h2>Calculating heat: <span class="em">Q = mcΔT</span></h2>
+    <div style="display:flex;gap:34px;align-items:center;flex:1;min-height:0">
+      <div style="flex:1.28;display:flex;flex-direction:column;gap:18px;justify-content:center">
+        <div class="eq-hero">
+          <span style="color:#f87171">Q</span> = <span style="color:#38bdf8">m</span> × <span style="color:#4ade80">c</span> × <span style="color:#fbbf24">ΔT</span>
         </div>
-        <div class="var-card" style="--vc:#0284c7">
-          <div class="var-sym">m</div>
-          <div class="var-name">Mass of water</div>
-          <div class="var-unit">grams (1 cm³ = 1 g)</div>
-        </div>
-        <div class="var-card" style="--vc:#15803d">
-          <div class="var-sym">c</div>
-          <div class="var-name">Specific heat</div>
-          <div class="var-unit">4.2 J / (g °C)</div>
-        </div>
-        <div class="var-card" style="--vc:#d97706">
-          <div class="var-sym">ΔT</div>
-          <div class="var-name">Temp change</div>
-          <div class="var-unit">°C (T<sub>final</sub> − T<sub>start</sub>)</div>
+        <div class="pt-stack" style="gap:12px">
+          <div class="pt-item" style="--pc:#0284c7"><div class="pt-b"><b><i>m</i></b> = mass of <b>WATER heated (g)</b> — NEVER fuel!</div></div>
+          <div class="pt-item" style="--pc:#15803d" data-s="1"><div class="pt-b"><b><i>c</i></b> = <b>4.2 J/(g °C)</b> · <b><i>ΔT</i></b> = temp change (°C) · <b><i>Q</i></b> in <b>J</b></div></div>
         </div>
       </div>
-      <div class="rule-strip" data-s="1">⚠ Exam trap: <b>m</b> is ALWAYS the mass of <b>WATER / SOLUTION heated</b> — NEVER the mass of fuel burned!</div>
+      <div style="flex:0.62;text-align:center">
+        <img class="photo-bare" src="img/pptx-boiling-pan.webp" alt="Pan of boiling water on a gas stove heating up" style="max-height:430px;width:auto;margin:0 auto">
+        <div class="cap-txt" style="margin-top:8px">Water heats up (<i>m</i> = water!)</div>
+      </div>
     </div>
   </section>
 
-  <!-- S8: WORKED EXAMPLE — Q = mcΔT (SA+DA, PPTX S17) -->
+  <!-- S9: WORKED EXAMPLE — Q = mcΔT (2026 GD BURNER PHOTO) -->
   <section class="ps" data-nomatch>
     <h2>Worked example: <span class="em">finding Q</span></h2>
-    <div class="mid" style="font-size:33px;margin-bottom:8px">Burning <b>0.69 g</b> of ethanol heats <b>100 g</b> of water from <b>19.0 °C</b> to <b>44.0 °C</b>. Calculate <b>Q</b> in J and kJ.</div>
-    <div class="calc-steps">
-      <div class="cstep" style="--sc:#d97706">
-        <div class="sn">1</div>
-        <div>Find temperature change: <b>ΔT = 44.0 − 19.0 = 25.0 °C</b></div>
+    <div style="display:flex;gap:34px;align-items:center;flex:1;min-height:0">
+      <div class="calc-steps" style="flex:1.28">
+        <div style="font:700 31px/1.25 'Barlow',sans-serif;color:#1e293b"><b>0.69 g</b> ethanol heats <b>100 g</b> water from <b>19 °C → 44 °C</b>.</div>
+        <div class="cstep" style="--sc:#d97706"><div class="sn">1</div><div><b>ΔT</b> = 44 − 19 = <b>25 °C</b></div></div>
+        <div class="cstep" style="--sc:#0284c7" data-s="1"><div class="sn">2</div><div><b>Q</b> = 100 × 4.2 × 25 = <b>10 500 J</b></div></div>
+        <div class="cstep" style="--sc:#15803d" data-s="2"><div class="sn">3</div><div>Divide by 1000 → <b>Q = 10.5 kJ</b></div></div>
       </div>
-      <div class="cstep" style="--sc:#0284c7" data-s="1">
-        <div class="sn">2</div>
-        <div>Substitute <b>mass of water (100 g)</b>: <b>Q = 100 × 4.2 × 25.0 = 10 500 J</b></div>
-      </div>
-      <div class="cstep" style="--sc:#15803d" data-s="2">
-        <div class="sn">3</div>
-        <div>Convert joules to kilojoules (÷ 1000): <b>Q = 10.5 kJ</b></div>
+      <div style="flex:0.65;text-align:center">
+        <img class="photo-bare" src="img/pptx-gas-burner.webp" alt="Blue combustion flame heating from underneath" style="max-height:380px">
+        <div class="cap-txt" style="margin-top:8px">Use 100 g water, NOT 0.69 g!</div>
       </div>
     </div>
   </section>
 
-  <!-- S9: MOLAR ENTHALPY CHANGE ΔH (DA ONLY, PPTX S18–S19) -->
+  <!-- S10: MOLAR ENTHALPY CHANGE ΔH (DA + 2026 GD MOLE BEAKERS) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
-    <h2>Molar enthalpy change (<span class="em">ΔH</span>)</h2>
-    <div class="mid" style="font-size:33px;margin-bottom:8px">Continuing: <b>0.69 g</b> of ethanol (C<sub>2</sub>H<sub>5</sub>OH, <b>M<sub>r</sub> = 46</b>) released <b>10.5 kJ</b>. Calculate <b>ΔH</b> in kJ/mol.</div>
-    <div class="calc-steps">
-      <div class="cstep" style="--sc:#7c3aed">
-        <div class="sn">1</div>
-        <div>Find moles of fuel burned: <b>n = mass ÷ M<sub>r</sub> = 0.69 ÷ 46 = 0.015 mol</b></div>
+    <h2>Molar enthalpy (<span class="em">ΔH</span>)</h2>
+    <div style="display:flex;gap:32px;align-items:center;flex:1;min-height:0">
+      <div class="calc-steps" style="flex:1.3">
+        <div style="font:700 30px/1.25 'Barlow',sans-serif;color:#1e293b"><b>0.69 g</b> ethanol (<b>M<sub>r</sub> = 46</b>) released <b>10.5 kJ</b>. Find <b>ΔH</b>.</div>
+        <div class="cstep" style="--sc:#7c3aed"><div class="sn">1</div><div>Moles: <b>n = 0.69 ÷ 46 = 0.015 mol</b></div></div>
+        <div class="cstep" style="--sc:#0284c7" data-s="1"><div class="sn">2</div><div><b>10.5 kJ ÷ 0.015 mol = 700 kJ/mol</b></div></div>
+        <div class="cstep" style="--sc:#c8001e" data-s="2"><div class="sn">3</div><div>Exothermic (T ↑) → <b>ΔH = −700 kJ/mol</b></div></div>
       </div>
-      <div class="cstep" style="--sc:#0284c7" data-s="1">
-        <div class="sn">2</div>
-        <div>Divide heat (kJ) by moles: <b>10.5 kJ ÷ 0.015 mol = 700 kJ/mol</b></div>
-      </div>
-      <div class="cstep" style="--sc:#c8001e" data-s="2">
-        <div class="sn">3</div>
-        <div>Add the sign (water got hotter = exothermic → minus!): <b>ΔH = −700 kJ/mol</b></div>
+      <div style="flex:0.62;text-align:center">
+        <img class="photo-bare" src="img/pptx-mole-beakers.webp" alt="Beakers each containing exactly one mole of different pure substances" style="max-height:300px">
+        <div class="cap-txt" style="margin-top:8px">Energy per 1 mole (kJ/mol)</div>
       </div>
     </div>
   </section>
 
-  <!-- S10: HINGE 2 — CALCULATION TRAPS (DA ONLY) -->
+  <!-- S11: HINGE 2 — CALCULATION TRAPS (DA ONLY) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <i class="sico qc"></i>
@@ -263,120 +245,97 @@
     </div>
   </section>
 
-  <!-- S11: ENERGY LEVEL PROFILES (BEYOND IGCSE, PPTX S9–S10) -->
+  <!-- S12: ENERGY LEVEL PROFILES (BEYOND IGCSE, DE-BOXED) -->
   <section class="ps" data-nomatch>
     <i class="stag beyond"></i>
     <h2>Energy level <span class="em">profiles</span></h2>
     <div class="prof-grid">
-      <div class="prof-box">
+      <div class="prof-col">
         <div style="font:900 34px/1.1 'Barlow Condensed',Arial Narrow,sans-serif;color:#c8001e">EXOTHERMIC (ΔH &lt; 0)</div>
         <svg viewBox="0 0 460 300" width="100%" height="290" aria-label="Exothermic reaction energy profile">
           <line x1="48" y1="262" x2="435" y2="262" stroke="#111" stroke-width="3.5"/>
           <line x1="48" y1="262" x2="48" y2="24" stroke="#111" stroke-width="3.5"/>
           <text x="18" y="145" transform="rotate(-90 18 145)" text-anchor="middle" font-family="Barlow,Arial,sans-serif" font-size="22" font-weight="700" fill="#111">Energy</text>
-          <text x="242" y="292" text-anchor="middle" font-family="Barlow,Arial,sans-serif" font-size="22" font-weight="700" fill="#111">Progress of reaction</text>
-          <!-- Reactants level -->
+          <text x="242" y="292" text-anchor="middle" font-family="Barlow,Arial,sans-serif" font-size="22" font-weight="700" fill="#111">Progress</text>
           <line x1="65" y1="120" x2="170" y2="120" stroke="#111" stroke-width="5"/>
           <text x="118" y="108" text-anchor="middle" font-family="Barlow,Arial,sans-serif" font-size="22" font-weight="800" fill="#111">Reactants</text>
-          <!-- Dashed ref -->
           <line x1="170" y1="120" x2="340" y2="120" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="7,6"/>
-          <!-- Activation hump & curve -->
           <path d="M 170 120 C 205 120, 215 44, 245 44 C 280 44, 290 218, 330 218" fill="none" stroke="#c8001e" stroke-width="5.5"/>
-          <!-- Products level -->
           <line x1="330" y1="218" x2="425" y2="218" stroke="#111" stroke-width="5"/>
           <text x="378" y="205" text-anchor="middle" font-family="Barlow,Arial,sans-serif" font-size="22" font-weight="800" fill="#111">Products</text>
-          <!-- Ea arrow -->
-          <line x1="245" y1="118" x2="245" y2="52" stroke="#d97706" stroke-width="4"/>
-          <polygon points="245,45 237,59 253,59" fill="#d97706"/>
+          <line x1="245" y1="118" x2="245" y2="52" stroke="#d97706" stroke-width="4"/><polygon points="245,45 237,59 253,59" fill="#d97706"/>
           <text x="234" y="88" text-anchor="end" font-family="Barlow,Arial,sans-serif" font-size="22" font-weight="800" fill="#d97706">Eₐ</text>
-          <!-- ΔH arrow -->
-          <line x1="315" y1="124" x2="315" y2="210" stroke="#c8001e" stroke-width="4"/>
-          <polygon points="315,217 307,203 323,203" fill="#c8001e"/>
+          <line x1="315" y1="124" x2="315" y2="210" stroke="#c8001e" stroke-width="4"/><polygon points="315,217 307,203 323,203" fill="#c8001e"/>
           <text x="280" y="176" text-anchor="end" font-family="Barlow,Arial,sans-serif" font-size="23" font-weight="800" fill="#c8001e">−ΔH</text>
         </svg>
-        <div style="font:600 28px/1.25 'Barlow',Arial,sans-serif;color:#333;text-align:center">Products have <b>less</b> energy — excess heat released!</div>
+        <div class="cap-txt">Products lower → heat released!</div>
       </div>
-      <div class="prof-box" data-s="1">
+      <div class="prof-col" data-s="1">
         <div style="font:900 34px/1.1 'Barlow Condensed',Arial Narrow,sans-serif;color:#0284c7">ENDOTHERMIC (ΔH &gt; 0)</div>
         <svg viewBox="0 0 460 300" width="100%" height="290" aria-label="Endothermic reaction energy profile">
           <line x1="48" y1="262" x2="435" y2="262" stroke="#111" stroke-width="3.5"/>
           <line x1="48" y1="262" x2="48" y2="24" stroke="#111" stroke-width="3.5"/>
           <text x="18" y="145" transform="rotate(-90 18 145)" text-anchor="middle" font-family="Barlow,Arial,sans-serif" font-size="22" font-weight="700" fill="#111">Energy</text>
-          <text x="242" y="292" text-anchor="middle" font-family="Barlow,Arial,sans-serif" font-size="22" font-weight="700" fill="#111">Progress of reaction</text>
-          <!-- Reactants level -->
+          <text x="242" y="292" text-anchor="middle" font-family="Barlow,Arial,sans-serif" font-size="22" font-weight="700" fill="#111">Progress</text>
           <line x1="65" y1="218" x2="170" y2="218" stroke="#111" stroke-width="5"/>
           <text x="118" y="205" text-anchor="middle" font-family="Barlow,Arial,sans-serif" font-size="22" font-weight="800" fill="#111">Reactants</text>
-          <!-- Dashed ref -->
           <line x1="170" y1="218" x2="340" y2="218" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="7,6"/>
-          <!-- Activation hump & curve -->
           <path d="M 170 218 C 205 218, 220 44, 255 44 C 285 44, 295 118, 330 118" fill="none" stroke="#0284c7" stroke-width="5.5"/>
-          <!-- Products level -->
           <line x1="330" y1="118" x2="425" y2="118" stroke="#111" stroke-width="5"/>
           <text x="378" y="106" text-anchor="middle" font-family="Barlow,Arial,sans-serif" font-size="22" font-weight="800" fill="#111">Products</text>
-          <!-- Ea arrow -->
-          <line x1="255" y1="214" x2="255" y2="52" stroke="#d97706" stroke-width="4"/>
-          <polygon points="255,45 247,59 263,59" fill="#d97706"/>
+          <line x1="255" y1="214" x2="255" y2="52" stroke="#d97706" stroke-width="4"/><polygon points="255,45 247,59 263,59" fill="#d97706"/>
           <text x="270" y="140" font-family="Barlow,Arial,sans-serif" font-size="22" font-weight="800" fill="#d97706">Eₐ</text>
-          <!-- ΔH arrow -->
-          <line x1="322" y1="214" x2="322" y2="126" stroke="#0284c7" stroke-width="4"/>
-          <polygon points="322,119 314,133 330,133" fill="#0284c7"/>
+          <line x1="322" y1="214" x2="322" y2="126" stroke="#0284c7" stroke-width="4"/><polygon points="322,119 314,133 330,133" fill="#0284c7"/>
           <text x="336" y="176" font-family="Barlow,Arial,sans-serif" font-size="23" font-weight="800" fill="#0284c7">+ΔH</text>
         </svg>
-        <div style="font:600 28px/1.25 'Barlow',Arial,sans-serif;color:#333;text-align:center">Products have <b>more</b> energy — heat absorbed from surroundings!</div>
+        <div class="cap-txt">Products higher → heat absorbed!</div>
       </div>
     </div>
   </section>
 
-  <!-- S12: BOND BREAKING & BOND MAKING (BEYOND IGCSE, PPTX S8–S10) -->
+  <!-- S13: BOND BREAKING & BOND MAKING (BEYOND IGCSE + PHOTO) -->
   <section class="ps" data-nomatch>
     <i class="stag beyond"></i>
-    <h2>Why reactions transfer <span class="em">energy</span></h2>
-    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:30px">
-      <div class="row" style="flex:0 0 auto;gap:34px;align-items:flex-start">
-        <div class="pt-item" style="--pc:#0284c7;flex:1">
-          <div class="pt-b"><b style="color:var(--pc)">Bond breaking = ENDOTHERMIC</b><br>Energy must be <b>put in</b> to pull bonded atoms apart (this is why you must spark/light a fuel!).</div>
+    <h2>Breaking &amp; <span class="em">making bonds</span></h2>
+    <div style="display:flex;gap:34px;align-items:center;flex:1;min-height:0">
+      <div style="flex:1.25;display:flex;flex-direction:column;gap:18px;justify-content:center">
+        <div class="pt-item" style="--pc:#0284c7"><div class="pt-b"><b style="color:var(--pc)">Bond breaking = ENDOTHERMIC</b> (energy IN)</div></div>
+        <div class="pt-item" style="--pc:#c8001e" data-s="1"><div class="pt-b"><b style="color:var(--pc)">Bond making = EXOTHERMIC</b> (energy OUT)</div></div>
+        <div class="eq-hero" style="font-size:44px;padding:16px 24px" data-s="2">
+          ΔH = <span style="color:#38bdf8">Broken</span> − <span style="color:#f87171">Made</span>
         </div>
-        <div class="pt-item" style="--pc:#c8001e;flex:1" data-s="1">
-          <div class="pt-b"><b style="color:var(--pc)">Bond making = EXOTHERMIC</b><br>Energy is <b>released</b> when separated atoms join to form new product bonds.</div>
-        </div>
+        <div class="rule-strip" data-s="2"><b>BENDO / MEXO</b> — Breaking ENDO · Making EXO!</div>
       </div>
-      <div class="eq-hero" style="font-size:48px" data-s="2">
-        ΔH = <span style="color:#38bdf8">Bonds broken</span> − <span style="color:#f87171">Bonds made</span>
+      <div style="flex:0.68">
+        <img class="photo-bare" src="img/c3a-hero.webp" alt="Glowing exothermic sparks releasing bond energy" style="max-height:430px">
       </div>
-      <div class="rule-strip" data-s="2">Memory hook: <b>BENDO / MEXO</b> — <b>B</b>reaking is <b>ENDO</b>thermic · <b>M</b>aking is <b>EXO</b>thermic!</div>
     </div>
   </section>
 
-  <!-- S13–S36: EXAM QUESTIONS & SPLIT MARK SCHEMES (C3a-01..C3a-06) -->
-  <section class="ps" data-nomatch><h2>Exam question: cup calorimetry (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C3a-01" data-part="a" data-view="question" data-nohd="1"></div></section>
-  <section class="ps" data-nomatch><h2>Mark scheme: cup calorimetry (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C3a-01" data-part="a" data-view="answer" data-nohd="1"></div></section>
-  <section class="ps" data-nomatch><h2>Exam question: polystyrene cup (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C3a-01" data-part="b" data-view="question" data-nohd="1"></div></section>
-  <section class="ps" data-nomatch><h2>Mark scheme: polystyrene cup (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C3a-01" data-part="b" data-view="answer" data-nohd="1"></div></section>
+  <!-- S14–S31: LIVE EXAM BANK (C3a-01..C3a-06, FULL QUESTION + SPLIT MS) -->
+  <section class="ps" data-nomatch><h2>Exam Q1: <span class="em">cup calorimetry</span></h2><div data-comp="examq" data-id="C3a-01" data-view="question" data-nohd="1" data-img="img/c3a-cup-calorimeter.webp" data-alt="Polystyrene cup calorimeter" data-cap="Solution calorimetry"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: <span class="em">calorimetry (a)</span></h2><div data-comp="examq" data-id="C3a-01" data-part="a" data-view="answer" data-nohd="1" data-img="img/c3a-cup-calorimeter.webp" data-alt="Polystyrene cup calorimeter" data-cap="Solution calorimetry"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: <span class="em">calorimetry (b)</span></h2><div data-comp="examq" data-id="C3a-01" data-part="b" data-view="answer" data-nohd="1" data-img="img/c3a-cup-calorimeter.webp" data-alt="Polystyrene cup calorimeter" data-cap="Solution calorimetry"></div></section>
 
-  <section class="ps" data-nomatch><h2>Exam question: Q = mcΔT (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C3a-02" data-part="a" data-view="question" data-nohd="1"></div></section>
-  <section class="ps" data-nomatch><h2>Mark scheme: Q = mcΔT (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C3a-02" data-part="a" data-view="answer" data-nohd="1"></div></section>
-  <section class="ps" data-nomatch><h2>Exam question: heat loss errors (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C3a-02" data-part="b" data-view="question" data-nohd="1"></div></section>
-  <section class="ps" data-nomatch><h2>Mark scheme: heat loss errors (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C3a-02" data-part="b" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Exam Q2: <span class="em">Q = mcΔT</span></h2><div data-comp="examq" data-id="C3a-02" data-view="question" data-nohd="1" data-img="img/c3a-spirit-burner.webp" data-alt="Spirit burner combustion calorimeter" data-cap="Spirit burner setup"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: <span class="em">Q = mcΔT (a)</span></h2><div data-comp="examq" data-id="C3a-02" data-part="a" data-view="answer" data-nohd="1" data-img="img/c3a-spirit-burner.webp" data-alt="Spirit burner combustion calorimeter" data-cap="Spirit burner setup"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: <span class="em">heat loss (b)</span></h2><div data-comp="examq" data-id="C3a-02" data-part="b" data-view="answer" data-nohd="1" data-img="img/c3a-spirit-burner.webp" data-alt="Spirit burner combustion calorimeter" data-cap="Spirit burner setup"></div></section>
 
-  <section class="ps" data-nomatch><i class="stag da"></i><h2>Exam Q: combustion ΔH (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C3a-03" data-part="a" data-view="question" data-nohd="1"></div></section>
-  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: combustion ΔH (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C3a-03" data-part="a" data-view="answer" data-nohd="1"></div></section>
-  <section class="ps" data-nomatch><h2>Exam question: reducing heat loss (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C3a-03" data-part="b" data-view="question" data-nohd="1"></div></section>
-  <section class="ps" data-nomatch><h2>Mark scheme: reducing heat loss (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C3a-03" data-part="b" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Exam Q3: <span class="em">combustion ΔH</span></h2><div data-comp="examq" data-id="C3a-03" data-view="question" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: <span class="em">ΔH (a)</span></h2><div data-comp="examq" data-id="C3a-03" data-part="a" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: <span class="em">heat loss (b)</span></h2><div data-comp="examq" data-id="C3a-03" data-part="b" data-view="answer" data-nohd="1"></div></section>
 
-  <section class="ps" data-nomatch><h2>Exam question: displacement Q (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C3a-04" data-part="a" data-view="question" data-nohd="1"></div></section>
-  <section class="ps" data-nomatch><h2>Mark scheme: displacement Q (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C3a-04" data-part="a" data-view="answer" data-nohd="1"></div></section>
-  <section class="ps" data-nomatch><i class="stag da"></i><h2>Exam Q: displacement (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C3a-04" data-part="b" data-view="question" data-nohd="1"></div></section>
-  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: ΔH (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C3a-04" data-part="b" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Exam Q4: <span class="em">displacement</span></h2><div data-comp="examq" data-id="C3a-04" data-view="question" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: <span class="em">displacement (a)</span></h2><div data-comp="examq" data-id="C3a-04" data-part="a" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: <span class="em">ΔH (b)</span></h2><div data-comp="examq" data-id="C3a-04" data-part="b" data-view="answer" data-nohd="1"></div></section>
 
-  <section class="ps" data-nomatch><h2>Exam question: neutralisation method (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C3a-05" data-part="a" data-view="question" data-nohd="1"></div></section>
-  <section class="ps" data-nomatch><h2>Mark scheme: neutralisation method (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C3a-05" data-part="a" data-view="answer" data-nohd="1"></div></section>
-  <section class="ps" data-nomatch><h2>Exam question: total solution mass (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C3a-05" data-part="b" data-view="question" data-nohd="1"></div></section>
-  <section class="ps" data-nomatch><h2>Mark scheme: total solution mass (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C3a-05" data-part="b" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Exam Q5: <span class="em">neutralisation</span></h2><div data-comp="examq" data-id="C3a-05" data-view="question" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: <span class="em">method (a)</span></h2><div data-comp="examq" data-id="C3a-05" data-part="a" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: <span class="em">total mass (b)</span></h2><div data-comp="examq" data-id="C3a-05" data-part="b" data-view="answer" data-nohd="1"></div></section>
 
-  <section class="ps" data-nomatch><h2>Exam question: endothermic dissolving (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C3a-06" data-part="a" data-view="question" data-nohd="1"></div></section>
-  <section class="ps" data-nomatch><h2>Mark scheme: endothermic dissolving (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C3a-06" data-part="a" data-view="answer" data-nohd="1"></div></section>
-  <section class="ps" data-nomatch><i class="stag da"></i><h2>Exam question: positive ΔH (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C3a-06" data-part="b" data-view="question" data-nohd="1"></div></section>
-  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: positive ΔH (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C3a-06" data-part="b" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Exam Q6: <span class="em">endothermic</span></h2><div data-comp="examq" data-id="C3a-06" data-view="question" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: <span class="em">dissolving (a)</span></h2><div data-comp="examq" data-id="C3a-06" data-part="a" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: <span class="em">+ΔH (b)</span></h2><div data-comp="examq" data-id="C3a-06" data-part="b" data-view="answer" data-nohd="1"></div></section>
 
   <section class="ps" data-auto="quiz"></section>
 </div>

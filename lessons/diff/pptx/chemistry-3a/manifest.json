@@ -1,9 +1,9 @@
 {
   "topic": "chemistry/3a",
   "source": "Chemistry 3a - Energetics.pptx",
-  "total": 19,
-  "origTotal": 19,
-  "slideRange": "1-19",
+  "total": 32,
+  "origTotal": 32,
+  "slideRange": "1-32",
   "slides": [
     {
       "num": 1,
@@ -31,7 +31,7 @@
       "origNum": 4,
       "img": "/lessons/diff/pptx/chemistry-3a/slide-04.webp",
       "title": "Exothermic and Endothermic Reactions",
-      "text": "Exothermic and Endothermic Reactions Endothermic reactions takes in heat from the surroundings. Temperature decrease E.g. evaporation, melting, photosynthesis, thermal decomposition Exothermic reactions give out heat to the surroundings. Temperature increases E.g. freezing, condensation, neutralisation, combustion, respiration 4"
+      "text": "Exothermic and Endothermic Reactions Endothermic reactions takes in heat from the surroundings. Temperature of surroundings decrease E.g. evaporation, melting, photosynthesis, thermal decomposition Exothermic reactions give out heat to the surroundings. Temperature of surroundings increases E.g. freezing, condensation, neutralisation, combustion, respiration 4"
     },
     {
       "num": 5,
@@ -79,64 +79,155 @@
       "num": 11,
       "origNum": 11,
       "img": "/lessons/diff/pptx/chemistry-3a/slide-11.webp",
-      "title": "Enthalpy",
-      "text": "Enthalpy Enthalpy change ( Δ H ): the amount of (thermal) energy transferred into a system during a reaction ( measured in kJ/mol) Endothermic reactions have a positive enthalpy value Δ H > 0 Exothermic reactions have a negative enthalpy value, since they take heat away Δ H < 0 11"
+      "title": "11",
+      "text": "11 Specific heat capacity : how much heat energy it takes to heat 1 gram of a substance by 1 degree"
     },
     {
       "num": 12,
       "origNum": 12,
       "img": "/lessons/diff/pptx/chemistry-3a/slide-12.webp",
-      "title": "Calorimetry",
-      "text": "Calorimetry Calorimetry is measuring the amount of heat released or absorbed during a reaction or process Used to measure enthalpy change when 2 solutions are mixed together, e.g. neutralisation reactions A calorimeter is an insulated device used to accurately measure heat change. Insulation minimizes heat exchange with surroundings Stirrer ensures uniform temperature distribution Thermometer measures temperature change THERMOMETER COTTON WOOL"
+      "title": "Calculating thermal energy transferred",
+      "text": "The amount of thermal energy transferred during a reaction can be calculated using the following equation: Water has a specific heat capacity of 4.2 J/g/°C . This means it takes 4.2 joules of energy to raise 1 gram of water by 1°C. Remember - 1 gram of water is equivalent to 1 ml . Calculating thermal energy transferred 12 Q = heat energy transferred ( joules) m = mass of water heated ( grams) c = specific heat capacity ( J/g/°C ). Δ T = temperature change ( °C)"
     },
     {
       "num": 13,
       "origNum": 13,
       "img": "/lessons/diff/pptx/chemistry-3a/slide-13.webp",
-      "title": "Calorimetry practical",
-      "text": "Calorimetry practical Heat separate beakers of 0.1 mol/dm 3 hydrochloric acid ( HCl ) and sodium hydroxide ( NaOH ) to 25°C. E .g. using a water bath . Combine HCl and NaOH to a polystyrene cup . Add a lid and surround with cotton wool to minimise heat loss to the environment. Measure increase in temperature using thermometer . Measure the temperature every 20 seconds and record the highest temperature. 13 THERMOMETER COTTON WOOL POLYSTYRENE CUP WITH SOLUTION OF HCl AND NaOH"
+      "title": "A 2 kg block of iron is heated from 20°C to 70°C. The specific heat capacity of iron is 45",
+      "text": "A 2 kg block of iron is heated from 20°C to 70°C. The specific heat capacity of iron is 450 J/ kg°C . Calculate the energy transferred. 500 J of energy is added to 0.25 kg of water (c = 4200 J/ kg°C ). Calculate the temperature rise. Energy of 6300 J raises the temperature of a substance by 15°C. The specific heat capacity is 4200 J/ kg°C . Calculate the mass . A 1.5 kg copper block (c = 390 J/ kg°C ) is heated from 25°C to 75°C. Calculate the energy transferred, giving your answer in kJ . 3600 kJ of energy heats 2 kg of water (c = 4200 J/ kg°C ). Calculate the temperature change. 13"
     },
     {
       "num": 14,
       "origNum": 14,
       "img": "/lessons/diff/pptx/chemistry-3a/slide-14.webp",
-      "title": "Calorimetry and Combustion",
-      "text": "Calorimetry and Combustion Calorimetry is also used to measure enthalpy change when a fuel is burnt in oxygen ( O 2 ) This is the ‘enthalpy of combustion’ This involves the use of a metal container, referred to as a bomb calorimeter . Calorimetry video . THERMOMETER IGNITION WIRES STIRRER FUEL COPPER CONTAINER"
+      "title": "Q = 2 × 450 × (70 − 20) = 2 × 450 × 50 = 45,000 J rearrange to Δ T = Q ÷ (mc) Δ T = 500 ÷ ",
+      "text": "Q = 2 × 450 × (70 − 20) = 2 × 450 × 50 = 45,000 J rearrange to Δ T = Q ÷ (mc) Δ T = 500 ÷ (0.25 × 4200) = 0.48°C rearrange to m = Q ÷ (c Δ T) m = 6300 ÷ (4200 × 15) = 0.1 kg Q = 1.5 × 390 × (75 − 25) Q = 1.5 × 390 × 50 = 29,250 J Convert to kJ: 29,250 ÷ 1000 = 29.25 kJ Convert first: 3600 kJ = 3,600,000 J Δ T = Q ÷ (mc) Δ T = 3,600,000 ÷ (2 × 4200) = 3,600,000 ÷ 8400 = 428.6°C 14"
     },
     {
       "num": 15,
       "origNum": 15,
       "img": "/lessons/diff/pptx/chemistry-3a/slide-15.webp",
-      "title": "Calorimetry and Combustion",
-      "text": "Calorimetry and Combustion Add a known mass of fuel to the metal container Usually made of copper (very conductive) Submerge metal container in larger container . Fill this container with a known volume of water . Ignite fuel and measure increase in temperature of the surrounding water Stop once the temperature has risen by about 20°C. Reweigh the fuel to see how much mass was lost. This can be used to calculate the enthalpy change . 15 THERMOMETER IGNITION WIRES STIRRER FUEL COPPER CONTAINER"
+      "title": "Enthalpy",
+      "text": "Enthalpy Enthalpy change ( Δ H ): the amount of (thermal) energy transferred into a system during a reaction ( measured in Joules ) Endothermic reactions have a positive enthalpy value Δ H > 0 Exothermic reactions have a negative enthalpy value, since they take heat away Δ H < 0 15"
     },
     {
       "num": 16,
       "origNum": 16,
       "img": "/lessons/diff/pptx/chemistry-3a/slide-16.webp",
-      "title": "Calculating Enthalpy Change",
-      "text": "The amount of energy transferred during a combustion reaction can be calculated using the following equation: Water has a specific heat capacity of 4.2 J/g/°C . This means it takes 4.2 joules of energy to raise 1 gram of water by 1°C. Remember - 1 gram of water is equivalent to 1 ml . Calculating Enthalpy Change 16 Q = heat energy transferred ( joules) m = mass of water heated ( grams) c = specific heat capacity of water ( J/g/°C ). Δ T = temperature change ( °C)"
+      "title": "16",
+      "text": "16 Calculate the heat energy change per gram of fuel 24.8 grams of butane is used to heat 250 ml of water from 25°C to 90°C . 1. T emperature change (Δ T ) of water Δ T = 90 - 25 = 65°C 2. Use the equation: Q = m × c × Δ T 250 × 4.2 × 65 = 68,250 J 3. Calculate the heat energy per gram 68,250 ÷ 24.8 = 2752 J/g . c = 4.2 J /g/°C"
     },
     {
       "num": 17,
       "origNum": 17,
       "img": "/lessons/diff/pptx/chemistry-3a/slide-17.webp",
-      "title": "17",
-      "text": "17 Calculate the heat energy change per gram of fuel 24.8 grams of butane is used to heat 250 ml of water from 25°C to 90°C . 1. Calculate the temperature change (Δ T ) of the water 90 - 25 = 65°C 2. Use the equation: Q = m × c × Δ T 250 × 4.2 × 65 = 68,250 J 3. Calculate the heat energy per gram 68,250 ÷ 24.8 = 2752 J/g ."
+      "title": "a p air of socks",
+      "text": "17 a p air of socks a dozen eggs a mole of iron atoms 2 12 6.02 x 10 23 Slides from 1e - moles Slides from 1e - moles"
     },
     {
       "num": 18,
       "origNum": 18,
       "img": "/lessons/diff/pptx/chemistry-3a/slide-18.webp",
-      "title": "Molar Enthalpy Change",
-      "text": "Molar Enthalpy Change Molar enthalpy change: heat energy change in a reaction per mole Calculate the heat energy change from the reaction ( Q ) previous example was 68,250 J Calculate how many moles of fuel were present The M r of butane (C 4 H 10 ) is 58 . Moles = mass ÷ M r (24.8 ÷ 58 = 0.43 moles ). Calculate the amount of energy transferred by 1 mole of fuel As reaction is exothermic , there is negative enthalpy value. 68,250 ÷ 0.43 = -158,721 J/mol or -158.7 kJ/mol . 18"
+      "title": "Steve Mould moles video",
+      "text": "Steve Mould moles video 18 TED (visualised) moles video Slides from 1e - moles Slides from 1e - moles"
     },
     {
       "num": 19,
       "origNum": 19,
       "img": "/lessons/diff/pptx/chemistry-3a/slide-19.webp",
-      "title": "19",
-      "text": "19 As the combustion of butane is an exothermic reaction , the molar enthalpy change will have a negative value"
+      "title": "Moles",
+      "text": "Moles A mole is a measure of the amount of a substance (unit mol) 1 mole of any substance contains 6.02 × 10 23 particles. 1 mole of atoms or molecules has a mass (grams) equal to its A r or M r NH 3 has an M r of 17 So 1 mole of NH 3 will weigh 17g 19 Each beaker contains 1 mole of the name atom/molecule Slides from 1e - moles Slides from 1e - moles"
+    },
+    {
+      "num": 20,
+      "origNum": 20,
+      "img": "/lessons/diff/pptx/chemistry-3a/slide-20.webp",
+      "title": "Moles",
+      "text": "Moles 1 mole of atoms or molecules has a mass (grams) equal to its A r or M r NH 3 has an M r of 17 So 1 mole of NH 3 will weigh 17g 20 Each beaker contains 1 mole of the name atom/molecule Slides from 1e - moles Slides from 1e - moles"
+    },
+    {
+      "num": 21,
+      "origNum": 21,
+      "img": "/lessons/diff/pptx/chemistry-3a/slide-21.webp",
+      "title": "Molecular mass",
+      "text": "Molecular mass Q1. Calculate the molecular mass of water (H₂O). Q2. What is the molecular mass of carbon dioxide (CO₂)? Q3. Calculate the molecular mass of ammonia (NH₃). Q4. What is the molecular mass of glucose (C₆H₁₂O₆)? Q5. Calculate the molecular mass of sulfuric acid (H₂SO₄). 21 H₂O: (2 × 1) + 16 = 18 CO₂: 12 + (2 × 16) = 44 NH₃: 14 + (3 × 1) = 17 C₆H₁₂O₆: (6 × 12) + (12 × 1) + (6 × 16) = 72 + 12 + 96 = 180 H₂SO₄: (2 × 1) + 32 + (4 × 16) = 2 + 32 + 64 = 98"
+    },
+    {
+      "num": 22,
+      "origNum": 22,
+      "img": "/lessons/diff/pptx/chemistry-3a/slide-22.webp",
+      "title": "Molar Enthalpy Change",
+      "text": "Molar Enthalpy Change Molar enthalpy change: heat energy change in a reaction per mole Calculate the heat energy change from the reaction ( Q ) previous example was 68,250 J Calculate how many moles of fuel were present The M r of butane (C 4 H 10 ) is 58 . Moles = mass ÷ M r (24.8 ÷ 58 = 0.43 moles ). Calculate the amount of energy transferred by 1 mole of fuel As reaction is exothermic , there is negative enthalpy value. 68,250 ÷ 0.43 = -158,721 J/mol or -158.7 kJ/mol . 22"
+    },
+    {
+      "num": 23,
+      "origNum": 23,
+      "img": "/lessons/diff/pptx/chemistry-3a/slide-23.webp",
+      "title": "Enthalpy - example",
+      "text": "Enthalpy - example A student mixes hydrochloric acid with excess sodium hydroxide solution. The following data was recorded. Calculate the molar enthalpy change for hydrochloric acid . 23"
+    },
+    {
+      "num": 24,
+      "origNum": 24,
+      "img": "/lessons/diff/pptx/chemistry-3a/slide-24.webp",
+      "title": "Enthalpy - example",
+      "text": "Enthalpy - example moles of HCl given: 0.050 mol heat energy: Q = mc Δ T Q = 50.0 × 4.18 × 6.8 = 1421.2 J = 1421 kJ molar enthalpy change: Δ H = Q ÷ moles Δ H = 1.421 ÷ 0.050 = 28.4 kJ/mol Δ H = −28.4 kJ/mol (exothermic: − sign) 24"
+    },
+    {
+      "num": 25,
+      "origNum": 25,
+      "img": "/lessons/diff/pptx/chemistry-3a/slide-25.webp",
+      "title": "Enthalpy – example 2 & 3",
+      "text": "Enthalpy – example 2 & 3 2. A student burns a strip of magnesium ribbon in a calorimeter. The following data was recorded. Calculate the molar enthalpy change for magnesium (Mg). 3. A student dissolves a sample of ammonium nitrate (NH 4 NO 3 ) in water. The following data was recorded. Calculate the molar enthalpy change for ammonium nitrate ."
+    },
+    {
+      "num": 26,
+      "origNum": 26,
+      "img": "/lessons/diff/pptx/chemistry-3a/slide-26.webp",
+      "title": "moles of Mg Ar of Mg = 24 (from periodic table), so M r = 24 g/mol moles = mass ÷ Mr = 0.2",
+      "text": "moles of Mg Ar of Mg = 24 (from periodic table), so M r = 24 g/mol moles = mass ÷ Mr = 0.24 ÷ 24 = 0.010 mol heat energy: Q = mc Δ T Q = 100.0 × 4.18 × 10.4 = 4347.2 J = 4347 kJ molar enthalpy change: Δ H = Q ÷ moles Δ H = 4.347 ÷ 0.010 = 434.7 kJ/mol Δ H = −435 kJ/mol (exothermic: − sign) M r and moles of NH 4 NO 3 M r = (14 + 4×1) + (14 + 3×16) = 18 + 62 = 80 g/mol moles = 4.00 ÷ 80 = 0.050 mol heat energy: Q = mc Δ T Use the magnitude of Δ T = 5.2 °C Q = 54.0 × 4.18 × 5.2 = 1173.5 J = 1174 kJ molar enthalpy change: Δ H = Q ÷ moles Δ H = 1.174 ÷ 0.050 = 23.5 kJ/mol Δ H = +23.5 kJ/mol (endoth"
+    },
+    {
+      "num": 27,
+      "origNum": 27,
+      "img": "/lessons/diff/pptx/chemistry-3a/slide-27.webp",
+      "title": "27",
+      "text": "27"
+    },
+    {
+      "num": 28,
+      "origNum": 28,
+      "img": "/lessons/diff/pptx/chemistry-3a/slide-28.webp",
+      "title": "Calorimetry",
+      "text": "Calorimetry Calorimetry is measuring the amount of heat released or absorbed during a reaction or process Used to measure enthalpy change when 2 solutions are mixed together, e.g. neutralisation reactions A calorimeter is an insulated device used to accurately measure heat change. Insulation minimizes heat exchange with surroundings Stirrer ensures uniform temperature distribution Thermometer measures temperature change THERMOMETER COTTON WOOL"
+    },
+    {
+      "num": 29,
+      "origNum": 29,
+      "img": "/lessons/diff/pptx/chemistry-3a/slide-29.webp",
+      "title": "Calorimetry and Combustion",
+      "text": "Calorimetry and Combustion Calorimetry is also used to measure enthalpy change when a fuel is burnt in oxygen ( O 2 ) This is the ‘enthalpy of combustion’ This involves the use of a metal container, referred to as a bomb calorimeter . Calorimetry video . THERMOMETER IGNITION WIRES STIRRER FUEL COPPER CONTAINER"
+    },
+    {
+      "num": 30,
+      "origNum": 30,
+      "img": "/lessons/diff/pptx/chemistry-3a/slide-30.webp",
+      "title": "Calorimetry and Combustion",
+      "text": "Calorimetry and Combustion Add a known mass of fuel to the metal container Usually made of copper (very conductive) Submerge metal container in larger container . Fill this container with a known volume of water . Ignite fuel and measure increase in temperature of the surrounding water Stop once the temperature has risen by about 20°C. Reweigh the fuel to see how much mass was lost. This can be used to calculate the enthalpy change . 30 THERMOMETER IGNITION WIRES STIRRER FUEL COPPER CONTAINER"
+    },
+    {
+      "num": 31,
+      "origNum": 31,
+      "img": "/lessons/diff/pptx/chemistry-3a/slide-31.webp",
+      "title": "Calorimetry practical",
+      "text": "Calorimetry practical Heat separate beakers of 0.1 mol/dm 3 hydrochloric acid ( HCl ) and sodium hydroxide ( NaOH ) to 25°C. E .g. using a water bath . Combine HCl and NaOH to a polystyrene cup . Add a lid and surround with cotton wool to minimise heat loss to the environment. Measure increase in temperature using thermometer . Measure the temperature every 20 seconds and record the highest temperature. 31 THERMOMETER COTTON WOOL POLYSTYRENE CUP WITH SOLUTION OF HCl AND NaOH"
+    },
+    {
+      "num": 32,
+      "origNum": 32,
+      "img": "/lessons/diff/pptx/chemistry-3a/slide-32.webp",
+      "title": "32",
+      "text": "32 As the combustion of butane is an exothermic reaction , the molar enthalpy change will have a negative value"
     }
   ]
 }

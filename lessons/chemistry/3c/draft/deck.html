@@ -11,16 +11,16 @@
 <link rel="stylesheet" href="/lessons/tags.css">
 <link rel="stylesheet" href="/lessons/assets/exam-bank.css">
 <style>
-.ps .eq-hero{display:flex;align-items:center;justify-content:center;gap:16px;background:#111;color:#fff;padding:22px 32px;border-radius:18px;font:900 46px/1.1 'Barlow Condensed',Arial Narrow,sans-serif;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.photo-bare{width:100%;object-fit:cover;border-radius:16px;box-shadow:0 8px 22px rgba(0,0,0,.15);display:block}
+.photo-cut{display:block;max-width:100%;object-fit:contain;mix-blend-mode:multiply;background:transparent;box-shadow:none;border-radius:0}
+.ps .cap-txt{font:700 28px/1.2 'Barlow',sans-serif;color:#475569;text-align:center}
+.ps .eq-hero{display:flex;align-items:center;justify-content:center;gap:16px;background:#111;color:#fff;padding:20px 30px;border-radius:18px;font:900 44px/1.1 'Barlow Condensed',Arial Narrow,sans-serif;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.18)}
 .ps .pin-wrap{position:relative;display:flex;align-items:center;justify-content:center}
 .ps .pin-wrap img{display:block;max-width:100%;mix-blend-mode:multiply}
 .ps .pin-lbl{position:absolute;font:700 28px/1.08 'Barlow',Arial,sans-serif;color:#111;background:rgba(255,253,245,.94);padding:4px 12px;border-radius:8px;border:2px solid var(--lc,#c8001e);white-space:nowrap}
-.ps .card2{background:#fff;border:3px solid var(--bc,#c8001e);border-radius:18px;padding:26px 28px;display:flex;flex-direction:column;gap:14px;box-shadow:0 5px 16px rgba(0,0,0,.06);min-height:380px;justify-content:center}
-.ps .card2 h3{font:900 38px/1.08 'Barlow Condensed',Arial Narrow,sans-serif;color:var(--bc,#c8001e);margin:0}
-.ps .card2 p{font:500 30px/1.3 'Barlow',Arial,sans-serif;color:#111;margin:0}
 </style>
 </head>
-<body class="subj-chemistry" data-status="draft" data-updated="2026-12-20" data-topic="chemistry/3c" data-deck-ui="v2">
+<body class="subj-chemistry" data-status="draft" data-updated="2026-12-24" data-topic="chemistry/3c" data-deck-ui="v2">
 <div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
 <header class="lhead">
   <div class="kick">IGCSE Chemistry · 3 Physical chemistry · Class Slides</div>
@@ -50,55 +50,65 @@
 
 <div id="deck-src">
 
-  <!-- S1: HERO TITLE SLIDE -->
-  <section class="ps tslide" style="background:#080a0e">
-    <img class="tbg" src="img/c3c-hero.webp" alt="Luminous electric-blue hydrated copper(II) sulfate crystals on dark slate" style="object-position:center;object-fit:cover">
+  <!-- S1: HERO TITLE SLIDE (2026 GD REAL BLUE COPPER SULFATE CRYSTALS!) -->
+  <section class="ps tslide" style="background:#060912">
+    <img class="tbg" src="img/pptx-cuso4-hero.webp" alt="Real vivid electric-blue hydrated copper(II) sulfate crystals on a dark background" style="object-position:75% center">
     <div class="tbox" style="max-width:720px">
-      <div class="tkick">IGCSE Chemistry · Topic 3c</div>
+      <div class="tkick">IGCSE Chemistry · Topic 3c · Double Award</div>
       <h1>Reversible<br><span class="em">reactions</span></h1>
     </div>
   </section>
 
-  <!-- S2: WHAT IS A REVERSIBLE REACTION? (DA ONLY, PPTX S3–S4) -->
+  <!-- S2: WHAT IS A REVERSIBLE REACTION? (2026 GD REAL CRYSTAL PHOTO) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <h2>What is a <span class="em">reversible reaction</span>?</h2>
-    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:26px">
-      <div class="eq-hero" style="font-size:60px">
-        <span style="color:#38bdf8">Reactants</span> &nbsp;<span style="color:#fbbf24;font-size:74px">⇌</span>&nbsp; <span style="color:#f87171">Products</span>
+    <div style="display:flex;gap:34px;align-items:center;flex:1;min-height:0">
+      <div style="flex:1.25;display:flex;flex-direction:column;gap:20px;justify-content:center">
+        <div class="eq-hero" style="font-size:56px">
+          <span style="color:#38bdf8">Reactants</span> &nbsp;<span style="color:#fbbf24;font-size:68px">⇌</span>&nbsp; <span style="color:#f87171">Products</span>
+        </div>
+        <div class="pt-item" style="--pc:#0284c7"><div class="pt-b">Products can react back to re-form the original reactants (<b>⇌</b>).</div></div>
+        <div class="pt-item" style="--pc:#c8001e" data-s="1"><div class="pt-b"><b>Equal &amp; opposite energy:</b> endothermic forward = exothermic backward!</div></div>
       </div>
-      <div class="row" style="flex:0 0 auto;gap:32px;align-items:flex-start">
-        <div class="pt-item" style="--pc:#0284c7;flex:1">
-          <div class="pt-b"><b style="color:var(--pc)">Both directions (⇌)</b><br>Products can react together to re-form the original reactants — indicated by the <b>⇌</b> symbol!</div>
-        </div>
-        <div class="pt-item" style="--pc:#c8001e;flex:1" data-s="1">
-          <div class="pt-b"><b style="color:var(--pc)">Opposite energy changes</b><br>If the forward reaction is <b>endothermic</b>, the backward reaction is <b>exothermic</b> (equal &amp; opposite energy!).</div>
-        </div>
+      <div style="flex:0.72;text-align:center">
+        <img class="photo-bare" src="img/pptx-cuso4-cluster.webp" alt="Cluster of real hydrated blue copper(II) sulfate crystals" style="max-height:430px;width:auto;margin:0 auto">
       </div>
     </div>
   </section>
 
-  <!-- S3: HYDRATED COPPER(II) SULFATE (DA ONLY, PPTX S6–S8) -->
+  <!-- S3: HYDRATED COPPER(II) SULFATE (DA) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <h2>Hydrated <span class="em">copper(II) sulfate</span></h2>
     <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px">
-      <img src="img/c3c-cuso4.webp" alt="Left: blue hydrated copper(II) sulfate crystals; right: white anhydrous copper(II) sulfate powder turning blue as water is dripped onto it" style="width:100%;max-height:290px;object-fit:cover;border-radius:16px;box-shadow:0 8px 22px rgba(0,0,0,.16)">
-      <div class="eq-hero" style="font-size:40px;padding:16px 24px">
-        <span style="color:#38bdf8">CuSO<sub>4</sub>·5H<sub>2</sub>O(s)</span> <span style="color:#94a3b8;font-size:32px">(blue)</span> <span style="color:#fbbf24">⇌</span> <span style="color:#fff">CuSO<sub>4</sub>(s)</span> <span style="color:#94a3b8;font-size:32px">(white)</span> <span>+ 5H<sub>2</sub>O(l)</span>
+      <img class="photo-bare" src="img/c3c-cuso4.webp" alt="Left: blue hydrated copper(II) sulfate crystals; right: white anhydrous copper(II) sulfate powder turning blue as water is added" style="max-height:285px">
+      <div class="eq-hero" style="font-size:39px;padding:15px 22px">
+        <span style="color:#38bdf8">CuSO<sub>4</sub>·5H<sub>2</sub>O(s)</span> <span style="color:#94a3b8;font-size:30px">(blue)</span> <span style="color:#fbbf24">⇌</span> <span style="color:#fff">CuSO<sub>4</sub>(s)</span> <span style="color:#94a3b8;font-size:30px">(white)</span> <span>+ 5H<sub>2</sub>O(l)</span>
       </div>
       <div class="row" style="flex:0 0 auto;gap:30px;align-items:flex-start" data-s="1">
-        <div class="pt-item" style="--pc:#0284c7;flex:1">
-          <div class="pt-b"><b style="color:var(--pc)">Forward (heat →)</b>: <b>Endothermic</b> dehydration drives off water → turns <b>blue → white</b>.</div>
-        </div>
-        <div class="pt-item" style="--pc:#c8001e;flex:1">
-          <div class="pt-b"><b style="color:var(--pc)">Backward (+ water ←)</b>: <b>Exothermic</b> hydration (gets warm!) → turns <b>white → blue</b>.</div>
-        </div>
+        <div class="pt-item" style="--pc:#0284c7;flex:1"><div class="pt-b"><b>Heat (→):</b> endothermic → <b style="color:#0284c7">blue</b> turns <b>white</b>.</div></div>
+        <div class="pt-item" style="--pc:#c8001e;flex:1"><div class="pt-b"><b>Add water (←):</b> exothermic (warms up!) → <b>white</b> turns <b style="color:#0284c7">blue</b>!</div></div>
       </div>
     </div>
   </section>
 
-  <!-- S4: HEATING AMMONIUM CHLORIDE (DA ONLY, PPTX S5 — FIXED STATE SYMBOL!) -->
+  <!-- S4: BEYOND IGCSE — CRYSTAL APARTMENT (2026 GD PHOTO!) -->
+  <section class="ps" data-nomatch>
+    <i class="stag beyond"></i>
+    <h2>An apartment of <span class="em">CuSO<sub>4</sub> crystals</span></h2>
+    <div style="display:flex;gap:34px;align-items:center;flex:1;min-height:0">
+      <div style="flex:1.15">
+        <img class="photo-bare" src="img/pptx-crystal-room.webp" alt="Roger Hiorns Seizure art installation — an entire London council flat coated in vivid blue hydrated copper(II) sulfate crystals" style="max-height:470px">
+      </div>
+      <div class="pt-stack" style="flex:0.85;gap:22px">
+        <div class="pt-item" style="--pc:#0284c7"><div class="pt-b">Artist Roger Hiorns flooded a London flat with <b>75,000 L</b> of hot CuSO<sub>4</sub> solution!</div></div>
+        <div class="pt-item" style="--pc:#15803d" data-s="1"><div class="pt-b">As it cooled, giant <b style="color:#0284c7">hydrated blue crystals</b> grew over every wall!</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S5: HEATING AMMONIUM CHLORIDE (DA) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <h2>Heating <span class="em">ammonium chloride</span></h2>
@@ -113,12 +123,8 @@
         <div class="eq-hero" style="font-size:38px;padding:16px 22px">
           <span>NH<sub>4</sub>Cl(s)</span> <span style="color:#fbbf24">⇌</span> <span style="color:#38bdf8">NH<sub>3</sub>(g)</span> <span>+</span> <span style="color:#f87171">HCl(g)</span>
         </div>
-        <div class="pt-item" style="--pc:#c8001e">
-          <div class="pt-b"><b>Heating (→):</b> Endothermic thermal decomposition breaks solid NH<sub>4</sub>Cl into two colourless gases: <b>ammonia</b> &amp; <b>hydrogen chloride</b>.</div>
-        </div>
-        <div class="pt-item" style="--pc:#0284c7" data-s="1">
-          <div class="pt-b"><b>Cooling (←):</b> Gases recombine near the cool top of the tube to re-form a white <b>solid</b> ring of <b>NH<sub>4</sub>Cl(s)</b>!</div>
-        </div>
+        <div class="pt-item" style="--pc:#c8001e"><div class="pt-b"><b>Heating (→):</b> endothermic decomposition into two colourless gases: <b>NH<sub>3</sub></b> &amp; <b>HCl</b>.</div></div>
+        <div class="pt-item" style="--pc:#0284c7" data-s="1"><div class="pt-b"><b>Cooling (←):</b> gases recombine at the cool top into white solid <b>NH<sub>4</sub>Cl(s)</b>!</div></div>
       </div>
     </div>
     <aside class="t-note">
@@ -127,25 +133,23 @@
     </aside>
   </section>
 
-  <!-- S5: REVERSIBLE REACTION VS SUBLIMATION (DA ONLY) -->
+  <!-- S6: DECOMPOSITION VS SUBLIMATION (DA, DE-BOXED + REAL PHOTOS!) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <h2>Decomposition vs <span class="em">sublimation</span></h2>
-    <div class="row" style="flex:1;align-items:center;gap:30px">
-      <div class="card2" style="--bc:#475569;flex:1">
-        <h3>Physical sublimation (e.g. iodine)</h3>
-        <p>• Solid turns straight to gas, then back to solid: <b>I<sub>2</sub>(s) → I<sub>2</sub>(g) → I<sub>2</sub>(s)</b>.</p>
-        <p>• <b>NO new substances</b> are made — same molecules throughout!</p>
+    <div style="display:flex;gap:36px;align-items:center;flex:1;min-height:0">
+      <div style="flex:1;display:flex;flex-direction:column;gap:14px">
+        <img class="photo-bare" src="img/wiki-iodine-crystals.webp" alt="Shiny dark-grey solid iodine crystals" style="height:230px">
+        <div class="pt-item" style="--pc:#475569"><div class="pt-b"><b>Iodine = physical sublimation:</b><br>I<sub>2</sub>(s) → I<sub>2</sub>(g) → I<sub>2</sub>(s) · <b>NO new substances</b>!</div></div>
       </div>
-      <div class="card2" style="--bc:#c8001e;flex:1" data-s="1">
-        <h3>NH<sub>4</sub>Cl = chemical reaction!</h3>
-        <p>• Breaks into <b>two new gases</b>: alkaline <b>NH<sub>3</sub></b> (M<sub>r</sub> 17) &amp; acidic <b>HCl</b> (M<sub>r</sub> 36.5).</p>
-        <p>• Proof: <b>damp red litmus</b> at the mouth turns <b>blue first</b> (lighter NH<sub>3</sub> diffuses faster!), then damp blue litmus turns <b>red</b> (HCl arrives next)!</p>
+      <div style="flex:1;display:flex;flex-direction:column;gap:14px" data-s="1">
+        <img class="photo-bare" src="img/wiki-nh4cl-crystals.webp" alt="White crystalline ammonium chloride salt" style="height:230px">
+        <div class="pt-item" style="--pc:#c8001e"><div class="pt-b"><b>NH<sub>4</sub>Cl = chemical reaction!</b><br>Lighter <b>NH<sub>3</sub></b> (M<sub>r</sub> 17) turns damp red litmus <b>blue first</b>, then HCl turns it <b>red</b>!</div></div>
       </div>
     </div>
   </section>
 
-  <!-- S6: HINGE — REVERSIBLE REACTIONS (DA ONLY) -->
+  <!-- S7: HINGE — REVERSIBLE REACTIONS (DA) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <i class="sico qc"></i>
@@ -162,34 +166,29 @@
     </div>
   </section>
 
-  <!-- S7–S28: EXAM QUESTIONS & SPLIT MARK SCHEMES (C3c-01..C3c-06) -->
-  <section class="ps" data-nomatch><i class="stag da"></i><h2>Exam Q: symbol (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C3c-01" data-part="a" data-view="question" data-nohd="1"></div></section>
-  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: symbol (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C3c-01" data-part="a" data-view="answer" data-nohd="1"></div></section>
-  <section class="ps" data-nomatch><i class="stag da"></i><h2>Exam Q: CuSO<sub>4</sub> (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C3c-01" data-part="b" data-view="question" data-nohd="1"></div></section>
-  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: CuSO<sub>4</sub> (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C3c-01" data-part="b" data-view="answer" data-nohd="1"></div></section>
+  <!-- S8–S24: LIVE EXAM BANK (C3c-01..C3c-06, FULL QUESTION + SPLIT MS + MATCHING CONTEXT PHOTOS!) -->
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Exam Q1: <span class="em">CuSO<sub>4</sub></span></h2><div data-comp="examq" data-id="C3c-01" data-view="question" data-nohd="1" data-img="img/c3c-cuso4.webp" data-alt="Hydrated and anhydrous copper(II) sulfate" data-cap="Hydrated vs anhydrous CuSO₄"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: <span class="em">symbol (a)</span></h2><div data-comp="examq" data-id="C3c-01" data-part="a" data-view="answer" data-nohd="1" data-img="img/c3c-cuso4.webp" data-alt="Hydrated and anhydrous copper(II) sulfate" data-cap="Hydrated vs anhydrous CuSO₄"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: <span class="em">CuSO<sub>4</sub> (b)</span></h2><div data-comp="examq" data-id="C3c-01" data-part="b" data-view="answer" data-nohd="1" data-img="img/c3c-cuso4.webp" data-alt="Hydrated and anhydrous copper(II) sulfate" data-cap="Hydrated vs anhydrous CuSO₄"></div></section>
 
-  <section class="ps" data-nomatch><i class="stag da"></i><h2>Exam Q: energy (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C3c-02" data-part="a" data-view="question" data-nohd="1"></div></section>
-  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: energy (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C3c-02" data-part="a" data-view="answer" data-nohd="1"></div></section>
-  <section class="ps" data-nomatch><i class="stag da"></i><h2>Exam Q: hydration (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C3c-02" data-part="b" data-view="question" data-nohd="1"></div></section>
-  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: hydration (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C3c-02" data-part="b" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Exam Q2: <span class="em">energy changes</span></h2><div data-comp="examq" data-id="C3c-02" data-view="question" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: <span class="em">energy (a)</span></h2><div data-comp="examq" data-id="C3c-02" data-part="a" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: <span class="em">hydration (b)</span></h2><div data-comp="examq" data-id="C3c-02" data-part="b" data-view="answer" data-nohd="1"></div></section>
 
-  <section class="ps" data-nomatch><i class="stag da"></i><h2>Exam Q: heating NH<sub>4</sub>Cl (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C3c-03" data-part="a" data-view="question" data-nohd="1"></div></section>
-  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: heating NH<sub>4</sub>Cl (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C3c-03" data-part="a" data-view="answer" data-nohd="1"></div></section>
-  <section class="ps" data-nomatch><i class="stag da"></i><h2>Exam Q: cooling NH<sub>4</sub>Cl (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C3c-03" data-part="b" data-view="question" data-nohd="1"></div></section>
-  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: cooling NH<sub>4</sub>Cl (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C3c-03" data-part="b" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Exam Q3: <span class="em">heating NH<sub>4</sub>Cl</span></h2><div data-comp="examq" data-id="C3c-03" data-view="question" data-nohd="1" data-img="img/c3c-nh4cl.webp" data-alt="Heating ammonium chloride" data-cap="Thermal decomposition of NH₄Cl"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: <span class="em">heating (a)</span></h2><div data-comp="examq" data-id="C3c-03" data-part="a" data-view="answer" data-nohd="1" data-img="img/c3c-nh4cl.webp" data-alt="Heating ammonium chloride" data-cap="Thermal decomposition of NH₄Cl"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: <span class="em">cooling (b)</span></h2><div data-comp="examq" data-id="C3c-03" data-part="b" data-view="answer" data-nohd="1" data-img="img/c3c-nh4cl.webp" data-alt="Heating ammonium chloride" data-cap="Thermal decomposition of NH₄Cl"></div></section>
 
-  <section class="ps" data-nomatch><i class="stag da"></i><h2>Exam Q: litmus test (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C3c-04" data-part="a" data-view="question" data-nohd="1"></div></section>
-  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: litmus (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C3c-04" data-part="a" data-view="answer" data-nohd="1"></div></section>
-  <section class="ps" data-nomatch><i class="stag da"></i><h2>Exam Q: NH<sub>3</sub> vs HCl (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C3c-04" data-part="b" data-view="question" data-nohd="1"></div></section>
-  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: diffusion (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C3c-04" data-part="b" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Exam Q4: <span class="em">litmus test</span></h2><div data-comp="examq" data-id="C3c-04" data-view="question" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: <span class="em">litmus (a)</span></h2><div data-comp="examq" data-id="C3c-04" data-part="a" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: <span class="em">diffusion (b)</span></h2><div data-comp="examq" data-id="C3c-04" data-part="b" data-view="answer" data-nohd="1"></div></section>
 
-  <section class="ps" data-nomatch><i class="stag da"></i><h2>Exam Q: sublimation</h2><div data-comp="examq" data-id="C3c-05" data-part="a" data-view="question" data-nohd="1"></div></section>
-  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: sublimation</h2><div data-comp="examq" data-id="C3c-05" data-part="a" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Exam Q5: <span class="em">sublimation</span></h2><div data-comp="examq" data-id="C3c-05" data-part="a" data-view="question" data-nohd="1" data-img="img/wiki-nh4cl-crystals.webp" data-alt="Ammonium chloride crystals" data-cap="Ammonium chloride crystals"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: <span class="em">sublimation</span></h2><div data-comp="examq" data-id="C3c-05" data-part="a" data-view="answer" data-nohd="1" data-img="img/wiki-nh4cl-crystals.webp" data-alt="Ammonium chloride crystals" data-cap="Ammonium chloride crystals"></div></section>
 
-  <section class="ps" data-nomatch><i class="stag da"></i><h2>Exam Q: water tests (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C3c-06" data-part="a" data-view="question" data-nohd="1"></div></section>
-  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: water tests (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="C3c-06" data-part="a" data-view="answer" data-nohd="1"></div></section>
-  <section class="ps" data-nomatch><i class="stag da"></i><h2>Exam Q: hydrated salt (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C3c-06" data-part="b" data-view="question" data-nohd="1"></div></section>
-  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: hydrated (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="C3c-06" data-part="b" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Exam Q6: <span class="em">water tests</span></h2><div data-comp="examq" data-id="C3c-06" data-view="question" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: <span class="em">water tests (a)</span></h2><div data-comp="examq" data-id="C3c-06" data-part="a" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: <span class="em">hydrated (b)</span></h2><div data-comp="examq" data-id="C3c-06" data-part="b" data-view="answer" data-nohd="1"></div></section>
 
   <section class="ps" data-auto="quiz"></section>
 </div>

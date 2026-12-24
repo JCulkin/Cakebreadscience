@@ -1,9 +1,9 @@
 {
   "topic": "chemistry/3c",
   "source": "Chemistry 3c - Reversible reactions.pptx",
-  "total": 9,
-  "origTotal": 9,
-  "slideRange": "1-9",
+  "total": 10,
+  "origTotal": 10,
+  "slideRange": "1-10",
   "slides": [
     {
       "num": 1,
@@ -58,15 +58,22 @@
       "num": 8,
       "origNum": 8,
       "img": "/lessons/diff/pptx/chemistry-3c/slide-08.webp",
-      "title": "8",
-      "text": "8 CuSO 4 .5H 2 O CuSO 4 As the hydrated copper sulphate crystals are heated, the water is removed and the crystals turn white . If water is then added to the anhydrous copper sulphate the blue colour returns. CuSO 4 .5H 2 O (s) ⇌ CuSO 4 (s) + 5 H 2 O (l)"
+      "title": "Seizure art installation",
+      "text": "Seizure art installation 8"
     },
     {
       "num": 9,
       "origNum": 9,
       "img": "/lessons/diff/pptx/chemistry-3c/slide-09.webp",
       "title": "9",
-      "text": "9 Water actually spontaneously breaks down into hydrogen and hydroxide ions. The hydrogen and hydroxide ions recombine easily (neutralisation)"
+      "text": "9 CuSO 4 .5H 2 O CuSO 4 As the hydrated copper sulphate crystals are heated, the water is removed and the crystals turn white . If water is then added to the anhydrous copper sulphate the blue colour returns. CuSO 4 .5H 2 O (s) ⇌ CuSO 4 (s) + 5 H 2 O (l)"
+    },
+    {
+      "num": 10,
+      "origNum": 10,
+      "img": "/lessons/diff/pptx/chemistry-3c/slide-10.webp",
+      "title": "10",
+      "text": "10 Water actually spontaneously breaks down into hydrogen and hydroxide ions. The hydrogen and hydroxide ions recombine easily (neutralisation)"
     }
   ]
 }

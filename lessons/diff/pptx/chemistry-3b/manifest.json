@@ -1,9 +1,9 @@
 {
   "topic": "chemistry/3b",
   "source": "Chemistry 3b - Rates of reaction.pptx",
-  "total": 21,
-  "origTotal": 21,
-  "slideRange": "1-21",
+  "total": 22,
+  "origTotal": 22,
+  "slideRange": "1-22",
   "slides": [
     {
       "num": 1,
@@ -24,91 +24,91 @@
       "origNum": 3,
       "img": "/lessons/diff/pptx/chemistry-3b/slide-03.webp",
       "title": "Rate of Reactions",
-      "text": "Rate of Reactions The rate of a chemical reaction is how quickly reactants are converted into products. Often very important in industrial reactions. Conditions that affect rate of reaction: Temperature. The surface area of solid reactants The concentration of a solution The pressure of a gas The presence or absence of a catalyst . 3"
+      "text": "Rate of Reactions The rate of a chemical reaction is how quickly reactants/reagents are converted into products. Important in industrial reactions. Conditions that affect rate of reaction: Temperature. Surface area of solid reactants Concentration of a solution Pressure of a gas Use of a catalyst . 3"
     },
     {
       "num": 4,
       "origNum": 4,
       "img": "/lessons/diff/pptx/chemistry-3b/slide-04.webp",
-      "title": "4",
-      "text": "4 Explosions are very fast chemical reactions that are often completed within a fraction of a second."
+      "title": "Methods to measure rate of reaction",
+      "text": "Methods to measure rate of reaction Disappearing cross Changing mass (on a scale) Gas collected (with a syringe) 4"
     },
     {
       "num": 5,
       "origNum": 5,
       "img": "/lessons/diff/pptx/chemistry-3b/slide-05.webp",
-      "title": "The Effect of Temperature",
-      "text": "The Effect of Temperature For reactions to happen, particles must collide with each other. They must also collide with sufficient energy to kickstart the reaction. Increasing the temperature increases the rate of reaction At higher temperatures particles move faster . They collide more often As they have more kinetic energy, likeelihood of succeful collision increases. 5 LOW TEMPERATURE HIGH TEMPERATURE"
+      "title": "5",
+      "text": "5 Explosions are very fast chemical reactions that are often completed within a fraction of a second."
     },
     {
       "num": 6,
       "origNum": 6,
       "img": "/lessons/diff/pptx/chemistry-3b/slide-06.webp",
-      "title": "6",
-      "text": "6 TEMPERATURE → RATE OF REACTION (LOG) → The rate of a chemical reaction approximately doubles for every increase of 10°C."
+      "title": "The Effect of Temperature",
+      "text": "The Effect of Temperature For reactions to happen, particles must collide with each other. They must also collide with sufficient energy to kickstart the reaction. Increasing the temperature increases the rate of reaction At higher temperatures particles move faster . They collide more often As they have more kinetic energy, likeelihood of succeful collision increases. 6 LOW TEMPERATURE HIGH TEMPERATURE"
     },
     {
       "num": 7,
       "origNum": 7,
       "img": "/lessons/diff/pptx/chemistry-3b/slide-07.webp",
-      "title": "Temperature effect - practical",
-      "text": "Temperature effect - practical E.g. reaction of sodium thiosulphate ( Na 2 S 2 O 3 ) and hydrochloric acid ( HCl ) - both colourless solutions. Add a black mark to the bottom of a volumetric flask in which solutions are combined Measure time for the yellow precipitate to form. This is how long it takes for the black mark to become invisible . Repeat at different temperatures. At higher temperatures, it will take less time for the black mark to disappear. 7 COLOURLESS SOLUTION WITH MARK VISIBLE YELLOW PRECIPITATE WITH MARK INVISIBLE"
+      "title": "7",
+      "text": "7 TEMPERATURE → RATE OF REACTION (LOG) → The rate of a chemical reaction approximately doubles for every increase of 10°C."
     },
     {
       "num": 8,
       "origNum": 8,
       "img": "/lessons/diff/pptx/chemistry-3b/slide-08.webp",
-      "title": "Concentration and Pressure",
-      "text": "Concentration and Pressure Increasing the concentration of a solution increases the rate of reaction. There are more particles in the same volume . So collisions between reactants become more likely . Increasing the pressure of a gas also increases the rate of a reaction. Particles are forced closer together, so effectively higher concentration So again, collisions between reactants become more likely . 8 LOW PRESSURE HIGH PRESSURE"
+      "title": "Temperature effect - practical",
+      "text": "Temperature effect - practical E.g. reaction of sodium thiosulphate ( Na 2 S 2 O 3 ) and hydrochloric acid ( HCl ) - both colourless solutions. Add a black mark to the bottom of a volumetric flask in which solutions are combined Measure time for the yellow precipitate to form. This is how long it takes for the black mark to become invisible . Repeat at different temperatures. At higher temperatures, it will take less time for the black mark to disappear. 8 COLOURLESS SOLUTION WITH MARK VISIBLE YELLOW PRECIPITATE WITH MARK INVISIBLE"
     },
     {
       "num": 9,
       "origNum": 9,
       "img": "/lessons/diff/pptx/chemistry-3b/slide-09.webp",
-      "title": "9",
-      "text": "9 calcium carbonate (CaCO3) with hydrochloric acid (HCl) HCl concentrations: left beaker is 0.5 mol/L, right beaker is 0.2 mol/L"
+      "title": "Concentration and Pressure",
+      "text": "Concentration and Pressure Increasing the concentration of a solution increases the rate of reaction. There are more particles in the same volume . So collisions between reactants become more likely . Increasing the pressure of a gas also increases the rate of a reaction. Particles are forced closer together, so effectively higher concentration So again, collisions between reactants become more likely . 9 LOW PRESSURE HIGH PRESSURE"
     },
     {
       "num": 10,
       "origNum": 10,
       "img": "/lessons/diff/pptx/chemistry-3b/slide-10.webp",
-      "title": "Surface Area",
-      "text": "Surface Area Increasing the surface area of a solid reactant increases rate of reaction A greater surface area of the reactant will be exposed to the other reactant Increases the number of collisions between reactants. 10"
+      "title": "10",
+      "text": "10 calcium carbonate (CaCO3) with hydrochloric acid (HCl) HCl concentrations: left beaker is 0.5 mol/L, right beaker is 0.2 mol/L"
     },
     {
       "num": 11,
       "origNum": 11,
       "img": "/lessons/diff/pptx/chemistry-3b/slide-11.webp",
-      "title": "Surface Area - practical",
-      "text": "Surface Area - practical Add chips of of calcium carbonate ( CaCO 3 ) to hydrochloric acid (HCl) and attach a gas syringe . Carbon dioxide ( CO 2 ) is released and collected in the gas syringe. Measure the rate of carbon dioxide produced. Divide the volume of CO 2 produced by the time taken . Repeat using powder calcium carbonate. Higher surface area - higher rate of reaction. 11"
+      "title": "Surface Area",
+      "text": "Surface Area Increasing the surface area of a solid reactant increases rate of reaction A greater surface area of the reactant will be exposed to the other reactant Increases the number of collisions between reactants. 11"
     },
     {
       "num": 12,
       "origNum": 12,
       "img": "/lessons/diff/pptx/chemistry-3b/slide-12.webp",
-      "title": "12",
-      "text": "12"
+      "title": "Surface Area - practical",
+      "text": "Surface Area - practical Add chips of of calcium carbonate ( CaCO 3 ) to hydrochloric acid (HCl) and attach a gas syringe . Carbon dioxide ( CO 2 ) is released and collected in the gas syringe. Measure the rate of carbon dioxide produced. Divide the volume of CO 2 produced by the time taken . Repeat using powder calcium carbonate. Higher surface area - higher rate of reaction. 12"
     },
     {
       "num": 13,
       "origNum": 13,
       "img": "/lessons/diff/pptx/chemistry-3b/slide-13.webp",
       "title": "13",
-      "text": "13 CaCO 3 CHIPS CaCO 3 POWDER Calcium carbonate chips have a relatively low surface area. The reaction with hydrochloric acid is slower . Calcium carbonate powder has a relatively high surface area. The reaction with hydrochloric acid is faster . CO 2 GAS COLLECTED CO 2 GAS COLLECTED"
+      "text": "13"
     },
     {
       "num": 14,
       "origNum": 14,
       "img": "/lessons/diff/pptx/chemistry-3b/slide-14.webp",
-      "title": "Catalysts",
-      "text": "Catalysts A catalyst is a substance that increases the rate of reaction Not used up during the reaction. Only small amounts of catalyst are needed 14"
+      "title": "14",
+      "text": "14 CaCO 3 CHIPS CaCO 3 POWDER Calcium carbonate chips have a relatively low surface area. The reaction with hydrochloric acid is slower . Calcium carbonate powder has a relatively high surface area. The reaction with hydrochloric acid is faster . CO 2 GAS COLLECTED CO 2 GAS COLLECTED"
     },
     {
       "num": 15,
       "origNum": 15,
       "img": "/lessons/diff/pptx/chemistry-3b/slide-15.webp",
-      "title": "15",
-      "text": "15"
+      "title": "Catalysts",
+      "text": "Catalysts A catalyst is a substance that increases the rate of reaction Not used up during the reaction. Only small amounts of catalyst are needed 15"
     },
     {
       "num": 16,
@@ -121,36 +121,43 @@
       "num": 17,
       "origNum": 17,
       "img": "/lessons/diff/pptx/chemistry-3b/slide-17.webp",
-      "title": "Catalysts and activation energy",
-      "text": "Catalysts and activation energy Activation energy ( E a ) : energy required for a reaction to begin. Catalysts decrease a reaction’s activation energy. They provide an alternative reaction pathway More particles now have the required activation energy needed for a reaction to proceed. 17"
+      "title": "17",
+      "text": "17"
     },
     {
       "num": 18,
       "origNum": 18,
       "img": "/lessons/diff/pptx/chemistry-3b/slide-18.webp",
-      "title": "Catalysts practical",
-      "text": "Catalysts practical Hydrogen peroxide (H 2 O 2 ) decomposes slowly into H 2 and O 2 Reaction rate is increased using a manganese oxide ( MnO 2 ) catalyst . Fill a conical flask with hydrogen peroxide and attach a gas syringe. Measure the rate of gas produced. Divide the volume of gas produced by the time taken . Repeat using a manganese oxide catalyst . This will lower the activation energy and so increase the reaction rate 18"
+      "title": "Catalysts and activation energy",
+      "text": "Catalysts and activation energy Activation energy ( E a ) : energy required for a reaction to begin. Catalysts decrease a reaction’s activation energy. They provide an alternative reaction pathway More particles now have the required activation energy needed for a reaction to proceed. 18"
     },
     {
       "num": 19,
       "origNum": 19,
       "img": "/lessons/diff/pptx/chemistry-3b/slide-19.webp",
-      "title": "19",
-      "text": "19 H 2 O 2 WITHOUT CATALYST H 2 O 2 WITH CATALYST Without the manganese oxide catalyst, hydrogen peroxide decomposes slowly . With the manganese oxide catalyst, hydrogen peroxide decomposes quickly . GAS COLLECTED GAS COLLECTED"
+      "title": "Catalysts practical",
+      "text": "Catalysts practical Hydrogen peroxide (H 2 O 2 ) decomposes slowly into H 2 and O 2 Reaction rate is increased using a manganese oxide ( MnO 2 ) catalyst . Fill a conical flask with hydrogen peroxide and attach a gas syringe. Measure the rate of gas produced. Divide the volume of gas produced by the time taken . Repeat using a manganese oxide catalyst . This will lower the activation energy and so increase the reaction rate 19"
     },
     {
       "num": 20,
       "origNum": 20,
       "img": "/lessons/diff/pptx/chemistry-3b/slide-20.webp",
       "title": "20",
-      "text": "20 H 2 O 2 WITH CATALYST With the manganese oxide catalyst, hydrogen peroxide decomposes quickly . GAS COLLECTED"
+      "text": "20 H 2 O 2 WITHOUT CATALYST H 2 O 2 WITH CATALYST Without the manganese oxide catalyst, hydrogen peroxide decomposes slowly . With the manganese oxide catalyst, hydrogen peroxide decomposes quickly . GAS COLLECTED GAS COLLECTED"
     },
     {
       "num": 21,
       "origNum": 21,
       "img": "/lessons/diff/pptx/chemistry-3b/slide-21.webp",
       "title": "21",
-      "text": "21"
+      "text": "21 H 2 O 2 WITH CATALYST With the manganese oxide catalyst, hydrogen peroxide decomposes quickly . GAS COLLECTED"
+    },
+    {
+      "num": 22,
+      "origNum": 22,
+      "img": "/lessons/diff/pptx/chemistry-3b/slide-22.webp",
+      "title": "22",
+      "text": "22"
     }
   ]
 }
