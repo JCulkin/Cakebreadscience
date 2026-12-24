@@ -11,18 +11,20 @@
 <link rel="stylesheet" href="/lessons/tags.css">
 <link rel="stylesheet" href="/lessons/assets/exam-bank.css">
 <style>
-.ps .xp-labels{display:grid;grid-template-columns:1fr 1fr;text-align:center;margin-top:8px;font:800 32px/1.15 'Barlow',Arial,sans-serif}
+.photo-bare{width:100%;object-fit:cover;border-radius:16px;box-shadow:0 8px 22px rgba(0,0,0,.15);display:block}
+.photo-cut{display:block;max-width:100%;object-fit:contain;mix-blend-mode:multiply;background:transparent;box-shadow:none;border-radius:0}
+.ps .cap-txt{font:700 28px/1.2 'Barlow',sans-serif;color:#475569;text-align:center}
 .ps .xp-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .ps .xp-b{font:800 28px/1 'Barlow',Arial,sans-serif;padding:12px 20px;border-radius:12px;border:3px solid #cbd5e1;background:#fff;color:#1e293b;cursor:pointer}
 .ps .xp-b.on{background:#111;color:#fff;border-color:#111}
 .ps .xp-panel{background:#fff;border:4px solid #0284c7;border-radius:18px;padding:24px 36px;width:100%;max-width:1160px;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.07)}
 </style>
 </head>
-<body class="subj-biology" data-status="draft" data-updated="2026-12-21" data-topic="biology/2h1" data-deck-ui="v2">
+<body class="subj-biology" data-status="draft" data-updated="2026-12-24" data-topic="biology/2h1" data-deck-ui="v2">
 <div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
 <header class="lhead">
   <div class="kick">IGCSE Biology · 2 Structures &amp; functions · Class Slides</div>
-  <h1>2h · Part 1: Transport in plants</h1>
+  <h1>2h · Part 1: <span>Transport in plants</span></h1>
   <div class="navrow"><a href="/lessons/">← All lessons</a><a href="index.html">📖 Revision Notes</a></div>
 </header>
 <div class="stripes"><i style="height:3px;background:var(--acc)"></i><i style="height:8px;background:var(--paper)"></i><i style="height:2px;background:#111"></i></div>
@@ -30,7 +32,7 @@
 <main class="launcher-wrap">
   <div class="launcher">
     <h2>Class Slides</h2>
-    <p>1600×900 interactive presentation for Transport in Plants: why unicellular organisms rely on diffusion while multicellular organisms need transport systems, vascular bundles, xylem (water &amp; mineral ions) and phloem (sucrose &amp; amino acids). (Edexcel IGCSE specification 2.51–2.54). Click <b>Start presentation</b> below, or press <b>F</b> once presenting for full screen.</p>
+    <p>Why unicellular organisms rely on diffusion while multicellular organisms need transport systems, vascular bundles, xylem (water &amp; mineral ions) and phloem (sucrose &amp; amino acids). Click <b>Start presentation</b> below, or press <b>F</b> once presenting for full screen.</p>
     <div class="l-acts">
       <button type="button" class="l-btn main" id="launchPresent">▶ Start presentation</button>
       <button type="button" class="l-btn" id="launchOverview">▦ All slides</button>
@@ -47,7 +49,6 @@
 </div>
 
 <div id="deck-src">
-
   <!-- S1: HERO TITLE SLIDE -->
   <section class="ps tslide" style="background:#08160d" data-nomatch>
     <img class="tbg" src="img/b2h1-hero.webp" alt="Backlit translucent oak leaf showing intricate branching emerald veins" style="object-position:center;object-fit:cover">
@@ -57,41 +58,38 @@
     </div>
   </section>
 
-  <!-- S2: UNICELLULAR VS MULTICELLULAR (SA+DA) -->
+  <!-- S2: UNICELLULAR VS MULTICELLULAR (2026 GD PARAMECIUM + OAK FOREST!) -->
   <section class="ps" data-nomatch>
     <h2>Why need <span class="em">transport systems</span>?</h2>
-    <div class="row" style="flex:1;align-items:center;gap:40px">
-      <div style="flex:.92;display:flex;flex-direction:column;align-items:center;gap:14px">
-        <img src="img/pptx-unicellular.webp" alt="Microscope image of a single-celled Paramecium bursaria" style="width:100%;max-height:430px;object-fit:cover;border-radius:16px;box-shadow:0 8px 22px rgba(0,0,0,.16)">
-        <div class="mid" style="font-size:28px;color:#444">Single-celled <i>Paramecium</i> — every part is close to the surface</div>
-      </div>
-      <div class="pt-stack" style="flex:1.08;gap:28px">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:34px;flex:1;align-items:center">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <img class="photo-bare" src="img/pptx-paramecium.webp" alt="Micrograph of a single-celled Paramecium organism" style="height:245px">
         <div class="pt-item" style="--pc:#15803d">
-          <div class="pt-b"><b style="color:var(--pc)">Unicellular organisms</b><br><b>Large SA:V ratio</b> and tiny diffusion distance — gases &amp; nutrients enter directly by <b>diffusion</b>. No transport system needed!</div>
+          <div class="pt-h">Unicellular (e.g. Paramecium)</div>
+          <div class="pt-b"><b>Large SA:V ratio</b> &amp; tiny diffusion distance → <b>diffusion alone</b> is fast enough!</div>
         </div>
-        <div class="pt-item" style="--pc:#c8001e" data-s="1">
-          <div class="pt-b"><b style="color:var(--pc)">Multicellular organisms</b><br><b>Small SA:V ratio</b> and cells buried deep inside — diffusion is <b>far too slow</b>, so they need a <b>mass transport system</b>!</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px" data-s="1">
+        <img class="photo-bare" src="img/pptx-oak-forest.webp" alt="Tall multicellular oak trees in a forest canopy" style="height:245px">
+        <div class="pt-item" style="--pc:#c8001e">
+          <div class="pt-h">Multicellular organisms</div>
+          <div class="pt-b"><b>Small SA:V ratio</b> &amp; deep cells → diffusion far too slow → need <b>mass transport</b>!</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- S3: PLANT TRANSPORT — VASCULAR BUNDLES (SA+DA) -->
+  <!-- S3: VASCULAR BUNDLES (2026 GD MACRO LEAF VEINS + STEM SVG!) -->
   <section class="ps" data-nomatch>
     <h2>Plant transport: <span class="em">vascular bundles</span></h2>
-    <div class="row" style="flex:1;align-items:center;gap:38px">
-      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:10px">
-        <img src="img/pptx-leaf-veins.webp" alt="Backlit oak leaf showing branching network of vascular veins" style="width:100%;max-height:430px;object-fit:contain;mix-blend-mode:multiply">
-        <div class="mid" style="font-size:28px;color:#444">Branching leaf veins reach close to every cell</div>
+    <div style="display:flex;gap:34px;align-items:center;flex:1;min-height:0">
+      <div style="flex:0.95;text-align:center">
+        <img class="photo-bare" src="img/pptx-veins-macro.webp" alt="Macro backlit green leaf showing branching network of vascular veins" style="max-height:380px">
+        <div class="cap-txt" style="margin-top:8px">Leaf veins reach every cell!</div>
       </div>
-      <div class="pt-stack" style="flex:1;gap:22px">
-        <div class="pt-item" style="--pc:#15803d">
-          <div class="pt-b">Plants move substances through a network of veins called <b>vascular bundles</b>, running from roots → stem → leaves.</div>
-        </div>
-        <div class="pt-item" style="--pc:#0284c7" data-s="1">
-          <div class="pt-b">Each vascular bundle contains two specialised vessels: <b>xylem</b> (inner) and <b>phloem</b> (outer).</div>
-        </div>
-        <div style="display:flex;align-items:center;gap:22px;padding-top:4px" data-s="1">
+      <div style="flex:1.05;display:flex;flex-direction:column;gap:18px">
+        <div class="pt-item" style="--pc:#15803d"><div class="pt-b"><b>Vascular bundles</b> run continuously from roots → stem → leaves.</div></div>
+        <div style="display:flex;align-items:center;gap:22px" data-s="1">
           <svg viewBox="0 0 220 220" width="180" height="180" role="img" aria-label="Cross-section of a plant stem showing ring of vascular bundles">
             <circle cx="110" cy="110" r="98" fill="#dcfce7" stroke="#15803d" stroke-width="5"/>
             <circle cx="110" cy="110" r="52" fill="#f0fdf4"/>
@@ -104,44 +102,71 @@
               <g transform="rotate(300)"><ellipse cx="0" cy="-70" rx="18" ry="12" fill="#d97706" stroke="#78350f" stroke-width="2.5"/><ellipse cx="0" cy="-56" rx="14" ry="11" fill="#0284c7" stroke="#0c4a6e" stroke-width="2.5"/></g>
             </g>
           </svg>
-          <div style="font:600 28px/1.4 'Barlow',Arial,sans-serif">
+          <div style="font:700 29px/1.4 'Barlow',Arial,sans-serif">
             <b>Stem cross-section</b><br>
-            <span style="color:#0284c7">● Xylem</span> (inside)<br>
-            <span style="color:#b45309">● Phloem</span> (outside)
+            <span style="color:#0284c7">● Xylem</span> (inner)<br>
+            <span style="color:#b45309">● Phloem</span> (outer)
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- S4: XYLEM VS PHLOEM (DA ONLY) -->
+  <!-- S4: XYLEM — WATER & MINERAL IONS (2026 GD ROOTS + WOODY STEM!) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2><span class="em">Xylem</span>: water &amp; mineral ions</h2>
+    <div style="display:flex;gap:34px;align-items:center;flex:1;min-height:0">
+      <div style="flex:0.85;display:flex;flex-direction:column;gap:14px;align-items:center">
+        <img class="photo-cut" src="img/pptx-seedling-hands.webp" alt="Hands holding a small plant with soil and roots" style="max-height:220px;margin:0 auto">
+        <img class="photo-cut" src="img/pptx-woody-stem.webp" alt="Woody plant stem strengthened by lignified xylem" style="max-height:200px;margin:0 auto">
+      </div>
+      <div class="pt-stack" style="flex:1.15;gap:20px">
+        <div class="pt-item" style="--pc:#0284c7"><div class="pt-b">Transports <b>water &amp; mineral ions</b> from roots to other parts of the plant.</div></div>
+        <div class="pt-item" style="--pc:#1565c0" data-s="1"><div class="pt-b"><b>One direction only (↑):</b> roots → stem → leaves!</div></div>
+        <div class="pt-item" style="--pc:#475569" data-s="2"><div class="pt-b"><b>Dead, hollow tubes</b> strengthened by woody <b>lignin</b>!</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S5: PHLOEM — SUCROSE & AMINO ACIDS (2026 GD GREEN LEAF VEINS + CUTAWAY!) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2><span class="em">Phloem</span>: sucrose &amp; amino acids</h2>
+    <div style="display:flex;gap:34px;align-items:center;flex:1;min-height:0">
+      <div style="flex:0.95;text-align:center">
+        <img class="photo-cut" src="img/b2h1-xylem-phloem.webp" alt="Cutaway of hollow xylem vessel on left and living sieve-plate phloem on right" style="max-height:420px;margin:0 auto">
+        <div style="display:grid;grid-template-columns:1fr 1fr;font:800 28px/1.15 'Barlow',sans-serif;margin-top:6px">
+          <span style="color:#0284c7">Xylem · ↑</span>
+          <span style="color:#b45309">Phloem · ↑↓</span>
+        </div>
+      </div>
+      <div class="pt-stack" style="flex:1.05;gap:18px">
+        <div class="pt-item" style="--pc:#b45309"><div class="pt-b">Transports soluble <b>sucrose &amp; amino acids</b> from leaves to all parts!</div></div>
+        <div class="pt-item" style="--pc:#15803d" data-s="1"><div class="pt-b"><b>Both directions (↑↓):</b> up to flowers/fruits &amp; down to roots!</div></div>
+        <div class="trap-box" data-s="2"><div><b>⚠ TRAP:</b> NEVER write <s>starch</s>! Starch is insoluble — phloem carries <b>sucrose</b>!</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S6: XYLEM VS PHLOEM AT A GLANCE (+ 2026 GD LEAF VEINS!) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <h2><span class="em">Xylem</span> vs <span class="em">phloem</span></h2>
-    <div class="row" style="flex:1;align-items:center;gap:36px">
-      <div style="flex:1;display:flex;flex-direction:column;align-items:center">
-        <img src="img/b2h1-xylem-phloem.webp" alt="Cutaway comparison of hollow lignified xylem vessel on left and living sieve-plate phloem tube on right" style="width:100%;max-height:460px;object-fit:contain;mix-blend-mode:multiply">
-        <div class="xp-labels" style="width:100%">
-          <span style="color:#0284c7">Xylem · ↑ One way</span>
-          <span style="color:#b45309">Phloem · ↑↓ Both ways</span>
-        </div>
-      </div>
-      <div class="pt-stack" style="flex:1;gap:28px">
-        <div class="pt-item" style="--pc:#0284c7">
-          <div class="pt-b"><b style="color:var(--pc)">Xylem</b><br>• Carries <b>water &amp; mineral ions</b><br>• <b>One way only</b>: roots → stem → leaves<br>• Dead, hollow lumen strengthened by <b>lignin</b></div>
-        </div>
-        <div class="pt-item" style="--pc:#b45309" data-s="1">
-          <div class="pt-b"><b style="color:var(--pc)">Phloem (translocation)</b><br>• Carries <b>sucrose &amp; amino acids</b><br>• <b>Both ways</b> (up &amp; down) from leaves to growing or storage regions<br>• Living cells with sieve plates</div>
-        </div>
+    <div style="display:flex;gap:28px;align-items:center;flex:1;min-height:0">
+      <table class="cmp" style="font-size:29px;flex:1.45">
+        <tr><th>Feature</th><th style="color:#0284c7">Xylem</th><th style="color:#b45309">Phloem</th></tr>
+        <tr><td><b>Carries</b></td><td><b>Water &amp; mineral ions</b></td><td><b>Sucrose &amp; amino acids</b></td></tr>
+        <tr data-s="1"><td><b>Direction</b></td><td><b>One way (↑)</b></td><td><b>Both ways (↑↓)</b></td></tr>
+        <tr data-s="2"><td><b>Cells</b></td><td>Dead, hollow, lignified</td><td>Living with sieve plates</td></tr>
+      </table>
+      <div style="flex:0.48">
+        <img class="photo-bare" src="img/pptx-veins-green.webp" alt="Close-up green leaf vascular veins" style="max-height:360px">
       </div>
     </div>
-    <aside class="t-note">
-      <h4>Exam trap</h4>
-      <p>Examiners reject <b>"starch"</b> in phloem — starch is insoluble and stored in roots/tubers; sugars are transported as soluble <b>sucrose</b>!</p>
-    </aside>
   </section>
 
-  <!-- S5: INTERACTIVE XYLEM VS PHLOEM MATCHER (DA) -->
+  <!-- S7: INTERACTIVE XYLEM VS PHLOEM MATCHER (DA) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <h2>Try it: <span class="em">xylem or phloem</span>?</h2>
@@ -159,7 +184,7 @@
     </div>
   </section>
 
-  <!-- S6: TRUE OR FALSE (DA) -->
+  <!-- S8: TRUE OR FALSE (DA) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <h2>True or false: <span class="em">plant transport</span></h2>
@@ -174,35 +199,31 @@
     </div>
   </section>
 
-  <!-- S7: HINGE CHECK — XYLEM & PHLOEM (DA ONLY) -->
+  <!-- S9: HINGE CHECK — XYLEM & PHLOEM (DA ONLY) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <i class="sico qc"></i>
     <h2>Check: <span class="em">xylem &amp; phloem</span></h2>
-    <div class="col" style="flex:1;justify-content:center;gap:18px">
-      <div class="mid" style="font-size:34px">A ring of outer <b>phloem</b> is stripped off around a tree trunk, leaving inner <b>xylem</b> intact. What happens first?</div>
+    <div class="col" style="flex:1;justify-content:center;gap:16px">
+      <div class="mid" style="font-size:33px">A ring of outer <b>phloem</b> is stripped off around a tree trunk, leaving inner <b>xylem</b> intact. What happens first?</div>
       <div class="opts hinge" style="grid-template-columns:1fr;font-size:31px;gap:12px">
         <div class="opt"><b>A</b><span>Leaves wilt immediately because water can no longer reach them</span></div>
         <div class="opt correct" data-s="1"><b>B</b><span>Leaves stay turgid, but <b>sucrose</b> cannot reach the roots so roots starve</span></div>
         <div class="opt"><b>C</b><span>Starch stops moving up from the roots into the leaves</span></div>
         <div class="opt"><b>D</b><span>Mineral ions cannot move down from the leaves to the soil</span></div>
       </div>
-      <div class="rule-strip" data-s="1">✓ Intact xylem keeps water &amp; minerals flowing UP; cut phloem blocks sucrose moving DOWN!</div>
+      <div class="rule-strip" data-s="1">✓ Intact xylem keeps water flowing UP; cut phloem blocks sucrose moving DOWN!</div>
     </div>
   </section>
 
-  <!-- S8–S15: EXAM QUESTIONS & SPLIT MARK SCHEMES (B2h-01 & B2h-02) -->
-  <section class="ps" data-nomatch><h2>Exam question: unicellular diffusion (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="B2h-01" data-part="a" data-view="question" data-nohd="1"></div></section>
-  <section class="ps" data-nomatch><h2>Mark scheme: unicellular diffusion (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="B2h-01" data-part="a" data-view="answer" data-nohd="1"></div></section>
-  <section class="ps" data-nomatch><h2>Exam Q: transport (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="B2h-01" data-part="b" data-view="question" data-nohd="1"></div></section>
-  <section class="ps" data-nomatch><h2>Mark scheme: multicellular transport (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="B2h-01" data-part="b" data-view="answer" data-nohd="1"></div></section>
+  <!-- S10–S15: LIVE EXAM BANK (B2h-01 & B2h-02) -->
+  <section class="ps" data-nomatch><h2>Exam Q1: <span class="em">unicellular diffusion</span></h2><div data-comp="examq" data-id="B2h-01" data-view="question" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: <span class="em">diffusion (a)</span></h2><div data-comp="examq" data-id="B2h-01" data-part="a" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: <span class="em">transport (b)</span></h2><div data-comp="examq" data-id="B2h-01" data-part="b" data-view="answer" data-nohd="1"></div></section>
 
-  <section class="ps" data-nomatch><i class="stag da"></i><h2>Exam Q: xylem/phloem (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="B2h-02" data-part="a" data-view="question" data-nohd="1"></div></section>
-  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: vessels (<span class="nt">a</span>)</h2><div data-comp="examq" data-id="B2h-02" data-part="a" data-view="answer" data-nohd="1"></div></section>
-  <section class="ps" data-nomatch><i class="stag da"></i><h2>Exam Q: tree ringing (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="B2h-02" data-part="b" data-view="question" data-nohd="1"></div></section>
-  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: ringing (<span class="nt">b</span>)</h2><div data-comp="examq" data-id="B2h-02" data-part="b" data-view="answer" data-nohd="1"></div></section>
-
-  <section class="ps" data-auto="quiz"></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Exam Q2: <span class="em">xylem &amp; phloem</span></h2><div data-comp="examq" data-id="B2h-02" data-view="question" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: <span class="em">vessels (a)</span></h2><div data-comp="examq" data-id="B2h-02" data-part="a" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: <span class="em">ringing (b)</span></h2><div data-comp="examq" data-id="B2h-02" data-part="b" data-view="answer" data-nohd="1"></div></section>
 </div>
 
 <script src="/js/diagrams.js"></script>

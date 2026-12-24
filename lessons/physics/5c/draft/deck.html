@@ -13,15 +13,22 @@
 <link rel="stylesheet" href="/lessons/tags.css">
 <link rel="stylesheet" href="/lessons/assets/exam-bank.css">
 <style>
+.photo-bare{width:100%;object-fit:cover;border-radius:16px;box-shadow:0 8px 22px rgba(0,0,0,.15);display:block}
+.photo-cut{display:block;max-width:100%;object-fit:contain;mix-blend-mode:multiply;background:transparent;box-shadow:none;border-radius:0}
+.ps .cap-txt{font:700 28px/1.2 'Barlow',sans-serif;color:#475569;text-align:center}
 .ps .gs-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 .ps .gs-b{font:800 28px/1 'Barlow',Arial,sans-serif;padding:12px 20px;border-radius:12px;border:3px solid #cbd5e1;background:#fff;color:#1e293b;cursor:pointer}
 .ps .gs-b.on{background:#111;color:#fff;border-color:#111}
 .ps .gs-panel{background:#fff;border:4px solid #0284c7;border-radius:18px;padding:24px 36px;width:100%;max-width:1160px;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.07)}
 .ps .gs-bar{height:44px;background:#e2e8f0;border-radius:12px;overflow:hidden;margin:16px 0}
 .ps .gs-fill{height:100%;transition:width .45s ease,background .45s ease;border-radius:12px}
+.ps .ep-ex{background:#fff;border:4px solid #0284c7;border-radius:18px;padding:22px 28px;display:flex;flex-direction:column;gap:14px}
+.ps .ep-ex .ep-h{font:900 34px/1.1 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;color:#0284c7}
+.ps .ep-ex .ep-step{font:600 32px/1.28 'Barlow',Arial,sans-serif;color:#1e293b}
+.ps .ep-ex .ep-ans{font:900 36px/1.15 'Barlow',Arial,sans-serif;color:#15803d;padding-top:8px;border-top:3px solid #e2e8f0}
 </style>
 </head>
-<body class="subj-physics" data-status="draft" data-updated="2026-12-21" data-topic="physics/5c" data-deck-ui="v2">
+<body class="subj-physics" data-status="draft" data-updated="2026-12-24" data-topic="physics/5c" data-deck-ui="v2">
 <div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
 <header class="lhead">
   <div class="kick">IGCSE Physics · 5 Solids, liquids and gases · Class Slides</div>
@@ -33,7 +40,7 @@
 <main class="launcher-wrap">
   <div class="launcher">
     <h2>Class Slides</h2>
-    <p>Random particle collisions and gas pressure, absolute zero (−273 °C = 0 K), the Kelvin scale and kinetic energy, pressure–temperature (p₁/T₁ = p₂/T₂) and Boyle's law (p₁V₁ = p₂V₂). (Edexcel IGCSE specification 5.15–5.22). Click <b>Start presentation</b> below, or press <b>F</b> once presenting for full screen.</p>
+    <p>Random particle collisions and gas pressure, absolute zero (−273 °C = 0 K), the Kelvin scale and kinetic energy, pressure–temperature (p₁/T₁ = p₂/T₂) and Boyle's law (p₁V₁ = p₂V₂). Click <b>Start presentation</b> below, or press <b>F</b> once presenting for full screen.</p>
     <div class="l-acts">
       <button type="button" class="l-btn main" id="launchPresent">▶ Start presentation</button>
       <button type="button" class="l-btn" id="launchOverview">▦ All slides</button>
@@ -52,39 +59,39 @@
 </div>
 
 <div id="deck-src">
-  <!-- S1: TITLE -->
-  <section class="ps tslide" data-nomatch>
-    <img class="tbg" src="img/p5c-hero.webp" alt="Stylised gas molecules moving randomly and colliding inside a sealed container">
-    <div class="tbox" style="max-width:780px">
+  <!-- S1: TITLE (HOT AIR BALLOON BURNER HERO!) -->
+  <section class="ps tslide" style="background:#0a0b0e" data-nomatch>
+    <img class="tbg" src="img/p5c-balloon.webp" alt="Golden propane burner flame blasting into a hot-air balloon at dusk" style="object-position:center;object-fit:cover">
+    <div class="tbox" style="max-width:740px">
       <div class="tkick">IGCSE Physics · Topic 5c</div>
       <h1>Ideal Gas<br><span class="em">Molecules</span></h1>
     </div>
   </section>
 
-  <!-- S2: PHOTO OPENER — HOT AIR BALLOON -->
+  <!-- S2: GAS UNDER PRESSURE (2026 GD AEROSOL + HELIUM TANK!) -->
   <section class="ps" data-nomatch>
-    <h2>Heating <span class="em">gas molecules</span></h2>
+    <h2>Gases <span class="em">under pressure</span></h2>
     <div style="display:flex;gap:34px;align-items:center;flex:1;min-height:0">
-      <div style="flex:1.1">
-        <img src="img/p5c-balloon.webp" alt="Golden propane burner flame blasting upward into the colourful envelope of a hot-air balloon at dusk" style="width:100%;max-height:500px;object-fit:cover;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.16)">
+      <div style="flex:0.88;display:flex;gap:20px;align-items:center;justify-content:center">
+        <img class="photo-cut" src="img/pptx-aerosol.webp" alt="Pressurised aerosol spray can" style="max-height:390px">
+        <img class="photo-cut" src="img/pptx-helium-tank.webp" alt="Pressurised red helium gas cylinder" style="max-height:390px">
       </div>
-      <div class="pt-stack" style="flex:0.9;gap:22px">
-        <div class="pt-item" style="--pc:#ea580c"><div class="pt-b">Heating air transfers energy to gas molecules → they move <b>much faster</b>!</div></div>
-        <div class="pt-item" style="--pc:#0284c7" data-s="1"><div class="pt-b">Faster molecules push outward harder, expanding the air so it becomes <b>less dense</b> and lifts the balloon!</div></div>
-        <div class="pt-item" style="--pc:#15803d" data-s="2"><div class="pt-b">If the container is <b>sealed &amp; rigid</b> instead, faster collisions raise the <b>pressure</b>!</div></div>
+      <div class="pt-stack" style="flex:1.12;gap:20px">
+        <div class="pt-item" style="--pc:#0284c7"><div class="pt-b">Gas molecules move in <b>fast, continuous, random motion</b>!</div></div>
+        <div class="pt-item" style="--pc:#dc2626" data-s="1"><div class="pt-b">Billions <b>collide with walls</b> every second → outward force ÷ area = <b>pressure</b>!</div></div>
+        <div class="pt-item" style="--pc:#ea580c" data-s="2"><div class="pt-b">Heating a sealed can speeds molecules up → <b>pressure rises dangerously!</b></div></div>
       </div>
     </div>
   </section>
 
-  <!-- S3: HOW GASES EXERT PRESSURE (SVG) -->
+  <!-- S3: HOW GASES EXERT PRESSURE (SVG + 2026 GD SOAP BUBBLE!) -->
   <section class="ps" data-nomatch>
     <h2>How gases exert <span class="em">pressure</span></h2>
-    <div style="display:flex;gap:30px;align-items:center;flex:1">
+    <div style="display:flex;gap:30px;align-items:center;flex:1;min-height:0">
       <div style="flex:0.95">
-        <svg viewBox="0 0 540 390" style="width:100%;height:auto;display:block" role="img" aria-label="Sealed rigid container with randomly moving gas particles colliding with the walls to exert outward force" font-family="Barlow,Arial,sans-serif">
+        <svg viewBox="0 0 540 390" style="width:100%;height:auto;display:block" role="img" aria-label="Sealed rigid container with randomly moving gas particles colliding with the walls" font-family="Barlow,Arial,sans-serif">
           <defs><marker id="gA" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker></defs>
           <rect x="70" y="55" width="400" height="270" rx="16" fill="#eff6ff" stroke="#1e293b" stroke-width="8"/>
-          <!-- Gas molecules + velocity arrows -->
           <g stroke="#dc2626" stroke-width="4" marker-end="url(#gA)">
             <line x1="150" y1="125" x2="94" y2="85"/>
             <line x1="270" y1="165" x2="345" y2="115"/>
@@ -99,20 +106,19 @@
           <text x="270" y="366" text-anchor="middle" font-size="22" font-weight="900" fill="#dc2626">Wall collisions → Force ÷ Area = Pressure</text>
         </svg>
       </div>
-      <div class="pt-stack" style="flex:1.05;gap:20px">
-        <div class="pt-item" style="--pc:#0284c7"><div class="pt-b">Gas molecules move in <b>continuous, fast, random motion</b> in all directions.</div></div>
-        <div class="pt-item" style="--pc:#dc2626" data-s="1"><div class="pt-b">Billions of molecules <b>collide with the container walls</b> every second, exerting a <b>force</b>.</div></div>
-        <div class="pt-item" style="--pc:#15803d" data-s="2"><div class="pt-b">Force ÷ wall area produces a steady outward <b>gas pressure</b> (<i>p</i> = <i>F</i> ÷ <i>A</i>)!</div></div>
+      <div style="flex:0.85;display:flex;flex-direction:column;gap:14px;align-items:center">
+        <img class="photo-bare" src="img/pptx-soap-bubble.webp" alt="Spherical iridescent soap bubble held round by equal outward gas pressure" style="max-height:280px;width:auto">
+        <div class="cap-txt">Equal collisions in every direction → sphere!</div>
       </div>
     </div>
   </section>
 
-  <!-- S4: ABSOLUTE ZERO & KELVIN SCALE -->
+  <!-- S4: ABSOLUTE ZERO & KELVIN SCALE (+ 2026 GD LORD KELVIN!) -->
   <section class="ps" data-nomatch>
     <h2><span class="em">Absolute zero</span> &amp; Kelvin</h2>
-    <div class="row" style="flex:1;align-items:center;gap:28px">
-      <div style="flex:1.08">
-        <svg viewBox="0 0 460 245" width="100%" height="260" role="img" aria-label="Pressure versus Celsius temperature graph extrapolated straight back to absolute zero at minus 273 degrees C" font-family="Barlow,Arial,sans-serif">
+    <div style="display:flex;gap:28px;align-items:center;flex:1;min-height:0">
+      <div style="flex:0.95">
+        <svg viewBox="0 0 460 245" width="100%" height="250" role="img" aria-label="Pressure versus Celsius temperature graph extrapolated straight back to absolute zero at minus 273 degrees C" font-family="Barlow,Arial,sans-serif">
           <line x1="236" y1="18" x2="236" y2="195" stroke="#64748b" stroke-width="4"/>
           <line x1="20" y1="190" x2="438" y2="190" stroke="#64748b" stroke-width="4"/>
           <line x1="60" y1="190" x2="236" y2="120" stroke="#dc2626" stroke-width="6" stroke-dasharray="10 6"/>
@@ -126,65 +132,75 @@
           </g>
         </svg>
       </div>
-      <div class="pt-stack" style="flex:.92;gap:20px">
-        <div class="pt-item" style="--pc:#dc2626"><div class="pt-b"><b>Absolute zero = −273 °C = 0 K:</b> particles stop moving (minimum KE → zero pressure)!</div></div>
-        <div class="pt-item" style="--pc:#0284c7" data-s="1"><div class="pt-b"><b>Converting:</b><br><b>K = °C + 273</b> · <b>°C = K − 273</b><br>(e.g. 20 °C = 293 K · 100 °C = 373 K)</div></div>
+      <div class="pt-stack" style="flex:0.95;gap:18px">
+        <div class="pt-item" style="--pc:#dc2626"><div class="pt-b"><b>Absolute zero = −273 °C = 0 K:</b> minimum KE → zero pressure!</div></div>
+        <div class="pt-item" style="--pc:#0284c7" data-s="1"><div class="pt-b"><b>K = °C + 273</b> · <b>°C = K − 273</b></div></div>
+      </div>
+      <div style="flex:0.42;text-align:center">
+        <img class="photo-bare" src="img/pptx-kelvin.webp" alt="Portrait of Lord Kelvin" style="max-height:260px">
+        <div class="cap-txt" style="margin-top:6px">Lord Kelvin</div>
       </div>
     </div>
   </section>
 
-  <!-- S5: TEMPERATURE & KINETIC ENERGY -->
+  <!-- S5: TEMPERATURE & KINETIC ENERGY (2026 GD VIGO BAY RECORD!) -->
   <section class="ps" data-nomatch>
     <h2>Temperature &amp; <span class="em">kinetic energy</span></h2>
-    <div class="pt-stack" style="flex:1;justify-content:center;gap:22px">
-      <div class="pt-item" style="--pc:#d97706"><div class="pt-b">Heating a gas increases the <b>average speed</b> of its molecules.</div></div>
-      <div class="pt-item" style="--pc:#0284c7" data-s="1"><div class="pt-b">The <b>Kelvin temperature (<i>T</i>)</b> of a gas is <b>directly proportional to the average kinetic energy</b> of its molecules!</div></div>
-      <div class="trap-box" data-s="2"><div><b>⚠ KELVIN TRAP:</b> Doubling <b>Kelvin</b> temperature (300 K → 600 K) doubles average KE — doubling °C (20 °C → 40 °C) does <b>NOT</b>!</div></div>
+    <div style="display:flex;gap:34px;align-items:center;flex:1;min-height:0">
+      <div style="flex:0.88;text-align:center">
+        <img class="photo-bare" src="img/pptx-vigo-bay.webp" alt="Vigo bay at twilight — 39 degrees C equals 312 K" style="max-height:320px">
+        <div class="cap-txt" style="margin-top:8px">Vigo record: 39 °C = 312 K!</div>
+      </div>
+      <div class="pt-stack" style="flex:1.12;gap:18px">
+        <div class="pt-item" style="--pc:#d97706"><div class="pt-b">Heating increases the <b>average speed</b> of gas molecules.</div></div>
+        <div class="pt-item" style="--pc:#0284c7" data-s="1"><div class="pt-b"><b>Kelvin temperature (<i>T</i>)</b> ∝ <b>average kinetic energy</b>!</div></div>
+        <div class="trap-box" data-s="2"><div><b>⚠ TRAP:</b> 300 K → 600 K doubles KE · 20 °C → 40 °C does <b>NOT</b>!</div></div>
+      </div>
     </div>
   </section>
 
-  <!-- S6: PRESSURE & TEMPERATURE (CONSTANT VOLUME) -->
+  <!-- S6: PRESSURE & TEMPERATURE (2026 GD CRUSHED BOTTLE!) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <h2>Pressure &amp; <span class="em">temperature</span></h2>
-    <div class="mid" style="font-size:32px;margin-bottom:14px">At constant volume, heating makes molecules move <b>faster</b> → collide with walls <b>more frequently AND harder</b> (<i>p</i> ∝ <i>T</i> in K):</div>
-    <div class="eq-card given" style="margin-bottom:16px">
-      <div class="eq-sym">
-        <span class="eq-frac"><span><i>p</i><sub>1</sub></span><span><i>T</i><sub>1</sub></span></span>
-        <span>=</span>
-        <span class="eq-frac"><span><i>p</i><sub>2</sub></span><span><i>T</i><sub>2</sub></span></span>
+    <div style="display:flex;gap:30px;align-items:center;flex:1;min-height:0">
+      <div style="flex:1.25;display:flex;flex-direction:column;gap:18px">
+        <div class="eq-card given">
+          <div class="eq-sym">
+            <span class="eq-frac"><span><i>p</i><sub>1</sub></span><span><i>T</i><sub>1</sub></span></span>
+            <span>=</span>
+            <span class="eq-frac"><span><i>p</i><sub>2</sub></span><span><i>T</i><sub>2</sub></span></span>
+          </div>
+        </div>
+        <div class="pt-stack" data-s="1" style="gap:14px">
+          <div class="pt-item" style="--pc:#c62828"><div class="pt-b"><b>KELVIN TRAP:</b> ALWAYS convert <b>°C + 273 = K</b> first!</div></div>
+          <div class="pt-item" style="--pc:#6a1b9a"><div class="pt-b"><b>3-mark chain:</b> hotter → faster → <b>more frequent + harder</b> wall hits!</div></div>
+        </div>
       </div>
-    </div>
-    <div class="eq-vars" data-s="1" style="grid-template-columns:1fr 1fr">
-      <div style="--vc:#1565c0"><b>Formula sheet (DA):</b> fixed mass &amp; volume</div>
-      <div style="--vc:#c62828"><b>KELVIN TRAP:</b> ALWAYS convert <b>°C + 273 = K</b> first!</div>
-      <div style="--vc:#005e22"><b>Pressure units:</b> Pa or kPa (just match both sides!)</div>
-      <div style="--vc:#6a1b9a"><b>3-mark explanation:</b> faster → more frequent + harder collisions</div>
+      <div style="flex:0.65;text-align:center">
+        <img class="photo-bare" src="img/pptx-crushed-bottle.webp" alt="Sealed plastic bottle crushed inward as the trapped air cooled and pressure dropped" style="max-height:370px;width:auto;margin:0 auto">
+        <div class="cap-txt" style="margin-top:6px">Cooled → lower pressure!</div>
+      </div>
     </div>
   </section>
 
-  <!-- S7: BOYLE'S LAW -->
+  <!-- S7: BOYLE'S LAW (2026 GD CRISPS BAG + BIKE PUMP!) -->
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
     <h2><span class="em">Boyle’s law</span>: pressure &amp; V</h2>
-    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px">
-      <div class="eq-card given">
-        <div class="eq-words"><span>constant temperature (DA):</span></div>
-        <div class="eq-sym"><i>p</i><sub>1</sub> × <i>V</i><sub>1</sub> = <i>p</i><sub>2</sub> × <i>V</i><sub>2</sub></div>
+    <div style="display:flex;gap:30px;align-items:center;flex:1;min-height:0">
+      <div style="flex:1.25;display:flex;flex-direction:column;gap:16px">
+        <div class="eq-card given">
+          <div class="eq-words"><span>constant temperature (DA):</span></div>
+          <div class="eq-sym"><span><i>p</i><sub>1</sub> × <i>V</i><sub>1</sub> = <i>p</i><sub>2</sub> × <i>V</i><sub>2</sub></span></div>
+        </div>
+        <div class="pt-item" style="--pc:#15803d" data-s="1">
+          <div class="pt-b">Halving volume at constant <i>T</i> keeps speed the same, but molecules hit walls <b>twice as often → pressure doubles</b> (<i>p</i> ∝ 1/<i>V</i>)!</div>
+        </div>
       </div>
-      <div class="row" style="align-items:center;gap:24px">
-        <div style="flex:.82">
-          <svg viewBox="0 0 320 175" width="100%" height="170" role="img" aria-label="Boyle's law inverse curve showing pressure dropping as volume increases" font-family="Barlow,Arial,sans-serif">
-            <line x1="42" y1="142" x2="306" y2="142" stroke="#64748b" stroke-width="4"/>
-            <line x1="42" y1="14" x2="42" y2="142" stroke="#64748b" stroke-width="4"/>
-            <path d="M58,22 Q100,116 296,130" fill="none" stroke="#15803d" stroke-width="6"/>
-            <text x="176" y="168" font-size="22" font-weight="800" fill="#444" text-anchor="middle">Volume V →</text>
-            <text x="20" y="80" font-size="22" font-weight="800" fill="#444" text-anchor="middle">p</text>
-          </svg>
-        </div>
-        <div class="pt-item" style="--pc:#15803d;flex:1.18" data-s="1">
-          <div class="pt-b">Halving volume at constant <i>T</i> keeps particle speed identical, but packs molecules twice as tightly → <b>twice as many wall collisions/s → pressure doubles</b> (<i>p</i> ∝ 1/<i>V</i>)!</div>
-        </div>
+      <div style="flex:0.68;display:flex;flex-direction:column;gap:12px;align-items:center">
+        <img class="photo-bare" src="img/pptx-crisps-bag.webp" alt="Bag of crisps puffed up at low cabin air pressure on an airplane" style="max-height:230px;width:auto">
+        <img class="photo-cut" src="img/pptx-bike-pump.webp" alt="Bicycle pump compressing air into a tyre" style="max-height:165px;margin:0 auto">
       </div>
     </div>
   </section>
@@ -208,23 +224,21 @@
     </div>
   </section>
 
-  <!-- S9: YOUR TURN (DA) -->
+  <!-- S9: WORKED MODEL — KELVIN TRAP (+ 2026 GD GLACIER!) -->
   <section class="ps" data-nomatch>
-    <i class="stag da"></i><i class="sico wb"></i>
-    <h2>Gas laws: <span class="em">your turn</span></h2>
-    <div class="ep-pair">
-      <div class="ep-ex">
-        <div class="ep-h">Worked example <span class="nt">(Kelvin trap)</span></div>
+    <i class="stag da"></i>
+    <h2>Worked model: <span class="em">the Kelvin trap</span></h2>
+    <div style="display:flex;gap:32px;align-items:center;flex:1;min-height:0">
+      <div class="ep-ex" style="flex:1.25">
+        <div class="ep-h">Worked example (car tyre)</div>
         <div class="ep-step">Tyre at <b>200 kPa</b> &amp; <b>27 °C</b> warms to <b>177 °C</b> (fixed V).</div>
-        <div class="ep-step">Convert to K: <i>T</i><sub>1</sub> = <b>300 K</b> · <i>T</i><sub>2</sub> = <b>450 K</b></div>
-        <div class="ep-step"><i>p</i><sub>2</sub> = 200 × (450 ÷ 300)</div>
-        <div class="ep-ans"><i>p</i><sub>2</sub> = 300 kPa</div>
+        <div class="ep-step" data-s="1">Convert: <i>T</i><sub>1</sub> = <b>300 K</b> · <i>T</i><sub>2</sub> = <b>450 K</b></div>
+        <div class="ep-step" data-s="2"><i>p</i><sub>2</sub> = 200 × (450 ÷ 300)</div>
+        <div class="ep-ans" data-s="2"><i>p</i><sub>2</sub> = 300 kPa</div>
       </div>
-      <div class="ep-try">
-        <div class="ep-h">Your turn (whiteboards)</div>
-        <div class="ep-step"><b>1.</b> <span class="ep-chg">60 cm<sup>3</sup></span> at <span class="ep-chg">100 kPa</span> → <span class="ep-chg">20 cm<sup>3</sup></span> (const T). Find <b><i>p</i><sub>2</sub></b>.<div data-s="1" style="color:#005e22;font-weight:800;margin-top:4px">→ <i>p</i><sub>2</sub> = (100 × 60) ÷ 20 = <b>300 kPa</b></div></div>
-        <div class="ep-step"><b>2.</b> <span class="ep-chg">120 kPa</span> at <span class="ep-chg">300 K</span> heated to <span class="ep-chg">400 K</span> (const V). Find <b><i>p</i><sub>2</sub></b>.<div data-s="2" style="color:#005e22;font-weight:800;margin-top:4px">→ <i>p</i><sub>2</sub> = 120 × (400 ÷ 300) = <b>160 kPa</b></div></div>
-        <div class="ep-step"><b>3.</b> <span class="ep-chg">200 kPa</span> at <span class="ep-chg">6.0 L</span> expands to <span class="ep-chg">100 kPa</span>. Find <b><i>V</i><sub>2</sub></b>.<div data-s="3" style="color:#005e22;font-weight:800;margin-top:4px">→ <i>V</i><sub>2</sub> = (200 × 6.0) ÷ 100 = <b>12 L</b></div></div>
+      <div style="flex:0.7;text-align:center">
+        <img class="photo-bare" src="img/pptx-glacier-hero.webp" alt="Vast frozen glacier icefield" style="max-height:360px">
+        <div class="cap-txt" style="margin-top:8px">Always convert °C → K!</div>
       </div>
     </div>
   </section>
@@ -233,22 +247,18 @@
   <section class="ps" data-nomatch>
     <i class="stag da"></i><i class="sico wb"></i>
     <h2>Whiteboards: <span class="em">gas equations</span></h2>
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:16px">
-      <div style="font:700 31px/1.25 'Barlow',sans-serif;color:#222">Solve <b>1 → 3</b> on your whiteboard — NEVER put <b>°C</b> into <b><i>p</i><sub>1</sub>/<i>T</i><sub>1</sub> = <i>p</i><sub>2</sub>/<i>T</i><sub>2</sub></b>!</div>
-      <span class="eq-pill given"><i>p</i><sub>1</sub><i>V</i><sub>1</sub>=<i>p</i><sub>2</sub><i>V</i><sub>2</sub></span>
-    </div>
     <div class="calc-drill">
       <div class="calc-drill-row" style="--pc:#1565c0">
-        <div class="calc-drill-q"><b>1. Direct SI:</b> A <b>4.0 L</b> balloon at <b>100 kPa</b> is squeezed to <b>2.5 L</b> (const T). Find new pressure.</div>
-        <div class="calc-drill-a" data-s="1"><i>p</i><sub>2</sub> = (100 × 4.0) ÷ 2.5 = <b>160 kPa</b></div>
+        <div class="calc-drill-q"><b>1.</b> 4.0 L, 100 kPa → 2.5 L (const T). <b><i>p</i><sub>2</sub></b>?</div>
+        <div class="calc-drill-a" data-s="1">(100×4.0)÷2.5 = <b>160 kPa</b></div>
       </div>
       <div class="calc-drill-row" style="--pc:#a85d00">
-        <div class="calc-drill-q"><b>2. Kelvin trap:</b> A canister at <b>150 kPa</b> &amp; <b>27 °C</b> is heated to <b>327 °C</b>. Find new pressure.</div>
-        <div class="calc-drill-a" data-s="2">300 K → 600 K (doubles!) → <i>p</i><sub>2</sub> = <b>300 kPa</b></div>
+        <div class="calc-drill-q"><b>2.</b> 150 kPa, 27 °C → 327 °C. <b><i>p</i><sub>2</sub></b>?</div>
+        <div class="calc-drill-a" data-s="2">300 K→600 K → <b>300 kPa</b></div>
       </div>
       <div class="calc-drill-row" style="--pc:#6a1b9a">
-        <div class="calc-drill-q"><b>3. Rearrange:</b> A gas at <b>100 kPa</b> &amp; <b>27 °C</b> reaches <b>150 kPa</b> (const V). Find final temperature in <b>°C</b>.</div>
-        <div class="calc-drill-a" data-s="3"><i>T</i><sub>2</sub> = 300 × (150 ÷ 100) = 450 K → 450 − 273 = <b>177 °C</b></div>
+        <div class="calc-drill-q"><b>3.</b> 100 kPa, 27 °C → 150 kPa. <b><i>T</i><sub>2</sub> (°C)</b>?</div>
+        <div class="calc-drill-a" data-s="3">450 K−273 = <b>177 °C</b></div>
       </div>
     </div>
   </section>
@@ -259,13 +269,13 @@
     <h2>Weird <span class="em">states of matter</span></h2>
     <div style="display:flex;gap:34px;align-items:center;flex:1;min-height:0">
       <div style="flex:0.95">
-        <img src="img/p5c-plasma.webp" alt="Glowing glass plasma globe emitting violet-blue ionised plasma filaments against black" style="width:100%;max-height:480px;object-fit:cover;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.22)">
+        <img class="photo-bare" src="img/p5c-plasma.webp" alt="Glowing glass plasma globe emitting violet-blue ionised plasma filaments" style="max-height:460px">
       </div>
       <div class="pt-stack" style="flex:1.05;gap:16px">
-        <div class="pt-item" style="--pc:#7c3aed"><div class="pt-b"><b>Plasma</b> (lightning, stars, plasma globes) — superheated ionised gas of free electrons &amp; positive ions.</div></div>
-        <div class="pt-item" style="--pc:#0284c7" data-s="1"><div class="pt-b"><b>Foam</b> (shaving foam, sponge) — tiny gas bubbles trapped inside a liquid or solid.</div></div>
-        <div class="pt-item" style="--pc:#15803d" data-s="2"><div class="pt-b"><b>Gel</b> (jelly, hair gel) — liquid trapped inside a microscopic solid mesh.</div></div>
-        <div class="pt-item" style="--pc:#d97706" data-s="3"><div class="pt-b"><b>Oobleck</b> (cornflour + water) — pours like a liquid, locks like a solid when hit!</div></div>
+        <div class="pt-item" style="--pc:#7c3aed"><div class="pt-b"><b>Plasma</b> (stars, lightning) — superheated ionised gas.</div></div>
+        <div class="pt-item" style="--pc:#0284c7" data-s="1"><div class="pt-b"><b>Foam</b> (shaving foam, sponge) — gas bubbles trapped in liquid/solid.</div></div>
+        <div class="pt-item" style="--pc:#15803d" data-s="2"><div class="pt-b"><b>Gel</b> (jelly) — liquid trapped in a solid mesh.</div></div>
+        <div class="pt-item" style="--pc:#d97706" data-s="3"><div class="pt-b"><b>Oobleck</b> — pours like a liquid, locks solid when hit!</div></div>
       </div>
     </div>
   </section>
@@ -295,7 +305,7 @@
       <div class="opt"><b>C</b> <span>No — pressure decreases when heated in a rigid canister</span></div>
       <div class="opt"><b>D</b> <span>Yes — average particle speed doubles every 20 °C</span></div>
     </div>
-    <div class="rule-strip" data-s="1">✓ ALWAYS convert °C → <b>Kelvin (+273)</b> first! Pressure is proportional to <b>Kelvin</b> temperature, NEVER Celsius!</div>
+    <div class="rule-strip" data-s="1">✓ ALWAYS convert °C → <b>Kelvin (+273)</b> first! Pressure ∝ <b>Kelvin</b>, NEVER Celsius!</div>
   </section>
 
   <!-- S14–S22: LIVE EXAM BANK (P5c-01, P5c-03, P5c-04) -->
