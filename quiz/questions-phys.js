@@ -2078,3 +2078,59 @@ M('P8.2-07', 'How does the scale of the Solar System compare with the Milky Way 
 MH('P8.8-06', 'Astronomers observe Star X (blue-white), the Sun (yellow) and Star Y (red). Which list orders them from coolest surface temperature to hottest?',
   ['Star Y (red) → the Sun (yellow) → Star X (blue-white)', 'Star X (blue-white) → the Sun (yellow) → Star Y (red)', 'The Sun (yellow) → Star Y (red) → Star X (blue-white)', 'Star Y (red) → Star X (blue-white) → the Sun (yellow)'],
   'Cooler stars (~3000 K) glow red, medium-temperature stars (~5800 K like the Sun) look yellow, and the hottest stars (> 10 000 K) shine blue-white.');
+
+/* ---------- Zero-hard L3 & thin-point upgrade (2026) ---------- */
+MH('P1.3-06', 'On a cyclist’s distance–time graph, the line slopes steeply upward for 20 s, becomes horizontal for 15 s, then slopes gently upward for 25 s. What happens during the horizontal section, and why?',
+  ['Stationary, because distance stays constant so gradient is zero', 'Constant speed, because a flat line shows zero acceleration here', 'Stationary, because the area under the flat section equals zero', 'Constant speed, because the cyclist coasts without pedalling forward'],
+  'On a distance–time graph, gradient equals speed: a horizontal line means distance does not change with time (gradient = 0), so the cyclist is stationary. A flat line above zero means constant velocity only on a velocity–time graph.');
+M('P1.6-05', 'A train moving at 24 m/s brakes uniformly with an acceleration of −1.5 m/s² until it stops. How long does it take to come to rest?',
+  ['16 s', '36 s', '22.5 s', '12 s'],
+  'Rearranging a = (v − u) ÷ t gives t = (v − u) ÷ a = (0 − 24) ÷ (−1.5) = 16 s. Multiplying 24 × 1.5 gives 36 s, which uses the rearranged equation backwards.');
+MH('P1.6-06', 'A sprinter slows down uniformly from 9.0 m/s to 3.0 m/s in 4.0 s after crossing the finish line. What is the sprinter’s acceleration?',
+  ['−1.5 m/s²', '+1.5 m/s²', '−2.25 m/s²', '−1.5 m/s'],
+  'Acceleration a = (v − u) ÷ t = (3.0 − 9.0) ÷ 4.0 = −1.5 m/s². The minus sign shows deceleration (slowing down), the unit is m/s² (not m/s), and −2.25 m/s² wrongly ignores the final speed 3.0 m/s.');
+MH('P1.12-07', 'A magnet held 3 cm above a wooden table pulls an iron paperclip upward until it lifts off the surface. Which statement correctly classifies the forces acting on the paperclip while it is still rising in mid-air?',
+  ['Magnetic pull and weight are non-contact; air resistance is a contact force', 'Magnetic pull and air resistance are non-contact; weight is a contact force', 'All three forces are non-contact, because the paperclip has left the table', 'Only gravity is non-contact, because magnets must touch iron to attract it'],
+  'Magnetic force and gravitational force (weight) are non-contact forces that act across a gap without touching. Air resistance is a contact force caused by air molecules colliding directly with the rising paperclip.');
+M('P1.17-05', 'A 1200 kg car has a forward driving force of 4200 N and a total resistive drag force of 600 N. What is the car’s acceleration?',
+  ['3.0 m/s²', '3.5 m/s²', '4.0 m/s²', '0.5 m/s²'],
+  'First find the resultant force: F = 4200 − 600 = 3600 N forward. Then a = F ÷ m = 3600 ÷ 1200 = 3.0 m/s². Using 4200 N directly ignores drag (giving 3.5 m/s²), and adding the forces gives 4.0 m/s².');
+MH('P1.17-06', 'A cyclist pedals along a flat road at a steady constant speed of 8.0 m/s while air resistance and friction oppose motion with a total force of 45 N. What forward driving force is needed, and why?',
+  ['45 N, because zero acceleration requires zero resultant force', 'Greater than 45 N, because steady motion requires a forward net force', '0 N, because an object moving at constant speed experiences no forces', '45 N, because the cyclist’s mass multiplies by 8.0 m/s to equal 45 N'],
+  'By F = ma, constant velocity means acceleration a = 0, so resultant force F = 0. Therefore the forward driving force must exactly balance the 45 N resistive force — a forward resultant force would make the cyclist accelerate.');
+MH('P1.19-06', 'A driver drives along a rain-soaked motorway while feeling tired after a long shift. Which row correctly links each factor to the part of total stopping distance it directly increases?',
+  ['Tiredness increases thinking distance; wet road increases braking distance', 'Wet road increases thinking distance; tiredness increases braking distance', 'Both factors increase thinking distance only, leaving braking unchanged', 'Both factors increase braking distance only, leaving thinking unchanged'],
+  'Stopping distance = thinking distance + braking distance. Tiredness lengthens reaction time (increasing thinking distance), while a wet road reduces tyre–road friction (increasing braking distance) — never swap driver and road factors.');
+M('P2.5-05', 'A 12 V portable cooler draws a current of 2.5 A for 4 minutes. How much electrical energy is transferred?',
+  ['7200 J', '120 J', '1800 J', '28 800 J'],
+  'Convert time to seconds first: t = 4 × 60 = 240 s. Then E = I × V × t = 2.5 × 12 × 240 = 7200 J. Forgetting to multiply minutes by 60 gives the common trap answer 120 J.');
+MH('P2.5-06', 'A 230 V electric heater transfers 69 kJ of electrical energy in 2 minutes. What current flows through the heater?',
+  ['2.5 A', '150 A', '0.15 A', '5.0 A'],
+  'Convert units first: E = 69 000 J and t = 2 × 60 = 120 s. Rearranging E = I × V × t gives I = 69 000 ÷ (230 × 120) = 2.5 A. Forgetting to convert minutes to seconds gives 150 A.');
+MH('P2.11-06', 'A thermistor is connected in series with a fixed resistor and a 6 V battery. As the room warms up from 10 °C to 35 °C, what happens to the thermistor’s resistance and the circuit current?',
+  ['Resistance decreases, so the current in the series circuit increases', 'Resistance increases, so the current in the series circuit decreases', 'Resistance decreases, so the current in the series circuit decreases', 'Resistance increases, so the current in the series circuit increases'],
+  'For a standard NTC thermistor, rising temperature causes its resistance to DECREASE. Lower total resistance for the same 6 V supply allows a LARGER current to flow (I = V ÷ R), opposite to a metal filament lamp.');
+M('P2.15-05', 'An LED torch draws a steady current of 250 mA for 4 minutes. How much electric charge flows through the LED?',
+  ['60 C', '1.0 C', '1000 C', '60 000 C'],
+  'Convert both units to SI first: I = 250 mA = 0.25 A and t = 4 × 60 = 240 s. Then Q = I × t = 0.25 × 240 = 60 C. Leaving time in minutes gives 1.0 C, and leaving current in mA gives 60 000 C.');
+MH('P2.15-06', 'In a simple series circuit, 180 C of charge passes through ammeter A₁ before a filament lamp in 1 minute. How much charge passes through ammeter A₂ after the lamp in the same minute, and why?',
+  ['180 C, because charge is conserved and current is equal around the loop', 'Less than 180 C, because the lamp uses up charge to produce light and heat', '180 C, because the lamp converts voltage into extra electrons after passing', '0 C, because all electric charge stops moving once energy is transferred'],
+  'Current is the rate of flow of charge (I = Q ÷ t = 3 A) and is identical everywhere in a series loop: the lamp transfers ENERGY from the charges, never using up the charges themselves.');
+MH('P5.17-05', 'A fixed mass of gas in a sealed cylinder is warmed from 27 °C to 54 °C. Does the average kinetic energy of the gas molecules double, and why?',
+  ['No, because Kelvin temperature rises only from 300 K to 327 K', 'Yes, because the Celsius temperature doubles from 27 °C to 54 °C', 'No, because Kelvin temperature falls from 300 K down to 219 K', 'Yes, because every 27 °C rise always doubles molecular kinetic energy'],
+  'Average kinetic energy is proportional to KELVIN temperature (K = °C + 273), not Celsius. Warming from 27 °C (300 K) to 54 °C (327 K) increases Kelvin temperature by only 9%; doubling KE would require 600 K (327 °C).');
+MH('P6.7-07', 'A student places two flat permanent magnets facing each other with a small gap between them to create a uniform magnetic field. Which arrangement works, and how do the field lines look in the gap?',
+  ['Opposite poles facing; parallel, equally spaced lines from N to S', 'Opposite poles facing; parallel, equally spaced lines from S to N', 'Like poles facing; parallel, equally spaced lines from N to S', 'Like poles facing; curved lines crowding tightly at the centre gap'],
+  'Placing opposite poles (N facing S) of two flat magnets close together creates a uniform field in the gap: straight, parallel, equally spaced lines pointing from North to South. Facing like poles creates a neutral point where fields cancel.');
+MH('P7.2-05', 'Two neutral atoms are represented as <span class="nuc"><sup>14</sup><sub>6</sub>C</span> and <span class="nuc"><sup>14</sup><sub>7</sub>N</span>. How do their sub-atomic particles compare, and are they isotopes of the same element?',
+  ['Not isotopes: different proton numbers (6 vs 7) and different neutrons (8 vs 7)', 'Isotopes of the same element: both share the identical mass number of 14', 'Not isotopes: both have 14 neutrons in the nucleus but different electron shells', 'Isotopes of carbon: both contain 6 protons inside the nucleus and 7 electrons'],
+  'In nuclide notation, the bottom number is protons (atomic number) and top − bottom is neutrons: ¹⁴₆C has 6 p, 8 n whereas ¹⁴₇N has 7 p, 7 n. Because their proton numbers differ, they are different elements, not isotopes.');
+M('P7.14-06', 'Why is an alpha (α) emitter such as americium-241 used inside a domestic smoke alarm rather than a gamma (γ) emitter?',
+  ['Alpha strongly ionises air and is easily blocked by smoke particles', 'Alpha penetrates walls easily so one alarm detects smoke in every room', 'Gamma rays are completely stopped by thin smoke, causing constant false alarms', 'Alpha has a half-life of only a few seconds so the alarm needs no battery'],
+  'Alpha particles are strongly ionising (creating a steady tiny ion current across the air gap) and have very short range, so smoke particles easily absorb them and trigger the alarm; gamma rays pass straight through smoke unaffected.');
+MH('P7.14-07', 'A paper mill uses a radioactive source and detector to monitor sheet thickness automatically. Which combination of radiation type and half-life is best, and why?',
+  ['Beta with a long half-life, so thickness changes count rate steadily', 'Beta with a very short half-life, so the count rate drops rapidly daily', 'Alpha with a long half-life, because alpha penetrates thick paper cleanly', 'Gamma with a long half-life, because paper absorbs almost all gamma rays'],
+  'Beta particles are partially absorbed by paper, so slight thickness changes measurably alter the detector count (alpha is blocked completely; gamma passes straight through). A long half-life keeps source activity steady without frequent replacement.');
+MH('P8.2-08', 'A student says: "The Milky Way is our Solar System, and the Universe is a single galaxy containing billions of stars." Which two corrections fix this statement?',
+  ['The Milky Way is our galaxy of billions of stars; the Universe holds billions of galaxies', 'The Milky Way is the entire Universe; each Solar System contains billions of bright stars', 'The Solar System is a galaxy of eight stars; the Universe holds eight large galaxies', 'The Milky Way contains only our Sun and Moon; the Universe contains just one galaxy'],
+  'Our Solar System (one star, the Sun, plus planets) is a tiny part of the Milky Way galaxy, which contains billions of stars. The Universe is a vast collection of billions of galaxies, not a single galaxy.');

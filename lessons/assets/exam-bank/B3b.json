@@ -1,0 +1,470 @@
+{
+  "topic": "B3b",
+  "subject": "biology",
+  "title": "Inheritance",
+  "spec": "B3.14–B3.39",
+  "questions": [
+    {
+      "id": "B3b-01",
+      "title": "Chromosomes, genes, alleles and inheritance terminology",
+      "spec": ["B3.14", "B3.15", "B3.19", "B3.20", "B3.22"],
+      "level": "foundation",
+      "stimulus": "In domestic rabbits, a single gene controls fur length. The allele for short fur (<b>L</b>) is dominant over the allele for long fur (<b>l</b>).",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Define",
+          "spec": ["B3.14"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Define the terms <b>genome</b> and <b>gene</b>.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "<b>Genome:</b> the <b>entire DNA</b> (complete set of genetic material) of an organism" },
+              { "code": "MP2", "text": "<b>Gene:</b> a <b>section of a molecule of DNA</b> that codes for a <b>specific protein</b>" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Describe",
+          "spec": ["B3.15", "B3.19"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Place <b>chromosome</b>, <b>gene</b>, <b>cell</b> and <b>nucleus</b> in order of size from largest to smallest, and state what is meant by the term <b>allele</b>.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Order (largest → smallest): <b>cell → nucleus → chromosome → gene</b>" },
+              { "code": "MP2", "text": "<b>Allele:</b> an <b>alternative form (version) of a gene</b>" }
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Explain",
+          "spec": ["B3.20"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "A rabbit has the genotype <b>Ll</b>. State its <b>phenotype</b> and explain why this rabbit is described as <b>heterozygous</b>.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Phenotype: <b>short fur</b> (because L is dominant over l)" },
+              { "code": "MP2", "text": "<b>Heterozygous</b> because it carries <b>two different alleles</b> of the gene (one dominant L and one recessive l)" }
+            ]
+          }
+        },
+        {
+          "label": "d",
+          "command": "Explain",
+          "spec": ["B3.22"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 1,
+          "text": "Unlike fur length in these rabbits, adult rabbit body mass varies smoothly across a wide range of values. State the genetic term for a phenotypic feature controlled by <b>many genes</b> acting together.",
+          "markScheme": {
+            "rule": "1 mark",
+            "points": [
+              { "code": "MP1", "text": "<b>Polygenic</b> inheritance" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "MIXED",
+      "marks": 7
+    },
+    {
+      "id": "B3b-02",
+      "title": "Monohybrid crosses and Punnett square probabilities",
+      "spec": ["B3.23", "B3.25", "B3.31"],
+      "level": "core",
+      "stimulus": "In guinea pigs, the allele for black coat colour (<b>B</b>) is dominant over the allele for white coat colour (<b>b</b>). The Punnett square shows a cross between two heterozygous black guinea pigs.",
+      "diagram": { "source": "dg", "maker": "punnett", "hard": false, "seed": 1 },
+      "parts": [
+        {
+          "label": "a",
+          "command": "State",
+          "spec": ["B3.23"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "From the Punnett square, state the expected <b>genotypic ratio</b> and <b>phenotypic ratio</b> of the offspring.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Genotypic ratio: <b>1 BB : 2 Bb : 1 bb</b>" },
+              { "code": "MP2", "text": "Phenotypic ratio: <b>3 black : 1 white</b>" }
+            ],
+            "reject": ["3 : 1 without stating which phenotype is 3 and which is 1 (accept if clearly linked)"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["B3.25", "B3.31"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 3,
+          "text": "State the percentage probability that an individual offspring from this cross is white, and explain why a real litter of 4 pups from these two parents might contain <b>2 black and 2 white</b> pups.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Probability of white (bb) = <b>25%</b> (or 1 in 4 / 0.25)" },
+              { "code": "MP2", "text": "<b>Fertilisation is random</b> (chance which sperm fuses with which egg)" },
+              { "code": "MP3", "text": "A <b>small sample size</b> (only 4 offspring) means actual ratios often differ from predicted theoretical ratios" }
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Predict",
+          "spec": ["B3.23", "B3.25"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "A breeder crosses a heterozygous black guinea pig (<b>Bb</b>) with a white guinea pig (<b>bb</b>). State the gametes produced by each parent and predict the probability of producing a white pup.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Gametes: <b>B, b</b> from Bb parent and <b>b, b</b> (or b) from bb parent → offspring genotypes <b>Bb, Bb, bb, bb</b>" },
+              { "code": "MP2", "text": "Probability of white pup (bb) = <b>50%</b> (or 1 in 2 / 0.5)" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 7
+    },
+    {
+      "id": "B3b-03",
+      "title": "Human sex determination and genetic versus environmental variation",
+      "spec": ["B3.26", "B3.27", "B3.33"],
+      "level": "core",
+      "stimulus": "Human sex is controlled by a single pair of sex chromosomes (XX in females, XY in males). Other human features are affected by genes, the environment, or both.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Complete",
+          "spec": ["B3.26", "B3.27"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "table-fill",
+          "marks": 3,
+          "text": "Complete the Punnett square for human sex determination and state the probability that a couple who already have three daughters will have a <b>boy</b> as their fourth child.",
+          "table": {
+            "headers": ["Gametes", "Father: X", "Father: Y"],
+            "rows": [
+              ["Mother: X", "(i) ………", "(ii) ………"],
+              ["Mother: X", "XX", "XY"]
+            ]
+          },
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "(i) <b>XX</b> (female) and (ii) <b>XY</b> (male)" },
+              { "code": "MP2", "text": "Probability of a boy = <b>50%</b> (or 1 in 2 / 0.5)" },
+              { "code": "MP3", "text": "Each fertilisation is an <b>independent random event</b> (previous children do not affect the next)" }
+            ],
+            "reject": ["higher than 50% because they are 'due' a boy"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["B3.33"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Classify <b>ABO blood group</b>, <b>a surgical scar</b> and <b>adult height</b> as caused by <i>genetic factors only</i>, <i>environmental factors only</i>, or <i>both</i>. Then explain why identical twins raised in different households have the same blood group but can differ in body mass.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "ABO blood group = <b>genetic only</b>; surgical scar = <b>environmental only</b>; adult height = <b>both genetic and environmental</b>" },
+              { "code": "MP2", "text": "Identical twins share the <b>exact same alleles / DNA</b>, so blood group (purely inherited) is identical" },
+              { "code": "MP3", "text": "Body mass is also influenced by <b>environmental factors</b> such as diet and exercise level" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 6
+    },
+    {
+      "id": "B3b-04",
+      "title": "Interpreting a family pedigree for a recessive disorder",
+      "spec": ["B3.24", "B3.25", "B3.27"],
+      "level": "higher",
+      "stimulus": "The family pedigree shows the inheritance of an inherited metabolic condition controlled by a single gene with alleles <b>N</b> and <b>n</b>.",
+      "diagram": { "source": "dg", "maker": "pedigree", "hard": false, "seed": 1 },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": ["B3.24"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "chain",
+          "marks": 2,
+          "text": "Explain how the pedigree proves that the condition is caused by a <b>recessive</b> allele.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "<b>Neither parent (1 nor 2) has the condition</b>, yet their child (<b>individual 3</b>) has the condition", "link": "so…" },
+              { "code": "MP2", "text": "Both parents must be <b>heterozygous carriers (Nn)</b> passing on a hidden recessive allele (<b>n</b>) to child 3 (<b>nn</b>)" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Deduce",
+          "spec": ["B3.24"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Deduce the genotypes of individuals <b>1</b>, <b>2</b> and <b>3</b>, and state the <b>two</b> possible genotypes of unaffected individual <b>4</b>.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Individual 1 = <b>Nn</b> and Individual 2 = <b>Nn</b>" },
+              { "code": "MP2", "text": "Individual 3 = <b>nn</b>" },
+              { "code": "MP3", "text": "Individual 4 could be <b>NN</b> or <b>Nn</b>" }
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Calculate",
+          "spec": ["B3.24", "B3.25", "B3.27"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 2,
+          "text": "Calculate the probability that parents <b>1</b> and <b>2</b> have a fifth child who is a <b>boy with the condition</b>.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "2 marks (M1, A1)",
+            "points": [
+              { "code": "M1", "text": "P(has condition, nn) = <b>1/4 (0.25)</b> AND P(boy, XY) = <b>1/2 (0.5)</b>" },
+              { "code": "A1", "text": "Combined probability = 1/4 × 1/2 = <b>1/8</b> (or <b>12.5%</b> / <b>0.125</b>)" }
+            ],
+            "reject": ["1/4 + 1/2 = 3/4"]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 7
+    },
+    {
+      "id": "B3b-05",
+      "title": "Mitosis, meiosis, chromosome numbers and random fertilisation",
+      "spec": ["B3.28", "B3.29", "B3.30", "B3.31", "B3.32"],
+      "level": "higher",
+      "stimulus": "Human body cells contain 46 chromosomes arranged in 23 pairs. Cells divide by either mitosis or meiosis depending on their function in the body.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Complete",
+          "spec": ["B3.28", "B3.30", "B3.32"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO1",
+          "kind": "table-fill",
+          "marks": 3,
+          "text": "Complete the table to compare <b>mitosis</b> and <b>meiosis</b> in humans.",
+          "table": {
+            "headers": ["Feature", "Mitosis", "Meiosis"],
+            "rows": [
+              ["Number of daughter cells formed from one parent cell", "2", "(i) ………"],
+              ["Number of chromosomes in each human daughter cell", "(ii) ……… (diploid)", "23 (haploid)"],
+              ["Genetic comparison of daughter cells", "Genetically identical", "(iii) ………"]
+            ]
+          },
+          "markScheme": {
+            "rule": "1 mark each (max 3)",
+            "points": [
+              { "code": "MP1", "text": "(i) <b>4</b>" },
+              { "code": "MP2", "text": "(ii) <b>46</b>" },
+              { "code": "MP3", "text": "(iii) <b>Genetically different</b> (non-identical)" }
+            ],
+            "reject": ["(ii) 23 pairs without 46? Accept 46 or 23 pairs", "(iii) half identical"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "State",
+          "spec": ["B3.29"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "State <b>two</b> biological processes in living organisms that rely on <b>mitosis</b>.",
+          "markScheme": {
+            "rule": "Any 2 from 4",
+            "points": [
+              { "code": "MP1", "text": "<b>Growth</b> (increasing cell number)" },
+              { "code": "MP2", "text": "<b>Repair / replacement</b> of damaged or worn-out tissues" },
+              { "code": "MP3", "text": "<b>Asexual reproduction</b> (or <b>cloning</b>)" }
+            ],
+            "reject": ["producing gametes / sperm / eggs"]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Explain",
+          "spec": ["B3.31"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain how <b>random fertilisation</b> produces genetic variation among children of the same two parents.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Each sperm and each egg carries a different combination of alleles" },
+              { "code": "MP2", "text": "<b>Any male gamete can fuse randomly with any female gamete</b>, creating a unique new combination of alleles in every zygote" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "MIXED",
+      "marks": 7
+    },
+    {
+      "id": "B3b-06",
+      "title": "Mutations, Darwinian natural selection and antibiotic resistance",
+      "spec": ["B3.34", "B3.38", "B3.39"],
+      "level": "stretch",
+      "stimulus": "A regional hospital monitored the percentage of bacterial wound infections caused by strains resistant to a common antibiotic over an 8-year period.",
+      "table": {
+        "headers": ["Year", "2018", "2020", "2022", "2024", "2026"],
+        "rows": [
+          ["Resistant infections (%)", "4", "11", "26", "48", "64"]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Define",
+          "spec": ["B3.34"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Define the term <b>mutation</b>.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "A <b>rare, random change</b> in the genetic material / DNA (or base sequence)" },
+              { "code": "MP2", "text": "That <b>can be inherited</b> (passed on to offspring / daughter cells)" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["B3.38"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "chain",
+          "marks": 4,
+          "text": "A population of pale desert lizards colonises an area covered by dark volcanic rock, where hawks hunt by sight. Use <b>Darwin's theory of evolution by natural selection</b> to explain how the lizard population becomes predominantly dark-coloured over many generations.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "4 marks",
+            "points": [
+              { "code": "MP1", "text": "There is <b>genetic variation</b> in skin colour within the lizard population (some individuals have alleles for darker skin)", "link": "so…" },
+              { "code": "MP2", "text": "Darker lizards are <b>better camouflaged</b> against the dark rock and less likely to be eaten by hawks (<b>selection pressure</b>)", "link": "so…" },
+              { "code": "MP3", "text": "Darker lizards are more likely to <b>survive and reproduce</b>", "link": "passing on…" },
+              { "code": "MP4", "text": "They <b>pass on the advantageous allele(s)</b> for dark skin to their offspring, so the frequency of the allele increases over many generations" }
+            ],
+            "reject": ["lizards choose/try to change colour to blend in", "lizards adapt during their lifetime"]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Explain",
+          "spec": ["B3.39"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "chain",
+          "marks": 3,
+          "text": "Using the hospital data, explain how antibiotic resistance increases in a bacterial population and why this makes bacterial infections harder to control.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "A <b>random mutation</b> gives some bacteria an allele for resistance to the antibiotic", "link": "when exposed…" },
+              { "code": "MP2", "text": "The antibiotic kills non-resistant bacteria, so <b>resistant bacteria survive, reproduce rapidly and pass on the resistance allele</b> (rising from 4% to 64%)", "link": "causing…" },
+              { "code": "MP3", "text": "Standard antibiotics no longer kill the strain, so infections spread / persist and require new or stronger drugs that are costly or unavailable" }
+            ],
+            "reject": ["bacteria become immune because they get used to the antibiotic", "antibiotics cause mutations"]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "MIXED",
+      "marks": 9
+    }
+  ]
+}

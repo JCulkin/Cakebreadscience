@@ -1,0 +1,387 @@
+{
+  "topic": "C4e",
+  "subject": "chemistry",
+  "title": "Synthetic polymers",
+  "spec": "C4.44–C4.47",
+  "questions": [
+    {
+      "id": "C4e-01",
+      "title": "Addition polymerisation and the repeat unit of poly(ethene)",
+      "spec": ["C4.44", "C4.45"],
+      "level": "foundation",
+      "stimulus": "Ethene molecules join together under high pressure with a catalyst to make poly(ethene). Four students drew candidate repeat units labelled <b>P, Q, R and S</b>.",
+      "diagram": { "source": "dg", "maker": "polymer", "hard": false, "seed": 7 },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Describe",
+          "spec": ["C4.44"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Describe what is meant by an <b>addition polymer</b>.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "A very <b>long-chain molecule</b> formed by joining up <b>many small molecules (monomers)</b>" },
+              { "code": "MP2", "text": "Monomers are unsaturated (contain a C=C double bond) and join with <b>no other product formed</b>" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["C4.45"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Identify which diagram (<b>P, Q, R or S</b>) shows the correct repeat unit of <b>poly(ethene)</b>, and explain why <b>Q</b> and <b>R</b> are both incorrect.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Correct repeat unit = <b>S</b>" },
+              { "code": "MP2", "text": "<b>Q</b> is wrong because it still shows a <b>C=C double bond</b> (the double bond must open to a C–C single bond)" },
+              { "code": "MP3", "text": "<b>R</b> is wrong because it is missing the <b>continuation / extension bonds</b> passing through the brackets" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 5
+    },
+    {
+      "id": "C4e-02",
+      "title": "Repeat units of poly(chloroethene), poly(propene) and PTFE",
+      "spec": ["C4.45"],
+      "level": "core",
+      "stimulus": "Poly(chloroethene) (PVC), poly(propene) and poly(tetrafluoroethene) (PTFE) are widely used synthetic addition polymers. The diagram shows four candidate repeat units for poly(chloroethene).",
+      "diagram": { "source": "dg", "maker": "polymer", "hard": false, "seed": 1 },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Identify",
+          "spec": ["C4.45"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Identify the correct repeat unit for <b>poly(chloroethene)</b> (<b>P, Q, R or S</b>) and state the specific error in candidate <b>P</b>.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Correct repeat unit = <b>S</b>" },
+              { "code": "MP2", "text": "<b>P</b> has a <b>fluorine (F) atom</b> instead of a <b>chlorine (Cl) atom</b>" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Describe",
+          "spec": ["C4.45"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Describe the structure of the repeat unit of <b>poly(propene)</b>, formed from propene (CH₂=CHCH₃).",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "A <b>C–C single bond</b> backbone with <b>continuation bonds</b> extending through square brackets (with subscript n)" },
+              { "code": "MP2", "text": "One carbon bonded to two <b>H</b> atoms and the other carbon bonded to one <b>H</b> atom and one <b>–CH₃</b> (methyl) group: <b>–[CH₂–CH(CH₃)]ₙ–</b>" }
+            ],
+            "reject": ["three carbon atoms in the backbone inside the brackets"]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Write",
+          "spec": ["C4.45"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Write the repeat unit formula of <b>poly(tetrafluoroethene)</b> (PTFE) and name the monomer from which it is made.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Repeat unit: <b>–[CF₂–CF₂]ₙ–</b> (C–C single bond, two F atoms on each carbon, continuation bonds through brackets)" },
+              { "code": "MP2", "text": "Monomer: <b>tetrafluoroethene</b> (C₂F₄)" }
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 6
+    },
+    {
+      "id": "C4e-03",
+      "title": "Deducing a monomer from a polymer chain",
+      "spec": ["C4.45", "C4.46"],
+      "level": "core",
+      "stimulus": "A section of a synthetic addition polymer chain is shown below:<br><code>–CH₂–CH(CH₃)–CH₂–CH(CH₃)–CH₂–CH(CH₃)–</code>",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Describe",
+          "spec": ["C4.46"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Describe the steps needed to deduce the structure of the <b>monomer</b> from any addition polymer's repeat unit.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Remove the brackets and the two <b>continuation / extension bonds</b>" },
+              { "code": "MP2", "text": "Convert the central <b>C–C single bond into a C=C double bond</b>, keeping all four attached atoms/groups unchanged" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Deduce",
+          "spec": ["C4.45", "C4.46"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 3,
+          "text": "From the polymer chain section above, deduce (i) the <b>repeat unit</b>, (ii) the <b>structural formula of the monomer</b>, and (iii) the <b>name of the polymer</b>.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "(i) Repeat unit: <b>–[CH₂–CH(CH₃)]–</b>" },
+              { "code": "MP2", "text": "(ii) Monomer structural formula: <b>CH₂=CHCH₃</b>" },
+              { "code": "MP3", "text": "(iii) Polymer name: <b>poly(propene)</b>" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "MIXED",
+      "marks": 5
+    },
+    {
+      "id": "C4e-04",
+      "title": "Environmental problems in the disposal of addition polymers",
+      "spec": ["C4.47"],
+      "level": "core",
+      "stimulus": "Each year, large quantities of discarded poly(ethene) packaging and PVC piping require disposal.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": ["C4.47"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "chain",
+          "marks": 2,
+          "text": "Explain why burying addition polymers in <b>landfill sites</b> creates a long-term waste problem.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Addition polymers are <b>chemically inert / unreactive</b> (strong C–C single bonds)", "link": "so…" },
+              { "code": "MP2", "text": "They are <b>non-biodegradable</b> (cannot be broken down by decomposers/bacteria) and persist in landfill for hundreds of years" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["C4.47"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain why <b>burning (incinerating)</b> waste addition polymers is also environmentally harmful.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Burning polymers can release <b>toxic gases</b> (e.g. carbon monoxide, or hydrogen chloride from PVC)" },
+              { "code": "MP2", "text": "Combustion releases <b>carbon dioxide</b>, a greenhouse gas contributing to global warming" }
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Suggest",
+          "spec": ["C4.47"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 1,
+          "text": "Suggest <b>one</b> way society can reduce the quantity of addition polymers sent to landfill or incinerators.",
+          "markScheme": {
+            "rule": "1 mark",
+            "points": [
+              { "code": "MP1", "text": "<b>Recycling</b> waste plastics / <b>reusing</b> plastic items / reducing single-use plastic consumption" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 5
+    },
+    {
+      "id": "C4e-05",
+      "title": "Unfamiliar monomers and comparing polymer properties",
+      "spec": ["C4.44", "C4.45", "C4.46", "C4.47"],
+      "level": "higher",
+      "stimulus": "Expanded polystyrene packaging is made by addition polymerisation of the monomer <b>phenylethene</b>, whose formula can be written as <b>CH₂=CH(C₆H₅)</b>.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Deduce",
+          "spec": ["C4.46"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Write the formula of the <b>repeat unit</b> of poly(phenylethene), and state how many monomer molecules joined to form a chain segment containing <b>6 backbone carbon atoms</b>.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Repeat unit: <b>–[CH₂–CH(C₆H₅)]–</b> (accept displayed form with C–C single bond and continuation bonds)" },
+              { "code": "MP2", "text": "<b>3</b> monomer units (each monomer contributes 2 backbone carbons)" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["C4.44", "C4.47"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain why liquid phenylethene rapidly decolourises bromine water whereas solid polystyrene does not.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Phenylethene monomer is <b>unsaturated</b> and contains a <b>C=C double bond</b> that reacts with bromine" },
+              { "code": "MP2", "text": "In polystyrene, the double bonds have opened into <b>C–C single bonds</b> so the polymer backbone is saturated and inert" }
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Compare",
+          "spec": ["C4.45", "C4.47"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Give the molecular formulae of the monomers used to make <b>PVC (poly(chloroethene))</b> and <b>PTFE</b>, and name one acidic toxic gas released when PVC is burned.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Chloroethene = <b>C₂H₃Cl</b> AND tetrafluoroethene = <b>C₂F₄</b> (both required)" },
+              { "code": "MP2", "text": "Toxic acidic gas from burning PVC: <b>hydrogen chloride (HCl)</b>" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "MIXED",
+      "marks": 6
+    },
+    {
+      "id": "C4e-06",
+      "title": "Polymer chain calculations and evaluating disposal routes",
+      "spec": ["C4.44", "C4.46", "C4.47"],
+      "level": "higher",
+      "stimulus": "A sample of poly(ethene) has an average relative formula mass (Mᵣ) of <b>42 000</b>. A local council is comparing three disposal routes for collected poly(ethene) waste.",
+      "table": {
+        "headers": ["Disposal route", "Key feature"],
+        "rows": [
+          ["Landfill", "Buried underground in lined pits; no combustion gases released"],
+          ["Incineration", "Burned to generate electricity; reduces solid waste volume by >90%"],
+          ["Recycling", "Sorted, washed, melted and remoulded into new plastic items"]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": ["C4.44", "C4.46"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 2,
+          "text": "Given that Mᵣ(C₂H₄) = <b>28</b>, calculate the number of ethene monomers joined in one polymer chain of Mᵣ 42 000, and explain why the total mass of poly(ethene) equals the mass of ethene reacted.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "2 marks",
+            "points": [
+              { "code": "M1", "text": "Number of monomers = 42 000 ÷ 28 = <b>1500</b>" },
+              { "code": "M2", "text": "Addition polymerisation produces <b>only one product</b> (no atoms are lost / 100% atom economy)" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Evaluate",
+          "spec": ["C4.47"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 3,
+          "text": "Evaluate the use of <b>incineration</b> compared with <b>landfill</b> for disposing of waste poly(ethene).",
+          "markScheme": {
+            "rule": "Any 3 from 4 (must include points for both routes for full marks)",
+            "points": [
+              { "code": "MP1", "text": "<b>Advantage of incineration:</b> saves landfill space AND transfers heat energy to generate electricity" },
+              { "code": "MP2", "text": "<b>Disadvantage of incineration:</b> releases greenhouse gas (CO₂) and potential toxic gases (e.g. CO from incomplete combustion)" },
+              { "code": "MP3", "text": "<b>Disadvantage of landfill:</b> poly(ethene) is inert and <b>non-biodegradable</b>, so it stays in the ground for centuries using up land" },
+              { "code": "MP4", "text": "<b>Advantage of landfill:</b> does not directly emit toxic combustion gases or CO₂ into the atmosphere" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 5
+    }
+  ]
+}

@@ -2014,3 +2014,50 @@ MH('C4.45-07', 'A student draws the repeat unit of poly(ethene) as –[CH₂=CH�
 MH('C4.47-07', 'Which combination explains BOTH why addition polymers persist for centuries in landfill AND why incinerating polymers like PVC causes pollution?',
   ['Inert C–C bonds resist bacterial enzymes, and burning PVC releases toxic HCl gas', 'Weak intermolecular forces stop rainwater dissolving plastics, and burning poly(ethene) releases radioactive radon gas', 'High density makes plastics sink below soil bacteria, and burning them absorbs oxygen needed by decomposers', 'Addition polymers reform C=C double bonds underground, and burning them produces pure ozone in the troposphere'],
   'Addition polymers have strong, chemically inert C–C and C–H bonds that decomposers cannot digest; incinerating them releases CO₂/CO and toxic gases such as HCl from PVC.');
+
+/* ---------- Zero-hard L3 & thin-point upgrade (2026) ---------- */
+M('C1.17-05', 'Gallium consists of 60% gallium-69 and 40% gallium-71. Without calculating the exact decimal, what can you predict about its relative atomic mass (Ar)?',
+  ['It lies between 69 and 70, closer to 69 than to 71', 'It equals exactly 70.0, halfway between 69 and 71', 'It lies between 70 and 71, closer to 71 than to 69', 'It equals 69.0, matching only the more common isotope'],
+  'Ar is a weighted mean: (60 × 69 + 40 × 71) ÷ 100 = 69.8. Because gallium-69 is more abundant than gallium-71, the weighted average is pulled closer to 69 — not halfway at 70.0.');
+MH('C1.17-06', 'Naturally occurring magnesium contains 79% magnesium-24, 10% magnesium-25 and 11% magnesium-26. What is its relative atomic mass (Ar) to 1 decimal place?',
+  ['24.3', '25.0', '25.7', '24.0'],
+  'Ar = (79 × 24 + 10 × 25 + 11 × 26) ÷ 100 = 2432 ÷ 100 = 24.32, which rounds to 24.3. Taking the unweighted average gives 25.0, which wrongly treats all three isotopes as equally abundant.');
+MH('C1.19-05', 'Potassium has atomic number 19 and lies in Group 1, Period 4 of the Periodic Table. Which electronic configuration is correct, and why?',
+  ['2.8.8.1, because the third shell fills to 8 before the fourth begins', '2.8.9, because the third shell holds all remaining electrons past ten', '2.8.8.1, because Group 1 means one shell and Period 4 means four outer', '1.8.8.2, because the innermost shell only holds one electron in Group 1'],
+  'For the first 20 elements, shell capacities follow 2, 8, 8, 2. Potassium (19 electrons) is in Period 4 (4 occupied shells) and Group 1 (1 outer electron), giving 2.8.8.1 rather than 2.8.9.');
+M('C1.19-06', 'An unknown element X is in Group 6, Period 3 of the Periodic Table. Which electronic configuration and atomic number match element X?',
+  ['2.8.6 (atomic number 16)', '2.6 (atomic number 8)', '2.8.3 (atomic number 13)', '2.8.8.6 (atomic number 24)'],
+  'Period 3 means 3 occupied shells and Group 6 means 6 electrons in the outer shell: 2.8.6, totalling 16 electrons (sulfur). Swapping group and period gives 2.8.3 (aluminium, Group 3 Period 3).');
+MH('C1.21-07', 'Element Z sits in Group 1, Period 1 of the Periodic Table, while element W sits in Group 1, Period 3. How are Z and W classified, and why?',
+  ['Z is a non-metal and W is a metal, because Z is hydrogen above the metals', 'Both Z and W are metals, because every element placed in Group 1 is a metal', 'Z is a metal and W is a non-metal, because reactivity increases down Group 1', 'Both Z and W are non-metals, because Period 1 and Period 3 contain only gases'],
+  'Element Z (atomic number 1) is hydrogen, a non-metal gas even though it sits above Group 1; element W (atomic number 11) is sodium, an alkali metal on the left of the stepped line.');
+M('C1.26-05', 'What is the relative formula mass (Mr) of magnesium nitrate, Mg(NO₃)₂? (Mg = 24, N = 14, O = 16)',
+  ['148', '86', '134', '100'],
+  'Inside the bracket NO₃ has mass 14 + (3 × 16) = 62. Multiplying the whole bracket by 2 gives 124, so Mr = 24 + 124 = 148. Forgetting to double nitrogen gives 134, and ignoring the bracket gives 86.');
+MH('C1.26-06', 'A metal carbonate has the formula M₂CO₃ and a relative formula mass (Mr) of 106. Given C = 12 and O = 16, what is the relative atomic mass (Ar) of metal M?',
+  ['23', '46', '39', '78'],
+  'The carbonate ion CO₃ has mass 12 + (3 × 16) = 60, leaving 106 − 60 = 46 for two M atoms. Dividing by 2 gives Ar(M) = 23 (sodium). Leaving the answer as 46 forgets the subscript 2 in M₂CO₃.');
+M('C1.28-05', 'A 0.25 mol sample of an unknown gas has a mass of 11.0 g. What is the relative molecular mass (Mr) of the gas?',
+  ['44', '2.75', '22', '88'],
+  'Rearranging moles = mass ÷ Mr gives Mr = mass ÷ moles = 11.0 ÷ 0.25 = 44 (matching CO₂). Multiplying 11.0 × 0.25 gives 2.75, which inverts the formula.');
+MH('C1.28-06', 'A limestone quarry processes 2.0 kg of pure calcium carbonate, CaCO₃ (Ca = 40, C = 12, O = 16). How many moles of CaCO₃ are in this sample?',
+  ['20 mol', '0.02 mol', '200 mol', '200 000 mol'],
+  'First convert 2.0 kg to 2000 g and find Mr(CaCO₃) = 40 + 12 + (3 × 16) = 100. Then moles = mass ÷ Mr = 2000 ÷ 100 = 20 mol. Getting 0.02 mol comes from forgetting to convert kilograms into grams.');
+MH('C1.44-07', 'In a molecule of carbon dioxide (O=C=O), each carbon atom (2.4) forms two double covalent bonds with oxygen atoms (2.6). How many electrons are shared in total within one CO₂ molecule, and how are they held?',
+  ['8 shared electrons, held by attraction to the two bonded nuclei', '4 shared electrons, held by attraction to the two bonded nuclei', '8 transferred electrons, held by attraction between C⁴⁺ and O²⁻', '4 transferred electrons, held by weak forces between molecules'],
+  'Each double covalent bond consists of 2 shared pairs (4 electrons), so two double bonds share 8 electrons in total. Covalent bonds involve sharing electrons between non-metals (not ion transfer) held by electrostatic attraction to both nuclei.');
+MH('C2.5-07', 'At 20 °C, chlorine is a pale green gas, bromine is a red-brown liquid and iodine is a grey-black solid. Why does the boiling point increase down Group 7?',
+  ['Larger molecules have stronger intermolecular forces needing more energy', 'Larger molecules have stronger covalent bonds inside X₂ needing more energy', 'Smaller atoms down the group pack closer, strengthening intermolecular forces', 'Halogen molecules become ionic lattices down the group, raising boiling point'],
+  'Going down Group 7, relative molecular mass increases so intermolecular forces between X₂ molecules grow stronger and require more energy to overcome. Boiling simple molecular halogens never breaks the covalent X–X bonds inside molecules.');
+MH('C2.29-07', 'Solution P has pH 2, Solution Q has pH 5 and Solution R has pH 13. A student claims Q is a stronger acid than P because 5 is larger than 2. Why is this student wrong?',
+  ['Lower pH means higher acidity, so P is strongly acidic and Q is weakly acidic', 'Higher pH means stronger acidity, so R (pH 13) is actually the strongest acid', 'Only pH 7 is strongly acidic, whereas pH 2 and pH 5 are both weakly alkaline', 'Both P and Q are equally strong acids, because any pH below 7 has equal H⁺'],
+  'On the 0–14 pH scale, acidity increases as pH DECREASES towards 0: pH 0–3 is strongly acidic (P), pH 4–6 is weakly acidic (Q), pH 7 is neutral, and pH 11–14 is strongly alkaline (R).');
+MH('C2.30-06', 'Dilute sodium hydroxide (pH 13) is added gradually to dilute hydrochloric acid (pH 1) containing universal indicator until the alkali is in excess. Which colour sequence is observed, and why is universal indicator suited to tracking this change?',
+  ['Red → orange/yellow → green → blue → purple, showing gradual pH change', 'Purple → blue → green → yellow → red, showing the pH steadily falling', 'Red → colourless → pink, because universal indicator contains one dye', 'Red directly to blue at pH 7, because it only distinguishes acid or alkali'],
+  'Starting in strong acid (red, pH 1), adding excess strong alkali raises pH through weak acid (orange/yellow), neutral (green, pH 7), weak alkali (blue) to strong alkali (purple). Universal indicator is a mixture of dyes giving a full pH colour spectrum, unlike litmus.');
+MH('C4.21-07', 'A student draws the unbranched alkane pentane (C₅H₁₂) and claims it contains 12 covalent bonds in total. Why is this claim incorrect?',
+  ['It has 16 covalent bonds: 12 C–H single bonds plus 4 C–C single bonds', 'It has 17 covalent bonds: 12 C–H single bonds plus 5 C–C single bonds', 'It has 15 covalent bonds: 12 C–H single bonds plus 3 C=C double bonds', 'It has 20 covalent bonds: each of the 5 carbons forms 4 separate C–H bonds'],
+  'In an unbranched chain of 5 carbon atoms there are 4 C–C single bonds linking the carbons, plus 12 C–H single bonds, giving 16 single covalent bonds in total. Counting only C–H bonds misses the carbon backbone, while 5 C–C bonds would form a ring.');
+MH('C4.24-06', 'Four organic compounds have the molecular formulae C₃H₈, C₄H₈, C₄H₁₀ and C₂H₅OH. Which compound belongs to the alkene homologous series, and why?',
+  ['C₄H₈, because it contains only C and H and fits the formula CₙH₂ₙ', 'C₄H₁₀, because alkenes contain two more hydrogens than twice the carbons', 'C₃H₈, because every hydrocarbon with an odd carbon number is an alkene', 'C₂H₅OH, because it contains six hydrogen atoms for two carbon atoms'],
+  'Alkenes are hydrocarbons (carbon and hydrogen ONLY) with the general formula CₙH₂ₙ: for n = 4 this gives C₄H₈ (butene). C₃H₈ and C₄H₁₀ fit CₙH₂ₙ₊₂ (alkanes), and C₂H₅OH contains oxygen so it is not a hydrocarbon.');

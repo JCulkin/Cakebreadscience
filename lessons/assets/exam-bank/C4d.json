@@ -1,0 +1,379 @@
+{
+  "topic": "C4d",
+  "subject": "chemistry",
+  "title": "Alkenes",
+  "spec": "C4.23–C4.28",
+  "questions": [
+    {
+      "id": "C4d-01",
+      "title": "Alkene functional group, general formula and unsaturation",
+      "spec": ["C4.23", "C4.24", "C4.25"],
+      "level": "foundation",
+      "stimulus": "The diagram shows the displayed formula of the simplest member of the alkene homologous series.",
+      "diagram": { "source": "dg", "maker": "displayed", "hard": false, "seed": 10 },
+      "parts": [
+        {
+          "label": "a",
+          "command": "State",
+          "spec": ["C4.23", "C4.24"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 3,
+          "text": "State (i) the <b>name</b> of the molecule shown, (ii) the <b>functional group</b> present in all alkenes, and (iii) the <b>general formula</b> of alkenes.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "(i) <b>Ethene</b>" },
+              { "code": "MP2", "text": "(ii) Carbon–carbon double bond: <b>&gt;C=C&lt;</b> (or C=C)" },
+              { "code": "MP3", "text": "(iii) <b>CₙH₂ₙ</b>" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["C4.25"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain why alkenes are classified as <b>unsaturated hydrocarbons</b>.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "<b>Hydrocarbon</b>: made of carbon and hydrogen atoms <b>only</b>" },
+              { "code": "MP2", "text": "<b>Unsaturated</b>: contain at least one <b>C=C double covalent bond</b>" }
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Explain",
+          "spec": ["C4.23", "C4.24"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 1,
+          "text": "Explain why there is no alkene with the formula CH₂ (n = 1).",
+          "markScheme": {
+            "rule": "1 mark",
+            "points": [
+              { "code": "MP1", "text": "A <b>C=C double bond</b> requires at least <b>two carbon atoms</b>" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 6
+    },
+    {
+      "id": "C4d-02",
+      "title": "Structures and isomers of alkenes up to C₄",
+      "spec": ["C4.26"],
+      "level": "core",
+      "stimulus": "The diagram shows the displayed formula of an alkene containing three carbon atoms.",
+      "diagram": { "source": "dg", "maker": "displayed", "hard": false, "seed": 5 },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Identify",
+          "spec": ["C4.26"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Name the alkene shown in the diagram and write its <b>structural formula</b>.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Name: <b>propene</b>" },
+              { "code": "MP2", "text": "Structural formula: <b>CH₂=CHCH₃</b> (accept CH₃CH=CH₂)" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Write",
+          "spec": ["C4.26"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Write the <b>structural formulae</b> and <b>names</b> of the two unbranched-chain isomers of <b>C₄H₈</b>.",
+          "markScheme": {
+            "rule": "3 marks (1 mark for both names; 1 mark each for correct structural formula)",
+            "points": [
+              { "code": "MP1", "text": "Names: <b>but-1-ene</b> AND <b>but-2-ene</b>" },
+              { "code": "MP2", "text": "but-1-ene: <b>CH₂=CHCH₂CH₃</b>" },
+              { "code": "MP3", "text": "but-2-ene: <b>CH₃CH=CHCH₃</b>" }
+            ],
+            "accept": ["accurately drawn displayed formulae"]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Write",
+          "spec": ["C4.26"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 1,
+          "text": "Write the structural formula of the <b>branched</b> alkene isomer with molecular formula <b>C₄H₈</b>.",
+          "markScheme": {
+            "rule": "1 mark",
+            "points": [
+              { "code": "MP1", "text": "<b>CH₂=C(CH₃)₂</b> (methylpropene)" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 6
+    },
+    {
+      "id": "C4d-03",
+      "title": "Testing for unsaturation using bromine water",
+      "spec": ["C4.25", "C4.28"],
+      "level": "core",
+      "stimulus": "Two unlabelled reagent bottles contain colourless liquid hydrocarbons: one is <b>hexane (C₆H₁₄)</b> and the other is <b>hex-1-ene (C₆H₁₂)</b>. A student adds 2 cm³ of bromine water to separate samples of Liquid P and Liquid Q and shakes both tubes.",
+      "table": {
+        "headers": ["Sample", "Initial appearance of bromine water", "Final appearance after shaking"],
+        "rows": [
+          ["Liquid P", "Orange-brown", "Stays orange-brown"],
+          ["Liquid Q", "Orange-brown", "Turns colourless immediately"]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Deduce",
+          "spec": ["C4.28"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Identify which sample (<b>P</b> or <b>Q</b>) is <b>hex-1-ene</b> and justify your answer using the observations.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "<b>Liquid Q</b> is hex-1-ene" },
+              { "code": "MP2", "text": "Alkenes <b>decolourise bromine water</b> (turns it from orange-brown to <b>colourless</b>), whereas alkanes (P) leave it orange-brown" }
+            ],
+            "reject": ["turns clear", "becomes discoloured"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["C4.25", "C4.28"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain, in terms of bonding, why Liquid Q reacts rapidly with bromine water whereas Liquid P does not.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Liquid Q (hex-1-ene) is <b>unsaturated</b> and contains a reactive <b>C=C double bond</b>" },
+              { "code": "MP2", "text": "Liquid P (hexane) is <b>saturated</b> and contains only C–C single bonds" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 4
+    },
+    {
+      "id": "C4d-04",
+      "title": "Addition reactions of alkenes with bromine",
+      "spec": ["C4.27"],
+      "level": "core",
+      "stimulus": "When gaseous alkenes are bubbled through bromine at room temperature, a rapid addition reaction produces a colourless dibromoalkane.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Write",
+          "spec": ["C4.27"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Write the balanced symbol equation for the reaction between <b>ethene</b> and <b>bromine</b>, and name the product formed.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "<b>C₂H₄ + Br₂ → C₂H₄Br₂</b>" },
+              { "code": "MP2", "text": "<b>1,2-dibromoethane</b> (accept dibromoethane)" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["C4.27"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Write the <b>structural formula</b> of the product formed when <b>propene</b> (CH₃CH=CH₂) reacts with bromine, and explain why this is an <b>addition</b> reaction rather than a substitution reaction.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Structural formula: <b>CH₃CHBrCH₂Br</b> (1,2-dibromopropane)" },
+              { "code": "MP2", "text": "The <b>C=C double bond opens up</b> into a C–C single bond and one Br atom bonds to each of the two carbon atoms" },
+              { "code": "MP3", "text": "<b>Only one product</b> is formed (no hydrogen atoms are replaced and no HBr is released)" }
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 5
+    },
+    {
+      "id": "C4d-05",
+      "title": "Comparing bromine reactions of alkanes and alkenes",
+      "spec": ["C4.27", "C4.28"],
+      "level": "higher",
+      "stimulus": "Both ethane (C₂H₆) and ethene (C₂H₄) can react with bromine under suitable conditions, but by different reaction types.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Complete",
+          "spec": ["C4.27"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "table-fill",
+          "marks": 4,
+          "text": "Complete the table comparing the reactions of <b>ethane</b> and <b>ethene</b> with bromine.",
+          "table": {
+            "headers": ["Feature", "Ethane + bromine", "Ethene + bromine"],
+            "rows": [
+              ["Type of reaction", "(i) ………", "Addition"],
+              ["Condition required", "Ultraviolet (UV) radiation", "(ii) ………"],
+              ["Number of products formed", "2", "(iii) ………"],
+              ["Balanced equation", "C₂H₆ + Br₂ → C₂H₅Br + HBr", "(iv) ………"]
+            ]
+          },
+          "markScheme": {
+            "rule": "1 mark per gap (max 4)",
+            "points": [
+              { "code": "MP1", "text": "(i) <b>Substitution</b> (accept mono-substitution)" },
+              { "code": "MP2", "text": "(ii) <b>Room temperature / no UV light needed</b>" },
+              { "code": "MP3", "text": "(iii) <b>1</b>" },
+              { "code": "MP4", "text": "(iv) <b>C₂H₄ + Br₂ → C₂H₄Br₂</b>" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Suggest",
+          "spec": ["C4.28"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 2,
+          "text": "Suggest why a student testing an unknown hydrocarbon with bromine water should observe the colour <b>immediately</b> and avoid leaving the test tube in direct sunlight.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Alkenes decolourise bromine water <b>immediately</b> without UV light" },
+              { "code": "MP2", "text": "In direct sunlight (UV radiation), an <b>alkane would also slowly react and decolourise</b> the bromine, causing a false positive" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "MIXED",
+      "marks": 6
+    },
+    {
+      "id": "C4d-06",
+      "title": "Deducing an alkene from Mr and predicting its dibromoalkane",
+      "spec": ["C4.24", "C4.26", "C4.27"],
+      "level": "higher",
+      "stimulus": "An unbranched hydrocarbon <b>W</b> decolourises bromine water immediately and has a relative formula mass (Mᵣ) of <b>56</b>. (Relative atomic masses: C = 12, H = 1, Br = 80.)",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": ["C4.24", "C4.26"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 3,
+          "text": "Use the alkene general formula <b>CₙH₂ₙ</b> to calculate the molecular formula of <b>W</b>, and give the name of <b>one</b> unbranched isomer of <b>W</b>.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "3 marks",
+            "points": [
+              { "code": "M1", "text": "12n + 2n = 56 → <b>14n = 56</b>" },
+              { "code": "M2", "text": "<b>n = 4</b>, so molecular formula = <b>C₄H₈</b>" },
+              { "code": "M3", "text": "<b>but-1-ene</b> OR <b>but-2-ene</b>" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Calculate",
+          "spec": ["C4.27"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 3,
+          "text": "Calculate the relative formula mass (Mᵣ) of the dibromoalkane formed when <b>W</b> reacts with bromine, and write the <b>structural formula</b> of the product formed if <b>W</b> is <b>but-2-ene</b>.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "3 marks",
+            "points": [
+              { "code": "M1", "text": "Product formula is C₄H₈Br₂: Mᵣ = 56 + (2 × 80)" },
+              { "code": "M2", "text": "Mᵣ = <b>216</b>" },
+              { "code": "M3", "text": "Structural formula from but-2-ene: <b>CH₃CHBrCHBrCH₃</b> (2,3-dibromobutane)" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "MIXED",
+      "marks": 6
+    }
+  ]
+}

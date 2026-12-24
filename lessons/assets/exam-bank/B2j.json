@@ -1,0 +1,435 @@
+{
+  "topic": "B2j",
+  "subject": "biology",
+  "title": "Co-ordination and response",
+  "spec": "B2.80–B2.94",
+  "questions": [
+    {
+      "id": "B2j-01",
+      "title": "Homeostasis, stimulus–response pathway and plant tropisms",
+      "spec": ["B2.80", "B2.81", "B2.82", "B2.83", "B2.84", "B2.85"],
+      "level": "foundation",
+      "stimulus": "All living organisms respond to changes in their environment. A student places a potted cress seedling beside a sunny window so light strikes it from one side only, and lays a second germinating seed horizontally in a dark cupboard.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Define",
+          "spec": ["B2.81", "B2.82"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Define <b>homeostasis</b>, giving <b>one</b> example in humans, and name the three components needed for any co-ordinated response.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Maintenance of a <b>constant internal environment</b> (example: <b>body temperature</b> OR <b>body water content</b>)" },
+              { "code": "MP2", "text": "A <b>stimulus</b>, a <b>receptor</b> and an <b>effector</b> (all three required)" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Describe",
+          "spec": ["B2.83", "B2.84"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Name the tropic response shown by (i) the <b>stem</b> growing towards the window light, and (ii) the <b>root</b> of the horizontal seed growing downwards.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "(i) <b>Positive phototropism</b> (maximises light absorption for photosynthesis)" },
+              { "code": "MP2", "text": "(ii) <b>Positive geotropism</b> (anchors plant and reaches water/mineral ions in soil)" }
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Explain",
+          "spec": ["B2.85"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "chain",
+          "marks": 3,
+          "text": "Explain the role of the plant hormone <b>auxin</b> in causing the cress stem to bend towards one-sided light.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Auxin is produced at the shoot tip and <b>accumulates / moves to the shaded side</b> of the stem", "link": "where…" },
+              { "code": "MP2", "text": "Auxin stimulates <b>cell elongation</b> on the shaded side", "link": "so…" },
+              { "code": "MP3", "text": "Cells on the shaded side grow <b>longer / faster</b> than cells on the lit side, causing the stem to bend towards the light" }
+            ],
+            "reject": ["auxin destroys or kills cells on the lit side", "auxin causes more cell division instead of elongation"]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 7
+    },
+    {
+      "id": "B2j-02",
+      "title": "Nervous versus hormonal communication and the CNS",
+      "spec": ["B2.86", "B2.87", "B2.88"],
+      "level": "core",
+      "stimulus": "Humans co-ordinate internal and external responses using two communication systems: the nervous system and the hormonal (endocrine) system.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Complete",
+          "spec": ["B2.86"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO1",
+          "kind": "table-fill",
+          "marks": 4,
+          "text": "Complete the table comparing <b>nervous</b> and <b>hormonal</b> communication.",
+          "table": {
+            "headers": ["Feature", "Nervous system", "Hormonal system"],
+            "rows": [
+              ["Type of signal", "(i) ………", "Chemical messengers (hormones)"],
+              ["Pathway to target", "Along nerves / neurones", "(ii) ………"],
+              ["Speed of response", "Very fast", "(iii) ………"],
+              ["Duration and area of effect", "Short-lived and localised", "(iv) ………"]
+            ]
+          },
+          "markScheme": {
+            "rule": "1 mark per gap (max 4)",
+            "points": [
+              { "code": "MP1", "text": "(i) <b>Electrical impulses</b>" },
+              { "code": "MP2", "text": "(ii) Dissolved / carried in the <b>blood (plasma)</b>" },
+              { "code": "MP3", "text": "(iii) <b>Slower</b>" },
+              { "code": "MP4", "text": "(iv) <b>Longer-lasting and more widespread</b> (affects multiple target organs)" }
+            ],
+            "reject": ["hormones act faster than nerves"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Describe",
+          "spec": ["B2.87", "B2.88"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Name the two organs that make up the <b>central nervous system (CNS)</b> and describe how sense organs trigger a rapid response via the CNS.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "CNS = <b>brain and spinal cord</b>" },
+              { "code": "MP2", "text": "Stimulation of <b>receptors</b> in sense organs sends <b>electrical impulses along nerves into the CNS</b> and then out to <b>effectors</b> (muscles/glands)" }
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 6
+    },
+    {
+      "id": "B2j-03",
+      "title": "Simple reflex arc and synaptic transmission",
+      "spec": ["B2.88", "B2.89", "B2.90"],
+      "level": "core",
+      "stimulus": "The diagram shows the reflex arc involved when a person accidentally touches a hot candle flame and rapidly pulls their hand away.",
+      "diagram": { "source": "dg", "maker": "reflex", "hard": false, "seed": 1 },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Describe",
+          "spec": ["B2.90"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Name structures <b>A</b>, <b>D</b> and <b>E</b>, and state the sequence in which an impulse travels from the finger to the arm muscle.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "<b>A = sensory neurone</b> and <b>D = relay neurone</b>" },
+              { "code": "MP2", "text": "<b>E = motor neurone</b> (2 marks for all three correct; 1 mark for any two correct)" },
+              { "code": "MP3", "text": "Order: <b>receptor → sensory neurone (A) → relay neurone (D) in spinal cord (C) → motor neurone (E) → effector (muscle)</b>" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["B2.89"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO1",
+          "kind": "chain",
+          "marks": 3,
+          "text": "Gap <b>B</b> is a <b>synapse</b> between two neurones. Explain how a signal is transmitted across gap <b>B</b>.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Arrival of an electrical impulse triggers release of a chemical <b>neurotransmitter</b> into the synaptic gap", "link": "which…" },
+              { "code": "MP2", "text": "<b>Diffuses across the synapse</b> (gap)", "link": "and…" },
+              { "code": "MP3", "text": "Binds to receptors on the next neurone, triggering a <b>new electrical impulse</b>" }
+            ],
+            "reject": ["an electrical spark jumps directly across the synapse"]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Explain",
+          "spec": ["B2.90"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 1,
+          "text": "Explain why this withdrawal reflex is automatic and does not wait for a conscious decision from the brain.",
+          "markScheme": {
+            "rule": "1 mark",
+            "points": [
+              { "code": "MP1", "text": "Makes the response <b>much faster</b>, protecting the hand from serious tissue damage / burning" }
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 7
+    },
+    {
+      "id": "B2j-04",
+      "title": "Structure of the eye, iris reflex and accommodation",
+      "spec": ["B2.91", "B2.92"],
+      "level": "core",
+      "stimulus": "The diagram shows a horizontal section through a human eye.",
+      "diagram": { "source": "dg", "maker": "eye", "hard": false, "seed": 2 },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Identify",
+          "spec": ["B2.91"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Name structures <b>A</b> and <b>D</b>, and state the function of each.",
+          "markScheme": {
+            "rule": "2 marks (name + function for each)",
+            "points": [
+              { "code": "MP1", "text": "<b>A = retina</b>: contains <b>light-sensitive receptor cells</b> (rods and cones) that detect light and send impulses to the optic nerve" },
+              { "code": "MP2", "text": "<b>D = cornea</b>: transparent front layer that <b>refracts / bends light</b> entering the eye" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Describe",
+          "spec": ["B2.92"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Describe how structure <b>C</b> (the iris) responds when a person steps from a dark room into bright sunlight.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "<b>Circular muscles contract</b> and <b>radial muscles relax</b>" },
+              { "code": "MP2", "text": "The <b>pupil becomes smaller (constricts)</b> so less light enters the eye, protecting the retina from damage" }
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Explain",
+          "spec": ["B2.92"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "chain",
+          "marks": 3,
+          "text": "Explain how structures <b>E</b> (ciliary muscle) and <b>B</b> (suspensory ligaments) change the lens when shifting focus from a distant mountain to a <b>nearby book</b>.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "<b>Ciliary muscles (E) contract</b>", "link": "causing…" },
+              { "code": "MP2", "text": "<b>Suspensory ligaments (B) to slacken / loosen</b>", "link": "so…" },
+              { "code": "MP3", "text": "The lens becomes <b>thicker / more convex / more rounded</b>, refracting diverging light rays more strongly onto the retina" }
+            ],
+            "reject": ["suspensory ligaments contract"]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 7
+    },
+    {
+      "id": "B2j-05",
+      "title": "Thermoregulation by the skin: vasodilation, vasoconstriction and sweating",
+      "spec": ["B2.81", "B2.93"],
+      "level": "higher",
+      "stimulus": "A sports scientist monitors a healthy adult's skin responses in three different conditions.",
+      "table": {
+        "headers": ["Condition", "Core body temp (°C)", "Sweat rate (cm³/h)", "Blood flow near skin surface"],
+        "rows": [
+          ["Resting at 20 °C", "37.0", "25", "Moderate"],
+          ["Running at 28 °C", "37.4", "950", "Very high"],
+          ["Standing at 4 °C", "36.8", "5", "Very low"]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": ["B2.93"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "chain",
+          "marks": 3,
+          "text": "Explain how <b>sweating</b> and <b>vasodilation</b> help return core temperature to 37.0 °C when running at 28 °C.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Sweat glands secrete more sweat; water <b>evaporates</b> from the skin surface, transferring heat energy away from the body", "link": "while…" },
+              { "code": "MP2", "text": "<b>Arterioles</b> supplying skin surface capillaries <b>dilate (vasodilation)</b>", "link": "so…" },
+              { "code": "MP3", "text": "More warm blood flows close to the skin surface, increasing <b>heat loss by radiation</b>" }
+            ],
+            "reject": ["capillaries vasodilate", "blood vessels move closer to the skin surface"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["B2.93"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain how the skin reduces heat loss when the person stands outside at <b>4 °C</b>.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "<b>Arterioles</b> leading to skin capillaries narrow (<b>vasoconstriction</b>), reducing blood flow near the surface so less heat is lost by radiation" },
+              { "code": "MP2", "text": "Sweat glands greatly <b>reduce sweating</b> so very little heat is lost by evaporation" }
+            ],
+            "reject": ["blood vessels move deeper into the skin"]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Explain",
+          "spec": ["B2.81"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 1,
+          "text": "Explain why keeping core body temperature close to <b>37 °C</b> is vital for human survival.",
+          "markScheme": {
+            "rule": "1 mark",
+            "points": [
+              { "code": "MP1", "text": "37 °C is the <b>optimum temperature for human enzymes</b>; overheating denatures enzymes and cooling slows metabolic reactions too much" }
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 6
+    },
+    {
+      "id": "B2j-06",
+      "title": "Human hormones: sources, roles and physiological effects",
+      "spec": ["B2.94"],
+      "level": "higher",
+      "stimulus": "Endocrine glands secrete hormones directly into the bloodstream to regulate blood glucose, stress responses and reproductive development.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Complete",
+          "spec": ["B2.94"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO1",
+          "kind": "table-fill",
+          "marks": 4,
+          "text": "Complete the table naming the endocrine source or main role of each hormone.",
+          "table": {
+            "headers": ["Hormone", "Source (gland)", "Main role / effect"],
+            "rows": [
+              ["Adrenaline", "Adrenal glands", "(i) ………"],
+              ["Insulin", "(ii) ………", "Lowers blood glucose by stimulating liver/muscles to convert glucose to glycogen"],
+              ["Testosterone", "Testes", "(iii) ………"],
+              ["Progesterone", "(iv) ………", "Maintains the thickened lining of the uterus"]
+            ]
+          },
+          "markScheme": {
+            "rule": "1 mark per gap (max 4)",
+            "points": [
+              { "code": "MP1", "text": "(i) Prepares body for <b>fight-or-flight</b>: increases heart rate / breathing rate / blood glucose / diverts blood to skeletal muscles" },
+              { "code": "MP2", "text": "(ii) <b>Pancreas</b>" },
+              { "code": "MP3", "text": "(iii) Controls development of <b>male secondary sexual characteristics</b> (e.g. facial hair, deeper voice, muscle development)" },
+              { "code": "MP4", "text": "(iv) <b>Ovaries</b> (also placenta during pregnancy)" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "State",
+          "spec": ["B2.94"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "State the gland that secretes <b>oestrogen</b>, and describe <b>two</b> roles of oestrogen in the human body.",
+          "markScheme": {
+            "rule": "2 marks (1 for source + 1 for two roles, or 2 distinct roles with correct source)",
+            "points": [
+              { "code": "MP1", "text": "Source: <b>ovaries</b>; Role 1: causes development of <b>female secondary sexual characteristics</b> (e.g. breast development, widening of hips)" },
+              { "code": "MP2", "text": "Role 2: causes <b>repair and thickening of the uterus lining</b> during the menstrual cycle" }
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 6
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "updated": "2026-12-03",
+  "updated": "2026-12-24",
   "note": "100% original synthetic Edexcel-style exam questions with explicit Single + Double Award (SA+DA) vs Double Award only (DA) labelling, CORMS/Show-that/AO3 mark schemes, and live diagrams.js visuals. Zero past-paper content.",
   "topics": [
     {
@@ -37,10 +37,10 @@
       "file": "B2b.json",
       "questions": 6,
       "marks": 33,
-      "saQuestions": 5,
-      "daOnlyQuestions": 1,
-      "saMarks": 22,
-      "daOnlyMarks": 11
+      "saQuestions": 6,
+      "daOnlyQuestions": 0,
+      "saMarks": 33,
+      "daOnlyMarks": 0
     },
     {
       "code": "B2c",
@@ -63,10 +63,10 @@
       "file": "B2d.json",
       "questions": 6,
       "marks": 35,
-      "saQuestions": 3,
-      "daOnlyQuestions": 3,
-      "saMarks": 17,
-      "daOnlyMarks": 18
+      "saQuestions": 6,
+      "daOnlyQuestions": 0,
+      "saMarks": 35,
+      "daOnlyMarks": 0
     },
     {
       "code": "B2e1",
@@ -74,12 +74,12 @@
       "title": "Nutrition in plants",
       "spec": "B2.18–B2.23",
       "file": "B2e1.json",
-      "questions": 4,
-      "marks": 27,
-      "saQuestions": 4,
-      "daOnlyQuestions": 0,
-      "saMarks": 24,
-      "daOnlyMarks": 3
+      "questions": 6,
+      "marks": 39,
+      "saQuestions": 5,
+      "daOnlyQuestions": 1,
+      "saMarks": 30,
+      "daOnlyMarks": 9
     },
     {
       "code": "B2e2",
@@ -87,12 +87,12 @@
       "title": "Nutrition in humans",
       "spec": "B2.24–B2.32",
       "file": "B2e2.json",
-      "questions": 2,
-      "marks": 13,
-      "saQuestions": 1,
-      "daOnlyQuestions": 1,
-      "saMarks": 4,
-      "daOnlyMarks": 9
+      "questions": 6,
+      "marks": 38,
+      "saQuestions": 2,
+      "daOnlyQuestions": 4,
+      "saMarks": 6,
+      "daOnlyMarks": 32
     },
     {
       "code": "B2f",
@@ -102,10 +102,10 @@
       "file": "B2f.json",
       "questions": 6,
       "marks": 31,
-      "saQuestions": 4,
-      "daOnlyQuestions": 2,
-      "saMarks": 20,
-      "daOnlyMarks": 11
+      "saQuestions": 6,
+      "daOnlyQuestions": 0,
+      "saMarks": 31,
+      "daOnlyMarks": 0
     },
     {
       "code": "B2g",
@@ -115,10 +115,10 @@
       "file": "B2g.json",
       "questions": 6,
       "marks": 37,
-      "saQuestions": 3,
-      "daOnlyQuestions": 3,
-      "saMarks": 18,
-      "daOnlyMarks": 19
+      "saQuestions": 6,
+      "daOnlyQuestions": 0,
+      "saMarks": 37,
+      "daOnlyMarks": 0
     },
     {
       "code": "B2h",
@@ -128,10 +128,153 @@
       "file": "B2h.json",
       "questions": 6,
       "marks": 34,
+      "saQuestions": 6,
+      "daOnlyQuestions": 0,
+      "saMarks": 34,
+      "daOnlyMarks": 0
+    },
+    {
+      "code": "B2i",
+      "subject": "biology",
+      "title": "Excretion",
+      "spec": "B2.70–B2.71",
+      "file": "B2i.json",
+      "questions": 6,
+      "marks": 31,
+      "saQuestions": 0,
+      "daOnlyQuestions": 6,
+      "saMarks": 0,
+      "daOnlyMarks": 31
+    },
+    {
+      "code": "B2j",
+      "subject": "biology",
+      "title": "Co-ordination and response",
+      "spec": "B2.80–B2.94",
+      "file": "B2j.json",
+      "questions": 6,
+      "marks": 39,
+      "saQuestions": 0,
+      "daOnlyQuestions": 6,
+      "saMarks": 0,
+      "daOnlyMarks": 39
+    },
+    {
+      "code": "B3a",
+      "subject": "biology",
+      "title": "Reproduction",
+      "spec": "B3.1–B3.13",
+      "file": "B3a.json",
+      "questions": 6,
+      "marks": 43,
       "saQuestions": 4,
       "daOnlyQuestions": 2,
-      "saMarks": 22,
-      "daOnlyMarks": 12
+      "saMarks": 24,
+      "daOnlyMarks": 19
+    },
+    {
+      "code": "B3b",
+      "subject": "biology",
+      "title": "Inheritance",
+      "spec": "B3.14–B3.39",
+      "file": "B3b.json",
+      "questions": 6,
+      "marks": 43,
+      "saQuestions": 5,
+      "daOnlyQuestions": 1,
+      "saMarks": 23,
+      "daOnlyMarks": 20
+    },
+    {
+      "code": "B4a",
+      "subject": "biology",
+      "title": "The organism in the environment",
+      "spec": "B4.1–B4.5",
+      "file": "B4a.json",
+      "questions": 6,
+      "marks": 38,
+      "saQuestions": 6,
+      "daOnlyQuestions": 0,
+      "saMarks": 38,
+      "daOnlyMarks": 0
+    },
+    {
+      "code": "B4b",
+      "subject": "biology",
+      "title": "Feeding relationships",
+      "spec": "B4.6–B4.9",
+      "file": "B4b.json",
+      "questions": 6,
+      "marks": 38,
+      "saQuestions": 6,
+      "daOnlyQuestions": 0,
+      "saMarks": 38,
+      "daOnlyMarks": 0
+    },
+    {
+      "code": "B4c",
+      "subject": "biology",
+      "title": "Cycles within ecosystems",
+      "spec": "B4.10",
+      "file": "B4c.json",
+      "questions": 6,
+      "marks": 38,
+      "saQuestions": 6,
+      "daOnlyQuestions": 0,
+      "saMarks": 38,
+      "daOnlyMarks": 0
+    },
+    {
+      "code": "B4d",
+      "subject": "biology",
+      "title": "Human influences on the environment",
+      "spec": "B4.12–B4.17",
+      "file": "B4d.json",
+      "questions": 6,
+      "marks": 41,
+      "saQuestions": 0,
+      "daOnlyQuestions": 6,
+      "saMarks": 0,
+      "daOnlyMarks": 41
+    },
+    {
+      "code": "B5a",
+      "subject": "biology",
+      "title": "Food production",
+      "spec": "B5.1–B5.8",
+      "file": "B5a.json",
+      "questions": 6,
+      "marks": 44,
+      "saQuestions": 3,
+      "daOnlyQuestions": 3,
+      "saMarks": 23,
+      "daOnlyMarks": 21
+    },
+    {
+      "code": "B5b",
+      "subject": "biology",
+      "title": "Selective breeding",
+      "spec": "B5.10–B5.11",
+      "file": "B5b.json",
+      "questions": 6,
+      "marks": 38,
+      "saQuestions": 0,
+      "daOnlyQuestions": 6,
+      "saMarks": 0,
+      "daOnlyMarks": 38
+    },
+    {
+      "code": "B5c",
+      "subject": "biology",
+      "title": "Genetic modification (genetic engineering)",
+      "spec": "B5.12–B5.16",
+      "file": "B5c.json",
+      "questions": 6,
+      "marks": 40,
+      "saQuestions": 6,
+      "daOnlyQuestions": 0,
+      "saMarks": 36,
+      "daOnlyMarks": 4
     },
     {
       "code": "C1a",
@@ -141,10 +284,10 @@
       "file": "C1a.json",
       "questions": 6,
       "marks": 33,
-      "saQuestions": 5,
-      "daOnlyQuestions": 1,
-      "saMarks": 25,
-      "daOnlyMarks": 8
+      "saQuestions": 6,
+      "daOnlyQuestions": 0,
+      "saMarks": 33,
+      "daOnlyMarks": 0
     },
     {
       "code": "C1b",
@@ -180,10 +323,10 @@
       "file": "C1d.json",
       "questions": 6,
       "marks": 29,
-      "saQuestions": 2,
-      "daOnlyQuestions": 4,
-      "saMarks": 6,
-      "daOnlyMarks": 23
+      "saQuestions": 6,
+      "daOnlyQuestions": 0,
+      "saMarks": 29,
+      "daOnlyMarks": 0
     },
     {
       "code": "C1e",
@@ -193,10 +336,10 @@
       "file": "C1e.json",
       "questions": 6,
       "marks": 34,
-      "saQuestions": 1,
-      "daOnlyQuestions": 5,
-      "saMarks": 5,
-      "daOnlyMarks": 29
+      "saQuestions": 6,
+      "daOnlyQuestions": 0,
+      "saMarks": 34,
+      "daOnlyMarks": 0
     },
     {
       "code": "C1f",
@@ -206,10 +349,10 @@
       "file": "C1f.json",
       "questions": 6,
       "marks": 32,
-      "saQuestions": 5,
-      "daOnlyQuestions": 1,
-      "saMarks": 16,
-      "daOnlyMarks": 16
+      "saQuestions": 6,
+      "daOnlyQuestions": 0,
+      "saMarks": 32,
+      "daOnlyMarks": 0
     },
     {
       "code": "C1g",
@@ -219,10 +362,10 @@
       "file": "C1g.json",
       "questions": 6,
       "marks": 35,
-      "saQuestions": 3,
-      "daOnlyQuestions": 3,
-      "saMarks": 11,
-      "daOnlyMarks": 24
+      "saQuestions": 6,
+      "daOnlyQuestions": 0,
+      "saMarks": 35,
+      "daOnlyMarks": 0
     },
     {
       "code": "C2a",
@@ -355,6 +498,71 @@
       "daOnlyMarks": 24
     },
     {
+      "code": "C4a",
+      "subject": "chemistry",
+      "title": "Organic chemistry: Introduction",
+      "spec": "C4.1–C4.6",
+      "file": "C4a.json",
+      "questions": 6,
+      "marks": 35,
+      "saQuestions": 2,
+      "daOnlyQuestions": 4,
+      "saMarks": 6,
+      "daOnlyMarks": 29
+    },
+    {
+      "code": "C4b",
+      "subject": "chemistry",
+      "title": "Crude oil",
+      "spec": "C4.7–C4.18",
+      "file": "C4b.json",
+      "questions": 6,
+      "marks": 37,
+      "saQuestions": 4,
+      "daOnlyQuestions": 2,
+      "saMarks": 23,
+      "daOnlyMarks": 14
+    },
+    {
+      "code": "C4c",
+      "subject": "chemistry",
+      "title": "Alkanes",
+      "spec": "C4.19–C4.22",
+      "file": "C4c.json",
+      "questions": 6,
+      "marks": 34,
+      "saQuestions": 5,
+      "daOnlyQuestions": 1,
+      "saMarks": 23,
+      "daOnlyMarks": 11
+    },
+    {
+      "code": "C4d",
+      "subject": "chemistry",
+      "title": "Alkenes",
+      "spec": "C4.23–C4.28",
+      "file": "C4d.json",
+      "questions": 6,
+      "marks": 33,
+      "saQuestions": 5,
+      "daOnlyQuestions": 1,
+      "saMarks": 21,
+      "daOnlyMarks": 12
+    },
+    {
+      "code": "C4e",
+      "subject": "chemistry",
+      "title": "Synthetic polymers",
+      "spec": "C4.44–C4.47",
+      "file": "C4e.json",
+      "questions": 6,
+      "marks": 32,
+      "saQuestions": 5,
+      "daOnlyQuestions": 1,
+      "saMarks": 21,
+      "daOnlyMarks": 11
+    },
+    {
       "code": "P1b",
       "subject": "physics",
       "title": "Movement and position",
@@ -364,8 +572,8 @@
       "marks": 32,
       "saQuestions": 6,
       "daOnlyQuestions": 0,
-      "saMarks": 26,
-      "daOnlyMarks": 6
+      "saMarks": 32,
+      "daOnlyMarks": 0
     },
     {
       "code": "P1c",
@@ -375,10 +583,10 @@
       "file": "P1c.json",
       "questions": 6,
       "marks": 32,
-      "saQuestions": 2,
-      "daOnlyQuestions": 4,
-      "saMarks": 10,
-      "daOnlyMarks": 22
+      "saQuestions": 6,
+      "daOnlyQuestions": 0,
+      "saMarks": 32,
+      "daOnlyMarks": 0
     },
     {
       "code": "P2b",
@@ -388,10 +596,10 @@
       "file": "P2b.json",
       "questions": 6,
       "marks": 29,
-      "saQuestions": 2,
-      "daOnlyQuestions": 4,
-      "saMarks": 7,
-      "daOnlyMarks": 22
+      "saQuestions": 6,
+      "daOnlyQuestions": 0,
+      "saMarks": 29,
+      "daOnlyMarks": 0
     },
     {
       "code": "P2c",
@@ -401,10 +609,10 @@
       "file": "P2c.json",
       "questions": 6,
       "marks": 32,
-      "saQuestions": 4,
-      "daOnlyQuestions": 2,
-      "saMarks": 14,
-      "daOnlyMarks": 18
+      "saQuestions": 6,
+      "daOnlyQuestions": 0,
+      "saMarks": 32,
+      "daOnlyMarks": 0
     },
     {
       "code": "P3b",
@@ -414,10 +622,10 @@
       "file": "P3b.json",
       "questions": 6,
       "marks": 29,
-      "saQuestions": 4,
-      "daOnlyQuestions": 2,
-      "saMarks": 17,
-      "daOnlyMarks": 12
+      "saQuestions": 6,
+      "daOnlyQuestions": 0,
+      "saMarks": 29,
+      "daOnlyMarks": 0
     },
     {
       "code": "P3c",
@@ -453,10 +661,10 @@
       "file": "P4b.json",
       "questions": 6,
       "marks": 31,
-      "saQuestions": 3,
-      "daOnlyQuestions": 3,
-      "saMarks": 12,
-      "daOnlyMarks": 19
+      "saQuestions": 6,
+      "daOnlyQuestions": 0,
+      "saMarks": 31,
+      "daOnlyMarks": 0
     },
     {
       "code": "P4c",
@@ -570,10 +778,10 @@
       "file": "P8.json",
       "questions": 7,
       "marks": 41,
-      "saQuestions": 5,
-      "daOnlyQuestions": 2,
-      "saMarks": 25,
-      "daOnlyMarks": 16
+      "saQuestions": 7,
+      "daOnlyQuestions": 0,
+      "saMarks": 41,
+      "daOnlyMarks": 0
     }
   ]
 }

@@ -1,0 +1,459 @@
+{
+  "topic": "B5a",
+  "subject": "biology",
+  "title": "Food production",
+  "spec": "B5.1–B5.8",
+  "questions": [
+    {
+      "id": "B5a-01",
+      "title": "Glasshouses, polythene tunnels and limiting factors",
+      "spec": ["B5.1", "B5.2"],
+      "level": "foundation",
+      "stimulus": "Commercial growers cultivate tomatoes in large glasshouses and polythene tunnels where light intensity, carbon dioxide concentration and temperature can be regulated. The graph shows how light intensity and carbon dioxide concentration affect the rate of photosynthesis.",
+      "diagram": { "source": "dg", "maker": "photo", "hard": false, "seed": 1 },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": ["B5.2"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Identify the limiting factor at point <b>X</b> and at point <b>Y</b> on the graph, and explain how a grower can increase tomato yield when conditions are at point <b>Y</b>.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "At <b>X</b>: <b>light intensity</b> is limiting (increasing light increases the rate)" },
+              { "code": "MP2", "text": "At <b>Y</b>: <b>carbon dioxide concentration</b> is limiting (the low-CO₂ curve has levelled off, whereas the high-CO₂ curve is higher)" },
+              { "code": "MP3", "text": "Burn paraffin heaters or pump in bottled <b>CO₂</b> to raise glasshouse CO₂ concentration → faster <b>photosynthesis</b> → more glucose for growth / larger fruit yield" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["B5.1", "B5.2"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Explain why warming the air inside a glasshouse increases crop yield, and explain why automatic vents open if the temperature rises above 35 °C.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Higher temperature gives substrates and <b>photosynthetic enzymes more kinetic energy</b>, increasing successful collisions and the rate of photosynthesis" },
+              { "code": "MP2", "text": "Above the optimum temperature (e.g. >35–40 °C), <b>enzymes denature</b> (active sites change shape) so photosynthesis slows or stops" },
+              { "code": "MP3", "text": "Excess heat also increases water loss by <b>transpiration</b>, causing plants to wilt (closing stomata and restricting CO₂ entry)" }
+            ],
+            "reject": ["high temperature kills the enzymes"]
+          }
+        },
+        {
+          "label": "c",
+          "command": "State",
+          "spec": ["B5.1"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 1,
+          "text": "State <b>one</b> advantage of growing crops inside a polythene tunnel other than maintaining a warmer temperature.",
+          "markScheme": {
+            "rule": "1 mark",
+            "points": [
+              { "code": "MP1", "text": "Protects crops from <b>wind damage / frost / heavy rain / insect pests</b> OR traps moisture / extends the growing season" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 7
+    },
+    {
+      "id": "B5a-02",
+      "title": "Fertilisers and pest control: pesticides versus biological control",
+      "spec": ["B5.3", "B5.4"],
+      "level": "core",
+      "stimulus": "A glasshouse grower trialled combinations of mineral fertiliser and pest control against whitefly insects on tomato crops.",
+      "table": {
+        "headers": ["Treatment", "Mean tomato yield (kg/m²)"],
+        "rows": [
+          ["No fertiliser, no pest control", "6.2"],
+          ["Mineral fertiliser (nitrates & magnesium) only", "8.4"],
+          ["Mineral fertiliser + chemical insecticide", "11.5"],
+          ["Mineral fertiliser + parasitic wasp (biological control)", "11.0"]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": ["B5.3"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain how adding <b>nitrate ions</b> and <b>magnesium ions</b> in mineral fertiliser increases tomato yield from 6.2 to 8.4 kg/m².",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "<b>Nitrate ions</b> are needed to make <b>amino acids and proteins</b> for cell growth and new tissue" },
+              { "code": "MP2", "text": "<b>Magnesium ions</b> are needed to make <b>chlorophyll</b>, absorbing more light energy for photosynthesis" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Evaluate",
+          "spec": ["B5.4"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 3,
+          "text": "Using the table and your biological knowledge, state <b>two</b> advantages and <b>one</b> disadvantage of using parasitic wasps (<b>biological control</b>) rather than chemical insecticide.",
+          "markScheme": {
+            "rule": "3 marks (2 advantages + 1 disadvantage)",
+            "points": [
+              { "code": "MP1", "text": "<b>Advantage 1:</b> <b>specific</b> to whitefly — does not harm pollinators / beneficial insects, leaves no toxic chemical residues on food, and causes no water pollution / bioaccumulation" },
+              { "code": "MP2", "text": "<b>Advantage 2:</b> <b>long-lasting / self-sustaining</b> (wasps reproduce while pests are present) and pests do not evolve chemical resistance" },
+              { "code": "MP3", "text": "<b>Disadvantage:</b> acts <b>more slowly</b> and never eradicates 100% of the pest (yield 11.0 vs 11.5 kg/m²), OR an introduced control species might itself become a pest if released into the wild" }
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "State",
+          "spec": ["B5.4"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "State <b>two</b> disadvantages of spraying chemical pesticides repeatedly onto outdoor crops.",
+          "markScheme": {
+            "rule": "Any 2 from 4",
+            "points": [
+              { "code": "MP1", "text": "Can kill <b>non-target beneficial organisms</b> (such as bees / pollinators and natural predators)" },
+              { "code": "MP2", "text": "Pest populations can evolve <b>pesticide resistance</b> over time, requiring stronger or different chemicals" },
+              { "code": "MP3", "text": "Persistent chemicals can <b>bioaccumulate</b> along food chains or wash into rivers causing water pollution (and must be reapplied repeatedly)" }
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 7
+    },
+    {
+      "id": "B5a-03",
+      "title": "Yeast anaerobic respiration in bread making",
+      "spec": ["B5.5", "B5.6"],
+      "level": "core",
+      "stimulus": "To bake a loaf of bread, a baker mixes wheat flour, warm water, a small amount of sugar and dried baker's yeast. The kneaded dough is left in a warm room at 30 °C for 60 minutes, during which its volume doubles, before baking in an oven at 210 °C.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": ["B5.5"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Write the <b>word equation</b> for anaerobic respiration in yeast, and explain how this reaction makes bread dough rise.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "<b>glucose → ethanol + carbon dioxide</b> (+ energy / ATP)" },
+              { "code": "MP2", "text": "<b>Carbon dioxide gas</b> bubbles are released inside the dough" },
+              { "code": "MP3", "text": "The elastic dough traps the CO₂ bubbles, causing the dough to expand / rise" }
+            ],
+            "reject": ["glucose → lactic acid (that is anaerobic respiration in animals, not yeast)"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["B5.5"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain what happens to (i) the <b>yeast</b> and (ii) the <b>ethanol</b> when the risen dough is baked in the oven at 210 °C.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "(i) High oven temperature <b>denatures yeast enzymes and kills the yeast</b>, stopping further fermentation" },
+              { "code": "MP2", "text": "(ii) The <b>ethanol evaporates</b> (boils off at ~78 °C), leaving virtually no alcohol in baked bread" }
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Explain",
+          "spec": ["B5.5", "B5.6"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain why dough left in a 5 °C refrigerator rises much more slowly than dough left at 30 °C.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "At 5 °C molecules have <b>less kinetic energy</b>, leading to fewer successful enzyme–substrate collisions in yeast" },
+              { "code": "MP2", "text": "So the rate of <b>anaerobic respiration</b> is much lower and <b>carbon dioxide</b> is produced much more slowly" }
+            ],
+            "reject": ["yeast enzymes are denatured at 5 °C"]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 7
+    },
+    {
+      "id": "B5a-04",
+      "title": "Practical & CORMS: investigating anaerobic respiration in yeast",
+      "spec": ["B5.6"],
+      "level": "higher",
+      "stimulus": "A student investigates the effect of temperature on anaerobic respiration in yeast. A yeast and glucose suspension is placed in a boiling tube with a thin layer of liquid paraffin floating on the surface, and gas produced is collected in a gas syringe over 10 minutes.",
+      "table": {
+        "headers": ["Temperature (°C)", "15", "25", "35", "45", "60"],
+        "rows": [
+          ["Volume of CO₂ collected in 10 min (cm³)", "4", "14", "28", "18", "0"]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": ["B5.6"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain why the glucose solution is <b>boiled and cooled</b> before adding yeast, and why a layer of <b>liquid paraffin</b> is added on top of the mixture.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "<b>Boiling removes dissolved oxygen</b> from the solution (cooling prevents killing the yeast / denaturing its enzymes)" },
+              { "code": "MP2", "text": "<b>Liquid paraffin forms an airtight barrier</b> stopping oxygen from entering from the air, ensuring respiration stays strictly <b>anaerobic</b>" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Calculate",
+          "spec": ["B5.6"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 2,
+          "text": "Calculate the mean rate of carbon dioxide production at <b>35 °C</b> in <b>cm³/min</b>, and explain why <b>0 cm³</b> of gas was collected at 60 °C.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "2 marks",
+            "points": [
+              { "code": "M1", "text": "Rate = 28 ÷ 10 = <b>2.8 cm³/min</b>" },
+              { "code": "M2", "text": "At 60 °C, yeast respiratory <b>enzymes are denatured</b> (active sites change shape) and the yeast cells die, so no respiration occurs" }
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Design",
+          "spec": ["B5.6"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "corms",
+          "marks": 5,
+          "text": "Design a valid laboratory investigation to determine how the <b>type of sugar</b> (glucose, sucrose, maltose and lactose) affects the rate of anaerobic respiration by yeast.",
+          "markScheme": {
+            "style": "corms",
+            "rule": "Any 5 from 6 (CORMS)",
+            "points": [
+              { "code": "C", "text": "<b>Change:</b> test separate tubes containing <b>glucose, sucrose, maltose and lactose</b> solutions (plus a water-only control with no sugar)" },
+              { "code": "O", "text": "<b>Organism:</b> add the <b>same volume and concentration of the same yeast suspension</b> to each tube" },
+              { "code": "R", "text": "<b>Repeat:</b> carry out at least <b>3 trials</b> for each sugar and calculate a mean" },
+              { "code": "M1", "text": "<b>Measure:</b> record the <b>volume of CO₂ gas collected</b> in a gas syringe (or number of CO₂ bubbles through limewater / water)" },
+              { "code": "M2", "text": "<b>Time:</b> collect gas over a <b>fixed time period</b> (e.g. 10 minutes) after allowing 5 minutes to equilibrate" },
+              { "code": "S", "text": "<b>Same:</b> keep <b>temperature</b> constant using a thermostatically controlled water bath (e.g. 35 °C), use the <b>same concentration and volume of sugar solution</b>, and add the same <b>liquid paraffin layer</b> to ensure anaerobic conditions" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 9
+    },
+    {
+      "id": "B5a-05",
+      "title": "Lactobacillus bacteria in yoghurt production",
+      "spec": ["B5.7"],
+      "level": "core",
+      "stimulus": "A dairy manufacturer makes natural yoghurt by heating fresh cow's milk to 88 °C for 15 minutes, cooling it to 42 °C, stirring in a starter culture of <i>Lactobacillus bulgaricus</i> bacteria, and holding the mixture at 42 °C for 6 hours.",
+      "table": {
+        "headers": ["Time at 42 °C (hours)", "0", "2", "4", "6"],
+        "rows": [
+          ["pH of milk mixture", "6.7", "6.1", "5.2", "4.5"]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": ["B5.7"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain why the milk is first heated to <b>88 °C</b> and then cooled to <b>42 °C</b> before adding the <i>Lactobacillus</i> starter culture.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "<b>Heating to 88 °C (pasteurisation):</b> kills unwanted / contaminating bacteria and pathogens that would spoil the milk or compete with <i>Lactobacillus</i>" },
+              { "code": "MP2", "text": "<b>Cooling to 42 °C:</b> prevents high heat from killing / denaturing the added <i>Lactobacillus</i> and provides the <b>optimum temperature</b> for its enzymes" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["B5.7"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO1",
+          "kind": "chain",
+          "marks": 3,
+          "text": "Explain why the pH falls from <b>6.7 to 4.5</b> over the 6 hours and how this change turns liquid milk into thick, tangy yoghurt.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "<i>Lactobacillus</i> respires the milk sugar <b>lactose</b> anaerobically", "link": "producing…" },
+              { "code": "MP2", "text": "<b>Lactic acid</b> is produced, lowering the pH from 6.7 to 4.5", "link": "causing…" },
+              { "code": "MP3", "text": "The lower pH (acidic conditions) causes <b>milk proteins (casein) to coagulate / solidify</b>, thickening the milk into yoghurt" }
+            ],
+            "reject": ["yeast makes lactic acid", "Lactobacillus makes ethanol"]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Explain",
+          "spec": ["B5.7"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain why the finished yoghurt is rapidly chilled to <b>4 °C</b> once pH 4.5 is reached.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Low temperature slows down <i>Lactobacillus</i> enzyme activity / reproduction, preventing the yoghurt becoming overly sour" },
+              { "code": "MP2", "text": "Also slows growth of any spoilage microorganisms (alongside the low pH), extending shelf life" }
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 7
+    },
+    {
+      "id": "B5a-06",
+      "title": "Industrial fermenters for microorganism culture",
+      "spec": ["B5.8"],
+      "level": "stretch",
+      "stimulus": "Industrial fermenters are large stainless-steel vessels used to grow microorganisms (such as fungi or bacteria) on a commercial scale to produce food proteins, antibiotics or enzymes.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Complete",
+          "spec": ["B5.8"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO1",
+          "kind": "table-fill",
+          "marks": 4,
+          "text": "Complete the table to explain the purpose of each feature of an industrial fermenter.",
+          "table": {
+            "headers": ["Fermenter feature", "Reason it is needed"],
+            "rows": [
+              ["Steam sterilisation before use (aseptic precautions)", "(i) ………"],
+              ["Motor-driven stirring paddles (agitation)", "(ii) ………"],
+              ["Filtered air supply (sparger)", "(iii) ………"],
+              ["Nutrient inlet (e.g. glucose and mineral salts)", "(iv) ………"]
+            ]
+          },
+          "markScheme": {
+            "rule": "1 mark each (max 4)",
+            "points": [
+              { "code": "MP1", "text": "(i) <b>Kills unwanted contaminating microorganisms</b> that would compete for nutrients or contaminate the product" },
+              { "code": "MP2", "text": "(ii) <b>Mixes / keeps microorganisms suspended</b> and evenly distributes nutrients, oxygen and heat throughout the broth" },
+              { "code": "MP3", "text": "(iii) Supplies <b>sterile oxygen for aerobic respiration</b> (filter prevents airborne microbes entering)" },
+              { "code": "MP4", "text": "(iv) Supplies raw materials (<b>glucose for respiration/energy</b> and <b>amino acids/nitrates for protein synthesis & growth</b>)" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["B5.8"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Explain why a fermenter requires a <b>cold-water cooling jacket</b> even inside a cool building, and explain why <b>pH probes</b> connected to acid/alkali pumps are fitted.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Rapid <b>respiration</b> of billions of microorganisms releases large amounts of <b>thermal (heat) energy</b>" },
+              { "code": "MP2", "text": "The cooling jacket removes excess heat to maintain the <b>optimum temperature</b> and prevent microbial <b>enzymes from denaturing</b>" },
+              { "code": "MP3", "text": "Metabolic waste (e.g. CO₂ or organic acids) alters broth pH; pH probes trigger acid/alkali addition to maintain <b>optimum pH</b> so enzymes do not denature" }
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 7
+    }
+  ]
+}

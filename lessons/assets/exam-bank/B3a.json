@@ -1,0 +1,477 @@
+{
+  "topic": "B3a",
+  "subject": "biology",
+  "title": "Reproduction",
+  "spec": "B3.1–B3.13",
+  "questions": [
+    {
+      "id": "B3a-01",
+      "title": "Sexual versus asexual reproduction and plant propagation",
+      "spec": ["B3.1", "B3.2", "B3.7"],
+      "level": "foundation",
+      "stimulus": "Strawberry plants can reproduce both sexually using flowers and seeds, and asexually by growing horizontal stems called runners across the soil surface.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Complete",
+          "spec": ["B3.1"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "table-fill",
+          "marks": 3,
+          "text": "Complete the table to compare <b>sexual</b> and <b>asexual</b> reproduction.",
+          "table": {
+            "headers": ["Feature", "Sexual reproduction", "Asexual reproduction"],
+            "rows": [
+              ["Number of parents", "Usually two", "(i) ………"],
+              ["Involves fusion of gametes?", "(ii) ………", "No"],
+              ["Genetic variation in offspring", "Genetically varied", "(iii) ………"]
+            ]
+          },
+          "markScheme": {
+            "rule": "1 mark each (max 3)",
+            "points": [
+              { "code": "MP1", "text": "(i) <b>One</b> parent" },
+              { "code": "MP2", "text": "(ii) <b>Yes</b>" },
+              { "code": "MP3", "text": "(iii) <b>Genetically identical</b> (clones)" }
+            ],
+            "reject": ["(iii) similar / almost the same"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Describe",
+          "spec": ["B3.2"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Describe what happens during <b>fertilisation</b> and how the resulting cell develops into an embryo.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "The nuclei of a <b>male gamete and a female gamete fuse</b> to form a <b>zygote</b>" },
+              { "code": "MP2", "text": "The zygote undergoes repeated <b>cell division</b> (by mitosis) to develop into a multicellular <b>embryo</b>" }
+            ],
+            "reject": ["pollen lands on the stigma (that is pollination, not fertilisation)"]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Explain",
+          "spec": ["B3.7"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "A commercial grower propagates prized geranium plants by taking <b>stem cuttings</b> rather than waiting for natural runners or growing from seed. State whether cuttings are a natural or artificial method, and explain <b>one</b> advantage of propagating by cuttings.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "<b>Artificial</b> method of asexual reproduction" },
+              { "code": "MP2", "text": "All offspring are <b>genetically identical clones</b> so desired traits (e.g. flower colour / yield) are guaranteed, OR faster / cheaper than growing from seed" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "MIXED",
+      "marks": 7
+    },
+    {
+      "id": "B3a-02",
+      "title": "Insect-pollinated flowers, pollen tube growth and seed/fruit formation",
+      "spec": ["B3.3", "B3.4"],
+      "level": "core",
+      "stimulus": "The diagram shows a vertical section through an insect-pollinated flower.",
+      "diagram": { "source": "dg", "maker": "flower", "hard": false, "seed": 1 },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Complete",
+          "spec": ["B3.3"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "table-fill",
+          "marks": 3,
+          "text": "Complete the table to name the structures labelled <b>B</b>, <b>C</b> and <b>E</b> on the diagram.",
+          "table": {
+            "headers": ["Label", "Name of flower structure"],
+            "rows": [
+              ["B", "(i) ………"],
+              ["C", "(ii) ………"],
+              ["E", "(iii) ………"]
+            ]
+          },
+          "markScheme": {
+            "rule": "1 mark each (max 3)",
+            "points": [
+              { "code": "MP1", "text": "(i) <b>Stigma</b>" },
+              { "code": "MP2", "text": "(ii) <b>Anther</b>" },
+              { "code": "MP3", "text": "(iii) <b>Ovary</b>" }
+            ],
+            "reject": ["(ii) stamen (too general; C points specifically to the anther)", "(iii) ovule (E points to the ovary wall)"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["B3.4"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "chain",
+          "marks": 3,
+          "text": "After an insect deposits a compatible pollen grain onto structure <b>B</b>, explain the sequence of events that leads to <b>seed formation</b>.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "A <b>pollen tube grows down through the style</b> into the ovary and enters an ovule", "link": "carrying…" },
+              { "code": "MP2", "text": "The <b>male gamete nucleus</b> travels down the pollen tube and <b>fuses with the female gamete (ovum) nucleus</b> inside the ovule (fertilisation)", "link": "forming…" },
+              { "code": "MP3", "text": "The fertilised <b>ovule develops into a seed</b> (containing the embryo and food store, surrounded by a seed coat)" }
+            ],
+            "reject": ["pollen grain itself travels down the style"]
+          }
+        },
+        {
+          "label": "c",
+          "command": "State",
+          "spec": ["B3.4"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 1,
+          "text": "State what structure <b>E</b> develops into after fertilisation has occurred.",
+          "markScheme": {
+            "rule": "1 mark",
+            "points": [
+              { "code": "MP1", "text": "A <b>fruit</b>" }
+            ],
+            "reject": ["seed (that forms from the ovule)"]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "MIXED",
+      "marks": 7
+    },
+    {
+      "id": "B3a-03",
+      "title": "Adaptations of wind-pollinated flowers",
+      "spec": ["B3.3"],
+      "level": "core",
+      "stimulus": "The diagram shows a section through a flower from a wild grass species.",
+      "diagram": { "source": "dg", "maker": "flower", "hard": false, "seed": 7 },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Describe",
+          "spec": ["B3.3"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Using the labelled structures on the diagram, describe <b>two</b> adaptations that show this flower is <b>wind-pollinated</b>.",
+          "markScheme": {
+            "rule": "Any 2 from 3",
+            "points": [
+              { "code": "MP1", "text": "<b>Feathery / large surface area stigma (C)</b> hanging outside the flower to catch airborne pollen grains" },
+              { "code": "MP2", "text": "<b>Exposed anthers (E)</b> on long flexible <b>filaments (B)</b> hanging outside so wind shakes pollen into the air" },
+              { "code": "MP3", "text": "<b>Small, dull petals (D)</b> (and no nectary) because there is no need to attract insects" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Compare",
+          "spec": ["B3.3"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Compare the pollen grains of wind-pollinated flowers with those of insect-pollinated flowers in terms of <b>mass</b>, <b>surface texture</b> and <b>quantity produced</b>.",
+          "markScheme": {
+            "rule": "3 marks (comparative statements required)",
+            "points": [
+              { "code": "MP1", "text": "<b>Mass/size:</b> wind-pollinated pollen is <b>light / small</b> (carried easily by air currents), whereas insect-pollinated pollen is heavier / larger" },
+              { "code": "MP2", "text": "<b>Surface:</b> wind-pollinated pollen is <b>smooth</b> (less clumping), whereas insect-pollinated pollen is <b>spiky / sticky</b> to cling to insects" },
+              { "code": "MP3", "text": "<b>Quantity:</b> wind-pollinated flowers produce <b>vastly larger quantities</b> of pollen because much is wasted and never lands on another stigma" }
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Suggest",
+          "spec": ["B3.3"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 1,
+          "text": "Suggest why hay fever (an allergic reaction to inhaled pollen) is much more commonly triggered by grass flowers than by brightly coloured rose flowers.",
+          "markScheme": {
+            "rule": "1 mark",
+            "points": [
+              { "code": "MP1", "text": "Grass is wind-pollinated so it releases huge clouds of tiny, light pollen grains into the air that are easily inhaled (rose pollen is heavy/sticky and carried by insects)" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 6
+    },
+    {
+      "id": "B3a-04",
+      "title": "Practical: conditions for seed germination and food reserves",
+      "spec": ["B3.5", "B3.6"],
+      "level": "core",
+      "stimulus": "A student sets up four boiling tubes (A, B, C and D) with equal numbers of healthy cress seeds to investigate the environmental conditions required for seed germination.",
+      "diagram": { "source": "dg", "maker": "germinate", "hard": false, "seed": 1 },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Predict",
+          "spec": ["B3.5"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Predict in which tube the seeds will germinate, and explain why germination does <b>not</b> occur in <b>Tube A</b> or <b>Tube B</b>.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Seeds germinate only in <b>Tube C</b> (has water, oxygen and warmth)" },
+              { "code": "MP2", "text": "<b>Tube A (4 °C):</b> temperature is too low so <b>enzymes have too little kinetic energy</b> / react too slowly for germination" },
+              { "code": "MP3", "text": "<b>Tube B (dry):</b> <b>no water</b> is present to activate enzymes / soften the seed coat / transport dissolved nutrients" }
+            ],
+            "reject": ["enzymes are denatured at 4 °C"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["B3.5"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain why the water in <b>Tube D</b> was <b>boiled and cooled</b> and then covered with a layer of <b>oil</b>.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "<b>Boiling removes dissolved oxygen</b> from the water (and cooling prevents killing/denaturing the seeds' enzymes)" },
+              { "code": "MP2", "text": "The <b>oil layer prevents atmospheric oxygen</b> from dissolving back into the water (so seeds lack oxygen for aerobic respiration)" }
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Explain",
+          "spec": ["B3.6"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "chain",
+          "marks": 3,
+          "text": "A germinating pea seed loses dry mass during the first 5 days underground, before its dry mass begins to rise after day 7. Explain both changes.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Days 1–5: enzymes (e.g. amylase) digest <b>stored starch food reserves</b> in the seed into soluble <b>glucose</b>", "link": "which is…" },
+              { "code": "MP2", "text": "Used in <b>respiration</b> to release energy (ATP) for growth (releasing CO₂), so dry mass decreases while there is no light/chlorophyll", "link": "then…" },
+              { "code": "MP3", "text": "After day 7: green leaves emerge above ground and carry out <b>photosynthesis</b> faster than respiration, producing new glucose/biomass" }
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 8
+    },
+    {
+      "id": "B3a-05",
+      "title": "Human reproductive systems and secondary sexual characteristics",
+      "spec": ["B3.8", "B3.13"],
+      "level": "core",
+      "stimulus": "The human male and female reproductive systems contain specialised organs adapted to produce gametes, enable fertilisation and support pregnancy.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Complete",
+          "spec": ["B3.8"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "table-fill",
+          "marks": 3,
+          "text": "Complete the table by naming the human reproductive structure that matches each description.",
+          "table": {
+            "headers": ["Description of function", "Name of structure"],
+            "rows": [
+              ["Site where fertilisation normally occurs and ciliated cells move the egg along", "(i) ………"],
+              ["Muscular organ whose lining thickens to allow an embryo to implant and develop", "(ii) ………"],
+              ["Male organ located in the scrotum that produces sperm and testosterone", "(iii) ………"]
+            ]
+          },
+          "markScheme": {
+            "rule": "1 mark each (max 3)",
+            "points": [
+              { "code": "MP1", "text": "(i) <b>Oviduct</b> (or Fallopian tube)" },
+              { "code": "MP2", "text": "(ii) <b>Uterus</b> (accept womb)" },
+              { "code": "MP3", "text": "(iii) <b>Testis</b> (or testes)" }
+            ],
+            "reject": ["(i) ovary / uterus", "(iii) scrotum / prostate"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["B3.8"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain <b>two</b> structural adaptations of a human sperm cell that help it reach and fertilise an egg cell.",
+          "markScheme": {
+            "rule": "Any 2 from 3 (feature + linked function)",
+            "points": [
+              { "code": "MP1", "text": "<b>Tail (flagellum)</b> enables the sperm to swim towards the egg" },
+              { "code": "MP2", "text": "Midpiece packed with <b>mitochondria</b> to release energy (ATP) by aerobic respiration for swimming" },
+              { "code": "MP3", "text": "Head tip (acrosome) contains <b>digestive enzymes</b> to penetrate the jelly coat/membrane of the egg (or streamlined head to reduce drag)" }
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "State",
+          "spec": ["B3.13"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "During puberty, reproductive hormones trigger secondary sexual characteristics. Name the hormone responsible for these changes in males and give <b>one</b> example of a characteristic it stimulates, and do the same for females.",
+          "markScheme": {
+            "rule": "2 marks (1 mark for male hormone + trait; 1 mark for female hormone + trait)",
+            "points": [
+              { "code": "MP1", "text": "<b>Males — testosterone:</b> deepening of voice / growth of facial and body hair / increased muscle mass / broadening of shoulders" },
+              { "code": "MP2", "text": "<b>Females — oestrogen:</b> widening of hips / breast development / growth of pubic and underarm hair / onset of menstruation" }
+            ],
+            "reject": ["progesterone for female secondary sexual characteristics"]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 7
+    },
+    {
+      "id": "B3a-06",
+      "title": "Menstrual cycle hormones, placenta and amniotic fluid",
+      "spec": ["B3.9", "B3.11", "B3.12"],
+      "level": "stretch",
+      "stimulus": "The graph shows changes in the blood concentrations of two ovarian hormones (A and B) and the thickness of the uterus lining during a 28-day menstrual cycle.",
+      "diagram": { "source": "dg", "maker": "menstrual", "hard": false, "seed": 6 },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": ["B3.9"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Identify hormone <b>A</b> and hormone <b>B</b>, and explain how each hormone affects the uterus lining during this cycle.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "<b>A = oestrogen</b> (peaks just before ovulation at day 14) and <b>B = progesterone</b> (rises after ovulation)" },
+              { "code": "MP2", "text": "<b>Oestrogen</b> causes the uterus lining to <b>repair and thicken</b> after menstruation" },
+              { "code": "MP3", "text": "<b>Progesterone</b> <b>maintains the thick, spongy uterus lining</b>; when progesterone falls at the end of the cycle, the lining breaks down (menstruation)" }
+            ],
+            "reject": ["progesterone causes ovulation"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Predict",
+          "spec": ["B3.9"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Predict and explain how the concentration of hormone <b>B</b> would differ after day 24 if an embryo successfully implanted in the uterus lining.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Hormone B (progesterone) <b>remains high</b> (does not fall)" },
+              { "code": "MP2", "text": "So the <b>uterus lining is maintained</b> (no menstruation) to support the developing embryo" }
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Explain",
+          "spec": ["B3.11", "B3.12"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 3,
+          "text": "During pregnancy, the fetus is supported by the <b>placenta</b> and surrounded by <b>amniotic fluid</b>. Explain the role of the placenta in fetal nutrition and waste removal, and explain how amniotic fluid protects the developing embryo.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "<b>Placenta (supply):</b> dissolved <b>glucose, amino acids and oxygen</b> diffuse from maternal blood into fetal blood across a large surface area / thin barrier (without the two bloodstreams mixing)" },
+              { "code": "MP2", "text": "<b>Placenta (waste):</b> fetal waste products (<b>carbon dioxide and urea</b>) diffuse from fetal blood into maternal blood for excretion" },
+              { "code": "MP3", "text": "<b>Amniotic fluid:</b> cushions / absorbs mechanical shocks to protect the embryo from physical bumps and keeps temperature stable" }
+            ],
+            "reject": ["mother's blood mixes directly with fetal blood"]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 8
+    }
+  ]
+}
