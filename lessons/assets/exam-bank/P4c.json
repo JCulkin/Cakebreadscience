@@ -306,6 +306,86 @@
       "sa": true,
       "course": "SA+DA",
       "marks": 5
+    },
+    {
+      "id": "P4c-07",
+      "title": "Energy transfers and friction losses on a curved track",
+      "spec": ["P4.11", "P4.13", "P4.14", "P4.15"],
+      "level": "stretch",
+      "stimulus": "A 5 kg trolley is released from rest at point <b>A</b> (height 5 m) on the frictionless track shown in the diagram, passes through the lowest point <b>B</b>, and climbs through point <b>C</b> (height 2.5 m). Take <i>g</i> = 10 N/kg.",
+      "diagram": {
+        "source": "dg",
+        "maker": "gpeke",
+        "hard": true,
+        "seed": 1
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Show that",
+          "spec": ["P4.13", "P4.14", "P4.15"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "show-that",
+          "marks": 3,
+          "text": "Show that the trolley reaches a speed of <b>10 m/s</b> as it passes the lowest point <b>B</b>.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "3 marks (M1, M2, A1)",
+            "points": [
+              { "code": "M1", "text": "GPE at A = <i>m</i> × <i>g</i> × <i>h</i> = 5 × 10 × 5 = <b>250 J</b>; by conservation of energy, KE at B = 250 J" },
+              { "code": "M2", "text": "KE = ½ × <i>m</i> × <i>v</i>² → 250 = 0.5 × 5 × <i>v</i>² → <i>v</i>² = <span class=\"eb-frac\"><span>250</span><span>2.5</span></span> = 100" },
+              { "code": "A1", "text": "<i>v</i> = √100 = <b>10 m/s</b>" }
+            ],
+            "reject": ["forgetting to take the square root (100 m/s)", "omitting the ½ factor"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Calculate",
+          "spec": ["P4.13", "P4.14", "P4.15"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 2,
+          "text": "Calculate the <b>kinetic energy</b> of the 5 kg trolley when it reaches position <b>C</b> at a height of <b>2.5 m</b>.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "2 marks (M1, A1)",
+            "points": [
+              { "code": "M1", "text": "GPE at C = <i>m</i> × <i>g</i> × <i>h</i> = 5 × 10 × 2.5 = <b>125 J</b>" },
+              { "code": "A1", "text": "KE at C = total energy − GPE = 250 − 125 = <b>125 J</b>" }
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Evaluate",
+          "spec": ["P4.11", "P4.13", "P4.15"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 2,
+          "text": "In a real laboratory trial, friction and air resistance act along the track, so the trolley climbs to a maximum height of only <b>4.2 m</b> beyond C before momentarily stopping. Calculate the total work done against resistive forces and explain why the trolley cannot return to 5 m.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Work done against resistive forces = GPE lost = 5 × 10 × (5.0 − 4.2) = <b>40 J</b>" },
+              { "code": "MP2", "text": "Energy is dissipated into the <b>thermal store</b> of the track and surroundings as work is done against friction/air resistance, leaving less energy to transfer back into gravitational potential energy" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 7
     }
   ]
 }

@@ -325,6 +325,86 @@
       "da": false,
       "course": "MIXED",
       "marks": 4
+    },
+    {
+      "id": "P6b-07",
+      "title": "Practical investigation: mapping uniform fields and classifying magnetic cores",
+      "spec": ["P6.2", "P6.3", "P6.5", "P6.6", "P6.7"],
+      "level": "stretch",
+      "stimulus": "A physics student investigates magnetic fields produced by permanent bar magnets and then tests three unlabelled cylindrical metal rods (<b>X</b>, <b>Y</b> and <b>Z</b>) to identify their magnetic properties.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Describe",
+          "spec": ["P6.6", "P6.7"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Describe a reliable practical method using plotting compasses to map the <b>uniform magnetic field</b> between two bar magnets, and state how the drawn pattern proves the field in the gap is uniform.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Place two bar magnets a few centimetres apart on plain paper with <b>opposite poles (N facing S)</b> directly opposite each other and trace their outlines" },
+              { "code": "MP2", "text": "Place a plotting compass near the N pole, mark dots at both ends of the needle, move the tail to the leading dot and repeat across to the S pole; join dots smoothly and add arrows pointing <b>N → S</b>" },
+              { "code": "MP3", "text": "Uniform field is shown by <b>straight, parallel, equally spaced field lines</b> across the gap between the two poles" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Deduce",
+          "spec": ["P6.2", "P6.3", "P6.5"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "evaluate",
+          "marks": 3,
+          "text": "The student holds a strong bar magnet near one end of each unlabelled rod, counts how many iron tacks the rod picks up, and then removes the bar magnet. Use the results in the table to identify which rod is <b>magnetically soft (e.g. soft iron)</b>, which is <b>magnetically hard (e.g. steel)</b>, and which is <b>non-magnetic (e.g. copper)</b>, justifying each choice.",
+          "table": {
+            "headers": ["Rod", "Interaction with either pole of bar magnet", "Tacks held with magnet present", "Tacks held after magnet removed"],
+            "rows": [
+              ["X", "Attracted strongly", "18", "0"],
+              ["Y", "Attracted strongly", "14", "11"],
+              ["Z", "No attraction or repulsion", "0", "0"]
+            ]
+          },
+          "markScheme": {
+            "rule": "3 marks (1 per rod + evidence)",
+            "points": [
+              { "code": "MP1", "text": "<b>Rod X = magnetically soft (soft iron):</b> becomes strongly magnetised by induction (18 tacks) but loses magnetism immediately when the magnet is removed (0 tacks)" },
+              { "code": "MP2", "text": "<b>Rod Y = magnetically hard (steel):</b> becomes magnetised (14 tacks) and retains most of its magnetism after removal (11 tacks)" },
+              { "code": "MP3", "text": "<b>Rod Z = non-magnetic (copper/aluminium):</b> shows no magnetic attraction and zero induced magnetism (0 tacks)" }
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Evaluate",
+          "spec": ["P6.2", "P6.5"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 2,
+          "text": "Before testing the tacks, a student holds Rod X near the N pole of a bar magnet, observes strong attraction, and claims: <i>\"Rod X must already be a permanent magnet.\"</i> Evaluate this claim and state the only definitive test for a permanent magnet.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Claim is <b>invalid:</b> attraction occurs with both an opposite pole of a permanent magnet AND any unmagnetised magnetic material via <b>induced magnetism</b>" },
+              { "code": "MP2", "text": "<b>Repulsion</b> between two poles is the only sure test that an object is already a permanent magnet" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "MIXED",
+      "marks": 8
     }
   ]
 }

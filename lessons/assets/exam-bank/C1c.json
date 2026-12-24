@@ -319,6 +319,86 @@
       "sa": true,
       "course": "SA+DA",
       "marks": 5
+    },
+    {
+      "id": "C1c-07",
+      "title": "Isotope data, relative atomic mass and evaluating misconceptions about gallium",
+      "spec": ["C1.15", "C1.16", "C1.17"],
+      "level": "stretch",
+      "stimulus": "A naturally occurring sample of gallium (atomic number 31) consists of two stable isotopes, ⁶⁹₃₁Ga and ⁷¹₃₁Ga, as shown in the table.",
+      "table": {
+        "headers": ["Isotope", "Protons", "Neutrons", "Electrons", "Relative abundance (%)"],
+        "rows": [
+          ["⁶⁹₃₁Ga", "31", "(i) ………", "31", "60.0"],
+          ["⁷¹₃₁Ga", "31", "40", "(ii) ………", "40.0"]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Complete",
+          "spec": ["C1.15", "C1.16"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "State the missing values <b>(i)</b> and <b>(ii)</b> in the table, and explain why ⁶⁹₃₁Ga and ⁷¹₃₁Ga are isotopes of the same element.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "<b>(i) = 38</b> (69 − 31 = 38) and <b>(ii) = 31</b> (neutral atom has equal protons and electrons)" },
+              { "code": "MP2", "text": "Both atoms have the <b>same number of protons (31)</b> (same atomic number), but <b>different numbers of neutrons</b> (38 vs 40)" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Show that",
+          "spec": ["C1.17"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "show-that",
+          "marks": 3,
+          "text": "Show that the <b>relative atomic mass (A<sub>r</sub>)</b> of this sample of gallium is <b>69.8</b>.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "3 marks (M1, M2, A1)",
+            "points": [
+              { "code": "M1", "text": "A<sub>r</sub> = <span class=\"eb-frac\"><span>(69 × 60.0) + (71 × 40.0)</span><span>100</span></span>" },
+              { "code": "M2", "text": "= <span class=\"eb-frac\"><span>4140 + 2840</span><span>100</span></span> = <span class=\"eb-frac\"><span>6980</span><span>100</span></span>" },
+              { "code": "A1", "text": "= <b>69.8</b>" }
+            ],
+            "reject": ["simple mean (69 + 71) ÷ 2 = 70.0"]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Evaluate",
+          "spec": ["C1.15", "C1.16"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 2,
+          "text": "A student sees A<sub>r</sub> = 69.8 on the Periodic Table and states: <i>\"Every gallium atom contains 38.8 neutrons, and heavier ⁷¹Ga atoms must react differently with chlorine from ⁶⁹Ga atoms.\"</i> Evaluate <b>both</b> parts of this statement.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "<b>Neutrons claim is incorrect:</b> individual atoms can only contain whole numbers of neutrons (38 or 40); 69.8 is a <b>weighted mean</b> of the isotopic masses" },
+              { "code": "MP2", "text": "<b>Reactivity claim is incorrect:</b> both isotopes have the <b>same number of electrons (31)</b> (identical electron arrangement), so they have identical chemical properties" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 7
     }
   ]
 }

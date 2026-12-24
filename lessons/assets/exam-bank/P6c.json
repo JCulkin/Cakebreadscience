@@ -327,6 +327,87 @@
       "da": false,
       "course": "SA+DA",
       "marks": 4
+    },
+    {
+      "id": "P6c-07",
+      "title": "Quantitative motor-effect investigation using a top-pan balance",
+      "spec": ["P6.8", "P6.12", "P6.13", "P6.14"],
+      "level": "stretch",
+      "stimulus": "A straight horizontal copper wire is clamped at 90° between the N and S poles of a horseshoe magnet resting on a digital top-pan balance. The balance is zeroed (tared) before switching on the d.c. supply. The magnetic field points horizontally from <b>left to right (N → S)</b> and conventional current flows <b>out of the page</b>. Take <i>g</i> = 10 N/kg.",
+      "table": {
+        "headers": ["Current I (A)", "0.0", "1.0", "2.0", "3.0", "4.0", "5.0"],
+        "rows": [
+          ["Balance reading (g)", "0.00", "+0.60", "+1.20", "+1.80", "+2.40", "+3.00"],
+          ["Magnetic force F (N)", "0.000", "0.006", "0.012", "0.018", "0.024", "0.030"]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Show that",
+          "spec": ["P6.14"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "show-that",
+          "marks": 2,
+          "text": "Show that a balance reading of <b>+2.40 g</b> at 4.0 A corresponds to a magnetic force of <b>0.024 N</b>, and state the mathematical relationship between current and force shown in the table.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "2 marks (M1, A1)",
+            "points": [
+              { "code": "M1", "text": "Convert to kg: <i>m</i> = 2.40 ÷ 1000 = 0.0024 kg; <i>F</i> = <i>m</i> × <i>g</i> = 0.0024 × 10 = <b>0.024 N</b>" },
+              { "code": "A1", "text": "Force is <b>directly proportional</b> to current (e.g. doubling <i>I</i> from 2.0 A to 4.0 A doubles <i>F</i> from 0.012 N to 0.024 N, and <i>F</i> = 0 when <i>I</i> = 0)" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["P6.8", "P6.12", "P6.13"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "chain",
+          "marks": 3,
+          "text": "Use <b>Fleming's left-hand rule</b> to determine the direction of the force on the wire, and explain why the reading on the top-pan balance <b>increases</b> (becomes positive) when the current flows.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Current in the wire creates a <b>magnetic field around the wire</b>, which interacts with the permanent magnet's field to produce a force", "link": "and…" },
+              { "code": "MP2", "text": "By <b>Fleming's left-hand rule</b> (First finger: field left → right; seCond finger: current out of page), the thumb points <b>upwards</b> (upward force on the wire)", "link": "so…" },
+              { "code": "MP3", "text": "By Newton's third law, the wire exerts an equal and opposite <b>downward force on the magnet</b>, pushing down on the balance pan and increasing the reading" }
+            ],
+            "reject": ["using the right hand", "stating the force on the wire is downwards"]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Evaluate",
+          "spec": ["P6.14"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 2,
+          "text": "Predict the exact balance reading at <b>3.0 A</b> if: (i) the direction of the current is reversed, and (ii) both the current direction <b>and</b> the magnet poles (N and S) are reversed at the same time.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "(i) Reversing current reverses the force direction → balance reading becomes <b>−1.80 g</b>" },
+              { "code": "MP2", "text": "(ii) Reversing both current and magnetic field leaves the force direction <b>unchanged</b> → balance reading stays <b>+1.80 g</b>" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 7
     }
   ]
 }

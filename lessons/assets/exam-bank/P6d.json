@@ -327,6 +327,86 @@
       "da": true,
       "course": "DA",
       "marks": 5
+    },
+    {
+      "id": "P6d-07",
+      "title": "Evaluating generator rotation speed, peak voltage and frequency from an oscilloscope trace",
+      "spec": ["P6.15", "P6.16"],
+      "level": "stretch",
+      "stimulus": "A student rotates the coil of a simple a.c. generator inside a uniform magnetic field and plots the magnitude of the induced voltage against time, obtaining solid curve <b>A</b>. The student then makes <b>one</b> change to the apparatus and records dashed curve <b>B</b>.",
+      "diagram": {
+        "source": "dg",
+        "maker": "dynamo",
+        "hard": true,
+        "seed": 1
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": ["P6.16"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 2,
+          "text": "One complete revolution of the generator coil produces two voltage pulses (two half-cycles). Use curve <b>A</b> to read the <b>peak induced voltage</b> and the <b>time for one complete revolution (<i>T</i>)</b>, and calculate the rotation frequency (<i>f</i> = 1 ÷ <i>T</i>) in <b>Hz</b>.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "2 marks (M1, A1)",
+            "points": [
+              { "code": "M1", "text": "Peak voltage = <b>3 V</b>; time for 1 complete revolution (2 pulses) = <b>4 ms = 0.004 s</b>" },
+              { "code": "A1", "text": "<i>f</i> = <span class=\"eb-frac\"><span>1</span><span><i>T</i></span></span> = <span class=\"eb-frac\"><span>1</span><span>0.004</span></span> = <b>250 Hz</b>" }
+            ],
+            "reject": ["0.25 Hz (forgot to convert milliseconds to seconds)"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": ["P6.15", "P6.16"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "chain",
+          "marks": 3,
+          "text": "Identify the <b>single change</b> made to produce dashed curve <b>B</b> from solid curve <b>A</b>, and explain why this change causes <b>both</b> differences seen on the graph.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "Single change: <b>rotating the generator coil at twice the speed</b> (doubling rotation speed)", "link": "which means…" },
+              { "code": "MP2", "text": "Coil wires <b>cut magnetic field lines at twice the rate</b>, doubling the <b>peak induced voltage</b> from 3 V to <b>6 V</b>", "link": "and…" },
+              { "code": "MP3", "text": "Each full revolution is completed in <b>half the time</b>, halving the period from 4 ms to <b>2 ms</b> (doubling the frequency from 250 Hz to 500 Hz)" }
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Evaluate",
+          "spec": ["P6.15", "P6.16"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 2,
+          "text": "A classmate suggests that dashed curve <b>B</b> could equally well have been produced by replacing the coil with one having <b>twice as many turns</b> while spinning at the <b>original speed</b>. Evaluate this suggestion.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Suggestion is <b>incorrect:</b> doubling the number of turns at the same speed would double the <b>peak induced voltage</b> to 6 V" },
+              { "code": "MP2", "text": "However, the time for one complete revolution would remain <b>4 ms</b> (frequency unchanged at 250 Hz) rather than halving to 2 ms as shown in curve B" }
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 7
     }
   ]
 }

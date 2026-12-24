@@ -327,6 +327,87 @@
       "da": false,
       "course": "SA+DA",
       "marks": 5
+    },
+    {
+      "id": "C2a-07",
+      "title": "Predicting caesium properties and evaluating an alkali-metal fair test",
+      "spec": ["C2.1", "C2.2", "C2.3"],
+      "level": "stretch",
+      "stimulus": "The table shows the melting points and reactions with cold water for four Group 1 alkali metals.",
+      "table": {
+        "headers": ["Alkali metal", "Melting point (°C)", "Observation with cold water"],
+        "rows": [
+          ["Lithium, Li", "181", "Floats, fizzes steadily, moves slowly"],
+          ["Sodium, Na", "98", "Melts into a ball, fizzes rapidly, darts across surface"],
+          ["Potassium, K", "63", "Melts, fizzes violently, burns with a lilac flame"],
+          ["Rubidium, Rb", "39", "Instant violent fizzing and sparks"],
+          ["Caesium, Cs", "?", "?"]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Predict",
+          "spec": ["C2.3"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Use the trends in the table to predict an approximate <b>melting point</b> and <b>observation with cold water</b> for <b>caesium (Cs)</b>, and name the alkaline solution produced.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Melting point <b>below 39 °C</b> (accept <b>20 °C – 35 °C</b>; actual 29 °C) AND <b>explosive / extremely violent immediate reaction</b> with water (more vigorous than rubidium)" },
+              { "code": "MP2", "text": "<b>Caesium hydroxide</b> solution (CsOH)" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Write",
+          "spec": ["C2.1", "C2.2"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Write the <b>balanced chemical equation</b> (including state symbols) for the reaction of potassium with water, and describe chemical tests to confirm <b>both</b> products.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "<b>2K(s) + 2H₂O(l) → 2KOH(aq) + H₂(g)</b> (correct formulae, balancing and state symbols)" },
+              { "code": "MP2", "text": "Test gas with a <b>lit splint</b> → burns with a <b>squeaky pop</b> (confirming hydrogen)" },
+              { "code": "MP3", "text": "Add <b>universal indicator or red litmus</b> to the trough water → turns <b>purple / blue</b> (confirming alkaline potassium hydroxide solution)" }
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Evaluate",
+          "spec": ["C2.1", "C2.2"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 2,
+          "text": "To compare reactivity, a student drops a 2 cm cube of lithium into water at 15 °C, a 0.5 cm cube of sodium into water at 22 °C, and a rice-grain piece of potassium into water at 30 °C. Identify <b>two</b> flaws in this experiment and state how to make it a valid fair test.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "<b>Unequal metal size / surface area:</b> use the <b>same small mass and identical piece size</b> (e.g. rice-grain size, oil blotted off) for every metal" },
+              { "code": "MP2", "text": "<b>Different water temperatures:</b> use the <b>same starting temperature and volume of water</b> in each trough (behind a safety screen)" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 7
     }
   ]
 }

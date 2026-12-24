@@ -308,6 +308,79 @@
       "da": false,
       "course": "SA+DA",
       "marks": 4
+    },
+    {
+      "id": "P7c-07",
+      "title": "Fission nuclear equation, reactor power control and stellar fusion conditions",
+      "spec": ["P7.18", "P7.19", "P7.20", "P7.21", "P7.24", "P7.26"],
+      "level": "stretch",
+      "stimulus": "Inside a nuclear fission reactor, a uranium-235 nucleus absorbs a slow neutron and splits according to the equation:<br><b>¹₀n + ²³⁵₉₂U → ¹⁴¹₅₆Ba + ⁹²₃₆Kr + <i>X</i> ¹₀n + energy</b>",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": ["P7.18", "P7.19"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 2,
+          "text": "Use conservation of mass number to calculate the integer value of <b><i>X</i></b>, and state the main energy store carried away by the daughter nuclei and neutrons immediately after fission.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Mass numbers: 1 + 235 = 236; 141 + 92 + <i>X</i> = 233 + <i>X</i> → <b><i>X</i> = 3</b> (3 neutrons)" },
+              { "code": "MP2", "text": "<b>Kinetic energy</b> of the daughter nuclei and emitted neutrons" }
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Evaluate",
+          "spec": ["P7.20", "P7.21"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 3,
+          "text": "During steady operation, an average of exactly <b>1</b> of the 3 neutrons from each fission causes another U-235 fission. A control-room monitor shows reactor thermal power rising steadily above target. Explain what will happen if left uncorrected, and distinguish the roles of the <b>control rods</b> and the <b>moderator</b> (stating how the operator restores steady power).",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              { "code": "MP1", "text": "If > 1 neutron per fission causes further fissions, the rate of fission increases exponentially — creating an <b>uncontrolled chain reaction</b> and severe overheating" },
+              { "code": "MP2", "text": "<b>Control rods (boron)</b> absorb neutrons — the operator <b>lowers control rods further into the core</b> to absorb more excess neutrons and bring the fission rate back to steady state" },
+              { "code": "MP3", "text": "<b>Moderator (graphite / water)</b> slows fast fission neutrons down to thermal speeds so U-235 nuclei can absorb them (stays fixed rather than absorbing neutrons like control rods)" }
+            ],
+            "reject": ["control rods slow down neutrons", "moderator absorbs neutrons"]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Explain",
+          "spec": ["P7.24", "P7.26"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "chain",
+          "marks": 2,
+          "text": "Explain why nuclear fusion of light hydrogen nuclei releases large amounts of energy yet cannot occur at low temperatures and pressures.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "2 marks",
+            "points": [
+              { "code": "MP1", "text": "Positively charged hydrogen nuclei experience strong <b>electrostatic repulsion</b>, so extremely high temperatures (high kinetic energy) and high pressures (high density / frequent collisions) are required to bring them close enough to fuse", "link": "and when they fuse…" },
+              { "code": "MP2", "text": "Creating a heavier nucleus results in a small <b>loss of mass</b> which is converted into a huge release of energy" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "MIXED",
+      "marks": 7
     }
   ]
 }

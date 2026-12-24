@@ -333,6 +333,91 @@
       "da": false,
       "course": "MIXED",
       "marks": 4
+    },
+    {
+      "id": "C3a-07",
+      "title": "Multi-step combustion calorimetry calculation and error evaluation for propanol",
+      "spec": ["C3.2", "C3.3", "C3.4", "C3.8"],
+      "level": "stretch",
+      "stimulus": "A student burns liquid propanol (C₃H₇OH, M<sub>r</sub> = 60) in a spirit burner beneath a copper calorimeter containing <b>200 g</b> of water. Specific heat capacity of water, <i>c</i> = 4.2 J/g°C.",
+      "table": {
+        "headers": ["Measurement", "Value"],
+        "rows": [
+          ["Initial mass of spirit burner + propanol", "142.80 g"],
+          ["Final mass of spirit burner + propanol", "141.60 g"],
+          ["Initial temperature of water", "19.5 °C"],
+          ["Maximum temperature of water", "44.5 °C"]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Show that",
+          "spec": ["C3.3", "C3.8"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "show-that",
+          "marks": 2,
+          "text": "Show that the heat energy transferred to the water is <b>21.0 kJ</b>.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "2 marks (M1, A1)",
+            "points": [
+              { "code": "M1", "text": "Δ<i>T</i> = 44.5 − 19.5 = 25.0 °C; <i>Q</i> = <i>m</i> × <i>c</i> × Δ<i>T</i> = 200 × 4.2 × 25.0" },
+              { "code": "A1", "text": "<i>Q</i> = 21 000 J = <b>21.0 kJ</b>" }
+            ],
+            "reject": ["using mass of propanol (1.20 g) instead of mass of water (200 g)"]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Calculate",
+          "spec": ["C3.4"],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 3,
+          "text": "Calculate the <b>molar enthalpy change of combustion (Δ<i>H</i>)</b> of propanol in <b>kJ/mol</b>, including the correct sign.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "3 marks (M1, M2, A1)",
+            "points": [
+              { "code": "M1", "text": "Mass of propanol burned = 142.80 − 141.60 = <b>1.20 g</b>" },
+              { "code": "M2", "text": "Moles of propanol = <span class=\"eb-frac\"><span>1.20</span><span>60</span></span> = <b>0.020 mol</b>" },
+              { "code": "A1", "text": "Δ<i>H</i> = −<span class=\"eb-frac\"><span>21.0</span><span>0.020</span></span> = <b>−1050 kJ/mol</b> (minus sign required because combustion is exothermic)" }
+            ],
+            "reject": ["+1050 kJ/mol (missing negative sign)"]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Evaluate",
+          "spec": ["C3.2", "C3.8"],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 2,
+          "text": "The true energy released by burning 1.20 g of propanol is approximately <b>40.4 kJ</b>, nearly double the 21.0 kJ measured in the water. Suggest <b>two</b> distinct experimental reasons for this large discrepancy.",
+          "markScheme": {
+            "rule": "Any 2 from 3",
+            "points": [
+              { "code": "MP1", "text": "Substantial <b>heat loss to the surrounding air</b> by convection/radiation (plus heat absorbed by the copper calorimeter itself)" },
+              { "code": "MP2", "text": "<b>Incomplete combustion</b> of propanol (forming black soot / carbon monoxide, releasing less heat energy per gram)" },
+              { "code": "MP3", "text": "<b>Evaporation of volatile propanol</b> from the wick before/after weighing, making the recorded mass burned appear larger than the mass actually combusted" }
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "MIXED",
+      "marks": 7
     }
   ]
 }
