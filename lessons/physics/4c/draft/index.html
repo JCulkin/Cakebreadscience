@@ -4,15 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>Physics 4c · Work and power · Revision Notes · Cakebread Science</title>
+<title>Physics 4c · Work and power · Cakebread Science</title>
 <script>if(location.hash==='#present')location.replace('deck.html'+location.search+'#present');</script>
 <link rel="icon" type="image/png" href="/favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/lessons/assets/study.css">
-<link rel="stylesheet" href="/lessons/tags.css">
 <link rel="stylesheet" href="/lessons/assets/exam-bank.css">
+<style>
+.rn-img{border:0!important;border-radius:10px;box-shadow:0 5px 16px rgba(0,0,0,.11)}
+
+</style>
 </head>
-<body class="subj-physics" data-status="draft" data-updated="2026-12-20" data-topic="physics/4c">
+<body class="subj-physics" data-status="draft" data-updated="2026-12-25" data-topic="physics/4c">
 <div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
 
 <header class="shead">
@@ -45,35 +48,247 @@
   </ol>
 </details>
 
-<section class="step" id="s1" data-toc="Core equations">
-  <h2>Core equations</h2>
-  <ul>
-      <li><strong>Work done = energy transferred:</strong> <strong>W = F × d</strong> (J = N × m).</li>
-      <li><strong>Gravitational potential energy:</strong> <strong>GPE = m × g × h</strong> (g = 10 N/kg on Earth).</li>
-      <li><strong>Kinetic energy:</strong> <strong>KE = ½ × m × v<sup>2</sup></strong> (square only <em>v</em>!).</li>
-      <li><strong>Conservation:</strong> without friction/drag, GPE lost = KE gained (mgh = ½mv<sup>2</sup>).</li>
-      <li><strong>Power:</strong> rate of energy transfer / doing work: <strong>P = W ÷ t</strong> (1 W = 1 J/s).</li>
-    </ul>
-</section>
 
-<section class="step" id="traps" data-toc="Common exam traps">
-  <h2>Common exam traps</h2>
-  <p>Watch out for these classic Edexcel IGCSE misconceptions — they cost marks every year:</p>
+<!-- ==================== STEP 1: WORK DONE = ENERGY TRANSFERRED (W = Fd) ==================== -->
+<section class="step" id="work-done" data-toc="Work done (W = Fd)">
+  <h2>Work done &amp; energy transferred (<span class="nt"><i>W = Fd</i></span>) <span class="spec">4.11</span><span class="spec">4.12</span></h2>
+  <p>In everyday speech "holding a heavy box still" feels exhausting — yet in physics, <b>zero mechanical work is done unless a force moves an object through a distance in the direction of that force</b>:</p>
+
+  <div class="grid2" style="align-items:center">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <figure class="pic cover" style="margin:0"><img class="rn-img" decoding="async" loading="lazy" src="img/p4c-crane.webp" alt="Construction crane lifting a heavy steel beam vertically" style="height:175px"><figcaption><b>Lifting vertically:</b> upward tension force × vertical height lifted!</figcaption></figure>
+      <figure class="pic cover" style="margin:0"><img class="rn-img" decoding="async" loading="lazy" src="img/pptx-sisyphus.webp" alt="Silhouette of Sisyphus pushing a huge boulder uphill" style="height:175px"><figcaption><b>4.12 Key identity:</b> <b>work done (J) = energy transferred (J)</b>!</figcaption></figure>
+    </div>
+    <div class="eq-card learn" style="margin:0">
+      <span class="eq-tag">Memorise · Mechanical work done · 4.11</span>
+      <div class="eq-words"><span>work done (J) = force (N) × distance moved in direction of force (m)</span></div>
+      <div class="eq-sym"><i>W</i> = <i>F</i> × <i>d</i></div>
+    </div>
+  </div>
+
   <div class="mistake-box">
-    <div class="callout-tag">Examiner warning — Avoid these traps</div>
+    <div class="callout-tag">Direction &amp; mass-vs-weight traps on W = Fd</div>
     <ul class="pts" style="margin-bottom:0">
-      <li><b>Myth:</b> <i>“Power is the same as energy (or force)”</i> — <b>Truth:</b> Power is the RATE of energy transfer (P = W ÷ t = E ÷ t, in watts = J/s).</li>
-      <li><b>Myth:</b> <i>“Holding a heavy box still does lots of mechanical work”</i> — <b>Truth:</b> Work done W = F × d requires movement in the direction of the force; zero distance moved = zero mechanical work.</li>
+      <li><b>Must be parallel to the force:</b> if a crane lifts a 2000 N beam <b>12 m upwards</b> and then carries it <b>30 m horizontally</b> at steady height, the upward cable tension does work ONLY during the 12 m vertical lift (<i>W</i> = 2000 × 12 = 24 000 J — zero work against gravity horizontally!).</li>
+      <li><b>Given mass in kg? Multiply by <i>g</i> = 10 N/kg first!</b> Lifting a <b>50 kg</b> sack requires an upward force equal to its weight <b><i>F = mg</i> = 50 × 10 = 500 N</b>.</li>
     </ul>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="1" data-why="Convert cm → m if needed (here 8.0 m is already in metres): W = F × d = 350 × 8.0 = 2800 J = 2.8 kJ. Since work done = energy transferred, 2800 J transfers to thermal energy via friction.">
+      <div class="mq-stem">1. A warehouse worker pushes a crate <b>8.0 m</b> across a rough floor against a constant friction force of <b>350 N</b>. How much work is done (and energy transferred)?</div>
+      <div class="mq-opts">
+        <button>43.75 J</button>
+        <button>2800 J</button>
+        <button>358 J</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="0" data-why="Distance moved in the direction of the upward force is 0 m, so W = F × 0 = 0 J of mechanical work done on the barbell.">
+      <div class="mq-stem">2. A weightlifter holds a 1500 N barbell completely stationary 2.0 m above the floor for 5 seconds. How much mechanical work is done on the barbell during those 5 seconds?</div>
+      <div class="mq-opts">
+        <button>0 J (distance moved = 0 m)</button>
+        <button>3000 J</button>
+        <button>15 000 J</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
   </div>
 </section>
 
+<!-- ==================== STEP 2: GRAVITATIONAL POTENTIAL ENERGY & KINETIC ENERGY ==================== -->
+<section class="step" id="gpe-ke" data-toc="GPE = mgh &amp; KE = ½mv²">
+  <h2>Gravitational potential energy (<span class="nt"><i>mgh</i></span>) &amp; kinetic energy (<span class="nt">½<i>mv</i><sup>2</sup></span>) <span class="spec">4.13</span><span class="spec">4.14</span></h2>
+  <p>Raise a grand piano above the street and you store <b>gravitational potential energy</b>; accelerate a racing car down a straight and you store <b>kinetic energy</b> — where <b>doubling speed quadruples kinetic energy</b> because only <i>v</i> is squared!</p>
+
+  <div class="grid2" style="align-items:center">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <figure class="pic cover" style="margin:0"><img class="rn-img" decoding="async" loading="lazy" src="img/pptx-piano-drop.webp" alt="Grand piano suspended high above a street" style="height:185px"><figcaption><b>GPE (4.13):</b> on Earth, <b><i>g</i> = 10 N/kg</b> (on the Moon, <i>g</i> = 1.6 N/kg).</figcaption></figure>
+      <figure class="pic cover" style="margin:0"><img class="rn-img" decoding="async" loading="lazy" src="img/pptx-nascar-crash.webp" alt="High-speed NASCAR racing cars colliding and launching into the air" style="height:185px"><figcaption><b>KE (4.14):</b> 2× speed = <b>4× KE</b> (and 4× braking distance!).</figcaption></figure>
+    </div>
+    <div>
+      <div class="eq-card learn" style="margin:0 0 10px">
+        <span class="eq-tag">Memorise · Gravitational potential energy · 4.13</span>
+        <div class="eq-words"><span>GPE (J) = mass (kg) × <i>g</i> (N/kg) × height (m)</span></div>
+        <div class="eq-sym">GPE = <i>m</i> × <i>g</i> × <i>h</i></div>
+      </div>
+      <div class="eq-card learn" style="margin:0">
+        <span class="eq-tag">Memorise · Kinetic energy · 4.14</span>
+        <div class="eq-words"><span>KE (J) = ½ × mass (kg) × speed<sup>2</sup> (m/s)<sup>2</sup></span></div>
+        <div class="eq-sym">KE = ½ × <i>m</i> × <i>v</i><sup>2</sup></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="worked">
+    <div class="callout-tag">Worked example — Squaring ONLY v &amp; rearranging for speed v</div>
+    <p>(a) Calculate the kinetic energy of a <b>1200 kg</b> car travelling at <b>20 m/s</b>.<br>(b) A <b>0.50 kg</b> football has <b>100 J</b> of kinetic energy. Calculate its speed <i>v</i>.</p>
+    <ol>
+      <li><b>(a) Square ONLY <i>v</i> (20<sup>2</sup> = 400):</b> KE = 0.5 × 1200 × 20<sup>2</sup> = 600 × 400 = <b>240 000 J = 240 kJ</b>.</li>
+      <li><b>(b) Rearrange KE = ½<i>mv</i><sup>2</sup> algebraically:</b> <i>v</i><sup>2</sup> = (2 × KE) ÷ <i>m</i> = (2 × 100) ÷ 0.50 = <b>400</b> → take the square root: <i>v</i> = √400 = <b>20 m/s</b>! (Never forget the final square root!)</li>
+    </ol>
+    <details class="your-turn">
+      <summary>Now you try: a 400 g (0.40 kg) bird flies 15 m above the ground at 10 m/s (g = 10 N/kg). Calculate BOTH its GPE and its KE.</summary>
+      <div class="yt-ans"><b>GPE</b> = <i>m × g × h</i> = 0.40 × 10 × 15 = <b>60 J</b>.<br><b>KE</b> = 0.5 × 0.40 × 10<sup>2</sup> = 0.20 × 100 = <b>20 J</b>.</div>
+    </details>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="2" data-why="Convert 300 g = 0.30 kg first! GPE = m × g × h = 0.30 × 10 × 12 = 36 J.">
+      <div class="mq-stem">1. A <b>300 g</b> apple hangs <b>12 m</b> above the ground (<i>g</i> = 10 N/kg). How much gravitational potential energy does it gain relative to the ground?</div>
+      <div class="mq-opts">
+        <button>36 000 J</button>
+        <button>3.6 J</button>
+        <button>36 J</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="1" data-why="KE = ½mv², so KE is proportional to v². Tripling speed (× 3) multiplies kinetic energy by 3² = 9 times!">
+      <div class="mq-stem">2. If a cyclist’s speed triples from <b>4 m/s to 12 m/s</b>, by what factor does their kinetic energy increase?</div>
+      <div class="mq-opts">
+        <button>× 3</button>
+        <button>× 9 (3<sup>2</sup>)</button>
+        <button>× 6</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== STEP 3: LINKING GPE, KE & WORK BY CONSERVATION ==================== -->
+<section class="step" id="linking-gpe-ke-work" data-toc="Linking GPE, KE &amp; work">
+  <h2>Linking GPE, KE &amp; braking work via conservation of energy <span class="spec">4.15</span></h2>
+  <p>Equating energy stores before and after is one of the fastest superpowers in IGCSE Physics — letting you find drop impact speeds without knowing mass, and car braking distances in two lines:</p>
+
+  <figure class="pic" data-nomatch style="margin:0 0 12px">
+    <svg viewBox="0 0 900 245" width="100%" height="245" role="img" aria-label="Rollercoaster car converting GPE at the top into KE at the bottom and back to GPE" font-family="Barlow,Arial,sans-serif" style="width:100%;height:auto;display:block">
+        <path d="M55,78 C210,78 275,208 450,208 C625,208 675,112 845,112" fill="none" stroke="#0284c7" stroke-width="10" stroke-linecap="round"/>
+        <circle cx="120" cy="82" r="20" fill="#d97706"/>
+        <circle cx="450" cy="208" r="20" fill="#15803d"/>
+        <circle cx="775" cy="112" r="20" fill="#7c3aed"/>
+        <g font-size="26" font-weight="800" text-anchor="middle">
+          <text x="165" y="38" fill="#d97706">Top: MAX GPE (0 KE)</text>
+          <text x="450" y="164" fill="#15803d">Bottom: MAX KE (0 GPE)</text>
+          <text x="765" y="68" fill="#7c3aed">GPE rises again</text>
+        </g>
+      </svg>
+    <figcaption><b>Falling / rollercoaster drop (4.15, ignoring air resistance):</b> <b>GPE lost = KE gained</b> → <i>mgh</i> = ½<i>mv</i><sup>2</sup> (mass <i>m</i> cancels on both sides, so <b><i>v</i> = √(2<i>gh</i>)</b>!).</figcaption>
+  </figure>
+
+  <div class="grid2" style="align-items:center">
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/pptx-red-mini.webp" alt="Classic red Mini car representing a 1000 kg vehicle" style="max-height:220px">
+      <figcaption><b>Braking to a stop (4.15):</b> <b>KE lost = work done by braking force</b> → <b>½<i>mv</i><sup>2</sup> = <i>F</i> × <i>d</i></b>!</figcaption>
+    </figure>
+    <div class="worked" style="margin:0">
+      <div class="callout-tag">Worked example — Drop speed + real-world air resistance</div>
+      <p>A <b>2.0 kg</b> rock drops <b>20 m</b> from rest (<i>g</i> = 10 N/kg). (a) Find its maximum theoretical impact speed ignoring drag. (b) In reality it hits at <b>18 m/s</b> — how much work was done against air resistance?</p>
+      <ol>
+        <li><b>(a) GPE lost:</b> 2.0 × 10 × 20 = <b>400 J</b> → if KE = 400 J, <i>v</i> = √(2 × 400 ÷ 2.0) = √400 = <b>20 m/s</b>.</li>
+        <li><b>(b) Actual KE at 18 m/s:</b> 0.5 × 2.0 × 18<sup>2</sup> = <b>324 J</b> → work done against drag = 400 − 324 = <b>76 J</b> (dissipated as heat!).</li>
+      </ol>
+      <details class="your-turn">
+        <summary>Now you try: a 1000 kg Mini travelling at 20 m/s (KE = 200,000 J) brakes to rest in a distance of 40 m. Calculate the average braking force F.</summary>
+        <div class="yt-ans">Set <b>work done by brakes = KE lost</b>: <i>F × d</i> = 200 000 J → <i>F</i> = 200 000 ÷ 40 = <b>5000 N</b>.</div>
+      </details>
+    </div>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="0" data-why="Ignoring air resistance, GPE at top = KE at bottom: mgh = 5.0 × 10 = 50 J/kg → v = √(2gh) = √(2 × 10 × 5.0) = √100 = 10 m/s (independent of mass!).">
+      <div class="mq-stem">1. A ball is dropped from rest from a height of <b>5.0 m</b> (<i>g</i> = 10 N/kg, negligible air resistance). With what speed does it hit the ground?</div>
+      <div class="mq-opts">
+        <button>10 m/s</button>
+        <button>50 m/s</button>
+        <button>100 m/s</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="2" data-why="Braking work F × d = ½mv². If initial speed doubles (2v), initial KE quadruples (4 × KE), so for the same maximum braking force F, braking distance d quadruples (4d)!">
+      <div class="mq-stem">2. Using ½<i>mv</i><sup>2</sup> = <i>F × d</i>, if a car’s speed <b>doubles</b> while maximum braking force <i>F</i> stays the same, what happens to its <b>braking distance <i>d</i></b>?</div>
+      <div class="mq-opts">
+        <button>Braking distance stays the same</button>
+        <button>Braking distance doubles (× 2)</button>
+        <button>Braking distance quadruples (× 4)</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== STEP 4: MECHANICAL POWER (P = W / t) ==================== -->
+<section class="step" id="power" data-toc="Power (P = W ÷ t)">
+  <h2>Power: the rate of doing work (<span class="nt"><i>P = W ÷ t</i></span>) <span class="spec">4.16</span><span class="spec">4.17</span></h2>
+  <p>Walk up a flight of stairs or sprint up the exact same flight of stairs and you gain the <b>exact same GPE (do the exact same work <i>W</i>)</b> — sprinting takes far higher <b>power</b> because you transfer that energy in a fraction of the time:</p>
+
+  <div class="grid2" style="align-items:center">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <figure class="pic cover" style="margin:0"><img class="rn-img" decoding="async" loading="lazy" src="img/p4c-sprinter.webp" alt="Sprinter exploding from starting blocks with high mechanical power" style="height:175px"><figcaption><b>Sprinter:</b> huge work done in split seconds = high power (W).</figcaption></figure>
+      <figure class="pic cover" style="margin:0"><img class="rn-img" decoding="async" loading="lazy" src="img/pptx-ferrari.webp" alt="High-power red Ferrari supercar" style="height:175px"><figcaption><b>1 watt = 1 joule per second</b> (1 kW = 1000 W).</figcaption></figure>
+    </div>
+    <div class="eq-card given" style="margin:0">
+      <span class="eq-tag">Given on exam sheet · Mechanical power · 4.16–4.17</span>
+      <div class="eq-words">
+        <span>power (W) =</span>
+        <span class="eq-frac"><span>work done / energy transferred (J)</span><span>time taken (s)</span></span>
+      </div>
+      <div class="eq-sym">
+        <span><i>P</i> =</span>
+        <span class="eq-frac"><span><i>W</i></span><span><i>t</i></span></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="worked">
+    <div class="callout-tag">Worked example — Two-step lift power (GPE = mgh → P = W ÷ t)</div>
+    <p>An electric lift motor raises a <b>600 kg</b> elevator cabin through a vertical height of <b>25 m</b> in <b>30 seconds</b> (<i>g</i> = 10 N/kg). Calculate the useful output power of the motor in watts and kilowatts.</p>
+    <ol>
+      <li><b>Step 1 — Useful work done lifting (= GPE gained):</b> <i>W = m × g × h</i> = 600 × 10 × 25 = <b>150 000 J</b>.</li>
+      <li><b>Step 2 — Power = work ÷ time:</b> <i>P</i> = 150 000 ÷ 30 = <b>5000 W = 5.0 kW</b>.</li>
+    </ol>
+    <details class="your-turn">
+      <summary>Now you try: a 55 kg student runs up a 4.0 m staircase in 2.2 seconds (g = 10 N/kg). Calculate their useful mechanical power output.</summary>
+      <div class="yt-ans"><b>1. Work done (= GPE gained):</b> <i>W</i> = 55 × 10 × 4.0 = <b>2200 J</b>.<br><b>2. Power:</b> <i>P</i> = 2200 ÷ 2.2 = <b>1000 W (1.0 kW)</b>.</div>
+    </details>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="1" data-why="Power is defined as the rate of doing work or the rate of transfer of energy (1 W = 1 J/s).">
+      <div class="mq-stem">1. Which 1-mark definition of <b>power</b> is exact?</div>
+      <div class="mq-opts">
+        <button>The force exerted per unit area</button>
+        <button>The rate of transfer of energy (or the rate of doing work)</button>
+        <button>The product of force and distance moved</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="2" data-why="Convert 2.0 minutes = 120 s first! P = W ÷ t = 360 000 ÷ 120 = 3000 W = 3.0 kW.">
+      <div class="mq-stem">2. A crane transfers <b>360 000 J</b> of energy lifting containers in <b>2.0 minutes</b>. What is its useful output power?</div>
+      <div class="mq-opts">
+        <button>180 000 W</button>
+        <button>720 000 W</button>
+        <button>3000 W (3.0 kW)</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ==================== SUMMARY & END-OF-TOPIC TEST ==================== -->
 <section class="step" id="check" data-toc="Summary &amp; test">
   <h2>Summary &amp; end-of-topic test</h2>
   <div class="summary-box">
     <div class="callout-tag">Topic summary — the big picture</div>
     <ul class="pts">
-      <li><b>Core equations:</b> <strong>Work done = energy transferred:</strong> <strong>W = F × d</strong> (J = N × m).</li>
+      <li><b>Work done (4.11–4.12):</b> memorise <b><i>W</i> = <i>F</i> × <i>d</i></b> (J), where <i>d</i> is distance moved <b>in the direction of the force</b>; <b>work done = energy transferred</b>.</li>
+      <li><b>GPE &amp; KE (4.13–4.14):</b> memorise <b>GPE = <i>m</i> × <i>g</i> × <i>h</i></b> (<i>g</i> = 10 N/kg on Earth) and <b>KE = ½ × <i>m</i> × <i>v</i><sup>2</sup></b> (square <i>v</i> only — doubling speed gives <b>4× KE</b>!).</li>
+      <li><b>Conservation links (4.15):</b> falling without drag → <b>GPE lost = KE gained</b> (<i>mgh</i> = ½<i>mv</i><sup>2</sup>); braking → <b>KE lost = braking work <i>F × d</i></b> (any gap in real falls = work done against air resistance).</li>
+      <li><b>Power (4.16–4.17):</b> rate of doing work / transferring energy; given equation <b><i>P</i> = <i>W</i> ÷ <i>t</i></b> in watts (<b>1 W = 1 J/s</b>, <i>t</i> in seconds).</li>
     </ul>
   </div>
 
@@ -83,30 +298,31 @@
 
   <h3 style="margin-top:24px">Exam-style questions</h3>
   <p class="cap">Write your answer to each part before opening the mark scheme, then tick every mark point you earned.</p>
-  <div data-comp="examq" data-topic="P4c"></div>
+  <div data-comp="examq" data-topic="P4c" data-ids="P4c-02,P4c-03,P4c-04"></div>
 
   <div class="next-hub">
     <h3>Keep practising Physics 4c</h3>
-    <p style="font-size:15px">Lock work and power into long-term memory with flashcards, practice questions and spaced review:</p>
+    <p style="font-size:15px">Lock these concepts, equations and practical methods into long-term memory with flashcards, exam practice, and printable worksheets:</p>
     <div class="next-links">
+      <a class="da-only" href="/lessons/physics/4b2/">← Previous: 4b2 Thermal transfer &amp; insulation</a>
+      <a href="/lessons/physics/4b1/">← Topic 4b1: Energy stores &amp; efficiency</a>
+      <a href="/lessons/physics/5b/">📖 Next: 5b Density &amp; pressure →</a>
+      <a href="/interactive/physics-equations/">📐 Physics Equations Trainer →</a>
       <a href="/Flashcards/?sub=P4c">🃏 Flashcards (4c) →</a>
       <a href="/quiz/practice.html?sub=P4c">📝 Practice Questions (4c) →</a>
       <a href="/breadventure/adventurer-mission.html?sub=P4c">⚔️ Breadventure Land (4c) →</a>
-      <a href="/interactive/physics-equations/">📐 Physics Equations Trainer →</a>
-      <a href="/interactive/physics-long-answer/">✍️ Physics 6-Markers →</a>
-      <a href="deck.html">🎞 Open Class Slides</a>
-      <a href="/lessons/#physics">📚 All Physics lessons</a>
+      <a href="/printables/worksheets/physics/ks4/4c_work_power.html">📄 Worksheet 4c (Work &amp; power)</a>
     </div>
   </div>
 </section>
 </main>
 
 <div id="qsrc">
-<div class="q" data-type="mc" data-a="2" data-why="Correct answer: 300 J."><p>A box is pushed 6.0 m across a floor by a constant force of 50 N. How much work is done?</p><ol><li>8.3 J</li><li>56 J</li><li>300 J</li><li>3000 J</li></ol></div>
-<div class="q" data-type="mc" data-a="0" data-why="Correct answer: 100 J."><p>What is the gravitational potential energy gained by a 4.0 kg bag lifted 2.5 m (g = 10 N/kg)?</p><ol><li>100 J</li><li>10 J</li><li>16 J</li><li>250 J</li></ol></div>
-<div class="q" data-type="mc" data-a="0" data-why="Correct answer: 36 J (½ × 2 × 6²)."><p>A 2.0 kg ball moves at 6.0 m/s. What is its kinetic energy?</p><ol><li>36 J (½ × 2 × 6²)</li><li>12 J</li><li>72 J</li><li>6 J</li></ol></div>
-<div class="q" data-type="mc" data-a="0" data-why="Correct answer: It becomes 4 times larger (since KE ∝ v²)."><p>If a car&#x27;s speed DOUBLES, what happens to its kinetic energy?</p><ol><li>It becomes 4 times larger (since KE ∝ v²)</li><li>It doubles</li><li>It stays the same</li><li>It halves</li></ol></div>
-<div class="q" data-type="mc" data-a="1" data-why="Correct answer: 3000 W (3 kW)."><p>A crane does 24,000 J of work lifting steel in 8.0 seconds. What is its power?</p><ol><li>192,000 W</li><li>3000 W (3 kW)</li><li>300 W</li><li>24,008 W</li></ol></div>
+  <div class="q" data-type="mc" data-a="1" data-why="Upward force needed = weight = m × g = 40 × 10 = 400 N. Work done = F × d = 400 × 3.5 = 1400 J."><p>A winch lifts a <b>40 kg</b> load vertically through a height of <b>3.5 m</b> (<i>g</i> = 10 N/kg). How much work is done on the load?</p><ol><li>140 J</li><li>1400 J</li><li>114 J</li><li>14 000 J</li></ol></div>
+  <div class="q" data-type="mc" data-a="2" data-why="KE = 0.5 × m × v² = 0.5 × 80 × 6² = 40 × 36 = 1440 J."><p>A <b>80 kg</b> sprinter runs at <b>6.0 m/s</b>. What is their kinetic energy?</p><ol><li>240 J</li><li>480 J</li><li>1440 J</li><li>5760 J</li></ol></div>
+  <div class="q" data-type="mc" data-a="0" data-why="Ignoring air resistance, KE at bottom equals GPE lost = m × g × h = 0.50 × 10 × 18 = 90 J."><p>A <b>0.50 kg</b> stone falls <b>18 m</b> from a cliff edge (<i>g</i> = 10 N/kg, negligible air resistance). What is its kinetic energy just before hitting the sea?</p><ol><li>90 J</li><li>9.0 J</li><li>180 J</li><li>900 J</li></ol></div>
+  <div class="q" data-type="mc" data-a="3" data-why="Rearrange W = F × d → d = W ÷ F = 180 000 ÷ 6000 = 30 m."><p>A car with <b>180 000 J</b> of kinetic energy brakes to rest under an average braking force of <b>6000 N</b>. What is its braking distance?</p><ol><li>0.033 m</li><li>15 m</li><li>300 m</li><li>30 m</li></ol></div>
+  <div class="q" data-type="mc" data-a="1" data-why="Two identical motors lift identical weights through the same height (identical work done), so the motor taking half the time develops twice the power (P = W ÷ t)."><p>Motor X lifts a 500 N crate 10 m in <b>5 s</b>. Motor Y lifts an identical 500 N crate 10 m in <b>10 s</b>. Which statement is true?</p><ol><li>Motor X does twice as much work as Motor Y</li><li>Both motors do 5000 J of work, and Motor X has twice the power of Motor Y (1000 W vs 500 W)</li><li>Motor Y has twice the power of Motor X</li><li>Neither motor transfers any gravitational potential energy</li></ol></div>
 </div>
 
 <script src="/js/diagrams.js"></script>

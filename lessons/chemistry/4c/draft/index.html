@@ -4,172 +4,420 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>4c Alkanes &amp; alkenes · IGCSE Chemistry · Cakebread Science</title>
+<title>Chemistry 4c · Alkanes & alkenes · Cakebread Science</title>
+<script>if(location.hash==='#present')location.replace('deck.html'+location.search+'#present');</script>
 <link rel="icon" type="image/png" href="/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/lessons/assets/study.css">
-<link rel="stylesheet" href="/lessons/tags.css">
 <link rel="stylesheet" href="/lessons/assets/exam-bank.css">
+<style>
+.rn-img{border:0!important;border-radius:10px;box-shadow:0 5px 16px rgba(0,0,0,.11)}
+
+</style>
 </head>
-<body class="subj-chemistry" data-status="draft" data-updated="2026-12-21" data-topic="chemistry/4c">
+<body class="subj-chemistry" data-status="draft" data-updated="2026-12-25" data-topic="chemistry/4c">
 <div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
 
-<header class="lhead">
-  <div class="kick">IGCSE Chemistry · 4 Organic chemistry · Revision Notes</div>
-  <h1>4c <span>Alkanes &amp; alkenes</span></h1>
-  <div class="navrow">
-    <a href="/lessons/">← All lessons</a>
-    <a href="deck.html">📊 Class Slides</a>
+<header class="shead">
+  <div class="shead-in">
+    <div class="crumb">
+      <a href="/">🏠 Home</a>
+      <span>·</span>
+      <a href="/lessons/">← All lessons</a>
+      <span>·</span>
+      <a href="deck.html">🎞 Class Slides</a>
+      <span class="status-chip">Under review</span>
+    </div>
+    <div class="kick">IGCSE Chemistry · 4 Organic chemistry</div>
+    <h1>4c <span>Alkanes & alkenes</span></h1>
   </div>
 </header>
 <div class="stripes"><i style="height:3px;background:var(--acc)"></i><i style="height:8px;background:var(--paper)"></i><i style="height:2px;background:#111"></i></div>
 
-<nav class="step-nav" aria-label="Lesson steps">
-  <div class="step-nav-in">
-    <a href="#s1">1. Alkanes</a>
-    <a href="#s2">2. Substitution</a>
-    <a href="#s3">3. Alkenes</a>
-    <a href="#s4">4. Bromine test</a>
-    <a href="#s5">5. Compare</a>
-    <a href="#check">6. Check</a>
-  </div>
-</nav>
-
 <main class="wrap">
-  <div class="cover">
-    <img src="img/c4c-hero.webp" alt="3D hydrocarbon molecular model beside orange and colourless bromine water test tubes">
-    <div class="cover-txt">
-      <div class="ck">Edexcel IGCSE Chemistry · Spec 4.19–4.28</div>
-      <h2>Saturated vs unsaturated hydrocarbons</h2>
-      <p>Learn the general formulae, displayed structures, isomers, halogen reactions, and the classic bromine water test that separates alkanes from alkenes.</p>
+<details class="specbox">
+  <summary>What you need to know (Edexcel IGCSE specification 4.19–4.28)</summary>
+  <ol>
+    <li><b>4.19</b><span>know the general formula for alkanes</span></li>
+    <li><b>4.20</b><span>explain why alkanes are classified as saturated hydrocarbons</span></li>
+    <li><b>4.21</b><span>understand how to draw the structural and displayed formulae for alkanes with up to five carbon atoms in the molecule, and to name the unbranched-chain isomers</span></li>
+    <li class="da-only"><b>4.22</b><span>describe the reactions of alkanes with halogens in the presence of ultraviolet radiation, limited to mono-substitution</span></li>
+    <li><b>4.23</b><span>know that alkenes contain the functional group >C=C<</span></li>
+    <li><b>4.24</b><span>know the general formula for alkenes</span></li>
+    <li><b>4.25</b><span>explain why alkenes are classified as unsaturated hydrocarbons</span></li>
+    <li><b>4.26</b><span>understand how to draw the structural and displayed formulae for alkenes with up to four carbon atoms in the molecule, and name the unbranched-chain isomers</span></li>
+    <li class="da-only"><b>4.27</b><span>describe the reactions of alkenes with bromine to produce dibromoalkanes</span></li>
+    <li><b>4.28</b><span>describe how bromine water can be used to distinguish between an alkane and an alkene</span></li>
+  </ol>
+</details>
+
+
+<!-- ==================== STEP 1: ALKANES — SATURATED HYDROCARBONS ==================== -->
+<section class="step" id="alkanes" data-toc="Alkanes (saturated)">
+  <h2>Alkanes: saturated hydrocarbons (<span class="nt">C<sub><i>n</i></sub>H<sub>2<i>n</i>+2</sub></span>) <span class="spec">4.19</span><span class="spec">4.20</span><span class="spec">4.21</span></h2>
+  <p>Natural gas flaring on a kitchen hob (<b>methane</b>) and liquefied gas inside a lighter (<b>butane</b>) belong to the <b>alkanes</b> — calm, reliable fuels where every carbon–carbon bond is a single covalent bond:</p>
+
+  <div class="grid2" style="align-items:stretch">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <figure class="pic cover" style="margin:0"><img class="rn-img" decoding="async" loading="lazy" src="img/pptx-gas-ring.webp" alt="Roaring blue gas stove rings burning natural gas methane" style="height:170px"><figcaption><b>Methane (CH<sub>4</sub>):</b> domestic natural gas.</figcaption></figure>
+      <figure class="pic cover" style="margin:0"><img class="rn-img" decoding="async" loading="lazy" src="img/pptx-butane-lighter.webp" alt="Pocket butane lighter flame" style="height:170px"><figcaption><b>Butane (C<sub>4</sub>H<sub>10</sub>):</b> portable gas fuel.</figcaption></figure>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <figure class="pic" style="margin:0;background:#fff;padding:10px;border-radius:10px"><img decoding="async" loading="lazy" src="/lessons/assets/molecules/svg/ch4.svg" alt="Displayed structural formula of methane CH4" style="height:145px;margin:0 auto"><figcaption><b>Methane, CH<sub>4</sub></b> (<i>n</i> = 1)</figcaption></figure>
+      <figure class="pic" style="margin:0;background:#fff;padding:10px;border-radius:10px"><img decoding="async" loading="lazy" src="/lessons/assets/molecules/svg/c2h6.svg" alt="Displayed structural formula of ethane C2H6" style="height:145px;margin:0 auto"><figcaption><b>Ethane, C<sub>2</sub>H<sub>6</sub></b> (<i>n</i> = 2)</figcaption></figure>
     </div>
   </div>
 
-  <!-- STEP 1 -->
-  <section class="step" id="s1">
-    <div class="step-k">Step 1 · Alkanes (4.19–4.21)</div>
-    <h2>Alkanes: saturated hydrocarbons</h2>
-    <p>Alkanes are a homologous series of <b>hydrocarbons</b> (compounds of hydrogen and carbon ONLY) with general formula <b>C<sub>n</sub>H<sub>2n+2</sub></b>. Because every carbon–carbon bond is a <b>single covalent bond</b>, they are called <b>saturated</b>.</p>
-    <div class="grid2" style="align-items:center">
-      <img src="img/c4c-propane.webp" alt="Blue propane gas hob flame" style="width:100%;border-radius:12px">
-      <table>
-        <thead><tr><th>n</th><th>Name</th><th>Formula</th><th>Structural</th></tr></thead>
-        <tbody>
-          <tr><td>1</td><td><b>Methane</b></td><td>CH<sub>4</sub></td><td>CH<sub>4</sub></td></tr>
-          <tr><td>2</td><td><b>Ethane</b></td><td>C<sub>2</sub>H<sub>6</sub></td><td>CH<sub>3</sub>CH<sub>3</sub></td></tr>
-          <tr><td>3</td><td><b>Propane</b></td><td>C<sub>3</sub>H<sub>8</sub></td><td>CH<sub>3</sub>CH<sub>2</sub>CH<sub>3</sub></td></tr>
-          <tr><td>4</td><td><b>Butane</b></td><td>C<sub>4</sub>H<sub>10</sub></td><td>CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub></td></tr>
-          <tr><td>5</td><td><b>Pentane</b></td><td>C<sub>5</sub>H<sub>12</sub></td><td>CH<sub>3</sub>(CH<sub>2</sub>)<sub>3</sub>CH<sub>3</sub></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="key-box"><b>Drawing check:</b> Every carbon forms exactly <b>4 covalent bonds</b> and every hydrogen forms <b>1 covalent bond</b>.</div>
-  </section>
+  <div class="key-box">
+    <div class="callout-tag">Exact alkane rules (4.19–4.21)</div>
+    <ul class="pts" style="margin-bottom:0">
+      <li><b>General formula (4.19):</b> <b>C<sub><i>n</i></sub>H<sub>2<i>n</i>+2</sub></b> — double the carbons and add 2!</li>
+      <li><b>Why alkanes are SATURATED (4.20):</b> they contain <b>single carbon–carbon covalent bonds (C–C) ONLY</b> (no C=C double bonds — every carbon is already bonded to the maximum 4 atoms).</li>
+    </ul>
+  </div>
 
-  <!-- STEP 2 -->
-  <section class="step da-only" id="s2">
-    <div class="step-k">Step 2 · Alkanes + halogens (4.22 · DA)</div>
-    <h2>Substitution in UV light</h2>
-    <p>Alkanes are fairly unreactive, but in the presence of <b>ultraviolet (UV) radiation</b> they undergo <b>mono-substitution</b> with halogens (bromine or chlorine): one H atom swaps places with one halogen atom.</p>
-    <div class="worked">
-      <b>Example:</b> methane + bromine → bromomethane + hydrogen bromide<br>
-      <b>CH<sub>4</sub> + Br<sub>2</sub> → CH<sub>3</sub>Br + HBr</b> (requires <b>UV light</b>)
-    </div>
-    <details class="your-turn"><summary>Your turn: Write the balanced equation for methane + chlorine in UV light.</summary>
-      <p><b>CH<sub>4</sub> + Cl<sub>2</sub> → CH<sub>3</sub>Cl + HCl</b> (chloromethane + hydrogen chloride).</p>
-    </details>
-    <details class="beyond-block"><summary>Beyond IGCSE: CFCs and the ozone layer</summary>
-      <p>Chlorofluorocarbons (CFCs) are haloalkanes once used in fridges and aerosols. In the upper atmosphere, UV radiation split CFCs, releasing chlorine atoms that destroyed ozone — leading to the global 1987 Montreal Protocol ban.</p>
-    </details>
-  </section>
-
-  <!-- STEP 3 -->
-  <section class="step" id="s3">
-    <div class="step-k">Step 3 · Alkenes (4.23–4.26)</div>
-    <h2>Alkenes: the &gt;C=C&lt; double bond</h2>
-    <p>Alkenes are <b>unsaturated hydrocarbons</b> containing the <b>&gt;C=C&lt;</b> carbon–carbon double bond functional group and following the general formula <b>C<sub>n</sub>H<sub>2n</sub></b>. Because you need at least two carbons for a C=C bond, the series starts with <b>ethene (C<sub>2</sub>H<sub>4</sub>)</b>.</p>
-    <table>
-      <thead><tr><th>n</th><th>Name</th><th>Molecular</th><th>Structural</th></tr></thead>
+  <div class="table-scroll">
+    <table class="cmp">
+      <thead><tr><th><i>n</i></th><th>Alkane name</th><th>Molecular formula</th><th>Structural formula</th><th>State at 25 °C</th></tr></thead>
       <tbody>
-        <tr><td>2</td><td><b>Ethene</b></td><td>C<sub>2</sub>H<sub>4</sub></td><td>CH<sub>2</sub>=CH<sub>2</sub></td></tr>
-        <tr><td>3</td><td><b>Propene</b></td><td>C<sub>3</sub>H<sub>6</sub></td><td>CH<sub>2</sub>=CHCH<sub>3</sub></td></tr>
-        <tr><td>4</td><td><b>But-1-ene</b></td><td>C<sub>4</sub>H<sub>8</sub></td><td>CH<sub>2</sub>=CHCH<sub>2</sub>CH<sub>3</sub></td></tr>
-        <tr><td>4</td><td><b>But-2-ene</b></td><td>C<sub>4</sub>H<sub>8</sub></td><td>CH<sub>3</sub>CH=CHCH<sub>3</sub></td></tr>
+        <tr><th>1</th><td><b>Methane</b></td><td><b>CH<sub>4</sub></b></td><td>CH<sub>4</sub></td><td>Gas</td></tr>
+        <tr><th>2</th><td><b>Ethane</b></td><td><b>C<sub>2</sub>H<sub>6</sub></b></td><td>CH<sub>3</sub>CH<sub>3</sub></td><td>Gas</td></tr>
+        <tr><th>3</th><td><b>Propane</b></td><td><b>C<sub>3</sub>H<sub>8</sub></b></td><td>CH<sub>3</sub>CH<sub>2</sub>CH<sub>3</sub></td><td>Gas</td></tr>
+        <tr><th>4</th><td><b>Butane</b></td><td><b>C<sub>4</sub>H<sub>10</sub></b></td><td>CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub> <span class="da-only">(or isomer CH<sub>3</sub>CH(CH<sub>3</sub>)CH<sub>3</sub>)</span></td><td>Gas</td></tr>
+        <tr><th>5</th><td><b>Pentane</b></td><td><b>C<sub>5</sub>H<sub>12</sub></b></td><td>CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub></td><td>Volatile liquid (bp 36 °C)</td></tr>
       </tbody>
     </table>
-    <div class="key-box"><b>Position isomers:</b> But-1-ene and but-2-ene have the exact same molecular formula (<b>C<sub>4</sub>H<sub>8</sub></b>), but the C=C double bond sits in a different position along the chain.</div>
-  </section>
+  </div>
 
-  <!-- STEP 4 -->
-  <section class="step" id="s4">
-    <div class="step-k">Step 4 · Distinguishing test &amp; addition (4.27–4.28)</div>
-    <h2>The bromine water test</h2>
-    <p>Shake the unknown hydrocarbon with orange <b>bromine water</b> at room temperature:</p>
-    <div class="grid2" style="align-items:center">
-      <img src="img/c4c-bromine-test.webp" alt="Left test tube stays orange with alkane; right test tube turns colourless with alkene" style="width:100%;max-height:300px;object-fit:contain;mix-blend-mode:multiply">
-      <div>
-        <ul>
-          <li><b>Alkane (saturated):</b> bromine water <b>stays orange</b> (no reaction).</li>
-          <li><b>Alkene (unsaturated):</b> bromine water turns from <b>orange to colourless</b> (decolourises).</li>
-        </ul>
-        <div class="mistake-box"><b>Examiner trap:</b> Never write “turns clear”! Orange bromine water is already clear (transparent). Always write <b>colourless</b>.</div>
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="1" data-why="'Saturated' means all carbon–carbon bonds in the molecule are single covalent bonds (C–C), with no double or triple bonds.">
+      <div class="mq-stem">1. Why are alkanes classified as <b>saturated</b> hydrocarbons?</div>
+      <div class="mq-opts">
+        <button>They cannot dissolve any more water at room temperature</button>
+        <button>All carbon–carbon bonds in their molecules are single covalent bonds (C–C)</button>
+        <button>They contain at least one C=C double covalent bond</button>
       </div>
+      <div class="mq-fb"></div>
     </div>
-    <div class="da-block">
-      <span class="tag-pill da">Double Award only · 4.27</span>
-      <p><b>Addition reaction:</b> The C=C double bond opens into a C–C single bond and both bromine atoms add across it, forming <b>ONE single product</b> (a colourless dibromoalkane) with <b>no UV needed</b>:<br>
-      <b>C<sub>2</sub>H<sub>4</sub> + Br<sub>2</sub> → C<sub>2</sub>H<sub>4</sub>Br<sub>2</sub></b> (ethene + bromine → dibromoethane).</p>
+    <div class="mq" data-a="2" data-why="Alkanes obey CₙH₂ₙ₊₂: for n = 5 (pentane), 2(5) + 2 = 12 → C₅H₁₂.">
+      <div class="mq-stem">2. Using the alkane general formula, what is the molecular formula of <b>pentane</b>?</div>
+      <div class="mq-opts">
+        <button>C<sub>5</sub>H<sub>10</sub></button>
+        <button>C<sub>4</sub>H<sub>10</sub></button>
+        <button>C<sub>5</sub>H<sub>12</sub></button>
+      </div>
+      <div class="mq-fb"></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- STEP 5 -->
-  <section class="step" id="s5">
-    <div class="step-k">Step 5 · Side-by-side summary</div>
-    <h2>Alkanes vs alkenes at a glance</h2>
-    <table>
-      <thead><tr><th>Feature</th><th>Alkanes</th><th>Alkenes</th></tr></thead>
-      <tbody>
-        <tr><td><b>General formula</b></td><td>C<sub>n</sub>H<sub>2n+2</sub></td><td>C<sub>n</sub>H<sub>2n</sub></td></tr>
-        <tr><td><b>Carbon bonds</b></td><td>Single C–C only (saturated)</td><td>Contains C=C (unsaturated)</td></tr>
-        <tr><td><b>Bromine water</b></td><td>Stays orange</td><td>Turns orange → colourless</td></tr>
-        <tr><td><b>Halogen reaction (DA)</b></td><td>Substitution (needs UV; 2 products)</td><td>Addition (room temp; 1 product)</td></tr>
-      </tbody>
-    </table>
-  </section>
+<!-- ==================== STEP 2: ALKANES + HALOGENS IN UV LIGHT (DA) ==================== -->
+<section class="step da-only" id="alkane-uv" data-toc="Alkanes + Br₂ in UV (DA)">
+  <h2>Alkanes with halogens: UV mono-substitution <span class="spec">4.22</span></h2>
+  <p>Because saturated alkanes have no C=C double bond to pop open, mixing an alkane with bromine in a dark drawer does <b>nothing at all</b> — you must shine <b>ultraviolet (UV) light</b> to provide the energy for <b>substitution</b>:</p>
 
-  <!-- CHECK -->
-  <section class="step" id="check">
-    <div class="step-k">Step 6 · Summary &amp; Self-Check</div>
-    <h2>Check your understanding</h2>
-    <div class="summary-box">
-      <ul>
-        <li><b>Alkanes (C<sub>n</sub>H<sub>2n+2</sub>)</b> are saturated (C–C single bonds only) and undergo <b>UV substitution</b> with halogens (DA).</li>
-        <li><b>Alkenes (C<sub>n</sub>H<sub>2n</sub>)</b> are unsaturated (<b>&gt;C=C&lt;</b> double bond) and undergo rapid <b>addition</b> with bromine (DA).</li>
-        <li><b>But-1-ene</b> and <b>but-2-ene</b> are position isomers of C<sub>4</sub>H<sub>8</sub>.</li>
-        <li><b>Bromine water</b> stays <b>orange</b> with alkanes and turns <b>orange → colourless</b> with alkenes.</li>
-      </ul>
+  <figure class="pic" data-nomatch style="margin:0 0 12px">
+    <svg viewBox="0 0 1440 310" role="img" aria-label="Mono-substitution of methane with bromine in UV light producing bromomethane and hydrogen bromide" font-family="Barlow,Arial,sans-serif" style="width:100%;height:auto;display:block">
+        <defs><marker id="subA" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7c3aed"/></marker></defs>
+        <g stroke="#111" stroke-width="5"><line x1="110" y1="150" x2="250" y2="150"/><line x1="180" y1="80" x2="180" y2="220"/></g>
+        <circle cx="180" cy="150" r="22" fill="#1e293b"/><text x="180" y="150" text-anchor="middle" dominant-baseline="central" font-size="28" font-weight="900" fill="#fff">C</text>
+        <circle cx="180" cy="70" r="18" fill="#e2e8f0" stroke="#111" stroke-width="3"/><text x="180" y="70" text-anchor="middle" dominant-baseline="central" font-size="26" font-weight="900" fill="#111">H</text>
+        <circle cx="180" cy="230" r="18" fill="#e2e8f0" stroke="#111" stroke-width="3"/><text x="180" y="230" text-anchor="middle" dominant-baseline="central" font-size="26" font-weight="900" fill="#111">H</text>
+        <circle cx="100" cy="150" r="18" fill="#e2e8f0" stroke="#111" stroke-width="3"/><text x="100" y="150" text-anchor="middle" dominant-baseline="central" font-size="26" font-weight="900" fill="#111">H</text>
+        <circle cx="260" cy="150" r="20" fill="#fef08a" stroke="#ca8a04" stroke-width="4"/><text x="260" y="150" text-anchor="middle" dominant-baseline="central" font-size="26" font-weight="900" fill="#713f12">H</text>
+        <text x="180" y="292" text-anchor="middle" font-size="30" font-weight="800" fill="#1d4ed8">CH₄</text>
+        <text x="345" y="156" text-anchor="middle" font-size="44" font-weight="900" fill="#111">+</text>
+        <line x1="435" y1="150" x2="525" y2="150" stroke="#111" stroke-width="6"/>
+        <circle cx="430" cy="150" r="26" fill="#fb923c" stroke="#9a3412" stroke-width="4"/><text x="430" y="150" text-anchor="middle" dominant-baseline="central" font-size="26" font-weight="900" fill="#fff">Br</text>
+        <circle cx="530" cy="150" r="26" fill="#fb923c" stroke="#9a3412" stroke-width="4"/><text x="530" y="150" text-anchor="middle" dominant-baseline="central" font-size="26" font-weight="900" fill="#fff">Br</text>
+        <text x="480" y="292" text-anchor="middle" font-size="30" font-weight="800" fill="#ea580c">Br₂</text>
+        <text x="695" y="122" text-anchor="middle" font-size="30" font-weight="900" fill="#7c3aed">UV light</text>
+        <line x1="605" y1="150" x2="770" y2="150" stroke="#7c3aed" stroke-width="8" marker-end="url(#subA)"/>
+        <g stroke="#111" stroke-width="5"><line x1="870" y1="150" x2="1015" y2="150"/><line x1="940" y1="80" x2="940" y2="220"/></g>
+        <circle cx="940" cy="150" r="22" fill="#1e293b"/><text x="940" y="150" text-anchor="middle" dominant-baseline="central" font-size="28" font-weight="900" fill="#fff">C</text>
+        <circle cx="940" cy="70" r="18" fill="#e2e8f0" stroke="#111" stroke-width="3"/><text x="940" y="70" text-anchor="middle" dominant-baseline="central" font-size="26" font-weight="900" fill="#111">H</text>
+        <circle cx="940" cy="230" r="18" fill="#e2e8f0" stroke="#111" stroke-width="3"/><text x="940" y="230" text-anchor="middle" dominant-baseline="central" font-size="26" font-weight="900" fill="#111">H</text>
+        <circle cx="860" cy="150" r="18" fill="#e2e8f0" stroke="#111" stroke-width="3"/><text x="860" y="150" text-anchor="middle" dominant-baseline="central" font-size="26" font-weight="900" fill="#111">H</text>
+        <circle cx="1025" cy="150" r="26" fill="#fb923c" stroke="#9a3412" stroke-width="4"/><text x="1025" y="150" text-anchor="middle" dominant-baseline="central" font-size="26" font-weight="900" fill="#fff">Br</text>
+        <text x="945" y="292" text-anchor="middle" font-size="30" font-weight="800" fill="#7c3aed">CH₃Br</text>
+        <text x="1125" y="156" text-anchor="middle" font-size="44" font-weight="900" fill="#111">+</text>
+        <line x1="1215" y1="150" x2="1300" y2="150" stroke="#111" stroke-width="6"/>
+        <circle cx="1210" cy="150" r="20" fill="#fef08a" stroke="#ca8a04" stroke-width="4"/><text x="1210" y="150" text-anchor="middle" dominant-baseline="central" font-size="26" font-weight="900" fill="#713f12">H</text>
+        <circle cx="1305" cy="150" r="26" fill="#fb923c" stroke="#9a3412" stroke-width="4"/><text x="1305" y="150" text-anchor="middle" dominant-baseline="central" font-size="26" font-weight="900" fill="#fff">Br</text>
+        <text x="1260" y="292" text-anchor="middle" font-size="30" font-weight="800" fill="#dc2626">HBr</text>
+      </svg>
+    <figcaption><b>Mono-substitution in UV light (4.22):</b> one H atom on methane is replaced by one Br atom, producing <b>bromomethane (CH<sub>3</sub>Br) + hydrogen bromide (HBr)</b>!</figcaption>
+  </figure>
+
+  <div class="grid2" style="align-items:center">
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/pptx-bromine-tube.webp" alt="Orange liquid bromine in test tube" style="max-height:210px">
+      <figcaption><b>Slow fade only in UV:</b> orange bromine + alkane stays orange in the dark; only slowly fades when exposed to bright sunlight / UV lamp.</figcaption>
+    </figure>
+    <div class="worked" style="margin:0">
+      <div class="callout-tag">Worked example — Mono-substitution of ethane</div>
+      <p>Write the chemical equation and name both products when <b>ethane</b> reacts with <b>chlorine</b> in <b>ultraviolet light</b>.</p>
+      <ol>
+        <li><b>Condition essential for [1]:</b> <b>ultraviolet (UV) radiation / sunlight</b>.</li>
+        <li><b>Swap 1 H for 1 Cl:</b> C<sub>2</sub>H<sub>6</sub> + Cl<sub>2</sub> → <b>C<sub>2</sub>H<sub>5</sub>Cl + HCl</b> (<b>chloroethane</b> + <b>hydrogen chloride</b>).</li>
+      </ol>
+      <details class="your-turn">
+        <summary>Now you try: why can mono-substitution of propane (CH₃CH₂CH₃) with bromine in UV light produce TWO different structural isomer products of C₃H₇Br?</summary>
+        <div class="yt-ans">Bromine can replace a hydrogen on either an <b>end carbon (C1)</b> to make <b>1-bromopropane (CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>Br)</b> OR on the <b>middle carbon (C2)</b> to make <b>2-bromopropane (CH<sub>3</sub>CHBrCH<sub>3</sub>)</b>!</div>
+      </details>
     </div>
-    <div class="kw-box"></div>
-    <h3 class="test-head">End-of-topic test</h3>
-    <div id="qs">
-      <div class="q" data-type="mc" data-a="0" data-why="Alkanes have general formula CₙH₂ₙ₊₂."><p>What is the general formula of the alkanes?</p><ol><li>C<sub>n</sub>H<sub>2n+2</sub></li><li>C<sub>n</sub>H<sub>2n</sub></li><li>C<sub>n</sub>H<sub>2n−2</sub></li><li>C<sub>n</sub>H<sub>n</sub></li></ol></div>
-      <div class="q" data-type="mc" data-a="1" data-why="Alkanes have ONLY single C–C covalent bonds."><p>Why are alkanes called saturated hydrocarbons?</p><ol><li>They dissolve in water</li><li>They contain only single C–C bonds</li><li>They contain a C=C double bond</li><li>They react rapidly with bromine</li></ol></div>
-      <div class="q" data-type="mc" data-a="2" data-da="1" data-why="Mono-substitution of methane with bromine requires UV radiation and makes CH₃Br + HBr."><p>What condition and reaction type occur when methane reacts with bromine?</p><ol><li>Silica catalyst · cracking</li><li>Room temperature in dark · addition</li><li>UV radiation · substitution</li><li>Steam · hydration</li></ol></div>
-      <div class="q" data-type="mc" data-a="3" data-why="Alkenes decolourise orange bromine water to COLOURLESS (never 'clear')."><p>What is observed when propene is shaken with orange bromine water?</p><ol><li>Stays orange</li><li>Turns blue</li><li>Forms a white solid</li><li>Turns from orange to colourless</li></ol></div>
-      <div class="q" data-type="mc" data-a="0" data-da="1" data-why="In addition, the C=C double bond opens and both Br atoms attach to form C₂H₄Br₂ only."><p>What is the formula of the single product formed when ethene reacts with bromine?</p><ol><li>C<sub>2</sub>H<sub>4</sub>Br<sub>2</sub></li><li>C<sub>2</sub>H<sub>3</sub>Br</li><li>C<sub>2</sub>H<sub>6</sub></li><li>CH<sub>3</sub>Br</li></ol></div>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="0" data-why="Alkanes have strong single C–C and C–H bonds, so ultraviolet (UV) radiation is essential to break the halogen bond and trigger substitution.">
+      <div class="mq-stem">1. What essential condition is needed for methane to react with bromine, and what are the two products of mono-substitution?</div>
+      <div class="mq-opts">
+        <button>Ultraviolet (UV) light → bromomethane (CH<sub>3</sub>Br) + hydrogen bromide (HBr)</button>
+        <button>Total darkness at 0 °C → 1,2-dibromoethane only</button>
+        <button>Silica catalyst at 650 °C → ethene + water</button>
+      </div>
+      <div class="mq-fb"></div>
     </div>
-    <div class="next-hub">
-      <a class="next-btn" href="/lessons/chemistry/4b/">← 4b Crude oil</a>
-      <a class="next-btn primary" href="/lessons/chemistry/4e/">Next: 4e Synthetic polymers →</a>
+    <div class="mq" data-a="2" data-why="Replacing 1 H atom on C₃H₈ with 1 Br atom leaves 7 H atoms (C₃H₇Br) and pairs the removed H with the second Br atom to form HBr.">
+      <div class="mq-stem">2. Complete the UV mono-substitution equation: <b>C<sub>3</sub>H<sub>8</sub> + Br<sub>2</sub> → ___ + HBr</b>.</div>
+      <div class="mq-opts">
+        <button>C<sub>3</sub>H<sub>8</sub>Br<sub>2</sub></button>
+        <button>C<sub>3</sub>H<sub>6</sub>Br<sub>2</sub></button>
+        <button>C<sub>3</sub>H<sub>7</sub>Br</button>
+      </div>
+      <div class="mq-fb"></div>
     </div>
-  </section>
+  </div>
+</section>
+
+<!-- ==================== STEP 3: ALKENES — UNSATURATED C=C & BUTENE ISOMERS ==================== -->
+<section class="step" id="alkenes" data-toc="Alkenes (C=C)">
+  <h2>Alkenes: unsaturated hydrocarbons (<span class="nt">C<sub><i>n</i></sub>H<sub>2<i>n</i></sub></span>) &amp; butene isomers <span class="spec">4.23</span><span class="spec">4.24</span><span class="spec">4.25</span><span class="spec">4.26</span></h2>
+  <p>Made by cracking crude oil and used to build almost every modern plastic bottle and crate, <b>alkenes</b> carry the reactive <b>C=C carbon–carbon double bond</b> functional group — making them <b>unsaturated</b>:</p>
+
+  <div class="grid3" style="align-items:stretch">
+    <figure class="pic" style="margin:0;background:#fff;padding:10px;border-radius:10px">
+      <img decoding="async" loading="lazy" src="/lessons/assets/molecules/svg/c2h4.svg" alt="Displayed structural formula of ethene C2H4" style="height:165px;margin:0 auto">
+      <figcaption><b>Ethene, C<sub>2</sub>H<sub>4</sub> (<i>n</i> = 2):</b> simplest alkene — why is there <b>no "methene"</b>? A C=C double bond needs at least <b>2 carbons</b>!</figcaption>
+    </figure>
+    <figure class="pic" data-nomatch style="margin:0;background:#fff;padding:10px;border-radius:10px">
+      <svg viewBox="0 0 420 260" role="img" aria-label="Displayed structural formula of propene C3H6" font-family="Barlow,Arial,sans-serif" style="width:100%;height:auto;display:block">
+          <g stroke="#111" stroke-width="5" stroke-linecap="round">
+            <line x1="115" y1="120" x2="215" y2="120"/><line x1="115" y1="138" x2="215" y2="138"/>
+            <line x1="215" y1="129" x2="315" y2="129"/>
+            <line x1="115" y1="129" x2="65" y2="65"/><line x1="115" y1="129" x2="65" y2="195"/>
+            <line x1="215" y1="129" x2="215" y2="55"/>
+            <line x1="315" y1="129" x2="315" y2="55"/><line x1="315" y1="129" x2="315" y2="205"/><line x1="315" y1="129" x2="380" y2="129"/>
+          </g>
+          <g font-size="30" font-weight="900" text-anchor="middle" dominant-baseline="central">
+            <circle cx="115" cy="129" r="22" fill="#fff"/><text x="115" y="129" fill="#15803d">C</text>
+            <circle cx="215" cy="129" r="22" fill="#fff"/><text x="215" y="129" fill="#15803d">C</text>
+            <circle cx="315" cy="129" r="22" fill="#fff"/><text x="315" y="129" fill="#111">C</text>
+            <circle cx="58" cy="56" r="17" fill="#fff"/><text x="58" y="56" fill="#475569">H</text>
+            <circle cx="58" cy="202" r="17" fill="#fff"/><text x="58" y="202" fill="#475569">H</text>
+            <circle cx="215" cy="46" r="17" fill="#fff"/><text x="215" y="46" fill="#475569">H</text>
+            <circle cx="315" cy="46" r="17" fill="#fff"/><text x="315" y="46" fill="#475569">H</text>
+            <circle cx="315" cy="212" r="17" fill="#fff"/><text x="315" y="212" fill="#475569">H</text>
+            <circle cx="388" cy="129" r="17" fill="#fff"/><text x="388" y="129" fill="#475569">H</text>
+          </g>
+        </svg>
+      <figcaption><b>Propene, C<sub>3</sub>H<sub>6</sub> (<i>n</i> = 3):</b> check the middle carbon carefully — 2 + 1 + 1 = <b>4 bonds</b> (only ONE H on middle C!).</figcaption>
+    </figure>
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/c4c-polymers.webp" alt="Colourful polymer beads showing plastics made from alkenes">
+      <figcaption><b>Chemical feedstock:</b> opening that reactive C=C bond links alkenes into polymers!</figcaption>
+    </figure>
+  </div>
+
+  <figure class="pic" data-nomatch style="margin:14px 0">
+    <svg viewBox="0 0 1440 310" role="img" aria-label="Displayed formulae of but-1-ene and but-2-ene showing different double bond positions" font-family="Barlow,Arial,sans-serif" style="width:100%;height:auto;display:block">
+        <text x="350" y="36" text-anchor="middle" font-size="34" font-weight="900" fill="#15803d">BUT-1-ENE</text>
+        <g stroke="#111" stroke-width="5" stroke-linecap="round">
+          <line x1="170" y1="142" x2="270" y2="142" stroke="#15803d" stroke-width="6"/><line x1="170" y1="158" x2="270" y2="158" stroke="#15803d" stroke-width="6"/>
+          <line x1="270" y1="150" x2="540" y2="150"/>
+          <line x1="170" y1="150" x2="115" y2="90"/><line x1="170" y1="150" x2="115" y2="210"/>
+          <line x1="270" y1="150" x2="270" y2="80"/><line x1="370" y1="80" x2="370" y2="220"/><line x1="470" y1="80" x2="470" y2="220"/>
+        </g>
+        <g font-size="30" font-weight="900" text-anchor="middle" dominant-baseline="central">
+          <circle cx="170" cy="150" r="22" fill="#fff"/><text x="170" y="150" fill="#15803d">C</text>
+          <circle cx="270" cy="150" r="22" fill="#fff"/><text x="270" y="150" fill="#15803d">C</text>
+          <circle cx="370" cy="150" r="22" fill="#fff"/><text x="370" y="150" fill="#111">C</text>
+          <circle cx="470" cy="150" r="22" fill="#fff"/><text x="470" y="150" fill="#111">C</text>
+          <circle cx="105" cy="80" r="17" fill="#fff"/><text x="105" y="80" fill="#475569">H</text>
+          <circle cx="105" cy="220" r="17" fill="#fff"/><text x="105" y="220" fill="#475569">H</text>
+          <circle cx="270" cy="70" r="17" fill="#fff"/><text x="270" y="70" fill="#475569">H</text>
+          <circle cx="370" cy="70" r="17" fill="#fff"/><text x="370" y="70" fill="#475569">H</text>
+          <circle cx="370" cy="230" r="17" fill="#fff"/><text x="370" y="230" fill="#475569">H</text>
+          <circle cx="470" cy="70" r="17" fill="#fff"/><text x="470" y="70" fill="#475569">H</text>
+          <circle cx="470" cy="230" r="17" fill="#fff"/><text x="470" y="230" fill="#475569">H</text>
+          <circle cx="550" cy="150" r="17" fill="#fff"/><text x="550" y="150" fill="#475569">H</text>
+        </g>
+        <text x="350" y="292" text-anchor="middle" font-size="30" font-weight="800" fill="#334155">CH₂=CHCH₂CH₃</text>
+        <text x="1080" y="36" text-anchor="middle" font-size="34" font-weight="900" fill="#c8001e">BUT-2-ENE</text>
+        <g stroke="#111" stroke-width="5" stroke-linecap="round">
+          <line x1="850" y1="150" x2="1030" y2="150"/>
+          <line x1="1030" y1="142" x2="1130" y2="142" stroke="#c8001e" stroke-width="6"/><line x1="1030" y1="158" x2="1130" y2="158" stroke="#c8001e" stroke-width="6"/>
+          <line x1="1130" y1="150" x2="1305" y2="150"/>
+          <line x1="930" y1="80" x2="930" y2="220"/><line x1="1030" y1="150" x2="1030" y2="80"/><line x1="1130" y1="150" x2="1130" y2="80"/><line x1="1230" y1="80" x2="1230" y2="220"/>
+        </g>
+        <g font-size="30" font-weight="900" text-anchor="middle" dominant-baseline="central">
+          <circle cx="930" cy="150" r="22" fill="#fff"/><text x="930" y="150" fill="#111">C</text>
+          <circle cx="1030" cy="150" r="22" fill="#fff"/><text x="1030" y="150" fill="#c8001e">C</text>
+          <circle cx="1130" cy="150" r="22" fill="#fff"/><text x="1130" y="150" fill="#c8001e">C</text>
+          <circle cx="1230" cy="150" r="22" fill="#fff"/><text x="1230" y="150" fill="#111">C</text>
+          <circle cx="845" cy="150" r="17" fill="#fff"/><text x="845" y="150" fill="#475569">H</text>
+          <circle cx="930" cy="70" r="17" fill="#fff"/><text x="930" y="70" fill="#475569">H</text>
+          <circle cx="930" cy="230" r="17" fill="#fff"/><text x="930" y="230" fill="#475569">H</text>
+          <circle cx="1030" cy="70" r="17" fill="#fff"/><text x="1030" y="70" fill="#475569">H</text>
+          <circle cx="1130" cy="70" r="17" fill="#fff"/><text x="1130" y="70" fill="#475569">H</text>
+          <circle cx="1230" cy="70" r="17" fill="#fff"/><text x="1230" y="70" fill="#475569">H</text>
+          <circle cx="1230" cy="230" r="17" fill="#fff"/><text x="1230" y="230" fill="#475569">H</text>
+          <circle cx="1315" cy="150" r="17" fill="#fff"/><text x="1315" y="150" fill="#475569">H</text>
+        </g>
+        <text x="1080" y="292" text-anchor="middle" font-size="30" font-weight="800" fill="#334155">CH₃CH=CHCH₃</text>
+      </svg>
+    <figcaption><b>Position isomers of C<sub>4</sub>H<sub>8</sub> (4.26 — required on BOTH Single &amp; Double Award!):</b> <b>but-1-ene</b> has C=C between carbons 1 &amp; 2 (CH<sub>2</sub>=CHCH<sub>2</sub>CH<sub>3</sub>); <b>but-2-ene</b> has C=C in the centre between carbons 2 &amp; 3 (CH<sub>3</sub>CH=CHCH<sub>3</sub>).</figcaption>
+  </figure>
+
+  <div class="mistake-box">
+    <div class="callout-tag">Drawing trap — NEVER draw 5 bonds on a C=C carbon!</div>
+    <p style="margin-bottom:0">When students draw propene or but-2-ene in a hurry, the #1 mark-loser is putting two hydrogens on a middle `=C–` carbon (giving it 2 + 1 + 2 = <b>5 bonds</b>!). Every time you draw an organic molecule, touch each carbon atom with your pen tip and count: <b>1, 2, 3, 4 lines — STOP!</b></p>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="2" data-why="'Unsaturated' means the molecule contains at least one carbon–carbon double (C=C) or triple covalent bond, so extra atoms can still add across it.">
+      <div class="mq-stem">1. What makes an alkene an <b>unsaturated</b> hydrocarbon?</div>
+      <div class="mq-opts">
+        <button>It contains oxygen atoms dissolved in water</button>
+        <button>All its carbon–carbon bonds are single C–C bonds</button>
+        <button>It contains a C=C carbon–carbon double covalent bond</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="1" data-why="Numbering CH₃CH₂CH=CH₂ from the right-hand end (nearest the C=C double bond) puts the double bond between C1 and C2 → this is still but-1-ene, NOT 'but-3-ene'!">
+      <div class="mq-stem">2. A student draws <b>CH<sub>3</sub>CH<sub>2</sub>CH=CH<sub>2</sub></b> and names it <i>"but-3-ene"</i>. What is its true IUPAC name?</div>
+      <div class="mq-opts">
+        <button>But-2-ene</button>
+        <button>But-1-ene (you always number from the end closest to the C=C double bond!)</button>
+        <button>Butane</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== STEP 4: BROMINE WATER TEST & DIBROMOALKANE ADDITION ==================== -->
+<section class="step" id="bromine-test" data-toc="Bromine water test">
+  <h2>The bromine water test<span class="da-only"> &amp; addition to form dibromoalkanes</span> <span class="spec">4.28</span><span class="spec da-only">4.27</span> <span class="chip">practical</span></h2>
+  <p>Shake an unknown colourless hydrocarbon with a few drops of <b>aqueous bromine (bromine water)</b> at room temperature — no UV lamp needed — and an instant colour change distinguishes an alkene from an alkane every single time:</p>
+
+  <div class="grid2" style="align-items:stretch">
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/c4c-bromine-test.webp" alt="Two test tubes side by side: left tube stays bright orange with alkane, right tube turns completely colourless with alkene">
+      <figcaption><b>Left (+ alkane, e.g. hexane):</b> bromine water <b>stays orange</b> (no reaction). <b>Right (+ alkene, e.g. hex-1-ene):</b> bromine water turns <b>orange → colourless</b> immediately!</figcaption>
+    </figure>
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/c4c-hero.webp" alt="3D hydrocarbon molecular model beside orange and colourless bromine water test tubes">
+      <figcaption><b>Wording rule:</b> ALWAYS write <b>"colourless"</b> (or <b>"decolourises"</b>) — NEVER write <i>"clear"</i> (orange bromine water is already transparent/clear before you start!).</figcaption>
+    </figure>
+  </div>
+
+  <div class="da-block" style="margin-top:14px">
+    <span class="tag-pill da">Double Award only · 4.27 — Electrophilic addition of Br<sub>2</sub> across C=C</span>
+    <p style="margin:8px 0">When bromine reacts with an alkene, one bond of the <b>C=C double bond opens up</b> and one <b>Br atom attaches to EACH of the two carbons that formed the double bond</b>, making a single saturated <b>dibromoalkane</b>:</p>
+    <div class="eqn-box sym" style="margin:8px 0">
+      <div class="eqn-box-main"><span class="eqn-side">CH<sub>2</sub>=CH<sub>2</sub> (ethene) + Br<sub>2</sub> (orange)</span><span class="eqn-arr">→</span><span class="eqn-side">CH<sub>2</sub>BrCH<sub>2</sub>Br (1,2-dibromoethane, colourless)</span></div>
+      <div class="eqn-box-sub">Propene + Br<sub>2</sub> → <b>CH<sub>2</sub>BrCHBrCH<sub>3</sub> (1,2-dibromopropane)</b> — the two Br atoms ALWAYS land on <b>adjacent</b> double-bond carbons, with <b>ZERO HBr</b> formed!</div>
+    </div>
+  </div>
+
+  <div class="worked">
+    <div class="callout-tag">Worked example — Distinguishing two unlabelled gas jars (4.28<span class="da-only"> &amp; 4.27</span>)</div>
+    <p>Describe a chemical test to distinguish between colourless gases <b>ethane</b> and <b>ethene</b>, stating the exact observation with <b>both</b> gases [3 marks].</p>
+    <ol>
+      <li><b>Reagent [1]:</b> bubble each gas through (or shake with) <b>bromine water</b>.</li>
+      <li><b>With ethene (alkene) [1]:</b> bromine water turns from <b>orange to colourless</b> (decolourises).</li>
+      <li><b>With ethane (alkane) [1]:</b> bromine water <b>stays orange</b> (no change / does not decolourise).</li>
+    </ol>
+    <details class="your-turn">
+      <summary>Now you try: why does writing only "add bromine water and ethene goes clear" lose marks on an Edexcel paper?</summary>
+      <div class="yt-ans"><b>Two reasons:</b> (1) <b>"Clear" means transparent, not colourless</b> (orange bromine water and blue copper sulfate solution are both clear!) — you MUST write <b>colourless / decolourises</b>; and (2) in a "distinguish between A and B" question you MUST state what happens with <b>both</b> substances (stays orange with ethane)!</div>
+    </details>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="0" data-why="Unsaturated alkenes decolourise orange bromine water to colourless immediately; saturated alkanes leave bromine water orange.">
+      <div class="mq-stem">1. Liquid <b>X</b> is shaken with orange bromine water in normal classroom light and the mixture immediately turns <b>colourless</b>. What can you deduce about <b>X</b>?</div>
+      <div class="mq-opts">
+        <button>X is unsaturated (contains a C=C double bond, e.g. an alkene)</button>
+        <button>X is a saturated alkane</button>
+        <button>X contains carbonate ions</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq da-only" data-a="1" data-why="Addition of Br₂ across ethene's C=C double bond puts one Br atom on carbon-1 and one Br atom on carbon-2 → 1,2-dibromoethane (CH₂BrCH₂Br), with no HBr formed.">
+      <div class="mq-stem">2. What is the sole product formed when <b>ethene</b> reacts with bromine?</div>
+      <div class="mq-opts">
+        <button>Bromoethane + hydrogen bromide</button>
+        <button>1,2-dibromoethane (CH<sub>2</sub>BrCH<sub>2</sub>Br)</button>
+        <button>1,1-dibromoethane + hydrogen gas</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ==================== SUMMARY & END-OF-TOPIC TEST ==================== -->
+<section class="step" id="check" data-toc="Summary &amp; test">
+  <h2>Summary &amp; end-of-topic test</h2>
+  <div class="summary-box">
+    <div class="callout-tag">Topic summary — the big picture</div>
+    <ul class="pts">
+      <li><b>Alkanes (4.19–4.21):</b> general formula <b>C<sub><i>n</i></sub>H<sub>2<i>n</i>+2</sub></b>; <b>saturated</b> hydrocarbons (single C–C bonds only). First five: <b>methane (CH<sub>4</sub>), ethane (C<sub>2</sub>H<sub>6</sub>), propane (C<sub>3</sub>H<sub>8</sub>), butane (C<sub>4</sub>H<sub>10</sub>), pentane (C<sub>5</sub>H<sub>12</sub>)</b>.</li>
+      <li class="da-only"><b>Alkanes + halogens (4.22, DA):</b> require <b>ultraviolet (UV) light</b> for <b>mono-substitution</b>, e.g. CH<sub>4</sub> + Br<sub>2</sub> → <b>CH<sub>3</sub>Br + HBr</b> (2 products).</li>
+      <li><b>Alkenes (4.23–4.26):</b> general formula <b>C<sub><i>n</i></sub>H<sub>2<i>n</i></sub></b>; <b>unsaturated</b> hydrocarbons containing functional group <b>C=C</b>. Know <b>ethene (C<sub>2</sub>H<sub>4</sub>), propene (C<sub>3</sub>H<sub>6</sub>), but-1-ene</b> and <b>but-2-ene (C<sub>4</sub>H<sub>8</sub>)</b>.</li>
+      <li><b>Bromine water test (4.28<span class="da-only"> &amp; 4.27</span>):</b> <b>orange bromine water</b> stays <b>orange</b> with alkanes, and turns <b>colourless</b> immediately with alkenes<span class="da-only"> via an <b>addition</b> reaction forming one <b>dibromoalkane</b> (e.g. <b>1,2-dibromoethane, CH<sub>2</sub>BrCH<sub>2</sub>Br</b> — DA)</span>.</li>
+    </ul>
+  </div>
+
+  <h3 class="test-head" style="margin-top:20px">End-of-topic test</h3>
+  <p style="margin-bottom:12px">Test yourself one question at a time without looking back — answer each question to unlock the next, or tap <b>Show all</b>.</p>
+  <div id="qs"></div>
+
+  <h3 style="margin-top:24px">Exam-style questions</h3>
+  <p class="cap">Write your answer to each part before opening the mark scheme, then tick every mark point you earned.</p>
+  <div data-comp="examq" data-topic="C4c" data-ids="C4c-05,C4d-03"></div>
+
+  <div class="next-hub">
+    <h3>Keep practising Chemistry 4c</h3>
+    <p style="font-size:15px">Lock these concepts, equations and practical methods into long-term memory with flashcards, exam practice, and printable worksheets:</p>
+    <div class="next-links">
+      <a href="/lessons/chemistry/4b/">← Previous: 4b Crude oil</a>
+      <a href="/lessons/chemistry/4e/">📖 Next: 4e Synthetic polymers →</a>
+      <a href="/Flashcards/?sub=C4c">🃏 Flashcards (4c) →</a>
+      <a href="/quiz/practice.html?sub=C4c">📝 Practice Questions (4c) →</a>
+      <a href="/breadventure/adventurer-mission.html?sub=C4c">⚔️ Breadventure Land (4c) →</a>
+      <a href="/printables/worksheets/chemistry/ks4/4cd_alkanes_alkenes.html">📄 Worksheet 4c (Alkanes &amp; alkenes)</a>
+    </div>
+  </div>
+</section>
 </main>
+
+<div id="qsrc">
+  <div class="q" data-type="mc" data-a="2" data-why="Alkenes obey CₙH₂ₙ (C₄H₈); methane (CH₄), propane (C₃H₈) and pentane (C₅H₁₂) all obey CₙH₂ₙ₊₂ (alkanes)."><p>Which molecular formula belongs to an <b>alkene</b>?</p><ol><li>C<sub>3</sub>H<sub>8</sub></li><li>C<sub>4</sub>H<sub>10</sub></li><li>C<sub>4</sub>H<sub>8</sub></li><li>C<sub>5</sub>H<sub>12</sub></li></ol></div>
+  <div class="q" data-type="mc" data-a="0" data-why="But-1-ene has C=C at the end (CH₂=CHCH₂CH₃) whereas but-2-ene has C=C in the middle (CH₃CH=CHCH₃); both have molecular formula C₄H₈."><p>How do <b>but-1-ene</b> and <b>but-2-ene</b> differ structurally?</p><ol><li>The C=C double bond sits between C1 and C2 in but-1-ene, and between C2 and C3 in but-2-ene</li><li>But-1-ene has 4 carbons while but-2-ene has 8 carbons</li><li>But-1-ene is saturated while but-2-ene is unsaturated</li><li>But-2-ene contains two C=C double bonds</li></ol></div>
+  <div class="q" data-type="mc" data-a="3" data-why="Bromine water is orange; alkenes decolourise it to colourless while alkanes give no change (stays orange)."><p>Orange <b>bromine water</b> is shaken separately with propane and propene. Which pair of observations is correct?</p><ol><li>Propane: turns colourless | Propene: stays orange</li><li>Propane: turns blue | Propene: turns white</li><li>Propane: fizzes | Propene: turns cloudy</li><li>Propane: stays orange | Propene: turns colourless</li></ol></div>
+  <div class="q" data-type="mc" data-a="1" data-da="1" data-why="UV light provides the energy for mono-substitution between an alkane and bromine, producing bromoethane + hydrogen bromide."><p>Ethane and bromine are mixed in a sealed tube. Under what condition do they react, and what type of reaction occurs?</p><ol><li>Darkness at 20 °C — addition</li><li>Ultraviolet (UV) light — substitution</li><li>Iron catalyst at 450 °C — neutralisation</li><li>Boiling water — hydration</li></ol></div>
+  <div class="q" data-type="mc" data-a="2" data-da="1" data-why="Br₂ adds across carbons 1 and 2 of but-1-ene (CH₂=CHCH₂CH₃) so one Br lands on C1 and one Br lands on C2 → CH₂BrCHBrCH₂CH₃ (1,2-dibromobutane)."><p>What is the structural formula of the product formed when <b>but-1-ene</b> reacts with bromine?</p><ol><li>CH<sub>2</sub>BrCH<sub>2</sub>CH<sub>2</sub>CH<sub>2</sub>Br</li><li>CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>2</sub>Br + HBr</li><li>CH<sub>2</sub>BrCHBrCH<sub>2</sub>CH<sub>3</sub></li><li>CH<sub>3</sub>CBr<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub></li></ol></div>
+</div>
 
 <script src="/js/diagrams.js"></script>
 <script src="/js/diagq.js"></script>
-<script src="/js/key-words.js"></script>
 <script src="/lessons/assets/chem.js"></script>
 <script src="/lessons/assets/exam-bank.js"></script>
 <script src="/lessons/assets/study.js"></script>

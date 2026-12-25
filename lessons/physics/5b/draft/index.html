@@ -4,15 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>Physics 5b · Density and pressure · Revision Notes · Cakebread Science</title>
+<title>Physics 5b · Density and pressure · Cakebread Science</title>
 <script>if(location.hash==='#present')location.replace('deck.html'+location.search+'#present');</script>
 <link rel="icon" type="image/png" href="/favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/lessons/assets/study.css">
-<link rel="stylesheet" href="/lessons/tags.css">
 <link rel="stylesheet" href="/lessons/assets/exam-bank.css">
+<style>
+.rn-img{border:0!important;border-radius:10px;box-shadow:0 5px 16px rgba(0,0,0,.11)}
+
+</style>
 </head>
-<body class="subj-physics" data-status="draft" data-updated="2026-12-20" data-topic="physics/5b">
+<body class="subj-physics" data-status="draft" data-updated="2026-12-25" data-topic="physics/5b">
 <div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
 
 <header class="shead">
@@ -33,49 +36,244 @@
 
 <main class="wrap">
 <details class="specbox">
-  <summary>What you need to know (Edexcel IGCSE specification 5.3–5.7)</summary>
+  <summary>What you need to know (Edexcel IGCSE specification 5.1, 5.3–5.7)</summary>
   <ol>
-    <li><b>5.3</b><span>know and use the relationship between density, mass and volume</span></li>
-    <li><b>5.4</b><span>practical: investigate density using direct measurements of mass and volume</span></li>
+    <li><b>5.1</b><span>use the following units: degree Celsius (°C), Kelvin (K), joule (J), kilogram (kg), kilogram/metre³ (kg/m3), metre (m), metre² (m²), metre³ (m³), metre/second (m/s), metre/second² (m/s²), newton (N) and pascal (Pa)</span></li>
+    <li class="da-only"><b>5.3</b><span>know and use the relationship between density, mass and volume</span></li>
+    <li class="da-only"><b>5.4</b><span>practical: investigate density using direct measurements of mass and volume</span></li>
     <li><b>5.5</b><span>know and use the relationship between pressure, force and area</span></li>
     <li><b>5.6</b><span>understand how the pressure at a point in a gas or liquid at rest acts equally in all directions</span></li>
-    <li><b>5.7</b><span>know and use the relationship for pressure difference</span></li>
+    <li class="da-only"><b>5.7</b><span>know and use the relationship for pressure difference</span></li>
   </ol>
 </details>
 
-<section class="step da-only" id="s1" data-toc="Density (DA)">
-  <h2>1. Density</h2>
-  <p><strong>ρ = m ÷ V</strong> (kg/m<sup>3</sup> or g/cm<sup>3</sup>). Measure mass on a balance; measure regular volumes with a ruler (l × w × h) or irregular volumes by water displacement in a measuring cylinder / Eureka can.</p>
-</section>
 
-<section class="step" id="s2" data-toc="Pressure in solids &amp;amp; fluids">
-  <h2>2. Pressure in solids &amp; fluids</h2>
-  <ul>
-      <li><strong>Solid pressure:</strong> <strong>p = F ÷ A</strong> (Pa = N/m<sup>2</sup>). Small area = high pressure; large area = low pressure.</li>
-      <li>Pressure at a point in a stationary fluid acts <strong>equally in all directions</strong>.</li>
-      <li class="da-only"> <strong>Pressure difference in a fluid:</strong> <strong>p = h × ρ × g</strong>.</li>
-    </ul>
-</section>
+<!-- ==================== STEP 1: SOLID PRESSURE (p = F / A) & UNITS ==================== -->
+<section class="step" id="solid-pressure" data-toc="Solid pressure (p = F ÷ A)">
+  <h2>Force, area &amp; solid pressure (<span class="nt"><i>p = F ÷ A</i></span>) <span class="spec">5.1</span><span class="spec">5.5</span></h2>
+  <p>Why can a physics teacher lie unharmed across a bed of 800 sharp steel nails when stepping on ONE nail pierces straight through a boot? The downward weight (<b>force</b>) is identical — spreading that force over a huge total contact <b>area</b> slashes the <b>pressure</b>:</p>
 
-<section class="step" id="traps" data-toc="Common exam traps">
-  <h2>Common exam traps</h2>
-  <p>Watch out for these classic Edexcel IGCSE misconceptions — they cost marks every year:</p>
-  <div class="mistake-box">
-    <div class="callout-tag">Examiner warning — Avoid these traps</div>
-    <ul class="pts" style="margin-bottom:0">
-      <li><b>Myth:</b> <i>“Pressure in a liquid depends on the shape or width of the tank”</i> — <b>Truth:</b> Liquid pressure p = hρg depends ONLY on depth h, liquid density ρ and g (and acts equally in all directions at a given depth).</li>
-      <li><b>Myth:</b> <i>“A larger area increases pressure for the same force”</i> — <b>Truth:</b> p = F ÷ A: spreading the same force over a larger area DECREASES pressure.</li>
-    </ul>
+  <div class="grid3" style="align-items:stretch">
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/pptx-bed-of-nails.webp" alt="Physics demonstrator lying safely on a bed of hundreds of sharp steel nails">
+      <figcaption><b>Bed of nails:</b> 800 nail tips share your weight → low pressure per nail tip.</figcaption>
+    </figure>
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/p5b-snowshoes.webp" alt="Wide snowshoes sitting lightly on alpine snow beside a deep sunken boot print">
+      <figcaption><b>Snowshoes vs boot:</b> wider area = <b>lower pressure</b> so you stay on top of soft snow!</figcaption>
+    </figure>
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/pptx-polar-bear.webp" alt="Polar bear showing wide furry paws that spread its weight on thin ice">
+      <figcaption><b>Polar bear paws &amp; tank tracks:</b> large surface area prevents sinking into thin ice or mud.</figcaption>
+    </figure>
+  </div>
+
+  <div class="grid2" style="align-items:center;margin-top:12px">
+    <div class="eq-card learn" style="margin:0">
+      <span class="eq-tag">Memorise · Pressure, force &amp; area · 5.5</span>
+      <div class="eq-words">
+        <span>pressure (Pa) =</span>
+        <span class="eq-frac"><span>force (N)</span><span>area (m<sup>2</sup>)</span></span>
+      </div>
+      <div class="eq-sym">
+        <span><i>p</i> =</span>
+        <span class="eq-frac"><span><i>F</i></span><span><i>A</i></span></span>
+      </div>
+    </div>
+    <div class="mistake-box" style="margin:0">
+      <div class="callout-tag">2 classic unit traps (5.1)</div>
+      <ul class="pts" style="margin-bottom:0">
+        <li><b>1 Pa = 1 N/m<sup>2</sup></b> (1 kPa = 1000 Pa). If area is in <b>cm<sup>2</sup></b>, either use N/cm<sup>2</sup> OR divide by <b>10 000</b> because <b>1 m<sup>2</sup> = 100 cm × 100 cm = 10 000 cm<sup>2</sup></b>!</li>
+        <li><b>Two feet / four tyres:</b> check whether the question gives the area of <b>ONE shoe/tyre</b> or <b>ALL shoes/tyres</b> touching the ground!</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="worked">
+    <div class="callout-tag">Worked example — Stiletto heel vs 50-tonne battle tank!</div>
+    <p>A <b>60 kg</b> person balances momentarily on one stiletto heel of area <b>1.5 cm<sup>2</sup></b> (<b>0.00015 m<sup>2</sup></b>), while a <b>50 000 kg</b> tank rests on two steel tracks of total area <b>5.0 m<sup>2</sup></b> (<i>g</i> = 10 N/kg). Compare the pressures they exert on the ground!</p>
+    <ol>
+      <li><b>Stiletto heel:</b> <i>F = mg</i> = 60 × 10 = 600 N → <i>p</i> = 600 ÷ 0.00015 = <b>4 000 000 Pa = 4000 kPa</b>!</li>
+      <li><b>50-tonne tank:</b> <i>F = mg</i> = 50 000 × 10 = 500 000 N → <i>p</i> = 500 000 ÷ 5.0 = <b>100 000 Pa = 100 kPa</b> (40× <i>less</i> pressure than the stiletto heel!).</li>
+    </ol>
+    <details class="your-turn">
+      <summary>Now you try: a rectangular metal block weighing 180 N has dimensions 0.10 m × 0.20 m × 0.50 m. Calculate the MAXIMUM pressure it can exert on a table.</summary>
+      <div class="yt-ans"><b>Maximum pressure occurs on the SMALLEST face area:</b> <i>A</i><sub>min</sub> = 0.10 × 0.20 = <b>0.020 m<sup>2</sup></b> → <i>p</i><sub>max</sub> = 180 ÷ 0.020 = <b>9000 Pa (9.0 kPa)</b>.</div>
+    </details>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="0" data-why="A sharp knife edge has a tiny contact area A; for the same downward push force F, p = F ÷ A produces a huge pressure that slices easily.">
+      <div class="mq-stem">1. Why does sharpening a kitchen knife make it cut vegetables with much less effort?</div>
+      <div class="mq-opts">
+        <button>A smaller blade edge area concentrates the same force into a much larger pressure (p = F ÷ A)</button>
+        <button>A smaller blade edge area reduces the pressure on the vegetable</button>
+        <button>Sharpening increases the gravitational field strength g</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="2" data-why="Weight F = m × g = 75 × 10 = 750 N; total area of BOTH skis = 2 × 0.15 = 0.30 m² → p = 750 ÷ 0.30 = 2500 Pa.">
+      <div class="mq-stem">2. A <b>75 kg</b> skier stands on <b>two</b> skis, each of area <b>0.15 m<sup>2</sup></b> (<i>g</i> = 10 N/kg). What pressure do the skis exert on the snow?</div>
+      <div class="mq-opts">
+        <button>5000 Pa</button>
+        <button>250 Pa</button>
+        <button>2500 Pa</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
   </div>
 </section>
 
+<!-- ==================== STEP 2: DENSITY (ρ = m / V) & REQUIRED PRACTICAL (DA) ==================== -->
+<section class="step da-only" id="density-practical" data-toc="Density &amp; practical (DA)">
+  <h2>Density (<span class="nt"><i>ρ = m ÷ V</i></span>) &amp; the displacement practical <span class="spec">5.1</span><span class="spec">5.3</span><span class="spec">5.4</span> <span class="chip">practical</span></h2>
+  <p>One kilogram of fluffy feathers fills a pillowcase while one kilogram of lead fits snugly in your palm — <b>density (<i>ρ</i>)</b> measures how much mass is packed into each unit volume:</p>
+
+  <div class="grid3" style="align-items:stretch">
+    <figure class="pic" style="margin:0;background:#fff;padding:10px;border-radius:10px;display:flex;flex-direction:column;justify-content:space-between">
+      <div style="display:flex;gap:8px;align-items:center;justify-content:center">
+        <img decoding="async" loading="lazy" src="img/pptx-feathers.webp" alt="1 kg of feathers" style="max-height:125px;width:48%;object-fit:contain">
+        <img decoding="async" loading="lazy" src="img/pptx-lead-cube.webp" alt="1 kg lead cube" style="max-height:125px;width:48%;object-fit:contain">
+      </div>
+      <figcaption><b>1 kg feathers vs 1 kg lead:</b> identical mass, huge volume difference → lead has high density (11.3 g/cm<sup>3</sup>).</figcaption>
+    </figure>
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/pptx-eureka-lab.webp" alt="Real displacement Eureka can overflowing water into a measuring cylinder">
+      <figcaption><b>Eureka displacement can (5.4):</b> submerged irregular solid displaces its exact own volume of water through the spout!</figcaption>
+    </figure>
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/pptx-ice-cubes.webp" alt="Solid ice cubes floating at the top of liquid water">
+      <figcaption><b>Float or sink rule:</b> ice (0.92 g/cm<sup>3</sup>) floats on liquid water (<b>1.0 g/cm<sup>3</sup> = 1000 kg/m<sup>3</sup></b>).</figcaption>
+    </figure>
+  </div>
+
+  <div class="eq-card learn" style="margin:14px 0">
+    <span class="eq-tag">Double Award · Memorise · Density · 5.3</span>
+    <div class="eq-words">
+      <span>density (kg/m<sup>3</sup> or g/cm<sup>3</sup>) =</span>
+      <span class="eq-frac"><span>mass (kg or g)</span><span>volume (m<sup>3</sup> or cm<sup>3</sup>)</span></span>
+    </div>
+    <div class="eq-sym">
+      <span><i>ρ</i> =</span>
+      <span class="eq-frac"><span><i>m</i></span><span><i>V</i></span></span>
+    </div>
+  </div>
+
+  <div class="lab-card" style="margin:14px 0">
+    <div class="lab-card-head"><img decoding="async" loading="lazy" src="img/pptx-balance.webp" alt="Digital electronic balance"><b>Practical 5.4 — 3 mandatory density methods (regular solid, irregular solid &amp; liquid)</b></div>
+    <div class="prac-vars">
+      <div style="--vc:#1565c0"><b>1. Regular cuboid / cylinder</b>Find dry mass <i>m</i> on a top-pan balance (zeroed/tared); measure <i>l × w × h</i> with a ruler or Vernier callipers to find <i>V</i>; calculate <i>ρ = m ÷ V</i>.</div>
+      <div style="--vc:#005e22"><b>2. Irregular stone / crown</b><b>Weigh DRY first!</b> Fill Eureka can above spout and wait until dripping stops; place empty dry measuring cylinder under spout, lower stone gently on thin thread, read displaced water volume at <b>bottom of meniscus at eye level</b>.</div>
+      <div style="--vc:#c62828"><b>3. Liquid (e.g. brine)</b>Weigh empty dry measuring cylinder (<i>m</i><sub>1</sub>), pour in e.g. 50 cm<sup>3</sup> of liquid, re-weigh (<i>m</i><sub>2</sub>); liquid mass = <b><i>m</i><sub>2</sub> − <i>m</i><sub>1</sub></b> → divide by volume!</div>
+    </div>
+  </div>
+
+  <details class="beyond-block">
+    <summary><span class="tag-pill beyond">Beyond IGCSE</span> Water's anomalous expansion — why does solid ice float when almost every other solid sinks?</summary>
+    <p style="margin-top:8px">In almost all substances, freezing packs particles closer together so the solid is denser than its liquid. Water is an extraordinary exception: below 4 °C, hydrogen bonds lock H<sub>2</sub>O molecules into an <b>open hexagonal crystal lattice</b> with extra empty space, expanding its volume by ~9% and dropping ice's density to <b>0.92 g/cm<sup>3</sup></b> — insulating lakes from the top down so fish survive winter!</p>
+  </details>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="1" data-why="If you dunk the stone first and weigh it wet, clinging water droplets add extra mass to the balance reading, giving an artificially high density!">
+      <div class="mq-stem">1. In the irregular-solid density practical, why must you measure the stone’s mass on the balance <b>BEFORE</b> submerging it in water?</div>
+      <div class="mq-opts">
+        <button>Water permanently dissolves rock mass</button>
+        <button>Water clinging to a wet stone would add extra mass and make the calculated density too high</button>
+        <button>Electronic balances only work above 100 °C</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="2" data-why="Displaced volume V = 78 − 50 = 28 cm³. Density ρ = m ÷ V = 224 g ÷ 28 cm³ = 8.0 g/cm³ (= 8000 kg/m³).">
+      <div class="mq-stem">2. A dry steel bolt of mass <b>224 g</b> is lowered into a measuring cylinder containing <b>50 cm<sup>3</sup></b> of water. The water level rises to <b>78 cm<sup>3</sup></b>. What is the density of the bolt?</div>
+      <div class="mq-opts">
+        <button>2.87 g/cm<sup>3</sup></button>
+        <button>4.48 g/cm<sup>3</sup></button>
+        <button>8.0 g/cm<sup>3</sup> (8000 kg/m<sup>3</sup>)</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== STEP 3: FLUID PRESSURE IN ALL DIRECTIONS & p = hρg ==================== -->
+<section class="step" id="fluid-pressure" data-toc="Fluid pressure &amp; p = hρg">
+  <h2>Pressure in liquids &amp; gases<span class="da-only"> and hydrostatic pressure (<span class="nt"><i>p = hρg</i></span>)</span> <span class="spec">5.6</span><span class="spec da-only">5.7</span></h2>
+  <p>Pump the steam and air out of a sealed steel railway tanker and ordinary outside air (~101 kPa) crushes its thick steel walls flat from top, bottom and sides alike — proving how pressure behaves inside any stationary fluid:</p>
+
+  <div class="grid3" style="align-items:stretch">
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/pptx-tanker-implode.webp" alt="Steel railway tanker car crushed flat by external atmospheric air pressure">
+      <figcaption><b>Equal in ALL directions (5.6):</b> at any point in a gas or liquid at rest, pressure acts <b>equally in all directions</b> (at 90° to any surface)!</figcaption>
+    </figure>
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/p5b-dam.webp" alt="Curved hydroelectric dam wall much thicker at its base holding back deep water">
+      <figcaption><b>Dams thicken towards the base:</b> deeper water = taller column of liquid above = much greater outward pressure.</figcaption>
+    </figure>
+    <figure class="pic cover da-only" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/pptx-dead-sea.webp" alt="Swimmer floating effortlessly in salty dense Dead Sea water">
+      <figcaption><b>Density matters (DA):</b> denser salty water (<i>ρ</i> ≈ 1240 kg/m<sup>3</sup>) exerts more pressure per metre of depth than fresh water (1000 kg/m<sup>3</sup>).</figcaption>
+    </figure>
+  </div>
+
+  <div class="da-block" style="margin-top:14px">
+    <span class="tag-pill da">Double Award only · 5.7 — Hydrostatic pressure difference equation</span>
+    <div class="eq-card learn" style="margin:10px 0">
+      <span class="eq-tag">Double Award · Memorise · Fluid pressure difference · 5.7</span>
+      <div class="eq-words"><span>pressure difference (Pa) = height/depth (m) × density (kg/m<sup>3</sup>) × <i>g</i> (N/kg)</span></div>
+      <div class="eq-sym"><i>p</i> = <i>h</i> × <i>ρ</i> × <i>g</i></div>
+    </div>
+    <p style="margin:0;font-size:15px"><b>Two crucial exam insights:</b> (1) Pressure at depth <i>h</i> depends <b>ONLY on depth <i>h</i>, fluid density <i>ρ</i>, and <i>g</i></b> — a narrow vertical pipe 10 m deep has the <b>exact same bottom water pressure</b> as a 10 m deep ocean-wide reservoir! (2) For <b>total</b> absolute pressure underwater, add surface atmospheric pressure: <b><i>p</i><sub>total</sub> = <i>p</i><sub>atm</sub> + <i>hρg</i></b>.</p>
+  </div>
+
+  <div class="worked">
+    <div class="callout-tag">Worked example — Direction of fluid pressure<span class="da-only"> &amp; deep-sea diver calculation</span></div>
+    <p>A scuba diver swims <b>25 m</b> below the surface of seawater (density <b>1030 kg/m<sup>3</sup></b>, <i>g</i> = 10 N/kg, atmospheric pressure at surface = <b>101 000 Pa</b>). (a) In which directions does water pressure act on the diver’s mask? <span class="da-only">(b) Calculate the extra pressure due to the seawater and the total pressure on the mask (DA).</span></p>
+    <ol>
+      <li><b>(a) Direction in a stationary fluid (5.6):</b> equally in <b>all directions</b>, acting <b>perpendicular (at 90°)</b> to the glass surface of the mask.</li>
+      <li class="da-only"><b>(b) Extra hydrostatic pressure (DA):</b> <i>p = h × ρ × g</i> = 25 × 1030 × 10 = <b>257 500 Pa (257.5 kPa)</b>.</li>
+      <li class="da-only"><b>Total pressure (DA):</b> 101 000 + 257 500 = <b>358 500 Pa (358.5 kPa)</b>.</li>
+    </ol>
+    <details class="your-turn">
+      <summary>Now you try: two open tanks — a narrow cylinder (area 0.1 m²) and a wide pool (area 50 m²) — are both filled to a depth of 4.0 m with fresh water (ρ = 1000 kg/m³, g = 10 N/kg). Compare the water pressure at the base of both tanks!</summary>
+      <div class="yt-ans"><b>The water pressure at the base is IDENTICAL in both tanks</b><span class="da-only"> (<i>p = hρg</i> = 4.0 × 1000 × 10 = <b>40 000 Pa = 40 kPa</b>)</span> because liquid pressure depends only on vertical depth and liquid density, never on container width or cross-sectional area!</div>
+    </details>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="1" data-why="Spec 5.6: at any point inside a liquid or gas at rest, pressure acts equally in all directions.">
+      <div class="mq-stem">1. Which statement about the pressure at a fixed point inside a stationary liquid is correct?</div>
+      <div class="mq-opts">
+        <button>It acts vertically downwards only</button>
+        <button>It acts equally in all directions</button>
+        <button>It acts horizontally towards the walls only</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq da-only" data-a="0" data-why="Rearrange p = h × ρ × g algebraically: h = p ÷ (ρ × g) = 180 000 ÷ (1000 × 10) = 18 m.">
+      <div class="mq-stem">2. At what depth below the surface of a freshwater lake (<i>ρ</i> = 1000 kg/m<sup>3</sup>, <i>g</i> = 10 N/kg) is the extra water pressure equal to <b>180 kPa (180 000 Pa)</b>?</div>
+      <div class="mq-opts">
+        <button>18 m</button>
+        <button>180 m</button>
+        <button>1.8 m</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ==================== SUMMARY & END-OF-TOPIC TEST ==================== -->
 <section class="step" id="check" data-toc="Summary &amp; test">
   <h2>Summary &amp; end-of-topic test</h2>
   <div class="summary-box">
     <div class="callout-tag">Topic summary — the big picture</div>
     <ul class="pts">
-      <li class="da-only"><b>Density:</b> <strong>ρ = m ÷ V</strong> (kg/m<sup>3</sup> or g/cm<sup>3</sup>). Measure mass on a balance; measure regular volumes with a ruler (l × w × h) or irregular volumes by water displacement in a measuring cylinder / Eureka can.</li>
-      <li><b>Pressure in solids &amp;amp; fluids:</b> <strong>Solid pressure:</strong> <strong>p = F ÷ A</strong> (Pa = N/m<sup>2</sup>). Small area = high pressure; large area = low pressure.</li>
+      <li><b>Solid pressure (5.1, 5.5):</b> memorise <b><i>p</i> = <i>F</i> ÷ <i>A</i></b> in pascals (<b>1 Pa = 1 N/m<sup>2</sup></b>; 1 m<sup>2</sup> = 10 000 cm<sup>2</sup>). Larger contact area spreads force → lower pressure; tiny area concentrates force → high pressure.</li>
+      <li class="da-only"><b>Density &amp; practical (5.3–5.4, DA):</b> memorise <b><i>ρ</i> = <i>m</i> ÷ <i>V</i></b> (water = 1.0 g/cm<sup>3</sup> = 1000 kg/m<sup>3</sup>). For irregular solids, <b>weigh dry first</b>, then measure displaced water volume using a measuring cylinder or pre-levelled Eureka can.</li>
+      <li><b>Fluid pressure (5.6–5.7):</b> pressure at a point in a gas or liquid at rest acts <b>equally in all directions</b><span class="da-only">; memorise hydrostatic pressure difference <b><i>p</i> = <i>h</i> × <i>ρ</i> × <i>g</i></b> (depends on depth <i>h</i>, density <i>ρ</i> &amp; <i>g</i> only — never tank width! — DA)</span>.</li>
     </ul>
   </div>
 
@@ -85,30 +283,31 @@
 
   <h3 style="margin-top:24px">Exam-style questions</h3>
   <p class="cap">Write your answer to each part before opening the mark scheme, then tick every mark point you earned.</p>
-  <div data-comp="examq" data-topic="P5b"></div>
+  <div data-comp="examq" data-topic="P5b" data-ids="P5b-01,P5b-02,P5b-06"></div>
 
   <div class="next-hub">
     <h3>Keep practising Physics 5b</h3>
-    <p style="font-size:15px">Lock density and pressure into long-term memory with flashcards, practice questions and spaced review:</p>
+    <p style="font-size:15px">Lock these concepts, equations and practical methods into long-term memory with flashcards, exam practice, and printable worksheets:</p>
     <div class="next-links">
+      <a href="/lessons/physics/4c/">← Previous: 4c Work &amp; power</a>
+      <a href="/lessons/physics/5c/">📖 Next: 5c Ideal gas molecules →</a>
+      <a href="/interactive/physics-equations/">📐 Physics Equations Trainer →</a>
       <a href="/Flashcards/?sub=P5b">🃏 Flashcards (5b) →</a>
       <a href="/quiz/practice.html?sub=P5b">📝 Practice Questions (5b) →</a>
       <a href="/breadventure/adventurer-mission.html?sub=P5b">⚔️ Breadventure Land (5b) →</a>
-      <a href="/interactive/physics-equations/">📐 Physics Equations Trainer →</a>
-      <a href="/interactive/physics-long-answer/">✍️ Physics 6-Markers →</a>
-      <a href="deck.html">🎞 Open Class Slides</a>
-      <a href="/lessons/#physics">📚 All Physics lessons</a>
+      <a class="da-only" href="/printables/worksheets/physics/ks4/5b_density_pressure.html">📄 Worksheet 5b (Density &amp; pressure — DA)</a>
+      <a href="/printables/worksheets/physics/ks4/5b_density_pressure_sa.html">📄 Worksheet 5b (Single Award)</a>
     </div>
   </div>
 </section>
 </main>
 
 <div id="qsrc">
-<div class="q" data-type="mc" data-a="2" data-da="1" data-why="Correct answer: 3000 kg/m³."><p>A metal block has mass 600 kg and volume 0.20 m³. What is its density?</p><ol><li>120 kg/m³</li><li>0.00033 kg/m³</li><li>3000 kg/m³</li><li>600 kg/m³</li></ol></div>
-<div class="q" data-type="mc" data-a="1" data-da="1" data-why="Correct answer: Submerge it in water in a measuring cylinder (or Eureka can) and measure the volume of water displaced."><p>How do you measure the volume of an irregular stone in the density practical?</p><ol><li>Multiply its length × width × height with a ruler</li><li>Submerge it in water in a measuring cylinder (or Eureka can) and measure the volume of water displaced</li><li>Weigh it on an electronic balance</li><li>Heat it until it melts into a cube</li></ol></div>
-<div class="q" data-type="mc" data-a="1" data-why="Correct answer: 50 Pa."><p>A force of 200 N acts on an area of 4.0 m². What pressure is exerted?</p><ol><li>800 Pa</li><li>50 Pa</li><li>0.02 Pa</li><li>204 Pa</li></ol></div>
-<div class="q" data-type="mc" data-a="3" data-why="Correct answer: Equally in all directions (at right angles to any surface)."><p>In which direction does pressure act at a point inside a stationary liquid or gas?</p><ol><li>Downwards only</li><li>Upwards only</li><li>Sideways only</li><li>Equally in all directions (at right angles to any surface)</li></ol></div>
-<div class="q" data-type="mc" data-a="2" data-da="1" data-why="Correct answer: 150,000 Pa (150 kPa)."><p>What is the pressure difference at a depth of 15 m in fresh water (ρ = 1000 kg/m³, g = 10 N/kg)?</p><ol><li>1500 Pa</li><li>15,000 Pa</li><li>150,000 Pa (150 kPa)</li><li>67 Pa</li></ol></div>
+  <div class="q" data-type="mc" data-a="2" data-why="p = F ÷ A = 450 ÷ 0.09 = 5000 Pa."><p>A crate weighing <b>450 N</b> rests on a floor with base contact area <b>0.09 m<sup>2</sup></b>. What pressure does it exert on the floor?</p><ol><li>40.5 Pa</li><li>500 Pa</li><li>5000 Pa</li><li>50 000 Pa</li></ol></div>
+  <div class="q" data-type="mc" data-a="0" data-why="Wide tractor tyres increase the contact area A touching soft mud, reducing pressure p = F ÷ A so the tractor does not sink."><p>Why are farm tractors fitted with very <b>wide tyres</b>?</p><ol><li>Larger contact area spreads the tractor’s weight, reducing pressure on soft soil</li><li>Larger contact area increases pressure so the tractor sinks deeper</li><li>Wide tyres reduce the mass of the tractor</li><li>Wide tyres eliminate gravitational field strength</li></ol></div>
+  <div class="q" data-type="mc" data-a="1" data-da="1" data-why="Volume of cuboid V = 5.0 × 4.0 × 2.0 = 40 cm³. Density ρ = m ÷ V = 108 ÷ 40 = 2.7 g/cm³ (aluminium)."><p>A rectangular aluminium block measures <b>5.0 cm × 4.0 cm × 2.0 cm</b> and has a mass of <b>108 g</b>. What is its density?</p><ol><li>4320 g/cm<sup>3</sup></li><li>2.7 g/cm<sup>3</sup></li><li>0.37 g/cm<sup>3</sup></li><li>9.8 g/cm<sup>3</sup></li></ol></div>
+  <div class="q" data-type="mc" data-a="3" data-why="At any single depth in a stationary fluid, pressure acts equally in all directions (up, down, and sideways) perpendicular to any surface."><p>A tiny air bubble is stationary for an instant inside calm water. How do the water pressures pushing on the top, bottom, and sides of that point compare?</p><ol><li>Only downward pressure acts</li><li>Sideways pressure is zero</li><li>Upward pressure is ten times sideways pressure</li><li>Pressure at that point acts equally in all directions</li></ol></div>
+  <div class="q" data-type="mc" data-a="2" data-da="1" data-why="p = h × ρ × g = 12 × 1000 × 10 = 120 000 Pa (120 kPa)."><p>Calculate the extra pressure due to water at the bottom of a <b>12 m</b> deep freshwater diving pool (<i>ρ</i> = 1000 kg/m<sup>3</sup>, <i>g</i> = 10 N/kg).</p><ol><li>1200 Pa</li><li>12 000 Pa</li><li>120 000 Pa (120 kPa)</li><li>833 Pa</li></ol></div>
 </div>
 
 <script src="/js/diagrams.js"></script>

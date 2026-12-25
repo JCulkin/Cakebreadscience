@@ -4,15 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>Physics 4b2 · Thermal transfer &amp; insulation · Revision Notes · Cakebread Science</title>
+<title>Physics 4b2 · Thermal transfer & insulation · Cakebread Science</title>
 <script>if(location.hash==='#present')location.replace('deck.html'+location.search+'#present');</script>
 <link rel="icon" type="image/png" href="/favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/lessons/assets/study.css">
-<link rel="stylesheet" href="/lessons/tags.css">
 <link rel="stylesheet" href="/lessons/assets/exam-bank.css">
+<style>
+.rn-img{border:0!important;border-radius:10px;box-shadow:0 5px 16px rgba(0,0,0,.11)}
+
+</style>
 </head>
-<body class="subj-physics" data-status="draft" data-updated="2026-12-21" data-topic="physics/4b2">
+<body class="subj-physics" data-status="draft" data-updated="2026-12-25" data-topic="physics/4b2">
 <div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
 
 <header class="shead">
@@ -26,7 +29,7 @@
       <span class="status-chip">Under review</span>
     </div>
     <div class="kick">IGCSE Physics · 4 Energy resources and energy transfers</div>
-    <h1>4b2 <span>Thermal transfer &amp; insulation</span></h1>
+    <h1>4b2 <span>Thermal transfer & insulation</span></h1>
   </div>
 </header>
 <div class="stripes"><i style="height:3px;background:var(--acc)"></i><i style="height:8px;background:var(--paper)"></i><i style="height:2px;background:#111"></i></div>
@@ -35,35 +38,289 @@
 <details class="specbox">
   <summary>What you need to know (Edexcel IGCSE specification 4.6–4.10)</summary>
   <ol>
-    <li><b>4.6</b><span>describe how thermal energy transfer may take place by conduction, convection and radiation</span></li>
-    <li><b>4.7</b><span>explain the role of convection in everyday phenomena</span></li>
-    <li><b>4.8</b><span>explain how emission and absorption of radiation are related to surface and temperature</span></li>
-    <li><b>4.9</b><span>practical: investigate thermal energy transfer by conduction, convection and radiation</span></li>
-    <li><b>4.10</b><span>explain ways of reducing unwanted energy transfer, such as insulation</span></li>
+    <li class="da-only"><b>4.6</b><span>describe how thermal energy transfer may take place by conduction, convection and radiation</span></li>
+    <li class="da-only"><b>4.7</b><span>explain the role of convection in everyday phenomena</span></li>
+    <li class="da-only"><b>4.8</b><span>explain how emission and absorption of radiation are related to surface and temperature</span></li>
+    <li class="da-only"><b>4.9</b><span>practical: investigate thermal energy transfer by conduction, convection and radiation</span></li>
+    <li class="da-only"><b>4.10</b><span>explain ways of reducing unwanted energy transfer, such as insulation</span></li>
   </ol>
 </details>
 
-<section class="step da-only" id="s1" data-toc="Conduction, convection &amp; radiation (DA)">
-  <h2>1. Conduction, convection &amp; radiation</h2>
-  <ul>
-    <li><strong>Conduction:</strong> vibrations in solids; metals conduct fastest via delocalised free electrons.</li>
-    <li><strong>Convection:</strong> fluids only — heated fluid expands, becomes less dense and rises; cooler fluid sinks.</li>
-    <li><strong>Radiation:</strong> infrared waves travel through a vacuum; <strong>matt black</strong> is the best absorber &amp; emitter; <strong>shiny silver</strong> is the best reflector.</li>
-  </ul>
+
+<!-- ==================== STEP 1: CONDUCTION IN METALS VS INSULATORS (DA OVERVIEW) ==================== -->
+<section class="step" id="conduction" data-toc="Conduction (DA)">
+  <div class="da-step-banner"><span class="tag-pill da">Double Award</span><span>Topic 4b2 (Thermal transfer &amp; insulation, 4.6–4.10) is assessed on Double Award — Single Award students can review this overview or skip to 4c Work &amp; power.</span></div>
+  <h2>Thermal conduction &amp; the metal-rods practical <span class="spec">4.6</span><span class="spec">4.9</span> <span class="chip">practical</span></h2>
+  <p>Pick up a saucepan with a copper base and a wooden handle and you feel two opposite worlds of <b>conduction</b> — fast delocalised electrons racing heat across metals while trapped air and non-metals barely pass vibrations along:</p>
+
+  <div class="grid2" style="align-items:stretch">
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/ai-conduction-rods.webp" alt="Copper, brass, aluminium and iron rods on a tripod over a Bunsen flame with wax-attached drawing pins dropping off copper first">
+      <figcaption><b>Conduction practical (4.9):</b> equal-length, equal-diameter rods of copper, aluminium, brass &amp; iron heated equally at one end — Vaseline/wax melts and drops the drawing pin off <b>copper FIRST</b>!</figcaption>
+    </figure>
+    <figure class="pic" data-nomatch style="margin:0;background:#fff;padding:10px;border-radius:10px">
+      <svg viewBox="0 0 1440 270" role="img" aria-label="Metal bar heated at the left end showing vibrating lattice ions and fast-moving free electrons carrying kinetic energy rapidly to the cool right end" font-family="Barlow,Arial,sans-serif" style="width:100%;height:auto;display:block">
+        <defs>
+          <linearGradient id="barG" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#fee2e2"/><stop offset="50%" stop-color="#fef3c7"/><stop offset="100%" stop-color="#eff6ff"/>
+          </linearGradient>
+          <marker id="elA" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0284c7"/></marker>
+        </defs>
+        <rect x="130" y="65" width="1180" height="140" rx="18" fill="url(#barG)" stroke="#475569" stroke-width="5"/>
+        <text x="65" y="142" text-anchor="middle" font-size="30" font-weight="900" fill="#dc2626">HOT</text>
+        <text x="1375" y="142" text-anchor="middle" font-size="30" font-weight="900" fill="#0284c7">COOL</text>
+        <g stroke="#9a3412" stroke-width="4" fill="#fdba74">
+          <circle cx="245" cy="135" r="32"/><circle cx="435" cy="135" r="32"/><circle cx="625" cy="135" r="32"/>
+          <circle cx="815" cy="135" r="32"/><circle cx="1005" cy="135" r="32"/><circle cx="1195" cy="135" r="32"/>
+        </g>
+        <path d="M200,115 Q190,135 200,155 M290,115 Q300,135 290,155" fill="none" stroke="#dc2626" stroke-width="5"/>
+        <path d="M392,118 Q384,135 392,152 M478,118 Q486,135 478,152" fill="none" stroke="#ea580c" stroke-width="4"/>
+        <path d="M295,88 Q520,82 740,164 Q935,204 1135,96" fill="none" stroke="#0284c7" stroke-width="6" stroke-dasharray="14 8" marker-end="url(#elA)"/>
+        <circle cx="510" cy="100" r="16" fill="#0284c7"/><text x="510" y="100" text-anchor="middle" dominant-baseline="central" font-size="22" font-weight="900" fill="#fff">e⁻</text>
+        <circle cx="910" cy="176" r="16" fill="#0284c7"/><text x="910" y="176" text-anchor="middle" dominant-baseline="central" font-size="22" font-weight="900" fill="#fff">e⁻</text>
+        <text x="720" y="40" text-anchor="middle" font-size="28" font-weight="900" fill="#0284c7">Delocalised free electrons transfer KE rapidly through metals!</text>
+        <text x="720" y="250" text-anchor="middle" font-size="26" font-weight="800" fill="#475569">Non-metals (wood, plastic, air) lack free electrons → poor conductors</text>
+      </svg>
+      <figcaption><b>2 mechanisms in metals (4.6):</b> (1) hot ions vibrate &amp; jostle neighbours (slow, in all solids) + (2) <b>free delocalised electrons</b> zip rapidly to the cold end and collide with distant ions (fast — metals only!).</figcaption>
+    </figure>
+  </div>
+
+  <div class="lab-card" style="margin:14px 0">
+    <div class="lab-card-head"><img decoding="async" loading="lazy" src="img/pptx-pan-handles.webp" alt="Metal pan base with wooden handle"><b>Practical 4.9A — Comparing thermal conductors fairly</b></div>
+    <div class="prac-vars">
+      <div style="--vc:#1565c0"><b>Independent:</b> Metal rod material (copper, aluminium, brass, steel/iron)</div>
+      <div style="--vc:#005e22"><b>Dependent:</b> Time taken for wax/Vaseline to melt and drop each drawing pin</div>
+      <div style="--vc:#c62828"><b>Controls:</b> Identical rod <b>length &amp; thickness</b>, equal blob of wax at exact same distance from tips touching the same Bunsen flame!</div>
+    </div>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="2" data-why="Metals contain a sea of free (delocalised) electrons that gain kinetic energy at the hot end, travel rapidly through the lattice, and collide with ions at the cold end.">
+      <div class="mq-stem">1. Why are <b>metals</b> far better thermal conductors than non-metals like glass, wood or plastic?</div>
+      <div class="mq-opts">
+        <button>Metal atoms rise to the ceiling in convection currents</button>
+        <button>Metals have zero ions in their structure</button>
+        <button>Metals have free (delocalised) electrons that move rapidly and transfer kinetic energy to distant ions</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="0" data-why="Gases (like trapped still air in wool, feathers or foam) have particles spaced far apart so collisions are rare, making still air an excellent thermal insulator.">
+      <div class="mq-stem">2. Why are materials that trap pockets of <b>still air</b> (fleece, fibreglass, foam) such good thermal insulators?</div>
+      <div class="mq-opts">
+        <button>Air is a gas with widely spaced molecules (very poor conductor), and trapping it stops convection currents</button>
+        <button>Air contains lots of free delocalised electrons</button>
+        <button>Trapped air blocks all electromagnetic waves in a vacuum</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
 </section>
 
-<section class="step da-only" id="s2" data-toc="Insulation &amp; vacuum flasks (DA)">
-  <h2>2. Insulation &amp; vacuum flasks</h2>
-  <p><strong>Trapped air</strong> (cavity foam, loft wool, double glazing) stops conduction &amp; convection; a <strong>vacuum</strong> eliminates both completely; <strong>silvered walls / foil</strong> reflect infrared radiation; a <strong>lid</strong> stops convection &amp; evaporation.</p>
+<!-- ==================== STEP 2: CONVECTION IN LIQUIDS & GASES (DA) ==================== -->
+<section class="step da-only" id="convection" data-toc="Convection (DA)">
+  <h2>Convection currents in fluids &amp; the permanganate practical <span class="spec">4.6</span><span class="spec">4.7</span><span class="spec">4.9</span> <span class="chip">practical</span></h2>
+  <p>Drop a tiny purple crystal of <b>potassium permanganate</b> into the bottom corner of a beaker of cold water and warm gently right underneath it — a vivid purple ribbon rises, arches across the top, and sinks down the cool opposite side in a continuous <b>convection current</b>:</p>
+
+  <div class="grid2" style="align-items:stretch">
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/ai-convection-plume.webp" alt="Clear glass beaker of water on tripod heated gently under the left edge where a potassium permanganate crystal sends a vivid purple plume rising, curving across the surface and sinking on the cool right side">
+      <figcaption><b>Convection practical (4.9B):</b> heat gently under ONE side of the beaker so the purple potassium permanganate dye traces the rising warm plume and sinking cool return flow!</figcaption>
+    </figure>
+    <figure class="pic" data-nomatch style="margin:0;background:#fff;padding:10px;border-radius:10px">
+      <svg viewBox="0 0 1440 295" role="img" aria-label="Room convection current: radiator heats air, warm air expands becomes less dense and rises, cools across ceiling, becomes denser and sinks back" font-family="Barlow,Arial,sans-serif" style="width:100%;height:auto;display:block">
+        <defs>
+          <marker id="upR" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker>
+          <marker id="dnB" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0284c7"/></marker>
+        </defs>
+        <rect x="60" y="20" width="1320" height="255" rx="18" fill="#f8fafc" stroke="#94a3b8" stroke-width="5"/>
+        <rect x="86" y="150" width="112" height="105" rx="10" fill="#dc2626"/>
+        <text x="142" y="210" text-anchor="middle" font-size="22" font-weight="900" fill="#fff">HEATER</text>
+        <path d="M206,142 Q242,55 460,55 L920,55" fill="none" stroke="#dc2626" stroke-width="9" marker-end="url(#upR)"/>
+        <path d="M1020,65 Q1280,75 1280,165 Q1280,238 960,238 L310,238" fill="none" stroke="#0284c7" stroke-width="9" marker-end="url(#dnB)"/>
+        <text x="645" y="108" text-anchor="middle" font-size="29" font-weight="900" fill="#dc2626">1. Heated air EXPANDS → LESS DENSE → RISES</text>
+        <text x="760" y="210" text-anchor="middle" font-size="29" font-weight="900" fill="#0284c7">2. Cools → CONTRACTS → MORE DENSE → SINKS</text>
+      </svg>
+      <figcaption><b>Room heating (4.7):</b> radiator warms air → air expands → becomes <b>less dense</b> → rises; cools near ceiling → becomes denser → sinks (why radiators sit <b>low</b> and AC units sit <b>high</b>!).</figcaption>
+    </figure>
+  </div>
+
+  <div class="mistake-box">
+    <div class="callout-tag">Number-one examiner trap — NEVER write "heat rises" or "particles expand"!</div>
+    <p style="margin-bottom:0">Both phrases lose marks! Individual molecules NEVER get bigger when heated — instead, write the exact 4-step chain: <b>1. Fluid (liquid/gas) is heated and its particles move faster &amp; further apart → 2. The fluid EXPANDS → 3. The warmer fluid becomes LESS DENSE than surrounding cooler fluid → 4. The warmer, less dense fluid RISES</b> (and cooler, denser fluid sinks to replace it)!</p>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="1" data-why="Particles in a solid are locked in fixed lattice positions and can only vibrate — they cannot flow past one another, so convection only occurs in fluids (liquids and gases).">
+      <div class="mq-stem">1. Why can <b>convection</b> occur in liquids and gases (fluids) and <b>NOT</b> in solids or a vacuum?</div>
+      <div class="mq-opts">
+        <button>Solids have lower density than gases</button>
+        <button>Convection requires bulk movement of fluid particles, whereas solid particles are fixed in a lattice and a vacuum has no particles</button>
+        <button>Solids absorb all infrared radiation</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="2" data-why="NEVER say 'particles expand'! When air is heated, particles move faster and spread further apart so the bulk air expands, becomes less dense, and rises.">
+      <div class="mq-stem">2. Which wording scores full marks when explaining why warm air above a radiator rises?</div>
+      <div class="mq-opts">
+        <button>Heat naturally rises to the ceiling because individual air atoms expand</button>
+        <button>Heated air contracts, becomes denser, and floats upwards</button>
+        <button>Heated air expands (particles move further apart), becomes less dense than cooler surrounding air, and rises</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
 </section>
 
+<!-- ==================== STEP 3: THERMAL (INFRARED) RADIATION & SURFACES (DA) ==================== -->
+<section class="step da-only" id="radiation" data-toc="Infrared radiation (DA)">
+  <h2>Thermal radiation, surface colour/texture &amp; the cooling-tubes practical <span class="spec">4.6</span><span class="spec">4.8</span><span class="spec">4.9</span> <span class="chip">practical</span></h2>
+  <p>Across 150 million km of empty vacuum between the Sun and Earth, zero conduction or convection is possible — thermal energy travels purely as electromagnetic <b>infrared (IR) waves</b>, whose emission and absorption depend dramatically on <b>temperature</b> and <b>surface finish</b>:</p>
+
+  <div class="grid3" style="align-items:stretch">
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/pptx-ir-cat.webp" alt="Thermal infrared image of a warm cat glowing bright yellow-orange at its eyes and ears">
+      <figcaption><b>Temperature rule (4.8):</b> EVERY object emits IR; <b>hotter objects emit more IR per second</b>.</figcaption>
+    </figure>
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/pptx-black-white-cars.webp" alt="Black car parked beside a white car in bright sunshine">
+      <figcaption><b>Absorption in sunlight:</b> <b>matt black</b> car gets scorching hot; <b>shiny white/silver</b> reflects IR!</figcaption>
+    </figure>
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/pptx-ir-tubes.webp" alt="Real lab setup comparing cooling of hot water in a matt black tube and a shiny silver tube">
+      <figcaption><b>Radiation practical (4.9C):</b> hot water cools <b>fastest</b> in the <b>matt black</b> tube (best IR emitter)!</figcaption>
+    </figure>
+  </div>
+
+  <div class="table-scroll">
+    <table class="cmp">
+      <thead><tr><th>Surface colour &amp; texture (4.8)</th><th>Absorbing IR radiation</th><th>Emitting IR radiation</th><th>Reflecting IR radiation</th></tr></thead>
+      <tbody>
+        <tr><th>Matt (dull) black</th><td><b>BEST absorber</b></td><td><b>BEST emitter</b></td><td>Worst reflector</td></tr>
+        <tr><th>Shiny white / polished silver</th><td><b>WORST absorber</b></td><td><b>WORST emitter</b></td><td><b>BEST reflector</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="worked">
+    <div class="callout-tag">Worked example — Designing the boiling-tube IR emission fair test (4.9C)</div>
+    <p>A student compares how fast hot water cools inside a <b>matt black</b> boiling tube versus a <b>shiny silver foil-wrapped</b> boiling tube. List <b>four control variables</b> required for a valid test [4 marks].</p>
+    <ol>
+      <li><b>Same volume (mass) of hot water</b> poured into each tube (e.g. 40 cm<sup>3</sup> measured with a cylinder).</li>
+      <li><b>Same starting temperature</b> of the water (e.g. both start readings at 80 °C).</li>
+      <li><b>Identical boiling tubes</b> (same wall thickness, glass material &amp; surface area) fitted with identical bungs/lids (to prevent unequal evaporation/convection!).</li>
+      <li><b>Same room temperature</b> and draught-free surroundings, recording temperature over the exact same time interval.</li>
+    </ol>
+    <details class="your-turn">
+      <summary>Now you try: why are shiny silver foil blankets wrapped around marathon runners at the finish line, yet solar water-heating roof panels are painted matt black?</summary>
+      <div class="yt-ans"><b>Silver foil blanket:</b> shiny silver is a <b>poor emitter and good reflector of infrared radiation</b>, reflecting the runner's body heat back in (and trapping air to stop wind convection/evaporation).<br><b>Solar water panel:</b> matt black is the <b>best absorber of infrared radiation</b> from sunlight!</div>
+    </details>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="0" data-why="Matt black is BOTH the best absorber AND the best emitter of infrared radiation, so hot water inside a matt black can radiates energy out fastest and cools fastest.">
+      <div class="mq-stem">1. Equal volumes of 85 °C water are poured into a <b>matt black</b> metal can and an identical <b>polished silver</b> metal can. Which cools faster, and why?</div>
+      <div class="mq-opts">
+        <button>The matt black can, because matt black is the best emitter of infrared radiation</button>
+        <button>The polished silver can, because silver conducts infrared into a vacuum</button>
+        <button>The polished silver can, because shiny surfaces emit the most infrared</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="2" data-why="Thermal radiation is infrared electromagnetic waves, which require no particles and travel through a vacuum at the speed of light.">
+      <div class="mq-stem">2. Which method of thermal energy transfer can travel across a <b>complete vacuum</b>?</div>
+      <div class="mq-opts">
+        <button>Conduction only</button>
+        <button>Convection only</button>
+        <button>Infrared radiation only</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== STEP 4: REDUCING UNWANTED HEAT LOSS — HOUSES & VACUUM FLASKS (DA) ==================== -->
+<section class="step da-only" id="insulation" data-toc="Home &amp; vacuum flask (DA)">
+  <h2>Reducing unwanted energy transfer: house insulation &amp; the vacuum flask <span class="spec">4.10</span></h2>
+  <p>Every insulation feature on an exam paper works by shutting down one (or more) of <b>conduction, convection, and radiation</b> — always name the <i>exact</i> mechanism stopped by each part to earn full marks:</p>
+
+  <div class="grid3" style="align-items:stretch">
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/p4b2-thermal.webp" alt="Infrared thermographic image of a winter brick house showing bright orange-yellow heat loss from windows and roof against cool purple insulated walls">
+      <figcaption><b>House thermogram:</b> bright yellow/orange windows &amp; roof leak the most IR; purple insulated walls stay cool outside!</figcaption>
+    </figure>
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/p4b2-flask.webp" alt="Brushed stainless steel vacuum flask with lid removed beside a steaming ceramic mug of tea">
+      <figcaption><b>Vacuum (Thermos) flask:</b> defeats <b>all three</b> heat-transfer methods simultaneously!</figcaption>
+    </figure>
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/pptx-foil-reflector.webp" alt="Shiny silver foil radiator reflector roll">
+      <figcaption><b>Silver foil behind radiators:</b> reflects IR radiation back into the living room instead of warming the brick wall.</figcaption>
+    </figure>
+  </div>
+
+  <div class="table-scroll">
+    <table class="cmp">
+      <thead><tr><th>Insulation feature (4.10)</th><th>Which transfer(s) it reduces &amp; HOW (2-mark wording)</th></tr></thead>
+      <tbody>
+        <tr><th>Vacuum between double walls<br><small>(vacuum flask)</small></th><td><b>Stops BOTH conduction AND convection completely</b> — there are <b>no particles</b> in a vacuum to vibrate or flow!</td></tr>
+        <tr><th>Silvered inner walls<br><small>(vacuum flask / radiator foil)</small></th><td><b>Reduces radiation</b> — shiny silver surfaces are <b>poor emitters and good reflectors</b> of infrared radiation.</td></tr>
+        <tr><th>Plastic stopper / lid<br><small>(vacuum flask / cup)</small></th><td>Plastic is a poor conductor (<b>reduces conduction</b>) AND sealing the top <b>stops warm air escaping by convection &amp; evaporation</b>.</td></tr>
+        <tr><th>Loft fibreglass &amp; cavity-wall foam<br><small>(home insulation)</small></th><td>Fibres/foam <b>trap tiny pockets of still air</b> — air is a poor conductor (<b>reduces conduction</b>) and trapping it prevents bulk air movement (<b>stops convection currents</b>)!</td></tr>
+        <tr><th>Double glazing</th><td>Thin layer of dry air/argon (or partial vacuum) trapped between two glass panes reduces <b>conduction</b> and prevents <b>convection</b>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="worked">
+    <div class="callout-tag">Worked example — Why empty wall cavities lose heat faster than foam-filled cavities!</div>
+    <p>Air is a very poor thermal conductor. Explain why pumping <b>insulating foam</b> into the air gap between two brick house walls still cuts heat loss dramatically [2 marks].</p>
+    <ol>
+      <li><b>Problem with an empty 5 cm air gap [1]:</b> air in a wide empty gap is free to circulate, setting up <b>convection currents</b> (warm air rises up the inner brick wall and transfers heat down the cold outer brick wall).</li>
+      <li><b>How foam fixes it [1]:</b> foam traps the air in millions of tiny closed bubbles so the air <b>cannot circulate — stopping convection</b> while keeping trapped air's low conduction!</li>
+    </ol>
+    <details class="your-turn">
+      <summary>Now you try: explain why the exact same vacuum flask that keeps coffee piping hot for 12 hours ALSO keeps iced lemonade freezing cold on a hot beach!</summary>
+      <div class="yt-ans">Thermal energy always flows from hotter → colder. On a hot beach, the <b>vacuum</b> stops heat entering from outside by conduction and convection, the <b>silvered walls</b> reflect outside infrared radiation away (poor absorbers!), and the <b>plastic stopper</b> stops warm outside air convecting in!</div>
+    </details>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="1" data-why="A vacuum contains zero particles, so conduction and convection are completely stopped; infrared radiation CAN cross a vacuum, which is why the walls are also silvered!">
+      <div class="mq-stem">1. Which thermal transfer process(es) does the <b>vacuum</b> between the double walls of a vacuum flask prevent?</div>
+      <div class="mq-opts">
+        <button>Infrared radiation only</button>
+        <button>Conduction and convection (because neither can happen without particles)</button>
+        <button>All three — conduction, convection and infrared radiation</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="2" data-why="Trapping air in small pockets inside loft fibreglass or cavity foam prevents bulk circulation (stopping convection) while taking advantage of air being a very poor conductor.">
+      <div class="mq-stem">2. How does fibreglass loft insulation reduce heat loss through a house roof?</div>
+      <div class="mq-opts">
+        <button>Glass fibres have free electrons that reflect convection</button>
+        <button>It creates a complete particle-free vacuum in the attic</button>
+        <button>It traps pockets of still air, reducing conduction and preventing convection currents</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ==================== SUMMARY & END-OF-TOPIC TEST ==================== -->
 <section class="step" id="check" data-toc="Summary &amp; test">
   <h2>Summary &amp; end-of-topic test</h2>
   <div class="summary-box">
     <div class="callout-tag">Topic summary — the big picture</div>
     <ul class="pts">
-      <li class="da-only"><b>Three mechanisms:</b> conduction (free electrons in metals), convection (expands → less dense → rises), IR radiation (works in vacuum).</li>
-      <li class="da-only"><b>Surfaces &amp; insulation:</b> matt black absorbs/emits best; shiny silver reflects; vacuum/trapped air stop conduction &amp; convection.</li>
+      <li class="da-only"><b>Conduction (4.6, 4.9, DA):</b> vibrating lattice particles pass energy to neighbours (all solids); <b>metals</b> conduct much faster via mobile <b>free (delocalised) electrons</b>. gases / trapped still air are poor conductors (insulators).</li>
+      <li class="da-only"><b>Convection (4.6–4.7, 4.9, DA):</b> fluids (liquids &amp; gases) only — heated fluid <b>expands</b> (particles move further apart), becomes <b>less dense</b>, and <b>rises</b> while cooler denser fluid sinks (traced with potassium permanganate crystal in water).</li>
+      <li class="da-only"><b>Thermal radiation (4.6, 4.8–4.9, DA):</b> electromagnetic <b>infrared waves</b> (can cross a vacuum); hotter objects emit faster. <b>Matt black</b> = best absorber &amp; best emitter; <b>shiny silver/white</b> = worst absorber/emitter &amp; best reflector.</li>
+      <li class="da-only"><b>Insulation (4.10, DA):</b> loft/cavity foam traps still air (reduces conduction, stops convection); <b>vacuum flask</b> uses a vacuum (stops conduction &amp; convection), silvered walls (reduce radiation), and plastic lid (stops convection/evaporation &amp; conduction).</li>
     </ul>
   </div>
 
@@ -73,33 +330,30 @@
 
   <h3 style="margin-top:24px">Exam-style questions</h3>
   <p class="cap">Write your answer to each part before opening the mark scheme, then tick every mark point you earned.</p>
-  <div data-comp="examq" data-id="P4b-03"></div>
-  <div data-comp="examq" data-id="P4b-04"></div>
-  <div data-comp="examq" data-id="P4b-05"></div>
-  <div data-comp="examq" data-id="P4b-06"></div>
+  <div data-comp="examq" data-topic="P4b" data-ids="P4b-03,P4b-04,P4b-05"></div>
 
   <div class="next-hub">
     <h3>Keep practising Physics 4b2</h3>
-    <p style="font-size:15px">Lock thermal transfer &amp; insulation into long-term memory with flashcards, practice questions and spaced review:</p>
+    <p style="font-size:15px">Lock these concepts, equations and practical methods into long-term memory with flashcards, exam practice, and printable worksheets:</p>
     <div class="next-links">
+      <a href="/lessons/physics/4b1/">← Previous: 4b1 Energy stores &amp; efficiency</a>
+      <a href="/lessons/physics/4c/">📖 Next: 4c Work &amp; power →</a>
+      <a href="/interactive/physics-long-answer/">✍️ Physics 6-Markers →</a>
       <a href="/Flashcards/?sub=P4b">🃏 Flashcards (4b) →</a>
       <a href="/quiz/practice.html?sub=P4b">📝 Practice Questions (4b) →</a>
       <a href="/breadventure/adventurer-mission.html?sub=P4b">⚔️ Breadventure Land (4b) →</a>
-      <a href="/interactive/physics-equations/">📐 Physics Equations Trainer →</a>
-      <a href="/interactive/physics-long-answer/">✍️ Physics 6-Markers →</a>
-      <a href="/lessons/physics/4b1/draft/">← Previous: 4b1 Energy stores &amp; efficiency</a>
-      <a href="deck.html">🎞 Open Class Slides</a>
-      <a href="/lessons/#physics">📚 All Physics lessons</a>
+      <a class="da-only" href="/printables/worksheets/physics/ks4/4b2_thermal_transfer.html">📄 Worksheet 4b2 (Thermal transfer — DA)</a>
     </div>
   </div>
 </section>
 </main>
 
 <div id="qsrc">
-<div class="q" data-type="mc" data-a="3" data-da="1" data-why="Correct answer: Metals contain delocalised free electrons that carry kinetic energy rapidly through the metal."><p>Why are metals much better thermal conductors than plastic or wood?</p><ol><li>Metals contain trapped air pockets</li><li>Metals radiate more light than wood</li><li>Metal atoms move freely from hot to cold ends</li><li>Metals contain delocalised free electrons that carry kinetic energy rapidly through the metal</li></ol></div>
-<div class="q" data-type="mc" data-a="0" data-da="1" data-why="Correct answer: Warm air expands, becomes less dense than cooler air, and rises."><p>Why does warm air rise above a radiator in a convection current?</p><ol><li>Warm air expands, becomes less dense than cooler air, and rises</li><li>Warm air particles become lighter in mass</li><li>Air conducts heat straight upwards</li><li>Radiation pushes air particles towards the ceiling</li></ol></div>
-<div class="q" data-type="mc" data-a="0" data-da="1" data-why="Correct answer: Matt (dull) black."><p>Which type of surface is BOTH the best absorber AND the best emitter of infrared radiation?</p><ol><li>Matt (dull) black</li><li>Shiny silver</li><li>Gloss white</li><li>Clear glass</li></ol></div>
-<div class="q" data-type="mc" data-a="2" data-da="1" data-why="Correct answer: Traps tiny pockets of air — air is a poor conductor and trapped air cannot form convection currents."><p>How does cavity wall foam insulation reduce heat loss from a house?</p><ol><li>Creates a vacuum between the brick walls</li><li>Turns brick into a metallic conductor</li><li>Traps tiny pockets of air — air is a poor conductor and trapped air cannot form convection currents</li><li>Absorbs sunlight from inside the room</li></ol></div>
+  <div class="q" data-type="mc" data-a="2" data-da="1" data-why="In metals, mobile delocalised electrons gain kinetic energy at the hot end and travel rapidly through the lattice to collide with distant ions."><p>Why does a copper spoon placed in hot soup get hot at the handle much faster than a plastic spoon?</p><ol><li>Copper sets up convection currents inside its solid handle</li><li>Plastic is matt black so it radiates all heat away</li><li>Copper contains free delocalised electrons that rapidly carry thermal energy along the metal</li><li>Plastic atoms expand to twice their diameter</li></ol></div>
+  <div class="q" data-type="mc" data-a="0" data-da="1" data-why="Heated fluid expands (particles move further apart), so its density decreases below that of surrounding cooler fluid, causing the warmer fluid to rise."><p>What causes warm water above a heater at the bottom of a tank to rise?</p><ol><li>The heated water expands, becomes less dense than the cooler water around it, and rises</li><li>Individual water molecules swell to a larger diameter and float</li><li>Water loses mass when heated</li><li>Cold water evaporates at the base of the tank</li></ol></div>
+  <div class="q" data-type="mc" data-a="1" data-da="1" data-why="Matt black is the best absorber of infrared radiation from the Sun, warming the water fastest."><p>Solar water-heating pipes on a sunny roof are painted <b>matt black</b> rather than shiny silver. Why?</p><ol><li>Matt black is the best reflector of infrared radiation</li><li>Matt black is the best absorber of infrared radiation</li><li>Matt black prevents conduction through the copper pipe walls</li><li>Shiny silver triggers convection currents in a vacuum</li></ol></div>
+  <div class="q" data-type="mc" data-a="3" data-da="1" data-why="Shiny silver surfaces are very poor emitters (and good reflectors) of infrared radiation, cutting radiative heat transfer across the vacuum."><p>Inside a vacuum flask, why are the glass walls facing the vacuum coated in <b>shiny silver</b>?</p><ol><li>To stop conduction through the vacuum</li><li>To stop convection currents inside the vacuum</li><li>To conduct heat rapidly into the outer case</li><li>To reduce heat transfer by infrared radiation (shiny silver is a poor emitter and good reflector)</li></ol></div>
+  <div class="q" data-type="mc" data-a="1" data-da="1" data-why="To test surface finish fairly, volume of hot water, starting temperature, container dimensions/material, and lids must all be kept identical."><p>In an experiment comparing the cooling rate of a matt black can and a shiny silver can filled with hot water, which variable is the <b>independent variable</b>?</p><ol><li>Starting temperature of the water</li><li>Outer surface colour/finish of the can (matt black vs shiny silver)</li><li>Volume of water poured into each can</li><li>Temperature drop after 10 minutes</li></ol></div>
 </div>
 
 <script src="/js/diagrams.js"></script>

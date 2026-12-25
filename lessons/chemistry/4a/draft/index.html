@@ -4,56 +4,380 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>Chemistry 4a · Introduction to organic chemistry · Revision Notes · Cakebread Science</title>
+<title>Chemistry 4a · Introduction to organic chemistry · Cakebread Science</title>
+<script>if(location.hash==='#present')location.replace('deck.html'+location.search+'#present');</script>
 <link rel="icon" type="image/png" href="/favicon.png">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/lessons/assets/study.css">
-<link rel="stylesheet" href="/lessons/tags.css">
 <link rel="stylesheet" href="/lessons/assets/exam-bank.css">
+<style>
+.rn-img{border:0!important;border-radius:10px;box-shadow:0 5px 16px rgba(0,0,0,.11)}
+
+</style>
 </head>
-<body class="subj-chemistry" data-status="draft" data-updated="2026-12-20" data-topic="chemistry/4a">
+<body class="subj-chemistry" data-status="draft" data-updated="2026-12-25" data-topic="chemistry/4a">
 <div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
-<header class="lhead">
-  <div class="kick">IGCSE Chemistry · 4 Organic chemistry · Revision Notes</div>
-  <h1>4a Introduction to organic chemistry</h1>
-  <div class="navrow"><a href="/lessons/">← All lessons</a><a href="deck.html">🎞 Class Slides</a></div>
+
+<header class="shead">
+  <div class="shead-in">
+    <div class="crumb">
+      <a href="/">🏠 Home</a>
+      <span>·</span>
+      <a href="/lessons/">← All lessons</a>
+      <span>·</span>
+      <a href="deck.html">🎞 Class Slides</a>
+      <span class="status-chip">Under review</span>
+    </div>
+    <div class="kick">IGCSE Chemistry · 4 Organic chemistry</div>
+    <h1>4a <span>Introduction to organic chemistry</span></h1>
+  </div>
 </header>
 <div class="stripes"><i style="height:3px;background:var(--acc)"></i><i style="height:8px;background:var(--paper)"></i><i style="height:2px;background:#111"></i></div>
 
-<main class="study-wrap">
-  <section class="step" id="s1">
-    <h2>1. Hydrocarbons &amp; representing organic molecules</h2>
-    <p>A <b>hydrocarbon</b> is a compound containing <b>hydrogen and carbon only</b>.</p>
+<main class="wrap">
+<details class="specbox">
+  <summary>What you need to know (Edexcel IGCSE specification 4.1–4.6)</summary>
+  <ol>
+    <li><b>4.1</b><span>know that a hydrocarbon is a compound of hydrogen and carbon only</span></li>
+    <li><b>4.2</b><span>understand how to represent organic molecules using empirical formulae, molecular formulae, general formulae, structural formulae and displayed formulae</span></li>
+    <li class="da-only"><b>4.3</b><span>know what is meant by the terms: homologous series, functional group and isomerism</span></li>
+    <li class="da-only"><b>4.4</b><span>understand how to name compounds relevant to this specification using the rules of International Union of Pure and Applied Chemistry (IUPAC) nomenclature</span></li>
+    <li class="da-only"><b>4.5</b><span>understand how to write the possible structural and displayed formulae of an organic molecule given its molecular formula</span></li>
+    <li class="da-only"><b>4.6</b><span>understand how to classify reactions of organic compounds as substitution, addition and combustion</span></li>
+  </ol>
+</details>
+
+
+<!-- ==================== STEP 1: WHAT IS A HYDROCARBON? ==================== -->
+<section class="step" id="hydrocarbons" data-toc="Hydrocarbons">
+  <h2>What is a hydrocarbon? <span class="spec">4.1</span></h2>
+  <p>From the liquid butane sloshing inside a pocket lighter to the blue camping-stove flame boiling a kettle, millions of organic fuels belong to one strict chemical family — <b>hydrocarbons</b>:</p>
+
+  <div class="grid3" style="align-items:stretch">
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/c4a-hero.webp" alt="3D hydrocarbon models beside a glass flask of golden organic fuel on dark slate">
+      <figcaption><b>Organic carbon chains:</b> every carbon atom forms exactly <b>4 covalent bonds</b>; every hydrogen atom forms <b>1</b>.</figcaption>
+    </figure>
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/c4a-stove.webp" alt="Portable butane camping stove burning a vivid blue flame beneath a kettle">
+      <figcaption><b>Clean fuel energy:</b> butane (C<sub>4</sub>H<sub>10</sub>) burns cleanly in plenty of air with a hot blue flame.</figcaption>
+    </figure>
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/pptx-butane-lighter.webp" alt="Real pocket lighter burning liquid butane fuel">
+      <figcaption><b>Pocket butane (C<sub>4</sub>H<sub>10</sub>):</b> contains <b>carbon and hydrogen atoms ONLY</b> — a true hydrocarbon!</figcaption>
+    </figure>
+  </div>
+
+  <div class="key-box">
+    <div class="callout-tag">Exact 2-mark exam definition (4.1)</div>
+    <p style="margin-bottom:6px">A <b>hydrocarbon</b> is a <b>compound</b> that contains <b>hydrogen and carbon atoms ONLY</b>.</p>
+    <p style="margin-bottom:0;font-size:15px"><b>Why "ONLY" and "compound" both matter:</b> leaving out the word <b>only</b> loses the second mark every year! Ethanol (C<sub>2</sub>H<sub>5</sub><b>O</b>H), glucose (C<sub>6</sub>H<sub>12</sub><b>O</b><sub>6</sub>), and PVC (contains <b>Cl</b>) are organic compounds, <u>not</u> hydrocarbons, because they contain a third element.</p>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="2" data-why="A hydrocarbon is a compound containing hydrogen and carbon ONLY. Propene (C₃H₆) contains only C and H; ethanol and carbon dioxide contain oxygen, and H₂ + C soot is an unbonded mixture.">
+      <div class="mq-stem">1. Which of the following is a <b>hydrocarbon</b>?</div>
+      <div class="mq-opts">
+        <button>Ethanol, C<sub>2</sub>H<sub>5</sub>OH</button>
+        <button>A mixture of solid carbon powder and hydrogen gas</button>
+        <button>Propene, C<sub>3</sub>H<sub>6</sub></button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="1" data-why="Carbon is in Group 4 (4 outer electrons, needs 4 covalent bonds) and hydrogen has 1 electron (needs 1 covalent bond).">
+      <div class="mq-stem">2. In every neutral organic molecule, how many covalent bonds does each <b>carbon</b> atom and each <b>hydrogen</b> atom form?</div>
+      <div class="mq-opts">
+        <button>Carbon = 2 bonds; Hydrogen = 2 bonds</button>
+        <button>Carbon = 4 bonds; Hydrogen = 1 bond</button>
+        <button>Carbon = 4 bonds; Hydrogen = 2 bonds</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== STEP 2: FIVE TYPES OF ORGANIC FORMULA ==================== -->
+<section class="step" id="formulae" data-toc="5 types of formula">
+  <h2>Representing organic molecules: five types of formula <span class="spec">4.2</span></h2>
+  <p>Chemists switch between five different ways of writing the exact same molecule depending on whether they want to count total atoms, show a whole family rule, or draw every covalent bond in full:</p>
+
+  <div class="grid2" style="align-items:stretch">
+    <figure class="pic" style="margin:0;background:#fff;padding:12px;border-radius:12px">
+      <img decoding="async" loading="lazy" src="/lessons/assets/molecules/svg/c2h6.svg" alt="Displayed formula of ethane C2H6" style="max-height:190px;margin:0 auto">
+      <figcaption><b>Displayed formula of ethane (C<sub>2</sub>H<sub>6</sub>):</b> shows every single atom and every covalent bond as a line (all single C–C and C–H bonds).</figcaption>
+    </figure>
+    <figure class="pic" style="margin:0;background:#fff;padding:12px;border-radius:12px">
+      <img decoding="async" loading="lazy" src="/lessons/assets/molecules/svg/c2h4.svg" alt="Displayed formula of ethene C2H4" style="max-height:190px;margin:0 auto">
+      <figcaption><b>Displayed formula of ethene (C<sub>2</sub>H<sub>4</sub>):</b> shows the two lines of the C=C double bond plus all four C–H bonds explicitly.</figcaption>
+    </figure>
+  </div>
+
+  <div class="table-scroll">
     <table class="cmp">
-      <thead><tr><th>Formula type</th><th>Example (butane)</th><th>Meaning</th></tr></thead>
+      <thead><tr><th>Formula type</th><th>What it shows</th><th>Butane example</th><th>But-1-ene example</th></tr></thead>
       <tbody>
-        <tr><th>Molecular</th><td>C<sub>4</sub>H<sub>10</sub></td><td>Actual number of each atom in a molecule</td></tr>
-        <tr class="da-only"><th>Empirical (DA)</th><td>C<sub>2</sub>H<sub>5</sub></td><td>Simplest whole-number ratio of atoms</td></tr>
-        <tr><th>General</th><td>C<sub>n</sub>H<sub>2n+2</sub></td><td>Algebraic rule for a homologous series</td></tr>
-        <tr><th>Structural</th><td>CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub></td><td>Shows carbon-by-carbon arrangement</td></tr>
-        <tr><th>Displayed</th><td>Full bond diagram</td><td>Shows every atom and every covalent bond</td></tr>
+        <tr><th>1. Molecular formula</th><td><b>Actual number</b> of atoms of each element in one molecule</td><td><b>C<sub>4</sub>H<sub>10</sub></b></td><td><b>C<sub>4</sub>H<sub>8</sub></b></td></tr>
+        <tr><th>2. General formula</th><td>Algebraic rule linking C and H for an entire family</td><td><b>C<sub><i>n</i></sub>H<sub>2<i>n</i>+2</sub></b> (alkanes)</td><td><b>C<sub><i>n</i></sub>H<sub>2<i>n</i></sub></b> (alkenes)</td></tr>
+        <tr><th>3. Structural formula</th><td>Atom arrangement carbon-by-carbon <b>without</b> bond lines</td><td><b>CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub></b></td><td><b>CH<sub>2</sub>=CHCH<sub>2</sub>CH<sub>3</sub></b> (or CH<sub>2</sub>CHCH<sub>2</sub>CH<sub>3</sub>)</td></tr>
+        <tr><th>4. Displayed formula</th><td><b>Every atom AND every covalent bond</b> drawn as a line</td><td>All 3 C–C and 10 C–H lines drawn out</td><td>C=C double line + 2 C–C + 8 C–H lines</td></tr>
+        <tr class="da-only"><th>5. Empirical formula (DA)</th><td><b>Simplest whole-number ratio</b> of atoms of each element</td><td><b>C<sub>2</sub>H<sub>5</sub></b> (4:10 ÷ 2)</td><td><b>CH<sub>2</sub></b> (4:8 ÷ 4 — same for ALL alkenes!)</td></tr>
       </tbody>
     </table>
-  </section>
+  </div>
 
-  <section class="step da-only" id="s2">
-    <h2>2. Homologous series, isomers &amp; IUPAC naming</h2>
-    <ul>
-      <li><b>Homologous series:</b> family of compounds with the same general formula, same functional group, similar chemical properties, and gradual change in physical properties (each member differs by CH<sub>2</sub>).</li>
-      <li><b>Structural isomers:</b> compounds with the <b>same molecular formula</b> but <b>different structural formulae</b> (e.g. butane and 2-methylpropane are both C<sub>4</sub>H<sub>10</sub>).</li>
-      <li><b>IUPAC prefixes:</b> 1 C <b>meth-</b> · 2 C <b>eth-</b> · 3 C <b>prop-</b> · 4 C <b>but-</b> · 5 C <b>pent-</b> · 6 C <b>hex-</b>.</li>
-    </ul>
-  </section>
+  <div class="worked">
+    <div class="callout-tag">Worked example — Converting displayed → molecular, structural<span class="da-only"> &amp; empirical</span></div>
+    <p>Write the <b>molecular</b> and <b>structural</b> formulae<span class="da-only"> (plus the <b>empirical</b> formula for Double Award)</span> of straight-chain <b>hexane</b> (the 6-carbon alkane).</p>
+    <ol>
+      <li><b>Molecular formula (from C<sub><i>n</i></sub>H<sub>2<i>n</i>+2</sub> with <i>n</i> = 6):</b> 2(6) + 2 = 14 hydrogens → <b>C<sub>6</sub>H<sub>14</sub></b>.</li>
+      <li><b>Structural formula (two CH<sub>3</sub> ends + four CH<sub>2</sub> middle groups):</b> <b>CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub></b> (or CH<sub>3</sub>(CH<sub>2</sub>)<sub>4</sub>CH<sub>3</sub>).</li>
+      <li class="da-only"><b>Empirical formula (DA — divide 6 : 14 by highest common factor 2):</b> <b>C<sub>3</sub>H<sub>7</sub></b>.</li>
+    </ol>
+    <details class="your-turn">
+      <summary>Now you try: why do ethene (C₂H₄), propene (C₃H₆), and pent-1-ene (C₅H₁₀) all share the exact same empirical formula on Double Award, and what is pent-1-ene's structural formula?</summary>
+      <div class="yt-ans"><b>Structural formula of pent-1-ene:</b> <b>CH<sub>2</sub>=CHCH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub></b>.<br><span class="da-only"><b>Same empirical formula (DA):</b> every alkene obeys C<sub><i>n</i></sub>H<sub>2<i>n</i></sub>, so dividing C : H by <i>n</i> always simplifies 1 : 2 to <b>CH<sub>2</sub></b>!</span></div>
+    </details>
+  </div>
 
-  <section class="step da-only" id="s3">
-    <h2>3. Addition, substitution and combustion</h2>
-    <ul>
-      <li><b>Addition:</b> two molecules combine across a C=C bond to form one single product (e.g. C<sub>2</sub>H<sub>4</sub> + Br<sub>2</sub> → C<sub>2</sub>H<sub>4</sub>Br<sub>2</sub>).</li>
-      <li><b>Substitution:</b> one atom/group is replaced by another (e.g. CH<sub>4</sub> + Cl<sub>2</sub> → CH<sub>3</sub>Cl + HCl in UV light).</li>
-      <li><b>Combustion:</b> rapid reaction with oxygen releasing heat; complete combustion of a hydrocarbon forms CO<sub>2</sub> and H<sub>2</sub>O.</li>
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="0" data-why="A displayed formula must show EVERY atom and EVERY covalent bond as an explicit line — writing condensed -CH₃ loses the mark!">
+      <div class="mq-stem">1. An exam question asks for the <b>displayed formula</b> of propane (C<sub>3</sub>H<sub>8</sub>). What must you draw to gain full marks?</div>
+      <div class="mq-opts">
+        <button>All 3 C atoms, all 8 H atoms, and all 10 individual C–C and C–H bond lines</button>
+        <button>CH<sub>3</sub>CH<sub>2</sub>CH<sub>3</sub> with no bond lines</button>
+        <button>C<sub>3</sub>H<sub>8</sub></button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq da-only" data-a="2" data-why="Divide both subscripts in C₄H₁₀ by their highest common factor (2) to get the simplest whole-number ratio C₂H₅.">
+      <div class="mq-stem">2. What is the <b>empirical formula</b> of butane, C<sub>4</sub>H<sub>10</sub>?</div>
+      <div class="mq-opts">
+        <button>CH<sub>2</sub></button>
+        <button>C<sub>4</sub>H<sub>10</sub></button>
+        <button>C<sub>2</sub>H<sub>5</sub></button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== STEP 3: HOMOLOGOUS SERIES, NAMING & ISOMERS (DA) ==================== -->
+<section class="step da-only" id="homologous-isomers" data-toc="Naming &amp; isomers (DA)">
+  <h2>Homologous series, IUPAC naming &amp; structural isomers <span class="spec">4.3</span><span class="spec">4.4</span><span class="spec">4.5</span></h2>
+  <p>Organic chemistry stays manageable because millions of carbon compounds sort cleanly into families called <b>homologous series</b>, named systematically by carbon count (1–6) and reactive <b>functional group</b>:</p>
+
+  <div class="grid2" style="align-items:center">
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/pptx-mnemonic-pancakes.webp" alt="Mummy Eats Peanut Butter Pancakes Happily mnemonic image">
+      <figcaption><b>1 to 6 carbons mnemonic:</b> <b>M</b>ummy <b>E</b>ats <b>P</b>eanut <b>B</b>utter <b>P</b>ancakes <b>H</b>appily → <b>Meth- (1), Eth- (2), Prop- (3), But- (4), Pent- (5), Hex- (6)</b>!</figcaption>
+    </figure>
+    <div class="key-box" style="margin:0">
+      <div class="callout-tag">4 hallmarks of a homologous series (4.3)</div>
+      <ol style="margin:0;padding-left:20px">
+        <li>Share the <b>same general formula</b> (e.g. C<sub><i>n</i></sub>H<sub>2<i>n</i>+2</sub> for alkanes).</li>
+        <li>Neighbouring members differ by one <b>CH<sub>2</sub></b> unit (<i>M</i><sub>r</sub> changes by +14).</li>
+        <li>Have <b>similar chemical properties</b> (same <b>functional group</b>).</li>
+        <li>Show a <b>gradual trend in physical properties</b> (boiling point &amp; viscosity rise as chains get longer and intermolecular forces strengthen).</li>
+      </ol>
+    </div>
+  </div>
+
+  <figure class="pic" data-nomatch style="margin:14px 0">
+    <svg viewBox="0 0 1440 310" role="img" aria-label="Structural isomers of C4H10: straight-chain butane versus branched methylpropane" font-family="Barlow,Arial,sans-serif" style="width:100%;height:auto;display:block">
+        <text x="350" y="34" text-anchor="middle" font-size="34" font-weight="900" fill="#1d4ed8">BUTANE (straight chain)</text>
+        <g stroke="#111" stroke-width="5" stroke-linecap="round">
+          <line x1="145" y1="150" x2="555" y2="150"/>
+          <line x1="200" y1="88" x2="200" y2="212"/><line x1="300" y1="88" x2="300" y2="212"/><line x1="400" y1="88" x2="400" y2="212"/><line x1="500" y1="88" x2="500" y2="212"/>
+        </g>
+        <g font-size="29" font-weight="900" text-anchor="middle" dominant-baseline="central">
+          <circle cx="200" cy="150" r="21" fill="#fff"/><text x="200" y="150" fill="#1d4ed8">C</text>
+          <circle cx="300" cy="150" r="21" fill="#fff"/><text x="300" y="150" fill="#1d4ed8">C</text>
+          <circle cx="400" cy="150" r="21" fill="#fff"/><text x="400" y="150" fill="#1d4ed8">C</text>
+          <circle cx="500" cy="150" r="21" fill="#fff"/><text x="500" y="150" fill="#1d4ed8">C</text>
+          <circle cx="132" cy="150" r="16" fill="#fff"/><text x="132" y="150" fill="#475569">H</text>
+          <circle cx="568" cy="150" r="16" fill="#fff"/><text x="568" y="150" fill="#475569">H</text>
+          <circle cx="200" cy="76" r="16" fill="#fff"/><text x="200" y="76" fill="#475569">H</text>
+          <circle cx="300" cy="76" r="16" fill="#fff"/><text x="300" y="76" fill="#475569">H</text>
+          <circle cx="400" cy="76" r="16" fill="#fff"/><text x="400" y="76" fill="#475569">H</text>
+          <circle cx="500" cy="76" r="16" fill="#fff"/><text x="500" y="76" fill="#475569">H</text>
+          <circle cx="200" cy="224" r="16" fill="#fff"/><text x="200" y="224" fill="#475569">H</text>
+          <circle cx="300" cy="224" r="16" fill="#fff"/><text x="300" y="224" fill="#475569">H</text>
+          <circle cx="400" cy="224" r="16" fill="#fff"/><text x="400" y="224" fill="#475569">H</text>
+          <circle cx="500" cy="224" r="16" fill="#fff"/><text x="500" y="224" fill="#475569">H</text>
+        </g>
+        <text x="350" y="290" text-anchor="middle" font-size="30" font-weight="800" fill="#334155">CH₃CH₂CH₂CH₃ · BP = −0.5 °C</text>
+        <text x="1070" y="24" text-anchor="middle" font-size="34" font-weight="900" fill="#c8001e">METHYLPROPANE (branched)</text>
+        <g stroke="#111" stroke-width="5" stroke-linecap="round">
+          <line x1="905" y1="186" x2="1235" y2="186"/>
+          <line x1="960" y1="131" x2="960" y2="241"/><line x1="1070" y1="112" x2="1070" y2="241"/><line x1="1180" y1="131" x2="1180" y2="241"/>
+          <line x1="1010" y1="112" x2="1130" y2="112"/><line x1="1070" y1="68" x2="1070" y2="112"/>
+        </g>
+        <g font-size="29" font-weight="900" text-anchor="middle" dominant-baseline="central">
+          <circle cx="960" cy="186" r="21" fill="#fff"/><text x="960" y="186" fill="#111">C</text>
+          <circle cx="1070" cy="186" r="21" fill="#fff"/><text x="1070" y="186" fill="#111">C</text>
+          <circle cx="1180" cy="186" r="21" fill="#fff"/><text x="1180" y="186" fill="#111">C</text>
+          <circle cx="1070" cy="112" r="21" fill="#fee2e2" stroke="#c8001e" stroke-width="3"/><text x="1070" y="112" fill="#c8001e">C</text>
+          <circle cx="892" cy="186" r="16" fill="#fff"/><text x="892" y="186" fill="#475569">H</text>
+          <circle cx="1248" cy="186" r="16" fill="#fff"/><text x="1248" y="186" fill="#475569">H</text>
+          <circle cx="960" cy="122" r="16" fill="#fff"/><text x="960" y="122" fill="#475569">H</text>
+          <circle cx="960" cy="250" r="16" fill="#fff"/><text x="960" y="250" fill="#475569">H</text>
+          <circle cx="1070" cy="250" r="16" fill="#fff"/><text x="1070" y="250" fill="#475569">H</text>
+          <circle cx="1180" cy="122" r="16" fill="#fff"/><text x="1180" y="122" fill="#475569">H</text>
+          <circle cx="1180" cy="250" r="16" fill="#fff"/><text x="1180" y="250" fill="#475569">H</text>
+          <circle cx="1002" cy="112" r="15" fill="#fff"/><text x="1002" y="112" fill="#c8001e">H</text>
+          <circle cx="1138" cy="112" r="15" fill="#fff"/><text x="1138" y="112" fill="#c8001e">H</text>
+          <circle cx="1070" cy="64" r="15" fill="#fff"/><text x="1070" y="64" fill="#c8001e">H</text>
+        </g>
+        <text x="1070" y="290" text-anchor="middle" font-size="30" font-weight="800" fill="#334155">CH₃CH(CH₃)CH₃ · BP = −12 °C</text>
+      </svg>
+    <figcaption><b>Structural isomers of C<sub>4</sub>H<sub>10</sub> (4.5):</b> <b>same molecular formula (C<sub>4</sub>H<sub>10</sub>)</b>, <b>different structural / displayed formulae</b> — straight-chain <b>butane</b> (bp −0.5 °C) versus branched <b>methylpropane</b> (bp −11.7 °C).</figcaption>
+  </figure>
+
+  <div class="mistake-box">
+    <div class="callout-tag">Isomer trap — Bending a chain at the end is NOT a new isomer!</div>
+    <p style="margin-bottom:0">Drawing a 4-carbon chain bent into an L-shape or U-shape is still <b>straight-chain butane</b> because the longest continuous chain is still 4 carbons! A true branched isomer must break the main chain so the longest continuous carbon chain drops to <b>3 carbons</b> with a <b>–CH<sub>3</sub> (methyl)</b> branch on the middle carbon (<b>methylpropane</b>). That is why methane, ethane and propane have <b>zero</b> structural isomers!</p>
+  </div>
+
+  <div class="worked">
+    <div class="callout-tag">Worked example — Naming branched alkanes &amp; positioned alkenes (4.4–4.5)</div>
+    <p>Give the systematic IUPAC names of: (a) <b>CH<sub>3</sub>CH(CH<sub>3</sub>)CH<sub>2</sub>CH<sub>3</sub></b>, and (b) <b>CH<sub>3</sub>CH=CHCH<sub>2</sub>CH<sub>3</sub></b>.</p>
+    <ol>
+      <li><b>(a) Longest continuous carbon chain = 4 carbons (butane):</b> number from the end nearest the branch so the methyl (–CH<sub>3</sub>) sits on C2 (not C3) → <b>2-methylbutane</b> (or methylbutane, an isomer of C<sub>5</sub>H<sub>12</sub>).</li>
+      <li><b>(b) Longest chain with C=C = 5 carbons (pent-?-ene):</b> number from the left end so the C=C starts at C2 → <b>pent-2-ene</b> (isomer of pent-1-ene, C<sub>5</sub>H<sub>10</sub>).</li>
+    </ol>
+    <details class="your-turn">
+      <summary>Now you try: draw/write the structural formulae and names of all THREE structural isomers of pentane, C₅H₁₂.</summary>
+      <div class="yt-ans"><b>1. Pentane:</b> CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub> (5-carbon chain).<br><b>2. Methylbutane (2-methylbutane):</b> CH<sub>3</sub>CH(CH<sub>3</sub>)CH<sub>2</sub>CH<sub>3</sub> (4-carbon chain + one CH<sub>3</sub> branch on C2).<br><b>3. Dimethylpropane (2,2-dimethylpropane):</b> CH<sub>3</sub>C(CH<sub>3</sub>)<sub>2</sub>CH<sub>3</sub> (3-carbon chain + two CH<sub>3</sub> branches on middle C2).</div>
+    </details>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="1" data-why="Structural isomers are compounds with the exact same molecular formula (same atom counts) but different structural / displayed formulae.">
+      <div class="mq-stem">1. Which definition of <b>structural isomers</b> scores both marks?</div>
+      <div class="mq-opts">
+        <button>Atoms of the same element with the same protons and different neutrons</button>
+        <button>Compounds with the same molecular formula but different structural formulae</button>
+        <button>Members of a homologous series that differ by a CH<sub>2</sub> group</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="2" data-why="Longest continuous carbon chain = 5 carbons (pent-); numbering from the end closer to the C=C double bond puts the double bond starting at carbon-1 → pent-1-ene.">
+      <div class="mq-stem">2. What is the systematic IUPAC name of <b>CH<sub>2</sub>=CHCH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub></b>?</div>
+      <div class="mq-opts">
+        <button>Pentane</button>
+        <button>Pent-4-ene</button>
+        <button>Pent-1-ene</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== STEP 4: CLASSIFYING ORGANIC REACTIONS ==================== -->
+<section class="step" id="reaction-types" data-toc="Reaction types">
+  <h2>Combustion<span class="da-only">, substitution &amp; addition reactions</span> <span class="spec">4.1</span><span class="spec da-only">4.6</span></h2>
+  <p>Every hydrocarbon burns in oxygen to release heat (<b>combustion</b>) — and on Double Award, comparing the reactants and products lets you classify any organic equation into one of <b>three big reaction types</b>:</p>
+
+  <div class="grid3" style="align-items:stretch">
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/pptx-four-flames.webp" alt="Four Bunsen flames changing from smoky yellow incomplete combustion to roaring blue complete combustion">
+      <figcaption><b>1. Combustion (burning in O<sub>2</sub>):</b> blue flame in plentiful O<sub>2</sub> → <b>CO<sub>2</sub> + H<sub>2</sub>O</b>; yellow smoky flame in limited O<sub>2</sub> → <b>CO + C + H<sub>2</sub>O</b>.</figcaption>
+    </figure>
+    <figure class="pic cover da-only" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/pptx-bromine-tube.webp" alt="Orange liquid bromine water inside a test tube">
+      <figcaption><b>2. Addition (alkene + X<sub>2</sub>, DA):</b> C=C double bond opens so two molecules join into <b>ONE single saturated product</b>!</figcaption>
+    </figure>
+    <figure class="pic cover da-only" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/pptx-campfire.webp" alt="Bright combustion campfire flames">
+      <figcaption><b>3. Substitution (alkane + X<sub>2</sub> in UV, DA):</b> one H atom swaps with one halogen atom → makes <b>TWO products</b> (haloalkane + HX)!</figcaption>
+    </figure>
+  </div>
+
+  <div class="da-block">
+    <span class="tag-pill da">Double Award only · 4.6</span>
+    <div class="table-scroll" style="margin-top:8px">
+      <table class="cmp">
+        <thead><tr><th>Reaction type</th><th>Instant visual clue in the equation</th><th>Classic IGCSE example</th></tr></thead>
+        <tbody>
+          <tr><th>Combustion</th><td>Hydrocarbon + <b>O<sub>2</sub></b> → <b>CO<sub>2</sub> + H<sub>2</sub>O</b> (or CO / C + H<sub>2</sub>O)</td><td>C<sub>3</sub>H<sub>8</sub> + 5O<sub>2</sub> → 3CO<sub>2</sub> + 4H<sub>2</sub>O</td></tr>
+          <tr><th>Addition</th><td><b>Two reactants → ONE single product</b> (unsaturated C=C opens to single C–C)</td><td>C<sub>2</sub>H<sub>4</sub> + Br<sub>2</sub> → <b>C<sub>2</sub>H<sub>4</sub>Br<sub>2</sub></b> (only 1 product!)</td></tr>
+          <tr><th>Substitution</th><td><b>Two reactants → TWO products</b> (one atom/group replaces another on a saturated alkane in UV light)</td><td>C<sub>2</sub>H<sub>6</sub> + Br<sub>2</sub> → <b>C<sub>2</sub>H<sub>5</sub>Br + HBr</b> (2 products!)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq da-only" data-a="1" data-why="Two molecules (propene + Br₂) join across the C=C double bond to form ONE single product (1,2-dibromopropane) with zero byproduct — an addition reaction!">
+      <div class="mq-stem">1. How is the reaction <b>C<sub>3</sub>H<sub>6</sub> + Br<sub>2</sub> → C<sub>3</sub>H<sub>6</sub>Br<sub>2</sub></b> classified?</div>
+      <div class="mq-opts">
+        <button>Substitution</button>
+        <button>Addition</button>
+        <button>Combustion</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="0" data-why="Every hydrocarbon contains only C and H, so complete combustion in excess oxygen oxidises C → CO₂ and H → H₂O.">
+      <div class="mq-stem">2. Which two products ALWAYS form when any hydrocarbon undergoes <b>complete combustion</b> in plentiful oxygen?</div>
+      <div class="mq-opts">
+        <button>Carbon dioxide (CO<sub>2</sub>) and water (H<sub>2</sub>O)</button>
+        <button>Carbon monoxide (CO) and hydrogen gas (H<sub>2</sub>)</button>
+        <button>Solid carbon soot (C) and methane (CH<sub>4</sub>)</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ==================== SUMMARY & END-OF-TOPIC TEST ==================== -->
+<section class="step" id="check" data-toc="Summary &amp; test">
+  <h2>Summary &amp; end-of-topic test</h2>
+  <div class="summary-box">
+    <div class="callout-tag">Topic summary — the big picture</div>
+    <ul class="pts">
+      <li><b>Hydrocarbon (4.1):</b> a compound containing <b>hydrogen and carbon atoms ONLY</b> (each C forms 4 covalent bonds; each H forms 1).</li>
+      <li><b>Formulae (4.2):</b> <b>molecular</b> (actual atom counts, C<sub>4</sub>H<sub>10</sub>), <b>general</b> (family rule, C<sub><i>n</i></sub>H<sub>2<i>n</i>+2</sub>), <b>structural</b> (CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub>), <b>displayed</b> (every atom &amp; bond line drawn)<span class="da-only">, and <b>empirical</b> (simplest whole-number ratio, C<sub>2</sub>H<sub>5</sub> — DA)</span>.</li>
+      <li class="da-only"><b>Homologous series, naming &amp; isomers (4.3–4.5, DA):</b> same general formula &amp; functional group, differ by <b>CH<sub>2</sub></b>, similar chemical properties, gradual physical trend. Prefixes 1–6: <b>meth-, eth-, prop-, but-, pent-, hex-</b>. <b>Structural isomers</b> share the same molecular formula with different structural formulae (e.g. butane vs methylpropane).</li>
+      <li class="da-only"><b>Reaction types (4.6, DA):</b> <b>combustion</b> (+ O<sub>2</sub> → CO<sub>2</sub> + H<sub>2</sub>O), <b>addition</b> (alkene + X<sub>2</sub> → 1 single product), <b>substitution</b> (alkane + X<sub>2</sub> in UV → 2 products: haloalkane + HX).</li>
     </ul>
-  </section>
+  </div>
+
+  <h3 class="test-head" style="margin-top:20px">End-of-topic test</h3>
+  <p style="margin-bottom:12px">Test yourself one question at a time without looking back — answer each question to unlock the next, or tap <b>Show all</b>.</p>
+  <div id="qs"></div>
+
+  <h3 style="margin-top:24px">Exam-style questions</h3>
+  <p class="cap">Write your answer to each part before opening the mark scheme, then tick every mark point you earned.</p>
+  <div data-comp="examq" data-topic="C4a" data-ids="C4a-03,C4a-04"></div>
+
+  <div class="next-hub">
+    <h3>Keep practising Chemistry 4a</h3>
+    <p style="font-size:15px">Lock these concepts, equations and practical methods into long-term memory with flashcards, exam practice, and printable worksheets:</p>
+    <div class="next-links">
+      <a class="da-only" href="/lessons/chemistry/3c/">← Previous: 3c Reversible reactions</a>
+      <a href="/lessons/chemistry/4b/">📖 Next: 4b Crude oil →</a>
+      <a href="/Flashcards/?sub=C4a">🃏 Flashcards (4a) →</a>
+      <a href="/quiz/practice.html?sub=C4a">📝 Practice Questions (4a) →</a>
+      <a href="/breadventure/adventurer-mission.html?sub=C4a">⚔️ Breadventure Land (4a) →</a>
+      <a class="da-only" href="/printables/worksheets/chemistry/ks4/4a_organic_intro.html">📄 Worksheet 4a (Organic intro — DA)</a>
+      <a href="/printables/worksheets/chemistry/ks4/4a_organic_intro_sa.html">📄 Worksheet 4a (Single Award)</a>
+    </div>
+  </div>
+</section>
 </main>
+
+<div id="qsrc">
+  <div class="q" data-type="mc" data-a="1" data-why="A hydrocarbon is a compound containing carbon and hydrogen atoms ONLY; octane (C₈H₁₈) has only C and H."><p>Which of these substances is a <b>hydrocarbon</b>?</p><ol><li>Glucose, C<sub>6</sub>H<sub>12</sub>O<sub>6</sub></li><li>Octane, C<sub>8</sub>H<sub>18</sub></li><li>Chloroethene, C<sub>2</sub>H<sub>3</sub>Cl</li><li>Carbonic acid, H<sub>2</sub>CO<sub>3</sub></li></ol></div>
+  <div class="q" data-type="mc" data-a="2" data-why="CH₃CH₂CH₃ groups atoms carbon-by-carbon without drawing individual covalent bond lines — a structural formula."><p>What type of formula is <b>CH<sub>3</sub>CH<sub>2</sub>CH<sub>3</sub></b>?</p><ol><li>Empirical formula</li><li>Displayed formula</li><li>Structural formula</li><li>General formula</li></ol></div>
+  <div class="q" data-type="mc" data-a="0" data-da="1" data-why="Divide 6 carbons and 12 hydrogens in C₆H₁₂ by 6 → simplest whole-number ratio CH₂."><p>What is the <b>empirical formula</b> of hex-1-ene, <b>C<sub>6</sub>H<sub>12</sub></b>?</p><ol><li>CH<sub>2</sub></li><li>C<sub>3</sub>H<sub>6</sub></li><li>CH</li><li>C<sub>2</sub>H<sub>5</sub></li></ol></div>
+  <div class="q" data-type="mc" data-a="3" data-da="1" data-why="Neighbouring members of any homologous series differ by one CH₂ unit (12 + 2 = 14 increase in Mᵣ) and share similar chemical properties."><p>Which statement is true for adjacent members of the <b>same homologous series</b>?</p><ol><li>They have identical boiling points and different general formulae</li><li>They have the same molecular formula and different functional groups</li><li>They differ by one CH<sub>4</sub> unit</li><li>They differ by one CH<sub>2</sub> unit and have similar chemical properties</li></ol></div>
+  <div class="q" data-type="mc" data-a="1" data-da="1" data-why="One H atom on methane is swapped for one Cl atom to make two products (CH₃Cl + HCl) — a substitution reaction."><p>Classify the reaction: <b>CH<sub>4</sub> + Cl<sub>2</sub> → CH<sub>3</sub>Cl + HCl</b> (in UV light).</p><ol><li>Addition</li><li>Substitution</li><li>Combustion</li><li>Thermal decomposition</li></ol></div>
+</div>
 
 <script src="/js/diagrams.js"></script>
 <script src="/js/diagq.js"></script>

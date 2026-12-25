@@ -4,15 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>Chemistry 4e · Synthetic polymers · Revision Notes · Cakebread Science</title>
+<title>Chemistry 4e · Synthetic polymers · Cakebread Science</title>
 <script>if(location.hash==='#present')location.replace('deck.html'+location.search+'#present');</script>
 <link rel="icon" type="image/png" href="/favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/lessons/assets/study.css">
-<link rel="stylesheet" href="/lessons/tags.css">
 <link rel="stylesheet" href="/lessons/assets/exam-bank.css">
+<style>
+.rn-img{border:0!important;border-radius:10px;box-shadow:0 5px 16px rgba(0,0,0,.11)}
+
+</style>
 </head>
-<body class="subj-chemistry" data-status="draft" data-updated="2026-12-20" data-topic="chemistry/4e">
+<body class="subj-chemistry" data-status="draft" data-updated="2026-12-25" data-topic="chemistry/4e">
 <div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
 
 <header class="shead">
@@ -38,49 +41,387 @@
     <li><b>4.44</b><span>know that an addition polymer is formed by joining up many small molecules called monomers</span></li>
     <li><b>4.45</b><span>understand how to draw the repeat unit of an addition polymer, including poly(ethene), poly(propene), poly(chloroethene) and (poly)tetrafluoroethene</span></li>
     <li><b>4.46</b><span>understand how to deduce the structure of a monomer from the repeat unit of an addition polymer and vice versa</span></li>
-    <li><b>4.47</b><span>explain problems in the disposal of addition polymers, including:</span></li>
+    <li><b>4.47</b><span>explain problems in the disposal of addition polymers, including: their inertness and inability to biodegrade; the production of toxic gases when they are burned</span></li>
   </ol>
 </details>
 
-<section class="step" id="s1" data-toc="Addition polymerisation &amp;amp; repeat units">
-  <h2>1. Addition polymerisation &amp; repeat units</h2>
-  <p>An <strong>addition polymer</strong> is formed when thousands of small unsaturated alkene molecules (<strong>monomers</strong>) join together: their <strong>C=C double bonds open up</strong> to form single C–C bonds with no other product.</p>
-    <ul>
-      <li><strong>Poly(ethene)</strong> — from ethene (carrier bags, plastic film).</li>
-      <li class="da-only"> <strong>Poly(propene)</strong> — from propene (crates, ropes, carpets).</li>
-      <li class="da-only"> <strong>Poly(chloroethene) / PVC</strong> — from chloroethene (pipes, electrical insulation).</li>
-      <li class="da-only"> <strong>Poly(tetrafluoroethene) / PTFE (Teflon)</strong> — from tetrafluoroethene (non-stick coatings).</li>
-    </ul>
-    <p>To deduce the <strong>monomer</strong> from a repeat unit: remove the brackets, trailing bonds and <em>n</em>, then put the <strong>C=C double bond back</strong> between the two backbone carbons.</p>
-</section>
 
-<section class="step" id="s2" data-toc="Disposal problems">
-  <h2>2. Disposal problems</h2>
-  <ul>
-      <li><strong>Landfill:</strong> addition polymers are chemically <strong>inert</strong> and <strong>non-biodegradable</strong>, persisting in landfill and oceans for hundreds of years.</li>
-      <li><strong>Incineration (burning):</strong> releases greenhouse gases (CO<sub>2</sub>) and <strong>toxic gases</strong> (such as CO or HCl from PVC).</li>
-      <li><strong>Recycling:</strong> conserves crude oil and reduces waste, but collecting and sorting mixed plastics is costly and labour-intensive.</li>
-    </ul>
-</section>
+<!-- ==================== STEP 1: MONOMERS → ADDITION POLYMERS ==================== -->
+<section class="step" id="addition-polymerisation" data-toc="Addition polymers">
+  <h2>From alkene monomers to addition polymers <span class="spec">4.44</span></h2>
+  <p>Translucent polythene bags, tough polypropylene ropes, uPVC window frames and non-stick frying-pan coatings are all built the exact same way — by snapping open thousands of alkene <b>C=C double bonds</b> and linking the small molecules end-to-end into one giant chain:</p>
 
-<section class="step" id="traps" data-toc="Common exam traps">
-  <h2>Common exam traps</h2>
-  <p>Watch out for these classic Edexcel IGCSE misconceptions — they cost marks every year:</p>
+  <div class="grid2" style="align-items:stretch">
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/c4e-hero.webp" alt="Everyday addition polymers: translucent polythene film, PVC pipe, polypropylene rope coils, and polymer beads">
+      <figcaption><b>Addition polymers (plastics):</b> giant covalent chains built from thousands of small unsaturated alkene molecules.</figcaption>
+    </figure>
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/pptx-repeat-tile.webp" alt="Repeating botanical tile pattern illustrating a polymer repeat unit">
+      <figcaption><b>Repeat unit analogy:</b> just like one tile repeated across a wall, one 2-carbon <b>repeat unit</b> repeats <i>n</i> times along the polymer backbone!</figcaption>
+    </figure>
+  </div>
+
+  <figure class="pic" data-nomatch style="margin:14px 0">
+    <svg viewBox="-25 0 1475 250" role="img" aria-label="Many individual alkene monomers linking end-to-end into one long addition polymer chain" font-family="Barlow,Arial,sans-serif" style="width:100%;height:auto;display:block">
+        <defs><marker id="poA" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c8001e"/></marker></defs>
+        <rect x="40" y="75" width="95" height="68" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="4"/><text x="88" y="119" text-anchor="middle" font-size="28" font-weight="900" fill="#14532d">C=C</text>
+        <text x="155" y="120" text-anchor="middle" font-size="34" font-weight="900" fill="#475569">+</text>
+        <rect x="175" y="75" width="95" height="68" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="4"/><text x="223" y="119" text-anchor="middle" font-size="28" font-weight="900" fill="#14532d">C=C</text>
+        <text x="290" y="120" text-anchor="middle" font-size="34" font-weight="900" fill="#475569">+</text>
+        <rect x="310" y="75" width="95" height="68" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="4"/><text x="358" y="119" text-anchor="middle" font-size="28" font-weight="900" fill="#14532d">C=C</text>
+        <text x="225" y="210" text-anchor="middle" font-size="31" font-weight="900" fill="#15803d">MANY MONOMERS (alkenes)</text>
+        <line x1="445" y1="109" x2="585" y2="109" stroke="#c8001e" stroke-width="8" marker-end="url(#poA)"/>
+        <text x="515" y="80" text-anchor="middle" font-size="26" font-weight="900" fill="#c8001e">high P</text>
+        <text x="515" y="150" text-anchor="middle" font-size="26" font-weight="900" fill="#475569">catalyst</text>
+        <line x1="620" y1="109" x2="1400" y2="109" stroke="#1d4ed8" stroke-width="8"/>
+        <rect x="655" y="75" width="110" height="68" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="4"/><text x="710" y="119" text-anchor="middle" font-size="28" font-weight="900" fill="#1e3a8a">C–C</text>
+        <rect x="795" y="75" width="110" height="68" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="4"/><text x="850" y="119" text-anchor="middle" font-size="28" font-weight="900" fill="#1e3a8a">C–C</text>
+        <rect x="935" y="75" width="110" height="68" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="4"/><text x="990" y="119" text-anchor="middle" font-size="28" font-weight="900" fill="#1e3a8a">C–C</text>
+        <rect x="1075" y="75" width="110" height="68" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="4"/><text x="1130" y="119" text-anchor="middle" font-size="28" font-weight="900" fill="#1e3a8a">C–C</text>
+        <rect x="1215" y="75" width="110" height="68" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="4"/><text x="1270" y="119" text-anchor="middle" font-size="28" font-weight="900" fill="#1e3a8a">C–C</text>
+        <text x="1010" y="210" text-anchor="middle" font-size="31" font-weight="900" fill="#1d4ed8">1 GIANT ADDITION POLYMER</text>
+      </svg>
+    <figcaption><b>Addition polymerisation (4.44):</b> many small unsaturated <b>monomers</b> (with reactive <b>C=C</b> double bonds) open one bond of each double bond to join into a saturated <b>addition polymer</b> (single C–C backbone, 100% atom economy — zero byproduct!).</figcaption>
+  </figure>
+
   <div class="mistake-box">
-    <div class="callout-tag">Examiner warning — Avoid these traps</div>
-    <ul class="pts" style="margin-bottom:0">
-      <li><b>Myth:</b> <i>“Draw the C=C double bond inside an addition polymer repeat unit”</i> — <b>Truth:</b> The double bond opens during polymerisation: the repeat unit has a C–C SINGLE bond with extension bonds passing through the brackets and a subscript n.</li>
-    </ul>
+    <div class="callout-tag">Naming &amp; structure paradox — Poly(ethene) is SATURATED!</div>
+    <p style="margin-bottom:0">Even though the name <b>poly(ethene)</b> ends in <i>-ene</i> (because it was made from unsaturated <i>ethene</i> monomers!), the finished polymer chain contains <b>ONLY single C–C covalent bonds</b> — so an addition polymer is <b>saturated</b> and will <u>not</u> decolourise bromine water!</p>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="1" data-why="Monomers in addition polymerisation must contain a C=C carbon–carbon double bond (alkenes) so the double bond can open up to link neighbouring molecules.">
+      <div class="mq-stem">1. Why can <b>ethene</b> form an addition polymer while <b>ethane</b> cannot?</div>
+      <div class="mq-opts">
+        <button>Ethane is a gas whereas ethene is a solid metal</button>
+        <button>Ethene has a C=C double bond that opens up to join monomers together; saturated ethane has only single bonds</button>
+        <button>Ethene contains oxygen atoms that evaporate during heating</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="0" data-why="In addition polymerisation, 100% of the atoms in the monomer molecules end up inside the single polymer chain — no water or small molecule is lost.">
+      <div class="mq-stem">2. How many products are formed in an <b>addition polymerisation</b> reaction?</div>
+      <div class="mq-opts">
+        <button>Only ONE product — the addition polymer itself</button>
+        <button>Two products — the polymer plus water</button>
+        <button>Two products — the polymer plus hydrogen gas</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
   </div>
 </section>
 
+<!-- ==================== STEP 2: THE FOUR MANDATORY POLYMERS & REPEAT UNITS ==================== -->
+<section class="step" id="four-polymers" data-toc="4 repeat units">
+  <h2>Drawing repeat units: poly(ethene)<span class="da-only"> &amp; the three substituted alkenes</span> <span class="spec">4.45</span></h2>
+  <p>Every addition polymer repeat unit is drawn using the <b>H-shape rule</b>: put the <b>two C=C carbons horizontally in the middle</b> with their four attached groups pointing straight <b>up and down</b>, swap <b>C=C → C–C</b>, and draw <b>continuation bonds extending OUT through both curved brackets</b>:</p>
+
+  <div class="grid2" style="align-items:center">
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/pptx-polythene-bag.webp" alt="Polythene shopping bag" style="max-height:200px">
+      <figcaption><b>1. Poly(ethene) — Single &amp; Double Award:</b> flexible, waterproof film for bags, bottles &amp; wrapping.</figcaption>
+    </figure>
+    <figure class="pic" data-nomatch style="margin:0">
+      <svg viewBox="0 0 1440 290" role="img" aria-label="n ethene monomers polymerising into poly(ethene) repeat unit" font-family="Barlow,Arial,sans-serif" style="width:100%;height:auto;display:block">
+        <defs><marker id="peA" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+        <text x="210" y="156" font-size="64" font-weight="900" font-style="italic" fill="#15803d">n</text>
+        <g stroke="#111" stroke-width="6" stroke-linecap="round">
+          <line x1="330" y1="134" x2="450" y2="134" stroke="#15803d"/><line x1="330" y1="150" x2="450" y2="150" stroke="#15803d"/>
+          <line x1="330" y1="74" x2="330" y2="210"/><line x1="450" y1="74" x2="450" y2="210"/>
+        </g>
+        <g font-size="32" font-weight="900" text-anchor="middle" dominant-baseline="central">
+          <circle cx="330" cy="142" r="24" fill="#fff"/><text x="330" y="142" fill="#15803d">C</text>
+          <circle cx="450" cy="142" r="24" fill="#fff"/><text x="450" y="142" fill="#15803d">C</text>
+          <circle cx="330" cy="64" r="18" fill="#fff"/><text x="330" y="64" fill="#475569">H</text>
+          <circle cx="450" cy="64" r="18" fill="#fff"/><text x="450" y="64" fill="#475569">H</text>
+          <circle cx="330" cy="220" r="18" fill="#fff"/><text x="330" y="220" fill="#475569">H</text>
+          <circle cx="450" cy="220" r="18" fill="#fff"/><text x="450" y="220" fill="#475569">H</text>
+        </g>
+        <text x="390" y="276" text-anchor="middle" font-size="31" font-weight="900" fill="#15803d">Ethene (monomer)</text>
+        <line x1="570" y1="142" x2="760" y2="142" stroke="#15803d" stroke-width="8" marker-end="url(#peA)"/>
+        <g stroke="#111" stroke-width="6" stroke-linecap="round">
+          <line x1="880" y1="142" x2="1220" y2="142"/>
+          <line x1="990" y1="74" x2="990" y2="210"/><line x1="1110" y1="74" x2="1110" y2="210"/>
+        </g>
+        <path d="M935 46 L915 46 L915 238 L935 238" fill="none" stroke="#c8001e" stroke-width="7"/>
+        <path d="M1165 46 L1185 46 L1185 238 L1165 238" fill="none" stroke="#c8001e" stroke-width="7"/>
+        <text x="1202" y="250" font-size="50" font-weight="900" font-style="italic" fill="#c8001e">n</text>
+        <g font-size="32" font-weight="900" text-anchor="middle" dominant-baseline="central">
+          <circle cx="990" cy="142" r="24" fill="#fff"/><text x="990" y="142" fill="#111">C</text>
+          <circle cx="1110" cy="142" r="24" fill="#fff"/><text x="1110" y="142" fill="#111">C</text>
+          <circle cx="990" cy="64" r="18" fill="#fff"/><text x="990" y="64" fill="#475569">H</text>
+          <circle cx="1110" cy="64" r="18" fill="#fff"/><text x="1110" y="64" fill="#475569">H</text>
+          <circle cx="990" cy="220" r="18" fill="#fff"/><text x="990" y="220" fill="#475569">H</text>
+          <circle cx="1110" cy="220" r="18" fill="#fff"/><text x="1110" y="220" fill="#475569">H</text>
+        </g>
+        <text x="1050" y="276" text-anchor="middle" font-size="31" font-weight="900" fill="#1d4ed8">Poly(ethene) — bags &amp; bottles</text>
+      </svg>
+    </figure>
+  </div>
+
+  <div class="da-block" style="margin-top:14px">
+    <span class="tag-pill da">Double Award only · 4.45 — Poly(propene), PVC &amp; PTFE</span>
+    <p style="margin:8px 0">On Double Award, you must also draw the monomer and repeat unit for three substituted ethenes — just swap one (or all four!) of ethene's H atoms for <b>–CH<sub>3</sub></b>, <b>–Cl</b>, or <b>–F</b> while keeping the <b>2-carbon horizontal backbone</b>:</p>
+
+    <div class="grid2" style="align-items:center;margin-bottom:12px">
+      <figure class="pic cover" style="margin:0"><img class="rn-img" decoding="async" loading="lazy" src="img/pptx-plastic-peppers.webp" alt="Polypropylene food crate and film" style="max-height:175px"><figcaption><b>2. Poly(propene):</b> tough crates, ropes &amp; food tubs — tuck <b>CH<sub>3</sub></b> vertically as a side branch (NEVER make a 3-carbon horizontal backbone!).</figcaption></figure>
+      <figure class="pic" data-nomatch style="margin:0"><svg viewBox="0 0 1440 290" role="img" aria-label="Propene monomer drawn in H-shape with CH3 side branch forming poly(propene)" font-family="Barlow,Arial,sans-serif" style="width:100%;height:auto;display:block">
+        <defs><marker id="ppA" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0284c7"/></marker></defs>
+        <text x="210" y="156" font-size="64" font-weight="900" font-style="italic" fill="#0284c7">n</text>
+        <g stroke="#111" stroke-width="6" stroke-linecap="round">
+          <line x1="330" y1="134" x2="450" y2="134" stroke="#0284c7"/><line x1="330" y1="150" x2="450" y2="150" stroke="#0284c7"/>
+          <line x1="330" y1="74" x2="330" y2="210"/><line x1="450" y1="74" x2="450" y2="210"/>
+        </g>
+        <g font-size="31" font-weight="900" text-anchor="middle" dominant-baseline="central">
+          <circle cx="330" cy="142" r="24" fill="#fff"/><text x="330" y="142" fill="#0284c7">C</text>
+          <circle cx="450" cy="142" r="24" fill="#fff"/><text x="450" y="142" fill="#0284c7">C</text>
+          <circle cx="330" cy="64" r="18" fill="#fff"/><text x="330" y="64" fill="#475569">H</text>
+          <rect x="412" y="42" width="78" height="42" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="3"/><text x="451" y="64" font-size="27" fill="#92400e">CH₃</text>
+          <circle cx="330" cy="220" r="18" fill="#fff"/><text x="330" y="220" fill="#475569">H</text>
+          <circle cx="450" cy="220" r="18" fill="#fff"/><text x="450" y="220" fill="#475569">H</text>
+        </g>
+        <text x="390" y="276" text-anchor="middle" font-size="30" font-weight="900" fill="#0284c7">Propene (bend CH₃ UP!)</text>
+        <line x1="570" y1="142" x2="760" y2="142" stroke="#0284c7" stroke-width="8" marker-end="url(#ppA)"/>
+        <g stroke="#111" stroke-width="6" stroke-linecap="round">
+          <line x1="880" y1="142" x2="1220" y2="142"/>
+          <line x1="990" y1="74" x2="990" y2="210"/><line x1="1110" y1="74" x2="1110" y2="210"/>
+        </g>
+        <path d="M935 38 L915 38 L915 240 L935 240" fill="none" stroke="#c8001e" stroke-width="7"/>
+        <path d="M1165 38 L1185 38 L1185 240 L1165 240" fill="none" stroke="#c8001e" stroke-width="7"/>
+        <text x="1202" y="250" font-size="50" font-weight="900" font-style="italic" fill="#c8001e">n</text>
+        <g font-size="31" font-weight="900" text-anchor="middle" dominant-baseline="central">
+          <circle cx="990" cy="142" r="24" fill="#fff"/><text x="990" y="142" fill="#111">C</text>
+          <circle cx="1110" cy="142" r="24" fill="#fff"/><text x="1110" y="142" fill="#111">C</text>
+          <circle cx="990" cy="64" r="18" fill="#fff"/><text x="990" y="64" fill="#475569">H</text>
+          <rect x="1072" y="42" width="78" height="42" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="3"/><text x="1111" y="64" font-size="27" fill="#92400e">CH₃</text>
+          <circle cx="990" cy="220" r="18" fill="#fff"/><text x="990" y="220" fill="#475569">H</text>
+          <circle cx="1110" cy="220" r="18" fill="#fff"/><text x="1110" y="220" fill="#475569">H</text>
+        </g>
+        <text x="1050" y="276" text-anchor="middle" font-size="30" font-weight="900" fill="#1d4ed8">Poly(propene) — ropes &amp; crates</text>
+      </svg></figure>
+    </div>
+
+    <div class="grid2" style="align-items:center;margin-bottom:12px">
+      <figure class="pic cover" style="margin:0"><img class="rn-img" decoding="async" loading="lazy" src="img/pptx-pvc-windows.webp" alt="uPVC window frames" style="max-height:175px"><figcaption><b>3. Poly(chloroethene) (PVC):</b> rigid window frames, drainpipes &amp; electrical cable insulation (1 <b>Cl</b> + 3 <b>H</b> per repeat unit).</figcaption></figure>
+      <figure class="pic" data-nomatch style="margin:0"><svg viewBox="0 0 1440 290" role="img" aria-label="Chloroethene polymerising into poly(chloroethene) PVC with one chlorine atom per repeat unit" font-family="Barlow,Arial,sans-serif" style="width:100%;height:auto;display:block">
+        <defs><marker id="pvcA" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+        <text x="210" y="156" font-size="64" font-weight="900" font-style="italic" fill="#15803d">n</text>
+        <g stroke="#111" stroke-width="6" stroke-linecap="round">
+          <line x1="330" y1="134" x2="450" y2="134" stroke="#15803d"/><line x1="330" y1="150" x2="450" y2="150" stroke="#15803d"/>
+          <line x1="330" y1="74" x2="330" y2="210"/><line x1="450" y1="74" x2="450" y2="210"/>
+        </g>
+        <g font-size="31" font-weight="900" text-anchor="middle" dominant-baseline="central">
+          <circle cx="330" cy="142" r="24" fill="#fff"/><text x="330" y="142" fill="#111">C</text>
+          <circle cx="450" cy="142" r="24" fill="#fff"/><text x="450" y="142" fill="#111">C</text>
+          <circle cx="330" cy="64" r="18" fill="#fff"/><text x="330" y="64" fill="#475569">H</text>
+          <circle cx="450" cy="64" r="24" fill="#dcfce7" stroke="#15803d" stroke-width="3"/><text x="450" y="64" fill="#15803d">Cl</text>
+          <circle cx="330" cy="220" r="18" fill="#fff"/><text x="330" y="220" fill="#475569">H</text>
+          <circle cx="450" cy="220" r="18" fill="#fff"/><text x="450" y="220" fill="#475569">H</text>
+        </g>
+        <text x="390" y="276" text-anchor="middle" font-size="30" font-weight="900" fill="#15803d">Chloroethene</text>
+        <line x1="570" y1="142" x2="760" y2="142" stroke="#15803d" stroke-width="8" marker-end="url(#pvcA)"/>
+        <g stroke="#111" stroke-width="6" stroke-linecap="round">
+          <line x1="880" y1="142" x2="1220" y2="142"/>
+          <line x1="990" y1="74" x2="990" y2="210"/><line x1="1110" y1="74" x2="1110" y2="210"/>
+        </g>
+        <path d="M935 38 L915 38 L915 240 L935 240" fill="none" stroke="#c8001e" stroke-width="7"/>
+        <path d="M1165 38 L1185 38 L1185 240 L1165 240" fill="none" stroke="#c8001e" stroke-width="7"/>
+        <text x="1202" y="250" font-size="50" font-weight="900" font-style="italic" fill="#c8001e">n</text>
+        <g font-size="31" font-weight="900" text-anchor="middle" dominant-baseline="central">
+          <circle cx="990" cy="142" r="24" fill="#fff"/><text x="990" y="142" fill="#111">C</text>
+          <circle cx="1110" cy="142" r="24" fill="#fff"/><text x="1110" y="142" fill="#111">C</text>
+          <circle cx="990" cy="64" r="18" fill="#fff"/><text x="990" y="64" fill="#475569">H</text>
+          <circle cx="1110" cy="64" r="24" fill="#dcfce7" stroke="#15803d" stroke-width="3"/><text x="1110" y="64" fill="#15803d">Cl</text>
+          <circle cx="990" cy="220" r="18" fill="#fff"/><text x="990" y="220" fill="#475569">H</text>
+          <circle cx="1110" cy="220" r="18" fill="#fff"/><text x="1110" y="220" fill="#475569">H</text>
+        </g>
+        <text x="1050" y="276" text-anchor="middle" font-size="30" font-weight="900" fill="#1d4ed8">PVC — drainpipes, frames, wire coating</text>
+      </svg></figure>
+    </div>
+
+    <div class="grid2" style="align-items:center">
+      <figure class="pic cover" style="margin:0"><img class="rn-img" decoding="async" loading="lazy" src="img/pptx-tefal-pan.webp" alt="Real Tefal frying pan coated with non-stick PTFE Teflon" style="max-height:175px"><figcaption><b>4. Poly(tetrafluoroethene) (PTFE / Teflon):</b> slippery non-stick pan coatings (all <b>4</b> hydrogens replaced by <b>F</b> atoms: CF<sub>2</sub>=CF<sub>2</sub>!).</figcaption></figure>
+      <figure class="pic" data-nomatch style="margin:0"><svg viewBox="0 0 1440 280" role="img" aria-label="Tetrafluoroethene F2C=CF2 polymerising into poly(tetrafluoroethene) PTFE with four fluorine atoms per repeat unit" font-family="Barlow,Arial,sans-serif" style="width:100%;height:auto;display:block">
+        <defs><marker id="ptfeA" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7c3aed"/></marker></defs>
+        <text x="195" y="152" font-size="62" font-weight="900" font-style="italic" fill="#7c3aed">n</text>
+        <g stroke="#111" stroke-width="6" stroke-linecap="round">
+          <line x1="315" y1="130" x2="435" y2="130" stroke="#7c3aed"/><line x1="315" y1="146" x2="435" y2="146" stroke="#7c3aed"/>
+          <line x1="315" y1="68" x2="315" y2="208"/><line x1="435" y1="68" x2="435" y2="208"/>
+        </g>
+        <g font-size="30" font-weight="900" text-anchor="middle" dominant-baseline="central">
+          <circle cx="315" cy="138" r="24" fill="#fff"/><text x="315" y="138" fill="#111">C</text>
+          <circle cx="435" cy="138" r="24" fill="#fff"/><text x="435" y="138" fill="#111">C</text>
+          <circle cx="315" cy="60" r="22" fill="#f3e8ff" stroke="#7c3aed" stroke-width="3"/><text x="315" y="60" fill="#7c3aed">F</text>
+          <circle cx="435" cy="60" r="22" fill="#f3e8ff" stroke="#7c3aed" stroke-width="3"/><text x="435" y="60" fill="#7c3aed">F</text>
+          <circle cx="315" cy="216" r="22" fill="#f3e8ff" stroke="#7c3aed" stroke-width="3"/><text x="315" y="216" fill="#7c3aed">F</text>
+          <circle cx="435" cy="216" r="22" fill="#f3e8ff" stroke="#7c3aed" stroke-width="3"/><text x="435" y="216" fill="#7c3aed">F</text>
+        </g>
+        <text x="375" y="268" text-anchor="middle" font-size="28" font-weight="900" fill="#7c3aed">Tetrafluoroethene</text>
+        <line x1="555" y1="138" x2="735" y2="138" stroke="#7c3aed" stroke-width="8" marker-end="url(#ptfeA)"/>
+        <g stroke="#111" stroke-width="6" stroke-linecap="round">
+          <line x1="855" y1="138" x2="1195" y2="138"/>
+          <line x1="965" y1="68" x2="965" y2="208"/><line x1="1085" y1="68" x2="1085" y2="208"/>
+        </g>
+        <path d="M910 34 L890 34 L890 236 L910 236" fill="none" stroke="#c8001e" stroke-width="7"/>
+        <path d="M1140 34 L1160 34 L1160 236 L1140 236" fill="none" stroke="#c8001e" stroke-width="7"/>
+        <text x="1178" y="246" font-size="48" font-weight="900" font-style="italic" fill="#c8001e">n</text>
+        <g font-size="30" font-weight="900" text-anchor="middle" dominant-baseline="central">
+          <circle cx="965" cy="138" r="24" fill="#fff"/><text x="965" y="138" fill="#111">C</text>
+          <circle cx="1085" cy="138" r="24" fill="#fff"/><text x="1085" y="138" fill="#111">C</text>
+          <circle cx="965" cy="60" r="22" fill="#f3e8ff" stroke="#7c3aed" stroke-width="3"/><text x="965" y="60" fill="#7c3aed">F</text>
+          <circle cx="1085" cy="60" r="22" fill="#f3e8ff" stroke="#7c3aed" stroke-width="3"/><text x="1085" y="60" fill="#7c3aed">F</text>
+          <circle cx="965" cy="216" r="22" fill="#f3e8ff" stroke="#7c3aed" stroke-width="3"/><text x="965" y="216" fill="#7c3aed">F</text>
+          <circle cx="1085" cy="216" r="22" fill="#f3e8ff" stroke="#7c3aed" stroke-width="3"/><text x="1085" y="216" fill="#7c3aed">F</text>
+        </g>
+        <text x="1025" y="268" text-anchor="middle" font-size="28" font-weight="900" fill="#1d4ed8">Poly(tetrafluoroethene) — PTFE</text>
+      </svg></figure>
+    </div>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="2" data-why="A repeat unit has a single C–C bond in the middle AND two horizontal continuation bonds sticking out through the brackets (include subscript n outside only when asked for the polymer equation/structure, not a single repeat unit unless requested).">
+      <div class="mq-stem">1. Which mistake costs marks most often when students draw the <b>repeat unit</b> of poly(ethene)?</div>
+      <div class="mq-opts">
+        <button>Drawing four C–H single bonds pointing up and down</button>
+        <button>Drawing two carbon atoms side by side</button>
+        <button>Leaving the C=C double bond inside the polymer OR forgetting the two continuation bonds extending out at the sides</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq da-only" data-a="1" data-why="'Tetrafluoro' means four fluorine atoms: monomer tetrafluoroethene is F₂C=CF₂ (C₂F₄), so every repeat unit is –(CF₂–CF₂)–.">
+      <div class="mq-stem">2. What is the molecular formula of the monomer <b>tetrafluoroethene</b> used to make non-stick PTFE?</div>
+      <div class="mq-opts">
+        <button>C<sub>2</sub>H<sub>3</sub>F</button>
+        <button>C<sub>2</sub>F<sub>4</sub> (F<sub>2</sub>C=CF<sub>2</sub>)</button>
+        <button>C<sub>4</sub>H<sub>4</sub>F<sub>4</sub></button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== STEP 3: DEDUCING MONOMER ↔ REPEAT UNIT IN BOTH DIRECTIONS ==================== -->
+<section class="step" id="deduce-both-ways" data-toc="Monomer ↔ repeat unit">
+  <h2>Deducing monomer from polymer &amp; polymer from monomer <span class="spec">4.46</span></h2>
+  <p>Examiners frequently invent an unfamiliar alkene (like but-2-ene, phenylethene or propenenitrile) to check whether you truly understand the reversible two-step geometry rule:</p>
+
+  <div class="grid2" style="align-items:center">
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/pptx-pp-crates.webp" alt="Plastic chair, crate and pipes made from polymers" style="max-height:220px">
+      <figcaption><b>Always a 2-carbon backbone:</b> no matter how big the side groups look, every addition repeat unit is strictly <b>2 carbons wide</b> along the chain!</figcaption>
+    </figure>
+    <div class="key-box" style="margin:0">
+      <div class="callout-tag">Foolproof 2-way recipe (4.46)</div>
+      <ul class="pts" style="margin-bottom:0">
+        <li><b>Monomer → Repeat unit:</b> redraw in H-shape around C=C → erase one line of C=C to leave single <b>C–C</b> → add left &amp; right <b>continuation bonds</b> through brackets.</li>
+        <li><b>Polymer / Repeat unit → Monomer:</b> slice out a <b>2-carbon</b> repeating block → <b>DELETE both outer continuation bonds &amp; brackets</b> → turn central single C–C back into <b>C=C double bond</b>!</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="worked">
+    <div class="callout-tag">Worked example — Deducing the monomer from a long 6-carbon polymer chain</div>
+    <p>A section of an addition polymer chain has the structural backbone: <b>–CH(CH<sub>3</sub>)–CH(CH<sub>3</sub>)–CH(CH<sub>3</sub>)–CH(CH<sub>3</sub>)–</b>. Deduce the displayed structure and IUPAC name of its <b>monomer</b>.</p>
+    <ol>
+      <li><b>Isolate ONE 2-carbon repeat unit:</b> take the first two backbone carbons: <b>–CH(CH<sub>3</sub>)–CH(CH<sub>3</sub>)–</b> (top groups: CH<sub>3</sub> and CH<sub>3</sub>; bottom groups: H and H).</li>
+      <li><b>Delete continuation bonds &amp; restore C=C:</b> put the double bond back between those two carbons → <b>CH<sub>3</sub>–CH=CH–CH<sub>3</sub></b>.</li>
+      <li><b>Name the 4-carbon chain:</b> longest continuous chain including C=C is 4 carbons with the double bond in the middle → <b>but-2-ene</b>!</li>
+    </ol>
+    <details class="your-turn">
+      <summary>Now you try: draw/describe the repeat unit formed by polymerising 2-methylpropene, CH₂=C(CH₃)₂.</summary>
+      <div class="yt-ans">Put the two C=C carbons horizontally as <b>–C–C–</b> inside brackets with trailing continuation bonds: the left carbon carries <b>H (top) and H (bottom)</b>, and the right carbon carries <b>CH<sub>3</sub> (top) and CH<sub>3</sub> (bottom)</b> → <b>–[CH<sub>2</sub>–C(CH<sub>3</sub>)<sub>2</sub>]–</b>!</div>
+    </details>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="0" data-why="Delete the brackets and trailing bonds from –[CH₂–CH(CN)]– and restore the C=C double bond between the two backbone carbons → CH₂=CH(CN), with ZERO trailing bonds on a standalone monomer molecule!">
+      <div class="mq-stem">1. An addition polymer has repeat unit <b>–[CH<sub>2</sub>–CH(CN)]–</b>. What is the structural formula of its monomer?</div>
+      <div class="mq-opts">
+        <button>CH<sub>2</sub>=CH(CN)</button>
+        <button>–CH<sub>2</sub>=CH(CN)– (with trailing bonds)</button>
+        <button>CH<sub>3</sub>–CH<sub>2</sub>(CN)</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="1" data-why="Every addition repeat unit comes from opening one 2-carbon C=C double bond, so the repeating unit along the main chain is ALWAYS 2 carbon atoms long (any extra carbons sit up/down as side branches!).">
+      <div class="mq-stem">2. If hex-1-ene (C<sub>6</sub>H<sub>12</sub>) undergoes addition polymerisation, how many carbon atoms long is the horizontal main-chain backbone inside <b>one repeat unit</b>?</div>
+      <div class="mq-opts">
+        <button>6 carbon atoms in a straight horizontal line</button>
+        <button>2 carbon atoms in the horizontal backbone (with –C<sub>4</sub>H<sub>9</sub> tucked vertically as a side branch)</button>
+        <button>12 carbon atoms</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== STEP 4: DISPOSAL PROBLEMS — LANDFILL, INCINERATION & RECYCLING ==================== -->
+<section class="step" id="disposal" data-toc="Plastic disposal">
+  <h2>Problems in the disposal of addition polymers <span class="spec">4.47</span></h2>
+  <p>The exact chemical property that makes plastics brilliant for water pipes and food packaging — their extreme <b>chemical inertness</b> — turns them into a centuries-long environmental headache the moment we throw them away:</p>
+
+  <div class="grid2" style="align-items:stretch">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <figure class="pic cover" style="margin:0"><img class="rn-img" decoding="async" loading="lazy" src="img/pptx-landfill.webp" alt="Vast landfill site covered in non-biodegradable plastic waste" style="height:175px"><figcaption><b>1. Landfill (non-biodegradable):</b> bacteria/enzymes cannot break strong C–C bonds, so landfill sites fill up for centuries.</figcaption></figure>
+      <figure class="pic cover" style="margin:0"><img class="rn-img" decoding="async" loading="lazy" src="img/pptx-beach-plastic.webp" alt="Plastic bottles washed up on an ocean beach" style="height:175px"><figcaption><b>Habitat &amp; marine harm:</b> persistent plastic litter traps or is eaten by wildlife.</figcaption></figure>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <figure class="pic cover" style="margin:0"><img class="rn-img" decoding="async" loading="lazy" src="img/pptx-burning-plastic.webp" alt="Pile of plastic waste burning and releasing thick toxic smoke" style="height:175px"><figcaption><b>2. Incineration (burning):</b> generates useful electricity, BUT releases greenhouse <b>CO<sub>2</sub></b> and <b>toxic gases</b> (e.g. acidic <b>HCl</b> from PVC, or <b>CO</b>)!</figcaption></figure>
+      <figure class="pic cover" style="margin:0"><img class="rn-img" decoding="async" loading="lazy" src="img/pptx-recycling-cage.webp" alt="Wire cage filled with sorted plastic bottles for recycling" style="height:175px"><figcaption><b>3. Recycling:</b> saves finite crude oil &amp; landfill space, BUT polymers must be <b>sorted by type</b> (labour-intensive &amp; costly).</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="worked">
+    <div class="callout-tag">Worked example — 2-mark chemical explanation of why addition polymers don't rot (4.47)</div>
+    <p>Explain chemically why poly(ethene) and PVC buried in a landfill site do <b>not biodegrade</b> [2 marks].</p>
+    <ol>
+      <li><b>Chemical inertness [1]:</b> addition polymers are <b>chemically inert (unreactive)</b> because their chains consist of <b>strong, non-polar covalent C–C and C–H (or C–Cl) bonds</b>.</li>
+      <li><b>Biological consequence [1]:</b> microorganisms (bacteria and fungi / decomposers) do not have enzymes able to break them down, so they <b>cannot biodegrade</b>.</li>
+    </ol>
+    <details class="your-turn">
+      <summary>Now you try: name ONE specific toxic/corrosive gas released when waste PVC window frames are burned in an incinerator, and state how power-station incinerators prevent it escaping.</summary>
+      <div class="yt-ans">Burning PVC — poly(<b>chloro</b>ethene) — releases corrosive, toxic <b>hydrogen chloride gas, HCl(g)</b> (plus carbon monoxide CO if oxygen is limited, and greenhouse CO<sub>2</sub>). Modern incinerators pass flue gases through alkaline <b>calcium carbonate / calcium oxide scrubbers</b> to neutralise acidic HCl before release.</div>
+    </details>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="1" data-why="Strong C–C and C–H covalent bonds make addition polymers chemically inert (unreactive), so decomposer microorganisms cannot break them down (non-biodegradable).">
+      <div class="mq-stem">1. Which chemical property explains why addition polymers persist unchanged in landfill sites for hundreds of years?</div>
+      <div class="mq-opts">
+        <button>They have weak intermolecular forces and boil below 20 °C</button>
+        <button>They are chemically inert (strong covalent C–C bonds), making them non-biodegradable</button>
+        <button>They dissolve rapidly in rainwater to form alkalis</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="2" data-why="PVC is poly(chloroethene), containing chlorine atoms, so incinerating PVC releases toxic, acidic hydrogen chloride gas (HCl) as well as CO₂ (and CO in limited oxygen).">
+      <div class="mq-stem">2. Apart from greenhouse carbon dioxide, what hazardous gas is released when waste <b>poly(chloroethene) (PVC)</b> is incinerated?</div>
+      <div class="mq-opts">
+        <button>Pure oxygen gas, O<sub>2</sub></button>
+        <button>Ammonia gas, NH<sub>3</sub></button>
+        <button>Toxic, acidic hydrogen chloride gas, HCl (and toxic CO if incomplete)</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ==================== SUMMARY & END-OF-TOPIC TEST ==================== -->
 <section class="step" id="check" data-toc="Summary &amp; test">
   <h2>Summary &amp; end-of-topic test</h2>
   <div class="summary-box">
     <div class="callout-tag">Topic summary — the big picture</div>
     <ul class="pts">
-      <li><b>Addition polymerisation &amp;amp; repeat units:</b> An <strong>addition polymer</strong> is formed when thousands of small unsaturated alkene molecules (<strong>monomers</strong>) join together: their <strong>C=C double bonds open up</strong> to form single C–C bonds with no other product.</li>
-      <li><b>Disposal problems:</b> <strong>Landfill:</strong> addition polymers are chemically <strong>inert</strong> and <strong>non-biodegradable</strong>, persisting in landfill and oceans for hundreds of years.</li>
+      <li><b>Addition polymerisation (4.44):</b> many small unsaturated alkene <b>monomers</b> open their <b>C=C</b> double bonds to join into one giant saturated <b>addition polymer</b> chain (single C–C bonds only, zero byproduct).</li>
+      <li><b>Repeat units (4.45):</b> 2-carbon horizontal <b>–C–C–</b> backbone with four groups up/down and <b>continuation bonds passing through brackets</b> — know <b>poly(ethene)</b><span class="da-only">, plus <b>poly(propene)</b> (–CH<sub>3</sub> branch), <b>poly(chloroethene) [PVC]</b> (one –Cl), and <b>poly(tetrafluoroethene) [PTFE]</b> (four –F atoms, from CF<sub>2</sub>=CF<sub>2</sub>) on DA</span>.</li>
+      <li><b>Monomer ↔ repeat unit (4.46):</b> monomer → repeat unit swaps <b>C=C → C–C</b> + trailing bonds &amp; brackets; repeat unit → monomer deletes trailing bonds &amp; brackets and restores <b>C=C</b>.</li>
+      <li><b>Disposal problems (4.47):</b> <b>inertness</b> (strong C–C covalent bonds) makes addition polymers <b>non-biodegradable</b> (filling <b>landfill</b> sites); <b>incineration</b> releases greenhouse <b>CO<sub>2</sub></b> and <b>toxic gases</b> (e.g. HCl from PVC, CO); <b>recycling</b> saves crude oil but needs costly sorting.</li>
     </ul>
   </div>
 
@@ -88,27 +429,31 @@
   <p style="margin-bottom:12px">Test yourself one question at a time without looking back — answer each question to unlock the next, or tap <b>Show all</b>.</p>
   <div id="qs"></div>
 
+  <h3 style="margin-top:24px">Exam-style questions</h3>
+  <p class="cap">Write your answer to each part before opening the mark scheme, then tick every mark point you earned.</p>
+  <div data-comp="examq" data-topic="C4e" data-ids="C4e-01,C4e-03"></div>
+
   <div class="next-hub">
     <h3>Keep practising Chemistry 4e</h3>
-    <p style="font-size:15px">Lock synthetic polymers into long-term memory with flashcards, practice questions and spaced review:</p>
+    <p style="font-size:15px">Lock these concepts, equations and practical methods into long-term memory with flashcards, exam practice, and printable worksheets:</p>
     <div class="next-links">
+      <a href="/lessons/chemistry/4c/">← Previous: 4c Alkanes &amp; alkenes</a>
+      <a href="/lessons/">📚 Back to all lessons →</a>
       <a href="/Flashcards/?sub=C4e">🃏 Flashcards (4e) →</a>
       <a href="/quiz/practice.html?sub=C4e">📝 Practice Questions (4e) →</a>
       <a href="/breadventure/adventurer-mission.html?sub=C4e">⚔️ Breadventure Land (4e) →</a>
-      <a href="deck.html">🎞 Open Class Slides</a>
-      <a href="/lessons/#chemistry">📚 All Chemistry lessons</a>
+      <a href="/printables/worksheets/chemistry/ks4/4e_synthetic_polymers.html">📄 Worksheet 4e (Synthetic polymers)</a>
     </div>
   </div>
 </section>
 </main>
 
 <div id="qsrc">
-<div class="q" data-type="mc" data-a="3" data-why="Correct answer: Many small alkene monomer molecules join together when their C=C double bonds open up."><p>How is an addition polymer formed?</p><ol><li>Long alkanes are cracked into shorter chains</li><li>Two monomers react and release water as a by-product</li><li>Metal ions bond ionically with chlorine gas</li><li>Many small alkene monomer molecules join together when their C=C double bonds open up</li></ol></div>
-<div class="q" data-type="mc" data-a="3" data-why="Correct answer: A single C–C bond (the C=C double bond opened up)."><p>What kind of carbon–carbon bond is inside the repeat unit of an addition polymer?</p><ol><li>A C=C double bond</li><li>A triple C≡C bond</li><li>An ionic bond</li><li>A single C–C bond (the C=C double bond opened up)</li></ol></div>
-<div class="q" data-type="mc" data-a="1" data-why="Correct answer: Ethene (C₂H₄)."><p>Which monomer forms poly(ethene)?</p><ol><li>Ethane (C₂H₆)</li><li>Ethene (C₂H₄)</li><li>Propene (C₃H₆)</li><li>Methane (CH₄)</li></ol></div>
-<div class="q" data-type="mc" data-a="1" data-da="1" data-why="Correct answer: Poly(tetrafluoroethene) (PTFE)."><p>Which addition polymer is used for non-stick frying pan coatings (Teflon)?</p><ol><li>Poly(ethene)</li><li>Poly(tetrafluoroethene) (PTFE)</li><li>Poly(propene)</li><li>Poly(chloroethene) (PVC)</li></ol></div>
-<div class="q" data-type="mc" data-a="2" data-why="Correct answer: They are chemically inert and non-biodegradable (bacteria cannot break their strong C–C bonds)."><p>Why do addition polymers persist in landfill for hundreds of years?</p><ol><li>They dissolve rapidly in rainwater</li><li>They evaporate into the upper atmosphere</li><li>They are chemically inert and non-biodegradable (bacteria cannot break their strong C–C bonds)</li><li>They react violently with soil oxygen</li></ol></div>
-<div class="q" data-type="mc" data-a="2" data-why="Correct answer: Releases greenhouse gases (CO₂) and toxic gases (e.g. CO or HCl from PVC)."><p>What is a major environmental problem with burning (incinerating) addition polymers?</p><ol><li>It produces pure oxygen gas</li><li>It turns plastic into fertile compost</li><li>Releases greenhouse gases (CO₂) and toxic gases (e.g. CO or HCl from PVC)</li><li>It absorbs carbon dioxide from the air</li></ol></div>
+  <div class="q" data-type="mc" data-a="1" data-why="Opening the C=C double bond of unsaturated ethene links monomers into a saturated poly(ethene) chain containing ONLY single C–C covalent bonds."><p>Which statement about <b>poly(ethene)</b> is correct?</p><ol><li>It is an unsaturated hydrocarbon that rapidly decolourises bromine water</li><li>It is a saturated addition polymer containing only single C–C bonds</li><li>It is a small molecule with molecular formula C<sub>2</sub>H<sub>4</sub></li><li>Water is produced as a second product when it is made from ethene</li></ol></div>
+  <div class="q" data-type="mc" data-a="0" data-da="1" data-why="Chloroethene has formula CH₂=CHCl, so opening C=C gives the 2-carbon repeat unit –[CH₂–CHCl]–."><p>Which structural fragment represents one <b>repeat unit</b> of <b>poly(chloroethene) (PVC)</b>?</p><ol><li>–[CH<sub>2</sub>–CHCl]–</li><li>–[CHCl–CHCl]–</li><li>CH<sub>2</sub>=CHCl</li><li>–[CH<sub>2</sub>–CH<sub>2</sub>–Cl]–</li></ol></div>
+  <div class="q" data-type="mc" data-a="3" data-why="Isolate one 2-carbon repeat unit –[CH₂–CH(C₆H₅)]–, remove brackets and continuation bonds, and restore the C=C double bond → CH₂=CH(C₆H₅)."><p>Polystyrene is an addition polymer with repeat unit <b>–[CH<sub>2</sub>–CH(C<sub>6</sub>H<sub>5</sub>)]–</b>. What is the structure of its monomer?</p><ol><li>CH<sub>3</sub>–CH<sub>2</sub>(C<sub>6</sub>H<sub>5</sub>)</li><li>–CH<sub>2</sub>=CH(C<sub>6</sub>H<sub>5</sub>)–</li><li>C<sub>6</sub>H<sub>5</sub>–CH=CH–C<sub>6</sub>H<sub>5</sub></li><li>CH<sub>2</sub>=CH(C<sub>6</sub>H<sub>5</sub>)</li></ol></div>
+  <div class="q" data-type="mc" data-a="2" data-why="Addition polymers have strong, unreactive (inert) covalent C–C bonds that decomposer enzymes cannot break, so they do not biodegrade in landfill."><p>Why do addition polymers accumulate in <b>landfill</b> sites without rotting?</p><ol><li>They react violently with soil moisture to form concrete</li><li>Bacteria multiply too rapidly on their surface</li><li>They are chemically inert and therefore unable to biodegrade</li><li>Sunlight converts them into pure carbon diamond</li></ol></div>
+  <div class="q" data-type="mc" data-a="1" data-why="Incinerating plastics releases heat that can generate electricity, but produces greenhouse CO₂ and toxic gases (such as HCl from chlorine-containing PVC, or CO)."><p>What is a major environmental disadvantage of disposing of addition polymers by <b>incineration</b> (burning)?</p><ol><li>It takes up far more land area than landfill</li><li>It releases greenhouse CO<sub>2</sub> and toxic gases (such as HCl from PVC)</li><li>Addition polymers are completely non-flammable at all temperatures</li><li>It consumes crude oil without releasing any thermal energy</li></ol></div>
 </div>
 
 <script src="/js/diagrams.js"></script>

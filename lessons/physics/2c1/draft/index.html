@@ -4,15 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>Physics 2c1 · Current, voltage &amp; resistance · Revision Notes · Cakebread Science</title>
+<title>Physics 2c1 · Current, voltage & resistance · Cakebread Science</title>
 <script>if(location.hash==='#present')location.replace('deck.html'+location.search+'#present');</script>
 <link rel="icon" type="image/png" href="/favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/lessons/assets/study.css">
-<link rel="stylesheet" href="/lessons/tags.css">
 <link rel="stylesheet" href="/lessons/assets/exam-bank.css">
+<style>
+.rn-img{border:0!important;border-radius:10px;box-shadow:0 5px 16px rgba(0,0,0,.11)}
+
+</style>
 </head>
-<body class="subj-physics" data-status="draft" data-updated="2026-12-21" data-topic="physics/2c1">
+<body class="subj-physics" data-status="draft" data-updated="2026-12-25" data-topic="physics/2c1">
 <div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
 
 <header class="shead">
@@ -26,51 +29,418 @@
       <span class="status-chip">Under review</span>
     </div>
     <div class="kick">IGCSE Physics · 2 Electricity</div>
-    <h1>2c1 <span>Current, voltage &amp; resistance</span></h1>
+    <h1>2c1 <span>Current, voltage & resistance</span></h1>
   </div>
 </header>
 <div class="stripes"><i style="height:3px;background:var(--acc)"></i><i style="height:8px;background:var(--paper)"></i><i style="height:2px;background:#111"></i></div>
 
 <main class="wrap">
 <details class="specbox">
-  <summary>What you need to know (Edexcel IGCSE specification 2.9–2.16, 2.21)</summary>
+  <summary>What you need to know (Edexcel IGCSE specification 2.1, 2.9–2.16, 2.21)</summary>
   <ol>
+    <li><b>2.1</b><span>use the following units: ampere (A), coulomb (C), joule (J), ohm (Ω), second (s), volt (V) and watt (W)</span></li>
     <li><b>2.9</b><span>describe how current varies with voltage in wires, resistors, metal filament lamps and diodes, and how to investigate this experimentally</span></li>
     <li><b>2.10</b><span>describe the qualitative effect of changing resistance on the current in a circuit</span></li>
-    <li><b>2.11</b><span>describe the qualitative variation of resistance of light-dependent resistors (LDRs) with illumination and of thermistors with temperature</span></li>
+    <li class="da-only"><b>2.11</b><span>describe the qualitative variation of resistance of light-dependent resistors (LDRs) with illumination and of thermistors with temperature</span></li>
     <li><b>2.12</b><span>know that lamps and LEDs can be used to indicate the presence of a current in a circuit</span></li>
     <li><b>2.13</b><span>know and use the relationship between voltage, current and resistance</span></li>
     <li><b>2.14</b><span>know that current is the rate of flow of charge</span></li>
-    <li><b>2.15</b><span>know and use the relationship between charge, current and time</span></li>
+    <li class="da-only"><b>2.15</b><span>know and use the relationship between charge, current and time</span></li>
     <li><b>2.16</b><span>know that electric current in solid metallic conductors is a flow of negatively charged electrons</span></li>
-    <li><b>2.21</b><span>know and use the relationship between energy transferred, charge and voltage</span></li>
+    <li class="da-only"><b>2.21</b><span>know and use the relationship between energy transferred, charge and voltage</span></li>
   </ol>
 </details>
 
-<section class="step" id="s1" data-toc="Charge, voltage &amp; Ohm's law">
-  <h2>1. Charge, voltage &amp; Ohm's law</h2>
-  <ul>
-    <li><strong>Current (I)</strong> = rate of flow of charge (negatively charged electrons in metals). <strong>V = I × R</strong>.</li>
-    <li class="da-only"><strong>Q = I × t</strong> (Coulombs = Amps × seconds) · <strong>E = Q × V</strong> (1 volt = 1 joule per coulomb).</li>
-  </ul>
+
+<!-- ==================== STEP 1: CIRCUIT SYMBOLS, ELECTRONS & Q = It ==================== -->
+<section class="step" id="charge-current" data-toc="Symbols, electrons &amp; Q = It">
+  <h2>Circuit symbols, electron flow &amp; charge (<span class="nt"><i>Q = It</i></span>) <span class="spec">2.1</span><span class="spec">2.12</span><span class="spec">2.14</span><span class="spec da-only">2.15</span><span class="spec">2.16</span></h2>
+  <p>Every solid copper wire is already packed with mobile, negatively charged <b>delocalised electrons</b> — connecting a battery pushes all of them simultaneously around a closed loop at a measurable rate called <b>electric current</b>:</p>
+
+  <figure class="pic" data-nomatch style="margin:0 0 12px">
+    <svg viewBox="0 0 1460 470" role="img" aria-label="Nine standard IGCSE circuit symbols: cell, ammeter, voltmeter, fixed resistor, variable resistor, filament lamp, LED with outgoing light arrows, LDR with incoming light arrows, and thermistor" font-family="Barlow,Arial,sans-serif" style="width:100%;height:auto;display:block">
+        <defs>
+          <marker id="ledA" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker>
+          <marker id="ldrA" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0284c7"/></marker>
+        </defs>
+        <g stroke="#1e293b" stroke-width="6" fill="none" stroke-linecap="round">
+          <line x1="50" y1="85" x2="135" y2="85"/><line x1="135" y1="45" x2="135" y2="125" stroke-width="6"/>
+          <line x1="165" y1="64" x2="165" y2="106" stroke-width="11"/><line x1="165" y1="85" x2="250" y2="85"/>
+          <text x="150" y="170" text-anchor="middle" font-size="28" font-weight="800" fill="#1e293b" stroke="none">Cell (+ long)</text>
+          <line x1="415" y1="85" x2="475" y2="85"/><circle cx="520" cy="85" r="45" fill="#eff6ff" stroke="#0284c7"/>
+          <line x1="565" y1="85" x2="625" y2="85"/>
+          <text x="520" y="87" text-anchor="middle" dominant-baseline="central" font-size="40" font-weight="900" fill="#0284c7" stroke="none">A</text>
+          <text x="520" y="170" text-anchor="middle" font-size="28" font-weight="800" fill="#0284c7" stroke="none">Ammeter (series)</text>
+          <line x1="785" y1="85" x2="845" y2="85"/><circle cx="890" cy="85" r="45" fill="#f0fdf4" stroke="#15803d"/>
+          <line x1="935" y1="85" x2="995" y2="85"/>
+          <text x="890" y="87" text-anchor="middle" dominant-baseline="central" font-size="40" font-weight="900" fill="#15803d" stroke="none">V</text>
+          <text x="890" y="170" text-anchor="middle" font-size="28" font-weight="800" fill="#15803d" stroke="none">Voltmeter (parallel)</text>
+          <line x1="1145" y1="85" x2="1200" y2="85"/><rect x="1200" y="58" width="130" height="54" fill="#fff"/>
+          <line x1="1330" y1="85" x2="1385" y2="85"/>
+          <text x="1265" y="170" text-anchor="middle" font-size="28" font-weight="800" fill="#1e293b" stroke="none">Fixed resistor</text>
+
+          <line x1="35" y1="320" x2="78" y2="320"/><rect x="78" y="295" width="110" height="50" fill="#fff"/>
+          <line x1="188" y1="320" x2="230" y2="320"/>
+          <line x1="88" y1="366" x2="188" y2="270" stroke="#d97706" stroke-width="6"/>
+          <polygon points="198,261 170,270 188,287" fill="#d97706" stroke="none"/>
+          <text x="133" y="420" text-anchor="middle" font-size="27" font-weight="800" fill="#1e293b" stroke="none">Variable resistor</text>
+
+          <line x1="315" y1="320" x2="365" y2="320"/><circle cx="408" cy="320" r="43" fill="#fffbeb" stroke="#d97706"/>
+          <line x1="378" y1="290" x2="438" y2="350" stroke="#d97706"/><line x1="438" y1="290" x2="378" y2="350" stroke="#d97706"/>
+          <line x1="451" y1="320" x2="501" y2="320"/>
+          <text x="408" y="420" text-anchor="middle" font-size="27" font-weight="800" fill="#b45309" stroke="none">Filament lamp</text>
+
+          <line x1="585" y1="320" x2="645" y2="320"/>
+          <polygon points="645,284 645,356 705,320" fill="#fee2e2" stroke="#dc2626"/>
+          <line x1="705" y1="284" x2="705" y2="356" stroke="#dc2626"/>
+          <line x1="705" y1="320" x2="765" y2="320"/>
+          <line x1="686" y1="272" x2="718" y2="240" stroke="#dc2626" stroke-width="5" marker-end="url(#ledA)"/>
+          <line x1="712" y1="284" x2="744" y2="252" stroke="#dc2626" stroke-width="5" marker-end="url(#ledA)"/>
+          <text x="675" y="420" text-anchor="middle" font-size="27" font-weight="800" fill="#dc2626" stroke="none">LED (light out ↗)</text>
+
+          <line x1="855" y1="320" x2="905" y2="320"/>
+          <circle cx="965" cy="320" r="54" fill="#f0f9ff" stroke="#0284c7" stroke-width="4.5"/>
+          <rect x="920" y="298" width="90" height="44" fill="#fff" stroke="#0284c7" stroke-width="5"/>
+          <line x1="1025" y1="320" x2="1075" y2="320"/>
+          <line x1="890" y1="234" x2="922" y2="266" stroke="#0284c7" stroke-width="5" marker-end="url(#ldrA)"/>
+          <line x1="918" y1="224" x2="950" y2="256" stroke="#0284c7" stroke-width="5" marker-end="url(#ldrA)"/>
+          <text x="965" y="420" text-anchor="middle" font-size="27" font-weight="800" fill="#0284c7" stroke="none">LDR (light in ↘)</text>
+
+          <line x1="1165" y1="320" x2="1215" y2="320"/><rect x="1215" y="295" width="120" height="50" fill="#faf5ff" stroke="#7c3aed"/>
+          <line x1="1335" y1="320" x2="1385" y2="320"/>
+          <polyline points="1202,366 1234,366 1318,270" stroke="#7c3aed" stroke-width="6"/>
+          <text x="1275" y="420" text-anchor="middle" font-size="27" font-weight="800" fill="#7c3aed" stroke="none">Thermistor</text>
+        </g>
+      </svg>
+    <figcaption><b>Standard IGCSE circuit symbols:</b> note that <b>lamps and LEDs</b> glow whenever current flows, so either can be used as a simple <b>current indicator (2.12)</b> (arrows point <i>out</i> of an LED, and <i>in</i> towards an LDR!).</figcaption>
+  </figure>
+
+  <figure class="pic" data-nomatch style="margin:0 0 12px">
+    <svg viewBox="0 0 1440 282" role="img" aria-label="Close-up inside a copper wire showing fixed positive metal ions and negatively charged electrons drifting from negative to positive terminal" font-family="Barlow,Arial,sans-serif" style="width:100%;height:auto;display:block">
+        <defs>
+          <marker id="eAr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0284c7"/></marker>
+          <marker id="cAr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker>
+        </defs>
+        <rect x="130" y="64" width="1180" height="140" rx="22" fill="#fff7ed" stroke="#c2410c" stroke-width="6"/>
+        <text x="70" y="144" text-anchor="middle" font-size="48" font-weight="900" fill="#0284c7">−</text>
+        <text x="1370" y="144" text-anchor="middle" font-size="48" font-weight="900" fill="#dc2626">+</text>
+        <g fill="#fed7aa" stroke="#c2410c" stroke-width="4">
+          <circle cx="260" cy="134" r="32"/><circle cx="460" cy="134" r="32"/><circle cx="660" cy="134" r="32"/>
+          <circle cx="860" cy="134" r="32"/><circle cx="1060" cy="134" r="32"/><circle cx="1220" cy="134" r="32"/>
+        </g>
+        <g font-size="34" font-weight="900" fill="#9a3412" text-anchor="middle" dominant-baseline="central">
+          <text x="260" y="134">+</text><text x="460" y="134">+</text><text x="660" y="134">+</text>
+          <text x="860" y="134">+</text><text x="1060" y="134">+</text><text x="1220" y="134">+</text>
+        </g>
+        <g fill="#0284c7">
+          <circle cx="355" cy="96" r="16"/><circle cx="560" cy="170" r="16"/><circle cx="760" cy="98" r="16"/>
+          <circle cx="965" cy="170" r="16"/><circle cx="1145" cy="98" r="16"/>
+        </g>
+        <g font-size="24" font-weight="900" fill="#fff" text-anchor="middle" dominant-baseline="central">
+          <text x="355" y="96">e⁻</text><text x="560" y="170">e⁻</text><text x="760" y="98">e⁻</text>
+          <text x="965" y="170">e⁻</text><text x="1145" y="98">e⁻</text>
+        </g>
+        <line x1="280" y1="36" x2="640" y2="36" stroke="#0284c7" stroke-width="7" marker-end="url(#eAr)"/>
+        <text x="460" y="22" text-anchor="middle" font-size="25" font-weight="900" fill="#0284c7">Electron flow (− → +)</text>
+        <line x1="1160" y1="230" x2="800" y2="230" stroke="#dc2626" stroke-width="7" marker-end="url(#cAr)"/>
+        <text x="980" y="272" text-anchor="middle" font-size="25" font-weight="900" fill="#dc2626">Conventional current (+ → −)</text>
+      </svg>
+    <figcaption><b>Inside a metal conductor (2.16):</b> electric current in solid metals is a flow of <b>negatively charged electrons</b> drifting from <b>negative (−) to positive (+)</b> (whereas conventional current arrows point + → −).</figcaption>
+  </figure>
+
+  <div class="grid2" style="align-items:center">
+    <div class="key-box" style="margin:0">
+      <div class="callout-tag">Exact 1-mark definition (2.14)</div>
+      <p style="margin-bottom:4px"><b>Electric current</b> is the <b>rate of flow of electric charge</b> (1 A = 1 coulomb per second).</p>
+      <p style="margin-bottom:0;font-size:15px">Unit of charge: <b>coulomb (C)</b> · Resistance: <b>ohm (Ω)</b>.</p>
+    </div>
+    <div class="eq-card learn da-only" style="margin:0">
+      <span class="eq-tag">Double Award · Memorise · Charge &amp; current · 2.15</span>
+      <div class="eq-words"><span>charge (C) = current (A) × time (s)</span></div>
+      <div class="eq-sym"><i>Q</i> = <i>I</i> × <i>t</i></div>
+    </div>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="2" data-why="In solid metallic conductors, positive metal ions stay fixed in the lattice while negatively charged delocalised electrons flow; current is the rate of flow of charge.">
+      <div class="mq-stem">1. What particles carry electric current through a solid copper wire, and how is <b>current</b> defined?</div>
+      <div class="mq-opts">
+        <button>Positively charged protons — total energy stored in the battery</button>
+        <button>Positive copper ions — resistance divided by voltage</button>
+        <button>Negatively charged electrons — the rate of flow of charge</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq da-only" data-a="1" data-why="Convert 2.0 minutes = 120 s first! Q = I × t = 0.40 × 120 = 48 C.">
+      <div class="mq-stem">2. A current of <b>0.40 A</b> flows through a green LED for <b>2.0 minutes</b>. How much charge passes through the LED?</div>
+      <div class="mq-opts">
+        <button>0.80 C</button>
+        <button>48 C</button>
+        <button>300 C</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
 </section>
 
-<section class="step" id="s2" data-toc="I–V graphs &amp; sensors">
-  <h2>2. I–V characteristics, LDRs &amp; thermistors</h2>
-  <ul>
-    <li><strong>Fixed resistor:</strong> straight I–V line through (0,0) → constant R (at constant T).</li>
-    <li><strong>Filament lamp:</strong> curves flatter as T rises → lattice ions vibrate more → R increases.</li>
-    <li class="da-only"><strong>Diode:</strong> conducts in one direction only · <strong>LDR:</strong> brighter light → R drops · <strong>Thermistor:</strong> higher T → R drops.</li>
-  </ul>
+<!-- ==================== STEP 2: VOLTAGE (E = QV) & OHM'S LAW (V = IR) ==================== -->
+<section class="step" id="voltage-resistance" data-toc="V = IR &amp; E = QV">
+  <h2>Voltage, resistance (<span class="nt"><i>V = IR</i></span>)<span class="da-only"> &amp; energy per coulomb (<span class="nt"><i>E = QV</i></span>)</span> <span class="spec">2.10</span><span class="spec">2.13</span><span class="spec da-only">2.21</span></h2>
+  <p>Just like the height of a hydroelectric dam sets how much energy each kilogram of water transfers, <b>voltage (potential difference)</b> measures the energy transferred per coulomb of charge — while <b>resistance (Ω)</b> opposes the flow of current:</p>
+
+  <div class="grid2" style="align-items:center">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <figure class="pic cover" style="margin:0"><img class="rn-img" decoding="async" loading="lazy" src="img/pptx-hydro-dam.webp" alt="Water plunging down a tall hydroelectric dam spillway" style="height:175px"><figcaption><b>Voltage push:</b> higher p.d. transfers more joules per coulomb.</figcaption></figure>
+      <figure class="pic cover" style="margin:0"><img class="rn-img" decoding="async" loading="lazy" src="img/pptx-rheostat.webp" alt="Sliding laboratory variable resistor rheostat" style="height:175px"><figcaption><b>Qualitative rule (2.10):</b> at fixed <i>V</i>, <b>higher <i>R</i> → smaller current <i>I</i></b>!</figcaption></figure>
+    </div>
+    <div>
+      <div class="eq-card learn" style="margin:0 0 10px">
+        <span class="eq-tag">Memorise · Voltage, current &amp; resistance · 2.13</span>
+        <div class="eq-words"><span>voltage (V) = current (A) × resistance (Ω)</span></div>
+        <div class="eq-sym"><i>V</i> = <i>I</i> × <i>R</i></div>
+      </div>
+      <div class="eq-card learn da-only" style="margin:0">
+        <span class="eq-tag">Double Award · Memorise · Energy, charge &amp; voltage · 2.21</span>
+        <div class="eq-words"><span>energy transferred (J) = charge (C) × voltage (V)</span></div>
+        <div class="eq-sym"><i>E</i> = <i>Q</i> × <i>V</i></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="worked">
+    <div class="callout-tag">Worked example — Algebraic rearranging of V = IR<span class="da-only"> &amp; two-step Q = It → E = QV</span></div>
+    <p>A resistor connected across a <b>9.0 V</b> battery carries a current of <b>150 mA</b> for <b>40 s</b>. Calculate (a) its resistance in Ω<span class="da-only">, and (b) the total charge and energy transferred (DA)</span>.</p>
+    <ol>
+      <li><b>Convert milliamps to amps first:</b> 150 mA = 150 ÷ 1000 = <b>0.15 A</b>.</li>
+      <li><b>(a) Rearrange <i>V = I × R</i> algebraically:</b> <i>R</i> = <i>V</i> ÷ <i>I</i> = 9.0 ÷ 0.15 = <b>60 Ω</b>.</li>
+      <li class="da-only"><b>(b) Charge &amp; energy (DA):</b> <i>Q</i> = <i>I × t</i> = 0.15 × 40 = <b>6.0 C</b> → <i>E</i> = <i>Q × V</i> = 6.0 × 9.0 = <b>54 J</b>.</li>
+    </ol>
+    <details class="your-turn">
+      <summary>Now you try: a 2.2 kΩ resistor has 11 V across it. Calculate the current in A and mA (and how many joules 5.0 C of charge transfers across 11 V on DA).</summary>
+      <div class="yt-ans"><b>Convert kΩ → Ω:</b> 2.2 kΩ = 2200 Ω → <i>I</i> = <i>V</i> ÷ <i>R</i> = 11 ÷ 2200 = <b>0.0050 A = 5.0 mA</b>.<br><span class="da-only"><b>Energy (DA):</b> <i>E</i> = <i>Q × V</i> = 5.0 × 11 = <b>55 J</b>.</span></div>
+    </details>
+  </div>
+
+  <a class="linkcard" href="/interactive/dc-circuits/" target="_blank" rel="noopener"><span class="ic">⚡</span><span class="lt"><b>Interactive circuit bench</b>DC Circuits &amp; Ohm's Law Lab<small>Build test circuits with ammeters, voltmeters, variable resistors, lamps and diodes and watch live electron drift</small></span></a>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="0" data-why="At constant supply voltage, I = V ÷ R: sliding a variable resistor to a higher resistance decreases the current around the circuit (dimming a bulb).">
+      <div class="mq-stem">1. A variable resistor in series with a lamp and a 6 V cell is adjusted to a <b>higher resistance</b>. What happens to the current?</div>
+      <div class="mq-opts">
+        <button>Current decreases (and the lamp glows dimmer)</button>
+        <button>Current increases (and the lamp glows brighter)</button>
+        <button>Current stays unchanged because cell voltage is fixed</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="2" data-why="Rearrange V = I × R → R = V ÷ I = 12 ÷ 0.30 = 40 Ω.">
+      <div class="mq-stem">2. When the voltage across a heating coil is <b>12 V</b>, the current through it is <b>0.30 A</b>. What is its resistance?</div>
+      <div class="mq-opts">
+        <button>3.6 Ω</button>
+        <button>0.025 Ω</button>
+        <button>40 Ω</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
 </section>
 
+<!-- ==================== STEP 3: REQUIRED PRACTICAL — I–V CHARACTERISTICS ==================== -->
+<section class="step" id="iv-practical" data-toc="Practical: I–V graphs">
+  <h2>Practical: investigating <span class="nt"><i>I–V</i></span> curves for resistors, filament lamps<span class="da-only"> &amp; diodes</span> <span class="spec">2.9</span> <span class="chip">practical</span></h2>
+  <p>By wiring an <b>ammeter in series</b>, a <b>voltmeter in parallel</b> across the test component, and a <b>variable resistor</b> to sweep voltage in small steps (then reversing the battery leads for negative readings), we uncover three unmistakable <i>I–V</i> graph shapes:</p>
+
+  <div class="grid2" style="align-items:center">
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/ai-iv-circuit.webp" alt="School physics bench setup showing variable power pack, sliding rheostat, glowing filament lamp, ammeter in series and voltmeter in parallel">
+      <figcaption><b>Bench setup:</b> adjust the sliding rheostat (or variable power pack) to collect 6+ positive and 6+ negative (<i>V</i>, <i>I</i>) pairs.</figcaption>
+    </figure>
+    <figure class="pic" data-nomatch style="margin:0;background:#fff;padding:10px;border-radius:10px">
+      <svg viewBox="0 0 640 420" role="img" aria-label="Test circuit with battery, variable resistor, ammeter in series, component under test, and voltmeter in parallel" font-family="Barlow,Arial,sans-serif" style="width:100%;height:auto;display:block">
+          <g stroke="#1e293b" stroke-width="6" fill="none">
+            <polyline points="230,65 80,65 80,335 230,335"/>
+            <polyline points="410,65 560,65 560,335 410,335"/>
+            <line x1="230" y1="65" x2="295" y2="65"/><line x1="295" y1="30" x2="295" y2="100"/>
+            <line x1="322" y1="48" x2="322" y2="82" stroke-width="11"/><line x1="322" y1="65" x2="410" y2="65"/>
+            <circle cx="80" cy="200" r="36" fill="#eff6ff" stroke="#0284c7"/>
+            <rect x="536" y="145" width="48" height="110" fill="#fff"/>
+            <line x1="510" y1="240" x2="608" y2="155" stroke="#d97706"/>
+            <rect x="230" y="308" width="180" height="54" fill="#fffbeb" stroke="#d97706"/>
+            <polyline points="175,335 175,205 282,205" stroke="#15803d"/>
+            <polyline points="465,335 465,205 358,205" stroke="#15803d"/>
+            <circle cx="320" cy="205" r="36" fill="#f0fdf4" stroke="#15803d"/>
+          </g>
+          <text x="80" y="202" text-anchor="middle" dominant-baseline="central" font-size="34" font-weight="900" fill="#0284c7">A</text>
+          <text x="320" y="207" text-anchor="middle" dominant-baseline="central" font-size="34" font-weight="900" fill="#15803d">V</text>
+          <text x="320" y="337" text-anchor="middle" dominant-baseline="central" font-size="25" font-weight="900" fill="#b45309">Component</text>
+          <text x="320" y="24" text-anchor="middle" font-size="24" font-weight="800" fill="#334155">d.c. supply</text>
+          <text x="560" y="122" text-anchor="middle" font-size="22" font-weight="800" fill="#d97706">Var. R</text>
+        </svg>
+      <figcaption><b>Standard 4-mark circuit diagram (2.9):</b> <b>ammeter in series</b> (low <i>R</i>), <b>voltmeter in parallel</b> across component (very high <i>R</i>), plus <b>variable resistor</b>!</figcaption>
+    </figure>
+  </div>
+
+  <div class="lab-card" style="margin:14px 0">
+    <div class="lab-card-head"><img decoding="async" loading="lazy" src="img/p2c1-components.webp" alt="Resistor, lamp, LED, LDR and thermistor"><b>Practical 2.9 — Variables, negative quadrant &amp; diode protection</b></div>
+    <div class="prac-vars">
+      <div style="--vc:#1565c0"><b>Independent &amp; Dependent</b><b>Independent:</b> Voltage <i>V</i> across component (varied via rheostat &amp; swapping battery leads for −<i>V</i>). <b>Dependent:</b> Current <i>I</i> on ammeter.</div>
+      <div style="--vc:#005e22"><b>Fixed resistor control</b>Switch off between readings so the fixed resistor stays at <b>constant temperature</b> (obeys Ohm's law)!</div>
+      <div style="--vc:#c62828" class="da-only"><b>Diode protection (DA)</b>Use a sensitive <b>milliammeter</b> and keep a protective resistor in series so forward current above ~0.7 V doesn't burn out the diode!</div>
+    </div>
+  </div>
+
+  <div class="grid3" style="align-items:stretch">
+    <figure class="pic" data-nomatch style="margin:0;background:#fff;padding:8px;border-radius:10px">
+      <svg viewBox="0 0 460 360" role="img" aria-label="Ohmic fixed resistor I-V graph: straight line through origin, steeper line means lower resistance" font-family="Barlow,Arial,sans-serif" style="width:100%;height:auto;display:block">
+          <line x1="25" y1="180" x2="435" y2="180" stroke="#64748b" stroke-width="4"/>
+          <line x1="230" y1="20" x2="230" y2="340" stroke="#64748b" stroke-width="4"/>
+          <line x1="65" y1="315" x2="395" y2="45" stroke="#0284c7" stroke-width="7"/>
+          <line x1="120" y1="335" x2="340" y2="25" stroke="#15803d" stroke-width="5" stroke-dasharray="10 8"/>
+          <text x="432" y="168" text-anchor="end" font-size="28" font-weight="900" fill="#334155">V</text>
+          <text x="244" y="38" font-size="28" font-weight="900" fill="#334155">I</text>
+          <text x="348" y="36" text-anchor="middle" font-size="22" font-weight="800" fill="#15803d">Lower R</text>
+          <text x="424" y="96" text-anchor="end" font-size="22" font-weight="800" fill="#0284c7">Higher R</text>
+        </svg>
+      <figcaption><b>1. Wire / fixed resistor (at constant temp):</b> straight line through (0,0) — <b><i>I</i> ∝ <i>V</i></b>, resistance is <b>constant</b> (steeper line on <i>I–V</i> graph = <b>lower</b> <i>R</i>!).</figcaption>
+    </figure>
+    <figure class="pic" data-nomatch style="margin:0;background:#fff;padding:8px;border-radius:10px">
+      <svg viewBox="0 0 460 360" role="img" aria-label="Filament lamp I-V graph: S-shaped curve flattening as voltage increases" font-family="Barlow,Arial,sans-serif" style="width:100%;height:auto;display:block">
+          <line x1="25" y1="180" x2="435" y2="180" stroke="#64748b" stroke-width="4"/>
+          <line x1="230" y1="20" x2="230" y2="340" stroke="#64748b" stroke-width="4"/>
+          <path d="M40,280 Q175,274 230,180 Q285,86 420,80" fill="none" stroke="#d97706" stroke-width="8"/>
+          <text x="432" y="168" text-anchor="end" font-size="28" font-weight="900" fill="#334155">V</text>
+          <text x="244" y="38" font-size="28" font-weight="900" fill="#334155">I</text>
+          <text x="360" y="64" text-anchor="middle" font-size="22" font-weight="800" fill="#dc2626">Flatter → R rises!</text>
+        </svg>
+      <figcaption><b>2. Metal filament lamp:</b> S-curve flattening at high <i>V</i> — larger current <b>heats filament</b> → metal ions vibrate more → more electron collisions → <b><i>R</i> increases</b>!</figcaption>
+    </figure>
+    <figure class="pic da-only" data-nomatch style="margin:0;background:#fff;padding:8px;border-radius:10px">
+      <svg viewBox="0 0 460 360" role="img" aria-label="Diode I-V graph: zero current in reverse direction, steep rise above threshold voltage in forward direction" font-family="Barlow,Arial,sans-serif" style="width:100%;height:auto;display:block">
+          <line x1="25" y1="265" x2="435" y2="265" stroke="#64748b" stroke-width="4"/>
+          <line x1="230" y1="20" x2="230" y2="340" stroke="#64748b" stroke-width="4"/>
+          <path d="M40,265 L278,265 Q306,262 332,38" fill="none" stroke="#dc2626" stroke-width="8"/>
+          <text x="432" y="252" text-anchor="end" font-size="28" font-weight="900" fill="#334155">V</text>
+          <text x="244" y="38" font-size="28" font-weight="900" fill="#334155">I</text>
+          <text x="125" y="245" text-anchor="middle" font-size="22" font-weight="800" fill="#64748b">Huge R (I = 0)</text>
+          <text x="368" y="88" text-anchor="middle" font-size="22" font-weight="800" fill="#15803d">Low R</text>
+        </svg>
+      <figcaption><b>3. Semiconductor diode (DA):</b> conducts in <b>one direction only</b> — ultra-high <i>R</i> in reverse (<i>I</i> = 0); low <i>R</i> above ~0.7 V forward!</figcaption>
+    </figure>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="1" data-why="Higher current heats the tungsten filament; metal lattice ions vibrate with greater amplitude, colliding more frequently with drifting electrons so resistance increases.">
+      <div class="mq-stem">1. Why does the <i>I–V</i> graph of a <b>metal filament lamp</b> curve shallower as voltage increases?</div>
+      <div class="mq-opts">
+        <button>The filament cools down and its resistance drops to zero</button>
+        <button>Higher current heats the filament, making metal ions vibrate faster so resistance increases</button>
+        <button>The lamp turns into a semiconductor diode above 3 V</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="0" data-why="Ammeters have tiny resistance and go in series to measure current through the component; voltmeters have huge resistance and go in parallel across the component.">
+      <div class="mq-stem">2. How must an <b>ammeter</b> and a <b>voltmeter</b> be connected to measure the resistance of a component?</div>
+      <div class="mq-opts">
+        <button>Ammeter in series with the component; voltmeter in parallel across the component</button>
+        <button>Both ammeter and voltmeter in series</button>
+        <button>Ammeter in parallel; voltmeter in series</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== STEP 4: LDRs & THERMISTORS (DA) ==================== -->
+<section class="step da-only" id="ldr-thermistor" data-toc="LDRs &amp; thermistors (DA)">
+  <h2>Light-dependent resistors (LDRs) &amp; thermistors <span class="spec">2.11</span></h2>
+  <p>Automatic dusk streetlamps and hospital baby incubators rely on two semiconductor sensors whose resistance obeys the exact same memorable rule — <b>"MORE energy in (light or heat) = LESS resistance!"</b>:</p>
+
+  <div class="grid2" style="align-items:stretch">
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <figure class="pic cover" style="margin:0"><img class="rn-img" decoding="async" loading="lazy" src="img/pptx-ldr.webp" alt="Close-up of a real light-dependent resistor" style="height:135px"><figcaption><b>LDR sensor</b></figcaption></figure>
+        <figure class="pic cover" style="margin:0"><img class="rn-img" decoding="async" loading="lazy" src="img/pptx-street-lights.webp" alt="City street lights glowing automatically at dusk" style="height:135px"><figcaption><b>Automatic street lights</b></figcaption></figure>
+      </div>
+      <figure class="pic" data-nomatch style="margin:0;background:#fff;padding:8px;border-radius:10px">
+        <svg viewBox="0 0 420 220" role="img" aria-label="LDR graph showing resistance dropping steeply as light intensity increases" font-family="Barlow,Arial,sans-serif" style="width:100%;height:auto;display:block">
+          <line x1="56" y1="175" x2="395" y2="175" stroke="#64748b" stroke-width="4"/>
+          <line x1="56" y1="16" x2="56" y2="175" stroke="#64748b" stroke-width="4"/>
+          <path d="M72,28 Q132,146 385,162" fill="none" stroke="#d97706" stroke-width="7"/>
+          <text x="225" y="210" font-size="25" font-weight="800" fill="#334155" text-anchor="middle">Light intensity →</text>
+          <text x="30" y="100" font-size="26" font-weight="900" fill="#334155" text-anchor="middle">R</text>
+        </svg>
+        <figcaption><b>LDR rule:</b> <b>bright light → LOW resistance</b> (high current); <b>darkness → HIGH resistance</b>.</figcaption>
+      </figure>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <figure class="pic cover" style="margin:0"><img class="rn-img" decoding="async" loading="lazy" src="img/pptx-thermistor.webp" alt="Close-up of a real black bead thermistor" style="height:135px"><figcaption><b>NTC Thermistor</b></figcaption></figure>
+        <figure class="pic cover" style="margin:0"><img class="rn-img" decoding="async" loading="lazy" src="img/pptx-incubator.webp" alt="Hospital baby incubator using a thermistor to control exact temperature" style="height:135px"><figcaption><b>Thermostats &amp; incubators</b></figcaption></figure>
+      </div>
+      <figure class="pic" data-nomatch style="margin:0;background:#fff;padding:8px;border-radius:10px">
+        <svg viewBox="0 0 420 220" role="img" aria-label="Thermistor graph showing resistance dropping steeply as temperature increases" font-family="Barlow,Arial,sans-serif" style="width:100%;height:auto;display:block">
+          <line x1="56" y1="175" x2="395" y2="175" stroke="#64748b" stroke-width="4"/>
+          <line x1="56" y1="16" x2="56" y2="175" stroke="#64748b" stroke-width="4"/>
+          <path d="M72,28 Q132,146 385,162" fill="none" stroke="#dc2626" stroke-width="7"/>
+          <text x="225" y="210" font-size="25" font-weight="800" fill="#334155" text-anchor="middle">Temperature →</text>
+          <text x="30" y="100" font-size="26" font-weight="900" fill="#334155" text-anchor="middle">R</text>
+        </svg>
+        <figcaption><b>Thermistor rule:</b> <b>hot → LOW resistance</b> (opposite of a metal filament!); <b>cold → HIGH resistance</b>.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="worked">
+    <div class="callout-tag">Worked example — Explaining an LDR or thermistor sensor circuit</div>
+    <p>An LDR and a fixed ammeter are connected in series with a 6.0 V cell. Explain what happens to the ammeter reading when a bright torch is shone onto the LDR [2 marks].</p>
+    <ol>
+      <li><b>Effect on resistance [1]:</b> increasing light intensity causes the <b>resistance of the LDR to decrease</b>.</li>
+      <li><b>Effect on current [1]:</b> because supply voltage is constant and total circuit resistance falls, the <b>current (ammeter reading) increases</b> (<i>I = V ÷ R</i>).</li>
+    </ol>
+    <details class="your-turn">
+      <summary>Now you try: contrast what happens to resistance as temperature rises in (a) a metal tungsten filament versus (b) an NTC semiconductor thermistor.</summary>
+      <div class="yt-ans"><b>(a) Metal filament:</b> resistance <b>INCREASES</b> when hotter (ions vibrate faster, blocking electrons).<br><b>(b) NTC thermistor:</b> resistance <b>DECREASES</b> sharply when hotter (thermal energy releases many extra charge carriers in the semiconductor)!</div>
+    </details>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="2" data-why="In darkness, an LDR's resistance rises very high; when bright light shines on an LDR, its resistance drops low.">
+      <div class="mq-stem">1. How does the resistance of an <b>LDR</b> change as night falls and light intensity drops?</div>
+      <div class="mq-opts">
+        <button>Its resistance drops to zero</button>
+        <button>Its resistance stays constant</button>
+        <button>Its resistance increases to a high value</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="0" data-why="Heating a thermistor decreases its resistance; since V is constant, lower resistance allows a larger current to flow (I = V ÷ R).">
+      <div class="mq-stem">2. A thermistor connected across a constant 5 V battery is placed in a beaker of hot water. What happens to its resistance and current?</div>
+      <div class="mq-opts">
+        <button>Resistance decreases and current increases</button>
+        <button>Resistance increases and current decreases</button>
+        <button>Both resistance and current increase</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ==================== SUMMARY & END-OF-TOPIC TEST ==================== -->
 <section class="step" id="check" data-toc="Summary &amp; test">
   <h2>Summary &amp; end-of-topic test</h2>
   <div class="summary-box">
     <div class="callout-tag">Topic summary — the big picture</div>
     <ul class="pts">
-      <li><b>Core equations:</b> V = I × R (and DA: Q = I × t, E = Q × V).</li>
-      <li><b>I–V graphs:</b> straight line = constant R; curving lamp = hotter filament has higher R; diode = one-way.</li>
+      <li><b>Charge &amp; current (2.12, 2.14–2.16):</b> current in solid metals is a flow of <b>negatively charged electrons</b>; current is the <b>rate of flow of charge</b><span class="da-only"> (<b><i>Q</i> = <i>I</i> × <i>t</i></b> in C, with <i>t</i> in s — DA)</span>; lamps &amp; LEDs indicate current.</li>
+      <li><b>Ohm’s law &amp; voltage (2.10, 2.13, 2.21):</b> memorise <b><i>V</i> = <i>I</i> × <i>R</i></b> (higher <i>R</i> at constant <i>V</i> reduces <i>I</i>)<span class="da-only"> and <b><i>E</i> = <i>Q</i> × <i>V</i></b> (1 V = 1 J/C — DA)</span>.</li>
+      <li><b><i>I–V</i> practical &amp; graphs (2.9):</b> ammeter in series, voltmeter in parallel, variable resistor to vary <i>V</i>. <b>Fixed resistor</b> (constant temp) = straight line through origin; <b>filament lamp</b> = S-curve flattening (hotter filament → higher <i>R</i>)<span class="da-only">; <b>diode</b> (DA) = conducts in forward direction only</span>.</li>
+      <li class="da-only"><b>LDRs &amp; thermistors (2.11, DA):</b> brighter light → <b>LDR resistance decreases</b>; higher temperature → <b>thermistor resistance decreases</b>.</li>
     </ul>
   </div>
 
@@ -80,34 +450,32 @@
 
   <h3 style="margin-top:24px">Exam-style questions</h3>
   <p class="cap">Write your answer to each part before opening the mark scheme, then tick every mark point you earned.</p>
-  <div data-comp="examq" data-id="P2c-02"></div>
-  <div data-comp="examq" data-id="P2c-04"></div>
-  <div data-comp="examq" data-id="P2c-05"></div>
+  <div data-comp="examq" data-topic="P2c" data-ids="P2c-02,P2c-04,P2c-05"></div>
 
   <div class="next-hub">
     <h3>Keep practising Physics 2c1</h3>
-    <p style="font-size:15px">Lock current, voltage &amp; resistance into long-term memory with flashcards, practice questions and spaced review:</p>
+    <p style="font-size:15px">Lock these concepts, equations and practical methods into long-term memory with flashcards, exam practice, and printable worksheets:</p>
     <div class="next-links">
+      <a href="/lessons/physics/2b/">← Previous: 2b Mains electricity</a>
+      <a href="/lessons/physics/2c2/">📖 Next: 2c2 Series &amp; parallel circuits →</a>
+      <a href="/interactive/dc-circuits/">⚡ DC Circuits &amp; Ohm's Law Lab →</a>
+      <a href="/interactive/physics-equations/">📐 Physics Equations Trainer →</a>
       <a href="/Flashcards/?sub=P2c">🃏 Flashcards (2c) →</a>
       <a href="/quiz/practice.html?sub=P2c">📝 Practice Questions (2c) →</a>
       <a href="/breadventure/adventurer-mission.html?sub=P2c">⚔️ Breadventure Land (2c) →</a>
-      <a href="/interactive/physics-equations/">📐 Physics Equations Trainer →</a>
-      <a href="/interactive/physics-long-answer/">✍️ Physics 6-Markers →</a>
-      <a href="/lessons/physics/2c2/draft/">Next: 2c2 Series &amp; parallel circuits →</a>
-      <a href="deck.html">🎞 Open Class Slides</a>
-      <a href="/lessons/#physics">📚 All Physics lessons</a>
+      <a class="da-only" href="/printables/worksheets/physics/ks4/2c1_current_voltage_resistance.html">📄 Worksheet 2c1 (I, V &amp; R — DA)</a>
+      <a href="/printables/worksheets/physics/ks4/2c1_current_voltage_resistance_sa.html">📄 Worksheet 2c1 (Single Award)</a>
     </div>
   </div>
 </section>
 </main>
 
 <div id="qsrc">
-<div class="q" data-type="mc" data-a="3" data-why="Correct answer: The rate of flow of charge — a flow of negatively charged electrons."><p>What is electric current in a solid metallic wire?</p><ol><li>A flow of positively charged protons</li><li>A flow of neutral atoms</li><li>The voltage stored inside the battery</li><li>The rate of flow of charge — a flow of negatively charged electrons</li></ol></div>
-<div class="q" data-type="mc" data-a="3" data-da="1" data-why="Correct answer: 60 C."><p>A current of 3.0 A flows for 20 seconds. How much electric charge passes a point?</p><ol><li>0.15 C</li><li>23 C</li><li>6.7 C</li><li>60 C</li></ol></div>
-<div class="q" data-type="mc" data-a="3" data-why="Correct answer: 6.0 Ω."><p>A 12 V battery drives a current of 2.0 A through a resistor. What is the resistance?</p><ol><li>24 Ω</li><li>0.17 Ω</li><li>10 Ω</li><li>6.0 Ω</li></ol></div>
-<div class="q" data-type="mc" data-a="3" data-why="Correct answer: The filament gets hotter so its resistance increases."><p>Why does the I–V graph of a filament lamp curve flatter at higher voltages?</p><ol><li>The filament gets colder so its resistance drops</li><li>The battery runs out of charge</li><li>A filament lamp only conducts in one direction</li><li>The filament gets hotter so its resistance increases</li></ol></div>
-<div class="q" data-type="mc" data-a="2" data-da="1" data-why="Correct answer: Its resistance decreases."><p>What happens to the resistance of an LDR when light intensity INCREASES?</p><ol><li>Its resistance increases</li><li>Its resistance stays exactly constant</li><li>Its resistance decreases</li><li>It melts like a fuse</li></ol></div>
-<div class="q" data-type="mc" data-a="1" data-da="1" data-why="Correct answer: 60 J (E = Q × V)."><p>How much energy is transferred when 5.0 C of charge passes through a 12 V lamp?</p><ol><li>2.4 J</li><li>60 J (E = Q × V)</li><li>17 J</li><li>0.42 J</li></ol></div>
+  <div class="q" data-type="mc" data-a="1" data-why="Rearrange V = I × R algebraically: R = V ÷ I = 6.0 ÷ 0.25 = 24 Ω."><p>A potential difference of <b>6.0 V</b> drives a current of <b>0.25 A</b> through a lamp. What is the lamp’s resistance?</p><ol><li>1.5 Ω</li><li>24 Ω</li><li>0.042 Ω</li><li>6.25 Ω</li></ol></div>
+  <div class="q" data-type="mc" data-a="0" data-why="Electric current is defined as the rate of flow of electric charge, carried in solid metals by negatively charged electrons."><p>Which statement correctly describes electric current in a copper wire?</p><ol><li>It is the rate of flow of charge, carried by negatively charged electrons</li><li>It is the energy per coulomb, carried by positive copper nuclei</li><li>It is used up inside resistors so less current returns to the battery</li><li>It is carried by neutral neutrons drifting from + to −</li></ol></div>
+  <div class="q" data-type="mc" data-a="2" data-da="1" data-why="Convert 5.0 minutes = 300 s. Q = I × t = 0.60 × 300 = 180 C."><p>A current of <b>0.60 A</b> flows through a resistor for <b>5.0 minutes</b>. How much charge flows through the resistor?</p><ol><li>3.0 C</li><li>500 C</li><li>180 C</li><li>0.12 C</li></ol></div>
+  <div class="q" data-type="mc" data-a="3" data-da="1" data-why="Shining bright light on an LDR decreases its resistance; cooling a thermistor increases its resistance; diodes conduct in one direction only."><p>Which component’s resistance <b>decreases</b> when the temperature around it increases?</p><ol><li>Metal filament lamp</li><li>Light-dependent resistor in constant light</li><li>Fixed ohmic resistor</li><li>Thermistor</li></ol></div>
+  <div class="q" data-type="mc" data-a="1" data-da="1" data-why="E = Q × V = 15 × 12 = 180 J."><p>How much energy is transferred when <b>15 C</b> of charge passes through a <b>12 V</b> car battery?</p><ol><li>1.25 J</li><li>180 J</li><li>27 J</li><li>0.80 J</li></ol></div>
 </div>
 
 <script src="/js/diagrams.js"></script>

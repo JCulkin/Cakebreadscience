@@ -155,11 +155,12 @@ body.mode-steps .wrap > section.step.cur{display:block;animation:stepFade .18s e
 .wrap > section.step h2{
   font-family:'Barlow Condensed',Arial Narrow,sans-serif;
   font-weight:900;text-transform:uppercase;
-  font-size:clamp(28px,4.5vw,38px);line-height:1.04;
+  font-size:clamp(28px,4.5vw,38px);line-height:1.08;
   border-bottom:4px solid var(--acc);padding-bottom:6px;margin-bottom:16px;
-  display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;
 }
+.nt{text-transform:none;white-space:nowrap}
 .spec{
+  display:inline-block;vertical-align:middle;margin:2px 0 2px 5px;
   font:700 13px 'Barlow',Arial,sans-serif;letter-spacing:.6px;
   color:#fff;background:var(--acc);padding:2px 8px;border-radius:4px;
   text-transform:none;white-space:nowrap;
@@ -168,6 +169,7 @@ body.mode-steps .wrap > section.step.cur{display:block;animation:stepFade .18s e
 .spec a:hover{text-decoration:underline}
 .chip{
   display:inline-block;font:700 12px 'Barlow',Arial,sans-serif;
+  margin:2px 0 2px 5px;
   padding:2px 8px;border-radius:4px;background:#c62828;color:#fff;
   text-transform:uppercase;letter-spacing:.06em;vertical-align:middle;
 }

@@ -4,15 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>Physics 5c · Ideal gas molecules · Revision Notes · Cakebread Science</title>
+<title>Physics 5c · Ideal gas molecules · Cakebread Science</title>
 <script>if(location.hash==='#present')location.replace('deck.html'+location.search+'#present');</script>
 <link rel="icon" type="image/png" href="/favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/lessons/assets/study.css">
-<link rel="stylesheet" href="/lessons/tags.css">
 <link rel="stylesheet" href="/lessons/assets/exam-bank.css">
+<style>
+.rn-img{border:0!important;border-radius:10px;box-shadow:0 5px 16px rgba(0,0,0,.11)}
+
+</style>
 </head>
-<body class="subj-physics" data-status="draft" data-updated="2026-12-20" data-topic="physics/5c">
+<body class="subj-physics" data-status="draft" data-updated="2026-12-25" data-topic="physics/5c">
 <div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
 
 <header class="shead">
@@ -40,48 +43,241 @@
     <li><b>5.17</b><span>describe the Kelvin scale of temperature and be able to convert between the Kelvin and Celsius scales</span></li>
     <li><b>5.18</b><span>understand why an increase in temperature results in an increase in the average speed of gas molecules</span></li>
     <li><b>5.19</b><span>know that the Kelvin temperature of a gas is proportional to the average kinetic energy of its molecules</span></li>
-    <li><b>5.20</b><span>explain, for a fixed amount of gas, the qualitative relationship between:</span></li>
-    <li><b>5.21</b><span>use the relationship between the pressure and Kelvin temperature of a fixed mass of gas at constant volume</span></li>
-    <li><b>5.22</b><span>use the relationship between the pressure and volume of a fixed mass of gas at constant temperature</span></li>
+    <li><b>5.20</b><span>explain, for a fixed amount of gas, the qualitative relationship between: pressure and volume at constant temperature; pressure and Kelvin temperature at constant volume</span></li>
+    <li class="da-only"><b>5.21</b><span>use the relationship between the pressure and Kelvin temperature of a fixed mass of gas at constant volume</span></li>
+    <li class="da-only"><b>5.22</b><span>use the relationship between the pressure and volume of a fixed mass of gas at constant temperature</span></li>
   </ol>
 </details>
 
-<section class="step" id="s1" data-toc="Kinetic theory &amp;amp; Kelvin scale">
-  <h2>1. Kinetic theory &amp; Kelvin scale</h2>
-  <ul>
-      <li>Randomly moving gas molecules collide with container walls, exerting force per unit area (pressure).</li>
-      <li><strong>Absolute zero = −273 °C = 0 K</strong>. Convert: <strong>K = °C + 273</strong>.</li>
-      <li><strong>Kelvin temperature (T)</strong> is directly proportional to the <strong>average kinetic energy</strong> of gas molecules.</li>
-    </ul>
-</section>
 
-<section class="step da-only" id="s2" data-toc="Gas law equations (DA)">
-  <h2>2. Gas law equations</h2>
-  <ul>
-      <li><strong>Constant volume:</strong> <strong>p<sub>1</sub> ÷ T<sub>1</sub> = p<sub>2</sub> ÷ T<sub>2</sub></strong> (T MUST be in Kelvin!).</li>
-      <li><strong>Constant temperature (Boyle's law):</strong> <strong>p<sub>1</sub> × V<sub>1</sub> = p<sub>2</sub> × V<sub>2</sub></strong>.</li>
-    </ul>
-</section>
+<!-- ==================== STEP 1: KINETIC MODEL OF GAS PRESSURE ==================== -->
+<section class="step" id="gas-pressure-model" data-toc="Particle gas pressure">
+  <h2>Random gas motion, wall collisions &amp; qualitative gas rules <span class="spec">5.15</span><span class="spec">5.18</span><span class="spec">5.20</span></h2>
+  <p>Why does a soap bubble stay perfectly round and why does a warning label forbid throwing an "empty" aerosol can onto a bonfire? Trillions of fast, randomly moving gas molecules bombard every square centimetre of their container walls:</p>
 
-<section class="step" id="traps" data-toc="Common exam traps">
-  <h2>Common exam traps</h2>
-  <p>Watch out for these classic Edexcel IGCSE misconceptions — they cost marks every year:</p>
-  <div class="mistake-box">
-    <div class="callout-tag">Examiner warning — Avoid these traps</div>
+  <div class="grid3" style="align-items:stretch">
+    <figure class="pic" data-nomatch style="margin:0;background:#fff;padding:8px;border-radius:10px">
+      <svg viewBox="0 0 540 390" role="img" aria-label="Sealed rigid container with randomly moving gas particles colliding with the walls" font-family="Barlow,Arial,sans-serif" style="width:100%;height:auto;display:block">
+          <defs><marker id="gA" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker></defs>
+          <rect x="70" y="55" width="400" height="270" rx="16" fill="#eff6ff" stroke="#1e293b" stroke-width="8"/>
+          <g stroke="#dc2626" stroke-width="4" marker-end="url(#gA)">
+            <line x1="150" y1="125" x2="94" y2="85"/>
+            <line x1="270" y1="165" x2="345" y2="115"/>
+            <line x1="390" y1="145" x2="452" y2="132"/>
+            <line x1="215" y1="255" x2="175" y2="306"/>
+            <line x1="340" y1="245" x2="410" y2="275"/>
+          </g>
+          <g fill="#0284c7" stroke="#0369a1" stroke-width="3">
+            <circle cx="150" cy="125" r="14"/><circle cx="270" cy="165" r="14"/><circle cx="390" cy="145" r="14"/>
+            <circle cx="215" cy="255" r="14"/><circle cx="340" cy="245" r="14"/><circle cx="155" cy="210" r="14"/>
+          </g>
+          <text x="270" y="366" text-anchor="middle" font-size="22" font-weight="900" fill="#dc2626">Wall collisions → Force ÷ Area = Pressure</text>
+        </svg>
+      <figcaption><b>3-mark pressure mechanism (5.15):</b> random fast molecules collide with walls → each rebound exerts a tiny <b>force</b> → total force per unit area = <b>pressure (<i>p = F ÷ A</i>)</b>!</figcaption>
+    </figure>
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/pptx-aerosol.webp" alt="Pressurised aerosol spray can">
+      <figcaption><b>Heating at fixed volume (5.18, 5.20):</b> molecules move <b>faster</b> → hit walls <b>harder AND more frequently</b> → pressure rises (can explodes!).</figcaption>
+    </figure>
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/pptx-crisps-bag.webp" alt="Bag of crisps puffed up at low cabin air pressure on an airplane">
+      <figcaption><b>Volume vs pressure at fixed temp (5.20):</b> squeezing gas into a smaller volume crowds particles → <b>more frequent wall collisions</b> → higher <i>p</i>!</figcaption>
+    </figure>
+  </div>
+
+  <div class="key-box" style="margin-top:12px">
+    <div class="callout-tag">Exact wording checklist for 3-mark gas explanations (5.15, 5.20)</div>
     <ul class="pts" style="margin-bottom:0">
-      <li><b>Myth:</b> <i>“Use °C in p1/T1 = p2/T2”</i> — <b>Truth:</b> Gas laws require ABSOLUTE temperature in KELVIN (K = °C + 273); 0 K (−273 °C) is absolute zero where particle kinetic energy is zero.</li>
-      <li><b>Myth:</b> <i>“Heating a gas in a fixed box increases pressure because particles swell up”</i> — <b>Truth:</b> Particles move faster (higher average KE), so they hit the container walls MORE FREQUENTLY and HARDER, exerting a greater force per unit area.</li>
+      <li><b>Heating a fixed volume of gas:</b> molecules gain kinetic energy and move at higher <b>average speed</b> → collide with container walls <b>more frequently AND with greater force</b> → greater total force per unit area = <b>higher pressure</b>.</li>
+      <li><b>Decreasing volume at constant temperature:</b> average speed is <b>unchanged</b>, <i>but</i> molecules travel shorter distances in a smaller volume → <b>more frequent collisions per second per m<sup>2</sup> of wall</b> → <b>higher pressure</b>.</li>
     </ul>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="2" data-why="At constant temperature, average molecular speed and kinetic energy stay constant! Decreasing volume simply packs molecules closer so they hit the walls more frequently per unit area.">
+      <div class="mq-stem">1. Air trapped in a syringe is slowly compressed to half its volume at <b>constant room temperature</b>. Why does its pressure double?</div>
+      <div class="mq-opts">
+        <button>The molecules move twice as fast at constant temperature</button>
+        <button>Each air molecule swells to twice its volume</button>
+        <button>Molecules move at the same average speed in half the space, hitting each cm<sup>2</sup> of wall twice as frequently</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="0" data-why="Gas pressure on a container wall is caused by gas molecules colliding with the wall (not with each other!), exerting a force over the wall area.">
+      <div class="mq-stem">2. Which collisions actually create the outward <b>gas pressure</b> pushing on a balloon’s rubber wall?</div>
+      <div class="mq-opts">
+        <button>Gas molecules colliding with the inner walls of the balloon, exerting a force per unit area</button>
+        <button>Gas molecules colliding only with other gas molecules in the centre</button>
+        <button>Static repulsion between motionless gas atoms</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
   </div>
 </section>
 
+<!-- ==================== STEP 2: ABSOLUTE ZERO (-273 °C) & THE KELVIN SCALE ==================== -->
+<section class="step" id="kelvin-scale" data-toc="Absolute zero &amp; Kelvin">
+  <h2>Absolute zero (<span class="nt">−273 °C</span>), Kelvin temperature &amp; average kinetic energy <span class="spec">5.16</span><span class="spec">5.17</span><span class="spec">5.19</span></h2>
+  <p>Cool a sealed flask of gas and its pressure drops in a straight line — extrapolate that line backwards for <i>any</i> gas and every line hits zero pressure at the exact same floor of nature, <b>−273 °C (absolute zero, 0 K)</b>:</p>
+
+  <div class="grid3" style="align-items:stretch">
+    <figure class="pic" data-nomatch style="margin:0;background:#fff;padding:8px;border-radius:10px">
+      <svg viewBox="0 0 460 245" width="100%" height="250" role="img" aria-label="Pressure versus Celsius temperature graph extrapolated straight back to absolute zero at minus 273 degrees C" font-family="Barlow,Arial,sans-serif" style="width:100%;height:auto;display:block">
+          <line x1="236" y1="18" x2="236" y2="195" stroke="#64748b" stroke-width="4"/>
+          <line x1="20" y1="190" x2="438" y2="190" stroke="#64748b" stroke-width="4"/>
+          <line x1="60" y1="190" x2="236" y2="120" stroke="#dc2626" stroke-width="6" stroke-dasharray="10 6"/>
+          <line x1="236" y1="120" x2="412" y2="50" stroke="#0284c7" stroke-width="6"/>
+          <circle cx="60" cy="190" r="10" fill="#dc2626"/>
+          <g font-size="22" font-weight="800">
+            <text x="84" y="228" fill="#dc2626" text-anchor="middle">−273 °C (0 K)</text>
+            <text x="242" y="228" fill="#444" text-anchor="middle">0 °C (273 K)</text>
+            <text x="405" y="228" fill="#444" text-anchor="middle">T (°C)</text>
+            <text x="220" y="36" fill="#444" text-anchor="end">Pressure</text>
+          </g>
+        </svg>
+      <figcaption><b>Extrapolating to −273 °C (5.16):</b> at <b>absolute zero (0 K = −273 °C)</b>, particles have lost all random translational kinetic energy and exert zero pressure!</figcaption>
+    </figure>
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/pptx-crushed-bottle.webp" alt="Sealed plastic bottle crushed inward as the trapped air cooled and pressure dropped">
+      <figcaption><b>Cooled sealed bottle:</b> slower molecules hit inner walls weaker &amp; less often → outside air crushes it!</figcaption>
+    </figure>
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/p5c-balloon.webp" alt="Golden propane burner flame blasting into a hot-air balloon at dusk">
+      <figcaption><b>5.19 Golden Law:</b> <b>average kinetic energy ∝ Kelvin temperature <i>T</i></b> (NEVER Celsius!).</figcaption>
+    </figure>
+  </div>
+
+  <div class="eq-card learn" style="margin:12px 0">
+    <span class="eq-tag">Memorise · Celsius ↔ Kelvin conversion · 5.17</span>
+    <div class="eq-words"><span><i>T</i> (in K) = <i>θ</i> (in °C) + 273 &nbsp;&nbsp;|&nbsp;&nbsp; <i>θ</i> (in °C) = <i>T</i> (in K) − 273</span></div>
+    <div class="eq-sym">0 K = −273 °C &nbsp;·&nbsp; 273 K = 0 °C &nbsp;·&nbsp; 373 K = 100 °C</div>
+  </div>
+
+  <div class="worked">
+    <div class="callout-tag">Worked example — The "20 °C → 40 °C doubles KE" examiner trap!</div>
+    <p>A student heats helium gas from <b>27 °C to 54 °C</b> and claims: <i>"I doubled the temperature, so the average kinetic energy of the helium atoms doubled."</i> Prove mathematically why they are wrong, and find the Celsius temperature actually needed to double the average kinetic energy!</p>
+    <ol>
+      <li><b>Convert to Kelvin first (5.17, 5.19):</b> average KE is proportional to <b>Kelvin</b> temperature! 27 °C = 27 + 273 = <b>300 K</b>, whereas 54 °C = 54 + 273 = <b>327 K</b> (average KE only rose by 327 ÷ 300 = 1.09×, just 9%!).</li>
+      <li><b>Double the Kelvin temperature:</b> 2 × 300 K = <b>600 K</b> → convert back to Celsius: 600 − 273 = <b>327 °C</b>!</li>
+    </ol>
+    <details class="your-turn">
+      <summary>Now you try: convert (a) −73 °C into kelvins, and (b) 310 K (human body temperature) into °C. Notice: why do we write "310 K" with NO degree symbol?</summary>
+      <div class="yt-ans"><b>(a)</b> −73 + 273 = <b>200 K</b>.<br><b>(b)</b> 310 − 273 = <b>37 °C</b>. Kelvins are an absolute SI unit (like metres or joules), not a relative "degree" scale, so always write <b>K</b> (never <i>°K</i>)!</div>
+    </details>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="1" data-why="At absolute zero (−273 °C = 0 K), particles cannot lose any more kinetic energy — their random translational motion ceases, so no lower temperature can exist.">
+      <div class="mq-stem">1. Why is it physically impossible to cool any substance below <b>−273 °C (0 K)</b>?</div>
+      <div class="mq-opts">
+        <button>Thermometer glass always shatters at −273 °C</button>
+        <button>At −273 °C molecules have zero random kinetic energy — they cannot move any slower than stopped</button>
+        <button>Atoms turn into pure light waves at −273 °C</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="2" data-why="Convert 127 °C + 273 = 400 K! To halve average KE, halve Kelvin temperature: 400 ÷ 2 = 200 K → 200 − 273 = −73 °C.">
+      <div class="mq-stem">2. Gas in a cylinder is at <b>127 °C</b>. To what Celsius temperature must it be cooled to <b>halve</b> the average kinetic energy of its molecules?</div>
+      <div class="mq-opts">
+        <button>63.5 °C</button>
+        <button>0 °C</button>
+        <button>−73 °C (from 400 K down to 200 K!)</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== STEP 3: THE TWO QUANTITATIVE GAS LAWS (DA) + WEIRD STATES BEYOND IGCSE ==================== -->
+<section class="step" id="gas-laws" data-toc="Gas law equations &amp; plasma">
+  <h2>Gas law calculations<span class="da-only"> (<span class="nt"><i>p</i><sub>1</sub>/<i>T</i><sub>1</sub> = <i>p</i><sub>2</sub>/<i>T</i><sub>2</sub></span> &amp; <span class="nt"><i>p</i><sub>1</sub><i>V</i><sub>1</sub> = <i>p</i><sub>2</sub><i>V</i><sub>2</sub></span>)</span> &amp; exotic states <span class="spec">5.20</span><span class="spec da-only">5.21</span><span class="spec da-only">5.22</span></h2>
+  <p>For a <b>fixed mass of gas</b> (sealed container — zero leaks!), two given formula-sheet equations let Double Award students predict exact pressures, volumes, and temperatures anywhere from deep-sea scuba tanks to car tyres:</p>
+
+  <div class="da-block">
+    <span class="tag-pill da">Double Award only · 5.21 &amp; 5.22 — Both equations GIVEN on exam formula sheet</span>
+    <div class="grid2" style="align-items:stretch;margin-top:10px">
+      <div class="eq-card given" style="margin:0">
+        <span class="eq-tag">Given · Constant volume (rigid tank) · 5.21</span>
+        <div class="eq-words"><span>MUST convert <i>T</i><sub>1</sub> and <i>T</i><sub>2</sub> to <b>KELVIN (K)</b> first!</span></div>
+        <div class="eq-sym"><span class="eq-frac"><span><i>p</i><sub>1</sub></span><span><i>T</i><sub>1</sub></span></span><span>=</span><span class="eq-frac"><span><i>p</i><sub>2</sub></span><span><i>T</i><sub>2</sub></span></span></div>
+      </div>
+      <div class="eq-card given" style="margin:0">
+        <span class="eq-tag">Given · Constant temperature (Boyle's Law) · 5.22</span>
+        <div class="eq-words"><span>Units of <i>p</i> (Pa or kPa) &amp; <i>V</i> (m<sup>3</sup> or cm<sup>3</sup>) need only match on both sides!</span></div>
+        <div class="eq-sym"><i>p</i><sub>1</sub> × <i>V</i><sub>1</sub> = <i>p</i><sub>2</sub> × <i>V</i><sub>2</sub></div>
+      </div>
+    </div>
+
+    <div class="grid2" style="align-items:center;margin-top:12px">
+      <figure class="pic cover" style="margin:0">
+        <img class="rn-img" decoding="async" loading="lazy" src="img/pptx-bike-pump.webp" alt="Bicycle pump compressing air into a tyre" style="max-height:205px">
+        <figcaption><b>Boyle's Law (<i>p</i><sub>1</sub><i>V</i><sub>1</sub> = <i>p</i><sub>2</sub><i>V</i><sub>2</sub>):</b> <i>p</i> is inversely proportional to <i>V</i> at constant temperature.</figcaption>
+      </figure>
+      <div class="worked" style="margin:0">
+        <div class="callout-tag">Worked example — Tyre pressure on a hot motorway (5.21)</div>
+        <p>Air in a rigid car tyre has pressure <b>220 kPa</b> at <b>7 °C</b>. After motorway driving the air warms to <b>42 °C</b> (constant volume). Calculate the new pressure <i>p</i><sub>2</sub>.</p>
+        <ol>
+          <li><b>Convert °C → K FIRST:</b> <i>T</i><sub>1</sub> = 7 + 273 = <b>280 K</b>; <i>T</i><sub>2</sub> = 42 + 273 = <b>315 K</b>.</li>
+          <li><b>Rearrange <i>p</i><sub>1</sub>/<i>T</i><sub>1</sub> = <i>p</i><sub>2</sub>/<i>T</i><sub>2</sub>:</b> <i>p</i><sub>2</sub> = 220 × (315 ÷ 280) = <b>247.5 kPa</b>.</li>
+        </ol>
+        <details class="your-turn">
+          <summary>Now you try (Boyle's Law, 5.22): a 12 cm³ bubble of air at the bottom of a lake where total pressure is 300 kPa rises to the surface where pressure is 100 kPa (constant temperature). Find its new volume V₂!</summary>
+          <div class="yt-ans">Rearrange <i>p</i><sub>1</sub><i>V</i><sub>1</sub> = <i>p</i><sub>2</sub><i>V</i><sub>2</sub> → <i>V</i><sub>2</sub> = (300 × 12) ÷ 100 = <b>36 cm<sup>3</sup></b> (1/3 the pressure → 3× the volume!).</div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <details class="beyond-block" style="margin-top:14px">
+    <summary><span class="tag-pill beyond">Beyond IGCSE</span> Weird states of matter you meet every day — plasma, foams, gels &amp; oobleck!</summary>
+    <div class="grid2" style="align-items:center;margin-top:10px">
+      <figure class="pic cover" style="margin:0">
+        <img class="rn-img" decoding="async" loading="lazy" src="img/p5c-plasma.webp" alt="Glowing glass plasma globe emitting violet-blue ionised plasma filaments" style="max-height:190px">
+        <figcaption><b>Plasma (4th state of matter):</b> superheated gas stripped into positive ions + free electrons (stars, lightning &amp; plasma globes!).</figcaption>
+      </figure>
+      <ul class="pts" style="margin:0">
+        <li><b>Foams</b> (shaving foam, whipped cream, sponges): gas bubbles trapped inside a liquid or solid — squashes like a gas yet holds shape like a solid!</li>
+        <li><b>Gels &amp; colloids</b> (hair gel, jelly, fog): tiny droplets or a solid network trapping liquid inside.</li>
+        <li><b>Non-Newtonian fluids</b> (cornflour + water <i>oobleck</i>) &amp; <b>liquid crystals</b> (phone LCD screens): flow gently like liquids yet jam solid under sudden impact or align with electric fields!</li>
+      </ul>
+    </div>
+  </details>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq da-only" data-a="1" data-why="p₁V₁ = p₂V₂ → 120 × 50 = p₂ × 15 → p₂ = 6000 ÷ 15 = 400 kPa.">
+      <div class="mq-stem">1. A sealed syringe holds <b>50 cm<sup>3</sup></b> of gas at <b>120 kPa</b>. The plunger is pushed in slowly at constant temperature until the volume is <b>15 cm<sup>3</sup></b>. What is the new pressure?</div>
+      <div class="mq-opts">
+        <button>36 kPa</button>
+        <button>400 kPa</button>
+        <button>1800 kPa</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="0" data-why="Add 273 to convert °C → K: 27 + 273 = 300 K.">
+      <div class="mq-stem">2. What is a room temperature of <b>27 °C</b> expressed on the <b>Kelvin</b> scale?</div>
+      <div class="mq-opts">
+        <button>300 K</button>
+        <button>−246 K</button>
+        <button>273 K</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ==================== SUMMARY & END-OF-TOPIC TEST ==================== -->
 <section class="step" id="check" data-toc="Summary &amp; test">
   <h2>Summary &amp; end-of-topic test</h2>
   <div class="summary-box">
     <div class="callout-tag">Topic summary — the big picture</div>
     <ul class="pts">
-      <li><b>Kinetic theory &amp;amp; Kelvin scale:</b> Randomly moving gas molecules collide with container walls, exerting force per unit area (pressure).</li>
-      <li class="da-only"><b>Gas law equations:</b> <strong>Constant volume:</strong> <strong>p<sub>1</sub> ÷ T<sub>1</sub> = p<sub>2</sub> ÷ T<sub>2</sub></strong> (T MUST be in Kelvin!).</li>
+      <li><b>Particle gas pressure (5.15, 5.18, 5.20):</b> random gas molecules collide with container walls, exerting a force per unit area (<i>p = F ÷ A</i>). Higher temperature → faster molecules → harder &amp; more frequent wall collisions; smaller volume (fixed temp) → more frequent wall collisions.</li>
+      <li><b>Absolute zero &amp; Kelvin (5.16–5.17, 5.19):</b> <b>absolute zero = −273 °C = 0 K</b> (minimum/zero random kinetic energy); <b><i>T</i> (K) = <i>θ</i> (°C) + 273</b>. <b>Average kinetic energy is directly proportional to Kelvin temperature <i>T</i></b>.</li>
+      <li class="da-only"><b>Gas law equations (5.21–5.22, DA — both given):</b> for a fixed mass of gas, <b><i>p</i><sub>1</sub>/<i>T</i><sub>1</sub> = <i>p</i><sub>2</sub>/<i>T</i><sub>2</sub></b> at constant volume (<b>MUST use Kelvin!</b>) and <b><i>p</i><sub>1</sub><i>V</i><sub>1</sub> = <i>p</i><sub>2</sub><i>V</i><sub>2</sub></b> at constant temperature.</li>
     </ul>
   </div>
 
@@ -91,30 +287,30 @@
 
   <h3 style="margin-top:24px">Exam-style questions</h3>
   <p class="cap">Write your answer to each part before opening the mark scheme, then tick every mark point you earned.</p>
-  <div data-comp="examq" data-topic="P5c"></div>
+  <div data-comp="examq" data-topic="P5c" data-ids="P5c-01,P5c-03,P5c-04"></div>
 
   <div class="next-hub">
     <h3>Keep practising Physics 5c</h3>
-    <p style="font-size:15px">Lock ideal gas molecules into long-term memory with flashcards, practice questions and spaced review:</p>
+    <p style="font-size:15px">Lock these concepts, equations and practical methods into long-term memory with flashcards, exam practice, and printable worksheets:</p>
     <div class="next-links">
+      <a href="/lessons/physics/5b/">← Previous: 5b Density &amp; pressure</a>
+      <a href="/lessons/physics/6b/">📖 Next: 6b Magnetism →</a>
+      <a href="/interactive/physics-equations/">📐 Physics Equations Trainer →</a>
       <a href="/Flashcards/?sub=P5c">🃏 Flashcards (5c) →</a>
       <a href="/quiz/practice.html?sub=P5c">📝 Practice Questions (5c) →</a>
       <a href="/breadventure/adventurer-mission.html?sub=P5c">⚔️ Breadventure Land (5c) →</a>
-      <a href="/interactive/physics-equations/">📐 Physics Equations Trainer →</a>
-      <a href="/interactive/physics-long-answer/">✍️ Physics 6-Markers →</a>
-      <a href="deck.html">🎞 Open Class Slides</a>
-      <a href="/lessons/#physics">📚 All Physics lessons</a>
+      <a href="/printables/worksheets/physics/ks4/5c_ideal_gas_molecules.html">📄 Worksheet 5c (Ideal gas molecules)</a>
     </div>
   </div>
 </section>
 </main>
 
 <div id="qsrc">
-<div class="q" data-type="mc" data-a="3" data-why="Correct answer: Randomly moving molecules collide with the walls, exerting a force per unit area."><p>How do gas molecules create pressure on the walls of a sealed container?</p><ol><li>Gas molecules expand in size until they fill the box</li><li>Gas particles stick permanently to the walls</li><li>Gravity pulls gas molecules sideways</li><li>Randomly moving molecules collide with the walls, exerting a force per unit area</li></ol></div>
-<div class="q" data-type="mc" data-a="0" data-why="Correct answer: 300 K (27 + 273)."><p>What is 27 °C on the Kelvin temperature scale?</p><ol><li>300 K (27 + 273)</li><li>−246 K</li><li>27 K</li><li>273 K</li></ol></div>
-<div class="q" data-type="mc" data-a="2" data-why="Correct answer: The average kinetic energy of its molecules."><p>What is the Kelvin temperature of a gas directly proportional to?</p><ol><li>The volume of each individual molecule</li><li>The mass of the container</li><li>The average kinetic energy of its molecules</li><li>The colour of the gas</li></ol></div>
-<div class="q" data-type="mc" data-a="0" data-da="1" data-why="Correct answer: 600 kPa (p₁V₁ = p₂V₂)."><p>A fixed mass of gas at 200 kPa and volume 6.0 L is compressed at constant temperature to 2.0 L. What is its new pressure?</p><ol><li>600 kPa (p₁V₁ = p₂V₂)</li><li>67 kPa</li><li>200 kPa</li><li>1200 kPa</li></ol></div>
-<div class="q" data-type="mc" data-a="0" data-da="1" data-why="Correct answer: 200 kPa (p ∝ T in Kelvin)."><p>A sealed gas cylinder at 300 K has a pressure of 100 kPa. It is heated to 600 K at constant volume. What is the new pressure?</p><ol><li>200 kPa (p ∝ T in Kelvin)</li><li>50 kPa</li><li>100 kPa</li><li>400 kPa</li></ol></div>
+  <div class="q" data-type="mc" data-a="1" data-why="Absolute zero is −273 °C (0 K), where random translational motion and gas pressure drop to zero."><p>What is the value of <b>absolute zero</b> on the Celsius temperature scale?</p><ol><li>0 °C</li><li>−273 °C</li><li>+273 °C</li><li>−100 °C</li></ol></div>
+  <div class="q" data-type="mc" data-a="3" data-why="Spec 5.19: the Kelvin temperature of an ideal gas is directly proportional to the average kinetic energy of its molecules."><p>Doubling the <b>Kelvin temperature</b> of a sealed sample of gas from 250 K to 500 K doubles which molecular property?</p><ol><li>The mass of each gas molecule</li><li>The covalent bond length inside each molecule</li><li>The number of molecules in the flask</li><li>The average kinetic energy of the gas molecules</li></ol></div>
+  <div class="q" data-type="mc" data-a="0" data-why="Subtract 273 to convert K → °C: 77 − 273 = −196 °C."><p>Liquid nitrogen boils at <b>77 K</b>. What is this temperature in degrees Celsius?</p><ol><li>−196 °C</li><li>+350 °C</li><li>+196 °C</li><li>−77 °C</li></ol></div>
+  <div class="q" data-type="mc" data-a="2" data-da="1" data-why="Convert °C → K first: T₁ = 27 + 273 = 300 K; T₂ = 177 + 273 = 450 K. p₂ = p₁ × (T₂ ÷ T₁) = 100 × (450 ÷ 300) = 150 kPa."><p>A rigid steel cylinder holds gas at <b>100 kPa</b> and <b>27 °C</b>. It is heated to <b>177 °C</b> at constant volume. What is the new gas pressure?</p><ol><li>655 kPa</li><li>67 kPa</li><li>150 kPa</li><li>250 kPa</li></ol></div>
+  <div class="q" data-type="mc" data-a="1" data-da="1" data-why="Boyle’s Law at constant temperature: V₂ = (p₁ × V₁) ÷ p₂ = (400 × 6.0) ÷ 100 = 24 dm³."><p>A diving cylinder holds <b>6.0 dm<sup>3</sup></b> of compressed air at <b>400 kPa</b>. What volume would this air occupy at atmospheric pressure (<b>100 kPa</b>) at the same temperature?</p><ol><li>1.5 dm<sup>3</sup></li><li>24 dm<sup>3</sup></li><li>6.0 dm<sup>3</sup></li><li>2400 dm<sup>3</sup></li></ol></div>
 </div>
 
 <script src="/js/diagrams.js"></script>

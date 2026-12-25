@@ -4,63 +4,356 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>Chemistry 3a · Energetics · Revision Notes · Cakebread Science</title>
+<title>Chemistry 3a · Energetics · Cakebread Science</title>
+<script>if(location.hash==='#present')location.replace('deck.html'+location.search+'#present');</script>
 <link rel="icon" type="image/png" href="/favicon.png">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/lessons/assets/study.css">
-<link rel="stylesheet" href="/lessons/tags.css">
 <link rel="stylesheet" href="/lessons/assets/exam-bank.css">
+<style>
+.rn-img{border:0!important;border-radius:10px;box-shadow:0 5px 16px rgba(0,0,0,.11)}
+
+</style>
 </head>
-<body class="subj-chemistry" data-status="draft" data-updated="2026-12-20" data-topic="chemistry/3a">
+<body class="subj-chemistry" data-status="draft" data-updated="2026-12-25" data-topic="chemistry/3a">
 <div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
-<header class="lhead">
-  <div class="kick">IGCSE Chemistry · 3 Physical chemistry · Revision Notes</div>
-  <h1>3a Energetics</h1>
-  <div class="navrow"><a href="/lessons/">← All lessons</a><a href="deck.html">🎞 Class Slides</a></div>
+
+<header class="shead">
+  <div class="shead-in">
+    <div class="crumb">
+      <a href="/">🏠 Home</a>
+      <span>·</span>
+      <a href="/lessons/">← All lessons</a>
+      <span>·</span>
+      <a href="deck.html">🎞 Class Slides</a>
+      <span class="status-chip">Under review</span>
+    </div>
+    <div class="kick">IGCSE Chemistry · 3 Physical chemistry</div>
+    <h1>3a <span>Energetics</span></h1>
+  </div>
 </header>
 <div class="stripes"><i style="height:3px;background:var(--acc)"></i><i style="height:8px;background:var(--paper)"></i><i style="height:2px;background:#111"></i></div>
 
-<main class="study-wrap">
-  <section class="step" id="s1">
-    <h2>1. Exothermic and endothermic reactions</h2>
-    <ul>
-      <li><b>Exothermic reactions</b> give out heat energy to the surroundings, so the temperature of the surroundings <b>increases</b> (e.g. combustion, neutralisation, displacement, respiration).</li>
-      <li><b>Endothermic reactions</b> take in heat energy from the surroundings, so the temperature of the surroundings <b>decreases</b> (e.g. thermal decomposition, photosynthesis, dissolving ammonium nitrate, citric acid + sodium hydrogencarbonate).</li>
+<main class="wrap">
+<details class="specbox">
+  <summary>What you need to know (Edexcel IGCSE specification 3.1–3.4, 3.8)</summary>
+  <ol>
+    <li><b>3.1</b><span>know that chemical reactions in which heat energy is given out are described as exothermic and those in which heat energy is taken in are described as endothermic</span></li>
+    <li><b>3.2</b><span>describe simple calorimetry experiments for reactions such as combustion, displacement, dissolving and neutralisation</span></li>
+    <li><b>3.3</b><span>calculate the heat energy change from a measured temperature change using the expression Q = mcΔT</span></li>
+    <li class="da-only"><b>3.4</b><span>calculate the molar enthalpy change (ΔH) from the heat energy change Q</span></li>
+    <li><b>3.8</b><span>practical: investigate temperature changes accompanying some of the following types of change: salts dissolving in water; neutralisation reactions; displacement reactions; combustion reactions</span></li>
+  </ol>
+</details>
+
+
+<!-- ==================== STEP 1: EXOTHERMIC VS ENDOTHERMIC REACTIONS ==================== -->
+<section class="step" id="exo-endo" data-toc="Exothermic vs endothermic">
+  <h2>Exothermic &amp; endothermic reactions <span class="spec">3.1</span></h2>
+  <p>Under a thermal infrared camera, a neutralisation or combustion flask glows white-hot as chemical energy transfers out into the room — while an instant sports cold pack drops below freezing by pulling heat energy <i>in</i> from your skin:</p>
+
+  <div class="grid3" style="align-items:stretch">
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/pptx-thermal-flask.webp" alt="Real exothermic reaction foaming from a conical flask beside its thermal camera image reading +92.9 degrees C">
+      <figcaption><b>Exothermic (+92.9 °C):</b> transfers heat energy <b>out</b> to the surroundings so thermometer temperature <b>rises</b>.</figcaption>
+    </figure>
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/wiki-ice-pack.webp" alt="Instant cold pack that cools down rapidly using an endothermic dissolving reaction">
+      <figcaption><b>Endothermic cold pack:</b> takes heat energy <b>in</b> from the surroundings so thermometer temperature <b>falls</b>.</figcaption>
+    </figure>
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/wiki-fireworks.webp" alt="Bright exothermic fireworks exploding">
+      <figcaption><b>Everyday exothermic examples:</b> combustion, neutralisation, displacement, and aerobic respiration.</figcaption>
+    </figure>
+  </div>
+
+  <div class="table-scroll">
+    <table class="cmp">
+      <thead><tr><th>Feature</th><th>Exothermic reaction</th><th>Endothermic reaction</th></tr></thead>
+      <tbody>
+        <tr><th>Direction of heat transfer</th><td>Heat energy is <b>given out</b> to the surroundings</td><td>Heat energy is <b>taken in</b> from the surroundings</td></tr>
+        <tr><th>Thermometer reading</th><td>Temperature of surroundings / solution <b>increases (Δ<i>T</i> &gt; 0)</b></td><td>Temperature of surroundings / solution <b>decreases (Δ<i>T</i> &lt; 0)</b></td></tr>
+        <tr class="da-only"><th>Sign of enthalpy change (Δ<i>H</i>)</th><td><b style="color:#c8001e">Negative (Δ<i>H</i> = − kJ/mol)</b> — products have less energy than reactants</td><td><b style="color:#1565c0">Positive (Δ<i>H</i> = + kJ/mol)</b> — products have more energy than reactants</td></tr>
+        <tr><th>Classic IGCSE examples</th><td><b>Combustion</b> of fuels, <b>acid + alkali neutralisation</b>, <b>metal + acid / displacement</b>, adding water to anhydrous CuSO<sub>4</sub></td><td><b>Thermal decomposition</b> (e.g. CuCO<sub>3</sub>), <b>citric acid + sodium hydrogencarbonate</b>, dissolving NH<sub>4</sub>NO<sub>3</sub> in cold packs, photosynthesis</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="mistake-box">
+    <div class="callout-tag">Examiner trap — "The thermometer measures the SURROUNDINGS!"</div>
+    <p style="margin-bottom:0">When a solid dissolves or two solutions react in a cup, the <b>water and thermometer</b> are part of the <b>surroundings</b>! In an <b>exothermic</b> reaction, chemical energy leaves the reacting chemicals and warms the water, so the thermometer <b>rises</b>. Never think "heat leaves so it gets colder"!</p>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="1" data-why="Temperature dropped from 21.0 °C to 14.5 °C because the reacting chemicals absorbed thermal energy from the water — an endothermic reaction.">
+      <div class="mq-stem">1. Mixing solid ammonium nitrate with water causes the thermometer reading to fall from 21.0 °C to 14.5 °C. What type of change is this?</div>
+      <div class="mq-opts">
+        <button>Exothermic, because thermal energy was given out to the water</button>
+        <button>Endothermic, because thermal energy was taken in from the water</button>
+        <button>Neutralisation, because the temperature changed by 6.5 °C</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="0" data-why="Combustion, neutralisation (HCl + NaOH) and metal displacement (Zn + CuSO₄) are all exothermic; thermal decomposition of calcium carbonate requires continuous heating (endothermic).">
+      <div class="mq-stem">2. Which of these reactions is <b>endothermic</b>?</div>
+      <div class="mq-opts">
+        <button>Thermal decomposition of calcium carbonate into CaO + CO<sub>2</sub></button>
+        <button>Neutralisation of dilute hydrochloric acid by sodium hydroxide</button>
+        <button>Combustion of methane gas in a Bunsen burner</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== STEP 2: CALORIMETRY PRACTICALS ==================== -->
+<section class="step" id="calorimetry" data-toc="Practical: calorimetry">
+  <h2>Practical: calorimetry for solutions &amp; fuels <span class="spec">3.2</span><span class="spec">3.8</span> <span class="chip">practical</span></h2>
+  <p><b>Calorimetry</b> measures the heat energy transferred during a reaction by capturing that energy inside a known mass of water and recording its temperature change <b>Δ<i>T</i></b> — using two different setups depending on whether we are mixing solutions or burning a fuel:</p>
+
+  <div class="grid2" style="align-items:stretch">
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/c3a-cup-calorimeter.webp" alt="Polystyrene cup inside glass beaker with plastic lid, thermometer and glass stirring rod">
+      <figcaption><b>Setup A — Polystyrene cup (dissolving, neutralisation &amp; displacement):</b> expanded polystyrene traps air (thermal insulator), a <b>lid</b> cuts convection/evaporation loss, and a outer glass beaker prevents tipping.</figcaption>
+    </figure>
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/c3a-spirit-burner.webp" alt="Spirit burner heating water inside a clamped copper calorimeter can with a thermometer">
+      <figcaption><b>Setup B — Copper can calorimeter (combustion of liquid fuels):</b> conducting copper transfers flame heat straight into a weighed mass of water; re-weigh the spirit burner before and after to find mass of fuel burned.</figcaption>
+    </figure>
+  </div>
+
+  <div class="lab-card" style="margin:14px 0">
+    <div class="lab-card-head"><img decoding="async" loading="lazy" src="img/pptx-gas-burner.webp" alt="Blue combustion flame"><b>Required Practical 3.8 — Fair-test variables &amp; why fuel calorimetry reads low</b></div>
+    <div class="prac-vars">
+      <div style="--vc:#1565c0"><b>Solution cup method</b>Measure initial temp of liquid(s), add solid (in excess for displacement) or alkali, stir gently with lid on, record max/min temp</div>
+      <div style="--vc:#005e22"><b>Spirit burner method</b>Put 100 cm<sup>3</sup> (100 g) water in copper can, weigh burner + lid, heat water by ~20–30 °C, snuff flame with cap (stops evaporation!), re-weigh</div>
+      <div style="--vc:#c62828"><b>2 biggest fuel errors</b><b>1. Heat lost</b> to surrounding air &amp; copper can (use draught shield + lid); <b>2. Incomplete combustion</b> forming yellow smoky flame &amp; black soot (releases less heat)</div>
+    </div>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="2" data-why="Polystyrene is an excellent thermal insulator (trapped air pockets) with very low heat capacity, whereas a glass beaker or copper can conducts heat out to the bench and air.">
+      <div class="mq-stem">1. Why is a displacement reaction between zinc powder and copper(II) sulfate carried out in a <b>polystyrene cup with a lid</b> rather than an open glass beaker?</div>
+      <div class="mq-opts">
+        <button>Zinc reacts chemically with glass beakers</button>
+        <button>Polystyrene is a good thermal conductor so heat escapes faster</button>
+        <button>Polystyrene is a thermal insulator and the lid reduces heat loss by convection and evaporation</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="0" data-why="Volatile alcohols evaporate rapidly from the wick even after the flame is blown out; capping immediately stops fuel evaporating before re-weighing.">
+      <div class="mq-stem">2. In the spirit-burner combustion practical, why should you extinguish the flame by placing the <b>metal cap</b> straight over the wick before re-weighing?</div>
+      <div class="mq-opts">
+        <button>To stop volatile liquid alcohol evaporating from the warm wick before re-weighing</button>
+        <button>To force complete combustion inside the cap</button>
+        <button>To cool the water inside the copper calorimeter back to 20 °C</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== STEP 3: Q = mcΔT & MOLAR ENTHALPY ΔH ==================== -->
+<section class="step" id="calculations" data-toc="Q = mcΔT &amp; ΔH">
+  <h2>Calculating heat energy (<span class="nt"><i>Q = mc</i>Δ<i>T</i></span>)<span class="da-only"> &amp; molar enthalpy (<span class="nt">Δ<i>H</i></span>)</span> <span class="spec">3.3</span><span class="spec da-only">3.4</span></h2>
+  <p>Once you measure how much the water's temperature changed, one equation turns that temperature shift into <b>joules (J)</b> of thermal energy — and on Double Award, dividing by moles converts it into <b>kilojoules per mole (kJ/mol)</b>:</p>
+
+  <div class="grid2" style="align-items:center">
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/pptx-mole-beakers.webp" alt="Beakers each containing one mole of different pure substances">
+      <figcaption><b>Per gram of water → per mole of reactant:</b> <i>Q</i> measures heat gained by the water; Δ<i>H</i> scales that energy to 1 mole of limiting reactant.</figcaption>
+    </figure>
+    <div>
+      <div class="eq-card learn" style="margin:0 0 10px">
+        <span class="eq-tag">Heat energy transferred · 3.3</span>
+        <div class="eq-words"><span>heat energy (J) = mass of water (g) × 4.2 × temp change (°C)</span></div>
+        <div class="eq-sym"><i>Q</i> = <i>m</i> × <i>c</i> × Δ<i>T</i></div>
+      </div>
+      <div class="eq-card learn da-only" style="margin:0">
+        <span class="eq-tag">Double Award · Molar enthalpy change · 3.4</span>
+        <div class="eq-words"><span>Δ<i>H</i> (kJ/mol) = − <i>Q</i> (in kJ) ÷ moles reacted (<i>n</i>)</span></div>
+        <div class="eq-sym"><span>Δ<i>H</i> =</span><span class="eq-frac"><span>−<i>Q</i></span><span><i>n</i></span></span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mistake-box">
+    <div class="callout-tag">Number-one calculation trap — Which mass goes into Q = mcΔT?</div>
+    <ul class="pts" style="margin-bottom:0">
+      <li><b><i>m</i> in <i>Q = mc</i>Δ<i>T</i> is ALWAYS the mass of the WATER / SOLUTION being heated</b> (since density of water = 1.0 g/cm<sup>3</sup>, <b>100 cm<sup>3</sup> of water = 100 g</b>; mixing 25 cm<sup>3</sup> acid + 25 cm<sup>3</sup> alkali heats <b>50 g</b> of solution!). <b>NEVER</b> put the mass of alcohol burned or zinc powder added into <i>Q = mc</i>Δ<i>T</i>!</li>
+      <li class="da-only"><b>J → kJ &amp; the sign of Δ<i>H</i> (DA):</b> <i>Q = mc</i>Δ<i>T</i> gives <b>joules (J)</b> — divide by <b>1000</b> to get kJ, then attach a <b>minus sign (−)</b> if temperature rose (exothermic) or a <b>plus sign (+)</b> if temperature fell (endothermic)!</li>
     </ul>
-  </section>
+  </div>
 
-  <section class="step" id="s2">
-    <h2>2. Calorimetry practicals</h2>
-    <ul>
-      <li><b>Solution reactions</b> (neutralisation, displacement, dissolving): mix in an insulated <b>polystyrene cup</b> with a <b>lid</b> (standing in a glass beaker for stability), stir continuously, and measure the maximum temperature change.</li>
-      <li><b>Combustion of a fuel:</b> burn the fuel in a weighed spirit burner beneath a thin <b>copper can</b> holding a known mass of water; reweigh the burner afterwards to find the mass of fuel burned. Major sources of error are heat loss to the surrounding air and incomplete combustion.</li>
-    </ul>
-  </section>
-
-  <section class="step" id="s3">
-    <h2>3. Calculating Q and molar enthalpy change (ΔH)</h2>
-    <p><b>Q = m × c × ΔT</b>, where <b>Q</b> = heat energy transferred (J), <b>m</b> = mass of <b>water/solution heated</b> in g (1 cm<sup>3</sup> = 1 g), <b>c</b> = 4.2 J / (g °C), and <b>ΔT</b> = temperature change (°C).</p>
-    <div class="callout warn"><b>Exam trap:</b> Never substitute the mass of fuel burned for <b>m</b> — <b>m</b> is always the mass of water or aqueous solution whose temperature changed.</div>
-    <p class="da-only"><b>Double Award — Molar enthalpy change (ΔH):</b> convert Q to kJ (÷ 1000), divide by moles of fuel or limiting reactant (n = mass ÷ M<sub>r</sub>), and attach the sign: <b>− for exothermic</b> (T ↑) and <b>+ for endothermic</b> (T ↓).</p>
-  </section>
-
-  <section class="step" id="s4">
-    <details class="beyond-block">
-      <summary>Beyond IGCSE: Energy level profiles &amp; bond breaking vs making</summary>
-      <ul>
-        <li><b>Energy profiles:</b> In exothermic reactions products lie lower in energy than reactants (ΔH &lt; 0); in endothermic reactions products lie higher (ΔH &gt; 0). Both require an activation energy hump (E<sub>a</sub>) to start.</li>
-        <li><b>BENDO / MEXO:</b> Breaking bonds is endothermic (takes in energy); making bonds is exothermic (releases energy). ΔH = Σ(bonds broken) − Σ(bonds made).</li>
-      </ul>
+  <div class="worked">
+    <div class="callout-tag">Worked example — Fuel calorimetry (Q = mcΔT → ΔH in kJ/mol)</div>
+    <p>Burning <b>0.46 g</b> of ethanol (C<sub>2</sub>H<sub>5</sub>OH, <i>M</i><sub>r</sub> = 46) under a copper can heats <b>100 cm<sup>3</sup></b> of water from <b>20.0 °C to 45.0 °C</b> (<i>c</i> = 4.2 J/g °C). Calculate (a) the heat energy <i>Q</i> transferred to the water in J and kJ, and (b) <span class="da-only">(DA)</span> the molar enthalpy change Δ<i>H</i> in kJ/mol.</p>
+    <ol>
+      <li><b>(a) Heat gained by water:</b> <i>m</i><sub>water</sub> = 100 g, Δ<i>T</i> = 45.0 − 20.0 = 25.0 °C → <i>Q</i> = 100 × 4.2 × 25.0 = <b>10 500 J = 10.5 kJ</b>.</li>
+      <li class="da-only"><b>(b) Moles of ethanol burned (DA):</b> <i>n</i> = mass ÷ <i>M</i><sub>r</sub> = 0.46 ÷ 46 = <b>0.010 mol</b>.</li>
+      <li class="da-only"><b>Molar enthalpy change Δ<i>H</i> (DA):</b> Δ<i>H</i> = −<i>Q</i> ÷ <i>n</i> = −10.5 ÷ 0.010 = <b>−1050 kJ/mol</b> (negative because temperature rose!).</li>
+    </ol>
+    <details class="your-turn">
+      <summary>Now you try: excess zinc powder (3.0 g) is stirred into 50 cm³ of 0.50 mol/dm³ CuSO₄(aq) (0.025 mol CuSO₄) in a polystyrene cup. Temperature rises from 21.0 °C to 31.0 °C (c = 4.2 J/g °C). Find Q in kJ (and ΔH in kJ/mol for DA).</summary>
+      <div class="yt-ans"><b>1. Heat energy <i>Q</i>:</b> use <i>m</i> = <b>50 g</b> of solution (ignore the 3.0 g zinc!), Δ<i>T</i> = 10.0 °C → <i>Q</i> = 50 × 4.2 × 10.0 = <b>2100 J = 2.1 kJ</b>.<br><span class="da-only"><b>2. Molar enthalpy Δ<i>H</i> (DA):</b> limiting reactant is 0.025 mol CuSO<sub>4</sub> → Δ<i>H</i> = −2.1 ÷ 0.025 = <b>−84 kJ/mol</b>.</span></div>
     </details>
-  </section>
+  </div>
 
-  <section class="step" id="s5">
-    <h2>5. Exam practice</h2>
-    <div data-comp="examq" data-id="C3a-01"></div>
-    <div data-comp="examq" data-id="C3a-02"></div>
-    <div data-comp="examq" data-id="C3a-03"></div>
-  </section>
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="1" data-why="25 cm³ + 25 cm³ = 50 cm³ of aqueous solution (mass = 50 g), ΔT = 27.5 − 20.5 = 7.0 °C. Q = 50 × 4.2 × 7.0 = 1470 J.">
+      <div class="mq-stem">1. Mixing 25 cm<sup>3</sup> of HCl(aq) with 25 cm<sup>3</sup> of NaOH(aq) raises the temperature from 20.5 °C to 27.5 °C (<i>c</i> = 4.2 J/g °C). How much heat energy <i>Q</i> is released?</div>
+      <div class="mq-opts">
+        <button>735 J</button>
+        <button>1470 J</button>
+        <button>210 J</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq da-only" data-a="2" data-why="Q = 4.0 kJ for 0.020 mol, and temperature fell (endothermic = positive ΔH): ΔH = +4.0 ÷ 0.020 = +200 kJ/mol.">
+      <div class="mq-stem">2. Dissolving 0.020 mol of a salt absorbs 4000 J (4.0 kJ) from the water, making the temperature fall. What is Δ<i>H</i>?</div>
+      <div class="mq-opts">
+        <button>−200 kJ/mol</button>
+        <button>+80 kJ/mol</button>
+        <button>+200 kJ/mol</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== STEP 4: REACTION ENERGY PROFILES (DA + BEYOND BOND ENERGIES) ==================== -->
+<section class="step da-only" id="profiles" data-toc="Energy profiles (DA)">
+  <h2>Reaction energy level profiles <span class="spec">3.4</span></h2>
+  <p>An <b>energy level profile</b> plots the chemical energy stored in the particles as reactants climb over the <b>activation energy barrier (<i>E</i><sub>a</sub>)</b> and drop (or step up) to the products:</p>
+
+  <div class="grid2" style="align-items:stretch">
+    <figure class="pic" data-nomatch style="margin:0">
+      <svg viewBox="0 0 460 300" width="100%" height="290" aria-label="Exothermic reaction energy profile" style="width:100%;height:auto;display:block">
+          <line x1="48" y1="262" x2="435" y2="262" stroke="#111" stroke-width="3.5"/>
+          <line x1="48" y1="262" x2="48" y2="24" stroke="#111" stroke-width="3.5"/>
+          <text x="18" y="145" transform="rotate(-90 18 145)" text-anchor="middle" font-family="Barlow,Arial,sans-serif" font-size="22" font-weight="700" fill="#111">Energy</text>
+          <text x="242" y="292" text-anchor="middle" font-family="Barlow,Arial,sans-serif" font-size="22" font-weight="700" fill="#111">Progress</text>
+          <line x1="65" y1="120" x2="170" y2="120" stroke="#111" stroke-width="5"/>
+          <text x="118" y="108" text-anchor="middle" font-family="Barlow,Arial,sans-serif" font-size="22" font-weight="800" fill="#111">Reactants</text>
+          <line x1="170" y1="120" x2="340" y2="120" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="7,6"/>
+          <path d="M 170 120 C 205 120, 215 44, 245 44 C 280 44, 290 218, 330 218" fill="none" stroke="#c8001e" stroke-width="5.5"/>
+          <line x1="330" y1="218" x2="425" y2="218" stroke="#111" stroke-width="5"/>
+          <text x="378" y="205" text-anchor="middle" font-family="Barlow,Arial,sans-serif" font-size="22" font-weight="800" fill="#111">Products</text>
+          <line x1="245" y1="118" x2="245" y2="52" stroke="#d97706" stroke-width="4"/><polygon points="245,45 237,59 253,59" fill="#d97706"/>
+          <text x="234" y="88" text-anchor="end" font-family="Barlow,Arial,sans-serif" font-size="22" font-weight="800" fill="#d97706">Eₐ</text>
+          <line x1="315" y1="124" x2="315" y2="210" stroke="#c8001e" stroke-width="4"/><polygon points="315,217 307,203 323,203" fill="#c8001e"/>
+          <text x="280" y="176" text-anchor="end" font-family="Barlow,Arial,sans-serif" font-size="23" font-weight="800" fill="#c8001e">−ΔH</text>
+        </svg>
+      <figcaption><b>Exothermic profile (Δ<i>H</i> negative):</b> products sit <b>lower</b> than reactants; energy is released overall.</figcaption>
+    </figure>
+    <figure class="pic" data-nomatch style="margin:0">
+      <svg viewBox="0 0 460 300" width="100%" height="290" aria-label="Endothermic reaction energy profile" style="width:100%;height:auto;display:block">
+          <line x1="48" y1="262" x2="435" y2="262" stroke="#111" stroke-width="3.5"/>
+          <line x1="48" y1="262" x2="48" y2="24" stroke="#111" stroke-width="3.5"/>
+          <text x="18" y="145" transform="rotate(-90 18 145)" text-anchor="middle" font-family="Barlow,Arial,sans-serif" font-size="22" font-weight="700" fill="#111">Energy</text>
+          <text x="242" y="292" text-anchor="middle" font-family="Barlow,Arial,sans-serif" font-size="22" font-weight="700" fill="#111">Progress</text>
+          <line x1="65" y1="218" x2="170" y2="218" stroke="#111" stroke-width="5"/>
+          <text x="118" y="205" text-anchor="middle" font-family="Barlow,Arial,sans-serif" font-size="22" font-weight="800" fill="#111">Reactants</text>
+          <line x1="170" y1="218" x2="340" y2="218" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="7,6"/>
+          <path d="M 170 218 C 205 218, 220 44, 255 44 C 285 44, 295 118, 330 118" fill="none" stroke="#0284c7" stroke-width="5.5"/>
+          <line x1="330" y1="118" x2="425" y2="118" stroke="#111" stroke-width="5"/>
+          <text x="378" y="106" text-anchor="middle" font-family="Barlow,Arial,sans-serif" font-size="22" font-weight="800" fill="#111">Products</text>
+          <line x1="255" y1="214" x2="255" y2="52" stroke="#d97706" stroke-width="4"/><polygon points="255,45 247,59 263,59" fill="#d97706"/>
+          <text x="270" y="140" font-family="Barlow,Arial,sans-serif" font-size="22" font-weight="800" fill="#d97706">Eₐ</text>
+          <line x1="322" y1="214" x2="322" y2="126" stroke="#0284c7" stroke-width="4"/><polygon points="322,119 314,133 330,133" fill="#0284c7"/>
+          <text x="336" y="176" font-family="Barlow,Arial,sans-serif" font-size="23" font-weight="800" fill="#0284c7">+ΔH</text>
+        </svg>
+      <figcaption><b>Endothermic profile (Δ<i>H</i> positive):</b> products sit <b>higher</b> than reactants; energy is absorbed overall.</figcaption>
+    </figure>
+  </div>
+
+  <div class="worked">
+    <div class="callout-tag">Worked example — Labelling ΔH and E<sub>a</sub> arrows accurately</div>
+    <ol>
+      <li><b>Activation energy (<i>E</i><sub>a</sub>):</b> draw a single upward arrow strictly from the <b>reactants horizontal line UP to the very top of the curve peak</b> (minimum energy particles need for a successful collision).</li>
+      <li><b>Enthalpy change (Δ<i>H</i>):</b> draw a vertical arrow strictly from the <b>reactants level to the products level</b> (pointing <b>down</b> for exothermic −Δ<i>H</i>; pointing <b>up</b> for endothermic +Δ<i>H</i>).</li>
+    </ol>
+    <details class="your-turn">
+      <summary>Now you try: on an endothermic energy profile, which arrow is taller — the activation energy Eₐ or the enthalpy change +ΔH?</summary>
+      <div class="yt-ans"><b>Activation energy <i>E</i><sub>a</sub> is ALWAYS taller than +Δ<i>H</i></b>, because reactants must climb all the way up to the transition-state peak (above the products shelf) before dropping slightly onto the products level!</div>
+    </details>
+  </div>
+
+  <details class="beyond-block">
+    <summary><span class="tag-pill beyond">Beyond IGCSE</span> Why are reactions exothermic or endothermic? (Bond breaking vs bond making — BENDO / MEXO)</summary>
+    <p style="margin-top:8px"><b>Bond breaking is ENDOTHERMIC (BENDO)</b> — energy must be put in to pull bonded atoms apart. <b>Bond making is EXOTHERMIC (MEXO)</b> — energy is released when new bonds form. In an exothermic reaction, <b>more energy is released making new bonds in the products than is taken in breaking bonds in the reactants</b> (Δ<i>H</i> = Σ bonds broken − Σ bonds made &lt; 0).</p>
+  </details>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="0" data-why="In an exothermic reaction, thermal energy leaves the chemical system into the surroundings, so the products sit at a lower energy level than the reactants (ΔH < 0).">
+      <div class="mq-stem">1. On an exothermic reaction profile diagram, how does the energy level of the products compare with the reactants?</div>
+      <div class="mq-opts">
+        <button>Products are at a lower energy level than reactants (ΔH is negative)</button>
+        <button>Products are at a higher energy level than reactants (ΔH is positive)</button>
+        <button>Products and reactants are at the exact same energy level</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="1" data-why="Activation energy (Eₐ) is always measured vertically upwards from the reactants energy level to the highest peak of the curve.">
+      <div class="mq-stem">2. Between which two levels must the <b>activation energy (<i>E</i><sub>a</sub>)</b> arrow be drawn?</div>
+      <div class="mq-opts">
+        <button>From the products level up to the peak of the curve</button>
+        <button>From the reactants level up to the peak of the curve</button>
+        <button>From the x-axis baseline up to the products level</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ==================== SUMMARY & END-OF-TOPIC TEST ==================== -->
+<section class="step" id="check" data-toc="Summary &amp; test">
+  <h2>Summary &amp; end-of-topic test</h2>
+  <div class="summary-box">
+    <div class="callout-tag">Topic summary — the big picture</div>
+    <ul class="pts">
+      <li><b>Exothermic vs endothermic (3.1):</b> <b>exothermic</b> gives out heat to surroundings (temperature <b>rises</b><span class="da-only">, Δ<i>H</i> negative</span>); <b>endothermic</b> takes in heat from surroundings (temperature <b>falls</b><span class="da-only">, Δ<i>H</i> positive</span>).</li>
+      <li><b>Calorimetry practicals (3.2, 3.8):</b> use an insulated <b>polystyrene cup + lid</b> inside a beaker for solutions (neutralisation, displacement, dissolving), and a <b>copper can + draught shield</b> above a weighed spirit burner for liquid fuels (main errors: heat loss to air/can &amp; incomplete combustion).</li>
+      <li><b>Heat energy equation (3.3):</b> <b><i>Q</i> = <i>m</i> × <i>c</i> × Δ<i>T</i></b> in joules (J), where <b><i>m</i> is ALWAYS the mass of water / aqueous solution heated</b> (1 cm<sup>3</sup> = 1 g), never the solid or fuel mass.</li>
+      <li class="da-only"><b>Molar enthalpy &amp; profiles (3.4, DA):</b> <b>Δ<i>H</i> = −<i>Q</i> (in kJ) ÷ <i>n</i></b> in <b>kJ/mol</b>; on energy profiles, products sit below reactants for exothermic (−Δ<i>H</i>), and <i>E</i><sub>a</sub> points from reactants up to the curve peak.</li>
+    </ul>
+  </div>
+
+  <h3 class="test-head" style="margin-top:20px">End-of-topic test</h3>
+  <p style="margin-bottom:12px">Test yourself one question at a time without looking back — answer each question to unlock the next, or tap <b>Show all</b>.</p>
+  <div id="qs"></div>
+
+  <h3 style="margin-top:24px">Exam-style questions</h3>
+  <p class="cap">Write your answer to each part before opening the mark scheme, then tick every mark point you earned.</p>
+  <div data-comp="examq" data-topic="C3a" data-ids="C3a-01,C3a-02,C3a-03,C3a-04,C3a-05,C3a-06"></div>
+
+  <div class="next-hub">
+    <h3>Keep practising Chemistry 3a</h3>
+    <p style="font-size:15px">Lock these concepts, equations and practical methods into long-term memory with flashcards, exam practice, and printable worksheets:</p>
+    <div class="next-links">
+      <a href="/lessons/chemistry/2g/">← Previous: 2g Chemical tests</a>
+      <a href="/lessons/chemistry/3b/">📖 Next: 3b Rates of reaction →</a>
+      <a href="/Flashcards/?sub=C3a">🃏 Flashcards (3a) →</a>
+      <a href="/quiz/practice.html?sub=C3a">📝 Practice Questions (3a) →</a>
+      <a href="/breadventure/adventurer-mission.html?sub=C3a">⚔️ Breadventure Land (3a) →</a>
+      <a href="/printables/worksheets/chemistry/ks4/3a_energetics.html">📄 Worksheet 3a (Energetics)</a>
+    </div>
+  </div>
+</section>
 </main>
+
+<div id="qsrc">
+  <div class="q" data-type="mc" data-a="0" data-why="Exothermic reactions release thermal energy to the surroundings (the aqueous solution), making the thermometer reading rise."><p>When solid sodium hydroxide dissolves in water, the temperature rises from 19 °C to 34 °C. Which statement is correct?</p><ol><li>The process is exothermic because heat energy is given out to the water</li><li>The process is endothermic because heat energy is given out to the water</li><li>The process is endothermic because sodium hydroxide absorbs heat</li><li>No thermal energy was transferred</li></ol></div>
+  <div class="q" data-type="mc" data-a="2" data-why="m in Q = mcΔT is always the mass of water heated (200 g), ΔT = 50 − 20 = 30 °C: Q = 200 × 4.2 × 30 = 25 200 J."><p>Burning 0.80 g of methanol heats <b>200 g</b> of water in a copper can from <b>20 °C to 50 °C</b> (<i>c</i> = 4.2 J/g °C). How much heat energy <i>Q</i> is transferred to the water?</p><ol><li>100.8 J</li><li>16 800 J</li><li>25 200 J</li><li>42 000 J</li></ol></div>
+  <div class="q" data-type="mc" data-a="1" data-why="Heat escaping to the surrounding air and warming the copper can — plus incomplete combustion producing soot — means less heat reaches the water than theory predicts."><p>Why is the experimental value of heat released by a spirit burner always <b>smaller</b> than the data-book value?</p><ol><li>Water has a specific heat capacity higher than 4.2 J/g °C</li><li>Much heat is lost to the surrounding air and copper can, and incomplete combustion occurs</li><li>Polystyrene cups conduct heat too quickly into the flame</li><li>Evaporation of water increases the temperature reading</li></ol></div>
+  <div class="q" data-type="mc" data-a="0" data-da="1" data-why="Convert 6300 J = 6.3 kJ. Temperature rose (exothermic = negative sign): ΔH = −6.3 ÷ 0.030 = −210 kJ/mol."><p>In a displacement reaction, <b>0.030 mol</b> of copper(II) sulfate reacts with excess zinc, releasing <b>6300 J</b> of heat and raising the solution temperature. What is <b>Δ<i>H</i></b>?</p><ol><li>−210 kJ/mol</li><li>+210 kJ/mol</li><li>−210 000 kJ/mol</li><li>−189 kJ/mol</li></ol></div>
+  <div class="q" data-type="mc" data-a="3" data-da="1" data-why="Endothermic reactions absorb energy overall, so the products energy level sits higher than the reactants energy level (ΔH > 0)."><p>Which feature identifies an <b>endothermic</b> reaction on an energy level profile diagram?</p><ol><li>There is zero activation energy hump</li><li>The products sit lower than the reactants</li><li>ΔH points vertically downwards</li><li>The products sit at a higher energy level than the reactants</li></ol></div>
+</div>
 
 <script src="/js/diagrams.js"></script>
 <script src="/js/diagq.js"></script>

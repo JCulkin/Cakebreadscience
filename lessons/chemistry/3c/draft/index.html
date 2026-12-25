@@ -4,54 +4,265 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>Chemistry 3c · Reversible reactions · Revision Notes · Cakebread Science</title>
+<title>Chemistry 3c · Reversible reactions and equilibria · Cakebread Science</title>
+<script>if(location.hash==='#present')location.replace('deck.html'+location.search+'#present');</script>
 <link rel="icon" type="image/png" href="/favicon.png">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/lessons/assets/study.css">
-<link rel="stylesheet" href="/lessons/tags.css">
 <link rel="stylesheet" href="/lessons/assets/exam-bank.css">
+<style>
+.rn-img{border:0!important;border-radius:10px;box-shadow:0 5px 16px rgba(0,0,0,.11)}
+
+</style>
 </head>
-<body class="subj-chemistry" data-status="draft" data-updated="2026-12-20" data-topic="chemistry/3c">
+<body class="subj-chemistry" data-status="draft" data-updated="2026-12-25" data-topic="chemistry/3c">
 <div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
-<header class="lhead">
-  <div class="kick">IGCSE Chemistry · 3 Physical chemistry · Revision Notes</div>
-  <h1>3c Reversible reactions</h1>
-  <div class="navrow"><a href="/lessons/">← All lessons</a><a href="deck.html">🎞 Class Slides</a></div>
+
+<header class="shead">
+  <div class="shead-in">
+    <div class="crumb">
+      <a href="/">🏠 Home</a>
+      <span>·</span>
+      <a href="/lessons/">← All lessons</a>
+      <span>·</span>
+      <a href="deck.html">🎞 Class Slides</a>
+      <span class="status-chip">Under review</span>
+    </div>
+    <div class="kick">IGCSE Chemistry · 3 Physical chemistry</div>
+    <h1>3c <span>Reversible reactions and equilibria</span></h1>
+  </div>
 </header>
 <div class="stripes"><i style="height:3px;background:var(--acc)"></i><i style="height:8px;background:var(--paper)"></i><i style="height:2px;background:#111"></i></div>
 
-<main class="study-wrap">
-  <section class="step da-only" id="s1">
-    <h2>1. Reversible reactions &amp; the ⇌ symbol</h2>
-    <p>In a <b>reversible reaction</b>, products can react together to re-form the original reactants, shown by the <b>⇌</b> symbol. Forward and backward reactions always have <b>equal and opposite</b> energy changes (if forward is endothermic, backward is exothermic).</p>
-  </section>
+<main class="wrap">
+<details class="specbox">
+  <summary>What you need to know (Edexcel IGCSE specification 3.17–3.18)</summary>
+  <ol>
+    <li class="da-only"><b>3.17</b><span>know that some reactions are reversible and that this is indicated by the symbol ⇌ in equations</span></li>
+    <li class="da-only"><b>3.18</b><span>describe reversible reactions such as the dehydration of hydrated copper(II) sulfate and the effect of heat on ammonium chloride</span></li>
+  </ol>
+</details>
 
-  <section class="step da-only" id="s2">
-    <h2>2. Hydrated and anhydrous copper(II) sulfate</h2>
-    <p><b>CuSO<sub>4</sub>·5H<sub>2</sub>O(s) [blue] ⇌ CuSO<sub>4</sub>(s) [white] + 5H<sub>2</sub>O(l)</b></p>
-    <ul>
-      <li><b>Heating (forward):</b> endothermic dehydration removes water of crystallisation → bright blue crystals turn to chalk-white anhydrous powder.</li>
-      <li><b>Adding water (backward):</b> exothermic hydration releases heat → white powder turns back bright blue.</li>
+
+<!-- ==================== STEP 1: REVERSIBLE REACTIONS & THE ⇌ SYMBOL ==================== -->
+<section class="step" id="reversible" data-toc="Reversible reactions (DA)">
+  <div class="da-step-banner"><span class="tag-pill da">Double Award</span><span>Topic 3c (Reversible reactions, 3.17–3.18) is assessed on Double Award — Single Award students can review this overview or skip ahead.</span></div>
+  <h2>One-way vs reversible chemical reactions (<span class="nt">⇌</span>) <span class="spec">3.17</span></h2>
+  <p>Burn a match or bake a cake and there is no going back — yet in a <b>reversible chemical reaction</b>, the products can react together to re-form the original reactants, written with the double half-headed arrow <b>⇌</b>:</p>
+
+  <div class="grid2" style="align-items:stretch">
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/pptx-cuso4-hero.webp" alt="Vivid electric-blue hydrated copper(II) sulfate crystals on a dark background">
+      <figcaption><b>Reversible colour &amp; energy switch:</b> hydrated blue copper(II) sulfate can lose and regain its water of crystallisation endlessly.</figcaption>
+    </figure>
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/pptx-crystal-room.webp" alt="Roger Hiorns Seizure art installation coated in blue hydrated copper(II) sulfate crystals">
+      <figcaption><b>Hydrated lattice:</b> water molecules locked inside the crystal structure give CuSO<sub>4</sub>·5H<sub>2</sub>O its electric-blue colour.</figcaption>
+    </figure>
+  </div>
+
+  <div class="eqn-box">
+    <div class="eqn-box-tag">General reversible reaction &amp; energy conservation (3.17)</div>
+    <div class="eqn-box-main"><span class="eqn-side">A + B</span><span class="eqn-arr">⇌</span><span class="eqn-side">C + D</span></div>
+    <div class="eqn-box-sub"><b>Forward (→)</b> and <b>reverse / backward (←)</b> reactions have <b>equal and opposite</b> energy changes: if forward is <b>endothermic (+<i>x</i> kJ)</b>, reverse is <b>exothermic (−<i>x</i> kJ)</b>!</div>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="1" data-why="The reversible arrow ⇌ indicates that products can react in the reverse direction to re-form the original reactants.">
+      <div class="mq-stem">1. What does the symbol <b>⇌</b> in a chemical equation tell you?</div>
+      <div class="mq-opts">
+        <button>A catalyst is required for the reaction to start</button>
+        <button>The reaction is reversible — it can proceed in both the forward and reverse directions</button>
+        <button>Both products are gases escaping into the air</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="0" data-why="By conservation of energy, if the forward reaction absorbs +90 kJ/mol (endothermic), the reverse reaction releases the exact same −90 kJ/mol (exothermic).">
+      <div class="mq-stem">2. If the forward direction of a reversible reaction is endothermic (Δ<i>H</i> = +90 kJ/mol), what is Δ<i>H</i> for the reverse reaction?</div>
+      <div class="mq-opts">
+        <button>Exothermic, releasing −90 kJ/mol</button>
+        <button>Endothermic, absorbing +90 kJ/mol</button>
+        <button>Zero (0 kJ/mol)</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== STEP 2: EXAMPLE 1 — HYDRATED COPPER(II) SULFATE ==================== -->
+<section class="step da-only" id="copper-sulfate" data-toc="Copper(II) sulfate (DA)">
+  <h2>Reversible reaction 1: hydrated copper(II) sulfate <span class="spec">3.18</span></h2>
+  <p>Blue crystals of <b>hydrated copper(II) sulfate</b> contain five water molecules chemically bound per formula unit (<b>water of crystallisation</b>, written with a raised dot <b>·5H<sub>2</sub>O</b>) — heating drives that water off, and adding water brings the colour and heat straight back:</p>
+
+  <div class="grid2" style="align-items:stretch">
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/pptx-cuso4-cluster.webp" alt="Cluster of real hydrated blue copper(II) sulfate crystals">
+      <figcaption><b>Hydrated CuSO<sub>4</sub>·5H<sub>2</sub>O(s):</b> <b>blue</b> crystals containing water of crystallisation.</figcaption>
+    </figure>
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/c3c-cuso4.webp" alt="Blue hydrated copper(II) sulfate crystals beside white anhydrous copper(II) sulfate powder turning blue as water is added">
+      <figcaption><b>Anhydrous CuSO<sub>4</sub>(s) + water:</b> adding water to the <b>white</b> powder turns it <b>blue</b> and makes the tube feel <b>very hot</b>!</figcaption>
+    </figure>
+  </div>
+
+  <div class="eqn-box sym">
+    <div class="eqn-box-tag">Memorise word, symbol, colours &amp; energy directions (3.18)</div>
+    <div class="eqn-box-main"><span class="eqn-side" style="color:#0284c7">CuSO<sub>4</sub>·5H<sub>2</sub>O(s) [BLUE]</span><span class="eqn-arr">⇌</span><span class="eqn-side">CuSO<sub>4</sub>(s) [WHITE] + 5H<sub>2</sub>O(l)</span></div>
+    <div class="eqn-box-sub"><b>Forward (dehydration = heat strongly):</b> <b>endothermic</b> — blue crystals crumble to white powder &amp; steam condenses at mouth of tube.<br><b>Reverse (hydration = add drops of water):</b> <b>exothermic</b> — white powder turns blue &amp; releases heat (temperature rises sharply!).</div>
+  </div>
+
+  <div class="worked">
+    <div class="callout-tag">Worked example — Two observations in the reverse reaction</div>
+    <p>An exam question asks: <i>"Give <b>two</b> observations when a few drops of cold water are added to white anhydrous copper(II) sulfate powder."</i> [2 marks]</p>
+    <ol>
+      <li><b>Colour observation [1]:</b> the <b>white solid turns blue</b>.</li>
+      <li><b>Thermal observation [1]:</b> <b>heat is given out / temperature rises</b> (or steam/hissing is seen because hydration is strongly exothermic!).</li>
+    </ol>
+    <details class="your-turn">
+      <summary>Now you try: how does gently heating blue CuSO₄·5H₂O in a tilted boiling tube prove BOTH products of the forward reaction?</summary>
+      <div class="yt-ans"><b>1. Solid left at the hot base:</b> blue crystals turn into a <b>white powder</b> (anhydrous CuSO<sub>4</sub>).<br><b>2. Liquid at the cooler mouth of the tilted tube:</b> colourless droplets condense (water, H<sub>2</sub>O — tilting stops condensed water running back onto the hot glass and cracking the tube!).</div>
+    </details>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="2" data-why="'Anhydrous' literally means 'without water' (white CuSO₄); 'hydrated' means containing water of crystallisation (blue CuSO₄·5H₂O).">
+      <div class="mq-stem">1. What is the exact meaning of the term <b>anhydrous</b>?</div>
+      <div class="mq-opts">
+        <button>Dissolved in excess water to form a clear solution</button>
+        <button>Containing five molecules of water of crystallisation</button>
+        <button>Containing no water (water of crystallisation has been removed)</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="1" data-why="Forward dehydration requires continuous Bunsen heating (endothermic), so reverse hydration (adding water to white CuSO₄) must be exothermic.">
+      <div class="mq-stem">2. Which row correctly describes adding drops of water to white anhydrous copper(II) sulfate?</div>
+      <div class="mq-opts">
+        <button>White → blue | Endothermic (temperature falls)</button>
+        <button>White → blue | Exothermic (temperature rises)</button>
+        <button>Blue → white | Exothermic (temperature rises)</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== STEP 3: EXAMPLE 2 — HEATING AMMONIUM CHLORIDE ==================== -->
+<section class="step da-only" id="ammonium-chloride" data-toc="Ammonium chloride (DA)">
+  <h2>Reversible reaction 2: heating ammonium chloride <span class="spec">3.18</span></h2>
+  <p>Heat white solid <b>ammonium chloride (NH<sub>4</sub>Cl)</b> at the bottom of a boiling tube and it seems to vanish into thin air — then mysteriously reappears as a crisp <b>white solid ring</b> higher up on the cooler glass wall:</p>
+
+  <div class="grid3" style="align-items:stretch">
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/wiki-nh4cl-crystals.webp" alt="White crystalline ammonium chloride salt">
+      <figcaption><b>Ammonium chloride, NH<sub>4</sub>Cl(s):</b> a white ionic salt built from NH<sub>4</sub><sup>+</sup> and Cl<sup>−</sup> ions.</figcaption>
+    </figure>
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/c3c-nh4cl.webp" alt="Tilted boiling tube heated over blue Bunsen flame showing white NH4Cl decomposing at bottom and reforming a white solid ring at the cool top">
+      <figcaption><b>Hot base → cool upper wall:</b> decomposes into invisible NH<sub>3</sub>(g) + HCl(g) at the bottom; recombines into a <b>white ring</b> at the cooler top!</figcaption>
+    </figure>
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/wiki-iodine-crystals.webp" alt="Shiny dark-grey solid iodine crystals">
+      <figcaption><b>Contrast — Iodine, I<sub>2</sub>(s) → I<sub>2</sub>(g):</b> iodine <i>sublimes</i> physically (still I<sub>2</sub> molecules!), whereas NH<sub>4</sub>Cl breaks chemical bonds!</figcaption>
+    </figure>
+  </div>
+
+  <div class="eqn-box sym">
+    <div class="eqn-box-tag">Thermal decomposition &amp; recombination of ammonium chloride (3.18)</div>
+    <div class="eqn-box-main"><span class="eqn-side">NH<sub>4</sub>Cl(s) [white solid]</span><span class="eqn-arr">⇌</span><span class="eqn-side">NH<sub>3</sub>(g) + HCl(g) [colourless gases]</span></div>
+    <div class="eqn-box-sub"><b>Hot bottom of tube (forward, endothermic):</b> thermal decomposition into ammonia gas + hydrogen chloride gas.<br><b>Cooler upper glass (reverse, exothermic):</b> NH<sub>3</sub>(g) and HCl(g) react back together to form white solid NH<sub>4</sub>Cl(s).</div>
+  </div>
+
+  <div class="mistake-box">
+    <div class="callout-tag">Number-one examiner trap — NEVER call heating NH<sub>4</sub>Cl "sublimation"!</div>
+    <p style="margin-bottom:0"><b>Sublimation</b> is a <i>physical</i> state change where the exact same substance goes from solid → gas (like solid I<sub>2</sub>(s) → purple I<sub>2</sub>(g), or dry ice CO<sub>2</sub>(s) → CO<sub>2</sub>(g)). Heating <b>NH<sub>4</sub>Cl</b> is a <b>reversible chemical reaction</b>: chemical bonds break to make <b>two completely new gases (NH<sub>3</sub> and HCl)</b>, which chemically react again on cooling!</p>
+  </div>
+
+  <div class="worked">
+    <div class="callout-tag">Worked example — Damp litmus paper at the mouth of the NH<sub>4</sub>Cl tube</div>
+    <p>A student holds a strip of <b>damp universal / red-and-blue litmus paper</b> at the open mouth of a boiling tube while heating solid NH<sub>4</sub>Cl. It turns <b>blue first</b>, and then turns <b>red</b> a few seconds later. Explain why!</p>
+    <ol>
+      <li><b>Compare molecular masses (<i>M</i><sub>r</sub>):</b> alkaline <b>ammonia, NH<sub>3</sub></b> has <i>M</i><sub>r</sub> = 14 + 3 = <b>17</b>, whereas acidic <b>hydrogen chloride, HCl</b> has <i>M</i><sub>r</sub> = 1 + 35.5 = <b>36.5</b>.</li>
+      <li><b>Faster diffusion of lighter gas:</b> lighter NH<sub>3</sub> molecules diffuse up the tube faster and reach the damp litmus first, turning it <b>blue</b>; heavier HCl molecules arrive shortly afterwards and turn the paper <b>red</b> (proving two separate gases formed!).</li>
+    </ol>
+    <details class="your-turn">
+      <summary>Now you try: why should heating ammonium chloride in an open boiling tube be done in a fume cupboard or well-ventilated lab?</summary>
+      <div class="yt-ans">Some pungent alkaline <b>ammonia gas, NH<sub>3</sub>(g)</b> and corrosive acidic <b>hydrogen chloride gas, HCl(g)</b> escape out of the open mouth of the tube before recombining — both gases irritate eyes and lungs.</div>
+    </details>
+  </div>
+
+  <details class="beyond-block">
+    <summary><span class="tag-pill beyond">Beyond IGCSE</span> What happens if you seal a reversible reaction inside a closed container? (Dynamic equilibrium)</summary>
+    <p style="margin-top:8px">In a <b>sealed (closed) container</b> where no gases can escape, a reversible reaction reaches <b>dynamic equilibrium</b>: both forward and reverse reactions keep happening at the <b>exact same rate</b>, so the concentrations of reactants and products stay <b>constant</b> (note: constant, <i>not</i> necessarily equal!).</p>
+  </details>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="2" data-why="NH₄Cl thermally decomposes into two different chemical compounds — NH₃(g) and HCl(g) — at the hot base, which then chemically recombine into NH₄Cl(s) on the cooler upper glass.">
+      <div class="mq-stem">1. Why is heating solid ammonium chloride classified as a <b>reversible chemical reaction</b> rather than physical sublimation?</div>
+      <div class="mq-opts">
+        <button>Ammonium chloride melts into a blue liquid before boiling</button>
+        <button>Gaseous NH<sub>4</sub>Cl molecules stay bonded together in the vapour</button>
+        <button>It chemically decomposes into two new gases (NH<sub>3</sub> and HCl) which react back together on cooling</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="0" data-why="White solid NH₄Cl disappears from the hot bottom (forming colourless NH₃ + HCl gases) and re-forms as a white solid ring on the cooler upper wall of the boiling tube.">
+      <div class="mq-stem">2. What is seen on the cooler upper walls of the boiling tube when white ammonium chloride is heated at the bottom?</div>
+      <div class="mq-opts">
+        <button>A white solid ring of re-formed ammonium chloride</button>
+        <button>Bright blue hydrated crystals</button>
+        <button>Purple iodine crystals</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ==================== SUMMARY & END-OF-TOPIC TEST ==================== -->
+<section class="step" id="check" data-toc="Summary &amp; test">
+  <h2>Summary &amp; end-of-topic test</h2>
+  <div class="summary-box">
+    <div class="callout-tag">Topic summary — the big picture</div>
+    <ul class="pts">
+      <li class="da-only"><b>Reversible reactions (3.17, DA):</b> shown by <b>⇌</b>; products react together to re-form reactants. If the forward reaction is endothermic (+Δ<i>H</i>), the reverse reaction is exothermic (−Δ<i>H</i>) by the exact same energy.</li>
+      <li class="da-only"><b>Hydrated copper(II) sulfate (3.18, DA):</b> <b>CuSO<sub>4</sub>·5H<sub>2</sub>O(s) [blue] ⇌ CuSO<sub>4</sub>(s) [white] + 5H<sub>2</sub>O(l)</b> — heating drives off water endothermically; adding water turns white powder blue and gets hot exothermically.</li>
+      <li class="da-only"><b>Ammonium chloride (3.18, DA):</b> <b>NH<sub>4</sub>Cl(s) [white solid] ⇌ NH<sub>3</sub>(g) + HCl(g) [colourless gases]</b> — decomposes at the hot tube base and recombines as a white solid ring higher up on the cool glass (reversible chemical reaction, never "sublimation"!).</li>
     </ul>
-  </section>
+  </div>
 
-  <section class="step da-only" id="s3">
-    <h2>3. Heating ammonium chloride</h2>
-    <p><b>NH<sub>4</sub>Cl(s) ⇌ NH<sub>3</sub>(g) + HCl(g)</b></p>
-    <ul>
-      <li>Heating solid white ammonium chloride causes <b>endothermic thermal decomposition</b> into two colourless gases: ammonia (NH<sub>3</sub>) and hydrogen chloride (HCl).</li>
-      <li>On reaching the cool upper part of the boiling tube, the gases recombine (exothermic) to re-form a frosty white solid ring of <b>NH<sub>4</sub>Cl(s)</b>.</li>
-      <li>This is a <b>chemical reaction</b>, not physical sublimation — proved because damp red litmus at the mouth turns blue first (lighter NH<sub>3</sub> diffuses faster than HCl), then damp blue litmus turns red.</li>
-    </ul>
-  </section>
+  <h3 class="test-head" style="margin-top:20px">End-of-topic test</h3>
+  <p style="margin-bottom:12px">Test yourself one question at a time without looking back — answer each question to unlock the next, or tap <b>Show all</b>.</p>
+  <div id="qs"></div>
 
-  <section class="step da-only" id="s4">
-    <h2>4. Exam practice</h2>
-    <div data-comp="examq" data-id="C3c-01"></div>
-    <div data-comp="examq" data-id="C3c-03"></div>
-    <div data-comp="examq" data-id="C3c-05"></div>
-  </section>
+  <h3 style="margin-top:24px">Exam-style questions</h3>
+  <p class="cap">Write your answer to each part before opening the mark scheme, then tick every mark point you earned.</p>
+  <div data-comp="examq" data-topic="C3c" data-ids="C3c-01,C3c-02,C3c-03,C3c-04,C3c-05,C3c-06"></div>
+
+  <div class="next-hub">
+    <h3>Keep practising Chemistry 3c</h3>
+    <p style="font-size:15px">Lock these concepts, equations and practical methods into long-term memory with flashcards, exam practice, and printable worksheets:</p>
+    <div class="next-links">
+      <a href="/lessons/chemistry/3b/">← Previous: 3b Rates of reaction</a>
+      <a href="/lessons/chemistry/4a/">📖 Next: 4a Introduction to organic chemistry →</a>
+      <a href="/Flashcards/?sub=C3c">🃏 Flashcards (3c) →</a>
+      <a href="/quiz/practice.html?sub=C3c">📝 Practice Questions (3c) →</a>
+      <a href="/breadventure/adventurer-mission.html?sub=C3c">⚔️ Breadventure Land (3c) →</a>
+      <a class="da-only" href="/printables/worksheets/chemistry/ks4/3c_reversible_reactions.html">📄 Worksheet 3c (Reversible reactions — DA)</a>
+    </div>
+  </div>
+</section>
 </main>
+
+<div id="qsrc">
+  <div class="q" data-type="mc" data-a="1" data-da="1" data-why="Heating blue hydrated CuSO₄·5H₂O drives off water of crystallisation endothermically, leaving white anhydrous CuSO₄(s)."><p>What is observed when blue <b>hydrated copper(II) sulfate</b> crystals are heated gently in a tilted boiling tube?</p><ol><li>Blue crystals turn black and limewater turns cloudy</li><li>Blue crystals turn into a white powder and colourless water droplets condense near the cool mouth</li><li>White powder turns blue and the tube cools down</li><li>Purple vapour rises and forms shiny grey crystals</li></ol></div>
+  <div class="q" data-type="mc" data-a="2" data-da="1" data-why="Hydration of white anhydrous copper(II) sulfate is exothermic: white powder turns blue and releases thermal energy so temperature rises."><p>A few drops of cold water are added to white <b>anhydrous copper(II) sulfate</b>. Which pair of observations is correct?</p><ol><li>Turns green and temperature falls</li><li>Stays white and fizzes vigorously</li><li>Turns blue and temperature rises (exothermic)</li><li>Turns blue and temperature falls below 0 °C</li></ol></div>
+  <div class="q" data-type="mc" data-a="0" data-da="1" data-why="NH₄Cl(s) ⇌ NH₃(g) + HCl(g) forms two colourless gases: ammonia and hydrogen chloride."><p>Which two gases are formed at the hot base of a boiling tube when solid <b>ammonium chloride</b> is heated?</p><ol><li>Ammonia, NH<sub>3</sub>(g), and hydrogen chloride, HCl(g)</li><li>Nitrogen, N<sub>2</sub>(g), and chlorine, Cl<sub>2</sub>(g)</li><li>Ammonia, NH<sub>3</sub>(g), and chlorine, Cl<sub>2</sub>(g)</li><li>Hydrogen, H<sub>2</sub>(g), and nitrogen dioxide, NO<sub>2</sub>(g)</li></ol></div>
+  <div class="q" data-type="mc" data-a="3" data-da="1" data-why="Lighter NH₃ molecules (Mᵣ = 17) diffuse faster up the tube than heavier HCl molecules (Mᵣ = 36.5), turning damp litmus blue first before HCl arrives to turn it red."><p>Damp litmus paper held at the mouth of a tube of heated ammonium chloride turns <b>blue first, then red</b>. Why?</p><ol><li>HCl has a smaller relative molecular mass than NH<sub>3</sub> so escapes first</li><li>Chlorine bleaches the paper blue before turning it red</li><li>Ammonium chloride is strongly alkaline at room temperature</li><li>Lighter alkaline NH<sub>3</sub> (<i>M</i><sub>r</sub> = 17) diffuses faster than heavier acidic HCl (<i>M</i><sub>r</sub> = 36.5)</li></ol></div>
+  <div class="q" data-type="mc" data-a="1" data-da="1" data-why="By conservation of energy, forward and reverse enthalpy changes have equal magnitude and opposite signs (+88 kJ/mol vs −88 kJ/mol)."><p>The forward dehydration of a hydrated salt absorbs <b>+88 kJ/mol</b>. What is the energy change when 1 mole of the anhydrous salt is re-hydrated?</p><ol><li>+88 kJ/mol (endothermic)</li><li>−88 kJ/mol (exothermic)</li><li>−44 kJ/mol (exothermic)</li><li>0 kJ/mol</li></ol></div>
+</div>
 
 <script src="/js/diagrams.js"></script>
 <script src="/js/diagq.js"></script>

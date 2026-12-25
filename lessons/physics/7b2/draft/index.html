@@ -4,139 +4,395 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>7b2 Half-life, uses &amp; hazards · IGCSE Physics · Cakebread Science</title>
+<title>Physics 7b2 · Half-life, uses & hazards · Cakebread Science</title>
+<script>if(location.hash==='#present')location.replace('deck.html'+location.search+'#present');</script>
 <link rel="icon" type="image/png" href="/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/lessons/assets/study.css">
-<link rel="stylesheet" href="/lessons/tags.css">
 <link rel="stylesheet" href="/lessons/assets/exam-bank.css">
+<style>
+.rn-img{border:0!important;border-radius:10px;box-shadow:0 5px 16px rgba(0,0,0,.11)}
+
+</style>
 </head>
-<body class="subj-physics" data-status="draft" data-updated="2026-12-21" data-topic="physics/7b2">
+<body class="subj-physics" data-status="draft" data-updated="2026-12-25" data-topic="physics/7b2">
 <div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
 
-<header class="lhead">
-  <div class="kick">IGCSE Physics · 7 Radioactivity and particles · Revision Notes</div>
-  <h1>7b2 <span>Half-life, uses &amp; hazards</span></h1>
-  <div class="navrow">
-    <a href="/lessons/">← All lessons</a>
-    <a href="deck.html">📊 Class Slides</a>
+<header class="shead">
+  <div class="shead-in">
+    <div class="crumb">
+      <a href="/">🏠 Home</a>
+      <span>·</span>
+      <a href="/lessons/">← All lessons</a>
+      <span>·</span>
+      <a href="deck.html">🎞 Class Slides</a>
+      <span class="status-chip">Under review</span>
+    </div>
+    <div class="kick">IGCSE Physics · 7 Radioactivity and particles</div>
+    <h1>7b2 <span>Half-life, uses & hazards</span></h1>
   </div>
 </header>
 <div class="stripes"><i style="height:3px;background:var(--acc)"></i><i style="height:8px;background:var(--paper)"></i><i style="height:2px;background:#111"></i></div>
 
-<nav class="step-nav" aria-label="Lesson steps">
-  <div class="step-nav-in">
-    <a href="#s1">1. Half-life</a>
-    <a href="#s2">2. Calculations</a>
-    <a href="#s3">3. Uses</a>
-    <a href="#s4">4. Safety &amp; waste</a>
-    <a href="#check">5. Check</a>
-  </div>
-</nav>
-
 <main class="wrap">
-  <div class="cover">
-    <img src="img/p7b2-hero.webp" alt="Glowing amber hourglass beside radioactive mineral specimen">
-    <div class="cover-txt">
-      <div class="ck">Edexcel IGCSE Physics · Spec 7.11–7.16</div>
-      <h2>Predicting decay, harnessing radiation, staying safe</h2>
-      <p>Learn how half-life governs radioactive decay, how to master background-subtracted calculations, how isotopes serve industry and medicine, and why contamination differs from irradiation.</p>
-    </div>
+<details class="specbox">
+  <summary>What you need to know (Edexcel IGCSE specification 7.11–7.16)</summary>
+  <ol>
+    <li class="da-only"><b>7.11</b><span>know that the activity of a radioactive source decreases over a period of time and is measured in becquerels</span></li>
+    <li><b>7.12</b><span>know the definition of the term ‘half-life’ and understand that it is different for different radioactive isotopes</span></li>
+    <li class="da-only"><b>7.13</b><span>use the concept of the ‘half-life’ to carry out simple calculations on activity, including graphical methods</span></li>
+    <li><b>7.14</b><span>describe uses of radioactivity in industry and medicine</span></li>
+    <li><b>7.15</b><span>describe the difference between contamination and irradiation</span></li>
+    <li><b>7.16</b><span>describe the dangers of ionising radiations, including: that radiation can cause mutations in living organisms; that radiation can damage cells and tissue; the problems arising from the disposal of radioactive waste and how the associated risks can be reduced</span></li>
+  </ol>
+</details>
+
+
+<!-- ==================== STEP 1: BACKGROUND RADIATION (DA) & DEFINING HALF-LIFE ==================== -->
+<section class="step" id="background-halflife" data-toc="Background &amp; half-life">
+  <h2>Activity, half-life (<span class="nt"><i>t</i><sub>½</sub></span>)<span class="da-only"> &amp; background radiation</span> <span class="spec">7.12</span><span class="spec da-only">7.11</span></h2>
+  <p>Switch on a Geiger–Müller counter in an empty classroom and it clicks away 20–30 times a minute from natural surroundings — while the <b>activity (in becquerels, Bq)</b> of any radioactive sample decreases over time with a clockwork mathematical rhythm called its <b>half-life</b>:</p>
+
+  <figure class="pic" data-nomatch style="margin:0 0 12px">
+    <svg viewBox="0 0 1440 310" role="img" aria-label="Sample dropping from 80 to 40 to 20 to 10 to 5 nuclei across four half-lives" font-family="Barlow,Arial,sans-serif" style="width:100%;height:auto;display:block">
+        <defs><marker id="hlA" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1565c0"/></marker></defs>
+        <rect x="30" y="34" width="200" height="220" rx="16" fill="#15803d"/>
+        <text x="130" y="135" text-anchor="middle" font-size="46" font-weight="900" fill="#fff">80</text>
+        <text x="130" y="178" text-anchor="middle" font-size="26" font-weight="700" fill="#dcfce7">100% (t = 0)</text>
+        <line x1="238" y1="144" x2="310" y2="144" stroke="#1565c0" stroke-width="7" marker-end="url(#hlA)"/>
+        <text x="274" y="122" text-anchor="middle" font-size="25" font-weight="900" fill="#1565c0">÷ 2</text>
+        <rect x="322" y="144" width="200" height="110" rx="16" fill="#0284c7"/>
+        <text x="422" y="196" text-anchor="middle" font-size="42" font-weight="900" fill="#fff">40</text>
+        <text x="422" y="232" text-anchor="middle" font-size="25" font-weight="700" fill="#e0f2fe">50% (1 t½)</text>
+        <line x1="530" y1="198" x2="602" y2="198" stroke="#1565c0" stroke-width="7" marker-end="url(#hlA)"/>
+        <text x="566" y="176" text-anchor="middle" font-size="25" font-weight="900" fill="#1565c0">÷ 2</text>
+        <rect x="614" y="190" width="200" height="64" rx="14" fill="#d97706"/>
+        <text x="714" y="232" text-anchor="middle" font-size="34" font-weight="900" fill="#fff">20 (25%)</text>
+        <text x="714" y="286" text-anchor="middle" font-size="26" font-weight="800" fill="#b45309">2 half-lives</text>
+        <line x1="822" y1="222" x2="894" y2="222" stroke="#1565c0" stroke-width="7" marker-end="url(#hlA)"/>
+        <text x="858" y="200" text-anchor="middle" font-size="25" font-weight="900" fill="#1565c0">÷ 2</text>
+        <rect x="906" y="212" width="200" height="42" rx="12" fill="#dc2626"/>
+        <text x="1006" y="242" text-anchor="middle" font-size="28" font-weight="900" fill="#fff">10 (12.5%)</text>
+        <text x="1006" y="286" text-anchor="middle" font-size="26" font-weight="800" fill="#dc2626">3 half-lives</text>
+        <line x1="1114" y1="232" x2="1186" y2="232" stroke="#1565c0" stroke-width="7" marker-end="url(#hlA)"/>
+        <text x="1150" y="210" text-anchor="middle" font-size="25" font-weight="900" fill="#1565c0">÷ 2</text>
+        <rect x="1198" y="224" width="200" height="30" rx="10" fill="#7c3aed"/>
+        <text x="1298" y="212" text-anchor="middle" font-size="28" font-weight="900" fill="#7c3aed">5 (6.25%)</text>
+        <text x="1298" y="286" text-anchor="middle" font-size="26" font-weight="800" fill="#7c3aed">4 half-lives</text>
+      </svg>
+    <figcaption><b>What half-life means (7.12):</b> even though you can NEVER predict which individual nucleus decays next, across millions of nuclei the total unstable count drops by <b>exactly ½</b> every single half-life (80 → 40 → 20 → 10 → 5)!</figcaption>
+  </figure>
+
+  <div class="key-box">
+    <div class="callout-tag">Exact 2-mark exam definition of half-life (7.12 — memorise either wording!)</div>
+    <p style="margin-bottom:4px"><b>Half-life</b> is the <b>average time taken for the activity (or count rate) of a radioactive sample to halve</b> — OR the <b>time taken for the number of undecayed radioactive nuclei in a sample to halve</b>.</p>
+    <p style="margin-bottom:0;font-size:15px"><b>Warning:</b> NEVER say <i>"half the life of the atom"</i> or <i>"time for mass of the rock to halve"</i> (decayed daughter atoms still have almost the same mass inside the rock!).</p>
   </div>
 
-  <section class="step" id="s1">
-    <div class="step-k">Step 1 · Activity &amp; half-life (7.11–7.12)</div>
-    <h2>Activity &amp; half-life</h2>
-    <p><b>Half-life</b> is the average time taken for the number of undecayed nuclei (or the activity / corrected count rate) to <b>halve</b>. Different isotopes have wildly different half-lives — from fractions of a second to billions of years.</p>
-    <div class="da-block">
-      <span class="tag-pill da">Double Award only · 7.11</span>
-      <p><b>Activity</b> is the number of nuclear decays per second, measured in <b>becquerels (Bq)</b> (1 Bq = 1 decay/s). As unstable nuclei decay, activity falls smoothly over time.</p>
-    </div>
-    <div class="mistake-box"><b>Examiner trap:</b> Half-life is NOT half the time to decay to zero! After 1 half-life → 50%; 2 half-lives → 25%; 3 half-lives → 12.5%.</div>
-  </section>
-
-  <section class="step da-only" id="s2">
-    <div class="step-k">Step 2 · Half-life calculations (7.13 · DA)</div>
-    <h2>Halving chains &amp; background subtraction</h2>
-    <p>Always <b>subtract background count rate first</b> before halving, and add it back at the end if asked for the detector reading.</p>
-    <div class="worked">
-      <b>Worked example:</b> Background = 30 cpm. Detector reads 670 cpm at start and 110 cpm after 18 hours.<br>
-      1. Corrected counts: 670 − 30 = <b>640 cpm</b>; 110 − 30 = <b>80 cpm</b>.<br>
-      2. Halving steps: 640 → 320 (1) → 160 (2) → 80 (<b>3 half-lives</b>).<br>
-      3. Half-life = 18 ÷ 3 = <b>6 hours</b>.
-    </div>
-    <details class="your-turn"><summary>Your turn: An isotope has half-life 4 days and initial activity 400 Bq. What is its activity after 12 days?</summary>
-      <p>12 ÷ 4 = 3 half-lives → 400 → 200 → 100 → <b>50 Bq</b>.</p>
-    </details>
-    <details class="beyond-block"><summary>Beyond IGCSE: Carbon-14 dating</summary>
-      <p>Living organisms maintain a steady proportion of radioactive carbon-14. After death, carbon-14 decays with a half-life of 5,730 years, letting archaeologists date ancient wood, parchment, and bones.</p>
-    </details>
-  </section>
-
-  <section class="step" id="s3">
-    <div class="step-k">Step 3 · Uses of radioactivity (7.14)</div>
-    <h2>Choosing the right isotope for the job</h2>
-    <p>Every application matches <b>radiation type (penetration/ionisation)</b> and <b>half-life</b> carefully:</p>
-    <div class="grid2" style="align-items:center">
-      <img src="img/p7b2-smoke.webp" alt="Open domestic smoke alarm showing metallic ionisation chamber" style="width:100%;border-radius:12px">
-      <img src="img/p7b2-scanner.webp" alt="Hospital nuclear medicine gamma camera scanner" style="width:100%;border-radius:12px">
-    </div>
-    <table>
-      <thead><tr><th>Use</th><th>Radiation</th><th>Half-life</th><th>Why?</th></tr></thead>
-      <tbody>
-        <tr><td><b>Smoke alarm</b></td><td>Alpha (α)</td><td>Long (years)</td><td>Strongly ionises air; smoke blocks α so current drops; safe outside casing.</td></tr>
-        <tr><td><b>Foil/paper gauge</b></td><td>Beta (β⁻)</td><td>Long (years)</td><td>Partially absorbed by thin foil so count rate tracks thickness smoothly.</td></tr>
-        <tr><td><b>Sterilisation</b></td><td>Gamma (γ)</td><td>Long (years)</td><td>Penetrates sealed packets to kill microbes without making items radioactive.</td></tr>
-        <tr><td><b>Medical / pipe tracer</b></td><td>Gamma (γ)</td><td><b>Short</b> (hours)</td><td>Escapes body/ground to detector; weakly ionising; fades rapidly.</td></tr>
-        <tr><td><b>Radiotherapy</b></td><td>Gamma (γ)</td><td>Long (machine)</td><td>Focused beams from multiple angles destroy cancer cells while sparing healthy tissue.</td></tr>
-      </tbody>
-    </table>
-  </section>
-
-  <section class="step" id="s4">
-    <div class="step-k">Step 4 · Contamination, irradiation &amp; hazards (7.15–7.16)</div>
-    <h2>Irradiation vs contamination &amp; nuclear waste</h2>
-    <p><b>Irradiation</b> exposes an object to external radiation and does <b>not</b> make it radioactive. <b>Contamination</b> puts radioactive atoms onto or inside an object, continuously irradiating it until removed or decayed.</p>
-    <ul>
-      <li><b>Hazards:</b> ionising radiation damages cell DNA causing <b>mutations and cancer</b>, or kills living cells (burns). Outside the body, γ and β are most hazardous; <b>inside</b> the body, <b>α is deadliest</b> because it is strongly ionising and cannot escape.</li>
-      <li><b>Safety:</b> lead shielding, long tongs, keeping exposure time short, wearing film badges.</li>
-      <li><b>Radioactive waste:</b> stays active for thousands of years — sealed in glass and steel/lead canisters and buried deep underground in geologically stable rock.</li>
-    </ul>
-  </section>
-
-  <section class="step" id="check">
-    <div class="step-k">Step 5 · Summary &amp; Self-Check</div>
-    <h2>Check your understanding</h2>
-    <div class="summary-box">
-      <ul>
-        <li><b>Half-life</b> = average time for undecayed nuclei or activity (in <b>Bq</b>) to halve.</li>
-        <li>Always subtract <b>background count</b> before halving in calculations.</li>
-        <li>Match radiation &amp; half-life to the use: <b>α</b> smoke alarms, <b>β⁻</b> foil gauges, <b>γ</b> sterilisation, tracers (short t½), and radiotherapy.</li>
-        <li><b>Irradiation</b> ≠ <b>contamination</b>; ionisation can mutate DNA (cancer) and kill cells.</li>
+  <div class="da-block" style="margin-top:14px">
+    <span class="tag-pill da">Double Award only · 7.11 — Sources of background radiation</span>
+    <div class="grid2" style="align-items:center;margin-top:8px">
+      <figure class="pic cover" style="margin:0">
+        <img class="rn-img" decoding="async" loading="lazy" src="img/pptx-spain-gamma.webp" alt="Natural gamma background radiation map of Spain showing granite hotspots" style="max-height:190px">
+        <figcaption><b>Granite bedrock hotspots:</b> uranium in granite decays into radioactive <b>radon gas</b> (~50% of UK background dose!).</figcaption>
+      </figure>
+      <ul class="pts" style="margin:0">
+        <li><b>Natural (~85%):</b> <b>radon gas</b> seeping from granite rocks/soil (~50%), <b>rocks &amp; building materials</b>, <b>food &amp; drink</b> (e.g. K-40 in bananas, C-14), and <b>cosmic rays</b> from space (higher on flights/mountains!).</li>
+        <li><b>Artificial / man-made (~15%):</b> <b>medical X-rays, CT scans &amp; tracers</b> (~14%), plus tiny traces (&lt;1%) from nuclear power/weapons fallout.</li>
       </ul>
     </div>
-    <div class="kw-box"></div>
-    <h3 class="test-head">End-of-topic test</h3>
-    <div id="qs">
-      <div class="q" data-type="mc" data-a="1" data-why="Half-life is the average time for activity or undecayed nuclei to halve."><p>What is half-life?</p><ol><li>Half the time to reach zero</li><li>Average time for activity or undecayed nuclei to halve</li><li>Time for one atom to decay</li><li>Half the mass number</li></ol></div>
-      <div class="q" data-type="mc" data-a="0" data-why="Gamma escapes the body with low ionisation; short half-life limits patient exposure."><p>Best isotope choice for a medical tracer?</p><ol><li>Gamma, 6-hour half-life</li><li>Alpha, 6-hour half-life</li><li>Gamma, 30-year half-life</li><li>Alpha, 30-year half-life</li></ol></div>
-      <div class="q" data-type="mc" data-a="2" data-why="Irradiation exposes an object externally without placing radioactive atoms onto or inside it."><p>Why are gamma-sterilised syringes safe to touch immediately?</p><ol><li>Plastic blocks gamma rays</li><li>Gamma is not ionising</li><li>Irradiation does not contaminate or make them radioactive</li><li>Gamma has a 1-second half-life</li></ol></div>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="1" data-why="As unstable nuclei decay into stable daughter nuclei, fewer unstable nuclei remain in the sample, so fewer decays occur per second (activity in Bq decreases).">
+      <div class="mq-stem">1. Why does the <b>activity (in Bq)</b> of a radioactive source decrease with time?</div>
+      <div class="mq-opts">
+        <button>Each surviving atom gets colder and loses charge</button>
+        <button>As unstable nuclei decay, fewer undecayed radioactive nuclei remain to decay per second</button>
+        <button>Background radiation cancels out the nuclear charge</button>
+      </div>
+      <div class="mq-fb"></div>
     </div>
-    <div data-comp="examq" data-id="P7b-04"></div>
-    <div data-comp="examq" data-id="P7b-05"></div>
-    <div data-comp="examq" data-id="P7b-06"></div>
-    <div class="next-hub">
-      <a class="next-btn" href="/lessons/physics/7b1/">← 7b1 Atoms, radiation &amp; decay</a>
-      <a class="next-btn primary" href="/lessons/physics/7c/">Next: 7c Fission and fusion →</a>
+    <div class="mq da-only" data-a="0" data-why="Natural radon gas seeping from uranium-bearing granite rocks and soil accounts for roughly half of average natural background radiation.">
+      <div class="mq-stem">2. Which single source makes the largest contribution to <b>natural background radiation</b> in granite areas?</div>
+      <div class="mq-opts">
+        <button>Radioactive radon gas from rocks and soil</button>
+        <button>Nuclear power stations</button>
+        <button>Visible sunlight</button>
+      </div>
+      <div class="mq-fb"></div>
     </div>
-  </section>
+  </div>
+</section>
+
+<!-- ==================== STEP 2: HALF-LIFE DECAY CURVES & CALCULATIONS (DA) ==================== -->
+<section class="step da-only" id="halflife-calculations" data-toc="Half-life maths &amp; curves (DA)">
+  <h2>Reading decay curves &amp; background-corrected half-life calculations <span class="spec">7.13</span></h2>
+  <p>Two golden habits guarantee 100% on every half-life question: draw clear horizontal-and-vertical dashed construction lines on decay graphs, and <b>ALWAYS check whether you must subtract background radiation FIRST!</b></p>
+
+  <div class="grid2" style="align-items:stretch">
+    <figure class="pic" data-nomatch style="margin:0;background:#fff;padding:10px;border-radius:10px">
+      <svg viewBox="0 0 1440 430" role="img" aria-label="Exponential decay curve from 800 Bq at t=0 to 400 Bq at t=2h, 200 Bq at t=4h, and 100 Bq at t=6h proving half-life equals 2 hours" font-family="Barlow,Arial,sans-serif" style="width:100%;height:auto;display:block">
+        <line x1="160" y1="360" x2="1320" y2="360" stroke="#111" stroke-width="5"/>
+        <line x1="160" y1="360" x2="160" y2="34" stroke="#111" stroke-width="5"/>
+        <text x="740" y="418" text-anchor="middle" font-size="30" font-weight="900" fill="#111">Time / hours</text>
+        <text x="58" y="200" text-anchor="middle" font-size="30" font-weight="900" fill="#111" transform="rotate(-90 58 200)">Activity / Bq</text>
+        <g font-size="27" font-weight="800" fill="#334155" text-anchor="end">
+          <text x="142" y="70">800</text><text x="142" y="220">400</text><text x="142" y="294">200</text><text x="142" y="334">100</text><text x="142" y="368">0</text>
+        </g>
+        <g font-size="27" font-weight="800" fill="#334155" text-anchor="middle">
+          <text x="160" y="392">0</text><text x="480" y="392">2</text><text x="800" y="392">4</text><text x="1120" y="392">6</text>
+        </g>
+        <g stroke="#dc2626" stroke-width="4" stroke-dasharray="10 8">
+          <line x1="160" y1="210" x2="480" y2="210"/><line x1="480" y1="210" x2="480" y2="360"/>
+          <line x1="160" y1="285" x2="800" y2="285"/><line x1="800" y1="285" x2="800" y2="360"/>
+        </g>
+        <path d="M160 60 C275 135 385 182 480 210 C595 244 705 269 800 285 C920 305 1030 315 1120 322 L1280 336" fill="none" stroke="#1565c0" stroke-width="8" stroke-linecap="round"/>
+        <circle cx="160" cy="60" r="10" fill="#1565c0"/><circle cx="480" cy="210" r="10" fill="#dc2626"/><circle cx="800" cy="285" r="10" fill="#dc2626"/><circle cx="1120" cy="322" r="10" fill="#1565c0"/>
+        <rect x="640" y="64" width="600" height="122" rx="16" fill="#fef2f2" stroke="#dc2626" stroke-width="4"/>
+        <text x="940" y="114" text-anchor="middle" font-size="32" font-weight="900" fill="#dc2626">800 → 400 takes 2 hours</text>
+        <text x="940" y="158" text-anchor="middle" font-size="31" font-weight="800" fill="#111">400 → 200 ALSO takes 2 hours → t½ = 2 h!</text>
+      </svg>
+      <figcaption><b>Reading a decay curve:</b> 800 Bq at <i>t</i> = 0 → 400 Bq at <b>2 h</b> → 200 Bq at <b>4 h</b> → 100 Bq at <b>6 h</b> (constant <b><i>t</i><sub>½</sub> = 2 hours</b>).</figcaption>
+    </figure>
+    <figure class="pic" data-nomatch style="margin:0;background:#fff;padding:10px;border-radius:10px">
+      <svg viewBox="0 0 1440 210" role="img" aria-label="Carbon-14 decay timeline showing 100 percent when alive, 50 percent after 5730 years, 25 percent after 11460 years, 12.5 percent after 17190 years" font-family="Barlow,Arial,sans-serif" style="width:100%;height:auto;display:block">
+        <line x1="120" y1="100" x2="1320" y2="100" stroke="#cbd5e1" stroke-width="10" stroke-linecap="round"/>
+        <circle cx="180" cy="100" r="46" fill="#15803d"/><text x="180" y="100" text-anchor="middle" dominant-baseline="central" font-size="30" font-weight="900" fill="#fff">100%</text>
+        <text x="180" y="182" text-anchor="middle" font-size="27" font-weight="800" fill="#15803d">Alive (Age 0)</text>
+        <circle cx="540" cy="100" r="46" fill="#0284c7"/><text x="540" y="100" text-anchor="middle" dominant-baseline="central" font-size="30" font-weight="900" fill="#fff">50%</text>
+        <text x="540" y="182" text-anchor="middle" font-size="27" font-weight="800" fill="#0284c7">5,730 years</text>
+        <circle cx="900" cy="100" r="46" fill="#d97706"/><text x="900" y="100" text-anchor="middle" dominant-baseline="central" font-size="30" font-weight="900" fill="#fff">25%</text>
+        <text x="900" y="182" text-anchor="middle" font-size="27" font-weight="800" fill="#b45309">11,460 years</text>
+        <circle cx="1260" cy="100" r="46" fill="#dc2626"/><text x="1260" y="100" text-anchor="middle" dominant-baseline="central" font-size="27" font-weight="900" fill="#fff">12.5%</text>
+        <text x="1260" y="182" text-anchor="middle" font-size="27" font-weight="800" fill="#dc2626">17,190 years</text>
+      </svg>
+      <figcaption><b>Carbon-14 dating (<i>t</i><sub>½</sub> = 5730 yr):</b> ancient wood with 25% (¼ = 2 half-lives) of living C-14 activity is 2 × 5730 = <b>11 460 years old</b>!</figcaption>
+    </figure>
+  </div>
+
+  <div class="worked" style="margin-top:12px">
+    <div class="callout-tag">Worked example — Subtracting background FIRST, then adding it back! (7.13)</div>
+    <p>In a lab where <b>background radiation = 30 counts/min</b>, a GM tube next to a medical isotope reads <b>510 counts/min</b>. The isotope’s half-life is <b>6 hours</b>. What will the <b>GM tube read</b> after <b>18 hours</b>?</p>
+    <ol>
+      <li><b>Step 1 — Subtract background to get TRUE source count rate:</b> 510 − 30 = <b>480 counts/min</b>.</li>
+      <li><b>Step 2 — Count number of half-lives:</b> 18 hours ÷ 6 hours = <b>3 half-lives</b>.</li>
+      <li><b>Step 3 — Halve 3 times:</b> 480 → 240 (1st) → 120 (2nd) → <b>60 counts/min</b> from the source.</li>
+      <li><b>Step 4 — Add background back for actual GM reading:</b> 60 + 30 = <b>90 counts/min</b>! (Forgetting background gives 510 ÷ 8 = 63.75 — 0 marks!)</li>
+    </ol>
+    <details class="your-turn">
+      <summary>Now you try: a pure sample has initial activity 640 Bq (already corrected for background). After 20 days its activity is 40 Bq. Calculate its half-life!</summary>
+      <div class="yt-ans">Count halving arrows from 640 down to 40: <b>640 → 320 (1) → 160 (2) → 80 (3) → 40 Bq (4 half-lives!)</b>.<br>4 half-lives took 20 days → 1 half-life <i>t</i><sub>½</sub> = 20 ÷ 4 = <b>5 days</b>!</div>
+    </details>
+  </div>
+
+  <a class="linkcard" href="/interactive/radioactivity-lab/" target="_blank" rel="noopener"><span class="ic">📈</span><span class="lt"><b>Interactive decay plotter</b>Half-Life &amp; Background Decay Simulator<small>Watch 1000 individual nuclei decay stochastically onto a live exponential curve and practice background subtraction</small></span></a>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="2" data-why="12 days ÷ 3 days = 4 half-lives: 1600 → 800 → 400 → 200 → 100 Bq (1/16 remaining).">
+      <div class="mq-stem">1. An isotope has a half-life of <b>3 days</b> and an initial activity of <b>1600 Bq</b>. What is its activity after <b>12 days</b>?</div>
+      <div class="mq-opts">
+        <button>400 Bq</button>
+        <button>200 Bq</button>
+        <button>100 Bq</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="1" data-why="Subtract background 20 first: source goes from (340 − 20) = 320 down to (100 − 20) = 80 counts/min. 320 → 160 → 80 is 2 half-lives in 10 minutes → 1 half-life = 5 minutes!">
+      <div class="mq-stem">2. Background is <b>20 counts/min</b>. A GM tube reading drops from <b>340 counts/min</b> to <b>100 counts/min</b> in <b>10 minutes</b>. What is the half-life of the source?</div>
+      <div class="mq-opts">
+        <button>10 minutes</button>
+        <button>5 minutes (true source dropped 320 → 160 → 80: two half-lives!)</button>
+        <button>3.3 minutes</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== STEP 3: USES OF RADIOACTIVITY ==================== -->
+<section class="step" id="uses" data-toc="Uses of radioactivity">
+  <h2>Uses of radioactivity: matching radiation &amp; half-life to the job <span class="spec">7.14</span></h2>
+  <p>Every 4-mark "explain why this isotope was chosen" question awards <b>2 marks for penetrating/ionising power</b> and <b>2 marks for choosing a short vs long half-life</b>:</p>
+
+  <div class="grid2" style="align-items:stretch">
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/p7b2-smoke.webp" alt="Open domestic smoke alarm showing metallic ionisation chamber with rising smoke">
+      <figcaption><b>1. Household smoke alarm — Alpha (Am-241, <i>t</i><sub>½</sub> = 432 yr):</b> α strongly ionises air so a tiny current flows; smoke absorbs α → current drops → alarm sounds! Stopped safely by plastic case; long <i>t</i><sub>½</sub> means no source replacement.</figcaption>
+    </figure>
+    <figure class="pic" data-nomatch style="margin:0;background:#fff;padding:10px;border-radius:10px">
+      <svg viewBox="0 0 820 265" role="img" aria-label="Beta source above rolling foil with GM detector underneath feeding back to pressure rollers" font-family="Barlow,Arial,sans-serif" style="width:100%;height:auto;display:block">
+          <defs><marker id="tgA" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1565c0"/></marker></defs>
+          <circle cx="150" cy="76" r="42" fill="#64748b" stroke="#1e293b" stroke-width="5"/>
+          <circle cx="150" cy="186" r="42" fill="#64748b" stroke="#1e293b" stroke-width="5"/>
+          <text x="150" y="256" text-anchor="middle" font-size="26" font-weight="900" fill="#334155">Rollers</text>
+          <rect x="40" y="124" width="740" height="15" fill="#cbd5e1" stroke="#475569" stroke-width="3"/>
+          <rect x="470" y="20" width="175" height="52" rx="12" fill="#1565c0"/>
+          <text x="558" y="55" text-anchor="middle" font-size="28" font-weight="900" fill="#fff">β⁻ Source</text>
+          <line x1="558" y1="76" x2="558" y2="178" stroke="#1565c0" stroke-width="7" stroke-dasharray="10 6" marker-end="url(#tgA)"/>
+          <rect x="470" y="186" width="175" height="52" rx="12" fill="#15803d"/>
+          <text x="558" y="221" text-anchor="middle" font-size="28" font-weight="900" fill="#fff">GM Detector</text>
+          <path d="M465 212 L270 212 L270 156" fill="none" stroke="#dc2626" stroke-width="6" stroke-dasharray="10 6"/>
+          <text x="355" y="254" text-anchor="middle" font-size="24" font-weight="900" fill="#dc2626">Adjusts rollers</text>
+        </svg>
+      <figcaption><b>2. Foil/paper thickness gauge — Beta-minus (long <i>t</i><sub>½</sub>):</b> β<sup>−</sup> is <b>partly absorbed</b> by thin Al foil (thicker foil → lower GM count → rollers squeeze harder). α would be 100% blocked; γ would pass straight through unchanged!</figcaption>
+    </figure>
+  </div>
+
+  <div class="grid3" style="align-items:stretch;margin-top:12px">
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/pptx-strawberries.webp" alt="Irradiated fresh strawberries beside mouldy untreated strawberries">
+      <figcaption><b>3. Sterilising medical kit &amp; food — Gamma (Co-60):</b> penetrates sealed packaging to kill bacteria/mould without melting plastic syringes (does NOT make food radioactive!).</figcaption>
+    </figure>
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/pptx-burst-pipe.webp" alt="Flooded street with digger repairing an underground burst water main">
+      <figcaption><b>4. Medical &amp; pipe-leak tracers — Gamma (SHORT <i>t</i><sub>½</sub>, e.g. Tc-99m = 6 h):</b> penetrates out through body/soil to external detector, then decays quickly to safe levels!</figcaption>
+    </figure>
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/pptx-radiotherapy.webp" alt="Hospital radiotherapy machine targeting cancer cells">
+      <figcaption><b>5. Radiotherapy — Gamma beams:</b> rotating multi-angle beams overlap on the deep tumour to kill cancer cells while sparing healthy tissue.</figcaption>
+    </figure>
+  </div>
+
+  <div class="worked">
+    <div class="callout-tag">Worked example — Choosing an internal medical tracer isotope (7.14)</div>
+    <p>A doctor injects a radioactive tracer into a patient’s bloodstream to image kidney function from outside the body. Explain why a <b>gamma emitter with a half-life of 6 hours</b> is ideal, and why an <b>alpha emitter</b> would be disastrous [4 marks].</p>
+    <ol>
+      <li><b>Why gamma [1]:</b> gamma rays are <b>highly penetrating</b> so they pass out through body tissues to be detected by the external gamma camera (and are weakly ionising).</li>
+      <li><b>Why NOT alpha [1]:</b> alpha is stopped within fractions of a millimetre of tissue (could never be detected outside!) AND is <b>intensely ionising</b>, causing severe cell damage/cancer inside organs.</li>
+      <li><b>Why 6-hour half-life [2]:</b> <b>long enough</b> to complete the hospital scan [1], yet <b>short enough</b> to decay rapidly so the patient does not remain dangerously radioactive afterwards [1].</li>
+    </ol>
+    <details class="your-turn">
+      <summary>Now you try: why must a beta source in a factory aluminium-foil thickness roller have a LONG half-life (e.g. 29 years) rather than a 6-hour half-life?</summary>
+      <div class="yt-ans">With a 6-hour half-life, the count rate would drop rapidly over the afternoon even when foil thickness stayed constant — tricking the computer into thinking the foil had grown too thick (and requiring constant costly replacement)! A <b>long half-life</b> keeps source activity essentially constant for years.</div>
+    </details>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="1" data-why="Alpha is completely blocked even by thin foil; gamma passes through unaffected by small thickness changes; beta-minus is partially absorbed so changes in foil thickness change the GM count rate.">
+      <div class="mq-stem">1. Why is a <b>beta (β<sup>−</sup>)</b> emitter used instead of alpha or gamma to monitor the thickness of 2 mm aluminium sheet?</div>
+      <div class="mq-opts">
+        <button>Alpha penetrates 2 mm aluminium too easily</button>
+        <button>Beta is partially absorbed by 2 mm aluminium so thickness changes alter the count rate (α is totally stopped; γ passes straight through unaffected)</button>
+        <button>Beta turns aluminium into gold</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="0" data-why="Water supply and medical tracers must emit penetrating gamma rays to reach an above-ground detector, and have a short half-life (hours) so the water supply becomes safe quickly.">
+      <div class="mq-stem">2. Which isotope is safest and most effective for finding a leak in an underground drinking-water pipe?</div>
+      <div class="mq-opts">
+        <button>Gamma emitter, half-life = 8 hours</button>
+        <button>Alpha emitter, half-life = 450 years</button>
+        <button>Alpha emitter, half-life = 2 seconds</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== STEP 4: DANGERS, CONTAMINATION VS IRRADIATION & SAFETY ==================== -->
+<section class="step" id="hazards-contamination" data-toc="Hazards: contamination vs irradiation">
+  <h2>Dangers of ionising radiation &amp; contamination vs irradiation <span class="spec">7.15</span><span class="spec">7.16</span></h2>
+  <p>Shining a gamma beam through sealed strawberries kills bacteria yet leaves the fruit <b>100% safe to eat</b>, whereas inhaling radioactive dust after Chernobyl kept irradiating lungs from within for decades — examiners test this vital distinction between <b>irradiation</b> and <b>contamination</b> relentlessly:</p>
+
+  <div class="grid2" style="align-items:stretch">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <figure class="pic cover" style="margin:0"><img class="rn-img" decoding="async" loading="lazy" src="img/p7b2-scanner.webp" alt="Hospital external irradiation scanner" style="height:175px"><figcaption><b>Irradiation (7.16):</b> exposed to radiation beams from an outside source — <b>does NOT make the object radioactive</b>!</figcaption></figure>
+      <figure class="pic cover" style="margin:0"><img class="rn-img" decoding="async" loading="lazy" src="img/pptx-pripyat.webp" alt="Abandoned contaminated apartment blocks in Pripyat near Chernobyl" style="height:175px"><figcaption><b>Contamination (7.16):</b> unwanted radioactive atoms get <b>ON or IN</b> an object — keeps emitting radiation until decontaminated/decayed!</figcaption></figure>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <figure class="pic cover" style="margin:0"><img class="rn-img" decoding="async" loading="lazy" src="img/pptx-tongs.webp" alt="Long metal handling tongs" style="height:175px"><figcaption><b>Distance &amp; time:</b> use <b>long tongs</b>, point away, minimise exposure time.</figcaption></figure>
+      <figure class="pic cover" style="margin:0"><img class="rn-img" decoding="async" loading="lazy" src="img/pptx-lead-box.webp" alt="Lead-lined radioactive source storage box" style="height:175px"><figcaption><b>Shielding &amp; containment:</b> store in a <b>lead-lined box</b>; wear gloves/suits against contamination.</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="table-scroll">
+    <table class="cmp">
+      <thead><tr><th>Feature</th><th>Irradiation (7.16)</th><th>Contamination (7.16)</th></tr></thead>
+      <tbody>
+        <tr><th>What happens</th><td>Object is <b>exposed to radiation</b> from a separate external source</td><td>Unwanted <b>radioactive atoms get onto or inside</b> the object/body</td></tr>
+        <tr><th>Does the object become radioactive?</th><td><b>NO!</b> Exposure stops the instant the source is removed or shielded</td><td><b>YES!</b> Contaminating atoms keep decaying on/inside you continuously</td></tr>
+        <tr><th>Most dangerous radiation type</th><td><b>Gamma &amp; beta</b> (can penetrate through skin into internal organs; outside α is stopped by dead outer skin!)</td><td><b>Alpha inside the body!</b> (Inhaled/swallowed α dumps 100% of its massive ionising energy straight into living cells!)</td></tr>
+        <tr><th>Biological hazards (7.15)</th><td colspan="2">Ionisation damages DNA inside living cells → <b>cell mutation</b> → uncontrolled division (<b>cancer</b>), or high doses <b>kill cells</b> (radiation burns / sickness). Safe Disposal: high-level nuclear waste (long <i>t</i><sub>½</sub>) is vitrified in glass, sealed in thick steel/concrete casks, and buried deep underground in geologically stable rock.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="2" data-why="Sterilising syringes or strawberries with gamma rays is irradiation — gamma waves pass through and kill microbes without leaving any radioactive atoms behind, so the item does NOT become radioactive!">
+      <div class="mq-stem">1. Plastic hospital syringes sealed in bags are sterilised using intense gamma rays from cobalt-60. Are the syringes safe to touch immediately afterwards?</div>
+      <div class="mq-opts">
+        <button>No — irradiation turns plastic atoms into cobalt-60</button>
+        <button>No — you must wait five half-lives of cobalt-60</button>
+        <button>Yes — irradiation exposes them to gamma waves without contaminating them, so they do NOT become radioactive</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="0" data-why="Ionising radiation damages DNA molecules inside living cells, causing mutations that can lead to cancer (and at high doses kills cells / damages tissue).">
+      <div class="mq-stem">2. Give the two main biological dangers of ionising radiation to living human tissue (7.15).</div>
+      <div class="mq-opts">
+        <button>It can cause cell/DNA mutations (leading to cancer) and at higher doses damages or kills living cells and tissues</button>
+        <button>It freezes blood plasma and blocks nerve synapses permanently</button>
+        <button>It only warms the skin slightly like visible torchlight</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ==================== SUMMARY & END-OF-TOPIC TEST ==================== -->
+<section class="step" id="check" data-toc="Summary &amp; test">
+  <h2>Summary &amp; end-of-topic test</h2>
+  <div class="summary-box">
+    <div class="callout-tag">Topic summary — the big picture</div>
+    <ul class="pts">
+      <li><b>Half-life &amp; background (7.11–7.12):</b> <b>half-life</b> = average time for activity (Bq) or number of undecayed nuclei to halve<span class="da-only">. <b>Background radiation</b> (DA) comes naturally from <b>radon gas</b> (rocks/soil), food/drink &amp; cosmic rays, plus artificial medical X-rays/tracers</span>.</li>
+      <li class="da-only"><b>Half-life calculations (7.13, DA):</b> ALWAYS <b>subtract background count rate first</b>, halve once per half-life (÷ 2<sup><i>n</i></sup>), then add background back if asked for a detector reading.</li>
+      <li><b>Uses (7.14):</b> <b>α</b> (long <i>t</i><sub>½</sub>) = smoke alarms; <b>β<sup>−</sup></b> (long <i>t</i><sub>½</sub>) = paper/foil thickness control; <b>γ</b> = medical/pipe tracers (<b>short <i>t</i><sub>½</sub></b>), sterilising equipment/food, and radiotherapy.</li>
+      <li><b>Dangers &amp; contamination vs irradiation (7.15–7.16):</b> ionising radiation causes <b>DNA mutations → cancer</b> and <b>cell death/tissue damage</b>. <b>Irradiation</b> = external exposure (does <u>not</u> make object radioactive); <b>contamination</b> = radioactive atoms ON/IN object (α is worst when inhaled/swallowed!).</li>
+    </ul>
+  </div>
+
+  <h3 class="test-head" style="margin-top:20px">End-of-topic test</h3>
+  <p style="margin-bottom:12px">Test yourself one question at a time without looking back — answer each question to unlock the next, or tap <b>Show all</b>.</p>
+  <div id="qs"></div>
+
+  <h3 style="margin-top:24px">Exam-style questions</h3>
+  <p class="cap">Write your answer to each part before opening the mark scheme, then tick every mark point you earned.</p>
+  <div data-comp="examq" data-topic="P7b" data-ids="P7b-04,P7b-05,P7b-06"></div>
+
+  <div class="next-hub">
+    <h3>Keep practising Physics 7b2</h3>
+    <p style="font-size:15px">Lock these concepts, equations and practical methods into long-term memory with flashcards, exam practice, and printable worksheets:</p>
+    <div class="next-links">
+      <a href="/lessons/physics/7b1/">← Previous: 7b1 Atoms, radiation &amp; nuclear decay</a>
+      <a href="/lessons/physics/7c/">📖 Next: 7c Fission &amp; fusion →</a>
+      <a href="/interactive/radioactivity-lab/">☢️ Radioactivity &amp; Half-Life Lab →</a>
+      <a href="/Flashcards/?sub=P7b">🃏 Flashcards (7b) →</a>
+      <a href="/quiz/practice.html?sub=P7b">📝 Practice Questions (7b) →</a>
+      <a href="/breadventure/adventurer-mission.html?sub=P7b">⚔️ Breadventure Land (7b) →</a>
+      <a class="da-only" href="/printables/worksheets/physics/ks4/7b2_half_life_uses_hazards.html">📄 Worksheet 7b2 (Half-life &amp; hazards — DA)</a>
+      <a href="/printables/worksheets/physics/ks4/7b2_half_life_uses_hazards_sa.html">📄 Worksheet 7b2 (Single Award)</a>
+    </div>
+  </div>
+</section>
 </main>
+
+<div id="qsrc">
+  <div class="q" data-type="mc" data-a="1" data-why="Half-life is the time taken for the activity (or number of undecayed radioactive nuclei) of a sample to halve."><p>Which statement is a correct definition of the <b>half-life</b> of a radioactive isotope?</p><ol><li>Half of the total time until 100% of the sample has vanished</li><li>The time taken for the activity (or number of undecayed nuclei) of a sample to decrease by half</li><li>The time for the mass of a solid uranium bar to drop by 50%</li><li>Half the time an electron takes to orbit the nucleus</li></ol></div>
+  <div class="q" data-type="mc" data-a="2" data-da="1" data-why="24 hours ÷ 8 hours = 3 half-lives: 720 → 360 → 180 → 90 Bq."><p>A medical isotope of iodine has a half-life of <b>8 hours</b> and an initial activity of <b>720 Bq</b>. What is its activity after <b>24 hours</b>?</p><ol><li>240 Bq</li><li>180 Bq</li><li>90 Bq</li><li>45 Bq</li></ol></div>
+  <div class="q" data-type="mc" data-a="0" data-why="Alpha particles are strongly ionising (creating a measurable current across the air gap that drops when smoke absorbs α) and have tiny range (stopped safely inside the plastic casing)."><p>Why is an <b>alpha</b> emitter with a long half-life used inside domestic smoke detectors?</p><ol><li>Alpha strongly ionises the air gap (smoke blocks it easily) and cannot penetrate outside the casing</li><li>Alpha penetrates right through brick walls to alert neighbours</li><li>Alpha has zero ionising power so it cannot affect air molecules</li><li>Alpha decays completely within 10 minutes</li></ol></div>
+  <div class="q" data-type="mc" data-a="3" data-why="Contamination means unwanted radioactive atoms are physically present ON or INSIDE an object/person, continuing to decay there; irradiation is exposure from an outside source without transfer of radioactive material."><p>A technician accidentally spills a drop of radioactive liquid onto their lab coat sleeve. Is this <b>contamination</b> or <b>irradiation</b>, and why is it hazardous?</p><ol><li>Irradiation — the coat stops emitting radiation as soon as the bottle is closed</li><li>Irradiation — radioactive waves are trapped inside cotton fibres</li><li>Neither — liquids cannot emit ionising radiation</li><li>Contamination — radioactive atoms are on the coat and continue decaying and irradiating the wearer until removed</li></ol></div>
+  <div class="q" data-type="mc" data-a="1" data-da="1" data-why="Subtract background 15 first: true source = 255 − 15 = 240 cpm. After 2 half-lives: 240 → 120 → 60 cpm. Add background back: 60 + 15 = 75 cpm!"><p>Background count rate is <b>15 counts/min</b>. A source gives a GM reading of <b>255 counts/min</b>. What will the GM detector read after <b>two half-lives</b>?</p><ol><li>63.75 counts/min</li><li>75 counts/min</li><li>60 counts/min</li><li>120 counts/min</li></ol></div>
+</div>
 
 <script src="/js/diagrams.js"></script>
 <script src="/js/diagq.js"></script>
-<script src="/js/key-words.js"></script>
 <script src="/lessons/assets/phys.js"></script>
 <script src="/lessons/assets/exam-bank.js"></script>
 <script src="/lessons/assets/study.js"></script>

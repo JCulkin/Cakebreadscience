@@ -4,15 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>Physics 7c · Fission and fusion · Revision Notes · Cakebread Science</title>
+<title>Physics 7c · Fission and fusion · Cakebread Science</title>
 <script>if(location.hash==='#present')location.replace('deck.html'+location.search+'#present');</script>
 <link rel="icon" type="image/png" href="/favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/lessons/assets/study.css">
-<link rel="stylesheet" href="/lessons/tags.css">
 <link rel="stylesheet" href="/lessons/assets/exam-bank.css">
+<style>
+.rn-img{border:0!important;border-radius:10px;box-shadow:0 5px 16px rgba(0,0,0,.11)}
+
+</style>
 </head>
-<body class="subj-physics" data-status="draft" data-updated="2026-12-21" data-topic="physics/7c">
+<body class="subj-physics" data-status="draft" data-updated="2026-12-25" data-topic="physics/7c">
 <div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
 
 <header class="shead">
@@ -36,9 +39,9 @@
   <summary>What you need to know (Edexcel IGCSE specification 7.17–7.26)</summary>
   <ol>
     <li><b>7.17</b><span>know that nuclear reactions, including fission, fusion and radioactive decay, can be a source of energy</span></li>
-    <li><b>7.18</b><span>understand how a nucleus of U-235 can be split (fission) by collision with a neutron, releasing energy as kinetic energy of the fission products</span></li>
-    <li><b>7.19</b><span>know that fission of U-235 produces two radioactive daughter nuclei and a small number of neutrons</span></li>
-    <li class="da-only"><b>7.20</b><span>describe how a chain reaction can be set up if neutrons from one fission strike other U-235 nuclei</span></li>
+    <li><b>7.18</b><span>understand how a nucleus of U-235 can be split (the process of fission) by collision with a neutron, and that this process releases energy as kinetic energy of the fission products</span></li>
+    <li><b>7.19</b><span>know that the fission of U-235 produces two radioactive daughter nuclei and a small number of neutrons</span></li>
+    <li class="da-only"><b>7.20</b><span>describe how a chain reaction can be set up if the neutrons produced by one fission strike other U-235 nuclei</span></li>
     <li class="da-only"><b>7.21</b><span>describe the role played by the control rods and moderator in the fission process</span></li>
     <li><b>7.22</b><span>understand the role of shielding around a nuclear reactor</span></li>
     <li class="da-only"><b>7.23</b><span>explain the difference between nuclear fusion and nuclear fission</span></li>
@@ -48,84 +51,263 @@
   </ol>
 </details>
 
-<section class="step" id="s1" data-toc="Induced fission of U-235">
-  <h2>1. Nuclear fission of uranium-235 <span class="spec">7.17–7.19</span></h2>
-  <p>Nuclear reactions (radioactive decay, fission and fusion) release millions of times more energy per kilogram than burning fossil fuels, without producing carbon dioxide.</p>
+
+<!-- ==================== STEP 1: NUCLEAR FISSION OF URANIUM-235 ==================== -->
+<section class="step" id="nuclear-fission" data-toc="U-235 nuclear fission">
+  <h2>Nuclear fission of Uranium-235 <span class="spec">7.17</span><span class="spec">7.18</span><span class="spec">7.19</span></h2>
+  <p>A single fingertip-sized ceramic pellet of enriched <b>uranium-235</b> fuel releases as much energy as burning a whole tonne of coal — unlocked by splitting heavy atomic nuclei apart in <b>nuclear fission</b>:</p>
+
+  <div class="grid2" style="align-items:center">
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/pptx-uranium-pellet.webp" alt="One tiny uranium fuel pellet equals 3 barrels of oil or 1 ton of coal" style="max-height:220px">
+      <figcaption><b>7.17 Energy sources:</b> nuclear reactions — <b>fission, fusion, and radioactive decay</b> — release millions of times more energy per kg than chemical combustion.</figcaption>
+    </figure>
+    <figure class="pic" data-nomatch style="margin:0;background:#fff;padding:10px;border-radius:10px">
+      <svg viewBox="0 0 1440 310" role="img" aria-label="Slow neutron hits U-235 nucleus, splitting it into two radioactive daughter nuclei, 3 fast neutrons, and kinetic energy" font-family="Barlow,Arial,sans-serif" style="width:100%;height:auto;display:block">
+        <defs><marker id="fiA" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d97706"/></marker></defs>
+        <circle cx="90" cy="155" r="20" fill="#1565c0"/>
+        <text x="90" y="155" text-anchor="middle" dominant-baseline="central" font-size="24" font-weight="900" fill="#fff">n</text>
+        <text x="90" y="210" text-anchor="middle" font-size="25" font-weight="800" fill="#1565c0">slow neutron</text>
+        <line x1="120" y1="155" x2="245" y2="155" stroke="#1565c0" stroke-width="7" marker-end="url(#fiA)"/>
+        <circle cx="345" cy="155" r="76" fill="#d97706" stroke="#92400e" stroke-width="5"/>
+        <text x="345" y="148" text-anchor="middle" font-size="38" font-weight="900" fill="#fff">U-235</text>
+        <text x="345" y="186" text-anchor="middle" font-size="22" font-weight="700" fill="#fef3c7">nucleus</text>
+        <line x1="445" y1="155" x2="625" y2="155" stroke="#dc2626" stroke-width="9" marker-end="url(#fiA)"/>
+        <text x="535" y="128" text-anchor="middle" font-size="28" font-weight="900" fill="#dc2626">SPLITS!</text>
+        <circle cx="805" cy="84" r="62" fill="#dc2626" stroke="#7f1d1d" stroke-width="4"/>
+        <text x="805" y="72" text-anchor="middle" dominant-baseline="central" font-size="24" font-weight="900" fill="#fff">Daughter</text>
+        <text x="805" y="100" text-anchor="middle" dominant-baseline="central" font-size="24" font-weight="900" fill="#fee2e2">nucleus 1</text>
+        <circle cx="805" cy="226" r="62" fill="#7c3aed" stroke="#4c1d95" stroke-width="4"/>
+        <text x="805" y="214" text-anchor="middle" dominant-baseline="central" font-size="24" font-weight="900" fill="#fff">Daughter</text>
+        <text x="805" y="242" text-anchor="middle" dominant-baseline="central" font-size="24" font-weight="900" fill="#ede9fe">nucleus 2</text>
+        <circle cx="1015" cy="80" r="18" fill="#1565c0"/><text x="1015" y="80" text-anchor="middle" dominant-baseline="central" font-size="22" font-weight="900" fill="#fff">n</text>
+        <circle cx="1055" cy="155" r="18" fill="#1565c0"/><text x="1055" y="155" text-anchor="middle" dominant-baseline="central" font-size="22" font-weight="900" fill="#fff">n</text>
+        <circle cx="1015" cy="230" r="18" fill="#1565c0"/><text x="1015" y="230" text-anchor="middle" dominant-baseline="central" font-size="22" font-weight="900" fill="#fff">n</text>
+        <rect x="1125" y="75" width="285" height="160" rx="18" fill="#fef3c7" stroke="#d97706" stroke-width="4"/>
+        <text x="1268" y="128" text-anchor="middle" font-size="31" font-weight="900" fill="#92400e">+ HUGE ENERGY</text>
+        <text x="1268" y="168" text-anchor="middle" font-size="26" font-weight="800" fill="#1e293b">as kinetic energy</text>
+        <text x="1268" y="202" text-anchor="middle" font-size="26" font-weight="800" fill="#1e293b">of products!</text>
+      </svg>
+      <figcaption><b>Fission of U-235 (7.18–7.19):</b> 1 slow neutron absorbed → unstable U-236 splits into <b>2 smaller radioactive daughter nuclei + 2 or 3 neutrons + kinetic energy</b>!</figcaption>
+    </figure>
+  </div>
+
   <div class="key-box">
-    <div class="callout-tag">How induced fission works</div>
-    <ol style="margin:0">
-      <li>A large, unstable <b>uranium-235</b> nucleus absorbs a <b>slow-moving neutron</b>.</li>
-      <li>The nucleus becomes even more unstable and <b>splits</b> into <b>two smaller radioactive daughter nuclei</b> plus <b>2 or 3 fast neutrons</b>.</li>
-      <li>A large amount of energy is transferred from the nuclear store to the <b>kinetic energy store</b> of the fission products (heating the reactor core to boil water and turn steam turbines).</li>
+    <div class="callout-tag">Exact 4-point exam sequence for U-235 fission (7.18–7.19)</div>
+    <ol style="margin:0;padding-left:20px">
+      <li>A slow-moving <b>neutron</b> collides with and is <b>absorbed</b> by a <b>uranium-235 (<sup>235</sup><sub>92</sub>U)</b> nucleus (forming highly unstable U-236).</li>
+      <li>The heavy nucleus <b>splits (fissions)</b> into <b>two smaller radioactive daughter nuclei</b> (e.g. barium-141 and krypton-92).</li>
+      <li><b>A small number (2 or 3) of neutrons</b> are also emitted.</li>
+      <li>A large amount of energy is released primarily as <b>kinetic energy of the fission products</b> (plus gamma radiation), heating water to make steam for turbines!</li>
     </ol>
   </div>
-</section>
 
-<section class="step" id="s2" data-toc="Chain reaction &amp; reactor">
-  <h2>2. Chain reactions, reactor control &amp; shielding <span class="spec">7.20–7.22</span></h2>
-  <p>A nuclear power station keeps fission steady and safe by controlling the speed and number of free neutrons while containing all radiation inside thick shielding.</p>
-  <div class="da-block">
-    <span class="tag-pill da">Double Award only · 7.20–7.21</span>
-    <ul>
-      <li><b>Chain reaction:</b> neutrons released by one fission go on to strike and split further U-235 nuclei. Uncontrolled (2–3 per fission) causes an exponential explosion; controlled (on average <b>1 neutron per fission</b>) gives steady power.</li>
-      <li><b>Moderator (graphite or water):</b> <b>slows down</b> fast neutrons through collisions so U-235 nuclei can absorb them.</li>
-      <li><b>Control rods (boron):</b> raised or lowered to <b>absorb excess neutrons</b> — dropping them fully into the core shuts the reactor down immediately (SCRAM).</li>
-    </ul>
-  </div>
-  <p style="margin-top:12px"><b>Shielding (7.22):</b> several metres of <b>thick steel and concrete</b> surround the reactor vessel to absorb penetrating <b>gamma rays</b> and escaping neutrons, protecting workers and the environment.</p>
-</section>
-
-<section class="step" id="s3" data-toc="Nuclear fusion &amp; stars">
-  <h2>3. Nuclear fusion &amp; stars <span class="spec">7.23–7.26</span></h2>
-  <p><b>Nuclear fusion</b> is the energy source that powers the Sun and all main-sequence stars, fusing hydrogen nuclei into helium.</p>
-  <div class="da-block">
-    <span class="tag-pill da">Double Award only · 7.23–7.24, 7.26</span>
-    <ul>
-      <li><b>Fission vs fusion:</b> <b>fission</b> splits a heavy nucleus; <b>fusion</b> joins two small, light nuclei into a larger nucleus.</li>
-      <li><b>Mass loss → energy:</b> the fused nucleus has slightly <b>less mass</b> than the starting nuclei combined; that tiny mass loss is converted into a huge release of energy.</li>
-      <li><b>Why fusion fails at low T &amp; pressure:</b> all nuclei contain protons so they are <b>positively charged</b> and strongly <b>repel electrostatically</b>. Fusion requires <b>extremely high temperatures</b> (huge kinetic energy to overcome repulsion) and <b>extremely high pressures</b> (frequent collisions).</li>
-    </ul>
-  </div>
-  <details class="beyond-block">
-    <summary>Beyond IGCSE — Origin of elements &amp; Onkalo waste vault</summary>
-    <p>Fusion inside stars builds elements up to <b>iron (Fe-56)</b>; heavier elements like gold and uranium are forged in violent <b>supernovae</b>. Because spent fission fuel remains radioactive for tens of thousands of years, Finland’s <b>Onkalo</b> repository seals canisters 450 m deep in stable bedrock.</p>
-  </details>
-</section>
-
-<section class="step" id="s4" data-toc="Comparing fission &amp; fusion">
-  <h2>4. Comparing fission &amp; fusion</h2>
-  <p>Use this side-by-side table to compare fission and fusion for 4–6 mark evaluation questions:</p>
-  <table class="cmp">
-    <thead><tr><th>Feature</th><th>Nuclear fission</th><th>Nuclear fusion</th></tr></thead>
-    <tbody>
-      <tr><td><b>Process</b></td><td>Splits heavy nucleus (U-235)</td><td>Joins light nuclei (H isotopes → He)</td></tr>
-      <tr><td><b>Conditions</b></td><td>Slow neutron at moderate reactor T</td><td>Extreme T (~100 M K) &amp; pressure</td></tr>
-      <tr><td><b>Radioactive waste</b></td><td>Long-lived radioactive daughter nuclei</td><td>Mainly harmless helium</td></tr>
-      <tr><td><b>Commercial power?</b></td><td>Yes — zero CO₂, reliable base-load</td><td>Experimental — plasma confined by magnets</td></tr>
-    </tbody>
-  </table>
-</section>
-
-<section class="step" id="traps" data-toc="Common exam traps">
-  <h2>Common exam traps</h2>
-  <p>Watch out for these classic Edexcel IGCSE misconceptions:</p>
-  <div class="mistake-box">
-    <div class="callout-tag">Examiner warning — Avoid these traps</div>
-    <ul class="pts" style="margin-bottom:0">
-      <li><b>Myth:</b> <i>“Control rods slow neutrons; moderator absorbs them”</i> — <b>Truth:</b> Exact opposite! <b>Moderator slows</b> neutrons down; <b>control rods absorb</b> excess neutrons.</li>
-      <li><b>Myth:</b> <i>“The Sun burns hydrogen by nuclear fission”</i> — <b>Truth:</b> Stars are powered by <b>nuclear fusion</b> (joining light hydrogen nuclei into helium).</li>
-    </ul>
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="1" data-why="Spec 7.18–7.19: a U-235 nucleus absorbs a neutron and splits into two radioactive daughter nuclei plus 2 or 3 neutrons, releasing energy as kinetic energy of the fission products.">
+      <div class="mq-stem">1. What triggers the fission of a <b>uranium-235</b> nucleus, and in what form is most of the energy initially released?</div>
+      <div class="mq-opts">
+        <button>Collision with an electron — released as gravitational potential energy</button>
+        <button>Absorption of a neutron — released as kinetic energy of the fission products</button>
+        <button>Heating to 100 °C — released as chemical bond energy</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="2" data-why="The two daughter nuclei formed when U-235 splits are neutron-rich and unstable (radioactive), creating nuclear waste that must be shielded and stored safely.">
+      <div class="mq-stem">2. Apart from energy, what are the products when one U-235 nucleus undergoes fission?</div>
+      <div class="mq-opts">
+        <button>One helium nucleus and two electrons</button>
+        <button>Carbon dioxide and water vapour</button>
+        <button>Two smaller radioactive daughter nuclei and a small number (2 or 3) of neutrons</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
   </div>
 </section>
 
+<!-- ==================== STEP 2: NUCLEAR REACTORS — SHIELDING, CHAIN REACTION, MODERATOR & CONTROL RODS ==================== -->
+<section class="step" id="nuclear-reactor" data-toc="Reactor controls &amp; shielding">
+  <h2>Nuclear reactors: shielding<span class="da-only">, chain reactions, moderator &amp; control rods</span> <span class="spec">7.22</span><span class="spec da-only">7.20</span><span class="spec da-only">7.21</span></h2>
+  <p>Left unchecked, 1 fission releasing 3 neutrons triggers 3 → 9 → 27 → billions of fissions in microseconds (a nuclear weapon); inside a nuclear power station, engineered reactor components tame that energy safely behind thick radiation shielding:</p>
+
+  <div class="grid3" style="align-items:stretch">
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/p7c-plant.webp" alt="Nuclear power station containment dome housing reactor core">
+      <figcaption><b>Reactor shielding (7.22 — SA &amp; DA):</b> metres-thick <b>concrete and lead/steel shielding</b> surrounds the core to <b>absorb penetrating gamma rays &amp; escaping neutrons</b>, protecting workers!</figcaption>
+    </figure>
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/pptx-matchsticks.webp" alt="Thousands of packed matchsticks igniting in a runaway chain reaction">
+      <figcaption><b>Chain reaction visual:</b> emitted neutrons striking neighbouring U-235 nuclei keep fission going continuously.</figcaption>
+    </figure>
+    <figure class="pic da-only" data-nomatch style="margin:0;background:#fff;padding:10px;border-radius:10px">
+      <svg viewBox="0 0 760 220" role="img" aria-label="Chain reaction growing from 1 to 3 to 9 fissions" font-family="Barlow,Arial,sans-serif" style="width:100%;height:auto;display:block">
+          <circle cx="80" cy="110" r="28" fill="#d97706"/><text x="80" y="110" text-anchor="middle" dominant-baseline="central" font-size="26" font-weight="900" fill="#fff">1</text>
+          <g stroke="#1565c0" stroke-width="4">
+            <line x1="112" y1="100" x2="340" y2="38"/><line x1="112" y1="110" x2="340" y2="110"/><line x1="112" y1="120" x2="340" y2="182"/>
+          </g>
+          <circle cx="370" cy="38" r="22" fill="#ea580c"/><circle cx="370" cy="110" r="22" fill="#ea580c"/><circle cx="370" cy="182" r="22" fill="#ea580c"/>
+          <g stroke="#1565c0" stroke-width="3">
+            <line x1="395" y1="32" x2="640" y2="18"/><line x1="395" y1="38" x2="640" y2="42"/><line x1="395" y1="44" x2="640" y2="66"/>
+            <line x1="395" y1="104" x2="640" y2="88"/><line x1="395" y1="110" x2="640" y2="112"/><line x1="395" y1="116" x2="640" y2="136"/>
+            <line x1="395" y1="176" x2="640" y2="158"/><line x1="395" y1="182" x2="640" y2="182"/><line x1="395" y1="188" x2="640" y2="206"/>
+          </g>
+          <g fill="#dc2626">
+            <circle cx="660" cy="18" r="13"/><circle cx="660" cy="42" r="13"/><circle cx="660" cy="66" r="13"/>
+            <circle cx="660" cy="88" r="13"/><circle cx="660" cy="112" r="13"/><circle cx="660" cy="136" r="13"/>
+            <circle cx="660" cy="158" r="13"/><circle cx="660" cy="182" r="13"/><circle cx="660" cy="206" r="13"/>
+          </g>
+        </svg>
+      <figcaption><b>Exponential growth (7.20, DA):</b> uncontrolled 1 → 3 → 9 → 27; in a steady reactor, control rods absorb 2 of every 3 neutrons so <b>exactly 1</b> continues!</figcaption>
+    </figure>
+  </div>
+
+  <div class="da-block" style="margin-top:14px">
+    <span class="tag-pill da">Double Award only · 7.20 &amp; 7.21 — Never confuse the Moderator and Control Rods!</span>
+    <div class="table-scroll" style="margin-top:8px">
+      <table class="cmp">
+        <thead><tr><th>Reactor component</th><th>Typical material</th><th>Exact job in the fission process (7.21)</th></tr></thead>
+        <tbody>
+          <tr><th>Fuel rods</th><td>Enriched uranium (U-235)</td><td>Undergo fission when struck by slow thermal neutrons, releasing heat.</td></tr>
+          <tr><th>Moderator</th><td><b>Graphite</b> or <b>water</b></td><td><b>SLOWS DOWN fast neutrons</b> (via elastic collisions without absorbing them!) because U-235 nuclei only capture <b>slow-moving (thermal) neutrons</b> efficiently!</td></tr>
+          <tr><th>Control rods</th><td><b>Boron</b> or <b>cadmium</b></td><td><b>ABSORB excess neutrons</b> to control the rate of the chain reaction: <b>lowered deeper in</b> → absorb more neutrons → slow/stop reaction; <b>raised slightly</b> → speed up.</td></tr>
+          <tr><th>Shielding (7.22, all)</th><td>Thick <b>concrete &amp; lead/steel</b></td><td>Absorbs hazardous ionising <b>gamma radiation and neutrons</b> so none escape into the power station.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="worked">
+    <div class="callout-tag">Worked example — Emergency reactor shutdown ("SCRAM") &amp; shielding</div>
+    <p>Explain (a) why a nuclear reactor core is encased in 3-metre-thick concrete and steel shielding [2 marks], <span class="da-only">and (b) how boron control rods keep power steady and shut a reactor down in an emergency (DA) [2 marks].</span></p>
+    <ol>
+      <li><b>(a) Role of shielding (7.22):</b> fission emits intense, highly penetrating <b>neutrons and gamma rays</b> [1]; thick concrete/lead <b>absorbs this ionising radiation</b> to protect workers and the environment from cell damage/cancer [1].</li>
+      <li class="da-only"><b>(b) Role of boron control rods (7.21, DA):</b> boron <b>absorbs neutrons</b> so on average <b>only one neutron per fission</b> goes on to split another U-235 nucleus (steady output) [1]; dropping the rods <b>fully into the core</b> absorbs almost all neutrons and stops the chain reaction [1].</li>
+    </ol>
+    <details class="your-turn">
+      <summary>Now you try: check the Conservation of Nucleon &amp; Proton numbers in this fission equation — find x (number of neutrons emitted): ²³⁵₉₂U + ¹₀n → ¹⁴¹₅₆Ba + ⁹²₃₆Kr + x ¹₀n</summary>
+      <div class="yt-ans"><b>Left-hand nucleons:</b> 235 + 1 = <b>236</b> (and protons: 92 + 0 = 56 + 36 = 92 ✓).<br><b>Right-hand nucleons:</b> 141 + 92 + <i>x</i>(1) = 233 + <i>x</i> = 236 → <b><i>x</i> = 3 neutrons</b>!</div>
+    </details>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq da-only" data-a="0" data-why="Moderator (graphite/water) SLOWS neutrons down so U-235 can absorb them; control rods (boron/cadmium) ABSORB excess neutrons to control the reaction rate! Never swap them!">
+      <div class="mq-stem">1. Which row accurately distinguishes the role of the <b>moderator</b> from the <b>control rods</b>?</div>
+      <div class="mq-opts">
+        <button>Moderator slows down fast neutrons; control rods absorb excess neutrons</button>
+        <button>Moderator absorbs excess neutrons; control rods speed neutrons up</button>
+        <button>Moderator blocks gamma rays outside the building; control rods boil water</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="2" data-why="Spec 7.22: thick concrete and lead shielding around a reactor absorbs penetrating gamma rays and neutrons to protect workers from ionising radiation.">
+      <div class="mq-stem">2. Why is a nuclear reactor surrounded by a thick biological <b>shield</b> of concrete and lead?</div>
+      <div class="mq-opts">
+        <button>To keep atmospheric oxygen out so uranium cannot burn chemically</button>
+        <button>To reflect visible light back into the turbine hall</button>
+        <button>To absorb penetrating neutrons and gamma radiation and protect workers from ionising radiation</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== STEP 3: NUCLEAR FUSION IN STARS & PROTON REPULSION ==================== -->
+<section class="step" id="nuclear-fusion" data-toc="Nuclear fusion in stars">
+  <h2>Nuclear fusion in stars<span class="da-only">, mass loss &amp; overcoming proton repulsion</span> <span class="spec">7.25</span><span class="spec da-only">7.23</span><span class="spec da-only">7.24</span><span class="spec da-only">7.26</span></h2>
+  <p>Look up at the Sun or any star in the night sky and you are watching a natural <b>nuclear fusion</b> furnace burning at 15 million kelvin — the exact opposite nuclear process to fission:</p>
+
+  <div class="grid2" style="align-items:center">
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/p7c-sun.webp" alt="Fiery golden surface of the Sun with arching magnetic plasma loops erupting into deep black space" style="max-height:225px">
+      <figcaption><b>Energy source of stars (7.25 — SA &amp; DA):</b> every main-sequence star is powered by <b>nuclear fusion</b> of hydrogen nuclei into helium!</figcaption>
+    </figure>
+    <figure class="pic" data-nomatch style="margin:0;background:#fff;padding:10px;border-radius:10px">
+      <svg viewBox="0 0 1440 270" role="img" aria-label="Two light hydrogen nuclei fusing into one larger helium nucleus plus a neutron and huge energy with slight loss of mass" font-family="Barlow,Arial,sans-serif" style="width:100%;height:auto;display:block">
+        <defs><marker id="fuA" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ea580c"/></marker></defs>
+        <circle cx="145" cy="135" r="48" fill="#1565c0"/><text x="145" y="135" text-anchor="middle" dominant-baseline="central" font-size="32" font-weight="900" fill="#fff">²₁H</text>
+        <text x="260" y="145" text-anchor="middle" font-size="48" font-weight="900" fill="#111">+</text>
+        <circle cx="375" cy="135" r="48" fill="#0284c7"/><text x="375" y="135" text-anchor="middle" dominant-baseline="central" font-size="32" font-weight="900" fill="#fff">³₁H</text>
+        <text x="260" y="232" text-anchor="middle" font-size="28" font-weight="900" fill="#1565c0">Two small light nuclei</text>
+        <line x1="470" y1="135" x2="660" y2="135" stroke="#ea580c" stroke-width="9" marker-end="url(#fuA)"/>
+        <text x="565" y="106" text-anchor="middle" font-size="28" font-weight="900" fill="#ea580c">FUSE!</text>
+        <circle cx="795" cy="135" r="64" fill="#ea580c" stroke="#9a3412" stroke-width="5"/><text x="795" y="135" text-anchor="middle" dominant-baseline="central" font-size="38" font-weight="900" fill="#fff">⁴₂He</text>
+        <text x="910" y="145" text-anchor="middle" font-size="44" font-weight="900" fill="#111">+</text>
+        <circle cx="990" cy="135" r="24" fill="#475569"/><text x="990" y="135" text-anchor="middle" dominant-baseline="central" font-size="26" font-weight="900" fill="#fff">n</text>
+        <rect x="1065" y="65" width="340" height="145" rx="18" fill="#fef3c7" stroke="#d97706" stroke-width="4"/>
+        <text x="1235" y="118" text-anchor="middle" font-size="31" font-weight="900" fill="#92400e">+ HUGE ENERGY</text>
+        <text x="1235" y="164" text-anchor="middle" font-size="26" font-weight="800" fill="#1e293b">small loss of mass!</text>
+      </svg>
+      <figcaption><b>Hydrogen fusion:</b> two small light nuclei join to create a larger helium nucleus, accompanied by a tiny <b>loss of mass converted into huge energy</b>!</figcaption>
+    </figure>
+  </div>
+
+  <div class="da-block" style="margin-top:14px">
+    <span class="tag-pill da">Double Award only · 7.23, 7.24 &amp; 7.26 — Fission vs Fusion &amp; Why Fusion Needs Extreme Temp + Pressure</span>
+    <div class="grid2" style="align-items:center;margin-top:10px">
+      <figure class="pic cover" style="margin:0">
+        <img class="rn-img" decoding="async" loading="lazy" src="img/pptx-stellarator.webp" alt="Cutaway of a magnetic stellarator nuclear fusion reactor" style="max-height:205px">
+        <figcaption><b>Experimental fusion reactors (&gt; 100 million °C):</b> magnetic fields confine superheated plasma because any solid wall would vaporise!</figcaption>
+      </figure>
+      <div>
+        <ul class="pts" style="margin:0">
+          <li><b>Definition &amp; mass loss (7.23–7.24):</b> whereas <b>fission splits</b> one heavy nucleus (U-235) into two smaller nuclei, <b>fusion joins two small light nuclei</b> (e.g. hydrogen isotopes) to create a <b>larger nucleus</b> (helium), resulting in a <b>slight loss of mass</b> that is converted into a massive <b>release of energy</b> (<i>E = mc</i><sup>2</sup>).</li>
+          <li><b>3-mark explanation of why fusion fails at low temp &amp; pressure (7.26):</b>
+            <br><b>1.</b> All atomic nuclei contain <b>protons</b> and are <b>positively charged</b>, so two approaching nuclei experience strong <b>electrostatic repulsion</b> (like charges repel!).
+            <br><b>2. Very high temperature</b> gives nuclei huge <b>kinetic energy / speed</b> to overcome electrostatic repulsion and get close enough to fuse.
+            <br><b>3. Very high pressure (density)</b> packs nuclei close together so high-energy <b>collisions happen frequently enough</b>!</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="worked">
+    <div class="callout-tag">Worked example — Comparing fission power stations vs future fusion power</div>
+    <p>State <b>one</b> similarity and <span class="da-only"><b>two</b> key differences (DA) between</span> nuclear fission and nuclear fusion.</p>
+    <ol>
+      <li><b>Similarity (7.17):</b> both are <b>nuclear reactions</b> that release enormous amounts of energy (from a tiny loss of nuclear mass) with zero greenhouse CO<sub>2</sub> emissions during reaction.</li>
+      <li class="da-only"><b>Difference 1 — Nuclear change (7.23, DA):</b> <b>fission splits</b> a large heavy nucleus (U-235) into two smaller radioactive daughter nuclei, whereas <b>fusion joins</b> two small light nuclei (hydrogen) to form a larger nucleus (helium).</li>
+      <li class="da-only"><b>Difference 2 — Conditions &amp; waste (7.26, DA):</b> fission works at moderate reactor temperatures triggered by slow neutrons (but creates long-lived radioactive waste), whereas fusion requires <b>extreme temperatures and pressures</b> to overcome proton electrostatic repulsion (and its helium product is non-radioactive!).</li>
+    </ol>
+    <details class="your-turn">
+      <summary>Now you try: why does the cloud rising out of a nuclear power station's giant hyperboloid cooling towers pose ZERO radiation or greenhouse threat?</summary>
+      <div class="yt-ans">That white cloud is <b>pure harmless water vapour / condensed steam (H<sub>2</sub>O)</b> from the secondary cooling circuit — nuclear power stations burn zero fossil fuels (so emit zero CO<sub>2</sub> or SO<sub>2</sub>), and the sealed radioactive core never mixes with cooling-tower water!</div>
+    </details>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="1" data-why="Spec 7.25: nuclear fusion of light nuclei (hydrogen into helium) in the ultra-hot, ultra-dense core is the energy source for the Sun and all stars.">
+      <div class="mq-stem">1. What nuclear process is the natural energy source powering the Sun and other stars?</div>
+      <div class="mq-opts">
+        <button>Nuclear fission of uranium-235</button>
+        <button>Nuclear fusion of hydrogen nuclei into helium</button>
+        <button>Complete chemical combustion of hydrogen in oxygen</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq da-only" data-a="2" data-why="Spec 7.26: both hydrogen nuclei contain positively charged protons, so like charges repel strongly (electrostatic repulsion); extreme temperature (high KE/speed) and extreme pressure (high collision frequency) are required to overcome this repulsion.">
+      <div class="mq-stem">2. Why does nuclear fusion require <b>extremely high temperatures and pressures</b>?</div>
+      <div class="mq-opts">
+        <button>To slow neutrons down so graphite moderators can absorb them</button>
+        <button>To strip neutrons away from negative electrons</button>
+        <button>To give positively charged nuclei enough kinetic energy and collision frequency to overcome strong electrostatic repulsion between protons</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ==================== SUMMARY & END-OF-TOPIC TEST ==================== -->
 <section class="step" id="check" data-toc="Summary &amp; test">
   <h2>Summary &amp; end-of-topic test</h2>
   <div class="summary-box">
     <div class="callout-tag">Topic summary — the big picture</div>
     <ul class="pts">
-      <li><b>Fission:</b> U-235 + slow neutron → 2 radioactive daughter nuclei + 2–3 neutrons + kinetic energy.</li>
-      <li class="da-only"><b>Reactor control:</b> Moderator slows neutrons; boron control rods absorb excess neutrons; thick steel/concrete shielding absorbs γ and neutrons.</li>
-      <li><b>Fusion:</b> Powers stars by joining light nuclei (small mass loss → huge energy); requires extreme T &amp; pressure to overcome electrostatic proton repulsion.</li>
+      <li><b>Nuclear fission of U-235 (7.17–7.19):</b> a <b>uranium-235</b> nucleus absorbs a slow <b>neutron</b> and splits into <b>two smaller radioactive daughter nuclei + 2 or 3 neutrons</b>, releasing energy as <b>kinetic energy of the fission products</b>.</li>
+      <li><b>Reactor shielding<span class="da-only"> &amp; control</span> (7.20–7.22):</b> thick <b>concrete &amp; lead shielding</b> absorbs escaping gamma rays and neutrons<span class="da-only">. Emitted neutrons strike other U-235 nuclei in a <b>chain reaction</b>; the <b>moderator</b> (graphite/water) <b>slows neutrons down</b>, and <b>control rods</b> (boron/cadmium) <b>absorb excess neutrons</b> (DA)</span>.</li>
+      <li><b>Nuclear fusion in stars (7.23–7.26):</b> <b>fusion is the energy source for stars</b><span class="da-only"> — small light nuclei (H) join to form a larger nucleus (He) with a <b>loss of mass</b> releasing huge energy. Requires <b>extreme temperature &amp; pressure</b> to overcome <b>electrostatic repulsion between positively charged protons</b> (DA)</span>.</li>
     </ul>
   </div>
 
@@ -133,35 +315,33 @@
   <p style="margin-bottom:12px">Test yourself one question at a time without looking back — answer each question to unlock the next, or tap <b>Show all</b>.</p>
   <div id="qs"></div>
 
-  <h3 style="margin-top:24px">Diagram practice</h3>
-  <div data-comp="dq" data-maker="fission"></div>
-
   <h3 style="margin-top:24px">Exam-style questions</h3>
   <p class="cap">Write your answer to each part before opening the mark scheme, then tick every mark point you earned.</p>
-  <div data-comp="examq" data-topic="P7c"></div>
+  <div data-comp="examq" data-topic="P7c" data-ids="P7c-01,P7c-02,P7c-03,P7c-04"></div>
 
   <div class="next-hub">
     <h3>Keep practising Physics 7c</h3>
-    <p style="font-size:15px">Lock fission and fusion into long-term memory with flashcards, practice questions and the next unit:</p>
+    <p style="font-size:15px">Lock these concepts, equations and practical methods into long-term memory with flashcards, exam practice, and printable worksheets:</p>
     <div class="next-links">
-      <a href="/lessons/physics/7b2/draft/">← Back: 7b2 Half-life, uses &amp; hazards</a>
-      <a href="/lessons/physics/8b/">Next: 8b Motion in the universe →</a>
+      <a href="/lessons/physics/7b2/">← Previous: 7b2 Half-life, uses &amp; hazards</a>
+      <a href="/lessons/physics/8b/">📖 Next: 8b Motion in the universe →</a>
+      <a href="/interactive/physics-long-answer/">✍️ Physics 6-Markers →</a>
       <a href="/Flashcards/?sub=P7c">🃏 Flashcards (7c) →</a>
       <a href="/quiz/practice.html?sub=P7c">📝 Practice Questions (7c) →</a>
-      <a href="/interactive/physics-equations/">📐 Physics Equations Trainer →</a>
-      <a href="/interactive/physics-long-answer/">✍️ Physics 6-Markers →</a>
-      <a href="deck.html">🎞 Open Class Slides</a>
-      <a href="/lessons/#physics">📚 All Physics lessons</a>
+      <a href="/breadventure/adventurer-mission.html?sub=P7c">⚔️ Breadventure Land (7c) →</a>
+      <a class="da-only" href="/printables/worksheets/physics/ks4/7c_fission_fusion.html">📄 Worksheet 7c (Fission &amp; fusion — DA)</a>
+      <a href="/printables/worksheets/physics/ks4/7c_fission_fusion_sa.html">📄 Worksheet 7c (Single Award)</a>
     </div>
   </div>
 </section>
 </main>
 
 <div id="qsrc">
-<div class="q" data-type="mc" data-a="1" data-why="Induced fission of U-235 splits the nucleus into two smaller radioactive daughter nuclei, 2 or 3 neutrons, and kinetic energy."><p>What does induced fission of uranium-235 produce?</p><ol><li>One helium nucleus and gamma rays</li><li>Two radioactive daughter nuclei, 2–3 neutrons and kinetic energy</li><li>Carbon dioxide and steam</li><li>Two uranium-238 nuclei</li></ol></div>
-<div class="q" data-type="mc" data-a="2" data-da="1" data-why="The moderator slows fast neutrons down so U-235 can absorb them; boron control rods absorb excess neutrons."><p>What do the moderator and control rods do in a fission reactor?</p><ol><li>Moderator absorbs neutrons; control rods slow them</li><li>Both slow neutrons down</li><li>Moderator slows neutrons down; control rods absorb excess neutrons</li><li>Control rods shield workers; moderator spins the turbine</li></ol></div>
-<div class="q" data-type="mc" data-a="1" data-why="Thick steel-reinforced concrete absorbs penetrating gamma rays and escaping neutrons from the reactor core."><p>Why is a nuclear fission reactor surrounded by thick steel and concrete?</p><ol><li>To stop alpha particles reaching the turbine</li><li>To absorb penetrating gamma rays and escaping neutrons</li><li>To speed up the chain reaction</li><li>To supply oxygen for burning uranium</li></ol></div>
-<div class="q" data-type="mc" data-a="0" data-da="1" data-why="Positively charged protons strongly repel each other electrostatically, so extreme temperature and pressure are required to force nuclei close enough to fuse."><p>Why does nuclear fusion require extremely high temperatures and pressures?</p><ol><li>To overcome electrostatic repulsion between positively charged nuclei</li><li>To stop neutrons escaping the star</li><li>To split heavy uranium nuclei first</li><li>To melt the solid helium fuel</li></ol></div>
+  <div class="q" data-type="mc" data-a="0" data-why="Fission of U-235 begins when a slow-moving neutron collides with and is absorbed by a U-235 nucleus."><p>Which particle collides with a <b>uranium-235</b> nucleus to trigger nuclear fission?</p><ol><li>A slow-moving neutron</li><li>An orbiting outer-shell electron</li><li>An alpha particle</li><li>A gamma photon</li></ol></div>
+  <div class="q" data-type="mc" data-a="2" data-da="1" data-why="Boron control rods absorb neutrons: lowering them deeper into the core absorbs more neutrons and slows down (or stops) the fission chain reaction."><p>Inside a nuclear fission reactor, what happens when the boron <b>control rods</b> are lowered deeper into the reactor core?</p><ol><li>Fast neutrons are slowed down without being absorbed, speeding fission up</li><li>More neutrons escape into the turbine hall</li><li>More neutrons are absorbed by the rods, slowing down or stopping the chain reaction</li><li>Hydrogen nuclei begin fusing into helium</li></ol></div>
+  <div class="q" data-type="mc" data-a="1" data-da="1" data-why="A graphite or water moderator slows down fast-moving fission neutrons (without absorbing them) so U-235 nuclei can capture them efficiently."><p>What is the specific role of the graphite <b>moderator</b> in a nuclear reactor?</p><ol><li>To absorb all excess neutrons and shut the reactor down</li><li>To slow down fast neutrons so they are more easily absorbed by U-235 nuclei</li><li>To absorb gamma rays around the outside of the building</li><li>To fuse barium and krypton back into uranium</li></ol></div>
+  <div class="q" data-type="mc" data-a="3" data-why="Nuclear fusion of light hydrogen nuclei into helium in the ultra-hot core is the energy source for the Sun and stars."><p>How do main-sequence <b>stars</b> like the Sun generate their energy?</p><ol><li>Chemical combustion of methane and oxygen</li><li>Nuclear fission of plutonium-239</li><li>Radioactive alpha decay of radon gas</li><li>Nuclear fusion of light hydrogen nuclei into larger helium nuclei</li></ol></div>
+  <div class="q" data-type="mc" data-a="2" data-da="1" data-why="Approaching nuclei both carry positive proton charge and repel each other strongly (electrostatic repulsion), so extreme kinetic energy (temperature) and density (pressure) are needed to force them close enough to fuse."><p>Why can nuclear fusion NOT happen at room temperature and atmospheric pressure?</p><ol><li>Hydrogen atoms have too many neutrons at 20 °C</li><li>Electrons attract protons too weakly at low pressure</li><li>Positively charged protons in the two nuclei repel each other strongly by electrostatic repulsion</li><li>Helium nuclei split immediately below 1000 °C</li></ol></div>
 </div>
 
 <script src="/js/diagrams.js"></script>

@@ -4,92 +4,423 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>Chemistry 2c · Gases in the atmosphere · Revision Notes · Cakebread Science</title>
+<title>Chemistry 2c · Gases in the atmosphere · Cakebread Science</title>
+<script>if(location.hash==='#present')location.replace('deck.html'+location.search+'#present');</script>
 <link rel="icon" type="image/png" href="/favicon.png">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/lessons/assets/study.css">
-<link rel="stylesheet" href="/lessons/tags.css">
 <link rel="stylesheet" href="/lessons/assets/exam-bank.css">
+<style>
+.rn-img{border:0!important;border-radius:10px;box-shadow:0 5px 16px rgba(0,0,0,.11)}
+
+</style>
 </head>
-<body class="subj-chemistry" data-status="draft" data-updated="2026-12-20" data-topic="chemistry/2c">
+<body class="subj-chemistry" data-status="draft" data-updated="2026-12-25" data-topic="chemistry/2c">
 <div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
-<header class="lhead">
-  <div class="kick">IGCSE Chemistry · 2 Inorganic chemistry · Revision Notes</div>
-  <h1>2c Gases in the atmosphere</h1>
-  <div class="navrow"><a href="/lessons/">← All lessons</a><a href="deck.html">🎞 Class Slides</a></div>
+
+<header class="shead">
+  <div class="shead-in">
+    <div class="crumb">
+      <a href="/">🏠 Home</a>
+      <span>·</span>
+      <a href="/lessons/">← All lessons</a>
+      <span>·</span>
+      <a href="deck.html">🎞 Class Slides</a>
+      <span class="status-chip">Under review</span>
+    </div>
+    <div class="kick">IGCSE Chemistry · 2 Inorganic chemistry</div>
+    <h1>2c <span>Gases in the atmosphere</span></h1>
+  </div>
 </header>
 <div class="stripes"><i style="height:3px;background:var(--acc)"></i><i style="height:8px;background:var(--paper)"></i><i style="height:2px;background:#111"></i></div>
 
-<main class="study-wrap">
-  <section class="step" id="s1">
-    <h2>1. Composition of dry air</h2>
-    <p>Dry air is a mixture of roughly <b>78% nitrogen</b>, <b>21% oxygen</b>, <b>0.9% argon</b> and <b>0.04% carbon dioxide</b>.</p>
-    <div class="mistake-box"><b>Common trap:</b> Air is mostly <b>nitrogen</b>, not oxygen — oxygen makes up about one-fifth (21%).</div>
-  </section>
+<main class="wrap">
+<details class="specbox">
+  <summary>What you need to know (Edexcel IGCSE specification 2.9–2.14)</summary>
+  <ol>
+    <li><b>2.9</b><span>know the approximate percentages by volume of the four most abundant gases in dry air</span></li>
+    <li><b>2.10</b><span>understand how to determine the percentage by volume of oxygen in air using experiments involving the reactions of metals (e.g. iron) and non-metals (e.g. phosphorus) with air</span></li>
+    <li><b>2.11</b><span>describe the combustion of elements in oxygen, including magnesium, hydrogen and sulfur</span></li>
+    <li class="da-only"><b>2.12</b><span>describe the formation of carbon dioxide from the thermal decomposition of metal carbonates, including copper(II) carbonate</span></li>
+    <li><b>2.13</b><span>know that carbon dioxide is a greenhouse gas and that increasing amounts in the atmosphere may contribute to climate change</span></li>
+    <li><b>2.14</b><span>practical: determine the approximate percentage by volume of oxygen in air using a metal or a non-metal</span></li>
+  </ol>
+</details>
 
-  <section class="step" id="s2">
-    <h2>2. Determining % oxygen in air</h2>
-    <p>Reacting a trapped volume of air with an excess of a metal (wet iron wool or heated copper turnings) or non-metal (phosphorus) removes the oxygen and reduces the gas volume by ~21%.</p>
-    <div class="eq-card learn"><b>% oxygen = (initial volume − final volume) ÷ initial volume × 100</b><small>Always use excess metal and let heated apparatus cool before taking the final reading.</small></div>
-  </section>
 
-  <section class="step" id="s3">
-    <h2>3. Combustion of elements in oxygen</h2>
-    <p>Magnesium, hydrogen and sulfur burn in oxygen to form oxides with characteristic flames and pH.</p>
+<!-- ==================== STEP 1: COMPOSITION OF DRY AIR ==================== -->
+<section class="step" id="composition" data-toc="Composition of air">
+  <h2>Composition of clean, dry air <span class="spec">2.9</span></h2>
+  <p>Seen from low Earth orbit, our entire breathable atmosphere is a paper-thin blue halo — thinner relative to Earth than the skin on an apple — made of an unbonded <b>mixture</b> of gases whose percentages have stayed remarkably constant for millions of years:</p>
+
+  <div class="grid2" style="align-items:stretch">
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/c2c-hero.webp" alt="View of planet Earth from low orbit showing the thin glowing blue atmosphere curving against deep space">
+      <figcaption><b>Thin protective blanket:</b> clean dry air is a physical mixture of nitrogen, oxygen, argon and trace gases such as carbon dioxide.</figcaption>
+    </figure>
+    <figure class="pic" data-nomatch style="margin:0">
+      <svg viewBox="0 0 720 440" role="img" aria-label="Horizontal percentage chart of dry air: 78% nitrogen, 21% oxygen, 0.9% argon, 0.04% carbon dioxide" font-family="Barlow,Arial,sans-serif" style="width:100%;height:auto;display:block">
+          <text x="16" y="48" font-size="30" font-weight="900" fill="#1e3a8a">Nitrogen (N₂)</text>
+          <text x="704" y="48" text-anchor="end" font-size="32" font-weight="900" fill="#1e3a8a">78%</text>
+          <rect x="16" y="62" width="688" height="44" rx="10" fill="#e2e8f0"/><rect x="16" y="62" width="536" height="44" rx="10" fill="#2563eb"/>
+          <text x="16" y="160" font-size="30" font-weight="900" fill="#b91c1c">Oxygen (O₂)</text>
+          <text x="704" y="160" text-anchor="end" font-size="32" font-weight="900" fill="#b91c1c">21%</text>
+          <rect x="16" y="174" width="688" height="44" rx="10" fill="#e2e8f0"/><rect x="16" y="174" width="145" height="44" rx="10" fill="#dc2626"/>
+          <text x="16" y="272" font-size="30" font-weight="900" fill="#6d28d9">Argon (Ar)</text>
+          <text x="704" y="272" text-anchor="end" font-size="32" font-weight="900" fill="#6d28d9">0.9%</text>
+          <rect x="16" y="286" width="688" height="44" rx="10" fill="#e2e8f0"/><rect x="16" y="286" width="18" height="44" rx="8" fill="#7c3aed"/>
+          <text x="16" y="384" font-size="30" font-weight="900" fill="#15803d">Carbon dioxide (CO₂)</text>
+          <text x="704" y="384" text-anchor="end" font-size="32" font-weight="900" fill="#15803d">0.04%</text>
+          <rect x="16" y="398" width="688" height="36" rx="10" fill="#e2e8f0"/><rect x="16" y="398" width="10" height="36" rx="5" fill="#16a34a"/>
+        </svg>
+      <figcaption><b>Memorise all four values (2.9):</b> 78% N<sub>2</sub>, 21% O<sub>2</sub>, ~0.9% Ar, ~0.04% CO<sub>2</sub>.</figcaption>
+    </figure>
+  </div>
+
+  <div class="table-scroll">
     <table class="cmp">
-      <thead><tr><th>Element</th><th>Flame</th><th>Equation</th><th>Oxide in water</th></tr></thead>
+      <thead><tr><th>Gas in clean, dry air</th><th>Formula &amp; bonding</th><th>Approximate % by volume</th><th>Key chemical role</th></tr></thead>
       <tbody>
-        <tr><th>Magnesium</th><td>Bright white</td><td>2Mg + O<sub>2</sub> → 2MgO</td><td>Alkaline (metal oxide)</td></tr>
-        <tr><th>Hydrogen</th><td>Pale blue / yellow</td><td>2H<sub>2</sub> + O<sub>2</sub> → 2H<sub>2</sub>O</td><td>Neutral (water)</td></tr>
-        <tr><th>Sulfur</th><td>Pale blue</td><td>S + O<sub>2</sub> → SO<sub>2</sub></td><td>Acidic (non-metal oxide)</td></tr>
+        <tr><th>Nitrogen</th><td><b>N<sub>2</sub></b> (diatomic covalent, N≡N triple bond)</td><td><b>78%</b> (about 4/5 of air)</td><td>Very unreactive at room temperature; dilutes oxygen</td></tr>
+        <tr><th>Oxygen</th><td><b>O<sub>2</sub></b> (diatomic covalent, O=O double bond)</td><td><b>21%</b> (about 1/5 of air)</td><td>Supports combustion, rusting of iron, and aerobic respiration</td></tr>
+        <tr><th>Argon (+ other noble gases)</th><td><b>Ar</b> (monatomic Group 0 atom)</td><td><b>0.9%</b> (nearly 1%)</td><td>Chemically inert (full outer electron shell)</td></tr>
+        <tr><th>Carbon dioxide</th><td><b>CO<sub>2</sub></b> (simple covalent molecule)</td><td><b>0.04%</b></td><td>Raw material for photosynthesis; greenhouse gas</td></tr>
       </tbody>
     </table>
-  </section>
+  </div>
 
-  <section class="step da-only" id="s4">
-    <h2>4. Thermal decomposition of metal carbonates</h2>
-    <p>Heating a metal carbonate breaks it down into a metal oxide and carbon dioxide gas (which turns limewater cloudy).</p>
-    <img src="img/c2c-decomp.webp" alt="Thermal decomposition of green copper(II) carbonate into black copper(II) oxide and carbon dioxide" style="width:100%;max-height:300px;object-fit:cover;border-radius:12px">
-    <div class="eq-card learn"><b>CuCO<sub>3</sub>(s) → CuO(s) + CO<sub>2</sub>(g)</b><small>Green copper(II) carbonate powder turns black copper(II) oxide on heating.</small></div>
-  </section>
+  <div class="mistake-box">
+    <div class="callout-tag">Examiner traps — "Dry air" &amp; the third most abundant gas</div>
+    <ul class="pts" style="margin-bottom:0">
+      <li><b>Why do exam tables always specify "clean, dry air"?</b> Water vapour (H<sub>2</sub>O) varies wildly from near 0% over deserts to ~4% in humid tropics, so chemists remove water vapour before quoting standard percentages.</li>
+      <li><b>Third most abundant gas trap:</b> <b>Argon (0.9%)</b> is more than twenty times more abundant in dry air than <b>carbon dioxide (0.04%)</b> — never put CO<sub>2</sub> in third place!</li>
+    </ul>
+  </div>
 
-  <section class="step" id="s5">
-    <h2>5. Carbon dioxide &amp; climate change</h2>
-    <p>Carbon dioxide is a greenhouse gas that absorbs infrared radiation re-emitted by Earth; burning fossil fuels and deforestation raise atmospheric CO<sub>2</sub> levels and contribute to global warming and climate change.</p>
-  </section>
-
-  <section class="step" id="check">
-    <h2>6. Check your understanding</h2>
-    <div class="summary-box">
-      <h3>Key takeaways</h3>
-      <ul>
-        <li>Dry air: 78% N<sub>2</sub>, 21% O<sub>2</sub>, 0.9% Ar, 0.04% CO<sub>2</sub>.</li>
-        <li>Metal oxides (MgO) are alkaline; non-metal oxides (SO<sub>2</sub>, CO<sub>2</sub>) are acidic.</li>
-        <li class="da-only">Thermal decomposition: CuCO<sub>3</sub> (green) → CuO (black) + CO<sub>2</sub> (turns limewater cloudy).</li>
-      </ul>
-    </div>
-    <h3 class="test-head">End-of-topic test</h3>
-    <div id="qs"></div>
-    <div data-comp="examq" data-id="C2c-01"></div>
-    <div class="next-hub">
-      <h3>Keep practising</h3>
-      <div class="next-links">
-        <a href="/Flashcards/?sub=C2c">🃏 Flashcards: Atmosphere</a>
-        <a href="/quiz/practice.html?sub=C2c&amp;n=15">⚡ Practice Quiz: C2c</a>
-        <a href="/breadventure/adventurer-mission.html?sub=C2c">🗺 Breadventure: C2c</a>
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="2" data-why="Clean dry air contains ~78% nitrogen, ~21% oxygen, ~0.9% argon, and ~0.04% carbon dioxide — making argon the third most abundant gas.">
+      <div class="mq-stem">1. Which gas is the THIRD most abundant gas in clean, dry air (~0.9% by volume)?</div>
+      <div class="mq-opts">
+        <button>Carbon dioxide (CO<sub>2</sub>)</button>
+        <button>Hydrogen (H<sub>2</sub>)</button>
+        <button>Argon (Ar)</button>
       </div>
+      <div class="mq-fb"></div>
     </div>
-  </section>
+    <div class="mq" data-a="1" data-why="21% of 200 cm³ = 0.21 × 200 = 42 cm³ of oxygen, leaving 200 − 42 = 158 cm³ of remaining gases (mostly nitrogen and argon).">
+      <div class="mq-stem">2. All the oxygen is chemically removed from 200 cm³ of clean, dry air at room temperature. Roughly what volume of gas remains?</div>
+      <div class="mq-opts">
+        <button>42 cm³</button>
+        <button>158 cm³</button>
+        <button>78 cm³</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== STEP 2: PRACTICAL — MEASURING % OXYGEN IN AIR ==================== -->
+<section class="step" id="oxygen-practical" data-toc="Practical: % O₂ in air">
+  <h2>Practical: determining the percentage of oxygen in air <span class="spec">2.10</span><span class="spec">2.14</span> <span class="chip">practical</span></h2>
+  <p>We measure the percentage of oxygen in air by trapping a known volume of air with an <b>excess</b> of a substance that reacts <i>only</i> with oxygen to form a solid oxide — either rapidly by passing air over <b>hot copper</b>, or slowly over several days using <b>wet iron</b> or <b>phosphorus</b>:</p>
+
+  <div class="grid2" style="align-items:stretch">
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/ai-copper-syringes.webp" alt="Two 100 cm3 glass gas syringes clamped either side of a silica combustion tube packed with copper turnings turning black over a roaring blue Bunsen flame">
+      <figcaption><b>Method 1 — Twin gas syringes &amp; hot copper:</b> 100 cm<sup>3</sup> of air is pushed back and forth over pink-brown copper turnings turning black (CuO).</figcaption>
+    </figure>
+    <figure class="pic" data-nomatch style="margin:0">
+      <svg viewBox="0 0 580 520" role="img" aria-label="Inverted measuring cylinder containing wet iron wool standing in a trough of water; water rises by 21% as iron rusts and uses up oxygen" font-family="Barlow,Arial,sans-serif" style="width:100%;height:auto;display:block">
+          <path d="M56 320 V464 A16 16 0 0 0 72 480 H488 A16 16 0 0 0 504 464 V320" fill="none" stroke="#1e293b" stroke-width="5"/>
+          <rect x="60" y="366" width="440" height="110" rx="8" fill="#bae6fd" opacity=".78"/>
+          <rect x="204" y="48" width="152" height="390" rx="16" fill="#fff" stroke="#1e293b" stroke-width="4.5"/>
+          <ellipse cx="280" cy="96" rx="58" ry="30" fill="#78350f" stroke="#451a03" stroke-width="3"/>
+          <rect x="208" y="136" width="144" height="162" fill="#f8fafc"/>
+          <rect x="208" y="298" width="144" height="138" fill="#38bdf8" opacity=".68"/>
+          <line x1="176" y1="366" x2="384" y2="366" stroke="#1d4ed8" stroke-width="3" stroke-dasharray="8 6"/>
+          <line x1="176" y1="298" x2="384" y2="298" stroke="#c8001e" stroke-width="3.5" stroke-dasharray="8 6"/>
+          <path d="M398 362 V308" stroke="#c8001e" stroke-width="6" stroke-linecap="round"/><polygon points="388,314 398,296 408,314" fill="#c8001e"/>
+          <text x="190" y="96" text-anchor="end" font-size="25" font-weight="900" fill="#78350f">Wet iron wool</text>
+          <text x="280" y="224" text-anchor="middle" font-size="26" font-weight="900" fill="#334155">79% left</text>
+          <text x="418" y="338" font-size="25" font-weight="900" fill="#c8001e">+21% O₂</text>
+          <text x="280" y="510" text-anchor="middle" font-size="24" font-weight="900" fill="#0f172a">Water rises to replace O₂ used</text>
+        </svg>
+      <figcaption><b>Method 2 — Wet iron wool in an inverted cylinder:</b> as iron rusts and removes O<sub>2</sub>, water rises up the cylinder by ~21% of the air column.</figcaption>
+    </figure>
+  </div>
+
+  <figure class="pic" data-nomatch>
+    <svg viewBox="0 0 1280 265" role="img" aria-label="Two gas syringes connected across a silica tube containing heated copper turnings over a Bunsen burner, reducing air volume from 100 cm3 to 79 cm3" font-family="Barlow,Arial,sans-serif" style="width:100%;height:auto;display:block">
+        <rect x="60" y="64" width="290" height="72" rx="8" fill="#dbeafe" stroke="#1e293b" stroke-width="4"/>
+        <rect x="12" y="84" width="60" height="32" rx="4" fill="#64748b" stroke="#111" stroke-width="3"/>
+        <rect x="68" y="68" width="18" height="64" fill="#334155"/>
+        <text x="215" y="110" text-anchor="middle" font-size="27" font-weight="900" fill="#1e3a8a">100 cm³ → 79 cm³</text>
+        <text x="205" y="44" text-anchor="middle" font-size="24" font-weight="900" fill="#334155">Gas syringe A</text>
+        <line x1="350" y1="100" x2="430" y2="100" stroke="#1e293b" stroke-width="8"/>
+        <rect x="430" y="72" width="420" height="56" rx="10" fill="#fff" stroke="#1e293b" stroke-width="4.5"/>
+        <g><circle cx="510" cy="100" r="14" fill="#c2410c"/><circle cx="545" cy="92" r="13" fill="#ea580c"/><circle cx="582" cy="104" r="14" fill="#1e293b"/><circle cx="620" cy="94" r="15" fill="#0f172a"/><circle cx="658" cy="102" r="14" fill="#1e293b"/><circle cx="696" cy="94" r="13" fill="#0f172a"/><circle cx="734" cy="102" r="14" fill="#c2410c"/><circle cx="770" cy="96" r="13" fill="#ea580c"/></g>
+        <text x="640" y="44" text-anchor="middle" font-size="26" font-weight="900" fill="#c2410c">Excess copper (orange → black CuO)</text>
+        <path d="M640 140 C622 174 622 200 640 212 C658 200 658 174 640 140 Z" fill="#38bdf8" stroke="#0284c7" stroke-width="3"/>
+        <rect x="626" y="212" width="28" height="44" fill="#475569" stroke="#111" stroke-width="3"/>
+        <text x="760" y="202" font-size="26" font-weight="900" fill="#0284c7">← Heat strongly</text>
+        <line x1="850" y1="100" x2="930" y2="100" stroke="#1e293b" stroke-width="8"/>
+        <rect x="930" y="64" width="290" height="72" rx="8" fill="#f1f5f9" stroke="#1e293b" stroke-width="4"/>
+        <rect x="1208" y="84" width="60" height="32" rx="4" fill="#64748b" stroke="#111" stroke-width="3"/>
+        <rect x="1194" y="68" width="18" height="64" fill="#334155"/>
+        <text x="1065" y="110" text-anchor="middle" font-size="27" font-weight="900" fill="#475569">0 cm³ (push ↔)</text>
+        <text x="1075" y="44" text-anchor="middle" font-size="24" font-weight="900" fill="#334155">Gas syringe B</text>
+      </svg>
+    <figcaption><b>Gas-syringe equation:</b> <b>2Cu(s) + O<sub>2</sub>(g) → 2CuO(s)</b> — oxygen gas turns into solid black copper(II) oxide of negligible volume, shrinking 100 cm<sup>3</sup> of air to 79 cm<sup>3</sup>.</figcaption>
+  </figure>
+
+  <div class="lab-card">
+    <div class="lab-card-head"><img decoding="async" loading="lazy" src="img/pptx-rusty-chain.webp" alt="Rusting iron and shiny iron"><b>Required Practical 2.14 — Variables, methods &amp; error guards</b></div>
+    <ul class="pts">
+      <li><b>Hot copper (gas syringes):</b> start with <b>100 cm<sup>3</sup></b> of dry air in one syringe and 0 cm<sup>3</sup> in the other. Heat excess copper strongly while pushing the air repeatedly back and forth until the volume stops decreasing, then <b>let the apparatus cool to room temperature</b> before reading the final volume (<b>79 cm<sup>3</sup></b>).</li>
+      <li><b>Wet iron filings / phosphorus over water:</b> smear damp iron filings inside an inverted measuring cylinder (or float white/red phosphorus on an evaporating dish under a bell jar) standing in a trough of water. Leave until the water level stops rising (several days for iron), equalise water levels if possible, and measure initial vs final air-column length.</li>
+    </ul>
+    <div class="prac-vars">
+      <div style="--vc:#1565c0"><b>Why EXCESS copper / iron?</b>Ensures <b>100% of the oxygen</b> in the trapped air reacts (if metal runs out early, measured % O<sub>2</sub> is too low!)</div>
+      <div style="--vc:#005e22"><b>Why cool to room temp?</b>Hot gases expand! Reading the syringe while still hot gives a volume &gt; 79 cm<sup>3</sup>, making % O<sub>2</sub> appear <b>too low</b></div>
+      <div style="--vc:#c62828"><b>Formula &amp; safety</b><b>% O<sub>2</sub> = [(start vol − end vol) ÷ start vol] × 100</b>; wear goggles and let silica tube cool on heatproof mat</div>
+    </div>
+  </div>
+
+  <div class="worked">
+    <div class="callout-tag">Worked example — Calculating % O<sub>2</sub> from an inverted burette / cylinder</div>
+    <p>Damp iron wool is placed at the top of an inverted measuring cylinder trapping an air column of <b>80.0 cm<sup>3</sup></b> above water. After one week at constant room temperature, the volume of trapped gas stops shrinking at <b>63.6 cm<sup>3</sup></b>. Calculate the percentage of oxygen in the air sample.</p>
+    <ol>
+      <li><b>Find the volume of oxygen reacted:</b> V(O<sub>2</sub>) = start volume − final volume = 80.0 − 63.6 = <b>16.4 cm<sup>3</sup></b>.</li>
+      <li><b>Divide by starting air volume and multiply by 100:</b> % O<sub>2</sub> = (16.4 ÷ 80.0) × 100 = <b>20.5%</b> (to 1 d.p.).</li>
+    </ol>
+    <details class="your-turn">
+      <summary>Now you try: in a copper gas-syringe experiment starting with 90 cm³ of air, a student forgets to let the apparatus cool down and reads 76 cm³ while the gas is still hot. Calculate their apparent % O₂ and explain the error.</summary>
+      <div class="yt-ans">Apparent % O<sub>2</sub> = [(90 − 76) ÷ 90] × 100 = (14 ÷ 90) × 100 = <b>15.6%</b> (much lower than 21%). Because the remaining nitrogen/argon is still <b>hot and thermally expanded</b>, the final gas volume reads artificially high, so the volume drop (and calculated % O<sub>2</sub>) is <b>too low</b>.</div>
+    </details>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="0" data-why="If too little copper is used, all the copper turns to CuO before all the oxygen has reacted, leaving unreacted O₂ in the syringe so the measured % O₂ is lower than 21%.">
+      <div class="mq-stem">1. A student obtains a value of 14% oxygen using the heated-copper syringe experiment after cooling fully to room temperature. Which mistake best explains this low result?</div>
+      <div class="mq-opts">
+        <button>Not enough copper was used, so some oxygen remained unreacted</button>
+        <button>Excess copper was used in the silica tube</button>
+        <button>Nitrogen also reacted with the copper to form solid copper nitride</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="2" data-why="Pink-brown metallic copper reacts with oxygen to form black solid copper(II) oxide: 2Cu(s) + O₂(g) → 2CuO(s).">
+      <div class="mq-stem">2. What colour change is observed on the copper turnings inside the heated silica tube?</div>
+      <div class="mq-opts">
+        <button>Green solid turns black</button>
+        <button>Black solid turns pink-brown</button>
+        <button>Pink-brown solid turns black</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== STEP 3: COMBUSTION OF ELEMENTS IN OXYGEN ==================== -->
+<section class="step" id="combustion" data-toc="Combustion in O₂">
+  <h2>Combustion of elements in oxygen &amp; oxide pH <span class="spec">2.11</span></h2>
+  <p>Burning elements in pure oxygen produces far brighter, more vigorous flames than in air (which is only 21% O<sub>2</sub>), and testing the resulting <b>oxides in water</b> with universal indicator reveals a fundamental Periodic Table divide between metals and non-metals:</p>
+
+  <div class="grid3" style="align-items:stretch">
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/pptx-mg-burn.webp" alt="Magnesium ribbon burning with an intensely bright white flame against black">
+      <figcaption><b>1. Magnesium (metal):</b> dazzling <b>bright white flame</b> → white powdery ash <b>MgO(s)</b> (alkaline in water, pH ~9–10).</figcaption>
+    </figure>
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/pptx-h2-burn.webp" alt="Flame of burning hydrogen gas">
+      <figcaption><b>2. Hydrogen (non-metal):</b> burns with a <b>pale blue flame</b> (squeaky pop if mixed with air) → pure neutral water <b>H<sub>2</sub>O(l)</b> (pH 7).</figcaption>
+    </figure>
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/pptx-s-burn.webp" alt="Vivid blue flame of burning sulfur against black">
+      <figcaption><b>3. Sulfur (non-metal):</b> burns with a <b>pale blue flame</b> in air (bright blue in pure O<sub>2</sub>) → choking acidic gas <b>SO<sub>2</sub>(g)</b> (pH ~2–3).</figcaption>
+    </figure>
+  </div>
+
+  <div class="table-scroll">
+    <table class="cmp">
+      <thead><tr><th>Element</th><th>Flame &amp; product observation</th><th>Balanced equation</th><th>Oxide in water + UI colour</th></tr></thead>
+      <tbody>
+        <tr><th>Magnesium (Mg)</th><td>Intense <b>bright white flame</b> → white solid ash (magnesium oxide)</td><td><b>2Mg(s) + O<sub>2</sub>(g) → 2MgO(s)</b></td><td>Slightly soluble → Mg(OH)<sub>2</sub>(aq), <b>weakly alkaline</b> (pH ~9–10, blue)</td></tr>
+        <tr><th>Hydrogen (H<sub>2</sub>)</th><td><b>Pale blue flame</b> (squeaky pop); colourless droplets condense on cold glass</td><td><b>2H<sub>2</sub>(g) + O<sub>2</sub>(g) → 2H<sub>2</sub>O(l)</b></td><td>Pure water — <b>neutral</b> (pH 7, green)</td></tr>
+        <tr><th>Sulfur (S)</th><td>Yellow solid melts and burns with a <b>blue flame</b> → colourless, choking gas</td><td><b>S(s) + O<sub>2</sub>(g) → SO<sub>2</sub>(g)</b></td><td>Dissolves to form sulfurous acid H<sub>2</sub>SO<sub>3</sub>(aq) — <b>acidic</b> (pH ~2–3, red/orange)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="key-box">
+    <div class="callout-tag">Golden Periodic Table oxide rule</div>
+    <p style="margin-bottom:0"><b>Metal oxides</b> are <b>basic</b> (they neutralise acids, and if soluble in water they dissolve to form <b>alkaline</b> hydroxide solutions with pH &gt; 7, e.g. Na<sub>2</sub>O, MgO). <b>Non-metal oxides</b> are <b>acidic</b> (dissolving in water to give pH &lt; 7, e.g. SO<sub>2</sub>, CO<sub>2</sub>, NO<sub>2</sub> — with neutral H<sub>2</sub>O and CO as rare exceptions).</p>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="2" data-why="Sulfur burns with a blue flame to form sulfur dioxide gas, SO₂(g), a non-metal oxide that dissolves in water to form an acidic solution (red/orange with universal indicator).">
+      <div class="mq-stem">1. Yellow sulfur powder is burned in a gas jar of oxygen, and water plus universal indicator are shaken in the jar. What do you observe?</div>
+      <div class="mq-opts">
+        <button>Bright white flame, white powder, and universal indicator turns purple</button>
+        <button>Blue flame, white precipitate, and universal indicator stays green</button>
+        <button>Blue flame, colourless choking gas, and universal indicator turns red/orange</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="0" data-why="Many metal oxides (like CuO or Fe₂O₃) are insoluble in water so they don't change indicator pH, yet they still react with acids as bases — hence 'basic (alkaline if soluble)' is always accurate!">
+      <div class="mq-stem">2. Why is it more accurate to classify metal oxides in general as <b>basic</b> rather than saying every metal oxide turns water alkaline?</div>
+      <div class="mq-opts">
+        <button>Many metal oxides (such as CuO) are insoluble in water, so only soluble metal oxides form alkaline solutions</button>
+        <button>Most metal oxides dissolve in water to form strong acids</button>
+        <button>Magnesium oxide has a pH of 1 in water</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== STEP 4: CARBONATES (DA) & THE GREENHOUSE EFFECT ==================== -->
+<section class="step" id="carbonates-greenhouse" data-toc="Carbonates &amp; CO₂">
+  <h2>Thermal decomposition of carbonates <span class="da-only">(DA)</span> &amp; <span class="nt">CO<sub>2</sub></span> climate impact <span class="spec da-only">2.12</span><span class="spec">2.13</span></h2>
+  <p>Carbon dioxide enters the atmosphere naturally and industrially when <b>metal carbonates decompose on heating</b> and when fossil fuels burn — adding to Earth's heat-trapping blanket of <b>greenhouse gases</b>:</p>
+
+  <div class="da-block">
+    <span class="tag-pill da">Double Award · 2.12</span>
+    <h3 style="margin-top:4px">Thermal decomposition of metal carbonates</h3>
+    <p><b>Thermal decomposition</b> is breaking down one single compound into two or more simpler substances using <b>heat alone</b> (do not confuse with combustion — oxygen is <u>not</u> a reactant!): <b>metal carbonate → metal oxide + carbon dioxide</b>.</p>
+    <div class="grid2" style="align-items:stretch">
+      <figure class="pic cover" style="margin:0">
+        <img class="rn-img" decoding="async" loading="lazy" src="img/pptx-cuco3-green.webp" alt="Bright green copper(II) carbonate powder">
+        <figcaption><b>Before heating:</b> copper(II) carbonate, <b>CuCO<sub>3</sub>(s)</b>, is a vivid <b>green</b> solid powder.</figcaption>
+      </figure>
+      <figure class="pic cover" style="margin:0">
+        <img class="rn-img" decoding="async" loading="lazy" src="img/c2c-decomp.webp" alt="Green copper(II) carbonate heated in a boiling tube turning black copper(II) oxide while bubbling carbon dioxide into cloudy limewater">
+        <figcaption><b>On heating:</b> <b>CuCO<sub>3</sub>(s) → CuO(s) + CO<sub>2</sub>(g)</b> — green powder turns <b>black</b> (CuO) and gas turns colourless limewater <b>cloudy white</b>.</figcaption>
+      </figure>
+    </div>
+    <ul class="pts" style="margin-bottom:0">
+      <li><b>Safety trap:</b> Always lift the delivery tube <b>out of the limewater BEFORE removing the Bunsen flame</b> — otherwise cooling gas contracts and sucks cold limewater back into the hot glass tube, shattering it (<b>suck-back</b>)!</li>
+      <li><b>Reactivity link:</b> Less reactive metal carbonates (like CuCO<sub>3</sub>) decompose easily in a Bunsen flame; reactive Group 1 carbonates (Na<sub>2</sub>CO<sub>3</sub>, K<sub>2</sub>CO<sub>3</sub>) are thermally stable and do not decompose on Bunsen heating.</li>
+    </ul>
+  </div>
+
+  <h3>Carbon dioxide &amp; the enhanced greenhouse effect <span class="spec">2.13</span></h3>
+  <div class="grid2" style="align-items:stretch">
+    <figure class="pic" data-nomatch style="margin:0">
+      <svg viewBox="0 0 740 500" role="img" aria-label="Diagram of the greenhouse effect: short-wave sunlight warms Earth, Earth emits infrared radiation, and greenhouse gases absorb and re-radiate some IR back to Earth" font-family="Barlow,Arial,sans-serif" style="width:100%;height:auto;display:block">
+          <rect x="0" y="0" width="740" height="500" rx="18" fill="#0f172a"/>
+          <circle cx="96" cy="92" r="52" fill="#facc15"/>
+          <text x="96" y="102" text-anchor="middle" font-size="26" font-weight="900" fill="#713f12">Sun</text>
+          <path d="M0 320 Q370 210 740 320 L740 400 Q370 290 0 400 Z" fill="#38bdf8" opacity=".26"/>
+          <path d="M0 320 Q370 210 740 320" fill="none" stroke="#7dd3fc" stroke-width="3.5" stroke-dasharray="10 8"/>
+          <text x="586" y="218" text-anchor="middle" font-size="22" font-weight="900" fill="#7dd3fc">Greenhouse gases</text>
+          <text x="586" y="244" text-anchor="middle" font-size="21" font-weight="800" fill="#bae6fd">(CO₂, CH₄, H₂O)</text>
+          <path d="M0 400 Q370 300 740 400 L740 500 L0 500 Z" fill="#15803d"/>
+          <text x="370" y="458" text-anchor="middle" font-size="30" font-weight="900" fill="#fff">Earth's surface</text>
+          <path d="M148 134 L276 344" stroke="#fde047" stroke-width="7" stroke-linecap="round"/>
+          <polygon points="262,340 284,356 284,328" fill="#fde047"/>
+          <text x="108" y="246" text-anchor="middle" font-size="22" font-weight="900" fill="#fde047">1. Sunlight in</text>
+          <path d="M356 346 L422 108" stroke="#fb923c" stroke-width="6" stroke-dasharray="12 7" stroke-linecap="round"/>
+          <polygon points="410,114 426,92 434,120" fill="#fb923c"/>
+          <text x="372" y="70" text-anchor="middle" font-size="22" font-weight="900" fill="#fdba74">Some IR escapes</text>
+          <path d="M418 352 L486 276 L544 358" fill="none" stroke="#ef4444" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          <polygon points="530,356 552,370 550,342" fill="#ef4444"/>
+          <text x="614" y="346" text-anchor="middle" font-size="22" font-weight="900" fill="#fca5a5">Trapped IR</text>
+        </svg>
+      <figcaption><b>How greenhouse gases trap energy:</b> short-wave solar radiation passes through the atmosphere and warms Earth's surface; greenhouse gases absorb outgoing <b>long-wave infrared (IR)</b> radiation and re-radiate some back towards Earth.</figcaption>
+    </figure>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <figure class="pic cover" style="margin:0"><img class="rn-img" decoding="async" loading="lazy" src="img/wiki-power-station.webp" alt="Coal-fired power station releasing carbon dioxide" style="height:135px"><figcaption><b>Rising CO<sub>2</sub>:</b> burning fossil fuels + deforestation increase atmospheric CO<sub>2</sub> above 0.04%.</figcaption></figure>
+      <figure class="pic cover" style="margin:0"><img class="rn-img" decoding="async" loading="lazy" src="img/wiki-glacier.webp" alt="Polar ice sheet and glaciers melting" style="height:135px"><figcaption><b>Climate change impacts:</b> polar ice melt, rising sea levels, flooding, and shifting habitats.</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="worked">
+    <div class="callout-tag">Worked example — Mass loss during thermal decomposition</div>
+    <p>A student heats <b>12.4 g</b> of green solid in an open crucible until no further colour change occurs, leaving <b>8.0 g</b> of black copper(II) oxide. Why did the mass decrease by 4.4 g, even though mass is conserved in all chemical reactions?</p>
+    <ol>
+      <li><b>Reaction:</b> CuCO<sub>3</sub>(s) → CuO(s) + CO<sub>2</sub>(g).</li>
+      <li><b>Conservation of mass:</b> 12.4 g of CuCO<sub>3</sub> formed 8.0 g of solid CuO plus <b>4.4 g of carbon dioxide gas</b>, which <b>escaped into the air</b> from the open crucible!</li>
+    </ol>
+    <details class="your-turn">
+      <summary>Now you try: contrast what happens to the mass in an open crucible when (a) magnesium metal is heated in air vs (b) calcium carbonate (limestone, CaCO₃) is heated strongly.</summary>
+      <div class="yt-ans"><b>(a) Magnesium gains mass</b> because oxygen gas from the air chemically combines with solid Mg to form solid MgO (2Mg + O<sub>2</sub> → 2MgO).<br><b>(b) Calcium carbonate loses mass</b> because it thermally decomposes (CaCO<sub>3</sub> → CaO + CO<sub>2</sub>) and carbon dioxide gas escapes into the air.</div>
+    </details>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq da-only" data-a="1" data-why="Thermal decomposition uses heat alone without oxygen reacting: CuCO₃(s) → CuO(s) + CO₂(g) (green solid to black solid).">
+      <div class="mq-stem">1. Which balanced equation represents the thermal decomposition of copper(II) carbonate?</div>
+      <div class="mq-opts">
+        <button>CuCO<sub>3</sub> + O<sub>2</sub> → CuO + CO<sub>2</sub></button>
+        <button>CuCO<sub>3</sub> → CuO + CO<sub>2</sub></button>
+        <button>Cu<sub>2</sub>CO<sub>3</sub> → 2Cu + CO<sub>2</sub></button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="2" data-why="Greenhouse gases like CO₂ transmit incoming short-wave solar light and absorb outgoing long-wave infrared radiation emitted by Earth's warmed surface (never confuse with the ozone layer!).">
+      <div class="mq-stem">2. How does extra atmospheric carbon dioxide contribute to global warming?</div>
+      <div class="mq-opts">
+        <button>It destroys the ozone layer so more ultraviolet light enters</button>
+        <button>It reacts exothermically with nitrogen gas in the upper atmosphere</button>
+        <button>It absorbs outgoing infrared radiation from Earth's surface and re-radiates thermal energy back</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ==================== SUMMARY & END-OF-TOPIC TEST ==================== -->
+<section class="step" id="check" data-toc="Summary &amp; test">
+  <h2>Summary &amp; end-of-topic test</h2>
+  <div class="summary-box">
+    <div class="callout-tag">Topic summary — the big picture</div>
+    <ul class="pts">
+      <li><b>Clean, dry air (2.9):</b> <b>78% nitrogen (N<sub>2</sub>)</b>, <b>21% oxygen (O<sub>2</sub>)</b>, <b>0.9% argon (Ar)</b>, and <b>0.04% carbon dioxide (CO<sub>2</sub>)</b>.</li>
+      <li><b>Measuring % O<sub>2</sub> practical (2.10, 2.14):</b> pass 100 cm<sup>3</sup> air over <b>excess hot copper</b> (2Cu + O<sub>2</sub> → 2CuO, pink-brown → black) and <b>cool to room temperature</b> before reading 79 cm<sup>3</sup> (or rust wet iron wool over water): <b>% O<sub>2</sub> = [(start − end) ÷ start] × 100 ≈ 21%</b>.</li>
+      <li><b>Combustion in O<sub>2</sub> (2.11):</b> <b>Mg</b> burns bright white → white basic/alkaline MgO; <b>H<sub>2</sub></b> burns pale blue → neutral H<sub>2</sub>O; <b>S</b> burns blue → choking acidic SO<sub>2</sub>. Metal oxides are <b>basic</b>; non-metal oxides are <b>acidic</b>.</li>
+      <li class="da-only"><b>Thermal decomposition (2.12, DA):</b> green <b>CuCO<sub>3</sub>(s) → black CuO(s) + CO<sub>2</sub>(g)</b> (turns colourless limewater cloudy; remove delivery tube before flame to prevent suck-back).</li>
+      <li><b>Greenhouse gas (2.13):</b> rising atmospheric <b>CO<sub>2</sub></b> absorbs outgoing infrared radiation, enhancing the greenhouse effect and driving global warming and climate change.</li>
+    </ul>
+  </div>
+
+  <h3 class="test-head" style="margin-top:20px">End-of-topic test</h3>
+  <p style="margin-bottom:12px">Test yourself one question at a time without looking back — answer each question to unlock the next, or tap <b>Show all</b>.</p>
+  <div id="qs"></div>
+
+  <h3 style="margin-top:24px">Exam-style questions</h3>
+  <p class="cap">Write your answer to each part before opening the mark scheme, then tick every mark point you earned.</p>
+  <div data-comp="examq" data-topic="C2c" data-ids="C2c-01,C2c-02,C2c-03,C2c-04,C2c-05,C2c-06"></div>
+
+  <div class="next-hub">
+    <h3>Keep practising Chemistry 2c</h3>
+    <p style="font-size:15px">Lock these concepts, equations and practical methods into long-term memory with flashcards, exam practice, and printable worksheets:</p>
+    <div class="next-links">
+      <a href="/lessons/chemistry/2b/">← Previous: 2b Group 7 (halogens)</a>
+      <a href="/lessons/chemistry/2d/">📖 Next: 2d Reactivity series →</a>
+      <a href="/Flashcards/?sub=C2c">🃏 Flashcards (2c) →</a>
+      <a href="/quiz/practice.html?sub=C2c">📝 Practice Questions (2c) →</a>
+      <a href="/breadventure/adventurer-mission.html?sub=C2c">⚔️ Breadventure Land (2c) →</a>
+      <a href="/printables/worksheets/chemistry/ks4/2c_gases_atmosphere.html">📄 Worksheet 2c (Gases in the atmosphere)</a>
+    </div>
+  </div>
+</section>
 </main>
 
-<div id="qsrc" hidden>
-  <div class="q" data-type="mc" data-a="1" data-why="Dry air is approximately 78% nitrogen and 21% oxygen."><p>What is the approximate percentage of nitrogen and oxygen in dry air?</p><ol><li>21% N₂ · 78% O₂</li><li>78% N₂ · 21% O₂</li><li>78% N₂ · 0.04% O₂</li><li>50% N₂ · 50% O₂</li></ol></div>
-  <div class="q" data-type="mc" data-da="1" data-why="Copper(II) carbonate (green) thermally decomposes to black copper(II) oxide and carbon dioxide gas (turns limewater cloudy)."><p>What colour change occurs when copper(II) carbonate is heated strongly?</p><ol><li>Black to green</li><li>Green to black</li><li>Blue to white</li><li>White to yellow</li></ol></div>
+<div id="qsrc">
+  <div class="q" data-type="mc" data-a="2" data-why="Clean, dry air contains ~78% nitrogen, ~21% oxygen, ~0.9% argon, and ~0.04% carbon dioxide."><p>Which list shows the four most abundant gases in clean, dry air in order from <b>highest to lowest</b> percentage?</p><ol><li>Nitrogen, oxygen, carbon dioxide, argon</li><li>Oxygen, nitrogen, argon, carbon dioxide</li><li>Nitrogen, oxygen, argon, carbon dioxide</li><li>Nitrogen, carbon dioxide, oxygen, helium</li></ol></div>
+  <div class="q" data-type="mc" data-a="1" data-why="Volume of O₂ removed = 60.0 − 47.4 = 12.6 cm³. Percentage = (12.6 ÷ 60.0) × 100 = 21.0%."><p>60.0 cm<sup>3</sup> of dry air is passed repeatedly over excess heated copper turnings. After cooling to room temperature, 47.4 cm<sup>3</sup> of gas remains. What percentage of oxygen was in the air?</p><ol><li>12.6%</li><li>21.0%</li><li>79.0%</li><li>26.6%</li></ol></div>
+  <div class="q" data-type="mc" data-a="0" data-why="Hot gases occupy a larger volume; reading before cooling makes the final volume too large and the calculated % O₂ too small."><p>Why must the gas syringes be allowed to <b>cool back to room temperature</b> before reading the final gas volume in the copper–air practical?</p><ol><li>Hot gas expands, which would make the final volume reading too high and % O<sub>2</sub> too low</li><li>Copper oxide decomposes back into copper and oxygen above 50 °C</li><li>Nitrogen only condenses into a liquid at room temperature</li><li>To prevent limewater sucking back into the syringes</li></ol></div>
+  <div class="q" data-type="mc" data-a="3" data-why="Sulfur burns with a blue flame to produce sulfur dioxide (SO₂), a non-metal oxide that dissolves in water to form an acidic solution (pH < 7)."><p>Which element burns in oxygen with a <b>blue flame</b> to form a product that dissolves in water to give an <b>acidic</b> solution?</p><ol><li>Magnesium</li><li>Hydrogen</li><li>Calcium</li><li>Sulfur</li></ol></div>
+  <div class="q" data-type="mc" data-a="1" data-da="1" data-why="Green copper(II) carbonate thermally decomposes on heating to black solid copper(II) oxide and carbon dioxide gas (CuCO₃ → CuO + CO₂)."><p>What is observed when green <b>copper(II) carbonate</b> powder is heated strongly in a boiling tube with a delivery tube into limewater?</p><ol><li>Green solid turns pink-brown and a glowing splint relights</li><li>Green solid turns black and colourless limewater turns cloudy white</li><li>Green solid turns white and a lighted splint gives a squeaky pop</li><li>No colour change occurs because all carbonates are thermally stable</li></ol></div>
+  <div class="q" data-type="mc" data-a="2" data-why="Greenhouse gases like CO₂ absorb outgoing long-wave infrared thermal radiation emitted by Earth and re-radiate energy back towards the surface."><p>Why does an increase in atmospheric <b>carbon dioxide</b> lead to global warming?</p><ol><li>CO<sub>2</sub> destroys ozone molecules in the stratosphere</li><li>CO<sub>2</sub> blocks all visible sunlight from reaching the oceans</li><li>CO<sub>2</sub> absorbs infrared radiation emitted by Earth and re-radiates heat back towards Earth</li><li>CO<sub>2</sub> reacts with rainwater to release exothermic heat</li></ol></div>
 </div>
 
-<script src="/js/spec.js"></script>
-<script src="/js/course.js"></script>
-<script src="/js/key-words.js"></script>
 <script src="/js/diagrams.js"></script>
 <script src="/js/diagq.js"></script>
 <script src="/lessons/assets/chem.js"></script>

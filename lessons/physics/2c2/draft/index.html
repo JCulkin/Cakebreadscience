@@ -4,15 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>Physics 2c2 · Series &amp; parallel circuits · Revision Notes · Cakebread Science</title>
+<title>Physics 2c2 · Series & parallel circuits · Cakebread Science</title>
 <script>if(location.hash==='#present')location.replace('deck.html'+location.search+'#present');</script>
 <link rel="icon" type="image/png" href="/favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/lessons/assets/study.css">
-<link rel="stylesheet" href="/lessons/tags.css">
 <link rel="stylesheet" href="/lessons/assets/exam-bank.css">
+<style>
+.rn-img{border:0!important;border-radius:10px;box-shadow:0 5px 16px rgba(0,0,0,.11)}
+
+</style>
 </head>
-<body class="subj-physics" data-status="draft" data-updated="2026-12-21" data-topic="physics/2c2">
+<body class="subj-physics" data-status="draft" data-updated="2026-12-25" data-topic="physics/2c2">
 <div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
 
 <header class="shead">
@@ -26,7 +29,7 @@
       <span class="status-chip">Under review</span>
     </div>
     <div class="kick">IGCSE Physics · 2 Electricity</div>
-    <h1>2c2 <span>Series &amp; parallel circuits</span></h1>
+    <h1>2c2 <span>Series & parallel circuits</span></h1>
   </div>
 </header>
 <div class="stripes"><i style="height:3px;background:var(--acc)"></i><i style="height:8px;background:var(--paper)"></i><i style="height:2px;background:#111"></i></div>
@@ -35,40 +38,256 @@
 <details class="specbox">
   <summary>What you need to know (Edexcel IGCSE specification 2.7–2.8, 2.17–2.20)</summary>
   <ol>
-    <li><b>2.7</b><span>explain why a series or parallel circuit is more appropriate for particular applications, including domestic lighting</span></li>
+    <li class="da-only"><b>2.7</b><span>explain why a series or parallel circuit is more appropriate for particular applications, including domestic lighting</span></li>
     <li><b>2.8</b><span>understand how the current in a series circuit depends on the applied voltage and the number and nature of other components</span></li>
-    <li><b>2.17</b><span>understand why current is conserved at a junction in a circuit</span></li>
-    <li><b>2.18</b><span>know that the voltage across two components connected in parallel is the same</span></li>
+    <li class="da-only"><b>2.17</b><span>understand why current is conserved at a junction in a circuit</span></li>
+    <li class="da-only"><b>2.18</b><span>know that the voltage across two components connected in parallel is the same</span></li>
     <li><b>2.19</b><span>calculate the currents, voltages and resistances of two resistive components connected in a series circuit</span></li>
-    <li><b>2.20</b><span>know that:</span></li>
+    <li class="da-only"><b>2.20</b><span>know that: voltage is the energy transferred per unit charge passed; the volt is a joule per coulomb</span></li>
   </ol>
 </details>
 
-<section class="step" id="s1" data-toc="Series circuits">
-  <h2>1. Series circuits</h2>
-  <ul>
-    <li><strong>Current is the same everywhere</strong> (one single loop: I<sub>1</sub> = I<sub>2</sub> = I<sub>total</sub>).</li>
-    <li><strong>Voltage is shared</strong> across components (V<sub>total</sub> = V<sub>1</sub> + V<sub>2</sub>).</li>
-    <li><strong>Total resistance adds up:</strong> R<sub>total</sub> = R<sub>1</sub> + R<sub>2</sub>.</li>
-  </ul>
+
+<!-- ==================== STEP 1: SERIES CIRCUITS — ONE SINGLE LOOP ==================== -->
+<section class="step" id="series-circuits" data-toc="Series circuits">
+  <h2>Series circuits: current, voltage sharing &amp; total resistance <span class="spec">2.8</span><span class="spec">2.19</span></h2>
+  <p>Wire components end-to-end in a <b>single closed loop</b> and every electron has only one road to travel — which locks three clean mathematical rules in place for every series calculation:</p>
+
+  <div class="grid2" style="align-items:center">
+    <figure class="pic" data-nomatch style="margin:0;background:#fff;padding:10px;border-radius:10px">
+      <svg viewBox="0 0 680 410" role="img" aria-label="Series circuit with 12 V battery, ammeter reading 2.0 A, 4 ohm resistor with 8 V, and 2 ohm resistor with 4 V" font-family="Barlow,Arial,sans-serif" style="width:100%;height:auto;display:block">
+          <g stroke="#1e293b" stroke-width="6" fill="none">
+            <polyline points="322,75 75,75 75,335 605,335 605,75 354,75"/>
+            <line x1="322" y1="38" x2="322" y2="112"/>
+            <line x1="354" y1="56" x2="354" y2="94" stroke-width="11"/>
+            <circle cx="75" cy="205" r="36" fill="#fef2f2" stroke="#dc2626"/>
+            <circle cx="605" cy="205" r="36" fill="#fef2f2" stroke="#dc2626"/>
+            <rect x="165" y="308" width="135" height="54" fill="#eff6ff" stroke="#0284c7"/>
+            <rect x="380" y="308" width="135" height="54" fill="#f0fdf4" stroke="#15803d"/>
+          </g>
+          <text x="340" y="28" text-anchor="middle" font-size="28" font-weight="900" fill="#1e293b">12 V supply</text>
+          <text x="75" y="207" text-anchor="middle" dominant-baseline="central" font-size="25" font-weight="900" fill="#dc2626">2.0 A</text>
+          <text x="605" y="207" text-anchor="middle" dominant-baseline="central" font-size="25" font-weight="900" fill="#dc2626">2.0 A</text>
+          <text x="232" y="337" text-anchor="middle" dominant-baseline="central" font-size="28" font-weight="900" fill="#0284c7">4 Ω</text>
+          <text x="447" y="337" text-anchor="middle" dominant-baseline="central" font-size="28" font-weight="900" fill="#15803d">2 Ω</text>
+          <text x="232" y="395" text-anchor="middle" font-size="26" font-weight="900" fill="#0284c7">V₁ = 8 V</text>
+          <text x="447" y="395" text-anchor="middle" font-size="26" font-weight="900" fill="#15803d">V₂ = 4 V</text>
+        </svg>
+      <figcaption><b>Series calculation rules (2.19):</b> <b><i>I</i> = 2.0 A everywhere</b>; <b><i>R</i><sub>total</sub> = 4 + 2 = 6 Ω</b>; cell voltage splits in ratio of resistance (<b>8 V + 4 V = 12 V</b>)!</figcaption>
+    </figure>
+    <figure class="pic" data-nomatch style="margin:0;background:#fff;padding:10px;border-radius:10px">
+      <svg viewBox="0 0 1440 270" role="img" aria-label="Comparing one bulb in series (bright, high current) versus two identical bulbs in series (dim, half current)" font-family="Barlow,Arial,sans-serif" style="width:100%;height:auto;display:block">
+        <rect x="40" y="20" width="620" height="230" rx="18" fill="#fffbeb" stroke="#d97706" stroke-width="4"/>
+        <text x="350" y="68" text-anchor="middle" font-size="31" font-weight="900" fill="#b45309">1 BULB (6 Ω) ON 12 V</text>
+        <circle cx="350" cy="142" r="38" fill="#fde047" stroke="#d97706" stroke-width="5"/>
+        <text x="350" y="144" text-anchor="middle" dominant-baseline="central" font-size="24" font-weight="900" fill="#92400e">12 V</text>
+        <text x="350" y="220" text-anchor="middle" font-size="29" font-weight="800" fill="#1e293b">I = 12 ÷ 6 = 2.0 A · BRIGHT</text>
+        <rect x="780" y="20" width="620" height="230" rx="18" fill="#f8fafc" stroke="#64748b" stroke-width="4"/>
+        <text x="1090" y="68" text-anchor="middle" font-size="31" font-weight="900" fill="#334155">2 BULBS (6 Ω + 6 Ω = 12 Ω)</text>
+        <circle cx="995" cy="142" r="34" fill="#fef9c3" stroke="#94a3b8" stroke-width="4"/>
+        <text x="995" y="144" text-anchor="middle" dominant-baseline="central" font-size="23" font-weight="900" fill="#475569">6 V</text>
+        <circle cx="1185" cy="142" r="34" fill="#fef9c3" stroke="#94a3b8" stroke-width="4"/>
+        <text x="1185" y="144" text-anchor="middle" dominant-baseline="central" font-size="23" font-weight="900" fill="#475569">6 V</text>
+        <text x="1090" y="220" text-anchor="middle" font-size="29" font-weight="800" fill="#1e293b">I = 12 ÷ 12 = 1.0 A · DIMMER!</text>
+      </svg>
+      <figcaption><b>Adding extra series bulbs (2.8):</b> doubling lamps doubles <i>R</i><sub>total</sub> → <b>halves current <i>I</i></b> (and splits voltage), so both lamps glow <b>much dimmer</b>!</figcaption>
+    </figure>
+  </div>
+
+  <div class="key-box">
+    <div class="callout-tag">Three unbreakable series-circuit rules (2.8, 2.19)</div>
+    <ul class="pts" style="margin-bottom:0">
+      <li><b>1. Current is IDENTICAL everywhere:</b> <b><i>I</i><sub>1</sub> = <i>I</i><sub>2</sub> = <i>I</i><sub>cell</sub></b> (current is NEVER "used up" going through a resistor!).</li>
+      <li><b>2. Supply voltage is SHARED across components:</b> <b><i>V</i><sub>supply</sub> = <i>V</i><sub>1</sub> + <i>V</i><sub>2</sub></b> (bigger resistor takes a bigger share of voltage because <i>V = IR</i>).</li>
+      <li><b>3. Total resistance ADDS UP:</b> <b><i>R</i><sub>total</sub> = <i>R</i><sub>1</sub> + <i>R</i><sub>2</sub></b> → then circuit current <b><i>I</i> = <i>V</i><sub>supply</sub> ÷ <i>R</i><sub>total</sub></b>.</li>
+    </ul>
+  </div>
+
+  <div class="worked">
+    <div class="callout-tag">Worked example — Solving any two-resistor series circuit (2.19)</div>
+    <p>A <b>15 Ω</b> resistor and a <b>30 Ω</b> resistor are connected in series across a <b>9.0 V</b> battery. Calculate (a) the total resistance, (b) the current on an ammeter anywhere in the loop, and (c) the voltage across each resistor.</p>
+    <ol>
+      <li><b>(a) Total resistance:</b> <i>R</i><sub>total</sub> = 15 + 30 = <b>45 Ω</b>.</li>
+      <li><b>(b) Series current:</b> <i>I</i> = <i>V</i><sub>supply</sub> ÷ <i>R</i><sub>total</sub> = 9.0 ÷ 45 = <b>0.20 A</b>.</li>
+      <li><b>(c) Individual voltages (<i>V = I × R</i>):</b> <i>V</i><sub>15</sub> = 0.20 × 15 = <b>3.0 V</b>; <i>V</i><sub>30</sub> = 0.20 × 30 = <b>6.0 V</b> (check: 3.0 V + 6.0 V = <b>9.0 V</b>!).</li>
+    </ol>
+    <details class="your-turn">
+      <summary>Now you try: a 10 Ω resistor and an unknown resistor R₂ are wired in series with a 12 V supply. An ammeter reads 0.40 A. Find V across the 10 Ω resistor, V across R₂, and the resistance of R₂.</summary>
+      <div class="yt-ans"><b>1.</b> <i>V</i><sub>10</sub> = 0.40 × 10 = <b>4.0 V</b>.<br><b>2.</b> Remaining voltage across <i>R</i><sub>2</sub> = 12 − 4.0 = <b>8.0 V</b>.<br><b>3.</b> <i>R</i><sub>2</sub> = <i>V</i><sub>2</sub> ÷ <i>I</i> = 8.0 ÷ 0.40 = <b>20 Ω</b> (or <i>R</i><sub>total</sub> = 12 ÷ 0.40 = 30 Ω → 30 − 10 = 20 Ω!).</div>
+    </details>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="2" data-why="R_total = 8 + 16 = 24 Ω. Current I = V ÷ R_total = 12 ÷ 24 = 0.50 A everywhere in the single loop.">
+      <div class="mq-stem">1. An <b>8 Ω</b> resistor and a <b>16 Ω</b> resistor are connected in series with a <b>12 V</b> cell. What current flows through the 8 Ω resistor?</div>
+      <div class="mq-opts">
+        <button>1.5 A</button>
+        <button>0.75 A</button>
+        <button>0.50 A (the exact same 0.50 A flows through both!)</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="0" data-why="Increasing supply voltage increases current; adding another resistor in series increases total resistance and decreases current.">
+      <div class="mq-stem">2. Which change will <b>increase</b> the current flowing in a series circuit?</div>
+      <div class="mq-opts">
+        <button>Adding an extra cell in series (increasing applied voltage)</button>
+        <button>Adding another bulb in series</button>
+        <button>Replacing a 10 Ω resistor with a 50 Ω resistor</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
 </section>
 
-<section class="step da-only" id="s2" data-toc="Parallel circuits (DA)">
-  <h2>2. Parallel circuits &amp; domestic lighting</h2>
-  <ul>
-    <li><strong>Voltage is identical</strong> across every branch (V<sub>1</sub> = V<sub>2</sub> = V<sub>supply</sub>).</li>
-    <li><strong>Current is conserved at junctions:</strong> I<sub>total</sub> = I<sub>1</sub> + I<sub>2</sub>.</li>
-    <li><strong>Domestic lighting:</strong> wired in parallel so every lamp receives full 230 V, has an independent switch, and stays lit if another blows.</li>
-  </ul>
+<!-- ==================== STEP 2: PARALLEL CIRCUITS — JUNCTIONS & BRANCH VOLTAGES (DA) ==================== -->
+<section class="step da-only" id="parallel-circuits" data-toc="Parallel rules (DA)">
+  <h2>Parallel circuits: junction current conservation &amp; equal branch voltage <span class="spec">2.17</span><span class="spec">2.18</span></h2>
+  <p>Just like opening three parallel lanes at a motorway toll plaza lets far more cars pass per minute than a single lane, wiring components in <b>parallel branches</b> gives electrons independent paths straight across the battery:</p>
+
+  <div class="grid2" style="align-items:center">
+    <figure class="pic" data-nomatch style="margin:0;background:#fff;padding:10px;border-radius:10px">
+      <svg viewBox="0 0 680 410" role="img" aria-label="Parallel circuit with 12 V supply, 3.0 A main current splitting into 2.0 A branch (12 V) and 1.0 A branch (12 V)" font-family="Barlow,Arial,sans-serif" style="width:100%;height:auto;display:block">
+          <g stroke="#1e293b" stroke-width="6" fill="none">
+            <polyline points="295,68 80,68 80,350 600,350 600,68 385,68"/>
+            <line x1="80" y1="215" x2="600" y2="215"/>
+            <line x1="322" y1="34" x2="322" y2="102"/>
+            <line x1="354" y1="50" x2="354" y2="86" stroke-width="11"/>
+            <circle cx="80" cy="215" r="9" fill="#dc2626" stroke="none"/>
+            <circle cx="600" cy="215" r="9" fill="#dc2626" stroke="none"/>
+            <rect x="265" y="188" width="150" height="54" fill="#eff6ff" stroke="#0284c7"/>
+            <rect x="265" y="323" width="150" height="54" fill="#f0fdf4" stroke="#15803d"/>
+          </g>
+          <text x="340" y="24" text-anchor="middle" font-size="27" font-weight="900" fill="#1e293b">12 V supply</text>
+          <text x="155" y="52" text-anchor="middle" font-size="25" font-weight="900" fill="#dc2626">Total: 3.0 A →</text>
+          <text x="340" y="217" text-anchor="middle" dominant-baseline="central" font-size="25" font-weight="900" fill="#0284c7">6 Ω · 12 V</text>
+          <text x="510" y="198" text-anchor="middle" font-size="24" font-weight="900" fill="#0284c7">I₁ = 2.0 A</text>
+          <text x="340" y="352" text-anchor="middle" dominant-baseline="central" font-size="25" font-weight="900" fill="#15803d">12 Ω · 12 V</text>
+          <text x="510" y="332" text-anchor="middle" font-size="24" font-weight="900" fill="#15803d">I₂ = 1.0 A</text>
+        </svg>
+      <figcaption><b>Parallel voltage rule (2.18):</b> every parallel branch connects straight across the 12 V supply, so <b><i>V</i><sub>branch 1</sub> = <i>V</i><sub>branch 2</sub> = 12 V</b>!</figcaption>
+    </figure>
+    <figure class="pic" data-nomatch style="margin:0;background:#fff;padding:10px;border-radius:10px">
+      <svg viewBox="0 0 1440 270" role="img" aria-label="Wire junction showing 5.0 A entering and splitting into 3.2 A and 1.8 A leaving" font-family="Barlow,Arial,sans-serif" style="width:100%;height:auto;display:block">
+        <defs><marker id="jA" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker></defs>
+        <line x1="120" y1="135" x2="620" y2="135" stroke="#dc2626" stroke-width="12" marker-end="url(#jA)"/>
+        <circle cx="660" cy="135" r="20" fill="#1e293b"/>
+        <line x1="675" y1="124" x2="1220" y2="55" stroke="#0284c7" stroke-width="10"/>
+        <line x1="675" y1="146" x2="1220" y2="215" stroke="#15803d" stroke-width="8"/>
+        <text x="340" y="102" text-anchor="middle" font-size="36" font-weight="900" fill="#dc2626">5.0 A entering →</text>
+        <text x="1030" y="42" text-anchor="middle" font-size="34" font-weight="900" fill="#0284c7">→ 3.2 A leaving</text>
+        <text x="1030" y="256" text-anchor="middle" font-size="34" font-weight="900" fill="#15803d">→ 1.8 A leaving</text>
+      </svg>
+      <figcaption><b>Junction current rule (2.17):</b> total current arriving at a junction equals total current leaving (<b>5.0 A = 3.2 A + 1.8 A</b>) because <b>charge is conserved</b>!</figcaption>
+    </figure>
+  </div>
+
+  <div class="grid2" style="align-items:stretch;margin-top:12px">
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/pptx-tollway-parallel.webp" alt="Cars flowing through multiple parallel highway toll booths simultaneously" style="max-height:200px">
+      <figcaption><b>Why adding a parallel branch INCREASES main current:</b> opening an extra lane draws extra current from the battery, so effective total resistance is <b>LOWER</b> than any single branch!</figcaption>
+    </figure>
+    <div class="worked" style="margin:0">
+      <div class="callout-tag">Worked example — Solving parallel branch currents</div>
+      <p>A <b>6 Ω</b> resistor and a <b>12 Ω</b> resistor are connected in <b>parallel</b> across a <b>12 V</b> supply. Find each branch current and the main battery current.</p>
+      <ol>
+        <li><b>Voltage across BOTH branches = 12 V (2.18).</b></li>
+        <li><b>Branch currents:</b> <i>I</i><sub>1</sub> = 12 ÷ 6 = <b>2.0 A</b>; <i>I</i><sub>2</sub> = 12 ÷ 12 = <b>1.0 A</b> (lower-<i>R</i> branch carries more current!).</li>
+        <li><b>Main current at junction (2.17):</b> <i>I</i><sub>total</sub> = 2.0 + 1.0 = <b>3.0 A</b>.</li>
+      </ol>
+      <details class="your-turn">
+        <summary>Now you try: 4.5 A leaves a battery and splits into three parallel branches carrying 1.2 A, 1.8 A, and I₃. Find I₃ and explain WHY current is conserved at a junction.</summary>
+        <div class="yt-ans"><b><i>I</i><sub>3</sub></b> = 4.5 − (1.2 + 1.8) = <b>1.5 A</b>. Current is conserved because <b>electric charge (electrons) cannot be created, destroyed, or pile up at a wire junction</b> — the rate of charge arriving per second must equal the rate leaving!</div>
+      </details>
+    </div>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="1" data-why="Components connected in parallel across a 9.0 V battery each experience the full 9.0 V potential difference across their ends.">
+      <div class="mq-stem">1. Two unequal lamps (10 Ω and 30 Ω) are wired in <b>parallel</b> across a <b>9.0 V</b> battery. What is the voltage across each lamp?</div>
+      <div class="mq-opts">
+        <button>4.5 V across each lamp</button>
+        <button>9.0 V across the 10 Ω lamp and 9.0 V across the 30 Ω lamp</button>
+        <button>2.25 V across the 10 Ω lamp and 6.75 V across the 30 Ω lamp</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="2" data-why="Charge (electrons) cannot vanish or accumulate at a junction, so the sum of currents entering equals the sum of currents leaving.">
+      <div class="mq-stem">2. Why does the total current entering a circuit junction always equal the total current leaving it?</div>
+      <div class="mq-opts">
+        <button>Voltage is always zero at a junction</button>
+        <button>Resistance disappears inside parallel wires</button>
+        <button>Electric charge (electrons) is conserved and cannot accumulate or be destroyed at the junction</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
 </section>
 
+<!-- ==================== STEP 3: SERIES VS PARALLEL IN REAL LIFE & 1 V = 1 J/C (DA) ==================== -->
+<section class="step" id="applications-volt" data-toc="Applications &amp; the volt">
+  <h2>Choosing series vs parallel<span class="da-only">: domestic lighting &amp; defining the volt</span> <span class="spec">2.8</span><span class="spec da-only">2.7</span><span class="spec da-only">2.20</span></h2>
+  <p>Anyone who has watched half an old string of Christmas-tree fairy lights die when a single tiny bulb blows has seen firsthand why houses, cars, and streetlights are <b>never</b> wired in one big series loop:</p>
+
+  <div class="grid3" style="align-items:stretch">
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/pptx-xmas-series.webp" alt="A lit Christmas tree where the entire middle section of series lights has gone dark">
+      <figcaption><b>Series drawback:</b> if one filament breaks, the single loop opens and <b>every bulb in that loop goes out</b>!</figcaption>
+    </figure>
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/p2c2-lights.webp" alt="Modern home interior with ceiling spotlights and table lamp illuminated independently in parallel">
+      <figcaption><b>Domestic lighting in parallel:</b> each room lamp gets full 230 V and switches on/off independently.</figcaption>
+    </figure>
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/p2c2-hero.webp" alt="Four glowing amber Edison filament bulbs wired in parallel along copper rails">
+      <figcaption><b>Full brightness:</b> adding another parallel lamp does <i>not</i> dim the others!</figcaption>
+    </figure>
+  </div>
+
+  <div class="da-block" style="margin-top:14px">
+    <span class="tag-pill da">Double Award only · 2.7 &amp; 2.20 — 3 reasons for parallel domestic lighting + 1 V = 1 J/C</span>
+    <ul class="pts" style="margin:8px 0 0">
+      <li><b>3 marks for why house lights are wired in PARALLEL (2.7):</b> (1) each lamp can be <b>switched on and off independently</b> (a switch in its own branch); (2) if one bulb blows, <b>all other lights stay on</b>; (3) every bulb receives the <b>full 230 V mains voltage</b> (full normal brightness, instead of sharing 230 V dimly). <i>(When IS series right? Putting a switch, fuse or thermostat in series with the one device it controls!)</i></li>
+      <li><b>Exact definition of the volt (2.20):</b> <b>voltage is the energy transferred per unit charge passed</b>, and <b>1 volt = 1 joule per coulomb (1 V = 1 J/C)</b>!</li>
+    </ul>
+  </div>
+
+  <a class="linkcard" href="/interactive/dc-circuits/" target="_blank" rel="noopener"><span class="ic">💡</span><span class="lt"><b>Test it live</b>Series vs Parallel Circuit Builder<small>Unscrew one bulb in a series loop versus a parallel branch and compare live ammeter and voltmeter readings</small></span></a>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq da-only" data-a="0" data-why="Parallel wiring gives every lamp the full 230 V mains p.d., allows individual switches on each branch, and keeps other lamps lit if one filament breaks.">
+      <div class="mq-stem">1. Which statement is a valid reason why domestic ceiling lights are connected in <b>parallel</b> rather than series?</div>
+      <div class="mq-opts">
+        <button>Each lamp receives the full 230 V mains voltage and keeps working if another bulb blows</button>
+        <button>All lamps go out simultaneously whenever one switch is turned off</button>
+        <button>The 230 V mains supply divides equally so ten lamps get 23 V each</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq da-only" data-a="1" data-why="Spec 2.20: voltage is energy transferred per unit charge passed, so 1 volt is equal to 1 joule per coulomb (1 V = 1 J/C).">
+      <div class="mq-stem">2. What is <b>1 volt</b> equivalent to in fundamental SI units?</div>
+      <div class="mq-opts">
+        <button>1 coulomb per second (1 C/s)</button>
+        <button>1 joule per coulomb (1 J/C)</button>
+        <button>1 joule per second (1 J/s)</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ==================== SUMMARY & END-OF-TOPIC TEST ==================== -->
 <section class="step" id="check" data-toc="Summary &amp; test">
   <h2>Summary &amp; end-of-topic test</h2>
   <div class="summary-box">
     <div class="callout-tag">Topic summary — the big picture</div>
     <ul class="pts">
-      <li><b>Series:</b> same current everywhere, voltage shared, R<sub>total</sub> = R<sub>1</sub> + R<sub>2</sub>.</li>
-      <li class="da-only"><b>Parallel:</b> same voltage on every branch, current adds at junctions, used for home lighting.</li>
+      <li><b>Series circuits (2.8, 2.19):</b> <b>current is identical everywhere</b>; supply voltage is shared (<b><i>V</i><sub>supply</sub> = <i>V</i><sub>1</sub> + <i>V</i><sub>2</sub></b>); resistances add (<b><i>R</i><sub>total</sub> = <i>R</i><sub>1</sub> + <i>R</i><sub>2</sub></b>). Adding extra series components increases <i>R</i><sub>total</sub> and reduces current.</li>
+      <li class="da-only"><b>Parallel circuits (2.17–2.18, DA):</b> <b>voltage across every parallel branch is the same</b>; current splits and recombines at junctions (<b><i>I</i><sub>total</sub> = <i>I</i><sub>1</sub> + <i>I</i><sub>2</sub></b>) because charge is conserved.</li>
+      <li class="da-only"><b>Domestic lighting &amp; the volt (2.7, 2.20, DA):</b> house lamps are wired in <b>parallel</b> (independent switching, full 230 V brightness, one blown bulb leaves others lit). <b>Voltage = energy transferred per unit charge passed (1 V = 1 J/C)</b>.</li>
     </ul>
   </div>
 
@@ -78,32 +297,32 @@
 
   <h3 style="margin-top:24px">Exam-style questions</h3>
   <p class="cap">Write your answer to each part before opening the mark scheme, then tick every mark point you earned.</p>
-  <div data-comp="examq" data-id="P2c-01"></div>
-  <div data-comp="examq" data-id="P2c-03"></div>
-  <div data-comp="examq" data-id="P2c-06"></div>
+  <div data-comp="examq" data-topic="P2c" data-ids="P2c-01,P2c-03,P2c-06"></div>
 
   <div class="next-hub">
     <h3>Keep practising Physics 2c2</h3>
-    <p style="font-size:15px">Lock series &amp; parallel circuits into long-term memory with flashcards, practice questions and spaced review:</p>
+    <p style="font-size:15px">Lock these concepts, equations and practical methods into long-term memory with flashcards, exam practice, and printable worksheets:</p>
     <div class="next-links">
+      <a href="/lessons/physics/2c1/">← Previous: 2c1 Current, voltage &amp; resistance</a>
+      <a href="/lessons/physics/3b/">📖 Next: 3b Wave properties →</a>
+      <a href="/interactive/dc-circuits/">⚡ DC Circuits &amp; Ohm's Law Lab →</a>
+      <a href="/interactive/physics-equations/">📐 Physics Equations Trainer →</a>
       <a href="/Flashcards/?sub=P2c">🃏 Flashcards (2c) →</a>
       <a href="/quiz/practice.html?sub=P2c">📝 Practice Questions (2c) →</a>
       <a href="/breadventure/adventurer-mission.html?sub=P2c">⚔️ Breadventure Land (2c) →</a>
-      <a href="/interactive/physics-equations/">📐 Physics Equations Trainer →</a>
-      <a href="/interactive/physics-long-answer/">✍️ Physics 6-Markers →</a>
-      <a href="/lessons/physics/2c1/draft/">← Previous: 2c1 Current, voltage &amp; resistance</a>
-      <a href="deck.html">🎞 Open Class Slides</a>
-      <a href="/lessons/#physics">📚 All Physics lessons</a>
+      <a class="da-only" href="/printables/worksheets/physics/ks4/2c2_series_parallel_circuits.html">📄 Worksheet 2c2 (Series &amp; parallel — DA)</a>
+      <a href="/printables/worksheets/physics/ks4/2c2_series_parallel_circuits_sa.html">📄 Worksheet 2c2 (Single Award)</a>
     </div>
   </div>
 </section>
 </main>
 
 <div id="qsrc">
-<div class="q" data-type="mc" data-a="0" data-da="1" data-why="Correct answer: Every lamp gets full mains voltage, has its own switch, and stays lit if another bulb blows."><p>Why are household ceiling lights wired in parallel rather than in series?</p><ol><li>Every lamp gets full mains voltage, has its own switch, and stays lit if another bulb blows</li><li>Parallel circuits use less wire than series circuits</li><li>Current is zero in a parallel circuit</li><li>Voltage is shared equally between all bulbs in parallel</li></ol></div>
-<div class="q" data-type="mc" data-a="3" data-why="Correct answer: 6.0 Ω."><p>A 12 V battery drives a current of 2.0 A through a resistor. What is the resistance?</p><ol><li>24 Ω</li><li>0.17 Ω</li><li>10 Ω</li><li>6.0 Ω</li></ol></div>
-<div class="q" data-type="mc" data-a="1" data-why="Current is the same everywhere in a single series loop: R_tot = 4 + 6 = 10 Ω, so I = 20 ÷ 10 = 2.0 A."><p>A 4 Ω and a 6 Ω resistor are connected in series to a 20 V supply. What is the current?</p><ol><li>5.0 A</li><li>2.0 A</li><li>0.5 A</li><li>200 A</li></ol></div>
-<div class="q" data-type="mc" data-a="2" data-da="1" data-why="Current is conserved at every junction: I_total = I_1 + I_2 = 1.5 + 2.5 = 4.0 A."><p>Two parallel branches carry currents of 1.5 A and 2.5 A. What is the total current leaving the battery?</p><ol><li>1.0 A</li><li>2.0 A</li><li>4.0 A</li><li>3.75 A</li></ol></div>
+  <div class="q" data-type="mc" data-a="2" data-why="R_total = 12 + 18 = 30 Ω; I = V ÷ R_total = 6.0 ÷ 30 = 0.20 A; V across 18 Ω = 0.20 × 18 = 3.6 V."><p>A <b>12 Ω</b> resistor and an <b>18 Ω</b> resistor are connected in series with a <b>6.0 V</b> battery. What is the voltage across the 18 Ω resistor?</p><ol><li>6.0 V</li><li>2.4 V</li><li>3.6 V</li><li>3.0 V</li></ol></div>
+  <div class="q" data-type="mc" data-a="0" data-why="In a single series loop, adding a third lamp increases total resistance and decreases the current flowing through every lamp."><p>Two identical lamps glow in series with a cell. A third identical lamp is added <b>in series</b>. What happens to the current from the cell and the brightness of the lamps?</p><ol><li>Current decreases and all lamps become dimmer</li><li>Current increases and all lamps become brighter</li><li>Current and brightness stay exactly the same</li><li>Only the third lamp dims while the first two stay bright</li></ol></div>
+  <div class="q" data-type="mc" data-a="1" data-da="1" data-why="At a parallel junction, total current entering equals total current leaving: 2.6 = 0.9 + I₂ → I₂ = 1.7 A."><p>A main current of <b>2.6 A</b> splits at a junction into two parallel branches. One branch carries <b>0.9 A</b>. What current flows in the second branch?</p><ol><li>3.5 A</li><li>1.7 A</li><li>2.6 A</li><li>1.3 A</li></ol></div>
+  <div class="q" data-type="mc" data-a="3" data-da="1" data-why="Spec 2.18: the potential difference across components connected in parallel across a 12 V supply is the exact same 12 V."><p>A 4 Ω lamp and a 20 Ω buzzer are connected in <b>parallel</b> across a 12 V battery. What are the voltages across the lamp and buzzer?</p><ol><li>Lamp = 2 V; Buzzer = 10 V</li><li>Lamp = 6 V; Buzzer = 6 V</li><li>Lamp = 10 V; Buzzer = 2 V</li><li>Lamp = 12 V; Buzzer = 12 V</li></ol></div>
+  <div class="q" data-type="mc" data-a="1" data-da="1" data-why="1 V = 1 J/C means each 1 C of charge passing through the 9 V battery gains (or transfers) 9 J of electrical energy."><p>What does it mean to say a battery has an e.m.f. (voltage) of <b>9.0 V</b>?</p><ol><li>9.0 coulombs of charge pass through it every second</li><li>9.0 joules of energy are transferred to every 1 coulomb of charge passing through it</li><li>Its internal resistance is 9.0 ohms</li><li>It delivers 9.0 watts of power regardless of current</li></ol></div>
 </div>
 
 <script src="/js/diagrams.js"></script>

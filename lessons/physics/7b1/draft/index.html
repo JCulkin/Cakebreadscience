@@ -4,149 +4,397 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>7b1 Atoms, radiation &amp; nuclear decay · IGCSE Physics · Cakebread Science</title>
+<title>Physics 7b1 · Atoms, radiation & nuclear decay · Cakebread Science</title>
+<script>if(location.hash==='#present')location.replace('deck.html'+location.search+'#present');</script>
 <link rel="icon" type="image/png" href="/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/lessons/assets/study.css">
-<link rel="stylesheet" href="/lessons/tags.css">
 <link rel="stylesheet" href="/lessons/assets/exam-bank.css">
+<style>
+.rn-img{border:0!important;border-radius:10px;box-shadow:0 5px 16px rgba(0,0,0,.11)}
+
+</style>
 </head>
-<body class="subj-physics" data-status="draft" data-updated="2026-12-21" data-topic="physics/7b1">
+<body class="subj-physics" data-status="draft" data-updated="2026-12-25" data-topic="physics/7b1">
 <div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
 
-<header class="lhead">
-  <div class="kick">IGCSE Physics · 7 Radioactivity and particles · Revision Notes</div>
-  <h1>7b1 <span>Atoms, radiation &amp; nuclear decay</span></h1>
-  <div class="navrow">
-    <a href="/lessons/">← All lessons</a>
-    <a href="deck.html">📊 Class Slides</a>
+<header class="shead">
+  <div class="shead-in">
+    <div class="crumb">
+      <a href="/">🏠 Home</a>
+      <span>·</span>
+      <a href="/lessons/">← All lessons</a>
+      <span>·</span>
+      <a href="deck.html">🎞 Class Slides</a>
+      <span class="status-chip">Under review</span>
+    </div>
+    <div class="kick">IGCSE Physics · 7 Radioactivity and particles</div>
+    <h1>7b1 <span>Atoms, radiation & nuclear decay</span></h1>
   </div>
 </header>
 <div class="stripes"><i style="height:3px;background:var(--acc)"></i><i style="height:8px;background:var(--paper)"></i><i style="height:2px;background:#111"></i></div>
 
-<nav class="step-nav" aria-label="Lesson steps">
-  <div class="step-nav-in">
-    <a href="#s1">1. Atoms &amp; isotopes</a>
-    <a href="#s2">2. α, β⁻ &amp; γ</a>
-    <a href="#s3">3. Practical &amp; detectors</a>
-    <a href="#s4">4. Background</a>
-    <a href="#s5">5. Decay equations</a>
-    <a href="#check">6. Check</a>
-  </div>
-</nav>
-
 <main class="wrap">
-  <div class="cover">
-    <img src="img/p7b1-hero.webp" alt="Geiger-Muller tube testing alpha, beta, and gamma penetration through paper, aluminium, and lead">
-    <div class="cover-txt">
-      <div class="ck">Edexcel IGCSE Physics · Spec 7.2–7.10</div>
-      <h2>Inside the nucleus and why it decays</h2>
-      <p>Master atomic structure, nuclide notation, isotopes, alpha/beta/gamma properties, penetration practicals, background radiation, and balanced nuclear equations.</p>
+<details class="specbox">
+  <summary>What you need to know (Edexcel IGCSE specification 7.1–7.10)</summary>
+  <ol>
+    <li><b>7.1</b><span>use the following units: becquerel (Bq), centimetre (cm), hour (h), minute (min) and second (s)</span></li>
+    <li><b>7.2</b><span>describe the structure of an atom in terms of protons, neutrons and electrons and use symbols such as ¹⁴₆C to describe particular nuclei</span></li>
+    <li><b>7.3</b><span>know the terms: atomic (proton) number, mass (nucleon) number and isotope</span></li>
+    <li><b>7.4</b><span>know that alpha (α) particles, beta (β⁻) particles and gamma (γ) rays are ionising radiations emitted from unstable nuclei in a random process</span></li>
+    <li><b>7.5</b><span>describe the nature of alpha (α) particles, beta (β⁻) particles and gamma (γ) rays, and recall that they may be distinguished in terms of penetrating power and ability to ionise</span></li>
+    <li><b>7.6</b><span>practical: investigate the penetration powers of different types of radiation using either radioactive sources or simulations</span></li>
+    <li class="da-only"><b>7.7</b><span>describe the effects on the atomic and mass numbers of a nucleus of the emission of each of the four main types of radiation (alpha, beta, gamma and neutron radiation)</span></li>
+    <li class="da-only"><b>7.8</b><span>understand how to balance nuclear equations in terms of mass and charge</span></li>
+    <li class="da-only"><b>7.9</b><span>know that photographic film or a Geiger-Müller detector can detect ionising radiations</span></li>
+    <li><b>7.10</b><span>explain the sources of background (ionising) radiation from Earth and space</span></li>
+  </ol>
+</details>
+
+
+<!-- ==================== STEP 1: ATOMIC STRUCTURE, NUCLIDE NOTATION & ISOTOPES ==================== -->
+<section class="step" id="atoms-isotopes" data-toc="Atoms &amp; isotopes">
+  <h2>Atomic nuclei, <span class="nt"><sup><i>A</i></sup><sub><i>Z</i></sub>X</span> notation &amp; isotopes <span class="spec">7.1</span><span class="spec">7.2</span><span class="spec">7.3</span></h2>
+  <p>Almost 100% of an atom's mass sits crushed inside a tiny, positively charged central <b>nucleus</b> of <b>protons</b> and <b>neutrons</b> (~10 000× smaller across than the electron shells!) — described completely by two numbers:</p>
+
+  <div class="grid2" style="align-items:center">
+    <figure class="pic" data-nomatch style="margin:0;background:#fff;padding:10px;border-radius:10px">
+      <svg viewBox="0 0 1440 360" role="img" aria-label="Carbon-14 nuclide notation: 14 is mass or nucleon number, 6 is atomic or proton number" font-family="Barlow,Arial,sans-serif" style="width:100%;height:auto;display:block">
+        <defs><marker id="nnA" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1565c0"/></marker>
+        <marker id="nnR" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker></defs>
+        <text x="720" y="148" text-anchor="end" font-size="112" font-weight="900" fill="#dc2626">14</text>
+        <text x="720" y="290" text-anchor="end" font-size="112" font-weight="900" fill="#1565c0">6</text>
+        <text x="748" y="256" font-size="225" font-weight="900" fill="#111">C</text>
+        <line x1="575" y1="108" x2="460" y2="108" stroke="#dc2626" stroke-width="6" marker-end="url(#nnR)"/>
+        <text x="442" y="96" text-anchor="end" font-size="32" font-weight="900" fill="#dc2626">MASS (NUCLEON) NUMBER</text>
+        <text x="442" y="138" text-anchor="end" font-size="27" font-weight="700" fill="#334155">protons + neutrons = 14</text>
+        <line x1="610" y1="252" x2="460" y2="252" stroke="#1565c0" stroke-width="6" marker-end="url(#nnA)"/>
+        <text x="442" y="242" text-anchor="end" font-size="32" font-weight="900" fill="#1565c0">ATOMIC (PROTON) NUMBER</text>
+        <text x="442" y="284" text-anchor="end" font-size="27" font-weight="700" fill="#334155">protons = 6 (identifies element)</text>
+        <rect x="955" y="75" width="455" height="215" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="4"/>
+        <text x="990" y="136" font-size="33" font-weight="900" fill="#1565c0">Protons = 6</text>
+        <text x="990" y="196" font-size="33" font-weight="900" fill="#475569">Neutrons = 14 − 6 = 8</text>
+        <text x="990" y="256" font-size="33" font-weight="900" fill="#15803d">Electrons = 6 (neutral)</text>
+      </svg>
+      <figcaption><b>Nuclide notation (7.2–7.3):</b> top <b>mass (nucleon) number <i>A</i></b> = protons + neutrons; bottom <b>atomic (proton) number <i>Z</i></b> = protons (neutrons = <b><i>A − Z</i></b>!).</figcaption>
+    </figure>
+    <figure class="pic" data-nomatch style="margin:0;background:#fff;padding:10px;border-radius:10px">
+      <svg viewBox="0 0 1440 275" role="img" aria-label="Comparison of Carbon-12 and Carbon-14 isotopes" font-family="Barlow,Arial,sans-serif" style="width:100%;height:auto;display:block">
+        <rect x="60" y="24" width="580" height="225" rx="20" fill="#dcfce7" stroke="#15803d" stroke-width="4"/>
+        <text x="350" y="84" text-anchor="middle" font-size="44" font-weight="900" fill="#14532d">¹²₆C — Carbon-12</text>
+        <text x="350" y="142" text-anchor="middle" font-size="33" font-weight="800" fill="#1565c0">6 protons (same element!)</text>
+        <text x="350" y="192" text-anchor="middle" font-size="33" font-weight="800" fill="#334155">6 neutrons → STABLE</text>
+        <rect x="800" y="24" width="580" height="225" rx="20" fill="#fef3c7" stroke="#d97706" stroke-width="4"/>
+        <text x="1090" y="84" text-anchor="middle" font-size="44" font-weight="900" fill="#78350f">¹⁴₆C — Carbon-14</text>
+        <text x="1090" y="142" text-anchor="middle" font-size="33" font-weight="800" fill="#1565c0">6 protons (same element!)</text>
+        <text x="1090" y="192" text-anchor="middle" font-size="33" font-weight="800" fill="#dc2626">8 neutrons → UNSTABLE</text>
+      </svg>
+      <figcaption><b>Isotopes (7.3):</b> atoms of the same element with the <b>same number of protons</b> and <b>different numbers of neutrons</b> (e.g. stable <sup>12</sup><sub>6</sub>C with 6n vs radioactive <sup>14</sup><sub>6</sub>C with 8n).</figcaption>
+    </figure>
+  </div>
+
+  <div class="table-scroll">
+    <table class="cmp">
+      <thead><tr><th>Subatomic particle (7.2)</th><th>Location</th><th>Relative mass</th><th>Relative charge</th></tr></thead>
+      <tbody>
+        <tr><th>Proton</th><td>Inside nucleus (a <b>nucleon</b>)</td><td><b>1</b></td><td><b>+1</b></td></tr>
+        <tr><th>Neutron</th><td>Inside nucleus (a <b>nucleon</b>)</td><td><b>1</b></td><td><b>0</b> (neutral)</td></tr>
+        <tr><th>Electron</th><td>Orbiting nucleus in shells</td><td><b>≈ 1/1836</b> (negligible)</td><td><b>−1</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="2" data-why="Bottom atomic number Z = 92 protons; neutron count = A − Z = 235 − 92 = 143 neutrons.">
+      <div class="mq-stem">1. How many protons and neutrons are inside one nucleus of uranium-235, <b><sup>235</sup><sub>92</sub>U</b>?</div>
+      <div class="mq-opts">
+        <button>92 protons and 235 neutrons</button>
+        <button>143 protons and 92 neutrons</button>
+        <button>92 protons and 143 neutrons</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="1" data-why="Isotopes of an element always have the exact same atomic (proton) number Z, and different mass (nucleon) numbers due to different numbers of neutrons.">
+      <div class="mq-stem">2. Which definition of <b>isotopes</b> scores both marks?</div>
+      <div class="mq-opts">
+        <button>Atoms with the same mass number and different numbers of protons</button>
+        <button>Atoms of the same element with the same number of protons and different numbers of neutrons</button>
+        <button>Ions that have gained or lost outer-shell electrons</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== STEP 2: ALPHA, BETA, GAMMA & NEUTRON RADIATION ==================== -->
+<section class="step" id="four-radiations" data-toc="α, β⁻, γ &amp; neutrons">
+  <h2>Random nuclear decay: alpha (<span class="nt">α</span>), beta (<span class="nt">β<sup>−</sup></span>), gamma (<span class="nt">γ</span>) &amp; neutrons <span class="spec">7.4</span><span class="spec">7.5</span><span class="spec">7.6</span><span class="spec da-only">7.7</span></h2>
+  <p>Watch vapour trails shooting out of a radioactive rock inside a cloud chamber and you see two truths at once: nuclear decay is completely <b>random and spontaneous</b> (unaffected by heat, pressure or catalysts), and unstable nuclei stabilise by emitting <b>four types of ionising radiation</b>:</p>
+
+  <div class="grid2" style="align-items:center">
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/p7b1-atoms.webp" alt="Cloud chamber showing alpha and beta radiation vapour tracks radiating randomly from a radioactive mineral rock">
+      <figcaption><b>Ionising tracks (7.4, 7.6):</b> radiation knocks electrons out of atoms it passes, turning neutral atoms into charged <b>ions</b>!</figcaption>
+    </figure>
+    <figure class="pic" data-nomatch style="margin:0;background:#fff;padding:10px;border-radius:10px">
+      <svg viewBox="0 0 1440 370" role="img" aria-label="Alpha stopped by paper, Beta stopped by 5 mm aluminium, Gamma reduced only by thick lead or concrete" font-family="Barlow,Arial,sans-serif" style="width:100%;height:auto;display:block">
+        <defs>
+          <marker id="paA" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker>
+          <marker id="pbA" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1565c0"/></marker>
+          <marker id="pgA" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7c3aed"/></marker>
+        </defs>
+        <rect x="430" y="45" width="24" height="255" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+        <text x="442" y="344" text-anchor="middle" font-size="28" font-weight="900" fill="#92400e">Paper</text>
+        <rect x="780" y="45" width="44" height="255" rx="6" fill="#cbd5e1" stroke="#475569" stroke-width="3"/>
+        <text x="802" y="344" text-anchor="middle" font-size="28" font-weight="900" fill="#334155">5 mm Aluminium</text>
+        <rect x="1140" y="45" width="110" height="255" rx="8" fill="#475569" stroke="#1e293b" stroke-width="4"/>
+        <text x="1195" y="344" text-anchor="middle" font-size="28" font-weight="900" fill="#1e293b">Thick Lead / Concrete</text>
+        <text x="120" y="106" text-anchor="middle" font-size="36" font-weight="900" fill="#dc2626">α (Alpha)</text>
+        <line x1="225" y1="95" x2="418" y2="95" stroke="#dc2626" stroke-width="10" marker-end="url(#paA)"/>
+        <text x="315" y="76" text-anchor="middle" font-size="25" font-weight="800" fill="#dc2626">~5 cm air</text>
+        <text x="120" y="188" text-anchor="middle" font-size="36" font-weight="900" fill="#1565c0">β⁻ (Beta)</text>
+        <line x1="225" y1="176" x2="768" y2="176" stroke="#1565c0" stroke-width="8" marker-end="url(#pbA)"/>
+        <text x="615" y="156" text-anchor="middle" font-size="25" font-weight="800" fill="#1565c0">~1 m air</text>
+        <text x="120" y="270" text-anchor="middle" font-size="36" font-weight="900" fill="#7c3aed">γ (Gamma)</text>
+        <path d="M225 258 Q265 232 305 258 T385 258 T465 258 T545 258 T625 258 T705 258 T785 258 T865 258 T945 258 T1025 258 T1105 258 T1185 258 T1265 258 T1345 258" fill="none" stroke="#7c3aed" stroke-width="7" marker-end="url(#pgA)"/>
+        <text x="980" y="216" text-anchor="middle" font-size="25" font-weight="800" fill="#7c3aed">reduced by lead</text>
+      </svg>
+      <figcaption><b>Penetration &amp; absorbers:</b> <b>α</b> stopped by thin paper / ~5 cm air; <b>β<sup>−</sup></b> stopped by ~5 mm aluminium; <b>γ</b> reduced only by thick lead / metres of concrete.</figcaption>
+    </figure>
+  </div>
+
+  <div class="table-scroll">
+    <table class="cmp">
+      <thead><tr><th>Radiation (7.5)</th><th>Exact nature</th><th>Charge &amp; mass</th><th class="da-only">Ionising power (7.7, DA)</th><th class="da-only">Penetrating power &amp; absorber (7.7, DA)</th></tr></thead>
+      <tbody>
+        <tr><th>Alpha (α)</th><td><b>Helium nucleus</b> (2 protons + 2 neutrons, <sup>4</sup><sub>2</sub>He)</td><td><b>+2</b> · mass <b>4</b></td><td class="da-only"><b>VERY HIGH</b> (heavy, slow, +2 charge)</td><td class="da-only"><b>VERY LOW</b> — stopped by <b>paper</b>, skin, or ~5 cm of air</td></tr>
+        <tr><th>Beta-minus (β<sup>−</sup>)</th><td><b>Fast-moving electron</b> ejected from the nucleus (<sup>0</sup><sub>−1</sub>e)</td><td><b>−1</b> · mass <b>≈ 0</b></td><td class="da-only"><b>MEDIUM / MODERATE</b></td><td class="da-only"><b>MEDIUM</b> — ~1 m in air; stopped by <b>~3–5 mm aluminium</b></td></tr>
+        <tr><th>Gamma (γ)</th><td>High-frequency, short-wavelength <b>electromagnetic wave</b></td><td><b>0</b> · mass <b>0</b></td><td class="da-only"><b>VERY LOW</b> (weakly ionising)</td><td class="da-only"><b>VERY HIGH</b> — infinite in air; reduced by <b>thick lead / concrete</b></td></tr>
+        <tr><th>Neutron (n)</th><td>Uncharged <b>neutron</b> particle (<sup>1</sup><sub>0</sub>n)</td><td><b>0</b> · mass <b>1</b></td><td class="da-only">Indirectly ionising</td><td class="da-only">High — absorbed by water, boron or thick concrete</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="0" data-why="An alpha particle is a helium nucleus consisting of 2 protons and 2 neutrons (no electrons, so charge = +2); a beta-minus particle is a fast-moving electron emitted from the nucleus.">
+      <div class="mq-stem">1. What is the exact nature of an <b>alpha (α) particle</b> and a <b>beta-minus (β<sup>−</sup>) particle</b>?</div>
+      <div class="mq-opts">
+        <button>Alpha = helium nucleus (2p + 2n, charge +2); Beta = fast-moving electron from the nucleus (charge −1)</button>
+        <button>Alpha = electromagnetic wave; Beta = helium atom with 2 electrons</button>
+        <button>Alpha = single proton; Beta = uncharged neutron</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq da-only" data-a="2" data-why="Notice the inverse trade-off: alpha collides violently with atoms every millimetre (most strongly ionising → loses all energy fast → least penetrating); gamma rarely hits electrons (weakly ionising → most penetrating)!">
+      <div class="mq-stem">2. Which order ranks α, β<sup>−</sup> and γ from <b>MOST ionising</b> to <b>LEAST ionising</b>?</div>
+      <div class="mq-opts">
+        <button>γ &gt; β<sup>−</sup> &gt; α</button>
+        <button>β<sup>−</sup> &gt; α &gt; γ</button>
+        <button>α &gt; β<sup>−</sup> &gt; γ (the exact reverse of penetrating power!)</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== STEP 3: NUCLEAR DECAY EQUATIONS FOR ALPHA & BETA (DA) ==================== -->
+<section class="step da-only" id="decay-equations" data-toc="Decay equations (DA)">
+  <h2>Balancing alpha &amp; beta-minus nuclear decay equations <span class="spec">7.8</span></h2>
+  <p>In every nuclear equation, the <b>sum of the top numbers (<i>A</i>) on the left MUST equal the sum on the right</b>, and the <b>sum of the bottom numbers (<i>Z</i>) on the left MUST equal the sum on the right</b>:</p>
+
+  <div class="grid2" style="align-items:stretch">
+    <figure class="pic" data-nomatch style="margin:0;background:#fff;padding:10px;border-radius:10px">
+      <svg viewBox="0 0 420 200" role="img" aria-label="Heavy uranium nucleus ejecting a 2-proton 2-neutron alpha particle" font-family="Barlow,Arial,sans-serif" style="width:100%;height:auto;display:block">
+          <circle cx="110" cy="100" r="68" fill="#fef2f2" stroke="#dc2626" stroke-width="5"/>
+          <text x="110" y="96" text-anchor="middle" font-size="34" font-weight="900" fill="#7f1d1d">²³⁸U</text>
+          <text x="110" y="132" text-anchor="middle" font-size="24" font-weight="800" fill="#991b1b">92 p</text>
+          <line x1="194" y1="100" x2="262" y2="100" stroke="#dc2626" stroke-width="8" stroke-linecap="round"/>
+          <polygon points="256,86 280,100 256,114" fill="#dc2626"/>
+          <circle cx="326" cy="84" r="20" fill="#dc2626"/><text x="326" y="93" text-anchor="middle" font-size="24" font-weight="900" fill="#fff">+</text>
+          <circle cx="360" cy="84" r="20" fill="#64748b"/>
+          <circle cx="326" cy="118" r="20" fill="#64748b"/>
+          <circle cx="360" cy="118" r="20" fill="#dc2626"/><text x="360" y="127" text-anchor="middle" font-size="24" font-weight="900" fill="#fff">+</text>
+          <text x="343" y="172" text-anchor="middle" font-size="28" font-weight="900" fill="#dc2626">⁴₂α (2p + 2n)</text>
+        </svg>
+      <figcaption><b>Alpha decay (emit <sup>4</sup><sub>2</sub>He or <sup>4</sup><sub>2</sub>α):</b> mass number drops by <b>4</b> (<i>A − 4</i>); atomic number drops by <b>2</b> (<i>Z − 2</i>).</figcaption>
+    </figure>
+    <figure class="pic" data-nomatch style="margin:0;background:#fff;padding:10px;border-radius:10px">
+      <svg viewBox="0 0 420 200" role="img" aria-label="A neutron turning into a proton plus a fast beta-minus electron" font-family="Barlow,Arial,sans-serif" style="width:100%;height:auto;display:block">
+          <circle cx="80" cy="96" r="40" fill="#64748b"/>
+          <text x="80" y="108" text-anchor="middle" font-size="38" font-weight="900" fill="#fff">n</text>
+          <text x="80" y="168" text-anchor="middle" font-size="25" font-weight="800" fill="#475569">neutron</text>
+          <line x1="138" y1="96" x2="194" y2="96" stroke="#1565c0" stroke-width="8" stroke-linecap="round"/>
+          <polygon points="188,82 212,96 188,110" fill="#1565c0"/>
+          <circle cx="262" cy="96" r="40" fill="#dc2626"/>
+          <text x="262" y="108" text-anchor="middle" font-size="36" font-weight="900" fill="#fff">p⁺</text>
+          <text x="262" y="168" text-anchor="middle" font-size="25" font-weight="800" fill="#dc2626">proton</text>
+          <text x="322" y="108" text-anchor="middle" font-size="36" font-weight="900" fill="#111">+</text>
+          <circle cx="372" cy="96" r="24" fill="#1565c0"/>
+          <text x="372" y="105" text-anchor="middle" font-size="28" font-weight="900" fill="#fff">e⁻</text>
+          <text x="372" y="168" text-anchor="middle" font-size="25" font-weight="800" fill="#1565c0">β⁻</text>
+        </svg>
+      <figcaption><b>Beta-minus decay (emit <sup>0</sup><sub>−1</sub>e or <sup>0</sup><sub>−1</sub>β):</b> a neutron turns into a proton + electron! Mass number <b>unchanged (<i>A</i>)</b>; atomic number <b>GOES UP BY 1 (<i>Z + 1</i>)</b>! (<i>Gamma γ changes neither A nor Z!</i>)</figcaption>
+    </figure>
+  </div>
+
+  <div class="worked">
+    <div class="callout-tag">Worked example — Balancing α and β<sup>−</sup> equations without falling for the minus-sign trap!</div>
+    <p>Complete both nuclear decay equations:<br>(a) Alpha decay of americium-241: <b><sup>241</sup><sub>95</sub>Am → <sup>___</sup><sub>___</sub>Np + <sup>4</sup><sub>2</sub>He</b><br>(b) Beta-minus decay of carbon-14: <b><sup>14</sup><sub>6</sub>C → <sup>___</sup><sub>___</sub>N + <sup>0</sup><sub>−1</sub>e</b></p>
+    <ol>
+      <li><b>(a) Alpha decay:</b> top 241 − 4 = <b>237</b>; bottom 95 − 2 = <b>93</b> → <b><sup>237</sup><sub>93</sub>Np</b> (check: 237 + 4 = 241; 93 + 2 = 95 ✓).</li>
+      <li><b>(b) Beta-minus decay (WATCH THE −1!):</b> top 14 − 0 = <b>14</b>; bottom must satisfy <b><i>Z</i> + (−1) = 6</b>, so <i>Z</i> = <b>7</b> → <b><sup>14</sup><sub>7</sub>N</b> (check: 7 + (−1) = 6 ✓ — never write 5!).</li>
+    </ol>
+    <details class="your-turn">
+      <summary>Now you try: polonium-210 (²¹⁰₈₄Po) decays by alpha emission to lead (Pb), while iodine-131 (¹³¹₅₃I) decays by beta-minus emission to xenon (Xe). Write the numbers on Pb and Xe!</summary>
+      <div class="yt-ans"><b>Alpha from <sup>210</sup><sub>84</sub>Po:</b> 210 − 4 = 206, 84 − 2 = 82 → <b><sup>206</sup><sub>82</sub>Pb</b>.<br><b>Beta-minus from <sup>131</sup><sub>53</sub>I:</b> 131 unchanged, 53 + 1 = 54 → <b><sup>131</sup><sub>54</sub>Xe</b> (since 54 − 1 = 53!).</div>
+    </details>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="1" data-why="In beta-minus decay, a neutron inside the nucleus turns into a proton (+1 atomic number) and a fast electron (⁰₋₁e), keeping total nucleons (mass number 90) constant: 90 = 90 + 0 and 38 = 39 + (−1).">
+      <div class="mq-stem">1. Strontium-90 (<b><sup>90</sup><sub>38</sub>Sr</b>) undergoes <b>beta-minus (β<sup>−</sup>)</b> decay to form yttrium (Y). What are the mass and atomic numbers of the yttrium nucleus?</div>
+      <div class="mq-opts">
+        <button><sup>90</sup><sub>37</sub>Y</button>
+        <button><sup>90</sup><sub>39</sub>Y</button>
+        <button><sup>86</sup><sub>36</sub>Y</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="0" data-why="Gamma radiation is a pure electromagnetic wave carrying excess nuclear energy away — it has 0 mass and 0 charge, so neither A nor Z changes.">
+      <div class="mq-stem">2. How do the mass number <i>A</i> and atomic number <i>Z</i> of a nucleus change when it emits a <b>gamma (γ) ray</b>?</div>
+      <div class="mq-opts">
+        <button>Neither A nor Z changes (both stay identical)</button>
+        <button>A decreases by 4 and Z decreases by 2</button>
+        <button>A stays the same and Z increases by 1</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== STEP 4: DETECTORS & THE PENETRATION PRACTICAL ==================== -->
+<section class="step" id="detectors-practical" data-toc="GM detector &amp; practical">
+  <h2>Photographic film, Geiger–Müller detectors<span class="da-only"> &amp; identifying radiation experimentally</span> <span class="spec">7.1</span><span class="spec">7.10</span><span class="spec da-only">7.9</span> <span class="chip">practical</span></h2>
+  <p>Henri Becquerel discovered radioactivity in 1896 when uranium salts fogged wrapped <b>photographic film</b> inside a dark drawer — today we count individual ionising particles electronically with a <b>Geiger–Müller (GM) tube</b> and counter:</p>
+
+  <div class="grid3" style="align-items:stretch">
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/pptx-becquerel.webp" alt="Henri Becquerel's 1896 photographic plate fogged by uranium salt inside a dark drawer">
+      <figcaption><b>1. Photographic film (7.10):</b> darkens (fogs) when struck by ionising radiation — used in worker <b>film badge dosimeters</b>.</figcaption>
+    </figure>
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/wiki-geiger.webp" alt="Yellow school Geiger-Muller counter with black handheld detector tube">
+      <figcaption><b>2. Geiger–Müller (GM) tube (7.10):</b> radiation ionises argon gas inside the tube, triggering electrical pulses counted in <b>counts/s</b> or <b>Bq (1 Bq = 1 decay/s)</b>.</figcaption>
+    </figure>
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/p7b1-hero.webp" alt="Geiger-Muller tube pointing at a glowing radioactive source behind paper, aluminium foil, and lead bricks">
+      <figcaption><b>Absorber test bench:</b> placing paper, 5 mm Al, and thick lead between source and GM tube identifies α, β<sup>−</sup>, and γ!</figcaption>
+    </figure>
+  </div>
+
+  <div class="da-block" style="margin-top:14px">
+    <span class="tag-pill da">Double Award only · 7.9 — Required Practical: Investigating penetration of α, β<sup>−</sup> &amp; γ</span>
+    <div class="lab-card" style="margin-top:8px">
+      <div class="lab-card-head"><img decoding="async" loading="lazy" src="img/wiki-film-badge.webp" alt="Radiation worker film badge"><b>Practical 7.9 — Fair-test method, background subtraction &amp; safety</b></div>
+      <div class="prac-vars">
+        <div style="--vc:#1565c0"><b>1. Background FIRST!</b>With <b>NO source</b> on the bench, record the GM count over e.g. 3 × 60 s to find mean <b>background count rate</b>, and <b>subtract it</b> from every source reading!</div>
+        <div style="--vc:#005e22"><b>2. Test absorbers in order</b>Clamp source ~2 cm from GM window (keep distance fixed!): test <b>nothing → sheet of paper → 5 mm aluminium → thick lead block</b>.</div>
+        <div style="--vc:#c62828"><b>3. Deduce &amp; stay safe</b>Drops sharply with paper = <b>α present</b>; drops further with 5 mm Al = <b>β<sup>−</sup> present</b>; stays above background behind 5 mm Al &amp; drops with lead = <b>γ present</b>! Handle with <b>long tongs</b>, point away, return to <b>lead box</b>.</div>
+      </div>
+    </div>
+
+    <div class="worked" style="margin-top:12px">
+      <div class="callout-tag">Worked example — Deducing mixed radiation types from a GM data table (7.9)</div>
+      <p>Background count rate = <b>0.4 counts/s</b>. With mystery source <b>X</b> placed 2 cm from a GM tube: no absorber = <b>185 counts/s</b>; sheet of paper = <b>184 counts/s</b>; 5 mm aluminium = <b>42 counts/s</b>; 3 cm lead = <b>3.1 counts/s</b>. Deduce WITH REASONS which radiations source <b>X</b> emits [3 marks].</p>
+      <ol>
+        <li><b>No alpha [1]:</b> inserting paper gave <b>no significant drop</b> (185 → 184 is random decay fluctuation!), so no α is emitted.</li>
+        <li><b>Beta-minus IS emitted [1]:</b> inserting 5 mm aluminium caused a <b>large drop</b> from 184 to 42 counts/s.</li>
+        <li><b>Gamma IS also emitted [1]:</b> behind 5 mm aluminium the rate (42 counts/s) remained <b>far above background (0.4 counts/s)</b> and only dropped when thick lead was inserted!</li>
+      </ol>
+      <details class="your-turn">
+        <summary>Now you try: why did the count rate drop slightly from 185 to 184 counts/s when paper was inserted even though source X emits ZERO alpha particles?</summary>
+        <div class="yt-ans">Radioactive decay is a <b>random process</b>, so repeated count-rate measurements naturally fluctuate slightly around the mean! (That is why you count for at least 60 seconds and repeat to take an average.)</div>
+      </details>
     </div>
   </div>
 
-  <section class="step" id="s1">
-    <div class="step-k">Step 1 · Atoms &amp; isotopes (7.2–7.3)</div>
-    <h2>Nuclei, notation &amp; isotopes</h2>
-    <p>Every atom has a tiny positive <b>nucleus</b> (protons + neutrons) surrounded by orbiting negative electrons. In nuclide notation <b><sup>A</sup><sub>Z</sub>X</b>, top number <b>A</b> is the <b>mass (nucleon) number</b> (protons + neutrons) and bottom number <b>Z</b> is the <b>atomic (proton) number</b>.</p>
-    <table>
-      <thead><tr><th>Particle</th><th>Location</th><th>Relative mass</th><th>Relative charge</th></tr></thead>
-      <tbody>
-        <tr><td><b>Proton</b></td><td>Nucleus</td><td>1</td><td>+1</td></tr>
-        <tr><td><b>Neutron</b></td><td>Nucleus</td><td>1</td><td>0</td></tr>
-        <tr><td><b>Electron</b></td><td>Orbiting shells</td><td>≈ 0</td><td>−1</td></tr>
-      </tbody>
-    </table>
-    <div class="key-box"><b>Isotopes:</b> atoms of the same element with the <b>same number of protons</b>, but <b>different numbers of neutrons</b> (e.g. <sup>12</sup><sub>6</sub>C has 6 neutrons; radioactive <sup>14</sup><sub>6</sub>C has 8 neutrons).</div>
-  </section>
+  <a class="linkcard" href="/interactive/radioactivity-lab/" target="_blank" rel="noopener"><span class="ic">☢️</span><span class="lt"><b>Interactive radiation bench</b>Radioactivity, Absorbers &amp; Half-Life Lab<small>Test unknown sources with a live clicking Geiger–Müller tube, slide in paper / aluminium / lead absorbers, and log background-corrected counts</small></span></a>
 
-  <section class="step" id="s2">
-    <div class="step-k">Step 2 · Ionising radiations (7.4–7.5)</div>
-    <h2>Alpha, beta &amp; gamma radiation</h2>
-    <p>Unstable nuclei emit ionising radiation in a <b>random process</b> (impossible to predict when any single nucleus decays).</p>
-    <table>
-      <thead><tr><th>Type</th><th>Nature</th><th>Charge</th><th>Stopped by</th><th>Ionising power</th></tr></thead>
-      <tbody>
-        <tr><td><b>Alpha (α)</b></td><td>Helium nucleus (2p + 2n)</td><td>+2</td><td>Paper / ~5 cm air</td><td><b>Strongest</b></td></tr>
-        <tr><td><b>Beta (β⁻)</b></td><td>Fast-moving electron</td><td>−1</td><td>~5 mm aluminium</td><td>Moderate</td></tr>
-        <tr><td><b>Gamma (γ)</b></td><td>High-frequency EM wave</td><td>0</td><td>Thick lead / concrete (reduced)</td><td><b>Weakest</b></td></tr>
-      </tbody>
-    </table>
-    <div class="mistake-box"><b>Examiner trap:</b> Never call alpha a “helium atom” — it has no orbiting electrons, so always write <b>helium nucleus</b>.</div>
-  </section>
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="1" data-why="Spec 7.10 specifies photographic film (darkens on exposure, e.g. film badges) and a Geiger–Müller (GM) detector connected to a counter/ratemeter.">
+      <div class="mq-stem">1. Name two detectors used to detect and measure ionising radiation.</div>
+      <div class="mq-opts">
+        <button>Voltmeter and Bourdon pressure gauge</button>
+        <button>Geiger–Müller (GM) tube and photographic film</button>
+        <button>Thermistor and light-dependent resistor</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq da-only" data-a="0" data-why="If count rate drops right back down to the background level (~0.5 counts/s) behind a single sheet of paper, 100% of the radiation from the source was stopped by paper → pure alpha!">
+      <div class="mq-stem">2. Background radiation is <b>0.5 counts/s</b>. A source placed 2 cm from a GM tube gives <b>95 counts/s</b> with nothing in between, and <b>0.5 counts/s</b> when a single sheet of paper is inserted. What does the source emit?</div>
+      <div class="mq-opts">
+        <button>Alpha (α) radiation only</button>
+        <button>Beta (β<sup>−</sup>) and gamma (γ) radiation</button>
+        <button>Gamma (γ) radiation only</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
 
-  <section class="step" id="s3">
-    <div class="step-k">Step 3 · Practical &amp; detectors (7.6, 7.9)</div>
-    <h2>Measuring penetrating power</h2>
-    <p>Place a radioactive source at a fixed distance in front of a detector and insert absorbers (paper, 5 mm aluminium, thick lead) one at a time.</p>
-    <ul>
-      <li><b>Control background first:</b> measure count rate with no source and <b>subtract background</b> from every reading.</li>
-      <li><b>Reliability:</b> keep source–detector distance fixed, count for a long fixed time (e.g. 60 s), and repeat 3× to average out random fluctuations.</li>
+
+<!-- ==================== SUMMARY & END-OF-TOPIC TEST ==================== -->
+<section class="step" id="check" data-toc="Summary &amp; test">
+  <h2>Summary &amp; end-of-topic test</h2>
+  <div class="summary-box">
+    <div class="callout-tag">Topic summary — the big picture</div>
+    <ul class="pts">
+      <li><b>Atoms &amp; isotopes (7.2–7.3):</b> protons (+1, mass 1) &amp; neutrons (0, mass 1) in nucleus; electrons (−1, negligible mass) in shells. <b>Mass/nucleon number <i>A</i></b> = p + n; <b>atomic/proton number <i>Z</i></b> = p. <b>Isotopes</b> have the same protons and different neutrons.</li>
+      <li><b>Ionising radiations (7.4–7.7):</b> random decay emits <b>α</b> (He nucleus, +2), <b>β<sup>−</sup></b> (fast electron, −1), <b>γ</b> (high-frequency EM wave, 0), or <b>neutrons</b><span class="da-only">. Ionising power: <b>α &gt; β<sup>−</sup> &gt; γ</b>; penetrating power: <b>γ (thick lead) &gt; β<sup>−</sup> (5 mm Al) &gt; α (paper / 5 cm air)</b> (DA)</span>.</li>
+      <li class="da-only"><b>Decay equations (7.8, DA):</b> <b>α decay</b> subtracts 4 from <i>A</i> and 2 from <i>Z</i> (<sup>4</sup><sub>2</sub>He); <b>β<sup>−</sup> decay</b> keeps <i>A</i> unchanged and <b>adds 1 to <i>Z</i></b> (<sup>0</sup><sub>−1</sub>e); γ changes neither.</li>
+      <li><b>Detection &amp; practical (7.1, 7.9–7.10):</b> detected by <b>photographic film</b> or a <b>Geiger–Müller (GM) detector</b> (activity in <b>becquerels, Bq</b>)<span class="da-only">; in the absorber practical, measure &amp; subtract background count rate first, then test paper, 5 mm Al, and thick lead at fixed distance (DA)</span>.</li>
     </ul>
-    <div class="da-block">
-      <span class="tag-pill da">Double Award only · 7.9</span>
-      <p>Ionising radiation is detected using a <b>Geiger-Müller (GM) tube</b> connected to a counter, or <b>photographic film</b> (which darkens when exposed — used in worker film badges).</p>
-    </div>
-  </section>
+  </div>
 
-  <section class="step" id="s4">
-    <div class="step-k">Step 4 · Background radiation (7.10)</div>
-    <h2>Natural &amp; artificial background</h2>
-    <p>Low-level ionising radiation surrounds us constantly from Earth and space:</p>
-    <ul>
-      <li><b>Natural (~85%):</b> <b>radon gas</b> from underground rocks &amp; soil (largest share), <b>cosmic rays</b> from space, rocks/building materials, and food &amp; drink.</li>
-      <li><b>Artificial (~15%):</b> medical X-rays and scans, plus tiny amounts from nuclear power and past weapons testing.</li>
-    </ul>
-  </section>
+  <h3 class="test-head" style="margin-top:20px">End-of-topic test</h3>
+  <p style="margin-bottom:12px">Test yourself one question at a time without looking back — answer each question to unlock the next, or tap <b>Show all</b>.</p>
+  <div id="qs"></div>
 
-  <section class="step da-only" id="s5">
-    <div class="step-k">Step 5 · Balancing nuclear equations (7.7–7.8 · DA)</div>
-    <h2>Alpha, beta, gamma &amp; neutron decay</h2>
-    <p>In every nuclear equation, total <b>mass number (top)</b> and total <b>atomic number (bottom)</b> must balance on both sides:</p>
-    <ul>
-      <li><b>Alpha (<sup>4</sup><sub>2</sub>α):</b> mass −4, atomic −2. Example: <b><sup>238</sup><sub>92</sub>U → <sup>234</sup><sub>90</sub>Th + <sup>4</sup><sub>2</sub>α</b></li>
-      <li><b>Beta-minus (<sup>0</sup><sub>−1</sub>e):</b> a neutron turns into a proton + electron → mass unchanged, atomic +1. Example: <b><sup>14</sup><sub>6</sub>C → <sup>14</sup><sub>7</sub>N + <sup>0</sup><sub>−1</sub>e</b></li>
-      <li><b>Gamma (<sup>0</sup><sub>0</sub>γ):</b> excess energy released only → mass &amp; atomic unchanged.</li>
-      <li><b>Neutron (<sup>1</sup><sub>0</sub>n):</b> mass −1, atomic unchanged.</li>
-    </ul>
-    <details class="your-turn"><summary>Your turn: Balance the alpha decay of <sup>226</sup><sub>88</sub>Ra.</summary>
-      <p><b><sup>226</sup><sub>88</sub>Ra → <sup>222</sup><sub>86</sub>Rn + <sup>4</sup><sub>2</sub>α</b> (222 + 4 = 226; 86 + 2 = 88).</p>
-    </details>
-  </section>
+  <h3 style="margin-top:24px">Exam-style questions</h3>
+  <p class="cap">Write your answer to each part before opening the mark scheme, then tick every mark point you earned.</p>
+  <div data-comp="examq" data-topic="P7b" data-ids="P7b-01,P7b-02,P7b-03"></div>
 
-  <section class="step" id="check">
-    <div class="step-k">Step 6 · Summary &amp; Self-Check</div>
-    <h2>Check your understanding</h2>
-    <div class="summary-box">
-      <ul>
-        <li><b>Isotopes</b> have the same proton number but different neutron numbers.</li>
-        <li>Ionising power: <b>α &gt; β⁻ &gt; γ</b>; penetrating power: <b>γ &gt; β⁻ &gt; α</b>.</li>
-        <li>Always subtract <b>background radiation</b> (radon, cosmic rays, rocks, medical) in experiments.</li>
-        <li><b>DA:</b> Balance both mass (top) and atomic (bottom) numbers in α, β⁻, γ, and neutron equations.</li>
-      </ul>
+  <div class="next-hub">
+    <h3>Keep practising Physics 7b1</h3>
+    <p style="font-size:15px">Lock these concepts, equations and practical methods into long-term memory with flashcards, exam practice, and printable worksheets:</p>
+    <div class="next-links">
+      <a href="/lessons/physics/6d/">← Previous: 6d Electromagnetic induction</a>
+      <a href="/lessons/physics/7b2/">📖 Next: 7b2 Half-life, uses &amp; hazards →</a>
+      <a href="/interactive/radioactivity-lab/">☢️ Radioactivity &amp; Absorbers Lab →</a>
+      <a href="/Flashcards/?sub=P7b">🃏 Flashcards (7b) →</a>
+      <a href="/quiz/practice.html?sub=P7b">📝 Practice Questions (7b) →</a>
+      <a href="/breadventure/adventurer-mission.html?sub=P7b">⚔️ Breadventure Land (7b) →</a>
+      <a class="da-only" href="/printables/worksheets/physics/ks4/7b1_atoms_nuclear_decay.html">📄 Worksheet 7b1 (Atoms &amp; decay — DA)</a>
+      <a href="/printables/worksheets/physics/ks4/7b1_atoms_nuclear_decay_sa.html">📄 Worksheet 7b1 (Single Award)</a>
     </div>
-    <div class="kw-box"></div>
-    <h3 class="test-head">End-of-topic test</h3>
-    <div id="qs">
-      <div class="q" data-type="mc" data-a="1" data-why="Isotopes have the same proton number and different neutron numbers."><p>How do two isotopes of carbon differ?</p><ol><li>Different numbers of protons</li><li>Different numbers of neutrons</li><li>Different atomic numbers</li><li>Different charges</li></ol></div>
-      <div class="q" data-type="mc" data-a="0" data-why="Alpha is heavy (+2 charge) so it ionises strongly and is stopped by paper."><p>Which radiation is stopped by a sheet of paper and is most strongly ionising?</p><ol><li>Alpha</li><li>Beta</li><li>Gamma</li><li>Neutron</li></ol></div>
-      <div class="q" data-type="mc" data-a="1" data-da="1" data-why="In β⁻ decay a neutron becomes a proton + electron: mass stays 14, atomic rises 6 → 7."><p>What nucleus forms when <sup>14</sup><sub>6</sub>C emits a β⁻ particle?</p><ol><li><sup>10</sup><sub>4</sub>Be</li><li><sup>14</sup><sub>7</sub>N</li><li><sup>14</sup><sub>5</sub>B</li><li><sup>13</sup><sub>6</sub>C</li></ol></div>
-    </div>
-    <div data-comp="examq" data-id="P7b-01"></div>
-    <div data-comp="examq" data-id="P7b-02"></div>
-    <div data-comp="examq" data-id="P7b-03"></div>
-    <div class="next-hub">
-      <a class="next-btn" href="/lessons/physics/6d/">← 6d Electromagnetic induction</a>
-      <a class="next-btn primary" href="/lessons/physics/7b2/">Next: 7b2 Half-life, uses &amp; hazards →</a>
-    </div>
-  </section>
+  </div>
+</section>
 </main>
+
+<div id="qsrc">
+  <div class="q" data-type="mc" data-a="2" data-why="Neutrons = mass (nucleon) number A minus atomic (proton) number Z = 60 − 27 = 33 neutrons."><p>How many <b>neutrons</b> are inside one nucleus of cobalt-60, <b><sup>60</sup><sub>27</sub>Co</b>?</p><ol><li>27</li><li>60</li><li>33</li><li>87</li></ol></div>
+  <div class="q" data-type="mc" data-a="1" data-why="Ionisation occurs when radiation knocks outer electrons off neutral atoms, creating positively charged ions (and free electrons)."><p>Why are alpha, beta and gamma radiations described as <b>ionising</b> radiations?</p><ol><li>They only come from molten ionic salts</li><li>They knock electrons off atoms they pass, turning neutral atoms into charged ions</li><li>They freeze water molecules into solid crystals</li><li>They add extra protons into surrounding atomic nuclei</li></ol></div>
+  <div class="q" data-type="mc" data-a="0" data-da="1" data-why="Alpha emission removes 4 nucleons (226 − 4 = 222) and 2 protons (88 − 2 = 86), forming radon-222 (²²²₈₆Rn)."><p>Radium-226 (<b><sup>226</sup><sub>88</sub>Ra</b>) decays by emitting one <b>alpha particle</b>. Which daughter nucleus is formed?</p><ol><li><sup>222</sup><sub>86</sub>Rn</li><li><sup>226</sup><sub>89</sub>Ac</li><li><sup>222</sup><sub>84</sub>Po</li><li><sup>230</sup><sub>90</sub>Th</li></ol></div>
+  <div class="q" data-type="mc" data-a="3" data-da="1" data-why="In beta-minus decay, a neutron turns into a proton + electron (⁰₋₁e), so mass number stays 24 and atomic number rises from 11 to 12 (²⁴₁₂Mg)."><p>Sodium-24 (<b><sup>24</sup><sub>11</sub>Na</b>) decays by emitting a <b>beta-minus (β<sup>−</sup>)</b> particle. What is formed alongside <sup>0</sup><sub>−1</sub>e?</p><ol><li><sup>20</sup><sub>9</sub>F</li><li><sup>24</sup><sub>10</sub>Ne</li><li><sup>23</sup><sub>11</sub>Na</li><li><sup>24</sup><sub>12</sub>Mg</li></ol></div>
+  <div class="q" data-type="mc" data-a="1" data-why="1 becquerel (1 Bq) is defined as an activity of 1 nuclear decay per second."><p>What is the SI unit of radioactive <b>activity</b> (1 nuclear decay per second)?</p><ol><li>Sievert (Sv)</li><li>Becquerel (Bq)</li><li>Hertz (Hz)</li><li>Coulomb (C)</li></ol></div>
+</div>
 
 <script src="/js/diagrams.js"></script>
 <script src="/js/diagq.js"></script>
-<script src="/js/key-words.js"></script>
 <script src="/lessons/assets/phys.js"></script>
 <script src="/lessons/assets/exam-bank.js"></script>
 <script src="/lessons/assets/study.js"></script>

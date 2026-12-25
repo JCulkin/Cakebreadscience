@@ -4,15 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>Physics 2b · Mains electricity · Revision Notes · Cakebread Science</title>
+<title>Physics 2b · Mains electricity · Cakebread Science</title>
 <script>if(location.hash==='#present')location.replace('deck.html'+location.search+'#present');</script>
 <link rel="icon" type="image/png" href="/favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/lessons/assets/study.css">
-<link rel="stylesheet" href="/lessons/tags.css">
 <link rel="stylesheet" href="/lessons/assets/exam-bank.css">
+<style>
+.rn-img{border:0!important;border-radius:10px;box-shadow:0 5px 16px rgba(0,0,0,.11)}
+
+</style>
 </head>
-<body class="subj-physics" data-status="draft" data-updated="2026-12-20" data-topic="physics/2b">
+<body class="subj-physics" data-status="draft" data-updated="2026-12-25" data-topic="physics/2b">
 <div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
 
 <header class="shead">
@@ -33,52 +36,288 @@
 
 <main class="wrap">
 <details class="specbox">
-  <summary>What you need to know (Edexcel IGCSE specification 2.2–2.6)</summary>
+  <summary>What you need to know (Edexcel IGCSE specification 2.1–2.6)</summary>
   <ol>
-    <li><b>2.2</b><span>understand how the use of insulation, double insulation, earthing, fuses and circuit breakers protects the device or user in a range of domestic appliances</span></li>
-    <li><b>2.3</b><span>understand why a current in a resistor results in the electrical transfer of energy and an increase in temperature, and how this can be used in a variety of domestic contexts</span></li>
+    <li><b>2.1</b><span>use the following units: ampere (A), coulomb (C), joule (J), ohm (Ω), second (s), volt (V) and watt (W)</span></li>
+    <li class="da-only"><b>2.2</b><span>understand how the use of insulation, double insulation, earthing, fuses and circuit breakers protects the device or user in a range of domestic appliances</span></li>
+    <li class="da-only"><b>2.3</b><span>understand why a current in a resistor results in the electrical transfer of energy and an increase in temperature, and how this can be used in a variety of domestic contexts</span></li>
     <li><b>2.4</b><span>know and use the relationship between power, current and voltage and apply the relationship to the selection of appropriate fuses</span></li>
-    <li><b>2.5</b><span>use the relationship between energy transferred, current, voltage and time</span></li>
+    <li class="da-only"><b>2.5</b><span>use the relationship between energy transferred, current, voltage and time</span></li>
     <li><b>2.6</b><span>know the difference between mains electricity being alternating current (a.c.) and direct current (d.c.) being supplied by a cell or battery</span></li>
   </ol>
 </details>
 
-<section class="step" id="s1" data-toc="a.c. vs d.c. &amp;amp; power">
-  <h2>1. a.c. vs d.c. &amp; power</h2>
-  <ul>
-      <li><strong>a.c. (alternating current):</strong> continuously reverses direction (UK mains: 230 V, 50 Hz). <strong>d.c. (direct current):</strong> flows in one direction only (cells/batteries).</li>
-      <li><strong>Power:</strong> <strong>P = I × V</strong> (W = A × V). <span class="da-only"> Always choose a fuse (3 A, 5 A, 13 A) just above the normal operating current.</span></li>
-      <li class="da-only"> <strong>Energy transferred:</strong> <strong>E = I × V × t</strong> (J = A × V × s — convert time to seconds!).</li>
-    </ul>
-</section>
 
-<section class="step da-only" id="s2" data-toc="Safety &amp;amp; electrical heating (DA)">
-  <h2>2. Safety &amp; electrical heating</h2>
-  <ul>
-      <li><strong>Live (brown):</strong> connected via the <strong>fuse</strong>. <strong>Neutral (blue):</strong> completes circuit. <strong>Earth (green/yellow):</strong> connects metal casing to ground so a fault draws a huge current and melts the fuse.</li>
-      <li><strong>Double insulation:</strong> plastic outer casing → no earth wire needed. <strong>Circuit breakers</strong> act faster than fuses and can be reset.</li>
-      <li>Current in a resistor transfers energy electrically to thermal energy as electrons collide with metal lattice ions.</li>
-    </ul>
-</section>
+<!-- ==================== STEP 1: AC VS DC & UK MAINS SUPPLY ==================== -->
+<section class="step" id="ac-dc" data-toc="AC vs DC &amp; units">
+  <h2>Direct current (d.c.), alternating current (a.c.) &amp; electrical units <span class="spec">2.1</span><span class="spec">2.6</span></h2>
+  <p>A 1.5 V torch cell pushes electrons steadily around a circuit in one direction, whereas power-station generators and overhead pylons deliver UK mains electricity that reverses back and forth 50 times every second:</p>
 
-<section class="step" id="traps" data-toc="Common exam traps">
-  <h2>Common exam traps</h2>
-  <p>Watch out for these classic Edexcel IGCSE misconceptions — they cost marks every year:</p>
-  <div class="mistake-box">
-    <div class="callout-tag">Examiner warning — Avoid these traps</div>
-    <ul class="pts" style="margin-bottom:0">
-      <li><b>Myth:</b> <i>“A fuse stops electricity flowing through the appliance during normal use”</i> — <b>Truth:</b> A fuse melts and breaks the live circuit ONLY when current exceeds its rating (e.g. a fault), preventing overheating and fire; the earth wire provides a low-resistance path so a large surge blows the fuse.</li>
-    </ul>
+  <div class="grid3" style="align-items:stretch">
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/pptx-pylons-hero.webp" alt="High-voltage electricity pylons carrying mains power across the horizon at dusk">
+      <figcaption><b>UK Mains supply (2.6):</b> <b>alternating current (a.c.)</b> at <b>230 V</b> and frequency <b>50 Hz</b>.</figcaption>
+    </figure>
+    <figure class="pic" data-nomatch style="margin:0;background:#fff;padding:10px;border-radius:10px">
+      <svg viewBox="0 0 280 110" width="240" height="96" role="img" aria-label="Direct current flat trace" font-family="Barlow,Arial,sans-serif" style="width:100%;height:auto;display:block">
+            <line x1="16" y1="60" x2="268" y2="60" stroke="#94a3b8" stroke-width="3"/><line x1="20" y1="8" x2="20" y2="104" stroke="#94a3b8" stroke-width="3"/>
+            <line x1="20" y1="26" x2="262" y2="26" stroke="#0284c7" stroke-width="6"/>
+          </svg>
+      <figcaption><b>Direct current (d.c.):</b> cells &amp; batteries push current in <b>one constant direction only</b> (flat trace above zero).</figcaption>
+    </figure>
+    <figure class="pic" data-nomatch style="margin:0;background:#fff;padding:10px;border-radius:10px">
+      <svg viewBox="0 0 280 110" width="240" height="96" role="img" aria-label="Alternating current wave trace" font-family="Barlow,Arial,sans-serif" style="width:100%;height:auto;display:block">
+            <line x1="16" y1="55" x2="268" y2="55" stroke="#94a3b8" stroke-width="3"/><line x1="20" y1="8" x2="20" y2="104" stroke="#94a3b8" stroke-width="3"/>
+            <path d="M20,55 Q50,10 80,55 T140,55 T200,55 T260,55" fill="none" stroke="#dc2626" stroke-width="6"/>
+          </svg>
+      <figcaption><b>Alternating current (a.c.):</b> mains current <b>continuously changes direction</b> back and forth (+ to −).</figcaption>
+    </figure>
+  </div>
+
+  <div class="table-scroll">
+    <table class="cmp">
+      <thead><tr><th>Quantity (2.1)</th><th>Symbol</th><th>SI Unit</th><th>Unit symbol</th></tr></thead>
+      <tbody>
+        <tr><th>Current</th><td><i>I</i></td><td>ampere (amp)</td><td><b>A</b></td></tr>
+        <tr><th>Voltage (potential difference)</th><td><i>V</i></td><td>volt</td><td><b>V</b></td></tr>
+        <tr><th>Power</th><td><i>P</i></td><td>watt</td><td><b>W</b> (1 kW = 1000 W)</td></tr>
+        <tr><th>Energy transferred / work done</th><td><i>E</i> (or <i>W</i>)</td><td>joule</td><td><b>J</b> (1 kJ = 1000 J)</td></tr>
+        <tr><th>Time</th><td><i>t</i></td><td>second</td><td><b>s</b> (convert minutes × 60!)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="1" data-why="Cells and batteries supply direct current (d.c., one direction only); mains sockets supply alternating current (a.c., continuously reversing direction; 230 V, 50 Hz in the UK).">
+      <div class="mq-stem">1. What is the key physical difference between <b>alternating current (a.c.)</b> from a mains socket and <b>direct current (d.c.)</b> from a battery?</div>
+      <div class="mq-opts">
+        <button>d.c. continuously reverses direction; a.c. flows in one direction only</button>
+        <button>a.c. continuously changes direction back and forth; d.c. flows in one direction only</button>
+        <button>a.c. carries positive protons while d.c. carries negative electrons</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="2" data-why="UK domestic mains electricity has a root-mean-square potential difference of 230 V and an alternating frequency of 50 Hz.">
+      <div class="mq-stem">2. What are the standard voltage and frequency of UK domestic mains electricity?</div>
+      <div class="mq-opts">
+        <button>12 V and 100 Hz</button>
+        <button>230 V and 500 Hz</button>
+        <button>230 V and 50 Hz</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
   </div>
 </section>
 
+<!-- ==================== STEP 2: PLUG WIRING, FUSES, EARTHING & DOUBLE INSULATION (DA) ==================== -->
+<section class="step da-only" id="safety-devices" data-toc="Plugs, fuses &amp; earthing (DA)">
+  <h2>UK 3-pin plugs, fuses, circuit breakers, earthing &amp; double insulation <span class="spec">2.2</span></h2>
+  <p>At 230 V, touching an exposed live metal case can send a lethal current through your heart to Earth — five interlocking safety features protect both the appliance and the user:</p>
+
+  <div class="grid3" style="align-items:stretch">
+    <figure class="pic" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/p2b-plug.webp" alt="Cutaway diagram of an opened UK 3-pin plug showing brown live wire to fuse, blue neutral wire left, green-yellow earth wire top, and cable grip">
+      <figcaption><b>3-pin UK plug:</b> <b>bLue = Left</b> (neutral, ~0 V) · <b>bRown = Right</b> (live, 230 V, via <b>fuse</b>) · <b>green/yellow = Top</b> (earth, 0 V).</figcaption>
+    </figure>
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/pptx-melting-fuse.webp" alt="Thin fuse wire glowing red-hot and melting under a large fault current">
+      <figcaption><b>Fuse wire melting:</b> thin wire engineered to <b>melt and break the live circuit</b> whenever current exceeds its rating.</figcaption>
+    </figure>
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/pptx-breakers.webp" alt="Row of domestic circuit breaker switches in a fuse box">
+      <figcaption><b>Circuit breakers (MCBs / RCDs):</b> electromagnetic switch that trips <b>faster</b> than a fuse and resets with a flick!</figcaption>
+    </figure>
+  </div>
+
+  <figure class="pic" data-nomatch style="margin:14px 0">
+    <svg viewBox="0 0 1440 270" role="img" aria-label="Mains circuit diagram showing switch and fuse on the brown 230 V live wire before the appliance" font-family="Barlow,Arial,sans-serif" style="width:100%;height:auto;display:block">
+        <rect x="35" y="55" width="175" height="160" rx="16" fill="#f8fafc" stroke="#334155" stroke-width="5"/>
+        <text x="122" y="124" text-anchor="middle" font-size="30" font-weight="900" fill="#1e293b">230 V a.c.</text>
+        <text x="122" y="162" text-anchor="middle" font-size="25" font-weight="700" fill="#64748b">MAINS</text>
+        <line x1="210" y1="88" x2="380" y2="88" stroke="#92400e" stroke-width="9"/>
+        <circle cx="386" cy="88" r="9" fill="#92400e"/>
+        <line x1="392" y1="84" x2="474" y2="48" stroke="#dc2626" stroke-width="8"/>
+        <circle cx="484" cy="88" r="9" fill="#92400e"/>
+        <text x="435" y="34" text-anchor="middle" font-size="26" font-weight="900" fill="#dc2626">SWITCH</text>
+        <line x1="493" y1="88" x2="620" y2="88" stroke="#92400e" stroke-width="9"/>
+        <rect x="620" y="64" width="150" height="48" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="5"/>
+        <line x1="620" y1="88" x2="770" y2="88" stroke="#dc2626" stroke-width="5"/>
+        <text x="695" y="46" text-anchor="middle" font-size="26" font-weight="900" fill="#b45309">FUSE</text>
+        <line x1="770" y1="88" x2="1040" y2="88" stroke="#92400e" stroke-width="9"/>
+        <text x="905" y="66" text-anchor="middle" font-size="24" font-weight="800" fill="#92400e">LIVE (230 V)</text>
+        <rect x="1040" y="45" width="350" height="180" rx="18" fill="#eff6ff" stroke="#0284c7" stroke-width="5"/>
+        <text x="1215" y="124" text-anchor="middle" font-size="34" font-weight="900" fill="#0369a1">APPLIANCE</text>
+        <text x="1215" y="168" text-anchor="middle" font-size="25" font-weight="800" fill="#15803d">Isolated at 0 V when open ✓</text>
+        <line x1="210" y1="184" x2="1040" y2="184" stroke="#0284c7" stroke-width="9"/>
+        <text x="625" y="226" text-anchor="middle" font-size="26" font-weight="800" fill="#0284c7">NEUTRAL (~0 V)</text>
+      </svg>
+    <figcaption><b>Why switches and fuses MUST sit on the LIVE wire:</b> if placed on the neutral wire, a blown fuse stops current flowing, <i>but</i> the appliance remains connected to 230 V live and can still electrocute anyone who touches it!</figcaption>
+  </figure>
+
+  <div class="worked">
+    <div class="callout-tag">Worked example — 4-mark sequence: how earthing + fuse work together!</div>
+    <p>A loose brown live wire touches the metal outer casing of an electric toaster. Explain how the <b>earth wire</b> and <b>fuse</b> together prevent the user receiving an electric shock [4 marks].</p>
+    <ol>
+      <li><b>Fault makes casing live [1]:</b> the live wire touches the metal casing, connected to the low-resistance <b>earth wire</b>.</li>
+      <li><b>Huge surge of current [1]:</b> a <b>very large current</b> flows through the live wire and low-resistance earth wire to Earth.</li>
+      <li><b>Fuse melts &amp; breaks circuit [1]:</b> this large current exceeds the fuse rating, causing the thin <b>fuse wire to overheat and melt</b>, breaking the live circuit.</li>
+      <li><b>Casing isolated safely [1]:</b> the metal casing is disconnected from the 230 V supply so the user cannot receive a shock (and cables cannot overheat and catch fire).</li>
+    </ol>
+    <details class="your-turn">
+      <summary>Now you try: why does a plastic hairdryer bearing the double-square symbol (回) safely use a 2-core cable with NO earth wire?</summary>
+      <div class="yt-ans">It has <b>double insulation</b> — both the internal wires are insulated AND the entire outer casing is made of non-conducting <b>plastic (an electrical insulator)</b>. Because no exposed metal outer part can ever become live, an earth wire is unnecessary!</div>
+    </details>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="0" data-why="The switch and fuse must always be wired into the brown live wire so breaking the circuit completely isolates the appliance from the 230 V supply.">
+      <div class="mq-stem">1. Into which wire must a <b>fuse</b> and a <b>switch</b> always be connected, and what colour is its insulation?</div>
+      <div class="mq-opts">
+        <button>The live wire (brown insulation)</button>
+        <button>The neutral wire (blue insulation)</button>
+        <button>The earth wire (green and yellow striped insulation)</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="2" data-why="Circuit breakers use an electromagnet (or residual current sensor) to trip open much faster than a fuse wire melts, and can simply be switched back on rather than replaced.">
+      <div class="mq-stem">2. Give two advantages of a <b>circuit breaker</b> compared with a cartridge fuse.</div>
+      <div class="mq-opts">
+        <button>It has higher resistance and keeps current flowing during a short circuit</button>
+        <button>It melts permanently and must be wired into the earth pin</button>
+        <button>It disconnects the circuit much faster and can easily be reset without replacing a wire</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== STEP 3: RESISTIVE HEATING IN DOMESTIC APPLIANCES (DA) ==================== -->
+<section class="step da-only" id="heating-effect" data-toc="Heating in resistors (DA)">
+  <h2>Why current in a resistor produces heat <span class="spec">2.3</span></h2>
+  <p>Look inside a glowing toaster or kettle base and you see coiled <b>nichrome</b> alloy wire turning electrical energy straight into intense thermal energy:</p>
+
+  <div class="grid3" style="align-items:stretch">
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/pptx-heater-coil.webp" alt="Glowing red-hot nichrome heating element">
+      <figcaption><b>Radiant heater &amp; toaster:</b> high-resistance nichrome wire glows red-hot without melting.</figcaption>
+    </figure>
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/pptx-kettle-element.webp" alt="Heating element coil inside an electric kettle">
+      <figcaption><b>Electric kettle element:</b> transfers electrical work directly into the thermal store of the water.</figcaption>
+    </figure>
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/pptx-filament.webp" alt="White-hot coiled tungsten lamp filament">
+      <figcaption><b>Filament lamp (~2500 °C):</b> tungsten wire gets so hot it radiates visible light (plus wasted heat!).</figcaption>
+    </figure>
+  </div>
+
+  <div class="key-box">
+    <div class="callout-tag">Microscopic collision explanation (2.3)</div>
+    <p style="margin-bottom:0">As conduction <b>electrons</b> drift through a resistor, they <b>collide repeatedly with the vibrating positive metal ions</b> in the lattice. Each collision transfers kinetic energy from the electrons to the metal ions, making the ions <b>vibrate faster with larger amplitude</b> — which we observe as an <b>increase in temperature</b> (electrical transfer → thermal store). Useful in <b>kettles, toasters, electric irons, hairdryers and electric ovens</b>; unwanted in computer chips and transmission cables!</p>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="1" data-why="Moving conduction electrons collide with fixed positive metal ions in the resistor lattice, transferring kinetic energy so the ions vibrate more vigorously (temperature rises).">
+      <div class="mq-stem">1. At the particle level, why does a resistor get hot when an electric current flows through it?</div>
+      <div class="mq-opts">
+        <button>Protons flow out of the nucleus and burn in air</button>
+        <button>Moving electrons collide with positive metal lattice ions, making the ions vibrate faster</button>
+        <button>Voltage destroys electrons inside the wire</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="0" data-why="Thick low-resistance copper supply flex carries the exact same current as the high-resistance nichrome element, but negligible collisions in low-resistance copper keep the flex cool while high-resistance nichrome gets red-hot!">
+      <div class="mq-stem">2. Why does the <b>nichrome heating coil</b> inside a toaster glow red-hot while its thick <b>copper power cord</b> carrying the exact same current stays cool?</div>
+      <div class="mq-opts">
+        <button>Nichrome has much higher resistance than the thick copper cord, so far more energy transfers to heat per cm</button>
+        <button>More current flows through the nichrome than through the copper live wire</button>
+        <button>Copper is an electrical insulator</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== STEP 4: POWER P = IV, FUSE SELECTION & ENERGY E = IVt ==================== -->
+<section class="step" id="power-energy" data-toc="P = IV, fuses &amp; E = IVt">
+  <h2>Electrical power (<span class="nt"><i>P = IV</i></span>)<span class="da-only">, choosing a fuse &amp; energy (<span class="nt"><i>E = IVt</i></span>)</span> <span class="spec">2.4</span><span class="spec da-only">2.5</span></h2>
+  <p><b>Electrical power</b> (in watts, <b>W</b>, where <b>1 W = 1 J/s</b>) measures how rapidly an appliance transfers electrical energy every second — and lets you calculate the exact operating current of any kettle or heater:</p>
+
+  <div class="grid2" style="align-items:center">
+    <figure class="pic cover" style="margin:0">
+      <img class="rn-img" decoding="async" loading="lazy" src="img/pptx-kettle-boil.webp" alt="Boiling electric kettle plugged into a 230 V UK mains socket" style="max-height:245px">
+      <figcaption><b>2.3 kW kettle on 230 V UK mains:</b> 2300 W ÷ 230 V = <b>10 A</b> normal current → fit a <b>13 A</b> UK plug fuse!</figcaption>
+    </figure>
+    <div>
+      <div class="eq-card learn" style="margin:0 0 10px">
+        <span class="eq-tag">Memorise · Electrical power · 2.4</span>
+        <div class="eq-words"><span>power (W) = current (A) × voltage (V)</span></div>
+        <div class="eq-sym"><i>P</i> = <i>I</i> × <i>V</i></div>
+      </div>
+      <div class="eq-card given da-only" style="margin:0">
+        <span class="eq-tag">Given on exam sheet (DA) · Energy transferred · 2.5</span>
+        <div class="eq-words"><span>energy transferred (J) = current (A) × voltage (V) × time (s)</span></div>
+        <div class="eq-sym"><i>E</i> = <i>I</i> × <i>V</i> × <i>t</i></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="da-block" style="margin-top:14px">
+    <span class="tag-pill da">Double Award only · 2.4 — Choosing from UK standard fuses: 3 A, 5 A, or 13 A</span>
+    <p style="margin:6px 0 0">Rearrange algebraically to find normal operating current: <b><i>I</i> = <i>P</i> ÷ <i>V</i></b>. Then pick the standard UK cartridge fuse (<b>3 A, 5 A, or 13 A</b>) rated <b>JUST ABOVE</b> the normal operating current! (Too small = blows immediately in normal use; 13 A on a 0.4 A lamp = allows a dangerous 12 A fault current without blowing!)</p>
+  </div>
+
+  <div class="worked">
+    <div class="callout-tag">Worked example — Power, fuse choice &amp; energy transferred in minutes</div>
+    <p>A <b>920 W</b> toaster operates on the <b>230 V</b> mains supply for <b>2.5 minutes</b>. Calculate (a) its normal operating current, <span class="da-only">(b) which standard fuse (3 A, 5 A or 13 A) should be fitted (DA), and (c) the energy transferred in kJ (DA).</span></p>
+    <ol>
+      <li><b>(a) Rearrange <i>P = I × V</i> algebraically:</b> <i>I</i> = <i>P</i> ÷ <i>V</i> = 920 ÷ 230 = <b>4.0 A</b>.</li>
+      <li class="da-only"><b>(b) Fuse selection (DA):</b> choose the standard fuse just above 4.0 A → <b>5 A fuse</b> (a 3 A fuse would melt as soon as switched on; 13 A is too high to protect the thinner flex).</li>
+      <li class="da-only"><b>(c) Convert time to seconds &amp; find <i>E</i> (DA):</b> <i>t</i> = 2.5 × 60 = <b>150 s</b> → <i>E</i> = <i>I × V × t</i> = 4.0 × 230 × 150 = <b>138 000 J = 138 kJ</b>.</li>
+    </ol>
+    <details class="your-turn">
+      <summary>Now you try: a 230 V desk lamp has a power rating of 46 W. Calculate its normal current (and pick 3 A, 5 A or 13 A fuse + energy used in 10 minutes for DA).</summary>
+      <div class="yt-ans"><b>Current:</b> <i>I</i> = 46 ÷ 230 = <b>0.20 A</b>.<br><span class="da-only"><b>Fuse (DA):</b> <b>3 A fuse</b> (smallest standard fuse above 0.20 A).<br><b>Energy in 10 min = 600 s (DA):</b> <i>E</i> = 0.20 × 230 × 600 = <b>27 600 J (27.6 kJ)</b>.</span></div>
+    </details>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="2" data-why="Convert 1.84 kW = 1840 W first! Then rearrange P = I × V → I = P ÷ V = 1840 ÷ 230 = 8.0 A.">
+      <div class="mq-stem">1. An electric hairdryer rated at <b>1.84 kW</b> is plugged into a <b>230 V</b> socket. What current flows through it?</div>
+      <div class="mq-opts">
+        <button>0.008 A</button>
+        <button>125 A</button>
+        <button>8.0 A (and requires a 13 A fuse on DA)</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq da-only" data-a="1" data-why="Always convert minutes to seconds: t = 3 × 60 = 180 s. E = I × V × t = 2.0 × 12 × 180 = 4320 J.">
+      <div class="mq-stem">2. A 12 V car headlamp draws <b>2.0 A</b> for <b>3.0 minutes</b>. How much electrical energy is transferred?</div>
+      <div class="mq-opts">
+        <button>72 J</button>
+        <button>4320 J</button>
+        <button>24 J</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ==================== SUMMARY & END-OF-TOPIC TEST ==================== -->
 <section class="step" id="check" data-toc="Summary &amp; test">
   <h2>Summary &amp; end-of-topic test</h2>
   <div class="summary-box">
     <div class="callout-tag">Topic summary — the big picture</div>
     <ul class="pts">
-      <li><b>a.c. vs d.c. &amp;amp; power:</b> <strong>a.c. (alternating current):</strong> continuously reverses direction (UK mains: 230 V, 50 Hz). <strong>d.c. (direct current):</strong> flows in one direction only (cells/batteries).</li>
-      <li class="da-only"><b>Safety &amp;amp; electrical heating:</b> <strong>Live (brown):</strong> connected via the <strong>fuse</strong>. <strong>Neutral (blue):</strong> completes circuit. <strong>Earth (green/yellow):</strong> connects metal casing to ground so a fault draws a huge current and melts the fuse.</li>
+      <li><b>AC vs DC (2.1, 2.6):</b> cells/batteries supply <b>direct current (d.c.)</b> in one constant direction; UK mains supplies <b>alternating current (a.c.)</b> reversing continuously (<b>230 V, 50 Hz</b>).</li>
+      <li class="da-only"><b>Mains safety (2.2, DA):</b> switches &amp; fuses sit on the <b>brown live wire</b> (blue = neutral, green/yellow = earth). If live touches a metal case, low-resistance <b>earthing</b> causes a surge that melts the <b>fuse</b> (or trips a faster, resettable <b>circuit breaker</b>). Plastic-cased appliances use <b>double insulation</b> (no earth wire needed).</li>
+      <li class="da-only"><b>Heating in resistors (2.3, DA):</b> drifting electrons collide with metal lattice ions, transferring kinetic energy to thermal vibrations (used in kettles, toasters &amp; heaters).</li>
+      <li><b>Power &amp; energy (2.4–2.5):</b> memorise <b><i>P</i> = <i>I</i> × <i>V</i></b> (W)<span class="da-only">; pick the standard fuse (<b>3 A, 5 A, 13 A</b>) rated just above <i>I = P ÷ V</i>; given equation <b><i>E</i> = <i>I</i> × <i>V</i> × <i>t</i></b> (J, with <i>t</i> in seconds — DA)</span>.</li>
     </ul>
   </div>
 
@@ -88,31 +327,31 @@
 
   <h3 style="margin-top:24px">Exam-style questions</h3>
   <p class="cap">Write your answer to each part before opening the mark scheme, then tick every mark point you earned.</p>
-  <div data-comp="examq" data-topic="P2b"></div>
+  <div data-comp="examq" data-topic="P2b" data-ids="P2b-01,P2b-02,P2b-04"></div>
 
   <div class="next-hub">
     <h3>Keep practising Physics 2b</h3>
-    <p style="font-size:15px">Lock mains electricity into long-term memory with flashcards, practice questions and spaced review:</p>
+    <p style="font-size:15px">Lock these concepts, equations and practical methods into long-term memory with flashcards, exam practice, and printable worksheets:</p>
     <div class="next-links">
+      <a href="/lessons/physics/1c2/">← Previous: 1c2 Terminal velocity, stopping &amp; springs</a>
+      <a href="/lessons/physics/2c1/">📖 Next: 2c1 Current, voltage &amp; resistance →</a>
+      <a href="/interactive/physics-equations/">📐 Physics Equations Trainer →</a>
       <a href="/Flashcards/?sub=P2b">🃏 Flashcards (2b) →</a>
       <a href="/quiz/practice.html?sub=P2b">📝 Practice Questions (2b) →</a>
       <a href="/breadventure/adventurer-mission.html?sub=P2b">⚔️ Breadventure Land (2b) →</a>
-      <a href="/interactive/physics-equations/">📐 Physics Equations Trainer →</a>
-      <a href="/interactive/physics-long-answer/">✍️ Physics 6-Markers →</a>
-      <a href="deck.html">🎞 Open Class Slides</a>
-      <a href="/lessons/#physics">📚 All Physics lessons</a>
+      <a class="da-only" href="/printables/worksheets/physics/ks4/2b_mains_electricity.html">📄 Worksheet 2b (Mains electricity — DA)</a>
+      <a href="/printables/worksheets/physics/ks4/2b_mains_electricity_sa.html">📄 Worksheet 2b (Single Award)</a>
     </div>
   </div>
 </section>
 </main>
 
 <div id="qsrc">
-<div class="q" data-type="mc" data-a="1" data-why="Correct answer: a.c. continuously reverses direction (mains); d.c. flows in one direction only (cells/batteries)."><p>What is the difference between alternating current (a.c.) and direct current (d.c.)?</p><ol><li>d.c. continuously reverses direction; a.c. flows in one direction</li><li>a.c. continuously reverses direction (mains); d.c. flows in one direction only (cells/batteries)</li><li>a.c. is only supplied by dry cells</li><li>d.c. has a frequency of 50 Hz</li></ol></div>
-<div class="q" data-type="mc" data-a="1" data-da="1" data-why="Correct answer: The brown live wire."><p>Which wire in a UK mains plug is connected to the fuse?</p><ol><li>The blue neutral wire</li><li>The brown live wire</li><li>The green-and-yellow earth wire</li><li>The outer plastic cable grip</li></ol></div>
-<div class="q" data-type="mc" data-a="2" data-da="1" data-why="Correct answer: There is no exposed metal casing that could become live if a wire comes loose."><p>Why does a double-insulated appliance (plastic casing) NOT need an earth wire?</p><ol><li>Plastic conducts excess current directly to the ground</li><li>Double-insulated appliances only use direct current</li><li>There is no exposed metal casing that could become live if a wire comes loose</li><li>The fuse melts before the appliance turns on</li></ol></div>
-<div class="q" data-type="mc" data-a="2" data-why="Correct answer: 1150 W."><p>A toaster uses a current of 5.0 A from a 230 V mains supply. What is its electrical power?</p><ol><li>46 W</li><li>235 W</li><li>1150 W</li><li>0.022 W</li></ol></div>
-<div class="q" data-type="mc" data-a="0" data-da="1" data-why="Correct answer: 5 A — just above the normal operating current."><p>An appliance draws 4.2 A normally. Which standard UK fuse should be fitted (3 A, 5 A, or 13 A)?</p><ol><li>5 A — just above the normal operating current</li><li>3 A — it will protect better by melting immediately</li><li>13 A — always use the biggest fuse available</li><li>No fuse is needed below 5 A</li></ol></div>
-<div class="q" data-type="mc" data-a="1" data-da="1" data-why="Correct answer: 7200 J."><p>How much energy is transferred by a 2.0 A lamp at 12 V running for 5 minutes (300 s)?</p><ol><li>120 J</li><li>7200 J</li><li>24 J</li><li>720 J</li></ol></div>
+  <div class="q" data-type="mc" data-a="2" data-why="Cells and batteries produce direct current (d.c.) in one direction only, whereas mains sockets supply alternating current (a.c.)."><p>Which row correctly matches the supply to the type of electric current?</p><ol><li>Battery: a.c. | Mains socket: d.c.</li><li>Battery: a.c. | Mains socket: a.c.</li><li>Battery: d.c. | Mains socket: a.c.</li><li>Battery: d.c. | Mains socket: d.c.</li></ol></div>
+  <div class="q" data-type="mc" data-a="1" data-why="Rearrange P = I × V algebraically: I = P ÷ V = 690 ÷ 230 = 3.0 A."><p>A 230 V microwave oven operates at a power of <b>690 W</b>. What current does it draw?</p><ol><li>0.33 A</li><li>3.0 A</li><li>158 700 A</li><li>460 A</li></ol></div>
+  <div class="q" data-type="mc" data-a="1" data-da="1" data-why="I = P ÷ V = 800 ÷ 230 = 3.48 A. A 3 A fuse would melt immediately in normal use, so choose the next standard size up: 5 A."><p>An <b>800 W</b> travel kettle runs on a <b>230 V</b> UK mains supply. Which standard UK plug fuse should be fitted?</p><ol><li>3 A</li><li>5 A</li><li>13 A</li><li>30 A</li></ol></div>
+  <div class="q" data-type="mc" data-a="0" data-da="1" data-why="Double-insulated appliances have non-conducting plastic outer casings that can never become live, so no earth wire is required."><p>Why does a <b>double-insulated</b> electric drill NOT need an earth wire?</p><ol><li>Its outer casing is made of insulating plastic, so the user cannot touch any part that could become live</li><li>It runs on 5000 V alternating current</li><li>Its neutral wire melts whenever a fault occurs</li><li>Plastic conducts fault current faster than copper</li></ol></div>
+  <div class="q" data-type="mc" data-a="3" data-da="1" data-why="Convert 5.0 minutes = 300 s. E = I × V × t = 4.0 × 230 × 300 = 276 000 J = 276 kJ."><p>A 230 V heater draws a current of <b>4.0 A</b> for <b>5.0 minutes</b>. How much energy is transferred?</p><ol><li>4600 J</li><li>920 J</li><li>55 200 J</li><li>276 000 J (276 kJ)</li></ol></div>
 </div>
 
 <script src="/js/diagrams.js"></script>

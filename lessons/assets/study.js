@@ -412,7 +412,12 @@ function initEndTest(){
       ms: $$('ul li', q).map(li => li.innerHTML),
       tip: ($('.tip', q) || {}).innerHTML
     }));
-  if(!qList.length) return;
+  if(!qList.length){
+    if(hideDa && $$('.q', src).length){
+      out.innerHTML = `<div class="da-step-banner"><span class="tag-pill da">Double Award only</span><span>All end-of-topic test questions in this lesson are Double Award only.</span></div>`;
+    }
+    return;
+  }
   const mcTotal = qList.filter(x => x.type === 'mc').length;
   let got = 0, tried = 0;
 
