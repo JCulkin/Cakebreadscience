@@ -16,11 +16,13 @@ window.CBSQuestTree = (() => {
     if (typeof BL !== 'undefined' && BL.chapterOf && s.st && s.st.at) return BL.chapterOf(s.st);
     return (s.st && s.st.chapter) || 0;
   };
-  const visited = (s, k) => Array.isArray(s.st && s.st.visited) && s.st.visited.includes(k);
+  const toArr = v => Array.isArray(v) ? v : (v && typeof v === 'object' ? Object.values(v) : []);
+  const visited = (s, k) => toArr(s.st && s.st.visited).includes(k);
   const seen = (s, k) => !!((s.game && s.game.seen) || {})[k];
   const tally = (s, k) => ((s.game && s.game.tally) || {})[k] || 0;
-  const expDone = (s, id) => Array.isArray(s.exp && s.exp.questsDone) && s.exp.questsDone.includes(id);
-  const expBoss = (s, id) => Array.isArray(s.exp && s.exp.bossesDefeated) && s.exp.bossesDefeated.includes(id);
+  const expDone = (s, id) => toArr(s.exp && s.exp.questsDone).includes(id);
+  const expBoss = (s, id) => toArr(s.exp && s.exp.bossesDefeated).includes(id);
+  const expKey = (s, id) => toArr(s.exp && s.exp.keyItems).includes(id);
 
   /* Tree 1: Cakeland Main Story (Chapters 1 -> 3) with explicit Chapter Bands */
   const TREE_MAIN = {
@@ -97,7 +99,7 @@ window.CBSQuestTree = (() => {
     ],
     nodes: [
       // Chapter 3
-      { id: 'exp_enter', x: 500, y: 56, col: '#0284c7', tag: 'CH.3 · CROSSING', title: 'Crossed Broken Bridge', sub: 'Entered Mainland (20,28)', req: 'Chapter 3 + Brass Conduit', check: s => !!(s.exp && Array.isArray(s.exp.visited) && s.exp.visited.length > 3) },
+      { id: 'exp_enter', x: 500, y: 56, col: '#0284c7', tag: 'CH.3 · CROSSING', title: 'Crossed Broken Bridge', sub: 'Entered Mainland (20,28)', req: 'Chapter 3 + Brass Conduit', check: s => toArr(s.exp && s.exp.visited).length > 3 },
       { id: 'exp_cake', x: 260, y: 142, col: '#b45309', tag: 'CH.3 · STORY', title: 'Confronted Prof. Cake', sub: 'Missing Goggle Reveal (28,17)', req: 'Crossed Broken Bridge', check: s => expDone(s, 'cake_partner') },
       { id: 'exp_gates', x: 500, y: 142, col: '#6d28d9', tag: 'CH.3 · HUB', title: 'Lab City 4 Gates (All 4)', sub: 'W · N · E (3 cm) · S Cleared', req: 'Crossed Broken Bridge', check: s => { const g = (s.exp && s.exp.cityGates) || {}; return !!(g.west && g.north && g.east && g.south); } },
       { id: 'exp_guild1', x: 740, y: 142, col: '#0f766e', tag: 'CH.3 · GUILD', title: 'Joined a Science Guild', sub: 'Compost / Periodic / Newtonian', req: 'Entered Lab City', check: s => { const g = (s.exp && s.exp.guilds) || {}; return Object.values(g).some(v => v >= 1); } },
@@ -140,7 +142,7 @@ window.CBSQuestTree = (() => {
     scope: 'exp',
     w: 980, h: 648,
     bands: [
-      { y: 10,  h: 98, label: 'CHAIN 4 · ONE SCIENTIST\'S BEAKER (5-BIOME TRADING SWAP · +140c)', col: '#16a34a', bg: '#f0fdf4' },
+      { y: 10,  h: 98, label: 'CHAIN 4 · ONE SCIENTIST\'S BEAKER (5-BIOME TRADING SWAP · +150c)', col: '#16a34a', bg: '#f0fdf4' },
       { y: 116, h: 98, label: 'CHAIN 5 · DR. SNELL\'S SEVEN-BEAM ALIGNMENT (OPTICS · PRISM HELMET)', col: '#0284c7', bg: '#f0f9ff' },
       { y: 222, h: 98, label: 'CHAIN 6 · CASE OF THE PHANTOM 4-MINUTE THIEF (DETECTIVE · CLOCK BOOTS)', col: '#7c3aed', bg: '#faf5ff' },
       { y: 328, h: 98, label: 'CHAIN 7 · WHO SALTED OSMOSIS FJORD? (BIO-CHEM FORENSIC · +115c)', col: '#0d9488', bg: '#f0fdfa' },
@@ -153,7 +155,7 @@ window.CBSQuestTree = (() => {
       { id: 'c4_2', x: 296, y: 68, col: '#16a34a', tag: 'CH.4 · STEP 2', title: 'Pure Osmotic Sap', sub: 'Trade w/ Dr. Moss (8,16)', req: 'Soggy Celery Stick', check: s => chainAt(s, 'swap5', 2) },
       { id: 'c4_3', x: 488, y: 68, col: '#16a34a', tag: 'CH.4 · STEP 3', title: 'Hydrocarbon Wax Seal', sub: 'Distilla\'s Café (42,28)', req: 'Pure Osmotic Sap', check: s => chainAt(s, 'swap5', 3) },
       { id: 'c4_4', x: 680, y: 68, col: '#16a34a', tag: 'CH.4 · STEP 4', title: 'True 1.00 m Bob', sub: 'Tock\'s Windmill (39,17)', req: 'Hydrocarbon Wax Seal', check: s => chainAt(s, 'swap5', 4) },
-      { id: 'c4_5', x: 872, y: 68, col: '#15803d', tag: 'REWARD · +140c', title: 'Dr. Snell\'s Loop Done', sub: 'Prism Peaks (56,25)', req: 'True 1.00 m Pendulum Bob', check: s => chainAt(s, 'swap5', 5) },
+      { id: 'c4_5', x: 872, y: 68, col: '#15803d', tag: 'REWARD · +150c', title: 'Dr. Snell\'s Loop Done', sub: 'Prism Peaks (56,25)', req: 'True 1.00 m Pendulum Bob', check: s => chainAt(s, 'swap5', 5) },
       // Chain 5 (4 stops)
       { id: 'c5_1', x: 134, y: 174, col: '#0284c7', tag: 'CH.5 · STEP 1', title: 'Meet Dr. Snell', sub: 'Spectrum Overlook (56,25)', req: 'Reach Prism Peaks', check: s => chainAt(s, 'snell7', 1) },
       { id: 'c5_2', x: 370, y: 174, col: '#0284c7', tag: 'CH.5 · STEP 2', title: 'Polish UV Mirror', sub: 'Ultraviolet Crag (54,21)', req: 'Measured Snell\'s Helmet', check: s => chainAt(s, 'snell7', 2) },
@@ -237,7 +239,7 @@ window.CBSQuestTree = (() => {
       { id: 'chain_8', x: 944, y: 742, col: '#0369a1', tag: 'CHAIN 8 · COURIER', title: 'Sublimating Parcel Run', sub: 'Crags → Valley → Bathhouse', req: 'Lab City North Gate', check: s => expDone(s, 'dryicerun') },
       { id: 'chain_9', x: 376, y: 838, col: '#92400e', tag: 'CHAIN 9 · C4b', title: 'Fractional Espresso Run', sub: 'Distilla → Windmill → Hall', req: 'CuSO₄ Shallows / Oil-Fields', check: s => expDone(s, 'espressopost') },
       { id: 'chain_6', x: 560, y: 838, col: '#7c3aed', tag: 'CHAIN 6 · MYSTERY', title: 'Phantom 4-Min Thief', sub: 'Clock → Assay → Exam Hall', req: 'Clockwork Clockfields', check: s => expDone(s, 'clockthief') },
-      { id: 'exp_museum', x: 828, y: 838, col: '#6d28d9', tag: '4 STARDEW BUNDLES', title: 'Specimen Hall (16/16)', sub: '4 Biome Wings Restored', req: 'Entered Lab City', check: s => ((s.exp && s.exp.museumDonated) || []).length >= 16 },
+      { id: 'exp_museum', x: 828, y: 838, col: '#6d28d9', tag: '4 STARDEW BUNDLES', title: 'Specimen Hall (16/16)', sub: '4 Biome Wings Restored', req: 'Entered Lab City', check: s => toArr(s.exp && s.exp.museumDonated).length >= 16 },
       // Band 5: Chapters 6-8 — Ring 2 Frontier, Trading/Forensic Chains & Rank 3
       { id: 'exp_stoma', x: 118, y: 950, col: '#005e22', tag: 'CH.6 · BIO BOSS', title: 'The Sunken Stoma', sub: 'Old Mini Greenhouse (9,17)', req: 'Gate 3 (Mower / Bio Rk 2)', check: s => expBoss(s, 'stoma') },
       { id: 'exp_fluff', x: 310, y: 950, col: '#0f766e', tag: 'CH.7 · BIO BOSS', title: 'Sir Fluffington IV', sub: 'Osmosis Fjord (11,32)', req: 'Gate 4 (Beat Mito / Bio Rk 2)', check: s => expBoss(s, 'fluffington') },
@@ -245,7 +247,7 @@ window.CBSQuestTree = (() => {
       { id: 'exp_guild3', x: 924, y: 950, col: '#7c3aed', tag: 'CH.8 · CLASS', title: 'Guild Rank 3 Specialist', sub: 'Unlocked 1 of 13 Classes', req: '100+ Guild Reputation', check: s => Object.values((s.exp && s.exp.guilds) || {}).some(v => v >= 3) },
       { id: 'chain_7', x: 204, y: 1046, col: '#0d9488', tag: 'CHAIN 7 · FORENSIC', title: 'Who Salted Osmosis Fjord?', sub: 'Turnips → Light → Baron', req: 'Osmosis Fjord Unlocked', check: s => expDone(s, 'fjordbrine') },
       { id: 'chain_4', x: 416, y: 1046, col: '#16a34a', tag: 'CHAIN 4 · 5-BIOME', title: 'One Scientist\'s Beaker', sub: 'Fjord→Green→Oil→Clock→Prism', req: 'Ring 2 Biomes Unlocked', check: s => expDone(s, 'swap5') },
-      { id: 'exp_duns2', x: 720, y: 1046, col: '#6d28d9', tag: 'SHORTCUT VAULTS', title: 'Mainland Dungeons v2', sub: 'Seed / Obsidian / Pneumatic', req: 'Ring 1–2 Biomes', check: s => ((s.exp && s.exp.dungeonsCleared) || []).length >= 2 },
+      { id: 'exp_duns2', x: 720, y: 1046, col: '#6d28d9', tag: 'SHORTCUT VAULTS', title: 'Mainland Dungeons v2', sub: 'Seed / Obsidian / Pneumatic', req: 'Ring 1–2 Biomes', check: s => toArr(s.exp && s.exp.dungeonsCleared).length >= 2 },
       // Band 6: Chapters 9-10 — Ring 3 Peaks, Dr. Snell & The Syllabus
       { id: 'exp_compass', x: 140, y: 1172, col: '#b45309', tag: 'CH.9 · PHYS BOSS', title: 'North-Pole Monolith', sub: 'Magnetic Badlands (54,17)', req: 'Gate 6 (Pogo / Fault-Line)', check: s => expBoss(s, 'compass') },
       { id: 'exp_perpetual', x: 345, y: 1172, col: '#7c3aed', tag: 'CH.9 · PHYS BOSS', title: 'Perpetual-Motion Golem', sub: 'Prism Peaks (55,22)', req: 'Gate 7 (Switchbacks)', check: s => expBoss(s, 'perpetual') },
@@ -279,7 +281,7 @@ window.CBSQuestTree = (() => {
   const FLOATING_BUBBLES = [
     /* Live Cakeland & Underworld floating quests */
     { id: 'sq_goblin', scope: 'live', col: '#16a34a', ic: '👺', tag: 'Starter Boss', title: 'The Crumb Goblin', sub: 'Solo-friendly lookout (6,2)', req: 'No prerequisite — floating side quest', check: s => hasBeat(s, '6,2') || !!(s.st && s.st.bBeat && s.st.bBeat['6,2']) },
-    { id: 'sq_flex', scope: 'live', col: '#0284c7', ic: '💪', tag: 'Roaming NPC', title: 'Beat Flex Lactic', sub: 'Won a Cakeland arm-wrestle', req: 'No prerequisite — roams every 90 min', check: s => tally(s, 'wrestle_win') > 0 },
+    { id: 'sq_flex', scope: 'live', col: '#0284c7', ic: '💪', tag: 'Roaming NPC', title: 'Beat Flex Lactic', sub: 'Won a Cakeland arm-wrestle', req: 'No prerequisite — roams every 90 min', check: s => seen(s, 'roam:flex') || (!seen(s, 'roam:dave') && !seen(s, 'roam:vend0') && !seen(s, 'roam:safety') && tally(s, 'wrestle_win') > 0) },
     { id: 'sq_petri', scope: 'live', col: '#005e22', ic: '🧫', tag: 'Bio Dungeon', title: 'The Petri Dish Pit', sub: 'Cleared 3 floors (2,5)', req: 'Level 5 · no story prerequisite', check: s => seen(s, 'd:2,5') },
     { id: 'sq_fume', scope: 'live', col: '#c8001e', ic: '🧪', tag: 'Chem Dungeon', title: 'Fume Cupboard of Doom', sub: 'Cleared 3 floors (5,8)', req: 'Level 5 · no story prerequisite', check: s => seen(s, 'd:5,8') },
     { id: 'sq_bh', scope: 'live', col: '#b45309', ic: '🕳️', tag: 'Phys Dungeon', title: 'Black Hole Basement', sub: 'Cleared 3 floors (12,6)', req: 'Level 5 · no story prerequisite', check: s => seen(s, 'd:12,6') },
@@ -293,35 +295,35 @@ window.CBSQuestTree = (() => {
     { id: 'sq_dave', scope: 'live', col: '#0284c7', ic: '🧪', tag: 'Roaming NPC', title: 'Busted Dodgy Dave', sub: 'Debunked his "Miracle" Tonic', req: 'No prerequisite — Cakeland daily roamer', check: s => seen(s, 'roam:dave') || expDone(s, 'roam_dave') },
     { id: 'sq_vend0', scope: 'live', col: '#7c3aed', ic: '🤖', tag: 'Roaming NPC', title: 'Passed V.E.N.D.-0 CAPTCHA', sub: 'Outsmarted the antique machine', req: 'No prerequisite — Cakeland daily roamer', check: s => seen(s, 'roam:vend0') || expDone(s, 'roam_vend0') },
     { id: 'sq_safety', scope: 'live', col: '#ca8a04', ic: '🦺', tag: 'Roaming NPC', title: 'Sergeant Safety Pass', sub: 'Aced the meadow lab inspection', req: 'No prerequisite — Cakeland daily roamer', check: s => seen(s, 'roam:safety') || expDone(s, 'roam_safety') },
-    { id: 'sq_city_reopen', scope: 'exp', col: '#f59e0b', ic: '🏮', tag: 'Lab City Exploration', title: 'Circular 42-Z Reopening', sub: 'Visited 8/9 Lab City buildings', req: 'No prerequisite once in Lab City', check: s => expDone(s, 'city_reopen') || ((s.exp && s.exp.cityVisited && s.exp.cityVisited.length) || 0) >= 8 },
-    { id: 'sq_four_corners', scope: 'exp', col: '#0284c7', ic: '🧭', tag: 'Continent Exploration', title: 'Four-Corner Field Survey', sub: 'Reached NW, SW, NE & SE edges', req: 'No prerequisite — 4 outer corners', check: s => expDone(s, 'four_corners') || ((s.exp && s.exp.cornersVisited && s.exp.cornersVisited.length) || 0) >= 4 },
-    { id: 'sq_botany_permit', scope: 'exp', col: '#16a34a', ic: '🌿', tag: 'West Gate Plot', title: 'Granny Mycelia\'s Specimen Permit', sub: 'Compost Guildhall (17,17)', req: 'For Lab City West Gate Quarantine', check: s => Array.isArray(s.exp && s.exp.keyItems) && s.exp.keyItems.includes('botany_permit') },
+    { id: 'sq_city_reopen', scope: 'exp', col: '#f59e0b', ic: '🏮', tag: 'Lab City Exploration', title: 'Circular 42-Z Reopening', sub: 'Visited 8/9 Lab City buildings', req: 'No prerequisite once in Lab City', check: s => expDone(s, 'city_reopen') || toArr(s.exp && s.exp.cityVisited).length >= 8 },
+    { id: 'sq_four_corners', scope: 'exp', col: '#0284c7', ic: '🧭', tag: 'Continent Exploration', title: 'Four-Corner Field Survey', sub: 'Reached NW, SW, NE & SE edges', req: 'No prerequisite — 4 outer corners', check: s => expDone(s, 'four_corners') || toArr(s.exp && s.exp.cornersVisited).length >= 4 },
+    { id: 'sq_botany_permit', scope: 'exp', col: '#16a34a', ic: '🌿', tag: 'West Gate Plot', title: 'Granny Mycelia\'s Specimen Permit', sub: 'Compost Guildhall (17,17)', req: 'For Lab City West Gate Quarantine', check: s => expKey(s, 'botany_permit') },
     { id: 'sq_guild_arcs', scope: 'exp', col: '#005e22', ic: '💚', tag: 'Guild Heart Arcs', title: 'Guild Character Heart Arcs', sub: 'Compost · Periodic · Newtonian · Crammer', req: 'No prerequisite — 4 guild arcs', check: s => ['arc_bio', 'arc_chem', 'arc_phys', 'arc_rote'].some(id => expDone(s, id)) },
     { id: 'sq_steed_hunts', scope: 'exp', col: '#7c3aed', ic: '🗺️', tag: 'Steed Expeditions', title: 'Steed-Gated Secret Hunts', sub: 'Duck Coves · Pogo Cliffs · Mower Glade', req: 'Unlock Duck, Pogo Stick or Lawnmower', check: s => ['hunt_hopper', 'hunt_pogo', 'hunt_mower'].some(id => expDone(s, id)) },
     { id: 'sq_goggles', scope: 'exp', col: '#b45309', ic: '🥽', tag: 'Lab City Dispute', title: 'Goggles Union Walkout', sub: 'Negotiated the Lab City strike', req: 'No prerequisite once in Lab City', check: s => expDone(s, 'goggles_walkout') },
     { id: 'sq_mailbag', scope: 'exp', col: '#0284c7', ic: '✉️', tag: '3-Zone Chain', title: 'Barnaby\'s Mailbag (3/3)', sub: 'Completed all 3 deliveries', req: 'No prerequisite — any order', check: s => ((s.exp && s.exp.chains && s.exp.chains.mailbag) || 0) >= 3 },
     { id: 'sq_weights', scope: 'exp', col: '#7c3aed', ic: '⚖️', tag: '3-Zone Chain', title: '3 Calibration Weights', sub: 'Found all 3 First-Lab weights', req: 'No prerequisite — any order', check: s => ((s.exp && s.exp.chains && s.exp.chains.weights) || 0) >= 3 },
-    { id: 'sq_notes14', scope: 'exp', col: '#ca8a04', ic: '🗒️', tag: 'Continent Archive', title: 'All 14 Sticky Notes', sub: 'Collected every Year 0 note', req: 'No prerequisite — across 14 zones', check: s => ((s.exp && s.exp.notesFound) || []).length >= 14 },
+    { id: 'sq_notes14', scope: 'exp', col: '#ca8a04', ic: '🗒️', tag: 'Continent Archive', title: 'All 14 Sticky Notes', sub: 'Collected every Year 0 note', req: 'No prerequisite — across 14 zones', check: s => toArr(s.exp && s.exp.notesFound).length >= 14 },
     { id: 'sq_hark', scope: 'exp', col: '#d97706', ic: '🐸', tag: 'Daily Acoustic', title: 'Hark the Unheard', sub: 'Echo Canyons sound challenge', req: 'No prerequisite — Echo Canyons', check: s => expDone(s, 'hark_echo') || !!(s.exp && s.exp.claimedToday && s.exp.claimedToday.hark_echo) },
     { id: 'sq_lunch', scope: 'exp', col: '#16a34a', ic: '🥪', tag: 'Food Tests', title: 'Balanced Lunchbox (4/4)', sub: 'Passed all 4 Bio food reagent tests', req: 'No prerequisite — Lab City Mall', check: s => Object.keys((s.exp && s.exp.lunchbox && s.exp.lunchbox.tested) || {}).length >= 4 },
-    { id: 'sq_duns_exp', scope: 'exp', col: '#6d28d9', ic: '🗝️', tag: 'Continent Dungeons', title: 'Pathway & Vault Dungeons', sub: 'Seed Vault / Obsidian / Pneumatic', req: 'No prerequisite — optional shortcuts', check: s => ((s.exp && s.exp.dungeonsCleared) || []).length >= 1 },
+    { id: 'sq_duns_exp', scope: 'exp', col: '#6d28d9', ic: '🗝️', tag: 'Continent Dungeons', title: 'Pathway & Vault Dungeons', sub: 'Seed Vault / Obsidian / Pneumatic', req: 'No prerequisite — optional shortcuts', check: s => toArr(s.exp && s.exp.dungeonsCleared).length >= 1 },
     { id: 'sq_roamers_exp', scope: 'exp', col: '#0f766e', ic: '👣', tag: 'Mainland Roamers', title: 'Kevin, Examiner & Salty Pete', sub: 'Met continent daily roamers', req: 'No prerequisite — daily routes', check: s => expDone(s, 'roam_kevin') || expDone(s, 'roam_examiner') || expDone(s, 'roam_pipette') || !!(s.exp && s.exp.claimedToday && (s.exp.claimedToday['roam:kevin'] || s.exp.claimedToday['roam:examiner'] || s.exp.claimedToday['roam:pipette'])) },
     { id: 'sq_proctor', scope: 'exp', col: '#dc2626', ic: '📐', tag: 'Daily Checkpoint', title: 'Proctor Margin\'s 2 cm Check', sub: 'Syllabus Road pigeon ruler (30,6)', req: 'Lab City North Gate or Obsidian Tunnel', check: s => expDone(s, 'npc_proctor_margin') || !!(s.exp && s.exp.claimedToday && s.exp.claimedToday.npc_proctor_margin) },
     { id: 'sq_invig_npc', scope: 'exp', col: '#b45309', ic: '☕', tag: 'Daily Tea-Break', title: '90-Minute Invigilator Desk', sub: 'Exam Hall courtyard check (27,5)', req: 'Reach The Syllabus courtyard', check: s => expDone(s, 'npc_invigilator') || !!(s.exp && s.exp.claimedToday && s.exp.claimedToday.npc_invigilator) },
     { id: 'sq_audit3cm', scope: 'exp', col: '#b45309', ic: '📏', tag: 'Daily Lab City', title: '3 cm Doorway Audit', sub: 'Measure Lab City doors (+25c)', req: 'No prerequisite once in Lab City', check: s => expDone(s, 'lab_doorway_audit') || !!(s.exp && s.exp.claimedToday && s.exp.claimedToday.lab_doorway_audit) },
-    { id: 'sq_baron_vial', scope: 'exp', col: '#2563eb', ic: '🧪', tag: 'South Gate Plot', title: 'Baron\'s Indicator Vial', sub: 'Periodic League Hall (41,24)', req: 'For Lab City South Gate pH 7 Kit', check: s => Array.isArray(s.exp && s.exp.keyItems) && s.exp.keyItems.includes('indicator_vial') },
-    { id: 'sq_distilla', scope: 'exp', col: '#92400e', ic: '☕', tag: 'South Gate Plot', title: 'Distilla\'s pH 7.00 Espresso', sub: 'Fractional Espresso Café (42,28)', req: 'For Lab City South Gate pH 7 Kit', check: s => Array.isArray(s.exp && s.exp.keyItems) && s.exp.keyItems.includes('distilla_espresso') },
-    { id: 'sq_hinge', scope: 'exp', col: '#ea580c', ic: '⚙️', tag: 'East Gate Plot', title: '97 cm Folding Hinge & Waiver', sub: 'Foundry (31,19) + Assay (30,14)', req: 'For Lab City East Gate Clipboard Jam', check: s => Array.isArray(s.exp && s.exp.keyItems) && s.exp.keyItems.includes('brass_hinge') && s.exp.keyItems.includes('metre_waiver') },
-    { id: 'sq_form42b', scope: 'exp', col: '#4f46e5', ic: '📄', tag: 'North Gate Plot', title: 'Form 42-B Triplicate Kit', sub: 'Town Hall + Apothecary + Mall Stamp', req: 'For Lab City North Gate Turnstile', check: s => Array.isArray(s.exp && s.exp.keyItems) && s.exp.keyItems.includes('blank_42b') && s.exp.keyItems.includes('carbon_ink') && s.exp.keyItems.includes('mall_stamp') },
+    { id: 'sq_baron_vial', scope: 'exp', col: '#2563eb', ic: '🧪', tag: 'South Gate Plot', title: 'Baron\'s Indicator Vial', sub: 'Periodic League Hall (41,24)', req: 'For Lab City South Gate pH 7 Kit', check: s => expKey(s, 'indicator_vial') },
+    { id: 'sq_distilla', scope: 'exp', col: '#92400e', ic: '☕', tag: 'South Gate Plot', title: 'Distilla\'s pH 7.00 Espresso', sub: 'Fractional Espresso Café (42,28)', req: 'For Lab City South Gate pH 7 Kit', check: s => expKey(s, 'distilla_espresso') },
+    { id: 'sq_hinge', scope: 'exp', col: '#ea580c', ic: '⚙️', tag: 'East Gate Plot', title: '97 cm Folding Hinge & Waiver', sub: 'Foundry (31,19) + Assay (30,14)', req: 'For Lab City East Gate Clipboard Jam', check: s => expKey(s, 'brass_hinge') && expKey(s, 'metre_waiver') },
+    { id: 'sq_form42b', scope: 'exp', col: '#4f46e5', ic: '📄', tag: 'North Gate Plot', title: 'Form 42-B Triplicate Kit', sub: 'Town Hall + Apothecary + Mall Stamp', req: 'For Lab City North Gate Turnstile', check: s => expKey(s, 'blank_42b') && expKey(s, 'carbon_ink') && expKey(s, 'mall_stamp') },
     { id: 'sq_swap5', scope: 'exp', col: '#16a34a', ic: '🔁', tag: '5-Biome Trading Chain', title: 'One Scientist\'s Beaker (5/5)', sub: 'Fjord → Greenhouse → Oil → Clock → Prism', req: 'No prerequisite — Pokémon/Zelda swap chain', check: s => expDone(s, 'swap5') },
     { id: 'sq_snell7', scope: 'exp', col: '#38bdf8', ic: '💎', tag: 'Optics Chain · Dr. Snell', title: 'Seven-Beam Alignment', sub: 'Dr. Quartz-Head Snell (56,25) → Valley', req: 'Reach Prism Peaks · rewards Prism Helmet!', check: s => expDone(s, 'snell7') },
     { id: 'sq_clockthief', scope: 'exp', col: '#7c3aed', ic: '🔎', tag: 'Detective Mystery', title: 'Phantom 4-Minute Thief', sub: 'Clocktower → Assay → Telegraph → Exam Hall', req: 'No prerequisite — 4-clue forensic chain', check: s => expDone(s, 'clockthief') },
     { id: 'sq_fjordbrine', scope: 'exp', col: '#0d9488', ic: '🥒', tag: 'Detective Mystery', title: 'Who Salted Osmosis Fjord?', sub: 'Turnips → Lighthouse → Moss-Brook → Hall', req: 'No prerequisite — Bio/Chem forensic trail', check: s => expDone(s, 'fjordbrine') },
     { id: 'sq_dryicerun', scope: 'exp', col: '#0284c7', ic: '🧊', tag: 'Fragile Courier', title: 'Sublimating Parcel Run', sub: 'Sublimation Crags → Valley → Bathhouse', req: 'No prerequisite — deliver before it sublimates!', check: s => expDone(s, 'dryicerun') },
     { id: 'sq_espressopost', scope: 'exp', col: '#92400e', ic: '☕', tag: 'Fragile Courier', title: 'Hot Fractional Espresso Express', sub: 'Distilla\'s Café → Windmill → Town Hall', req: 'No prerequisite — C4b boiling-point relay', check: s => expDone(s, 'espressopost') },
-    { id: 'sq_museum', scope: 'exp', col: '#6d28d9', ic: '🏛️', tag: 'Stardew Bundles', title: 'Specimen Hall (4 Bundles)', sub: '16 specimens across all biomes!', req: 'Donate at Lab City Hub for permanent perks', check: s => ((s.exp && s.exp.museumDonated) || []).length >= 16 },
+    { id: 'sq_museum', scope: 'exp', col: '#6d28d9', ic: '🏛️', tag: 'Stardew Bundles', title: 'Specimen Hall (4 Bundles)', sub: '16 specimens across all biomes!', req: 'Donate at Lab City Hub for permanent perks', check: s => toArr(s.exp && s.exp.museumDonated).length >= 16 },
     { id: 'sq_wx_rain', scope: 'exp', col: '#2563eb', ic: '🌧️', tag: 'Weather · Rain Only', title: 'The Blue-Beach Bloom', sub: 'Hydrated CuSO₄ harvest (45,25)', req: 'Rainy days only · +65c & Cobalt Baron', check: s => expDone(s, 'wx_rain_bloom') || !!(s.exp && s.exp.claimedToday && s.exp.claimedToday.wx_rain_bloom) },
-    { id: 'sq_wx_sun', scope: 'exp', col: '#d97706', ic: '☀️', tag: 'Weather · Sun Only', title: 'Dr. Snell\'s Solar Alignment', sub: 'Spectrum Overlook (56,25)', req: 'Sunny days only · +65c & +1 Move', check: s => expDone(s, 'snell_daily') || !!(s.exp && s.exp.claimedToday && s.exp.claimedToday.snell_daily) },
+    { id: 'sq_wx_sun', scope: 'exp', col: '#d97706', ic: '☀️', tag: 'Weather · Sun Only', title: 'Dr. Snell\'s Solar Alignment', sub: 'Spectrum Overlook (56,25)', req: 'Sunny days only · +65c & +1 Move', check: s => expDone(s, 'wx_sun_snell') || expDone(s, 'snell_daily') || !!(s.exp && s.exp.claimedToday && (s.exp.claimedToday.wx_sun_snell || s.exp.claimedToday.snell_daily)) },
     { id: 'sq_wx_still', scope: 'exp', col: '#ea580c', ic: '🌫️', tag: 'Weather · Still Air', title: '340 m/s Whisper Relay', sub: 'Echo Canyons (50,30)', req: 'Still-Air days only · +65c & +1 Move', check: s => expDone(s, 'wx_still_echo') || !!(s.exp && s.exp.claimedToday && s.exp.claimedToday.wx_still_echo) },
     { id: 'sq_wknd_barge', scope: 'exp', col: '#9a3412', ic: '🚢', tag: 'Fri–Sun Only', title: 'Weekend Travelling Lab-Barge', sub: 'Captain Crumbs at Pier (28,21)', req: 'Friday–Sunday only · Luxury rotating stock!', check: s => expDone(s, 'wx_wknd_barge') || !!(s.exp && s.exp.claimedToday && s.exp.claimedToday.wx_wknd_barge) }
   ];
@@ -378,11 +380,11 @@ window.CBSQuestTree = (() => {
         bossesDefeated: i === 0 ? ['mito', 'pentahydrate', 'mayor', 'stoma', 'fluffington', 'halides', 'compass', 'perpetual', 'reverb', 'timer90'] : i === 1 ? ['mito', 'pentahydrate', 'mayor', 'stoma'] : ['mito'],
         dungeonsCleared: i === 0 ? ['seedvault', 'obsidian'] : i === 1 ? ['seedvault'] : [],
         firstLabStage: i === 0 ? 2 : 1,
-        dilemmas: i === 0 ? { d1: 'a', d2: 'b', d3: 'a', d4: 'a', d5: 'b' } : {},
+        dilemmas: i === 0 ? { 'DIL-01': 'a', 'DIL-02': 'b', 'DIL-03': 'a', 'DIL-04': 'a', 'DIL-05': 'b' } : {},
         chains: { mailbag: i === 0 ? 3 : 1, weights: i < 2 ? 3 : 1, notes14: i === 0 ? 14 : 5 },
         notesFound: i === 0 ? [1,2,3,4,5,6,7,8,9,10,11,12,13,14] : [1,2,3,4,5],
         claimedToday: i === 0 ? { hark_echo: '2026-12-14' } : {},
-        lunchbox: { tested: i < 2 ? { s1: 1, s2: 1, s3: 1, s4: 1 } : { s1: 1 } }
+        lunchbox: { tested: i < 2 ? { oats: 1, berries: 1, pods: 1, kelp: 1 } : { oats: 1 } }
       } : null;
       return {
         uid: 'sample_' + i, name, nick, year,

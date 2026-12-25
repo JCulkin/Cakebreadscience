@@ -18,7 +18,7 @@ window.SC_VIEWS.hub = function() {
 
   const VWB = '?v=20261224b';
   const heroFig = (typeof PIXEL !== 'undefined' && PIXEL.figure)
-    ? PIXEL.figure({ head: 'goggles', body: 'labcoat', legs: 'jeans', feet: 'wellies', hand: 'flask' }, (typeof ADV !== 'undefined' && ADV.look) ? ADV.look() : {})
+    ? PIXEL.figure({ head: 'goggles', top: 'labcoat', bottom: 'jeans', shoes: 'wellies', lhand: 'flask' }, (typeof ADV !== 'undefined' && ADV.look) ? ADV.look() : {})
     : '';
 
   const WAVEB_ARENAS = [
@@ -520,7 +520,7 @@ window.SC_VIEWS.hub = function() {
 
   B.BLOCKS.push(`<div id="part1-decisions" class="half-banner dec">
     <div>
-      <span class="pill">MEGA REVIEW DECK · 28 CRISP 16-BIT PANELS + 3 LIVE FEATURE PROTOTYPES!</span>
+      <span class="pill">MEGA REVIEW DECK · 28 CRISP 16-BIT PANELS + 4 INTERACTIVE DECISIONS (32 TOTAL)!</span>
       <h2>Waves B, C, D &amp; E + 3 New Interactive Prototypes Ready to Check!</h2>
       <p><b>Zero unapproved art or prototypes are wired live yet</b> — inspect every Mission Arena, Underworld Landmark, Dungeon Header, Mainland Shop, Roamer, Steed Expedition &amp; interactive feature prototype right here at true 1:1 resolution, mark <b>Keep / Tweak / Cut</b>, and copy your review!</p>
       <div class="dec-jumps">

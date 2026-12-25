@@ -236,17 +236,17 @@ table.st th{background:var(--soft)}
 <script src="/js/diagq.js"></script>
 <script src="/js/course.js"></script>
 <script src="/quiz/cards.js"></script>
-<script src="questing-engine.js?v=20261224"></script>
-<script src="adventurer-items.js?v=20261219"></script>
-<script src="adventurer-pixel.js?v=20261219"></script>
-<script src="bland.js?v=20261224"></script>
-<script src="exp-sprites.js?v=20261219"></script>
-<script src="exp-world.js?v=20261219"></script>
-<script src="exp-systems.js?v=20261224"></script>
-<script src="exp-dungeons.js?v=20261219"></script>
-<script src="exp-endgame.js?v=20261224"></script>
-<script src="adventurer-shell.js?v=20261224b"></script>
-<script src="live-extras.js?v=20261224"></script>
+<script src="questing-engine.js?v=20261225"></script>
+<script src="adventurer-items.js?v=20261225"></script>
+<script src="adventurer-pixel.js?v=20261225"></script>
+<script src="bland.js?v=20261225"></script>
+<script src="exp-sprites.js?v=20261225"></script>
+<script src="exp-world.js?v=20261225"></script>
+<script src="exp-systems.js?v=20261225"></script>
+<script src="exp-dungeons.js?v=20261225"></script>
+<script src="exp-endgame.js?v=20261225"></script>
+<script src="adventurer-shell.js?v=20261225"></script>
+<script src="live-extras.js?v=20261225"></script>
 <script>
 ADV.nav('map');
 const S = ADV.S, icon = ADV.icon, ui = ADV.ui;
@@ -655,12 +655,13 @@ function renderMap() {
 function renderHud() {
   setLayer();
   const s = ADV.stats(), l = s.l, cap = ADV.levelCap();
-  const brewN = Object.values(S.brews).reduce((a, b) => a + b, 0);
+  const brewN = Object.values(S.brews).reduce((a, b) => a + b, 0), mvDisp = Math.max(0, Math.round(S.moves || 0));
+  const activeNightBrews = (S.titan ? ['titan', 'calm'] : ['aura', 'fizz', 'calm']).filter(b => S[b]);
   $('hud').innerHTML = `<div class="hud-l"><button type="button" class="who" id="whoBtn" title="Strength ${s.str} · Health ${S.health}/${s.hp} · Magic ${s.mag} · Day ${S.dayNo || 1} — click for full stats"><img class="px" src="${ME_FACE}" alt=""><div><div class="nm">${esc(ADV.nick())}</div><div class="lv">Lv ${l}${l >= cap ? ' (cap)' : ''} · Day ${S.dayNo || 1}</div></div></button>
     <div class="hp" title="Health recharges with missions (+${HEAL.mission} per right answer), flashcards (+${HEAL.card} per card) and resting in the Cakelab (+${HEAL.rest} a night)">${ui('heart')} <div class="bar"><i style="width:${Math.min(100, Math.max(0, S.health / s.hp * 100))}%"></i></div>${S.health}/${s.hp}</div>
-    ${!ADV.can('spells') ? `<div class="hp mana lk" title="Mana and spells unlock at level ${ADV.unlockLv('spells')}">${ui('mana')} <span>${ui('lock', 13)} Lv ${ADV.unlockLv('spells')}</span></div>` : `<div class="hp mana" title="Mana for spells: +1 per flashcard, +1 per 3 right mission answers, plus overnight refill (+1 + 1 per 10 Magic). Holds up to 10 + Magic.">${ui('mana')} <div class="bar"><i style="width:${Math.min(100, Math.max(0, S.mana / s.mana * 100))}%;background:#8b5cf6"></i></div>${S.mana}/${s.mana}<button class="btn alt" id="spellBtn" style="padding:2px 8px;font-size:13px;margin-left:4px" ${shared ? '' : 'disabled title="Connect to the shared world to cast spells or drink brews"'}>Spells${ADV.can('shop') && brewN ? ` &amp; ${brewN} brew${brewN === 1 ? '' : 's'}` : ''}${S.shield ? ` · ${ui('shield', 14)}` : ''}${['aura','fizz','calm'].filter(b => S[b]).map(b => ` · ${ui(BL.BREWS[b].px, 14)}`).join('')}</button></div>`}
+    ${!ADV.can('spells') ? `<div class="hp mana lk" title="Mana and spells unlock at level ${ADV.unlockLv('spells')}">${ui('mana')} <span>${ui('lock', 13)} Lv ${ADV.unlockLv('spells')}</span></div>` : `<div class="hp mana" title="Mana for spells: +1 per flashcard, +1 per 3 right mission answers, plus overnight refill (+1 + 1 per 10 Magic). Holds up to 10 + Magic.">${ui('mana')} <div class="bar"><i style="width:${Math.min(100, Math.max(0, S.mana / s.mana * 100))}%;background:#8b5cf6"></i></div>${S.mana}/${s.mana}<button class="btn alt" id="spellBtn" style="padding:2px 8px;font-size:13px;margin-left:4px" ${shared ? '' : 'disabled title="Connect to the shared world to cast spells or drink brews"'}>Spells${ADV.can('shop') && brewN ? ` &amp; ${brewN} brew${brewN === 1 ? '' : 's'}` : ''}${S.shield ? ` · ${ui('shield', 14)}` : ''}${activeNightBrews.map(b => ` · ${ui(BL.BREWS[b].px, 14)}`).join('')}</button></div>`}
     <div class="st"><span title="Coins">${ui('coin')} ${S.coins}</span></div>
-    <div class="moves" title="${ADMIN_FREE() ? 'Admin free moves active (unlimited exploring)' : S.bonus ? `Includes ${S.bonus} extra from your teacher (kept until you use them)` : ''}">Moves ${ADMIN_FREE() ? `<span style="width:auto;border-radius:11px;padding:0 8px;background:#facc15;color:#111;border:1.5px solid #111">∞</span>` : S.moves > 8 ? `<b style="font-size:15px">${S.moves} left</b>` : S.moves ? [...Array(S.moves)].map((_, i) => `<span>${i + 1}</span>`).join('') : '<span class="used" style="width:auto;border-radius:11px;padding:0 7px">none left</span>'}${!ADMIN_FREE() && S.bonus ? ' ' + ui('gift', 15) : ''}</div></div>
+    <div class="moves" title="${ADMIN_FREE() ? 'Admin free moves active (unlimited exploring)' : S.bonus ? `Includes ${S.bonus} extra from your teacher (kept until you use them)` : ''}">Moves ${ADMIN_FREE() ? `<span style="width:auto;border-radius:11px;padding:0 8px;background:#facc15;color:#111;border:1.5px solid #111">∞</span>` : mvDisp > 8 ? `<b style="font-size:15px">${mvDisp} left</b>` : mvDisp ? [...Array(mvDisp)].map((_, i) => `<span>${i + 1}</span>`).join('') : '<span class="used" style="width:auto;border-radius:11px;padding:0 7px">none left</span>'}${!ADMIN_FREE() && S.bonus ? ' ' + ui('gift', 15) : ''}</div></div>
     <div class="hud-r">${conn === 'live' ? `<span class="conn ok" title="Synced with the shared world · boss fights happen at midnight">● Live · ${PEOPLE.length + 1} player${PEOPLE.length ? 's' : ''}</span>` : conn === 'connecting' ? `<span class="conn wait" title="Connecting to the shared world">◌ Connecting…</span>` : conn === 'other-tab' ? `<span class="conn off" title="Paused because the map is open in another window">● Open in another window</span>` : `<span class="conn off" title="Viewing map only — actions locked until reconnected">● Offline (view only)</span>`}
     <div class="tools"><button class="btn alt" id="meBtn" title="Find me on the map">${ui('pin', 15)}<span class="t"> Find me</span></button><button class="btn alt" id="journalBtn" title="Field Journal: replay chapters, view clues & boss empathy truths">📖<span class="t"> Journal</span></button><button class="btn alt" id="repBtn" title="Morning report">${ui('scroll', 15)}<span class="t"> Report</span>${shared && S.report && (S.seenRep || {})[BL.uid || 'anon'] !== (S.reportDay || 'first') ? '<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#e11d48;margin-left:4px;vertical-align:1px" title="Unread report"></span>' : ''}</button>${IS_ADMIN() ? `<button class="btn alt" id="adminBtn" title="Admin test tools: free moves, wizard look, set your level">🧙<span class="t"> Admin</span></button><button class="btn alt" id="peekBtn" title="Admin: look at the other layer">${LAYER ? '⬆' : '⬇'}<span class="t"> ${LAYER ? 'Surface' : 'Underworld'}</span></button><button class="btn alt" id="fogBtn" title="Admin: see the whole map">${revealAll ? `${ui('fog', 15)}<span class="t"> Fog on</span>` : `${ui('eye', 15)}<span class="t"> Whole map</span>`}</button>` : ''}</div></div>`;
   const hasConduit = () => (S.visited || []).includes('13,23') || !!(S.sightsSeen && S.sightsSeen['13,23']);
@@ -677,7 +678,7 @@ function renderHud() {
     qb.title = 'Drag to move out of the way · click × to minimise';
     qb.innerHTML = `<button type="button" class="qb-min" id="qbMinBtn" aria-label="Minimise quest box" title="Minimise quest box">×</button>` + (S.chapter < 2 ? `<img src="${icon('prof')}" alt=""><div><small>Chapter 1 · your quest</small><b>Free the Professor</b><span>${[0, 1, 2].map(i => `<span style="opacity:${i < ADV.keys() ? 1 : .22}">${ui('key', 15)}</span>`).join('')} ${ADV.keys()}/3 key pieces</span></div>`
       : S.chapter < 3 ? `<img src="${icon('prof')}" alt=""><div><small>Chapter 2 · your quest</small><b>The monsters wake</b><span>${BL.CH2.map(k => `<span style="opacity:${S.boss[k] === 0 ? .4 : 1};${S.boss[k] === 0 ? 'text-decoration:line-through' : ''}">${esc(PLACES[k].name.replace(/^The /, ''))}</span>`).join(' · ')} · ${BL.CH2.filter(k => S.boss[k] === 0).length}/3 calmed · ${hasConduit() ? '<b style="color:#15803d">🥽 Brass Conduit &amp; Goggle found ✓</b>' : '<span>🔎 Lead: Underworld Vent Pipe</span>'}</span></div>`
-      : `<img src="${icon('prof')}" alt=""><div><small>Chapter 3 · your quest</small><b>Across the Broken Bridge</b><span>${hasConduit() ? '<b style="color:#15803d">✓ Brass Conduit &amp; Goggle recovered!</b> Professor Cake\'s blueprints are ready for Lab City &amp; the mainland.' : '<b>🧭 Final Cakeland lead:</b> descend the Abandoned Mine to the First-Lab Vent Pipe (13,23) for Cake\'s missing goggle &amp; brass conduit!'}</span></div>`);
+      : `<img src="${icon('prof')}" alt=""><div><small>Chapter 3 · your quest</small><b>Across the Broken Bridge</b><span>${hasConduit() ? '<b style="color:#15803d">✓ Brass Conduit &amp; Goggle recovered!</b> Professor Cake\'s blueprints are ready for Lab City &amp; the mainland.' : '<b>🧭 Final Cakeland lead:</b> descend the Abandoned Mine to the First-Lab Vent Pipe for Cake\'s missing goggle &amp; brass conduit!'}</span></div>`);
     const mb = $('qbMinBtn');
     if (mb) mb.onclick = e => { e.stopPropagation(); qb.style.left = ''; qb.style.top = ''; try { localStorage.setItem('cbs.questbar.min', '1'); } catch (ex) {} renderHud(); };
   }
@@ -791,6 +792,7 @@ async function wrestle() {
   if (!shared || !isActiveTab() || actionBusy || S.wrestleDay === QE.TODAY) return;
   if (S.at !== roamK()) { toast(`<b>${BL.ROAMER.name}</b> just jogged off to flex on a nearby square — catch up with him!`); renderAll(); return; }
   actionBusy = true;
+  const prevWrestleDay = S.wrestleDay;
   let lockedOk = false;
   try {
     S.wrestleDay = QE.TODAY;
@@ -798,7 +800,7 @@ async function wrestle() {
   } finally {
     actionBusy = false;
   }
-  if (!lockedOk) { S.wrestleDay = null; renderAll(); return; }
+  if (!lockedOk) { S.wrestleDay = prevWrestleDay; renderAll(); return; }
   const R = BL.ROAMER, st = ADV.stats(), you = Math.max(st.str, fightStr('b')), lvl = st.l;
   const him = Math.round(12 + lvl * 2.6 + Math.max(0, lvl - 10) * 1.5);   // scales with you: always a proper fight
   const push = () => Math.max(7, Math.min(22, Math.round(15 * you / him + Math.random() * 4)));
@@ -813,15 +815,18 @@ async function wrestle() {
   QE.busy = true;
   const body = $('dunBody'), m = $('dunModal'); m.classList.add('on');
   const barHtml = () => `<div style="position:relative;height:22px;border:2px solid #fff;background:linear-gradient(90deg,#dc2626 0 50%,#16a34a 50% 100%);margin:8px 0 4px"><div style="position:absolute;top:-6px;left:calc(${W.bar}% - 9px);width:18px;height:30px;background:#facc15;border:2px solid #111;transition:left .4s"></div></div><div class="small" style="display:flex;justify-content:space-between"><span>${esc(R.name)} wins</span><span>You win</span></div>`;
+  let finished = false;
   const finish = async win => {
+    if (finished) return;
+    finished = true;
     let got = [];
     if (win) {
       const coins = coinsX(Math.min(60, 15 + lvl * 2)); S.coins = S.coins + coins; got.push(`${ui('coin', 15)} ${coins} coins`);
       const nb = Math.random() < .35 ? 2 : 1;
-      for (let n = 0; n < nb; n++) { const b = BL.pickBrew ? BL.pickBrew(0.08) : 'slushie'; S.brews[b] = (S.brews[b] || 0) + 1; got.push(`${ui(BL.BREWS[b].px, 15)} ${BL.BREWS[b].name}`); }
+      for (let n = 0; n < nb; n++) { const b = BL.pickBrew ? BL.pickBrew(0.08) : 'slushie'; S.brews[b] = Math.min(99, (S.brews[b] || 0) + 1); got.push(`${ui(BL.BREWS[b].px, 15)} ${BL.BREWS[b].name}`); }
       if (Math.random() < .12) { const items = ADV_ITEMS.filter(i => ['common', 'uncommon'].includes(i.r) && i.from !== 'Starter outfit' && !i.dark && !i.exp && !(QE.game.bag || []).includes(i.id));
         if (items.length) { const it = items[Math.floor(Math.random() * items.length)]; QE.game.bag = (QE.game.bag || []).concat(it.id); QE.game.lastLoot = it.id; got.push(`${ui('chest', 15)} ${esc(it.name)}`); } }
-      QE.tally('wrestle_win'); LOG('•', `Beat ${R.name} at arm wrestling: ${got.map(g => g.replace(/<[^>]+>/g, '').trim()).join(', ')}`);
+      QE.tally('wrestle_win'); if (QE.mark) QE.mark('roam:flex'); LOG('•', `Beat ${R.name} at arm wrestling: ${got.map(g => g.replace(/<[^>]+>/g, '').trim()).join(', ')}`);
     } else { S.coins = S.coins + 3; QE.tally('wrestle_loss'); LOG('•', `Lost an arm wrestle to ${R.name}`); }
     QE.gameChanged();
     if (QE.online && QE.user && QE.save) Promise.resolve(QE.save(true)).catch(() => {});
@@ -849,7 +854,7 @@ async function wrestle() {
       const d = ok ? push() : -shove(); W.bar = Math.max(0, Math.min(100, W.bar + d)); W.i++; if (ok) W.right++;
       const done = W.bar >= 100 || W.bar <= 0 || W.i >= plan.length;
       $('wrFb').innerHTML = `<div class="dx"><b class="${ok ? 'good' : 'bad'}">${ok ? `Right: you push ${d}!` : `Wrong: he shoves back ${-d}.`}</b> ${nuc(q.x || '')}</div><button class="btn gold" id="wrNext">${done ? 'See who won' : 'Next question →'}</button>`;
-      $('wrNext').onclick = () => done ? finish(W.bar >= 100 || (W.bar > 50 && W.bar < 100 && W.i >= plan.length)) : ask(); $('wrNext').focus();
+      $('wrNext').onclick = () => { if (!shared || !isActiveTab()) return; $('wrNext').disabled = true; done ? finish(W.bar >= 100 || (W.bar > 50 && W.bar < 100 && W.i >= plan.length)) : ask(); }; $('wrNext').focus();
     });
   };
   ask();
@@ -893,7 +898,7 @@ async function delve(k) {
       const q = one(want);
       return q ? QE.inst(q) : null;
     };
-    if (BL_LIVE.runInteractiveDungeon(k, { S, P, k, MINE, BL, QE, ADV, ADV_ITEMS, DQ: typeof DQ !== 'undefined' ? DQ : undefined, lvLabel, shared, isShared: () => shared, isActiveTab, coinsX, FLOOR_COINS, ui, persist, renderAll, LOG, nextQ })) return;
+    if (BL_LIVE.runInteractiveDungeon(k, { S, P, k, MINE, BL, QE, ADV, ADV_ITEMS, DQ: typeof DQ !== 'undefined' ? DQ : undefined, lvLabel, shared, isShared: () => shared, isActiveTab, coinsX, FLOOR_COINS, ui, persist, renderAll, LOG, nextQ, close: () => { $('dunModal').classList.remove('on'); QE.busy = false; renderAll(); } })) return;
   }
   const NF = P.rooms.length, first = P.keep ? Math.min((S.depth || {})[k] || 0, NF - 1) : 0;   // the mine remembers how deep you got
   const D = { k, P, floor: first, qs: take(first), i: 0, ok: 0, no: 0, coins: 0, got: [], right: 0 };
@@ -933,7 +938,7 @@ async function delve(k) {
     if (D.floor === NF - 1 && k === MINE && S.under) { persist(); return end(true); }   // the bottom of the mine only pays out its treasure once
     if (D.floor === NF - 1) {
       if (k === MINE) { S.under = true; D.broke = true; }
-      const b = Math.random() < .5 ? 'fizz' : 'aura'; S.brews[b] = (S.brews[b] || 0) + 1; D.got.push(`${ui(BL.BREWS[b].px, 15)} ${BL.BREWS[b].name}`);
+      const b = Math.random() < .5 ? 'fizz' : 'aura'; S.brews[b] = Math.min(99, (S.brews[b] || 0) + 1); D.got.push(`${ui(BL.BREWS[b].px, 15)} ${BL.BREWS[b].name}`);
       const pool = ADV_ITEMS.filter(i => ['common', 'uncommon'].includes(i.r) && i.from !== 'Starter outfit' && !i.dark && !i.exp && !(QE.game.bag || []).includes(i.id));
       if (pool.length) { const it = pool[Math.floor(Math.random() * pool.length)]; QE.game.bag = (QE.game.bag || []).concat(it.id); QE.game.lastLoot = it.id; D.got.push(`${ui('chest', 15)} ${it.name}`); }
       else { S.coins += 10; D.coins += 10; }
@@ -1083,8 +1088,8 @@ function renderPanel() {
     const stockIds = BL.tuckStockToday ? BL.tuckStockToday() : Object.keys(BL.BREWS);
     const otherRare = Object.keys(BL.BREWS).filter(k => BL.BREWS[k].rare && !stockIds.includes(k));
     h += `<div class="loot"><b>In stock today</b> · you have ${ui('coin')} ${S.coins}${here ? '' : '<br><i>Walk here to buy.</i>'}</div>` + stockIds.map(id => {
-      const b = BL.BREWS[id];
-      return `<div style="display:flex;gap:8px;align-items:center;margin-top:6px;${b.rare ? 'background:#fffbeb;border:1.5px solid #d97706;padding:4px 6px;border-radius:4px' : ''}">${ui(b.px, 24)}<span style="flex:1;font-size:14px"><b>${b.name}</b> · ${b.cost} coins ${b.rare ? '<span style="font:800 10px ui-monospace,monospace;background:#111;color:#facc15;padding:1px 5px">TODAY\'S SPECIAL</span>' : ''}<br><span class="cap">${b.what}</span></span>${here ? `<button class="btn ${S.coins >= b.cost ? 'gold' : 'alt'}" data-buy="${id}" ${S.coins >= b.cost ? '' : 'disabled'}>Buy</button>` : ''}</div>`;
+      const b = BL.BREWS[id], atCap = (S.brews[id] || 0) >= 99, canBuy = S.coins >= b.cost && !atCap;
+      return `<div style="display:flex;gap:8px;align-items:center;margin-top:6px;${b.rare ? 'background:#fffbeb;border:1.5px solid #d97706;padding:4px 6px;border-radius:4px' : ''}">${ui(b.px, 24)}<span style="flex:1;font-size:14px"><b>${b.name}</b> · ${b.cost} coins ${b.rare ? '<span style="font:800 10px ui-monospace,monospace;background:#111;color:#facc15;padding:1px 5px">TODAY\'S SPECIAL</span>' : ''}<br><span class="cap">${b.what}${atCap ? ' <i>(Max 99 held)</i>' : ''}</span></span>${here ? `<button class="btn ${canBuy ? 'gold' : 'alt'}" data-buy="${id}" ${canBuy ? '' : 'disabled'}>Buy</button>` : ''}</div>`;
     }).join('') + (otherRare.length ? `<div class="cap" style="margin-top:6px;color:#52525b">🔮 Rotating stock on other days: ${otherRare.map(k => `<b>${BL.BREWS[k].name}</b> (${BL.BREWS[k].cost}c)`).join(' · ')}</div>` : '');
   }
   const dLock = P && P.type === 'dungeon' ? (sel === MINE ? 'mine' : 'dungeons') : null;
@@ -1117,7 +1122,7 @@ function renderPanel() {
     const dl = uwDoorState(sel);
     if (dl && dl.open) {
       const beside = dist(unkey(S.at), unkey(sel)) <= 1;
-      h += `<div class="loot" style="background:#dcfce7;border:2px solid #16a34a;padding:6px 8px;color:#14532d"><b>🚇 ${dl.id} Tunnel Open!</b> Linked from the mainland side — ${beside ? `step straight through to <b>${esc(dl.label)}</b> for 0 moves!` : `walk beside this door to step straight through to <b>${esc(dl.label)}</b> for 0 moves.`}</div>`;
+      h += `<div class="loot" style="background:#dcfce7;border:2px solid #16a34a;padding:6px 8px;color:#14532d"><b>🚇 ${esc(dl.short)} Tunnel Open!</b> Linked from the mainland side — ${beside ? `step straight through to <b>${esc(dl.label)}</b> for 0 moves!` : `walk beside this door to step straight through to <b>${esc(dl.label)}</b> for 0 moves.`}</div>`;
       if (beside && shared && window.openExpContinent) h += `<div class="act"><button class="btn gold" id="uwStepBtn">🚇 Step Through to ${esc(dl.short)} (0 moves) →</button></div>`;
     }
   }
@@ -1160,8 +1165,10 @@ function renderPanel() {
   if ($('crossMainlandBtn')) $('crossMainlandBtn').onclick = () => {
     if (typeof BL_SYS !== 'undefined' && BL_SYS.load) {
       const st = BL_SYS.load(), dest = sel === '18,7' ? '40,31' : '19,28';
-      if (!st.visited || st.visited.length <= 2) {
-        st.at = dest; st.visited = Array.from(new Set([...(st.visited || []), dest])); BL_SYS.save(st);
+      const visList = BL.toArr ? BL.toArr(st.visited) : (st.visited || []);
+      const untouched = !visList.length || visList.every(k => ['20,28', '19,28', '21,28'].includes(k));
+      if (untouched) {
+        st.at = dest; st.visited = Array.from(new Set([...visList, dest])); BL_SYS.save(st);
       }
     }
     if (window.openExpContinent) window.openExpContinent();
@@ -1196,7 +1203,7 @@ function renderPanel() {
     if (!shared || !isActiveTab() || actionBusy || S.at !== sel) return;
     if (QE.reconcileLocal) QE.reconcileLocal();
     const id = b.dataset.buy, br = BL.BREWS[id];
-    if (!br || S.coins < br.cost) { renderAll(); return; }
+    if (!br || S.coins < br.cost || (S.brews[id] || 0) >= 99) { renderAll(); return; }
     actionBusy = true;
     pn.querySelectorAll('[data-buy]').forEach(x => x.disabled = true);
     try {
@@ -1208,7 +1215,7 @@ function renderPanel() {
         toast('Could not reach your account to spend coins. Try again.');
         return;
       }
-      S.brews[id] = (S.brews[id] || 0) + 1;
+      S.brews[id] = Math.min(99, (S.brews[id] || 0) + 1);
       const ok = await persist();
       if (!ok) {
         S.brews[id] = Math.max(0, (S.brews[id] || 1) - 1);
@@ -1686,7 +1693,7 @@ function openStoryScene(k) {
       panelAlt: 'Professor Cake in the Cakelab missing his left goggle with yellow sulphur on his sleeve',
       speaker: 'Professor Cake · Exhausted Caretaker',
       portrait: icon('prof'),
-      badge: '🥽 YOU SHOW HIM HIS SULPHUR-STAINED LEFT GOGGLE FROM (13,23)',
+      badge: '🥽 YOU SHOW HIM HIS SULPHUR-STAINED LEFT GOGGLE FROM THE VENT PIPE',
       body: `<p>Professor Cake freezes mid-stir, staring at the cracked goggle in your palm. All his bluster evaporates at once.</p>
         <p><i>“…You went down to the Vent Pipe, didn't you? I didn't want to put a thousand-year mistake on my students' shoulders. The Underworld Seal was failing, so I tried to patch it alone — and cracked it wider.”</i></p>`,
       choices: [
@@ -1806,13 +1813,13 @@ function openStoryScene(k) {
     const dl = uwDoorState(k);
     const canStep = !!(dl && dl.open && shared && window.openExpContinent && dist(unkey(S.at), unkey(k)) <= 1);
     ADV.storyPopup({
-      kicker: dl && dl.open ? `Underworld Shortcut · ${dl.id} UNLOCKED` : layerOf(k) ? 'Underworld · Sealed Passage' : 'Cakeland Border · Sealed Exit',
+      kicker: dl && dl.open ? `Underworld Shortcut · ${dl.short.toUpperCase()} PASSAGE` : layerOf(k) ? 'Underworld · Sealed Passage' : 'Cakeland Border · Sealed Exit',
       title: P.name,
       theme: dl && dl.open ? 'empathy' : layerOf(k) ? 'under' : 'dusk',
       pics: [{ src: icon(P.icon), w: 96, alt: P.name }],
-      badge: dl && dl.open ? `🚇 ${dl.id} OPEN · 0-MOVE PASSAGE TO ${dl.short.toUpperCase()}` : (DOOR_BADGE[k] || '🔒 SEALED FOR A LATER CHAPTER'),
+      badge: dl && dl.open ? `🚇 SHORTCUT OPEN · 0-MOVE PASSAGE TO ${dl.short.toUpperCase()}` : (DOOR_BADGE[k] || '🔒 SEALED FOR A LATER CHAPTER'),
       body: dl && dl.open
-        ? `<p>The heavy steel bolts have been thrown open from the mainland side! Warm air drifts through the illuminated passage leading directly to <b>${dl.label}</b> (${dl.dest}).</p>${canStep ? '' : '<p class="cap">Walk beside this door to step straight through for 0 moves.</p>'}`
+        ? `<p>The heavy steel bolts have been thrown open from the mainland side! Warm air drifts through the illuminated passage leading directly to <b>${dl.label}</b>.</p>${canStep ? '' : '<p class="cap">Walk beside this door to step straight through for 0 moves.</p>'}`
         : `<p>${P.text}</p>`,
       btn: canStep ? `🚇 Step Through to ${dl.short} (0 moves) →` : 'Note in field journal →',
       onAction: canStep ? () => stepThroughUwDoor(k) : undefined,
@@ -1843,7 +1850,7 @@ function spendMove() {   // normal moves first, then the teacher's extra ones (a
   S.moves--; return usedBonus ? 'bonus' : 'normal';
 }
 function knockOut(where, quiet) {
-  S.at = BL.HOME; S.camp = null; S.health = Math.max(1, Math.round(ADV.stats().hp / 4)); QE.tally('knockouts'); LOG('•', `Knocked out by ${String(where).replace(/<[^>]+>/g, '')}: back in the Cakelab on ${S.health} Health`);
+  S.at = BL.HOME; S.camp = null; S.health = Math.max(1, Math.round(ADV.stats().hp / 4)); S._justKo = true; QE.tally('knockouts'); LOG('•', `Knocked out by ${String(where).replace(/<[^>]+>/g, '')}: back in the Cakelab on ${S.health} Health`);
   if (!quiet) toast(`${where} knocks you out. You wake up in the Cakelab on ${S.health} Health. Missions and flashcards heal you.`);
 }
 const hurtMe = h => { if (FX().armour) h = Math.max(1, Math.round(h * (1 - FX().armour / 100))); h = S.shield ? Math.ceil(h / 2) : h; S.health = Math.max(S.calm ? 1 : 0, S.health - h); return h; };
@@ -1969,7 +1976,7 @@ async function arrive(k, from, mvKind) {
       const roll = Math.random();
       if (roll < .15) {
         const bid = BL.pickBrew ? BL.pickBrew(0) : 'slushie', br = BL.BREWS[bid];
-        S.brews[bid] = (S.brews[bid] || 0) + 1;
+        S.brews[bid] = Math.min(99, (S.brews[bid] || 0) + 1);
         LOG('•', `${P.name}: found ${br.name}`);
         toast(isSpring ? `The hot spring burps up a sealed bottle: ${ui(br.px)} <b>${br.name}</b>!` : `You fish a sealed bottle out of the puddle: ${ui(br.px)} <b>${br.name}</b>!`);
       } else if (roll < .52) {
@@ -2036,7 +2043,7 @@ async function openChest(k) {
   L.coins = coinsX(L.coins); S.coins = S.coins + L.coins;
   if (L.item) { QE.game.bag = QE.game.bag || []; QE.game.bag.push(L.item.id); QE.game.lastLoot = L.item.id; QE.gameChanged(); }
   if (QE.online && QE.user && QE.save) await Promise.resolve(QE.save(true)).catch(() => {});
-  if (L.brew) { S.brews = S.brews || {}; S.brews[L.brew] = (S.brews[L.brew] || 0) + 1; }
+  if (L.brew) { S.brews = S.brews || {}; S.brews[L.brew] = Math.min(99, (S.brews[L.brew] || 0) + 1); }
   let bit = 0; if (L.mimic) { bit = FX().mimic ? 0 : hurtMe(3); QE.tally('mimics'); } else QE.tally('chest_' + ch.t);
   const mimicKo = S.health === 0;
   LOG('•', L.mimic ? `Opened a mimic${bit ? `: bitten for ${bit}` : ' (spotted it)'}, +${L.coins} coins` : `Opened a ${C.name.toLowerCase()}: ${L.item ? L.item.name + ', ' : ''}+${L.coins} coins${L.brew ? ', ' + BL.BREWS[L.brew].name : ''}`);
@@ -2129,6 +2136,7 @@ function lockOtherTab() {
   tabLocked = true; shared = false; conn = 'other-tab';
   if ($('dunModal')) $('dunModal').classList.remove('on');
   if ($('spellModal')) $('spellModal').classList.remove('on');
+  if (window._blRoomKey) { document.removeEventListener('keydown', window._blRoomKey); window._blRoomKey = null; }
   QE.busy = false;
   gate('<b>Breadventure Land is open in another window.</b> This window is paused so your moves and items stay in sync. <button class="btn gold" id="takeOverBtn">Use this window instead</button>', 'wait');
   if ($('takeOverBtn')) $('takeOverBtn').onclick = async () => {
@@ -2185,6 +2193,12 @@ function lockOffline(step, e) {
 }
 let syncedWorldDay = null, savedHealth = null, savedBrews = {}, savedBonus = 0, persistChain = Promise.resolve();
 window.BL_SYNC_SAVED = () => { savedHealth = S.health; savedBonus = S.bonus || 0; savedBrews = Object.assign({}, S.brews || {}); };
+/* Mainland / dungeon / shop saves report failures here instead of silently swallowing them (free-move exploit) */
+window.BL_SAVE_FAILED = (step, e) => {
+  if (e && e.stale) { setTimeout(() => { persistChain = persistChain.then(recoverStale, recoverStale); }, 0); return; }
+  console.warn('Breadventure save failed', step, e);
+  if (shared) lockOffline(step || 'Saving to Breadventure Land', e);
+};
 async function recoverStale() {
   try {
     if (QE.reloadRemote) await QE.reloadRemote().catch(() => {});
@@ -2204,10 +2218,12 @@ function persist(extraOpts = {}) {
     const sMax = ADV.stats();
     const fields = { at: S.at, visited: S.visited.slice(), moves: Math.max(0, Math.min(10, S.moves - (S.bonus || 0))), bonus: S.bonus || null, camp: S.camp || null, dens: S.dens || {}, restDay: S.restDay || null, puddleDay: S.puddleDay || null, wrestleDay: S.wrestleDay || null, mana: S.mana || 0, shield: !!S.shield, lifted: S.lifted || [], delve: S.delve || {}, depth: S.depth || {}, under: !!S.under, aura: !!S.aura, fizz: !!S.fizz, calm: !!S.calm, titan: !!S.titan };
     const opts = { bonusSpent: (savedBonus || 0) - (S.bonus || 0) };
-    if (extraOpts.healthSet != null) {
-      fields.health = extraOpts.healthSet;
+    const koSet = S._justKo; S._justKo = false;
+    if (extraOpts.healthSet != null || koSet) {
+      const hs = extraOpts.healthSet != null ? extraOpts.healthSet : S.health;
+      fields.health = hs;
       opts.healthDelta = 0;
-      opts.healthSet = extraOpts.healthSet;
+      opts.healthSet = hs;
       opts.healthCap = sMax.hp;
     } else if (S.health !== savedHealth) {
       fields.health = S.health;
@@ -2235,7 +2251,12 @@ function persist(extraOpts = {}) {
         ADV.save();
         return true;
       } catch (e) {
-        if (e && e.stale) { await recoverStale(); return false; }
+        if (e && e.stale) {
+          /* refresh from the shared world only AFTER the caller has rolled back its local change, so the rollback can't
+             overwrite the fresh state (and corrupt the saved* baselines, e.g. deleting teacher-gifted bonus moves) */
+          setTimeout(() => { persistChain = persistChain.then(recoverStale, recoverStale); }, 0);
+          return false;
+        }
         if (i === 0) { await pause(600); continue; }
         console.warn('state not saved', e);
         lockOffline('Saving your move to Breadventure Land', e);
@@ -2285,8 +2306,12 @@ function fromShared() {
   if (S.chapter < 2 && S.rescueSeen) S.rescueSeen = false;   // rolled back to Chapter 1: show the rescue again when they really free him
   if (S.chapter < 3 && S.ch3Seen) S.ch3Seen = false;         // rolled back below Chapter 3: replay the Chapter 3 reveal when they earn it
   S.day = BL.dayNum(w.day); S.dayNo = S.day - BL.dayNum(w.started || w.day) + 1;
-  Object.assign(S, { at: st.at || BL.HOME, health: st.health, mana: st.mana || 0, moves: BL.movesOf(st), bonus: st.bonus || 0, visited: st.visited || [BL.HOME], lifted: st.lifted || [],
-    shield: !!st.shield, aura: !!st.aura, fizz: !!st.fizz, calm: !!st.calm, titan: !!st.titan, dens: st.dens || {}, delve: st.delve || {}, depth: st.depth || {}, under: !!st.under, brews: st.brews || {}, report: st.report || null, reportDay: st.reportDay || null, big: !!st.big,
+  const defHp = ADV.stats().hp || 15;
+  const rawVis = BL.toArr ? BL.toArr(st.visited) : (Array.isArray(st.visited) ? st.visited : []);
+  const rawLift = BL.toArr ? BL.toArr(st.lifted) : (Array.isArray(st.lifted) ? st.lifted : []);
+  const rawRep = st.report ? (BL.toArr ? BL.toArr(st.report) : (Array.isArray(st.report) ? st.report : [String(st.report)])) : null;
+  Object.assign(S, { at: st.at || BL.HOME, health: (st.health != null && isFinite(st.health)) ? st.health : defHp, mana: st.mana || 0, moves: BL.movesOf(st), bonus: st.bonus || 0, visited: rawVis.length ? rawVis : [BL.HOME], lifted: rawLift,
+    shield: !!st.shield, aura: !!st.aura, fizz: !!st.fizz, calm: !!st.calm, titan: !!st.titan, dens: st.dens || {}, delve: st.delve || {}, depth: st.depth || {}, under: !!st.under, brews: st.brews || {}, report: rawRep, reportDay: st.reportDay || null, big: !!st.big,
     camp: st.camp && st.camp.day === w.day && st.at === st.camp.k ? st.camp : null, restDay: st.restDay || null, puddleDay: st.puddleDay || null, wrestleDay: st.wrestleDay || null });
   /* Auto-rescue if a corrupted/legacy saved coordinate ever lands in water or out of bounds */
   { const [ac, ar] = unkey(S.at || BL.HOME); if (isNaN(ac) || isNaN(ar) || !inMap(ac, ar) || isWater(ac, ar) || (LAND[T_AT(ac, ar)] || {}).sealed) { S.at = BL.HOME; if (!S.visited.includes(BL.HOME)) S.visited.push(BL.HOME); } }
@@ -2333,8 +2358,9 @@ async function syncWorld() {
         ADV.save();
       }
     }
-    if (my && my.inbox && my.inbox.length) {
-      const msgs = my.inbox.slice();
+    const myInbox = my ? (BL.toArr ? BL.toArr(my.inbox) : (Array.isArray(my.inbox) ? my.inbox : [])) : [];
+    if (myInbox.length) {
+      const msgs = myInbox.slice();
       await BL.saveMine({ inbox: null }, { raw: true });
       msgs.forEach((m, i) => setTimeout(() => toast(esc(m)), i * 1200));
     }
@@ -2365,7 +2391,8 @@ async function claimPending() {
 async function applyOutbox() {
   const o = ADV.pending();
   if (!o || !(o.hp || o.mana || o.move)) return;
-  const st = BL.me(), s = ADV.stats(), extra = s.gear.fx.revise ? 1 : 0, moveFx = Math.min(1, s.gear.fx.move || 0);
+  const st = BL.me(); if (!st) return;
+  const s = ADV.stats(), extra = s.gear.fx.revise ? 1 : 0, moveFx = Math.min(1, s.gear.fx.move || 0);
   /* Day-1 players start with 6 moves (FIRST_MOVES); Frictionless Slippers add +1 to the move bank */
   const cap = Math.min(10, (st.joined === QE.TODAY ? BL.FIRST_MOVES : BL.MOVE_BANK + moveFx) + 1 + extra);
   const res = await BL.applyRevision({ hp: o.hp || 0, mana: o.mana || 0, move: o.move || 0, day: QE.TODAY, cap, maxHp: s.hp, maxMana: s.mana });
@@ -2501,9 +2528,10 @@ function showReport() {
   $('repClose').focus();
 }
 function showNewEmpathy() {
-  if (!ADV.storyPopup || !S.report || !Array.isArray(S.report)) return;
+  const repArr = BL.toArr ? BL.toArr(S.report) : (Array.isArray(S.report) ? S.report : []);
+  if (!ADV.storyPopup || !repArr.length) return;
   S.empathySeen = S.empathySeen || {};
-  const repTxt = S.report.join(' ');
+  const repTxt = repArr.join(' ');
   const fresh = Object.keys(BL.BOSS_STORY).filter(k => PLACES[k] && S.boss[k] === 0 && !S.empathySeen[k] && repTxt.includes(`${PLACES[k].name} is defeated!`));
   if (!fresh.length) return;
   const next = i => {
@@ -2611,7 +2639,7 @@ async function start(manual) {
     if (night) await BL.load();
     await applyOutbox();
     await claimPending();
-    { const inbox = BL.me().inbox; if (inbox && inbox.length) { const msgs = inbox.slice(); await BL.saveMine({ inbox: null }, { raw: true }); msgs.forEach((m, i) => setTimeout(() => toast(esc(m)), i * 1200)); } }
+    { const inbox = BL.toArr ? BL.toArr(BL.me() && BL.me().inbox) : ((BL.me() && Array.isArray(BL.me().inbox)) ? BL.me().inbox : []); if (inbox.length) { const msgs = inbox.slice(); await BL.saveMine({ inbox: null }, { raw: true }); msgs.forEach((m, i) => setTimeout(() => toast(esc(m)), i * 1200)); } }
     if (tabLocked) return;
     shared = true; conn = 'live'; lastSyncAt = Date.now();
     gate('');

@@ -107,7 +107,7 @@ const QE = (() => {
   };
   const UID_KEY = 'cbs.questing.uid';
   const blank = () => ({ v: 1, q: {}, cards: {}, weak: {}, xp: 0, correct: 0, hard: 0, subj: { Biology: 0, Chemistry: 0, Physics: 0 }, weeks: {}, ws: {}, dc: {}, missions: 0, unrusted: 0, earned: {}, hide: false, updatedAt: 0 });
-  const gblank = () => ({ nickPending: null, nickAt: 0, coins: 0, bag: [], lastLoot: null, days: {}, cd: {}, pool: { hp: 0, mana: 0 }, moveDay: null, tally: {}, seen: {}, look: null, eq: null, nick: null, updatedAt: 0 });
+  const gblank = () => ({ nickPending: null, nickAt: 0, coins: 0, bag: [], lastLoot: null, lastPendingClaim: null, days: {}, cd: {}, pool: { hp: 0, mana: 0 }, moveDay: null, tally: {}, seen: {}, look: null, eq: null, nick: null, updatedAt: 0 });
   const progKey = uid => 'specquiz.camp.' + (uid || 'anon');
   const gameKey = uid => 'cbs.questing.game.' + (uid || 'anon');
   const readProg = uid => Object.assign(blank(), ls.get(progKey(uid)) || {});
@@ -155,7 +155,11 @@ const QE = (() => {
     o.pool = addAnon
       ? { hp: Math.min(200, ((a.pool || {}).hp || 0) + ((b.pool || {}).hp || 0)), mana: Math.min(200, ((a.pool || {}).mana || 0) + ((b.pool || {}).mana || 0)) }
       : Object.assign({ hp: 0, mana: 0 }, newer.pool);   // the newer copy: the map may already have taken what was waiting
-    for (const k of ['look', 'eq', 'nick']) if (!o[k]) o[k] = a[k] || b[k] || null;
+    for (const k of ['look', 'eq', 'nick', 'lastPendingClaim', 'lastLoot']) if (!o[k]) o[k] = a[k] || b[k] || null;
+    if (addAnon && !o.nickPending && (a.nickPending || b.nickPending)) {
+      o.nickPending = a.nickPending || b.nickPending;
+      o.nickAt = Math.max(a.nickAt || 0, b.nickAt || 0);
+    }
     return o;
   }
 
@@ -201,6 +205,7 @@ const QE = (() => {
 
   function activeUid() { return FB.user ? FB.user.uid : (FB.known ? null : uid0); }
   function reconcileLocal() {
+    if (loadingUid) return false;
     const u = activeUid();
     const diskP = ls.get(progKey(u)), diskG = ls.get(gameKey(u));
     let changed = false;
@@ -218,6 +223,7 @@ const QE = (() => {
   }
   const bumpGame = () => { GAME.updatedAt = Math.max(Date.now(), (GAME.updatedAt || 0) + 1); };
   function writeLocal() {
+    if (loadingUid) return;
     const u = activeUid();
     const diskP = ls.get(progKey(u)), diskG = ls.get(gameKey(u));
     if (diskP) { PROG = mergeProg(Object.assign(blank(), diskP), PROG); cardsV++; }
@@ -226,7 +232,7 @@ const QE = (() => {
   }
   if (typeof window !== 'undefined' && window.addEventListener && !window.QE_PASSIVE) {
     window.addEventListener('storage', e => {
-      if (!e || !e.key) return;
+      if (!e || !e.key || loadingUid) return;
       const u = activeUid();
       if (e.key === progKey(u) || e.key === gameKey(u)) {
         if (reconcileLocal()) emit();
@@ -277,7 +283,7 @@ const QE = (() => {
   function pointSummary() { const o = {}; for (const k in POINT_QS) { const st = pointState(k); if (st.started) o[k] = st.rusty ? 'r' : st.secured ? 's' : 'l'; } return o; }
   const googleName = () => { const n = (FB.user && FB.user.displayName || 'Student').trim().split(/\s+/); return (n[0] + (n.length > 1 ? ' ' + n[n.length - 1][0] + '.' : '')).slice(0, 40); };
   function boardName() { return (GAME.nick && !checkName(GAME.nick) ? cleanName(GAME.nick) : googleName()).slice(0, 40); }
-  const isAdminUser = () => !!(FB.user && FB.user.email && (Array.isArray(window.ADMIN_EMAILS) ? window.ADMIN_EMAILS : ['culkincakebread@gmail.com', 'stem@elevenschool.com']).includes(FB.user.email));
+  const isAdminUser = () => !!(FB.user && FB.user.email && (Array.isArray(window.ADMIN_EMAILS) ? window.ADMIN_EMAILS : ['culkincakebread@gmail.com', 'stem@elevenschool.com']).some(e => String(e).toLowerCase() === String(FB.user.email).toLowerCase()));
   let lastRemoteSync = 0;
   async function reloadRemote(ms = 6000) {
     if (!FB.ok || !FB.user) return false;
@@ -305,7 +311,7 @@ const QE = (() => {
       try {
         const snap = window.CBSNet ? await CBSNet.fsGet('users', FB.user.uid, 3500) : await within(FB.db.collection('users').doc(FB.user.uid).get(), 3500);
         const data = (snap && snap.exists && snap.data()) || {};
-        if (data.specQuiz) { PROG = mergeProg(Object.assign(blank(), data.specQuiz), PROG); cardsV++; }
+        if (data.specQuiz) { PROG = mergeProg(Object.assign(blank(), data.specQuiz), PROG); cardsV++; if ('hide' in data.specQuiz) PROG.hide = !!data.specQuiz.hide; }
         if (data.questing) GAME = mergeGame(Object.assign(gblank(), data.questing), GAME, false);
         ls.set(progKey(FB.user.uid), PROG); ls.set(gameKey(FB.user.uid), GAME);
       } catch (e) { /* proceed with local merge if read times out */ }
@@ -379,15 +385,16 @@ const QE = (() => {
         if (FB.user !== u) return;
         const data = (snap.exists && snap.data()) || {};
         const remote = Object.assign(blank(), data.specQuiz || {}), remoteG = Object.assign(gblank(), data.questing || {});
+        const latestLocalP = readProg(u.uid), latestLocalG = readGame(u.uid);
         const anonG = readGame(null);
-        const hasAnonGame = !!(anonG.coins || (anonG.bag && anonG.bag.length) || (anonG.pool && (anonG.pool.hp || anonG.pool.mana)));
+        const hasAnonGame = !!(anonG.coins || (anonG.bag && anonG.bag.length) || (anonG.pool && (anonG.pool.hp || anonG.pool.mana)) || anonG.look || anonG.eq);
         const coinDelta = Math.max(0, (GAME.coins || 0) - (baseLocalG.coins || 0));
         const hpDelta = Math.max(0, ((GAME.pool || {}).hp || 0) - ((baseLocalG.pool || {}).hp || 0));
         const manaDelta = Math.max(0, ((GAME.pool || {}).mana || 0) - ((baseLocalG.pool || {}).mana || 0));
         const inFlightBag = (GAME.bag || []).filter(x => !(baseLocalG.bag || []).includes(x));
-        PROG = mergeProg(mergeProg(mergeProg(remote, baseLocalP), PROG), readProg(null)); cardsV++;
+        PROG = mergeProg(mergeProg(mergeProg(remote, latestLocalP), PROG), readProg(null)); cardsV++;
         if (data.specQuiz && 'hide' in data.specQuiz) PROG.hide = !!data.specQuiz.hide;   // respect admin unhiding
-        GAME = mergeGame(remoteG, baseLocalG, false);
+        GAME = mergeGame(remoteG, latestLocalG, false);
         if (coinDelta || hpDelta || manaDelta || inFlightBag.length) {
           GAME.coins = (GAME.coins || 0) + coinDelta;
           GAME.pool = { hp: Math.min(200, ((GAME.pool || {}).hp || 0) + hpDelta), mana: Math.min(200, ((GAME.pool || {}).mana || 0) + manaDelta) };
@@ -412,7 +419,8 @@ const QE = (() => {
         if (FB.user !== u) return;
         loadingUid = null;
         console.error('Questing load failed', e);
-        PROG = mergeProg(mergeProg(baseLocalP, PROG), readProg(null)); cardsV++; GAME = mergeGame(mergeGame(baseLocalG, GAME, false), readGame(null), true);
+        PROG = mergeProg(mergeProg(readProg(u.uid), PROG), readProg(null)); cardsV++; GAME = mergeGame(mergeGame(readGame(u.uid), GAME, false), readGame(null), true);
+        ls.del(progKey(null)); ls.del(gameKey(null));
         ls.set(UID_KEY, u.uid); uid0 = u.uid; writeLocal(); FB.status = 'error';
       }
     }
@@ -622,6 +630,7 @@ const QE = (() => {
      grade === 1 (Again) re-queues the card in SM-2 with interval 0, so it never awards XP/Health/mana/coins or advances d.n;
      each card key can only award rewards once per calendar day (prevents page-reload farming). */
   function recordCard(key, spec, grade, lootPick, due = true) {
+    refreshClock();
     const c = Object.assign({ c: 0, n: 0 }, (PROG.cards || {})[key]), notes = [], ok = grade >= 3;
     const before = spec && POINT_QS[spec] ? pointState(spec) : null;
     c.n++; c.s = spec || null;
@@ -727,7 +736,8 @@ const QE = (() => {
     } else if (!FB.user) {
       try { localStorage.setItem('cbs.free.missions', String((parseInt(localStorage.getItem('cbs.free.missions') || '0', 10) || 0) + 1)); } catch (e) {}
     }
-    PROG.missions++; PROG.updatedAt = Date.now();
+    if (countDay) PROG.missions++;
+    PROG.updatedAt = Date.now();
     if (right) earn({ mana: Math.floor(right / 3) });
     GAME.coins = (GAME.coins || 0) + coins;
     if (loot) { GAME.bag = [...new Set([...(GAME.bag || []), loot])]; GAME.lastLoot = loot; }
@@ -748,6 +758,7 @@ const QE = (() => {
 
   /* ---------- the class board (Realtime Database, signed-in only) ---------- */
   function board() {
+    refreshClock();
     if (!FB.rtdb || !FB.user) return Promise.reject(new Error(FB.user ? 'offline' : 'signin'));
     return rtGet('specQuizBoard', 12000).then(val => {
       const v = val || {};

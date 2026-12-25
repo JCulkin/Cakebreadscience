@@ -99,7 +99,8 @@ function worldSVG(under, names) {
     }
     if (P) {
       const big = P.type === 'worldboss' ? 58 : P.type === 'boss' ? 52 : ['cage', 'locked'].includes(P.type) || P.icon === 'reactor' ? 40 : P.type === 'monster' ? 34 : 38;
-      things += `<a href="#pl-${k.replace(',', '-')}"><title>${esc(P.name)} (${k})</title><ellipse cx="${x}" cy="${y + big / 2 - 6}" rx="${big / 2.6}" ry="4" fill="#0003"/>${im(ic(P.icon, P.type === 'monster' ? P.col : undefined), x - big / 2, y - big / 2 - 4, big)}</a>`;
+      const plHref = ['boss', 'worldboss'].includes(P.type) ? `?view=bestiary#pl-${k.replace(',', '-')}` : P.type === 'monster' ? '?view=bestiary#gal-monsters' : P.type === 'dungeon' ? '?view=gear#gal-dungeons' : `#pl-${k.replace(',', '-')}`;
+      things += `<a href="${plHref}"><title>${esc(P.name)} (${k})</title><ellipse cx="${x}" cy="${y + big / 2 - 6}" rx="${big / 2.6}" ry="4" fill="#0003"/>${im(ic(P.icon, P.type === 'monster' ? P.col : undefined), x - big / 2, y - big / 2 - 4, big)}</a>`;
       if (P.type === 'boss') things += `<rect x="${x - 20}" y="${y + 16}" width="40" height="6" fill="#fff" stroke="#111" stroke-width="1.2"/><rect x="${x - 19.4}" y="${y + 16.6}" width="38.8" height="4.8" fill="#e11d48"/>`;
       if (P.type === 'monster') things += `<rect x="${x - 13}" y="${y + 13}" width="26" height="5" fill="#fff" stroke="#111"/><rect x="${x - 12.5}" y="${y + 13.5}" width="25" height="4" fill="#f59e0b"/>`;
       if (P.type === 'locked') things += im(ic('lock'), x + 7, y - 24, 14);
@@ -1005,13 +1006,11 @@ window.SC = (() => {
       if (id === 'museum_bundles' && typeof BL_END !== 'undefined' && BL_END.openMuseumBundles) {
         const m = document.createElement('div');
         m.className = 'advstory'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true');
-        m.onclick = ev => { if (ev.target === m) m.remove(); };
+        m.onclick = ev => { if (ev.target === m || (ev.target.closest && ev.target.closest('#mbClose'))) m.remove(); };
         const bx = document.createElement('div');
         bx.className = 'bx'; bx.style.cssText = 'max-width:720px;width:min(94vw,720px);padding:0;overflow:hidden;border:3px solid #111';
         m.appendChild(bx); document.body.appendChild(m);
         BL_END.openMuseumBundles(bx);
-        const origClose = bx.querySelector('#mbClose');
-        if (origClose) origClose.onclick = () => m.remove();
         return;
       }
       if (id === 'shop_tuck') {
@@ -1021,7 +1020,7 @@ window.SC = (() => {
         let simDay = '2026-12-16';
         const drawTuck = () => {
           const dObj = new Date(simDay + 'T12:00:00Z');
-          const dowName = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][dObj.getDay()];
+          const dowName = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][dObj.getUTCDay()];
           const ids = BL.tuckStockToday ? BL.tuckStockToday(dObj) : Object.keys(BL.BREWS);
           const other = Object.keys(BL.BREWS).filter(k => BL.BREWS[k].rare && !ids.includes(k));
           m.innerHTML = `<div class="bx" style="max-width:600px;width:min(94vw,600px);padding:0;overflow:hidden;border:3px solid #111;background:#fffdf5">
@@ -1404,7 +1403,14 @@ window.SC = (() => {
   /* Part 1 Decisions Interactive Review Store + Sticky Dock */
   const RKEY = 'cbs.bv.review.v21';
   let rStore = { v: {}, n: {}, s: {} };
-  try { rStore = Object.assign(rStore, JSON.parse(localStorage.getItem(RKEY) || '{}')); } catch (e) {}
+  try {
+    const parsed = JSON.parse(localStorage.getItem(RKEY) || '{}');
+    if (parsed && typeof parsed === 'object') {
+      if (parsed.v && typeof parsed.v === 'object' && !Array.isArray(parsed.v)) rStore.v = parsed.v;
+      if (parsed.n && typeof parsed.n === 'object' && !Array.isArray(parsed.n)) rStore.n = parsed.n;
+      if (parsed.s && typeof parsed.s === 'object' && !Array.isArray(parsed.s)) rStore.s = parsed.s;
+    }
+  } catch (e) {}
   const saveR = () => { try { localStorage.setItem(RKEY, JSON.stringify(rStore)); } catch (e) {} };
   const syncRev = () => {
     const cards = document.querySelectorAll('[data-rvid]');
@@ -1455,6 +1461,7 @@ window.SC = (() => {
     saveR(); syncRev();
   };
   if ($('rvResetBtn')) $('rvResetBtn').onclick = () => {
+    if (!confirm('Reset all Keep / Tweak / Cut votes and notes?')) return;
     rStore = { v: {}, n: {}, s: {} };
     saveR(); syncRev();
   };
@@ -1481,7 +1488,7 @@ window.SC = (() => {
       ...(secNotes.length ? ['', 'SECTION NOTES:', ...secNotes] : [])
     ].join('\n');
     navigator.clipboard
-      ? navigator.clipboard.writeText(out).then(() => { if (btnEl) { btnEl.textContent = 'Copied ✓'; setTimeout(() => { btnEl.textContent = resetLbl; }, 1800); } })
+      ? navigator.clipboard.writeText(out).then(() => { if (btnEl) { btnEl.textContent = 'Copied ✓'; setTimeout(() => { btnEl.textContent = resetLbl; }, 1800); } }).catch(() => prompt('Copy review feedback:', out))
       : prompt('Copy review feedback:', out);
   }
   if ($('rvCopyBtn')) $('rvCopyBtn').onclick = () => copyAllReviewFeedback($('rvCopyBtn'), '📋 Copy Review Feedback');

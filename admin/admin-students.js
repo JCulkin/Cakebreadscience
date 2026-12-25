@@ -194,6 +194,7 @@ async function deleteStudent(uid, msgEl) {
   delete GM.access[uid];
   refreshStudentLists();
   if (typeof BL !== 'undefined') { if (BL.states) delete BL.states[uid]; if (BL.pubs) delete BL.pubs[uid]; }
+  if (typeof BL_EXP_DATA !== 'undefined') delete BL_EXP_DATA[uid];
   if (typeof PP_ADM !== 'undefined' && PP_ADM.checks) delete PP_ADM.checks[uid];
   Object.values((TCH.data && TCH.data.assign) || {}).forEach(a => { if (a && a.students) delete a.students[uid]; });
   computeHomework();
@@ -248,7 +249,8 @@ async function drawChar(s) {
     if (it && it.two && shown.has(id)) return '';
     if (it) shown.add(id);
     return `<div class="crow"><span class="cslot">${it && it.two ? 'Both hands' : sl.name}</span>${it ? `<img class="px" src="${pic(id)}" alt=""><span><b>${esc(it.name)}</b> <span class="tag">${ADV_TAG(it)}</span>${it.s ? ` <span class="small" style="color:${ADV_SETS[it.s].col};font-weight:700">${ADV_SETS[it.s].name}</span>` : ''}<br><span class="small">${statTxt(it) || 'no stats'}${ADV_FX_TXT(it.fx).map(f => ' · ★ ' + esc(f)).join('')}</span></span>` : '<span class="muted small">nothing</span>'}</div>`; }).join('');
-  const bag = [...new Set([...ADV_ITEMS.filter(i => i.from === 'Starter outfit').map(i => i.id), ...(g.bag || [])])].map(id => ADV_BY[id]).filter(Boolean);
+  const rawBag = Array.isArray(g.bag) ? g.bag : Object.values(g.bag || {});
+  const bag = [...new Set([...ADV_ITEMS.filter(i => i.from === 'Starter outfit').map(i => i.id), ...rawBag])].map(id => ADV_BY[id]).filter(Boolean);
   const RK = { common: 0, uncommon: 1, rare: 2, lowkey: 3, unhinged: 4, legend: 5 };
   bag.sort((a, b) => RK[b.r] - RK[a.r] || (b.lv || 1) - (a.lv || 1));
   const last = g.lastLoot && ADV_BY[g.lastLoot];
@@ -272,7 +274,7 @@ async function drawChar(s) {
       ${pub ? `<tr><td>Last map visit</td><td>${ago(pub.t)} · stats then: 💪 ${pub.str} ❤ ${pub.hp} ✨ ${pub.mag}, level ${pub.lvl}</td></tr>` : ''}</table>
       ${st.report ? `<details style="margin-top:8px"${st.reportDay === w.day ? ' open' : ''}><summary><b>Their last night's report</b> <span class="small muted">(${esc(st.reportDay || '')})</span></summary><div class="crep">${BL.safeReport(st.report).join('')}</div></details>` : ''}`;
   }
-  const log = (g.log || []).slice().reverse();
+  const log = (Array.isArray(g.log) ? g.log : Object.values(g.log || {})).slice().reverse();
   el.innerHTML = `<h3 style="margin-top:0">Their character</h3>
     <div class="cfig"><img class="px" src="${PIXEL.figure(eq, look)}" alt="" style="${set ? `background:${set.col}22` : ''}">
       <div><b style="font-size:20px">${esc(s.nick || s.name)}</b><div class="small muted">“${set ? set.title : 'Side Quest Enjoyer'}”</div>
@@ -320,7 +322,7 @@ function openStudent(uid) {
       <div class="card"><h3 style="margin-top:0">Last 14 days</h3>${stripHtml(s.d14)}<p class="small muted" style="margin-top:4px">Green = mission, blue = flashcards. Last 7 days: ${s.m7} missions, ${s.c7} cards.</p></div>
       <div class="card"><h3 style="margin-top:0">Topics</h3><div class="legend"><span style="--c:var(--s)">Secured</span><span style="--c:var(--r)">Rusty</span><span style="--c:var(--l)">Learning</span></div><table>${topicBars(s.a)}</table></div>
       ${s.weak.length ? `<div class="card"><h3 style="margin-top:0">Flashcards they found hard</h3><p>${s.weak.map(k => `<span class="tag">${esc(k)}</span>`).join(' ')}</p></div>` : ''}
-      ${missed.length ? `<div class="card"><h3 style="margin-top:0">Questions they get wrong most</h3><table>${missed.map(([id, x]) => { const q = QBYID[id]; return `<tr><td class="small"><b>${esc(id)}</b> ${q ? esc(strip(q.q || '(calculation)')).slice(0, 140) : ''}</td><td class="n small">${Number(x.r) || 0}/${Number(x.n) || 0} right</td></tr>`; }).join('')}</table></div>` : ''}`
+      ${missed.length ? `<div class="card"><h3 style="margin-top:0">Questions they get wrong most</h3><table>${missed.map(([id, x]) => { const q = QBYID[id]; return `<tr><td class="small"><b>${esc(id)}</b> ${q ? esc(strip(q.q || '(calculation)').slice(0, 140)) : ''}</td><td class="n small">${Number(x.r) || 0}/${Number(x.n) || 0} right</td></tr>`; }).join('')}</table></div>` : ''}`
     : '<p class="muted" style="margin:12px 0">Hasn\'t played Breadventure Land yet.</p>'}
     <div class="card"><h3 style="margin-top:0">Other tools</h3><p>Flashcards studied (all time): <b>${s.fc}</b><br>Revision notes read: ${(() => { const nr = s.notesRead || []; if (!nr.length) return '<span class="muted">none</span>'; const fmtK = k => { const m = String(k).match(/^(biology|chemistry|physics)[/_]([0-9]+[a-z]?)$/i); return m ? m[1][0].toUpperCase() + m[1].slice(1).toLowerCase() + ' ' + m[2] : k; }; return `<b>${nr.length}</b> (${nr.map(([k, ts]) => `<span title="Marked read ${new Date(ts).toLocaleDateString('en-GB')}">${esc(fmtK(k))}</span>`).join(', ')})`; })()}<br>Spec tracker, rated confident: Biology ${s.trk[0] ?? '–'}% · Chemistry ${s.trk[1] ?? '–'}% · Physics ${s.trk[2] ?? '–'}%${[['Biology 6-markers', 'biology', '/printables/booklets/biology-6-markers/learned.html'], ['Chemistry 6-markers', 'chemistry', '/printables/booklets/chemistry-6-markers/learned.html'], ['Physics 6-markers', 'physics', '/interactive/physics-long-answer/learned.html']].map(([lbl, key, path]) => { const p = s.raw.longAnswersSummary && s.raw.longAnswersSummary[key]; const lnk = `<a href="${path}?uid=${encodeURIComponent(s.uid)}" target="_blank">Learning bank →</a>`; return `<br>${lbl}: ` + (p ? `<b>${Number(p.attempted) || 0}</b> attempted · <b>${Number(p.firstMarks) || 0}/${Number(p.possibleMarks) || 0}</b> first-answer marks · <b>${Number(p.learnedPoints) || 0}</b> points learned · ${lnk}` : `none · ${lnk}`); }).join('')}</p></div>
     ${dangerCard}`;

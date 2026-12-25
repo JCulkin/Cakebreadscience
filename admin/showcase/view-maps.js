@@ -146,9 +146,12 @@ window.SC_VIEWS.maps = function() {
   }
 
   const others = places.filter(([, P]) => !['boss', 'monster', 'dungeon', 'worldboss'].includes(P.type));
-  sec('gal-places', 'Micro-Shops, Oddities, Secret Coves & Landmarks', 'all 5 mainland micro-shops, 6 oddities, 3 coves & Chapters 1–2 places', `
+  const shopCount = hasExp ? Object.keys(BL_DUN.SHOPS).length : 5;
+  const shopItemCount = hasExp ? Object.values(BL_DUN.SHOPS).reduce((n, sh) => n + (sh.stock ? sh.stock.length : 0), 0) : 10;
+  const oddCount = hasExp ? Object.keys(BL_DUN.ODDITIES).length : 6;
+  sec('gal-places', 'Micro-Shops, Oddities, Secret Coves & Landmarks', `all ${shopCount} mainland micro-shops, ${oddCount} oddities, 3 coves & Chapters 1–2 places`, `
     ${hasExp ? `
-      <h3>5 Zone Micro-Shops (10 Unique Items)</h3>
+      <h3>${shopCount} Zone Micro-Shops (${shopItemCount} Stock Entries)</h3>
       <div class="grid" style="--w:380px">${Object.entries(BL_DUN.SHOPS).map(([id, sh]) => {
         const poi = BL_EXP.POIS.find(p => p.shop === id);
         return `<div class="card"><div style="display:flex;justify-content:space-between"><h3 style="margin:0">${poi ? poi.ic + ' ' : ''}${esc(sh.name)}</h3>${poi ? `<code>${poi.c},${poi.r}</code>` : ''}</div>
@@ -156,7 +159,7 @@ window.SC_VIEWS.maps = function() {
           <table style="margin-top:6px">${sh.stock.map(it => `<tr><td><b>${esc(it.name)}</b><div class="small muted">${esc(it.desc)}</div></td><td class="n"><b>${it.cost}c</b></td></tr>`).join('')}</table></div>`;
       }).join('')}</div>
 
-      <h3>6 Interactive Roadside Oddities (+10c daily) &amp; 3 Secret Treasure Coves (+60c daily)</h3>
+      <h3>${oddCount} Interactive Roadside Oddities (+10c daily) &amp; 3 Secret Treasure Coves (+60c daily)</h3>
       <div class="grid" style="--w:380px">${Object.entries(BL_DUN.ODDITIES).map(([id, o]) => {
         const poi = BL_EXP.POIS.find(p => p.odd === id);
         return `<div class="card"><div style="display:flex;justify-content:space-between"><b>❓ ${esc(o.title)}</b>${poi ? `<code>${poi.c},${poi.r}</code>` : ''}</div>
@@ -165,7 +168,7 @@ window.SC_VIEWS.maps = function() {
       }).join('')}</div>
       <div class="grid" style="--w:300px;margin-top:10px">
         ${BL_EXP.POIS.filter(p => p.cove).map(c => `<div class="card"><div style="display:flex;justify-content:space-between"><b>${c.ic} ${esc(c.name)}</b><code>${c.c},${c.r}</code></div><p class="small" style="margin-top:4px">${esc(c.desc)}</p></div>`).join('')}
-        <div class="card" style="border-left:6px solid #34d399"><div style="display:flex;justify-content:space-between"><b>🌿 Equilibrium Valley Spring</b><code>21,12</code></div><p class="small" style="margin-top:4px">Daily +2 Bonus Moves (+3 Mana for Bunsen Baristas) at the Equilibrium waterfall.</p></div>
+        <div class="card" style="border-left:6px solid #34d399"><div style="display:flex;justify-content:space-between"><b>🌿 Equilibrium Valley Spring</b><code>22,12</code></div><p class="small" style="margin-top:4px">Daily random +8 HP heal or +25c glacial mineral crystal (+3 Mana for Bunsen Baristas) at the Equilibrium waterfall.</p></div>
       </div>
     ` : ''}
     <h3>Chapters 1–2 Live Places</h3>
@@ -227,13 +230,14 @@ window.SC_VIEWS.maps = function() {
       svg.querySelectorAll('[data-livek]').forEach(el => el.onclick = () => {
         if (cDrag) return;
         const P = BL.PLACES[el.dataset.livek]; if (!P) return;
-        info.innerHTML = `<b>🏝️ Live Cakeland · ${esc(P.name)}</b> (square <code>${el.dataset.livek}</code>) — ${esc(P.text)} <a href="#pl-${el.dataset.livek.replace(',', '-')}" style="font-weight:700;margin-left:6px">Jump to entry ↓</a>`;
+        const plHref = ['boss', 'worldboss'].includes(P.type) ? `?view=bestiary#pl-${el.dataset.livek.replace(',', '-')}` : P.type === 'monster' ? '?view=bestiary#gal-monsters' : P.type === 'dungeon' ? '?view=gear#gal-dungeons' : `#pl-${el.dataset.livek.replace(',', '-')}`;
+        info.innerHTML = `<b>🏝️ Live Cakeland · ${esc(P.name)}</b> (square <code>${el.dataset.livek}</code>) — ${esc(P.text)} <a href="${plHref}" style="font-weight:700;margin-left:6px">Jump to entry ↓</a>`;
       });
       svg.querySelectorAll('[data-poi]').forEach(el => el.onclick = () => {
         if (cDrag) return;
         const p = BL_EXP.POIS[+el.dataset.poi]; if (!p) return;
         const b = BL_EXP.biomeAt(p.c, p.r), m = EXP_BIOME_META[b] || { name: b };
-        const secLink = p.boss ? '#gal-bosses' : p.den ? '#gal-monsters' : p.dun ? '#gal-dungeons' : p.shop || p.odd || p.cove ? '#gal-places' : p.firstlab ? '#plot' : '#gal-zones';
+        const secLink = p.boss ? '?view=bestiary#gal-bosses' : p.den ? '?view=bestiary#gal-monsters' : p.dun ? '?view=gear#gal-dungeons' : p.shop || p.odd || p.cove ? '#gal-places' : p.firstlab ? '?view=story#plot' : '#gal-zones';
         info.innerHTML = `<b>${p.ic} ${esc(p.name)}</b> <code>(${p.c},${p.r})</code> · <span class="tag">${esc(m.name)}</span> — ${esc(p.desc)} <a href="${secLink}" style="font-weight:700;margin-left:6px">See in Gallery ↓</a>`;
       });
       svg.querySelectorAll('[data-gate]').forEach(el => el.onclick = () => {

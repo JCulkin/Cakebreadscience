@@ -214,10 +214,10 @@ try { if (localStorage.getItem('cbs.plain') === '1' && /[?&](?:point|sub|subs)=/
 <script src="/js/diagq.js"></script>
 <script src="/js/course.js"></script>
 <script src="/quiz/cards.js"></script>
-<script src="questing-engine.js?v=20261224"></script>
-<script src="adventurer-items.js?v=20261219"></script>
-<script src="adventurer-pixel.js?v=20261219"></script>
-<script src="adventurer-shell.js?v=20261224b"></script>
+<script src="questing-engine.js?v=20261225"></script>
+<script src="adventurer-items.js?v=20261225"></script>
+<script src="adventurer-pixel.js?v=20261225"></script>
+<script src="adventurer-shell.js?v=20261225"></script>
 <script src="/js/school.js"></script>
 <script src="misconceptions.js?v=20261214b"></script>
 <script>
@@ -396,8 +396,9 @@ function show() {
   MS.opts = opts; MS.picked = -1;
   $('repBtn').disabled = REPORTED.has(q.id); $('repBtn').innerHTML = REPORTED.has(q.id) ? `${ui('flag', 13)} Reported, thank you` : `${ui('flag', 13)} Report this question`;
   $('repBox').classList.add('hidden'); $('repBox').innerHTML = '';
-  const fightEl = $('fight');
-  const topY = fightEl ? Math.max(0, fightEl.getBoundingClientRect().top + window.scrollY - 8) : 0;
+  const fightEl = $('fight'), navEl = document.querySelector('.advnav');
+  const navH = (navEl ? navEl.offsetHeight : 0) + 8;
+  const topY = fightEl ? Math.max(0, fightEl.getBoundingClientRect().top + window.scrollY - navH) : 0;
   if (window.scrollY > topY + 12) window.scrollTo({ top: topY, behavior: 'smooth' });
 }
 $('opts').addEventListener('click', e => {
@@ -471,12 +472,12 @@ $('nextBtn').onclick = () => {
 };
 /* keys: A–D or 1–4 to answer (T / F for true-false), Enter or → for next */
 document.addEventListener('keydown', e => {
-  if ($('fight').classList.contains('hidden') || e.ctrlKey || e.metaKey || e.altKey || /TEXTAREA|INPUT/.test(e.target.tagName)) return;
+  if (!MS || $('fight').classList.contains('hidden') || document.querySelector('.advstory, .cbs-year-bg, #cbs-savefail-overlay') || e.ctrlKey || e.metaKey || e.altKey || /TEXTAREA|INPUT/.test((e.target && e.target.tagName) || '')) return;
   const os = [...$('opts').children], k = e.key.toLowerCase();
   let i = MS.keys === '1234' ? os.findIndex(o => o.textContent.slice(1).trim().toLowerCase() === k) : 'abcd'.indexOf(k); if (i < 0) i = '1234'.indexOf(k);
   if (os.length === 2 && (k === 't' || k === 'f')) i = k === 't' ? 0 : 1;
   if (i >= 0 && i < os.length && !os[i].disabled) { e.preventDefault(); os[i].click(); }
-  else if ((k === 'arrowright' || (k === 'enter' && document.activeElement !== $('nextBtn') && !/BUTTON|A/.test(document.activeElement.tagName))) && !$('nextBtn').classList.contains('hidden')) { e.preventDefault(); $('nextBtn').click(); }
+  else if ((k === 'arrowright' || (k === 'enter' && document.activeElement !== $('nextBtn') && !/BUTTON|A/.test((document.activeElement && document.activeElement.tagName) || ''))) && !$('nextBtn').classList.contains('hidden')) { e.preventDefault(); $('nextBtn').click(); }
 });
 
 /* results: real progress (saved), plus loot and coins for the adventurer */

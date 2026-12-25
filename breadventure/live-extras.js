@@ -176,9 +176,9 @@ window.BL_LIVE = (() => {
     },
     {
       scene: '⚡ Electrical Circuit Overheating',
-      q: 'A filament lamp circuit starts getting unusually warm while you pause to write down a result. What is the best practical habit?',
+      q: 'A fixed-resistor circuit starts getting unusually warm while you pause to write down a result. What is the best practical habit?',
       opts: [
-        { t: 'Switch off the power supply between readings so resistance doesn\'t drift with heating', ok: true },
+        { t: 'Switch off the power supply between readings so temperature stays constant', ok: true },
         { t: 'Turn the voltage up to maximum so it reaches steady temperature faster', ok: false },
         { t: 'Pour cold water over the variable resistor to cool it down', ok: false }
       ],
@@ -187,7 +187,11 @@ window.BL_LIVE = (() => {
   ];
 
   async function grantRoamerPrize(win, rm, ctx, summaryHtml) {
+    if (ctx._roamerPrized) return;
+    ctx._roamerPrized = true;
     const { S, ADV, BL, QE, ADV_ITEMS, coinsX, ui, persist, LOG, renderAll } = ctx;
+    const isSh = () => (ctx.isShared ? ctx.isShared() : ctx.shared);
+    if (!isSh() || !ctx.isActiveTab()) { ctx._roamerPrized = false; return; }
     const lvl = ADV.stats().l;
     let got = [];
     if (win) {
@@ -197,7 +201,7 @@ window.BL_LIVE = (() => {
       const nb = Math.random() < .35 ? 2 : 1;
       for (let n = 0; n < nb; n++) {
         const b = BL.pickBrew ? BL.pickBrew(0.08) : 'slushie';
-        S.brews[b] = (S.brews[b] || 0) + 1;
+        S.brews[b] = Math.min(99, (S.brews[b] || 0) + 1);
         got.push(`${ui(BL.BREWS[b].px, 15)} ${BL.BREWS[b].name}`);
       }
       if (Math.random() < .12) {
@@ -209,12 +213,12 @@ window.BL_LIVE = (() => {
           got.push(`${ui('chest', 15)} ${esc(it.name)}`);
         }
       }
-      QE.tally('wrestle_win');
+      QE.tally(rm && rm.id === 'flex' ? 'wrestle_win' : 'roam_win');
       if (QE.mark && rm && rm.id) QE.mark('roam:' + rm.id);
       LOG('•', `Passed ${rm.name}'s challenge: ${got.map(g => g.replace(/<[^>]+>/g, '').trim()).join(', ')}`);
     } else {
       S.coins = S.coins + 3;
-      QE.tally('wrestle_loss');
+      QE.tally(rm && rm.id === 'flex' ? 'wrestle_loss' : 'roam_loss');
       LOG('•', `Tried ${rm.name}'s challenge (+3 coins)`);
     }
     QE.gameChanged();
@@ -242,6 +246,8 @@ window.BL_LIVE = (() => {
     if (!isSh() || !isActiveTab() || roamerBusy || S.wrestleDay === QE.TODAY) return;
     if (S.at !== roamK()) { toast(`<b>${esc(rm.name)}</b> just wandered onto a nearby square — catch up!`); renderAll(); return; }
     roamerBusy = true;
+    const prevWrestleDay = S.wrestleDay;
+    ctx._roamerPrized = false;
     let lockedOk = false;
     try {
       S.wrestleDay = QE.TODAY;
@@ -249,7 +255,7 @@ window.BL_LIVE = (() => {
     } finally {
       roamerBusy = false;
     }
-    if (!lockedOk) { S.wrestleDay = null; renderAll(); return; }
+    if (!lockedOk) { S.wrestleDay = prevWrestleDay; renderAll(); return; }
 
     QE.busy = true;
     const body = document.getElementById('dunBody'), m = document.getElementById('dunModal');
@@ -273,6 +279,7 @@ window.BL_LIVE = (() => {
           </div>
           <div id="wrFb"></div>`;
         body.querySelectorAll('[data-dv]').forEach(b => b.onclick = () => {
+          if (!isSh() || !isActiveTab()) return;
           const pickedValid = b.dataset.dv === '1', ok = pickedValid === cur.valid;
           body.querySelectorAll('[data-dv]').forEach(x => { x.disabled = true; if ((x.dataset.dv === '1') === cur.valid) x.classList.add('right'); });
           if (!ok) b.classList.add('wrong');
@@ -281,9 +288,10 @@ window.BL_LIVE = (() => {
           const done = idx >= picks.length;
           document.getElementById('wrFb').innerHTML = `<div class="dx"><b class="${ok ? 'good' : 'bad'}">${ok ? 'Sharp eye!' : 'Dave nearly had you!'}</b> ${esc(cur.why)}</div>
             <button class="btn gold" id="wrNext">${done ? 'See verdict →' : 'Next bottle →'}</button>`;
-          document.getElementById('wrNext').onclick = () => done
-            ? grantRoamerPrize(score >= 2, rm, ctx, `<p>${score >= 2 ? `You spotted <b>${score}/3</b> of Dave's claims! He grumbles, tips his purple hat, and hands over the genuinely good brews from his inside pocket.` : `You only spotted <b>${score}/3</b> — Dave snaps his trench coat shut with a wink and vanishes behind a hedge.`}</p>`)
-            : draw();
+          document.getElementById('wrNext').onclick = ev => {
+            if (done) { ev.currentTarget.disabled = true; grantRoamerPrize(score >= 2, rm, ctx, `<p>${score >= 2 ? `You spotted <b>${score}/3</b> of Dave's claims! He grumbles, tips his purple hat, and hands over the genuinely good brews from his inside pocket.` : `You only spotted <b>${score}/3</b> — Dave snaps his trench coat shut with a wink and vanishes behind a hedge.`}</p>`); }
+            else draw();
+          };
           document.getElementById('wrNext').focus();
         });
       };
@@ -326,6 +334,7 @@ window.BL_LIVE = (() => {
         if (vc) vc.onclick = () => { picked.clear(); capHint = ''; draw(); };
         const vb = document.getElementById('vVerify');
         if (vb) vb.onclick = () => {
+          if (!isSh() || !isActiveTab() || submitted) return;
           submitted = true;
           let exact = true, rightHits = 0;
           tiles.forEach((t, i) => {
@@ -336,7 +345,7 @@ window.BL_LIVE = (() => {
           draw();
           document.getElementById('wrFb').innerHTML = `<div class="dx"><b class="${win ? 'good' : 'bad'}">${exact ? 'BEEP-BOOP! 100% HUMAN SCIENTIST VERIFIED!' : win ? 'CLOSE ENOUGH — VERIFICATION ACCEPTED (3/4)!' : 'ACCESS DENIED! CAPTCHA FAILED.'}</b> ${esc(pz.why)}</div>
             <button class="btn gold" id="wrNext">Collect machine output →</button>`;
-          document.getElementById('wrNext').onclick = () => grantRoamerPrize(win, rm, ctx, `<p>${win ? 'V.E.N.D.-0\'s brass flap clunks open with a proud chime, dispensing coins and vintage brews!' : 'V.E.N.D.-0 prints a tiny paper receipt reading "REVISE & RETRY TOMORROW" and clanks away across the grass.'}</p>`);
+          document.getElementById('wrNext').onclick = ev => { ev.currentTarget.disabled = true; grantRoamerPrize(win, rm, ctx, `<p>${win ? 'V.E.N.D.-0\'s brass flap clunks open with a proud chime, dispensing coins and vintage brews!' : 'V.E.N.D.-0 prints a tiny paper receipt reading "REVISE & RETRY TOMORROW" and clanks away across the grass.'}</p>`); };
           document.getElementById('wrNext').focus();
         };
       };
@@ -359,6 +368,7 @@ window.BL_LIVE = (() => {
           <div class="dopts">${opts.map((o, j) => `<button class="dopt" data-sf="${j}">${esc(o.t)}</button>`).join('')}</div>
           <div id="wrFb"></div>`;
         body.querySelectorAll('[data-sf]').forEach(b => b.onclick = () => {
+          if (!isSh() || !isActiveTab()) return;
           const j = +b.dataset.sf, ok = !!(opts[j] && opts[j].ok);
           body.querySelectorAll('[data-sf]').forEach((x, xi) => { x.disabled = true; if (opts[xi] && opts[xi].ok) x.classList.add('right'); });
           if (!ok) b.classList.add('wrong');
@@ -367,9 +377,10 @@ window.BL_LIVE = (() => {
           const done = idx >= picks.length;
           document.getElementById('wrFb').innerHTML = `<div class="dx"><b class="${ok ? 'good' : 'bad'}">${ok ? '✓ Regulation Approved!' : '✗ FWEET! Safety Violation!'}</b> ${esc(cur.why)}</div>
             <button class="btn gold" id="wrNext">${done ? 'Inspection report →' : 'Next bench →'}</button>`;
-          document.getElementById('wrNext').onclick = () => done
-            ? grantRoamerPrize(score >= 2, rm, ctx, `<p>${score >= 2 ? `<b>${score}/3 PASSED!</b> Sergeant Safety stamps your clipboard in emerald green and salutes crisply.` : `Only <b>${score}/3</b> passed — Sergeant Safety hands you a bright yellow safety leaflet and marches off.`}</p>`)
-            : draw();
+          document.getElementById('wrNext').onclick = ev => {
+            if (done) { ev.currentTarget.disabled = true; grantRoamerPrize(score >= 2, rm, ctx, `<p>${score >= 2 ? `<b>${score}/3 PASSED!</b> Sergeant Safety stamps your clipboard in emerald green and salutes crisply.` : `Only <b>${score}/3</b> passed — Sergeant Safety hands you a bright yellow safety leaflet and marches off.`}</p>`); }
+            else draw();
+          };
           document.getElementById('wrNext').focus();
         });
       };
@@ -383,7 +394,7 @@ window.BL_LIVE = (() => {
     if (k === MINE && S.under) return; // Mine bottom treasure only pays out once
     if (k === MINE) { S.under = true; D.broke = true; }
     const b = Math.random() < .5 ? 'fizz' : 'aura';
-    S.brews[b] = (S.brews[b] || 0) + 1;
+    S.brews[b] = Math.min(99, (S.brews[b] || 0) + 1);
     D.got.push(`${ui(BL.BREWS[b].px, 15)} ${BL.BREWS[b].name}`);
     const pool = ADV_ITEMS.filter(i => ['common', 'uncommon'].includes(i.r) && i.from !== 'Starter outfit' && !i.dark && !i.exp && !(QE.game.bag || []).includes(i.id));
     if (pool.length) {
@@ -507,7 +518,11 @@ window.BL_LIVE = (() => {
       document.getElementById('digBtn').onclick = () => { seamBanner = ''; D.stepInDepth = 0; digNextQ(); };
       if (document.getElementById('leaveBtn')) document.getElementById('leaveBtn').onclick = () => {
         if (typeof ctx.close === 'function') ctx.close();
-        else { const x = document.getElementById('dunCloseBtn') || document.querySelector('#modal .x, #modal .close'); if (x) x.click(); }
+        else {
+          m.classList.remove('on');
+          QE.busy = false;
+          if (typeof ctx.renderAll === 'function') ctx.renderAll();
+        }
       };
       if (document.getElementById('pocketBtn')) document.getElementById('pocketBtn').onclick = () => {
         seamUsed = true;
@@ -696,7 +711,8 @@ window.BL_LIVE = (() => {
         }
       };
       document.getElementById('rlSafe').onclick = () => {
-        D.bag += coinsX(4); room.tone = 'info'; room.msg = `Played it safe & pocketed +4c. (Bag: ${D.bag}c)`;
+        const gained = coinsX(4);
+        D.bag += gained; room.tone = 'info'; room.msg = `Played it safe & pocketed +${gained}c. (Bag: ${D.bag}c)`;
         drawRoom();
       };
     };

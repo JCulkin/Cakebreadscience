@@ -64,11 +64,12 @@ main{max-width:1360px;margin:0 auto;padding:18px 18px 48px}
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
-<script src="/breadventure/bland.js?v=20261224"></script>
-<script src="/admin/quest-tree-widget.js?v=20261219"></script>
+<script src="/breadventure/bland.js?v=20261225"></script>
+<script src="/admin/quest-tree-widget.js?v=20261225"></script>
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const isAdmEmail = em => !!(em && (window.ADMIN_EMAILS || []).some(a => String(a).toLowerCase() === String(em).toLowerCase()));
 
 if (!firebase.apps.length) firebase.initializeApp(window.firebaseConfig);
 const auth = firebase.auth();
@@ -91,7 +92,7 @@ async function loadLive() {
     us.forEach(doc => {
       const u = doc.data() || {};
       seenUids.add(doc.id);
-      if (admins.includes(u.email) || isBlockedUid(doc.id)) return;
+      if (isAdmEmail(u.email) || isBlockedUid(doc.id)) return;
       if (access[doc.id] && access[doc.id].status === 'pending') return;
       const pub = pubs[doc.id] || {};
       const game = u.questing || {};
@@ -110,7 +111,7 @@ async function loadLive() {
     // Include any RTDB map player not yet present in Firestore users
     Object.keys(states).forEach(uid => {
       const a = access[uid];
-      if (seenUids.has(uid) || isBlockedUid(uid) || (a && (a.status === 'pending' || admins.includes(a.email))) || (pubs[uid] && pubs[uid].admin)) return;
+      if (seenUids.has(uid) || isBlockedUid(uid) || (a && (a.status === 'pending' || isAdmEmail(a.email))) || (pubs[uid] && pubs[uid].admin)) return;
       students.push({
         uid,
         name: (pubs[uid] && pubs[uid].name) || uid,
@@ -133,7 +134,7 @@ $('reloadBtn').onclick = loadLive;
 auth.onAuthStateChanged(u => {
   $('who').innerHTML = u ? `${esc(u.email)} <button type="button" id="so">Sign out</button>` : '';
   if (u) $('so').onclick = () => { if (window.CBSNet && CBSNet.clearSession) CBSNet.clearSession(); auth.signOut(); };
-  const isAdmin = u && (window.ADMIN_EMAILS || []).includes(u.email);
+  const isAdmin = !!(u && isAdmEmail(u.email));
   $('gate').hidden = isAdmin;
   $('app').hidden = !isAdmin;
   if (!u) {

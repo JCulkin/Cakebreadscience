@@ -46,10 +46,11 @@
   </div>
 </div>
 
-<script>window.QE_PASSIVE = true;</script>
+<script>window.QE_PASSIVE = true; window.BL_PREVIEW_SANDBOX = true;</script>
 <script src="/js/firebase-config.js"></script>
 <script src="/js/admin-config.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
 <script src="/js/spec.js"></script>
 <script src="/quiz/questions.js"></script>
 <script src="/quiz/questions-bio.js"></script>
@@ -60,19 +61,19 @@
 <script src="/js/diagrams.js"></script>
 <script src="/js/diagq.js"></script>
 <script src="/quiz/cards.js"></script>
-<script src="/breadventure/questing-engine.js?v=20261224"></script>
-<script src="/breadventure/adventurer-items.js?v=20261219"></script>
-<script src="/breadventure/adventurer-pixel.js?v=20261219"></script>
-<script src="/breadventure/bland.js?v=20261224"></script>
-<script src="/breadventure/exp-sprites.js?v=20261219"></script>
-<script src="/breadventure/exp-world.js?v=20261219"></script>
-<script src="/breadventure/exp-systems.js?v=20261224"></script>
-<script src="/breadventure/exp-dungeons.js?v=20261219"></script>
-<script src="/breadventure/exp-endgame.js?v=20261224"></script>
-<script src="/breadventure/adventurer-shell.js?v=20261224b"></script>
+<script src="/breadventure/questing-engine.js?v=20261225"></script>
+<script src="/breadventure/adventurer-items.js?v=20261225"></script>
+<script src="/breadventure/adventurer-pixel.js?v=20261225"></script>
+<script src="/breadventure/bland.js?v=20261225"></script>
+<script src="/breadventure/exp-sprites.js?v=20261225"></script>
+<script src="/breadventure/exp-world.js?v=20261225"></script>
+<script src="/breadventure/exp-systems.js?v=20261225"></script>
+<script src="/breadventure/exp-dungeons.js?v=20261225"></script>
+<script src="/breadventure/exp-endgame.js?v=20261225"></script>
+<script src="/breadventure/adventurer-shell.js?v=20261225"></script>
 <script src="/breadventure/misconceptions.js?v=20261214b"></script>
-<script src="/admin/quest-tree-widget.js?v=20261219"></script>
-<script src="/admin/showcase/core.js?v=20261224"></script>
+<script src="/admin/quest-tree-widget.js?v=20261225"></script>
+<script src="/admin/showcase/core.js?v=20261225"></script>
 <script>
 (() => {
   const VALID = { hub: 'Hub & Decisions', quests: 'Quests & Tree', maps: 'Maps & World', story: 'Story, Popups & Comics', bestiary: 'Bosses, Monsters & NPCs', gear: 'Wearables & Mechanics' };
@@ -90,19 +91,54 @@
   document.title = `Breadventure Land · ${VALID[view]}`;
   document.querySelectorAll('#viewNav a[data-v]').forEach(a => a.classList.toggle('on', a.dataset.v === view));
 
-  const s = document.createElement('script');
-  s.src = `/admin/showcase/view-${view}.js?v=20261224b`;
-  s.onload = () => {
-    if (window.SC_VIEWS && typeof window.SC_VIEWS[view] === 'function') {
-      window.SC_VIEWS[view]();
-    } else {
-      document.getElementById('main').innerHTML = `<div class="card"><b>Could not mount view "${view}".</b></div>`;
+  let mounted = false;
+  function mountView() {
+    if (mounted) return;
+    mounted = true;
+    const s = document.createElement('script');
+    s.src = `/admin/showcase/view-${view}.js?v=20261225`;
+    s.onload = () => {
+      if (window.SC_VIEWS && typeof window.SC_VIEWS[view] === 'function') {
+        window.SC_VIEWS[view]();
+      } else {
+        document.getElementById('main').innerHTML = `<div class="card"><b>Could not mount view "${view}".</b></div>`;
+      }
+    };
+    s.onerror = () => {
+      document.getElementById('main').innerHTML = `<div class="card"><b>Failed to load /admin/showcase/view-${view}.js</b></div>`;
+    };
+    document.body.appendChild(s);
+  }
+
+  const isLocal = /^(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])$/i.test(location.hostname || '');
+  if (isLocal) {
+    mountView();
+  } else {
+    try {
+      if (!firebase.apps.length && window.firebaseConfig) firebase.initializeApp(window.firebaseConfig);
+      const auth = firebase.auth();
+      const admins = (Array.isArray(window.ADMIN_EMAILS) ? window.ADMIN_EMAILS : ['culkincakebread@gmail.com', 'stem@elevenschool.com']).map(e => String(e).toLowerCase());
+      auth.onAuthStateChanged(u => {
+        const ok = !!(u && u.email && admins.includes(String(u.email).toLowerCase()));
+        if (ok) {
+          mountView();
+        } else {
+          document.getElementById('toc').innerHTML = '';
+          document.getElementById('rvDock').hidden = true;
+          document.getElementById('main').innerHTML = `<div class="card" style="max-width:520px;margin:40px auto;padding:24px;text-align:center">
+            <h2 style="margin-top:0">Admin Sign-In Required</h2>
+            <p style="margin:8px 0 16px;color:#52525b">${u ? 'This account does not have admin access to the Breadventure Land Showcase.' : 'Sign in with your admin Google account to review Breadventure Land Showcase spoilers and decisions.'}</p>
+            ${u ? '<button type="button" class="btn alt" id="scSignOut">Sign out</button>' : '<button type="button" class="btn gold" id="scSignIn">Sign in with Google</button>'}
+          </div>`;
+          const si = document.getElementById('scSignIn'), so = document.getElementById('scSignOut');
+          if (si) si.onclick = () => auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
+          if (so) so.onclick = () => auth.signOut();
+        }
+      });
+    } catch (e) {
+      document.getElementById('main').innerHTML = '<div class="card" style="padding:24px;text-align:center"><b>Admin authentication unavailable.</b></div>';
     }
-  };
-  s.onerror = () => {
-    document.getElementById('main').innerHTML = `<div class="card"><b>Failed to load /admin/showcase/view-${view}.js</b></div>`;
-  };
-  document.body.appendChild(s);
+  }
 })();
 </script>
 </body>

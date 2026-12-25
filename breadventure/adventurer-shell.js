@@ -194,7 +194,7 @@ const ADV = (() => {
   /* Keep bland/pub/{uid} synced when a player levels up, finishes a mission, or changes gear/look outside the World Map
      so midnight boss fights never run with stale stats/fx. Uses rtUpdate to preserve any existing pub fields. */
   function syncPub() {
-    if (!QE.online || !QE.user || (!S.joinedMap && !S.dayNo)) return;
+    if (!QE.online || !QE.user || QE.status === 'loading' || !S.joinedMap) return;
     const s = stats();
     const fields = { name: QE.boardName(), look: look(), eq: eq(), lvl: s.l, str: s.str, hp: s.hp, mag: s.mag, fx: s.gear.fx, admin: isAdmin() || null, t: Date.now() };
     const path = 'bland/pub/' + QE.user.uid;
@@ -217,6 +217,7 @@ const ADV = (() => {
     try { if (sessionStorage.getItem('cbs.adv.legendChk') === sig) { legendChecked = true; return; } } catch (e) {}
     legendChecked = true;
     QE.board().then(rows => {
+      if (!Array.isArray(rows) || !rows.length) { legendChecked = false; return; }
       try { sessionStorage.setItem('cbs.adv.legendChk', sig); } catch (e) {}
       const holders = {};
       [['syringe', 'B'], ['pebble', 'C'], ['dodgeball', 'P']].forEach(([id, f]) => {
@@ -244,7 +245,7 @@ const ADV = (() => {
   /* level-up pop-up: once per level, on any Questing page with the nav bar (never mid-mission) */
   let navOn = false;
   function levelCheck() {
-    if (!navOn || !QE.known || QE.busy || document.querySelector('.advstory') || +adminOpts().lv >= 1) return;   // no level-up pop-ups while an admin is testing levels
+    if (!navOn || !QE.known || QE.status === 'loading' || QE.busy || document.querySelector('.advstory') || +adminOpts().lv >= 1) return;   // no level-up pop-ups while loading or testing levels
     const l = level();
     if (S.lvSeen == null || S.lvSeen > l) { S.lvSeen = l; save(); return; }   // first time on this account: no flood of pop-ups
     if (l === S.lvSeen) return;
@@ -414,12 +415,16 @@ img.ui-svg{display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.18em;
     document.body.appendChild(m);
     const dismiss = (runClose = true) => { document.removeEventListener('keydown', onEsc); m.remove(); if (runClose && onClose) onClose(); };
     const close = () => dismiss(true);
-    const onEsc = e => { if (e.key === 'Escape') close(); };
+    const onEsc = e => {
+      if (e.key !== 'Escape') return;
+      const all = document.querySelectorAll('.advstory');
+      if (all[all.length - 1] === m) close();
+    };
     document.addEventListener('keydown', onEsc);
     m._dismiss = dismiss;
     m.onclick = e => { if (e.target === m) close(); };
     m.querySelector('.go').onclick = close;
-    m.querySelector('.go').focus();
+    try { m.querySelector('.go').focus({ preventScroll: true }); } catch (e) { m.querySelector('.go').focus(); }
     return m;
   }
   function storyPopup({ kicker = '', title = '', theme = '', panel = '', panelAlt = '', pics = [], speaker = '', portrait = '', badge = '', body = '', choices = [], btn = 'Continue →', onAction, secondaryBtn = '', onSecondary, onClose } = {}) {

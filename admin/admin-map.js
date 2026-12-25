@@ -85,6 +85,7 @@ if ($('p-bland-boards')) $('p-bland-boards').addEventListener('click', e => hand
 
 /* ---------- Breadventure Land (the shared world, bland.js) ---------- */
 let BL_EXP_DATA = {};
+const asArr = v => Array.isArray(v) ? v : (v && typeof v === 'object' ? Object.values(v) : []);
 async function loadBland() {
   const el = $('p-bland');
   try {
@@ -100,10 +101,9 @@ const placeName = k => { const P = BL.PLACES[k]; if (P) return P.name; const [c,
    bland/state/{uid}/bonus: no cap, kept until used, spent after the normal moves. A student who hasn't opened the map yet
    gets them waiting (the state holds only bonus + inbox until they join). The student sees a toast next time they open the map. */
 function grantRows() {
-  const admins = window.ADMIN_EMAILS || [];
   const hid = (D && D.hiddenUids) || new Set();
-  const adminUids = new Set((D ? D.allStudents : []).filter(s => admins.includes(s.email)).map(s => s.uid));
-  const list = (D ? D.students : []).filter(s => !admins.includes(s.email) && !hid.has(s.uid)).map(s => ({ s, st: BL.states[s.uid] || null }));
+  const adminUids = new Set((D ? D.allStudents : []).filter(s => isAdminEmail(s.email)).map(s => s.uid));
+  const list = (D ? D.students : []).filter(s => !isAdminEmail(s.email) && !hid.has(s.uid)).map(s => ({ s, st: BL.states[s.uid] || null }));
   Object.keys(BL.states).forEach(u => { if (!hid.has(u) && !adminUids.has(u) && !(BL.pubs[u] && BL.pubs[u].admin) && !list.some(x => x.s.uid === u)) list.push({ s: { uid: u, name: (BL.pubs[u] || {}).name || u, year: 0 }, st: BL.states[u] }); });
   return list.sort((a, b) => (!!(b.st && b.st.at) - !!(a.st && a.st.at)) || (a.s.year || 99) - (b.s.year || 99) || a.s.name.localeCompare(b.s.name));
 }
@@ -131,7 +131,7 @@ function grantWire(el, fail) {
     try {
       for (const u of who) {
         await RT.ref(`bland/state/${u}/bonus`).transaction(b => Math.max(0, (b || 0) + n) || null);
-        if (n > 0) await RT.ref(`bland/state/${u}/inbox`).transaction(a => (a || []).concat(`🎁 Your teacher gave you ${n} extra move${n === 1 ? '' : 's'} on Breadventure Land. They're yours until you use them.`).slice(-5));
+        if (n > 0) await RT.ref(`bland/state/${u}/inbox`).transaction(a => asArr(a).concat(`🎁 Your teacher gave you ${n} extra move${n === 1 ? '' : 's'} on Breadventure Land. They're yours until you use them.`).slice(-5));
       }
       await BL.load(); drawBland(`${n > 0 ? 'Gave' : 'Took back'} ${Math.abs(n)} extra move${Math.abs(n) === 1 ? '' : 's'} ${n > 0 ? 'to' : 'from'} ${who.length} student${who.length === 1 ? '' : 's'}.`);
     } catch (e) { fail(e); $('gGo').disabled = false; }
@@ -139,7 +139,7 @@ function grantWire(el, fail) {
 }
 /* treasure chests (17 Nov): bland/world/chests/{k} = { t, d, m }; the night tops them up; the first player there opens one */
 function chestCard(w) {
-  const ch = Object.entries(w.chests || {}), now = BL.dayNum(BL.TODAY), finds = (w.finds || []).slice().reverse();
+  const ch = Object.entries(w.chests || {}), now = BL.dayNum(BL.TODAY), finds = asArr(w.finds).slice().reverse();
   return `<div class="card"><h2>Treasure chests</h2>
     <p class="small muted">Every night tops the surface up to ${BL.CHEST_TARGET} chests (2 new at most) and, half the time, puts ${BL.CHEST_UNDER} in the Underworld. Each lasts ${BL.CHEST_DAYS} days. Everyone sees them through the fog; the first student to step on one opens it. About 1 in ${Math.round(1 / BL.MIMIC)} wooden chests is a mimic (bites for 3, gives 5 coins).</p>
     <table><thead><tr><th>Chest</th><th>Where</th><th class="n">Days left</th><th></th></tr></thead><tbody>
@@ -167,7 +167,12 @@ function progressWire(el, fail) {
     const cur = BL.states[u] || {}, today = BL.dayNum(BL.TODAY), old = BL.beatOf(cur), beat = { _v: 1 };
     ticked.forEach(k => { beat[k] = old[k] != null && BL.hasBeat(cur, k) ? old[k] : today; });
     const ch = BL.chapterOf({ beat, chapter: 1 });
-    const upd = { beat, chapter: ch, camp: null, rev: (cur.rev || 0) + 1 };
+    const upd = { beat, bBeat: null, chapter: ch, camp: null, rev: (cur.rev || 0) + 1 };
+    if (cur.camp && cur.camp.day === (BL.world && BL.world.day) && (cur.camp.n || 0) > 0) {
+      const bn = Math.max(0, cur.camp.bn || 0), reg = Math.max(0, (cur.camp.n || 0) - bn);
+      if (reg) upd.moves = Math.min(10, (cur.moves || 0) + reg);
+      if (bn) upd.bonus = (cur.bonus || 0) + bn;
+    }
     if (typeof under === 'boolean') {
       upd.under = under;
       if (!under && cur.at && BL.isUnder(cur.at)) upd.at = BL.HOME;
@@ -191,15 +196,14 @@ const ADMIN_ROAMERS = [
   { ic: '🦺', name: 'Sergeant Safety', what: 'Lab safety inspection' }
 ];
 function pulseCard(w, players, bosses) {
-  const admins = window.ADMIN_EMAILS || [];
-  const stuPlayers = players.filter(x => !x.p.admin && !(x.s && admins.includes(x.s.email)));
+  const stuPlayers = players.filter(x => !x.p.admin && !(x.s && isAdminEmail(x.s.email)));
   const ev = BL.eventOf ? BL.eventOf(BL.TODAY) : null;
   const rIdx = ((BL.dayNum(BL.TODAY) % ADMIN_ROAMERS.length) + ADMIN_ROAMERS.length) % ADMIN_ROAMERS.length;
   const roamer = ADMIN_ROAMERS[rIdx];
   const expEntries = stuPlayers.map(x => Object.assign({ exp: BL_EXP_DATA[x.u] || null }, x));
   const inUnder = stuPlayers.filter(x => x.st.under || BL.isUnder(x.st.at || BL.HOME)).length;
-  const onMainland = expEntries.filter(x => BL.chapterOf(x.st) >= 3 || (x.exp && (x.exp.visited || []).length > 1)).length;
-  const totalNotes = expEntries.reduce((n, x) => n + ((x.exp && (x.exp.notesFound || []).length) || 0), 0);
+  const onMainland = expEntries.filter(x => BL.chapterOf(x.st) >= 3 || (x.exp && asArr(x.exp.visited).length > 1)).length;
+  const totalNotes = expEntries.reduce((n, x) => n + (x.exp ? asArr(x.exp.notesFound).length : 0), 0);
   const totalGates = expEntries.reduce((n, x) => n + Object.values((x.exp && x.exp.cityGates) || {}).filter(Boolean).length, 0);
   const sLink = x => `<a href="#" data-openst="${esc(x.u)}" style="font-weight:700;text-decoration:none">${esc(x.p.name || (x.s && x.s.name) || '?')}</a>`;
 
@@ -226,12 +230,12 @@ function pulseCard(w, players, bosses) {
 
   /* 2. Class highlights & records */
   const withScores = expEntries.map(x => {
-    const cTiles = (x.st.visited || []).length;
-    const mTiles = (x.exp && (x.exp.visited || []).length) || 0;
+    const cTiles = asArr(x.st.visited).length;
+    const mTiles = x.exp ? asArr(x.exp.visited).length : 0;
     const cBoss = bosses.filter(([k]) => BL.hasBeat(x.st, k)).length;
-    const mBoss = (x.exp && (x.exp.bossesDefeated || []).length) || 0;
-    const mQuests = (x.exp && (x.exp.questsDone || []).length) || 0;
-    const mDuns = (x.exp && (x.exp.dungeonsCleared || []).length) || 0;
+    const mBoss = x.exp ? asArr(x.exp.bossesDefeated).length : 0;
+    const mQuests = x.exp ? asArr(x.exp.questsDone).length : 0;
+    const mDuns = x.exp ? asArr(x.exp.dungeonsCleared).length : 0;
     const maxG = x.exp && x.exp.guilds ? Math.max(0, ...Object.values(x.exp.guilds)) : 0;
     return Object.assign({ tiles: cTiles + mTiles, cTiles, mTiles, bossesN: cBoss + mBoss, mQuests, mDuns, maxG, coins: x.s ? x.s.coins : 0, bagN: x.s ? x.s.bag : 0 }, x);
   });
@@ -254,7 +258,7 @@ function pulseCard(w, players, bosses) {
   const waitingLoot = [];
   const lowHp = [];
   stuPlayers.forEach(x => {
-    const bag = new Set((x.s && x.s.game && x.s.game.bag) || []);
+    const bag = new Set(asArr(x.s && x.s.game && x.s.game.bag));
     const pendItems = x.st.pending ? (Array.isArray(x.st.pending.items) ? x.st.pending.items : Object.values(x.st.pending.items || {})) : [];
     const pendSet = new Set(pendItems);
     bosses.forEach(([k, P]) => {
@@ -322,7 +326,7 @@ function drawBland(msg) {
       ${pulseCard(w, players, bosses)}
       <div class="card"><h2>World</h2>
         <p style="margin-top:10px"><button class="btn sm" id="blRun" ${due ? '' : 'disabled'}>🌙 Run tonight's night now</button> <span class="small muted">${due ? 'Runs tonight\'s boss fights and gives everyone their new moves, as if a student had opened the map.' : 'Already run today. It runs again after midnight.'}</span></p>
-        ${(w.log || []).length ? `<h3>What's happened</h3><ul style="margin-left:18px">${w.log.slice(-8).map(l => `<li>${esc(l)}</li>`).join('')}</ul>` : ''}
+        ${asArr(w.log).length ? `<h3>What's happened</h3><ul style="margin-left:18px">${asArr(w.log).slice(-8).map(l => `<li>${esc(l)}</li>`).join('')}</ul>` : ''}
         <h3>Danger</h3><button class="btn warn sm" id="blReset">Reset the whole world</button> <span class="small muted">Bosses back to full, chapter 1, every player back to the Cakelab with 6 moves.</span></div>
     </div>
     ${grantCard()}
@@ -347,7 +351,7 @@ function drawBland(msg) {
       const ref = DB.collection('users').doc(u);
       const snap = await ref.get();
       const remoteG = (snap.exists && snap.data() && snap.data().questing) || {};
-      const curBag = [...new Set([...(Array.isArray(remoteG.bag) ? remoteG.bag : []), ...((s && s.game && Array.isArray(s.game.bag)) ? s.game.bag : []), itemId])];
+      const curBag = [...new Set([...asArr(remoteG.bag), ...asArr(s && s.game && s.game.bag), itemId])];
       const now = Math.max(Date.now(), (remoteG.updatedAt || 0) + 1);
       await ref.update({
         'questing.bag': curBag,
@@ -355,7 +359,7 @@ function drawBland(msg) {
         'questing.updatedAt': now
       });
       if (s && s.game) { s.game.bag = curBag; s.game.lastLoot = itemId; s.game.updatedAt = now; s.bag = curBag.length; }
-      await RT.ref(`bland/state/${u}/inbox`).transaction(a => (Array.isArray(a) ? a : []).concat(`🎁 Restored missing boss item: ${it ? it.name : itemId} (check your Wardrobe!).`).slice(-5)).catch(() => {});
+      await RT.ref(`bland/state/${u}/inbox`).transaction(a => asArr(a).concat(`🎁 Restored missing boss item: ${it ? it.name : itemId} (check your Wardrobe!).`).slice(-5)).catch(() => {});
       drawBland(`Sent ${it ? it.name : itemId} to ${(BL.pubs[u] || {}).name || (s && s.name) || 'student'}.`);
     } catch (e) { fail(e); b.disabled = false; }
   });
@@ -366,13 +370,20 @@ function drawBland(msg) {
     try { const r = await BL.runNightIfDue(false); await BL.load(); drawBland(r ? `Night run for ${Object.keys(r.states).length} players.` : 'Someone else ran it just now.'); } catch (e) { fail(e); }
   };
   $('blReset').onclick = async () => { if (!confirm('Reset Breadventure Land for everyone? Bosses, chapter, positions, fog and banked moves all start again. Coins and items already collected stay.')) return;
-    try { const upd = { world: BL.newWorld() }; Object.entries(BL.states).forEach(([u, st]) => { upd['state/' + u] = Object.assign(BL.newState((BL.pubs[u] || {}).hp || 15), { pending: st.pending || null, rev: ((st && st.rev) || 0) + 1 }); });
+    try { const upd = { world: BL.newWorld() }; Object.entries(BL.states).forEach(([u, st]) => { if (!st || !st.at) return; upd['state/' + u] = Object.assign(BL.newState((BL.pubs[u] || {}).hp || 15), { bonus: st.bonus || null, pending: st.pending || null, rev: ((st && st.rev) || 0) + 1 }); });
       await RT.ref('bland').update(upd); await BL.load(); drawBland('The world has been reset.'); } catch (e) { fail(e); } };
   grantWire(el, fail);
   if ($('chDrop')) $('chDrop').onclick = async () => { try { const made = await BL.dropChests(1, $('chKind').value || undefined); await BL.load(); drawBland(made.length ? `Dropped a ${(BL.CHESTS[BL.world.chests[made[0]].t] || {}).name.toLowerCase()} at ${placeName(made[0])}.` : 'No free square for a chest.'); } catch (e) { fail(e); } };
   el.querySelectorAll('[data-chdel]').forEach(b => b.onclick = async () => { try { await RT.ref('bland/world/chests/' + b.dataset.chdel).remove(); await BL.load(); drawBland('Chest removed.'); } catch (e) { fail(e); } });
-  el.querySelectorAll('[data-bheal]').forEach(b => b.onclick = async () => { const u = b.dataset.bheal, cur = BL.states[u] || {}; try { await RT.ref('bland/state/' + u).update({ at: BL.HOME, camp: null, health: (BL.pubs[u] || {}).hp || 15, rev: (cur.rev || 0) + 1 }); await BL.load(); drawBland('Sent to the Cakelab with full Health.'); } catch (e) { fail(e); } });
+  el.querySelectorAll('[data-bheal]').forEach(b => b.onclick = async () => { const u = b.dataset.bheal, cur = BL.states[u] || {};
+    const upd = { at: BL.HOME, camp: null, health: (BL.pubs[u] || {}).hp || 15, rev: (cur.rev || 0) + 1 };
+    if (cur.camp && cur.camp.day === (BL.world && BL.world.day) && (cur.camp.n || 0) > 0) {
+      const bn = Math.max(0, cur.camp.bn || 0), reg = Math.max(0, (cur.camp.n || 0) - bn);
+      if (reg) upd.moves = Math.min(10, (cur.moves || 0) + reg);
+      if (bn) upd.bonus = (cur.bonus || 0) + bn;
+    }
+    try { await RT.ref('bland/state/' + u).update(upd); await BL.load(); drawBland('Sent to the Cakelab with full Health.'); } catch (e) { fail(e); } });
   el.querySelectorAll('[data-bdel]').forEach(b => b.onclick = async () => { const u = b.dataset.bdel; if (!confirm('Remove this player from Breadventure Land? They start again in the Cakelab next time they open the map.')) return;
-    try { await RT.ref('bland/state/' + u).remove(); await RT.ref('bland/pub/' + u).remove(); await BL.load(); drawBland('Player removed.'); } catch (e) { fail(e); } });
+    try { await Promise.all([RT.ref('bland/state/' + u).remove(), RT.ref('bland/pub/' + u).remove(), RT.ref('bland/exp/' + u).remove().catch(() => {})]); delete BL_EXP_DATA[u]; await BL.load(); drawBland('Player removed.'); } catch (e) { fail(e); } });
 }
 

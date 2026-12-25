@@ -160,11 +160,11 @@
 <script src="/js/diagq.js"></script>
 <script src="/js/course.js"></script>
 <script src="/quiz/cards.js"></script>
-<script src="questing-engine.js?v=20261224"></script>
-<script src="adventurer-items.js?v=20261219"></script>
-<script src="adventurer-pixel.js?v=20261219"></script>
-<script src="bland.js?v=20261224"></script>
-<script src="adventurer-shell.js?v=20261224b"></script>
+<script src="questing-engine.js?v=20261225"></script>
+<script src="adventurer-items.js?v=20261225"></script>
+<script src="adventurer-pixel.js?v=20261225"></script>
+<script src="bland.js?v=20261225"></script>
+<script src="adventurer-shell.js?v=20261225"></script>
 <script src="misconceptions.js?v=20261214b"></script>
 <script>
 ADV.nav('home');
@@ -277,6 +277,7 @@ function renderLand() {
 }
 renderLand();
 /* the real moves, Health and mana live in the shared world: read them (the browser's copy is only as fresh as the last map visit) */
+const esc = window.CBSUI && CBSUI.esc ? CBSUI.esc : (t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])));
 let lootClaimUid = null;
 async function tryClaimHomeLoot(st) {
   if (!st || !st.at || !QE.user || QE.status === 'loading' || lootClaimUid === QE.user.uid) return;
@@ -288,6 +289,7 @@ async function tryClaimHomeLoot(st) {
     state: st,
     onLog: msg => { try { QE.log('•', msg); } catch (e) {} }
   }).catch(() => { lootClaimUid = null; return null; });
+  if (!res || (QE.online && QE.status !== 'saved')) { lootClaimUid = null; }
   if (res && (res.claimed || (res.recovered && res.recovered.length))) {
     LIVE_PENDING = st.pending || null;
     renderProfile();
@@ -307,7 +309,7 @@ async function landLive() {
     return;
   }
   if (landLive.uid === QE.user.uid) {
-    if (landLive.st) tryClaimHomeLoot(landLive.st);
+    if (landLive.st) tryClaimHomeLoot(landLive.st).catch(() => {});
     return;
   }
   landLive.uid = QE.user.uid;
@@ -318,16 +320,17 @@ async function landLive() {
     if (!QE.user || QE.user.uid !== u) return;
     landLive.st = st || null;
     if (w && w.day) { S.day = BL.dayNum(w.day); S.dayNo = S.day - BL.dayNum(w.started || w.day) + 1; $('dayTitle').textContent = `Today · day ${S.dayNo || 1}`; }
-    if (!w || !st || !st.at) { S.moves = Math.max(BL.movesOf(st), 6); S.bonus = (st && st.bonus) || 0; S.joined = QE.TODAY; S.plan = []; LIVE_PENDING = null; }   // not on the map yet: 6 moves are waiting (plus any extra from the teacher)
-    else { S.moves = BL.movesOf(st); S.bonus = st.bonus || 0; S.joined = st.joined || null; S.health = st.health ?? S.health; S.mana = st.mana || 0; S.chapter = BL.chapterOf(st); S.boss = BL.bossView(w, st);
-      S.visited = st.visited || S.visited || [BL.HOME]; S.under = !!st.under; S.brews = st.brews || {}; LIVE_PENDING = st.pending || null;
+    if (!w || !st || !st.at) { S.joinedMap = false; S.moves = Math.max(BL.movesOf(st), 6); S.bonus = (st && st.bonus) || 0; S.joined = QE.TODAY; S.plan = []; LIVE_PENDING = null; }   // not on the map yet: 6 moves are waiting (plus any extra from the teacher)
+    else { S.joinedMap = true; S.moves = BL.movesOf(st); S.bonus = st.bonus || 0; S.joined = st.joined || null; S.health = st.health ?? S.health; S.mana = st.mana || 0; S.chapter = BL.chapterOf(st); S.boss = BL.bossView(w, st);
+      if (S.chapter >= 2 && !S.storySeen) S.storySeen = true;
+      S.visited = (BL.toArr ? BL.toArr(st.visited) : st.visited) || S.visited || [BL.HOME]; S.under = !!st.under; S.brews = st.brews || {}; LIVE_PENDING = st.pending || null;
       S.plan = []; S.camp = st.camp && st.camp.day === w.day && st.at === st.camp.k ? st.camp : null; }
     S.chestsUp = w ? Object.keys(w.chests || {}).filter(k => !BL.isUnder(k) || st && st.under).length : 0;
     ADV.save();
     renderProfile();
     renderLand();
     await tryClaimHomeLoot(st);
-  } catch (e) { console.warn('Cakelab: shared world not read', e); }
+  } catch (e) { landLive.uid = null; console.warn('Cakelab: shared world not read', e); }
 }
 function renderDailyTasks() {
   const sg = QE.suggestion(), m = sg && typeof MISCON !== 'undefined' && MISCON[sg.key];
@@ -360,7 +363,6 @@ $('showMe').onchange = () => {
 
 /* 7-day leaderboard + Main Characters right on My Adventurer (no extra landing-page hop) */
 {
-  const esc = window.CBSUI && CBSUI.esc ? CBSUI.esc : (t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])));
   const faceOf = r => r.look ? PIXEL.portrait(r.look) : PIXEL.portrait(PIXEL.DEFAULT);
   const LEG = [['syringe', 'Biology', 'B'], ['pebble', 'Chemistry', 'C'], ['dodgeball', 'Physics', 'P']];
   let boardUid;
@@ -378,7 +380,7 @@ $('showMe').onchange = () => {
         const item = ADV_ITEMS.find(i => i.id === id), best = week.filter(r => r.l7[f] > 0).sort((a, b) => b.l7[f] - a.l7[f])[0];
         return `<div class="leg"><img class="px" src="${PIXEL.item(id)}" alt=""><div><b>${item ? esc(item.name) : id}</b><br><span class="small">${sci} · ${best ? `held by <b>${esc(best.name)}${best.me ? ' (you!)' : ''}</b> · ${best.l7[f]} correct` : 'nobody in the last 7 days'}</span></div></div>`;
       }).join('');
-    }).catch(() => { $('lbWeek').innerHTML = '<li class="small">The leaderboard can\'t be reached right now.</li>'; $('legs').innerHTML = ''; });
+    }).catch(() => { boardUid = null; $('lbWeek').innerHTML = '<li class="small">The leaderboard can\'t be reached right now.</li>'; $('legs').innerHTML = ''; });
   }
   drawWeek(); QE.onChange(drawWeek);
 }

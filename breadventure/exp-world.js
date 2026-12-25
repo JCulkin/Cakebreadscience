@@ -23,8 +23,10 @@ const BL_EXP = (() => {
   function weekKey(d) {
     const k = d ? todayKey(d) : todayKey();
     const dt = new Date(k + 'T12:00:00Z');
-    const jan1 = new Date(Date.UTC(dt.getUTCFullYear(), 0, 1));
-    const wk = Math.ceil((((dt - jan1) / 86400000) + jan1.getUTCDay() + 1) / 7);
+    const day = dt.getUTCDay() || 7;
+    dt.setUTCDate(dt.getUTCDate() + 4 - day);
+    const yearStart = new Date(Date.UTC(dt.getUTCFullYear(), 0, 1));
+    const wk = Math.ceil((((dt - yearStart) / 86400000) + 1) / 7);
     return dt.getUTCFullYear() + '-W' + String(wk).padStart(2, '0');
   }
 
@@ -41,18 +43,18 @@ const BL_EXP = (() => {
 
   /* Deterministic Weekly Noticeboard — pre-written pool, zero teacher maintenance! */
   const NOTICE_POOL = [
-    { id: 'NB-01', sci: 'bio', title: 'Floating Apples in the Shallows', desc: 'Three apples drifted south out of the Upside-Down Orchard. Fish them out before they turn blue.', reward: '+35 coins · Compost Rep' },
-    { id: 'NB-02', sci: 'chem', title: 'Dry CuSO₄ Delivery', desc: 'Collect anhydrous white powder from the Shallows and reach Lab City before it rains.', reward: '+40 coins · Periodic Rep' },
-    { id: 'NB-03', sci: 'phys', title: 'Clockfields Pendulum Drift', desc: 'Tock says the east windmill is running 0.4 s slow. Recalibrate its length.', reward: '+35 coins · Newtonian Rep' },
-    { id: 'NB-04', sci: 'bio', title: 'Turgid Turnip Emergency', desc: 'Salty spray wilted 3 turnip crates in Osmosis Fjord. Soak them in pure water.', reward: '+35 coins · +1 Brew' },
-    { id: 'NB-05', sci: 'chem', title: 'Fizzing Puddle Patrol', desc: 'Sweep 2 stray lithium pebbles off the Alkali Flats boardwalk before high tide.', reward: '+40 coins · Periodic Rep' },
-    { id: 'NB-06', sci: 'phys', title: 'Echo Canyon Noise Complaint', desc: 'A rogue echo is correcting hikers\' units. Damp 2 canyon reflectors.', reward: '+35 coins · Newtonian Rep' },
-    { id: 'NB-07', sci: 'bio', title: 'Over-Watered Fern Mop-Up', desc: 'Clear 2 soggy ferns flooding the Old Mini Greenhouse footpath.', reward: '+35 coins · Compost Rep' },
-    { id: 'NB-08', sci: 'chem', title: 'Distilla\'s Boiling-Point Rush', desc: 'Deliver 2 flasks of fractional espresso from Shallows Café to Lab City warm.', reward: '+45 coins · +2 Mana Brew' },
-    { id: 'NB-09', sci: 'phys', title: 'Bernie\'s Missing Spanner', desc: 'Magnetically unstick Scrap-Magnet Bernie\'s favourite spanner from the Lodestone Quarry.', reward: '+40 coins · Newtonian Rep' },
-    { id: 'NB-10', sci: 'bio', title: 'Equilibrium Valley Spring Sample', desc: 'Bring a crystal-clear vial from the Equilibrium Valley waterfall to Granny Mycelia.', reward: '+35 coins · Full Heal' },
-    { id: 'NB-11', sci: 'chem', title: 'Lab City Welcome Mat Spill', desc: 'Neutralise an acid drip outside Captains Till & Bell\'s Mall without overshooting pH 7.', reward: '+35 coins · Mall Discount' },
-    { id: 'NB-12', sci: 'phys', title: 'Margin Inspection Dodging', desc: 'Deliver 3 un-highlighted revision sheets past a Margin Gremlin in The Syllabus.', reward: '+50 coins · +1 Charm' }
+    { id: 'NB-01', sci: 'bio', title: 'Floating Apples in the Shallows', desc: 'Three apples drifted south out of the Upside-Down Orchard. Fish them out before they turn blue.', reward: '+40 coins · +20 Compost Rep' },
+    { id: 'NB-02', sci: 'chem', title: 'Dry CuSO₄ Delivery', desc: 'Collect anhydrous white powder from the Shallows and reach Lab City before it rains.', reward: '+40 coins · +20 Periodic Rep' },
+    { id: 'NB-03', sci: 'phys', title: 'Clockfields Pendulum Drift', desc: 'Tock says the east windmill is running 0.4 s slow. Recalibrate its length.', reward: '+40 coins · +20 Newtonian Rep' },
+    { id: 'NB-04', sci: 'bio', title: 'Turgid Turnip Emergency', desc: 'Salty spray wilted 3 turnip crates in Osmosis Fjord. Soak them in pure water.', reward: '+40 coins · +20 Compost Rep' },
+    { id: 'NB-05', sci: 'chem', title: 'Fizzing Puddle Patrol', desc: 'Sweep 2 stray lithium pebbles off the Alkali Flats boardwalk before high tide.', reward: '+40 coins · +20 Periodic Rep' },
+    { id: 'NB-06', sci: 'phys', title: 'Echo Canyon Noise Complaint', desc: 'A rogue echo is correcting hikers\' units. Damp 2 canyon reflectors.', reward: '+40 coins · +20 Newtonian Rep' },
+    { id: 'NB-07', sci: 'bio', title: 'Over-Watered Fern Mop-Up', desc: 'Clear 2 soggy ferns flooding the Old Mini Greenhouse footpath.', reward: '+40 coins · +20 Compost Rep' },
+    { id: 'NB-08', sci: 'chem', title: 'Distilla\'s Boiling-Point Rush', desc: 'Deliver 2 flasks of fractional espresso from Shallows Café to Lab City warm.', reward: '+40 coins · +20 Periodic Rep' },
+    { id: 'NB-09', sci: 'phys', title: 'Bernie\'s Missing Spanner', desc: 'Magnetically unstick Scrap-Magnet Bernie\'s favourite spanner from the Lodestone Quarry.', reward: '+40 coins · +20 Newtonian Rep' },
+    { id: 'NB-10', sci: 'bio', title: 'Equilibrium Valley Spring Sample', desc: 'Bring a crystal-clear vial from the Equilibrium Valley waterfall to Granny Mycelia.', reward: '+40 coins · +20 Compost Rep' },
+    { id: 'NB-11', sci: 'chem', title: 'Lab City Welcome Mat Spill', desc: 'Neutralise an acid drip outside Captains Till & Bell\'s Mall without overshooting pH 7.', reward: '+40 coins · +20 Periodic Rep' },
+    { id: 'NB-12', sci: 'phys', title: 'Margin Inspection Dodging', desc: 'Deliver 3 un-highlighted revision sheets past a Margin Gremlin in The Syllabus.', reward: '+40 coins · +20 Newtonian Rep' }
   ];
   function weeklyBounties(dateStr) {
     const wk = weekKey(dateStr);
@@ -291,7 +293,7 @@ const BL_EXP = (() => {
     { id: 'G1W', c: 20, r: 28, type: 'hard', name: 'Exit (0,4): The Broken Bridge', req: 'Beat Chapter 2 Bosses & Uncover the Mainland Blueprints', desc: 'Shattered during the Great Schism 1,000 years ago — Professor Cake rebuilds the western crossing across the Great Inland Lake straight to Lab City.' },
     { id: 'G1E', c: 39, r: 31, type: 'hard', name: 'Exit (18,7): The Ancient Gate', req: 'Complete Chapter 2 Bosses', desc: 'Sealed with blue containment runes during the First-Lab evacuation — opens onto the eastern shore near Copper Sulphate Shallows & Oil-Fields.' },
     { id: 'G3', c: 13, r: 16, type: 'hard', name: 'Dense Bramble Wall', req: 'Compost Rank 2 Shears OR Overclocked Lawnmower steed', desc: 'Blocks The Old Mini Greenhouse until you can trim the feral undergrowth.' },
-    { id: 'G4', c: 13, r: 23, type: 'hard', name: 'Brackish Sluice Gate', req: 'Beat The Misplaced Mitochondrion OR Sal\'s Osmosis Key', desc: 'Controls the tidal sluice bridge down into Osmosis Fjord.' },
+    { id: 'G4', c: 13, r: 23, type: 'hard', name: 'Brackish Sluice Gate', req: 'Compost Rank 2 OR beat The Misplaced Mitochondrion', desc: 'Controls the tidal sluice bridge down into Osmosis Fjord.' },
     { id: 'G5', c: 44, r: 30, type: 'soft', name: 'Fizzing Alkali Mist', req: 'Periodic Rank 2 gear, Sal\'s Salt-Spray Poncho Wax, or your Tardigrade familiar (or brave the stinging mist with healing brews!)', desc: 'A stinging alkaline mist drifting off the Salt-Bay — prepared explorers breeze straight through, while daring ones can dash across with healing brews.' },
     { id: 'G6', c: 48, r: 16, type: 'hard', name: 'Granite Ridge Rockfall', req: 'Sentient Pogo Stick (F = kx leap) OR clear the Fault-Line Passage', desc: 'Blocks the eastern Magnetic Badlands headland.' },
     { id: 'G7', c: 48, r: 24, type: 'hard', name: 'Broken Prism Switchbacks', req: 'Newtonians Rank 2 tool, clear the First-Lab Pneumatic Tube, OR recover the Three Calibration Weights', desc: 'Blocks the climb up to Prism Peaks & Echo Canyons.' },
@@ -1770,8 +1772,12 @@ const BL_EXP = (() => {
       const hx = e.target && e.target.closest ? e.target.closest('[data-hex]') : null;
       if (!hx) return;
       const [hc, hr] = hx.dataset.hex.split(',').map(Number);
-      const sp = subPlaceAt(hc, hr);
-      hoverLoc.textContent = sp ? `· ${sp} (${hc},${hr})` : `· (${hc},${hr})`;
+      const stH = (typeof BL_SYS !== 'undefined') ? BL_SYS.load() : null;
+      const sightH = (stH && stH.charms && stH.charms.includes('ruler')) ? 3 : 2;
+      const inCake = hc >= HEART_C0 && hc < HEART_C0 + 20 && hr >= HEART_R0 && hr < HEART_R0 + 13;
+      const visH = !fogOn || inCake || (stH && (stH.visited || ['20,28']).some(k => hexDist(unkey(k), [hc, hr]) <= sightH));
+      const sp = visH ? subPlaceAt(hc, hr) : '';
+      hoverLoc.textContent = visH ? (sp ? `· ${sp} (${hc},${hr})` : `· (${hc},${hr})`) : `· Unexplored (${hc},${hr})`;
     });
 
     function isWalkableBiome(b, st) {
@@ -1821,8 +1827,10 @@ const BL_EXP = (() => {
         if (typeof BL_END !== 'undefined' && BL_END.openCityGate) BL_END.openCityGate('east', hubPanel, draw, focusHex);
         return;
       }
-      if ((curB === 'fungal' || curB === 'bridge') && b === 'valley' && !(st.cityGates && st.cityGates.north)) {
-        info.innerHTML = `<b>🌉 Valley Bridge Gatehouse Sealed (Circular 42-Z):</b> Unlock <b>Lab City North Gate (27,12)</b> via Clockfields or Form 42-B to open Equilibrium Valley &amp; the Northern Highlands!`;
+      const northZones = ['valley', 'sublimation', 'static', 'orchard'];
+      const goingValleyBridge = b === 'bridge' && c === 21 && r === 13;
+      if (!northZones.includes(curB) && curB !== 'crammer' && !(cur[0] === 21 && cur[1] === 13) && (northZones.includes(b) || goingValleyBridge) && !(st.cityGates && st.cityGates.north)) {
+        info.innerHTML = `<b>🌉 Northern Highlands Sealed (Circular 42-Z):</b> Unlock <b>Lab City North Gate (27,12)</b> via Prefect Vance's Pass or notarised Form 42-B to open Equilibrium Valley, Upside-Down Orchard &amp; the Northern Highlands!`;
         if (typeof BL_END !== 'undefined' && BL_END.openCityGate) BL_END.openCityGate('north', hubPanel, draw, focusHex);
         return;
       }
@@ -1855,7 +1863,7 @@ const BL_EXP = (() => {
       if (applySoftMist && typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.health === 'number') {
         ADV.S.health = Math.max(1, ADV.S.health - 2);
         try { if (ADV.save) ADV.save(); } catch (e) {}
-        try { if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) Promise.resolve(BL.saveMine({ health: ADV.S.health }, { healthDelta: -2, healthFloor: 1 })).then(() => { if (window.BL_SYNC_SAVED) window.BL_SYNC_SAVED(); }).catch(() => {}); } catch (e) {}
+        try { if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) Promise.resolve(BL.saveMine({ health: ADV.S.health }, { healthDelta: -2, healthFloor: 1 })).then(() => { if (window.BL_SYNC_SAVED) window.BL_SYNC_SAVED(); }).catch(e => { try { if (window.BL_SAVE_FAILED) window.BL_SAVE_FAILED('Saving to Breadventure Land', e); } catch (x) {} }); } catch (e) {}
       }
       // Reload fresh state AFTER spendMove() so we never overwrite the decremented moves count!
       const nextSt = BL_SYS.load();
@@ -1931,21 +1939,22 @@ const BL_EXP = (() => {
           const rollA = Math.random() < 0.5;
           if (rollA) {
             BL_SYS.addMoves(4);
-            if (typeof ADV !== 'undefined' && ADV.S && ADV.stats) {
+            if (!(typeof window !== 'undefined' && window.BL_PREVIEW_SANDBOX) && typeof ADV !== 'undefined' && ADV.S && ADV.stats) {
               const stStats = ADV.stats();
               if (typeof ADV.S.health === 'number' && stStats.hp) ADV.S.health = stStats.hp;
               if (typeof ADV.S.mana === 'number' && stStats.mana) ADV.S.mana = stStats.mana;
               try { if (ADV.save) ADV.save(); } catch (e) {}
-              try { if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) Promise.resolve(BL.saveMine({ health: ADV.S.health, mana: ADV.S.mana })).catch(() => {}); } catch (e) {}
+              try { if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) Promise.resolve(BL.saveMine({ health: ADV.S.health, mana: ADV.S.mana }, { healthDelta: 0, healthSet: ADV.S.health, healthCap: stStats.hp })).then(() => { if (window.BL_SYNC_SAVED) window.BL_SYNC_SAVED(); }).catch(e => { try { if (window.BL_SAVE_FAILED) window.BL_SAVE_FAILED('Saving to Breadventure Land', e); } catch (x) {} }); } catch (e) {}
             }
-            badge = '✨ OASIS REST: FULL HP · FULL MANA · +4 MOVES!';
-            msg = `The spring surges with golden balance — <b>Equilibrium Oasis Rest!</b> Full Health, Full Mana, and <b>+4 Bonus Moves</b> restored right now!`;
+            const totalMv = 4 + (res.herbMove ? 1 : 0);
+            badge = `✨ OASIS REST: FULL HP · FULL MANA · +${totalMv} MOVES!`;
+            msg = `The spring surges with golden balance — <b>Equilibrium Oasis Rest!</b> Full Health, Full Mana, and <b>+${totalMv} Bonus Moves</b> restored right now!`;
           } else {
             const curS = BL_SYS.load();
             curS.eqFlask = 1;
             BL_SYS.save(curS);
-            badge = '🧪 HOMEOSTASIS FLASK FILLED! (DRINK ANYWHERE)';
-            msg = `You fill your portable <b>Homeostasis Flask</b>! Tap <b>🧪 Drink Flask</b> on the top bar anywhere on the continent whenever you need a free <b>Heal + 2 Bonus Moves</b>!`;
+            badge = '🧪 HOMEOSTASAS FLASK FILLED! (DRINK ANYWHERE)'.replace('HOMEOSTASAS', 'HOMEOSTASIS');
+            msg = `You fill your portable <b>Homeostasis Flask</b>! Tap <b>🧪 Drink Flask</b> on the top bar anywhere on the continent whenever you need a free <b>Heal + 2 Bonus Moves</b>!${res.herbMove ? ' <i>(+1 Botanical Herbarium Bonus Move granted!)</i>' : ''}`;
           }
           info.innerHTML = `<b>🌿 Equilibrium Valley Spring!</b> ${msg}`;
           draw();
@@ -1954,7 +1963,7 @@ const BL_EXP = (() => {
           info.innerHTML = `<b>🌿 Equilibrium Valley Spring:</b> ${msg}`;
         }
         const eqSpr = (typeof window !== 'undefined' && window.BV_STUDIO && window.BV_STUDIO.resolve) ? window.BV_STUDIO.resolve('world', 'lm_eq_spring')[0] : null;
-        expPopup({ kicker: 'The Equilibrium Valley · Glacial Oasis (21,12)', title: 'Equilibrium Waterfall Spring', theme: 'empathy', panel: '/img/breadventure/px-equilibrium-waterfall.webp?v=20261215b', pics: eqSpr ? [{ src: eqSpr.src, w: 68, alt: 'Equilibrium Waterfall Spring' }] : [], badge, body: `<p>${msg}</p>`, btn: 'Back to Equilibrium Valley →' });
+        expPopup({ kicker: 'The Equilibrium Valley · Glacial Oasis (22,12)', title: 'Equilibrium Waterfall Spring', theme: 'empathy', panel: '/img/breadventure/px-equilibrium-waterfall.webp?v=20261215b', pics: eqSpr ? [{ src: eqSpr.src, w: 68, alt: 'Equilibrium Waterfall Spring' }] : [], badge, body: `<p>${msg}</p>`, btn: 'Back to Equilibrium Valley →' });
         return;
       }
       if (!hubPanel) return;
@@ -2206,7 +2215,7 @@ const BL_EXP = (() => {
         if (didDrag) return;
         const mPort = (typeof window !== 'undefined' && window.BV_STUDIO && window.BV_STUDIO.resolve && (window.BV_STUDIO.resolve('npc', 'lc_cand_meniscus')[0] || {}).src) || '';
         const bPic = (typeof window !== 'undefined' && window.BV_STUDIO && window.BV_STUDIO.resolve && (window.BV_STUDIO.resolve('world', 'hms_victoria_sponge')[0] || {}).src) || '';
-        const isWknd = [0, 5, 6].includes(new Date().getDay());
+        const isWknd = [0, 5, 6].includes(new Date(todayKey() + 'T12:00:00Z').getUTCDay());
         expPopup({
           kicker: 'Lab City Harbour · Moored at Pier (28,21)',
           title: 'The H.M.S. Victoria Sponge',
@@ -2286,9 +2295,9 @@ const BL_EXP = (() => {
             info.innerHTML = `<b>🔒 View-only mode:</b> Reconnect to travel through Underworld shortcuts.`;
             return;
           }
-          const dest = nearA ? b : a, dk = dest[0] + ',' + dest[1];
-          curS.at = dk; if (!curS.visited.includes(dk)) curS.visited.push(dk);
-          BL_SYS.save(curS); draw(); applyZoom(zoom, dest[0], dest[1]);
+          const freshS = BL_SYS.load(), dest = nearA ? b : a, dk = dest[0] + ',' + dest[1];
+          freshS.at = dk; if (!freshS.visited.includes(dk)) freshS.visited.push(dk);
+          BL_SYS.save(freshS); draw(); applyZoom(zoom, dest[0], dest[1]);
           info.innerHTML = `<b>🚇 Travelled Underworld Shortcut (${u.name}) to (${dest[0]},${dest[1]}) for 0 moves!</b>`;
         };
         expPopup({
@@ -2334,6 +2343,7 @@ const BL_EXP = (() => {
         expPopup({ kicker: 'Revision Sea Sighting', title: sd.name, theme: 'dusk', pics: src ? [{ src, w: 96, alt: sd.name }] : [], body: `<p>${sd.desc}</p>`, btn: 'Back to the continent →' });
       });
       svg.querySelectorAll('[data-zone]').forEach(el => el.onclick = () => {
+        if (didDrag) return;
         const z = ZONES.find(x => x.id === el.dataset.zone); if (!z) return;
         info.innerHTML = `<b>${z.name}</b> (Ring ${z.ring}) — ${z.desc}`;
         expPopup({ kicker: `Continent Zone · Ring ${z.ring}`, title: z.name, theme: 'day', badge: `📍 CENTRE (${z.c},${z.r})`, body: `<p>${z.desc}</p>`, btn: 'Focus on zone →', onAction: () => applyZoom('1.4', z.c, z.r), secondaryBtn: 'Close' });
@@ -2434,11 +2444,11 @@ const BL_EXP = (() => {
       curS.eqFlask = 0;
       BL_SYS.save(curS);
       BL_SYS.addMoves(2);
-      if (typeof ADV !== 'undefined' && ADV.S && ADV.stats) {
+      if (!(typeof window !== 'undefined' && window.BL_PREVIEW_SANDBOX) && typeof ADV !== 'undefined' && ADV.S && ADV.stats) {
         const stStats = ADV.stats();
         if (typeof ADV.S.health === 'number' && stStats.hp) ADV.S.health = stStats.hp;
         try { if (ADV.save) ADV.save(); } catch (e) {}
-        try { if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) Promise.resolve(BL.saveMine({ health: ADV.S.health })).catch(() => {}); } catch (e) {}
+        try { if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) Promise.resolve(BL.saveMine({ health: ADV.S.health }, { healthDelta: 0, healthSet: ADV.S.health, healthCap: stStats.hp })).then(() => { if (window.BL_SYNC_SAVED) window.BL_SYNC_SAVED(); }).catch(e => { try { if (window.BL_SAVE_FAILED) window.BL_SAVE_FAILED('Saving to Breadventure Land', e); } catch (x) {} }); } catch (e) {}
       }
       draw();
       info.innerHTML = `<b>🧪 Drank Homeostasis Flask!</b> Full Health &amp; <b>+2 Bonus Moves</b> restored! Refill it tomorrow at Equilibrium Valley.`;
@@ -2477,27 +2487,27 @@ const BL_EXP = (() => {
       if (hubPanel && typeof BL_END !== 'undefined' && BL_END.openNoticeboard) {
         BL_END.openNoticeboard(board, hubPanel, draw);
       } else {
-        info.innerHTML = `<b>📋 Weekly Noticeboard (${board.week} · Zero-Admin Auto-Rotation):</b> ` +
+        info.innerHTML = `<b>📋 Weekly Noticeboard (${board.week} · Lab City Bounties):</b> ` +
           board.items.map(b => `<b>${b.title}</b> (${b.reward})`).join(' &nbsp;|&nbsp; ');
       }
     };
     const backBtn = containerEl.querySelector('#expBackBtn');
     if (backBtn && opts.onBack) backBtn.onclick = opts.onBack;
 
-    let down = false, didDrag = false, sx = 0, sy = 0, sl = 0, st = 0;
+    let down = false, didDrag = false, sx = 0, sy = 0, sl = 0, st = 0, unmounted = false;
     const onMove = e => {
       if (!down) return;
       if (Math.hypot(e.clientX - sx, e.clientY - sy) > 5) didDrag = true;
       vp.scrollLeft = sl - (e.clientX - sx); vp.scrollTop = st - (e.clientY - sy);
     };
     const onUp = () => { down = false; setTimeout(() => { didDrag = false; }, 0); };
-    const onKey = e => { if (e.key === 'Escape' && hubPanel && !hubPanel.hidden) hubPanel.hidden = true; };
+    const onKey = e => { if (e.key === 'Escape' && !document.querySelector('.advstory') && hubPanel && !hubPanel.hidden) hubPanel.hidden = true; };
     if (containerEl._expCleanup) containerEl._expCleanup();
     vp.addEventListener('mousedown', e => { if (e.target.closest('[data-poi],[data-gate],[data-roam],[data-zone],[data-uw],[data-flavour],[data-seadet],[data-citynpc],[data-cityboat]')) return; down = true; didDrag = false; sx = e.clientX; sy = e.clientY; sl = vp.scrollLeft; st = vp.scrollTop; });
     window.addEventListener('mousemove', onMove);
     window.addEventListener('mouseup', onUp);
     window.addEventListener('keydown', onKey);
-    containerEl._expCleanup = () => { if (focusTimer) clearTimeout(focusTimer); window.removeEventListener('mousemove', onMove); window.removeEventListener('mouseup', onUp); window.removeEventListener('keydown', onKey); };
+    containerEl._expCleanup = () => { unmounted = true; if (focusTimer) clearTimeout(focusTimer); if (window._blMainDunKey) { document.removeEventListener('keydown', window._blMainDunKey); window._blMainDunKey = null; } if (_activeDraw === draw) { _activeDraw = null; _activeCenter = null; } window.removeEventListener('mousemove', onMove); window.removeEventListener('mouseup', onUp); window.removeEventListener('keydown', onKey); };
 
     const startPos = (typeof BL_SYS !== 'undefined') ? unkey(BL_SYS.load().at) : [20, 28];
     _activeDraw = draw;
@@ -2506,7 +2516,7 @@ const BL_EXP = (() => {
     applyZoom(zoom, startPos[0], startPos[1]);
     if (typeof BL_SYS !== 'undefined' && BL_SYS.syncFromCloud) {
       BL_SYS.syncFromCloud().then(updated => {
-        if (updated) {
+        if (updated && !unmounted) {
           draw();
           const p = unkey(BL_SYS.load().at);
           applyZoom(zoom, p[0], p[1]);

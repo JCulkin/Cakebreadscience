@@ -135,7 +135,7 @@ const BL_DUN = (() => {
       ],
       randomPool: [
         { id: 'wear_solenoidstaff', wearable: 'solenoidstaff', name: 'Overcharged Solenoid Staff', cost: 460, tag: '🎲 LUCKY LUXURY', desc: 'Lowkey Iconic Wearable (Hand · +2 STR · +1 MAG · +20% Coins)!' },
-        { id: 'wear_platinummetre', wearable: 'platinummetre', name: 'Solid Platinum Standard Metre (100.00 cm)', cost: 850, tag: '🎲 ULTRA-RARE', desc: 'Mythic Treasure (2H · +6 STR · +20% Boss Dmg) — NOT 97 cm!' },
+        { id: 'wear_platinummetre', wearable: 'platinummetre', name: 'Solid Platinum Standard Metre (100.00 cm)', cost: 850, tag: '🎲 ULTRA-RARE', desc: 'Mythic Treasure (2H · +6 STR · +2 HP · +20% Boss Dmg) — NOT 97 cm!' },
         { id: 'tock_chrono', name: '97 cm Pocket Chronograph', cost: 240, tag: '🎲 LUCKY RARE', desc: '+4 immediate Bonus Moves & +40 Newtonians Rep!' }
       ]
     },
@@ -190,7 +190,7 @@ const BL_DUN = (() => {
     barge: {
       name: 'Weekend Travelling Lab-Barge', zone: 'Lab City Harbour Pier (28,21)', npc: 'Captain Crumbs (Barnaby\'s Uncle)',
       weekendOnly: true,
-      line: '"Psst! Docked Friday to Sunday only! Fell off the back of a First-Lab hover-skiff — four random rare pulls every weekend day!"',
+      line: '"Psst! Docked Friday to Sunday only! Fell off the back of a First-Lab hover-skiff — a weekend tonic plus three random rare pulls every weekend day!"',
       stock: [
         { id: 'barge_tonic', name: 'Smuggled 3-Move Vintage Tonic', cost: 140, days: [5, 6, 0], tag: '📅 FRI–SUN', desc: '+3 Bonus Moves & Full HP immediately!' }
       ],
@@ -201,7 +201,7 @@ const BL_DUN = (() => {
         { id: 'wear_goldlabcoat', wearable: 'goldlabcoat', name: 'Golden Lab Coat of 0 kJ/g', cost: 650, tag: '💎 RARE LUXURY', desc: 'Mythic Top (+3 MAG · +1 HP · +25% Coins) — blinding 24ct gold!' },
         { id: 'wear_bunsencrown', wearable: 'bunsencrown', name: 'Roaring Blue-Flame Crown', cost: 520, tag: '🎲 LUXURY', desc: 'Lowkey Iconic Head (+3 MAG · +15% Boss Dmg)!' },
         { id: 'wear_solenoidstaff', wearable: 'solenoidstaff', name: 'Overcharged Solenoid Staff', cost: 460, tag: '🎲 LUXURY', desc: 'Lowkey Iconic Hand (+2 STR · +1 MAG · +20% Coins)!' },
-        { id: 'wear_snellhelm', wearable: 'snellhelm', name: 'Dr. Snell\'s Diffraction Prism Helmet', cost: 420, tag: '🎲 LUXURY', desc: 'Lowkey Iconic Head (+2 STR · +1 MAG · +1 Fog Sight)!' },
+        { id: 'wear_snellhelm', wearable: 'snellhelm', name: 'Dr. Snell\'s Dispersion Prism Helmet', cost: 420, tag: '🎲 LUXURY', desc: 'Lowkey Iconic Head (+2 STR · +1 MAG · +1 Fog Sight)!' },
         { id: 'wear_chronoboots', wearable: 'chronoboots', name: '4-Minutes-Early Clockwork Boots', cost: 380, tag: '🎲 LOWKEY', desc: 'Lowkey Shoes (+1 STR · +1 MAG · +1 Night Move)!' },
         { id: 'wear_cakemonocle', wearable: 'cakemonocle', name: 'Professor Cake\'s Spare Brass Monocle', cost: 340, tag: '🎲 RARE', desc: 'Rare Head (+3 MAG · +15% Coins)!' }
       ]
@@ -218,7 +218,7 @@ const BL_DUN = (() => {
     const wx = wxOverride || ((typeof BL_EXP !== 'undefined' && BL_EXP.dailyWeather) ? BL_EXP.dailyWeather().id : 'rain');
     const isWeekend = dow === 0 || dow === 5 || dow === 6;
     if (sh.weekendOnly && !isWeekend) {
-      return { open: false, dowName: DAY_NAMES[dow], wx, reason: `Docked Friday–Sunday only! (Today is ${DAY_NAMES[dow]} — check back Friday for 4 random rare & luxury items!)`, items: [], upcoming: sh.randomPool || [] };
+      return { open: false, dowName: DAY_NAMES[dow], wx, reason: `Docked Friday–Sunday only! (Today is ${DAY_NAMES[dow]} — check back Friday for 1 weekend tonic + 3 random rare & luxury items!)`, items: [], upcoming: sh.randomPool || [] };
     }
     const items = [];
     const upcoming = [];
@@ -234,7 +234,7 @@ const BL_DUN = (() => {
     for (let k = 0; k < need; k++) {
       const idx = shopHash(`${dayKey}:${id}:${k}`) % pool.length;
       const chosen = pool.splice(idx, 1)[0];
-      if (chosen && !items.some(x => x.id === chosen.id)) {
+      if (chosen && !items.some(x => x.id === chosen.id || (chosen.wearable && x.wearable === chosen.wearable))) {
         items.push(chosen);
         pickedIds.add(chosen.id);
       }
@@ -243,7 +243,7 @@ const BL_DUN = (() => {
     return { open: true, dowName: DAY_NAMES[dow], wx, items, upcoming };
   }
 
-  const SHOP_NPC_KEY = { sal: 'bio_moss', tock: 'phys_tock', bookdrop: 'librarian_stacks', kiln: 'chem_salty', distilla: 'distilla_chem', barge: 'lc_cand_meniscus' };
+  const SHOP_NPC_KEY = { sal: 'bio_moss', tock: 'phys_tock', bookdrop: 'librarian', kiln: 'chem_salty', distilla: 'distilla_chem', barge: 'lc_cand_meniscus' };
   function shopItemThumb(it) {
     try {
       if (it.wearable && typeof PIXEL !== 'undefined' && PIXEL.has && PIXEL.has(it.wearable)) {
@@ -343,10 +343,17 @@ const BL_DUN = (() => {
       ? QUESTIONS.filter(q => !q.gen && !q.dg && Array.isArray(q.o) && q.o.length >= 2 && (!window.CBSCourse || CBSCourse.has(q.s)) && (!sci || (q.s || '').toLowerCase().startsWith(sci)) && (!excludeIds || !excludeIds.has(q.id)))
       : [];
     const chosen = [];
-    if (pool.length >= count) {
-      const copy = pool.slice();
-      for (let i = 0; i < count; i++) chosen.push(copy.splice(Math.floor(Math.random() * copy.length), 1)[0]);
-    } else {
+    const copy = pool.slice();
+    while (chosen.length < count && copy.length) {
+      chosen.push(copy.splice(Math.floor(Math.random() * copy.length), 1)[0]);
+    }
+    if (chosen.length < count && typeof QUESTIONS !== 'undefined' && Array.isArray(QUESTIONS)) {
+      const topUp = QUESTIONS.filter(q => !q.gen && !q.dg && Array.isArray(q.o) && q.o.length >= 2 && (!sci || (q.s || '').toLowerCase().startsWith(sci)) && !chosen.includes(q));
+      while (chosen.length < count && topUp.length) {
+        chosen.push(topUp.splice(Math.floor(Math.random() * topUp.length), 1)[0]);
+      }
+    }
+    if (chosen.length < count) {
       chosen.push(
         { q: 'Which reagent turns blue-black in the presence of starch?', o: ['Iodine solution', 'Biuret reagent', 'Ethanol', 'Limewater'], x: 'Iodine turns blue-black with starch.' },
         { q: 'What is the unit of force in IGCSE Physics?', o: ['Newton (N)', 'Joule (J)', 'Watt (W)', 'Pascal (Pa)'], x: 'Force is measured in newtons (N).' }
@@ -505,15 +512,32 @@ const BL_DUN = (() => {
 
     const cleanupKey = () => { if (window._blMainDunKey) { document.removeEventListener('keydown', window._blMainDunKey); window._blMainDunKey = null; } };
     const closeDun = () => { cleanupKey(); if (modalWrap) modalWrap.remove(); else panelEl.hidden = true; };
+    const canAct = () => typeof window === 'undefined' || typeof window.BL_EXP_CAN_ACT !== 'function' || !!window.BL_EXP_CAN_ACT();
+    const todayKey = () => (window.CBSNet && CBSNet.today) ? CBSNet.today() : new Date().toLocaleDateString('en-CA');
 
     const bankEarly = (reason) => {
       cleanupKey();
       phase = 'banked';
       bankNote = reason;
+      if (!canAct()) {
+        rewardSummary = '🔒 View-only mode — reconnect to bank dungeon coins!';
+        draw();
+        return;
+      }
       if (bag > 0 && typeof BL_SYS !== 'undefined') {
-        const sciKey = d.repGuild || (d.sci === 'b' ? 'bio' : d.sci === 'c' ? 'chem' : 'phys');
-        const aw = BL_SYS.award({ coins: bag, sci: sciKey, rep: 10, onceKey: 'dunbank:' + d.id });
-        rewardSummary = aw.ok ? `Safely banked +${aw.coins}c & +${aw.rep} ${sciKey.toUpperCase()} Rep!` : `Haul already banked today — push all the way to the Vault for the shortcut & drop!`;
+        const stCheck = BL_SYS.load(), tdy = todayKey();
+        if (stCheck.claimedToday && stCheck.claimedToday['dun:' + d.id] === tdy) {
+          rewardSummary = 'Daily dungeon coin reward already claimed today!';
+        } else {
+          const sciKey = d.repGuild || (d.sci === 'b' ? 'bio' : d.sci === 'c' ? 'chem' : 'phys');
+          const aw = BL_SYS.award({ coins: bag, sci: sciKey, rep: 10, onceKey: 'dunbank:' + d.id });
+          if (aw.ok) {
+            const stAfter = BL_SYS.load();
+            stAfter.claimedToday['dunbank_amt:' + d.id + ':' + tdy] = bag;
+            BL_SYS.save(stAfter);
+          }
+          rewardSummary = aw.ok ? `Safely banked +${aw.coins}c & +${aw.rep} ${sciKey.toUpperCase()} Rep!` : `Haul already banked today — push all the way to the Vault for the remaining Vault reward, shortcut & drop!`;
+        }
       } else {
         rewardSummary = 'Returned safely to the entrance (0 coins lost).';
       }
@@ -821,6 +845,7 @@ const BL_DUN = (() => {
         tryMove(room.px + dx, room.py + dy);
       });
       window._blMainDunKey = ev => {
+        if (!panelEl || !panelEl.isConnected || panelEl.hidden || !panelEl.querySelector('#dunCloseBtn')) { cleanupKey(); return; }
         if (ev.key === 'Escape') { ev.preventDefault(); closeDun(); return; }
         if (phase !== 'room') return;
         const dm = { ArrowUp: [0, -1], w: [0, -1], W: [0, -1], ArrowDown: [0, 1], s: [0, 1], S: [0, 1], ArrowLeft: [-1, 0], a: [-1, 0], A: [-1, 0], ArrowRight: [1, 0], d: [1, 0], D: [1, 0] }[ev.key];
@@ -833,7 +858,7 @@ const BL_DUN = (() => {
       panelEl.querySelectorAll('[data-ans]').forEach(b => b.onclick = () => {
         const q = activeQ, picked = q.opts[+b.dataset.ans];
         const fb = panelEl.querySelector('#dunFeedback');
-        if (!q.recorded && q.raw && q.raw.id && typeof QE !== 'undefined' && QE.recordAnswer) {
+        if (!q.recorded && q.raw && q.raw.id && !(typeof window !== 'undefined' && window.BL_PREVIEW_SANDBOX) && typeof QE !== 'undefined' && QE.recordAnswer) {
           q.recorded = true;
           try { QE.recordAnswer(q.raw, !!(picked && picked.ok)); if (QE.save) QE.save(); } catch (e) {}
         }
@@ -869,6 +894,7 @@ const BL_DUN = (() => {
             bag += gain;
             room.guard.calm = true;
             room.px = room.guard.x; room.py = room.guard.y;
+            room.seen.add(`${room.px},${room.py}`);
             room.tone = 'good';
             room.msg = `✓ ${eng.guardName} calmed! +${gain}c added to bag — ${eng.exitName} is clear!`;
             phase = 'room';
@@ -883,7 +909,7 @@ const BL_DUN = (() => {
           if (lives <= 0) {
             const salvaged = Math.floor(bag / 2);
             bag = salvaged;
-            return bankEarly(`Your safety line snapped! You scrambled back to the entrance salvaging half your bag (${salvaged}c).`);
+            return bankEarly(salvaged > 0 ? `Your safety line snapped! You scrambled back to the entrance salvaging half your bag (${salvaged}c).` : 'Your safety line snapped! You scrambled safely back to the entrance.');
           }
           panelEl.querySelectorAll('[data-ans]').forEach(x => { x.disabled = true; x.style.opacity = '0.45'; });
           if (fb) {
@@ -896,11 +922,20 @@ const BL_DUN = (() => {
       });
 
       panelEl.querySelectorAll('[data-ch]').forEach(b => b.onclick = () => {
+        if (!canAct()) {
+          choiceOut = '🔒 View-only mode — reconnect so your dungeon completion & drops are saved!';
+          rewardSummary = '';
+          phase = 'done';
+          draw();
+          return;
+        }
         const chosen = d.choice.opts[+b.dataset.ch];
         choiceOut = chosen.out;
         phase = 'done';
         if (typeof BL_SYS !== 'undefined') {
-          const st = BL_SYS.load();
+          const st = BL_SYS.load(), tdy = todayKey();
+          const alreadyBanked = (st.claimedToday && st.claimedToday['dunbank:' + d.id] === tdy) ? (+st.claimedToday['dunbank_amt:' + d.id + ':' + tdy] || 0) : 0;
+          const alreadyBankRep = (st.claimedToday && st.claimedToday['dunbank:' + d.id] === tdy) ? 10 : 0;
           let dirty = false;
           if (!st.questsDone.includes(d.unlockQuest)) { st.questsDone.push(d.unlockQuest); dirty = true; }
           st.dungeonsCleared = st.dungeonsCleared || [];
@@ -911,12 +946,13 @@ const BL_DUN = (() => {
           }
           if (dirty) BL_SYS.save(st);
           const sciKey = d.repGuild || (d.sci === 'b' ? 'bio' : d.sci === 'c' ? 'chem' : 'phys');
-          const totalCoins = (d.coins || 60) + bag + (chosen.bonusCoins || 0);
-          const aw = BL_SYS.award({ coins: totalCoins, sci: sciKey, rep: 25, onceKey: 'dun:' + d.id });
+          const totalCoins = Math.max(0, (d.coins || 60) + bag + (chosen.bonusCoins || 0) - alreadyBanked);
+          const remRep = Math.max(0, 25 - alreadyBankRep);
+          const aw = BL_SYS.award({ coins: totalCoins, sci: sciKey, rep: remRep, onceKey: 'dun:' + d.id });
           const dr = d.drop && BL_SYS.grantWearable ? BL_SYS.grantWearable(d.drop) : null;
           const dropTxt = dr && dr.ok ? (dr.already ? ` · 🎒 ${dr.name} (already in Wardrobe)` : ` · 🎁 Wardrobe Drop: ${dr.name}!`) : '';
           rewardSummary = (aw.ok
-            ? `Claimed: +${aw.coins}c (incl. +${bag}c delve bag!) & +${aw.rep} ${sciKey.toUpperCase()} Rep${aw.rankedUp || ''}!`
+            ? `Claimed: +${aw.coins}c${alreadyBanked ? ` (after ${alreadyBanked}c banked earlier today)` : ` (incl. +${bag}c delve bag!)`} & +${aw.rep} ${sciKey.toUpperCase()} Rep${aw.rankedUp || ''}!`
             : 'Daily dungeon coin reward already claimed today (shortcut & drop stay unlocked!).') + dropTxt;
         }
         draw();
@@ -937,13 +973,32 @@ const BL_DUN = (() => {
   function openShop(id, panelEl, onUpdate, opts = {}) {
     const sh = SHOPS[id]; if (!sh) return;
     let modalWrap = null;
+    const onShopEsc = ev => {
+      if (ev.key !== 'Escape' || !modalWrap || !modalWrap.isConnected) return;
+      const open = document.querySelectorAll('.advstory');
+      if (open[open.length - 1] === modalWrap) closeShopModal();
+    };
+    const closeShopModal = () => { document.removeEventListener('keydown', onShopEsc); if (modalWrap) modalWrap.remove(); };
+    /* item effect key (Hydrated Cobalt Vial sets the same Guardian debuff as the Anhydrous Dust Pouch) */
+    const buffKeyOf = itemId => itemId === 'kiln_rain' ? 'anhydrous' : itemId;
+    /* prices: the Barge's weekend audit discount and the Periodic Mineral Cabinet museum perk (10% at every regional shop) stack */
+    const MINERAL_CABINET = ['bluecuso4', 'drycore', 'alkalicrust', 'bitumen'];
+    const priceFor = (it, st) => {
+      let f = 1;
+      const b = (st && st.shopBuffs) || {};
+      if (id === 'barge' && b.bargeDiscount) f *= 0.9;
+      const don = Array.isArray(st && st.museumDonated) ? st.museumDonated : [];
+      if (MINERAL_CABINET.every(x => don.includes(x))) f *= 0.9;
+      return f < 1 ? Math.max(1, Math.round(it.cost * f)) : it.cost;
+    };
     if (opts.modal || !panelEl) {
       ensureShopModalCss();
       modalWrap = document.createElement('div');
       modalWrap.className = 'advstory';
       modalWrap.setAttribute('role', 'dialog');
       modalWrap.setAttribute('aria-modal', 'true');
-      modalWrap.onclick = ev => { if (ev.target === modalWrap) modalWrap.remove(); };
+      modalWrap.onclick = ev => { if (ev.target === modalWrap) closeShopModal(); };
+      document.addEventListener('keydown', onShopEsc);
       const bx = document.createElement('div');
       bx.className = 'bx';
       bx.style.cssText = 'max-width:680px;width:min(94vw,680px);padding:0;overflow:hidden;border:3px solid #111;background:#fffdf5';
@@ -966,7 +1021,7 @@ const BL_DUN = (() => {
       const curSt = typeof BL_SYS !== 'undefined' ? BL_SYS.load() : {};
       const buffs = curSt.shopBuffs || {};
       const bag = new Set([...(curSt.expBag || []), ...((typeof ADV !== 'undefined' && ADV.S && ADV.S.bag) || [])]);
-      const oneTimeBuffs = new Set(['wax', 'grease', 'anhydrous', 'mocha']);
+      const oneTimeBuffs = new Set(['wax', 'grease', 'anhydrous', 'mocha', 'kiln_rain']);
       const live = getShopStock(id, simDate, simWx);
       const coinsNow = typeof BL_SYS !== 'undefined' ? BL_SYS.getCoins() : 0;
       const wxLbl = live.wx === 'rain' ? '🌧️ Rain' : live.wx === 'sun' ? '☀️ Sun' : '🌫️ Still Air';
@@ -998,10 +1053,10 @@ const BL_DUN = (() => {
         ${!live.open ? `<div style="padding:12px 14px;background:#fef3c7;border:2px solid #b45309;font-size:13.5px;font-weight:700;margin-bottom:10px">⚓ ${live.reason}${opts.previewControls ? ' <i>(Click <b>Fri (Wknd)</b> in the preview bar above to see it open!)</i>' : ''}</div>` : `
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px">${live.items.map((it, i) => {
           const ownedWear = it.wearable && bag.has(it.wearable);
-          const active = ownedWear || (oneTimeBuffs.has(it.id) && !!buffs[it.id]);
+          const active = ownedWear || (oneTimeBuffs.has(it.id) && !!buffs[buffKeyOf(it.id)]);
           const isLux = it.cost >= 250;
-          const disc = id === 'barge' && !!(buffs && buffs.bargeDiscount);
-          const priceNow = disc ? Math.round(it.cost * 0.9) : it.cost;
+          const priceNow = priceFor(it, curSt);
+          const disc = priceNow < it.cost;
           return `<div style="display:flex;gap:9px;align-items:flex-start;border:${isLux ? '2.5px solid #b45309' : '2px solid #111'};padding:8px 10px;background:${active ? '#dcfce7' : isLux ? '#fffbeb' : '#fff'};border-radius:4px">
             ${shopItemThumb(it)}
             <div style="flex:1;min-width:0">
@@ -1015,11 +1070,11 @@ const BL_DUN = (() => {
             </div>
           </div>`;
         }).join('')}</div>`}
-        ${live.upcoming.length ? `<details style="margin-top:10px;font-size:12px;color:#52525b;border:1.5px dashed #a1a1aa;padding:6px 9px;background:#faf8f3"><summary style="cursor:pointer;font-weight:800;color:#111">🔮 Other Rotating / Day-Specific Stock (${live.upcoming.length} items appear on other days or weather!)</summary><div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:5px">${live.upcoming.map(u => `<span style="padding:2px 7px;background:#fff;border:1px solid #cbd5e1;border-radius:3px">${u.tag ? u.tag + ' · ' : ''}<b>${u.name}</b> (${u.cost}c)</span>`).join('')}</div></details>` : ''}
+        ${live.upcoming.length ? `<details style="margin-top:10px;font-size:12px;color:#52525b;border:1.5px dashed #a1a1aa;padding:6px 9px;background:#faf8f3"><summary style="cursor:pointer;font-weight:800;color:#111">🔮 Other Rotating / Day-Specific Stock (${live.upcoming.length} items appear on other days or weather!)</summary><div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:5px">${live.upcoming.map(u => `<span style="padding:2px 7px;background:#fff;border:1px solid #cbd5e1;border-radius:3px">${u.tag ? u.tag + ' · ' : ''}<b>${u.name}</b> (${priceFor(u, curSt)}c)</span>`).join('')}</div></details>` : ''}
         <div id="shOut" style="margin-top:7px;font-size:13px;font-weight:700;color:${err ? '#dc2626' : '#15803d'}">${msg || ''}</div>
       </div>`;
       const sc = panelEl.querySelector('#shCloseBtn');
-      if (sc) sc.onclick = () => { if (modalWrap) modalWrap.remove(); else panelEl.hidden = true; };
+      if (sc) sc.onclick = () => { if (modalWrap) closeShopModal(); else panelEl.hidden = true; };
       panelEl.querySelectorAll('[data-simday]').forEach(b => b.onclick = () => { simDate = new Date(b.dataset.simday + 'T12:00:00Z'); drawShop('', false); });
       panelEl.querySelectorAll('[data-simwx]').forEach(b => b.onclick = () => { simWx = b.dataset.simwx; drawShop('', false); });
       panelEl.querySelectorAll('[data-buy]').forEach(b => b.onclick = () => {
@@ -1030,15 +1085,15 @@ const BL_DUN = (() => {
           return;
         }
         const checkS = typeof BL_SYS !== 'undefined' ? BL_SYS.load() : {};
-        if (oneTimeBuffs.has(it.id) && checkS.shopBuffs && checkS.shopBuffs[it.id]) {
-          drawShop(`${it.name} is already active! Use it before buying another.`, true);
+        if (oneTimeBuffs.has(it.id) && checkS.shopBuffs && checkS.shopBuffs[buffKeyOf(it.id)]) {
+          drawShop(it.id === 'wax' ? `${it.name} is already protecting you — it never wears off!` : `That effect is already active! Use it in a Guardian fight before buying another.`, true);
           return;
         }
         if (it.wearable && bag.has(it.wearable)) {
           drawShop(`You already own ${it.name} in your Wardrobe!`, true);
           return;
         }
-        const payCost = (id === 'barge' && checkS.shopBuffs && checkS.shopBuffs.bargeDiscount) ? Math.round(it.cost * 0.9) : it.cost;
+        const payCost = priceFor(it, checkS);
         if (typeof BL_SYS !== 'undefined' && !BL_SYS.spendCoins(payCost)) {
           drawShop(`Not enough coins! Need ${payCost}c (you have ${BL_SYS.getCoins()}c).`, true);
           return;
@@ -1051,11 +1106,11 @@ const BL_DUN = (() => {
             const dr = BL_SYS.grantWearable(it.wearable);
             eff = dr && dr.ok ? `🎒 Sent straight to your Wardrobe (${dr.name})!` : 'Added to Wardrobe!';
           } else if (it.id === 'turgid' || it.id === 'rations') {
-            if (typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.health === 'number') {
+            if (!(typeof window !== 'undefined' && window.BL_PREVIEW_SANDBOX) && typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.health === 'number') {
               const cap = (ADV.stats && ADV.stats().hp) || 30, delta = it.id === 'turgid' ? 8 : 6;
               ADV.S.health = Math.min(cap, ADV.S.health + delta);
               try { if (ADV.save) ADV.save(); } catch (e) {}
-              try { if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) Promise.resolve(BL.saveMine({ health: ADV.S.health }, { healthDelta: delta, healthCap: cap })).then(() => { if (window.BL_SYNC_SAVED) window.BL_SYNC_SAVED(); }).catch(() => {}); } catch (e) {}
+              try { if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) Promise.resolve(BL.saveMine({ health: ADV.S.health }, { healthDelta: delta, healthCap: cap })).then(() => { if (window.BL_SYNC_SAVED) window.BL_SYNC_SAVED(); }).catch(e => { try { if (window.BL_SAVE_FAILED) window.BL_SAVE_FAILED('Saving to Breadventure Land', e); } catch (x) {} }); } catch (e) {}
             }
             BL_SYS.addMoves(1);
             eff = `Restored HP & +1 Bonus Move (now ${BL_SYS.getMoves()} moves)!`;
@@ -1104,11 +1159,11 @@ const BL_DUN = (() => {
             s.shopBuffs.anhydrous = true; BL_SYS.save(s);
             eff = 'Equipped! Your next Chem/Water Boss starts with −1 HP!';
           } else if (it.id === 'espresso') {
-            if (typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.mana === 'number') {
+            if (!(typeof window !== 'undefined' && window.BL_PREVIEW_SANDBOX) && typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.mana === 'number') {
               const cap = (ADV.stats && ADV.stats().mana) || 20;
               ADV.S.mana = Math.min(cap, ADV.S.mana + 4);
               try { if (ADV.save) ADV.save(); } catch (e) {}
-              try { if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) Promise.resolve(BL.saveMine({ mana: ADV.S.mana })).then(() => { if (window.BL_SYNC_SAVED) window.BL_SYNC_SAVED(); }).catch(() => {}); } catch (e) {}
+              try { if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) Promise.resolve(BL.saveMine({ mana: ADV.S.mana })).then(() => { if (window.BL_SYNC_SAVED) window.BL_SYNC_SAVED(); }).catch(e => { try { if (window.BL_SAVE_FAILED) window.BL_SAVE_FAILED('Saving to Breadventure Land', e); } catch (x) {} }); } catch (e) {}
             }
             BL_SYS.addMoves(1);
             eff = `+4 Mana & +1 Bonus Move (total ${BL_SYS.getMoves()})!`;
@@ -1118,21 +1173,21 @@ const BL_DUN = (() => {
           } else {
             // Mid-tier & rotating rare/luxury consumable effects — every item delivers 100% of its described effect!
             const healHp = amt => {
-              if (typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.health === 'number') {
+              if (!(typeof window !== 'undefined' && window.BL_PREVIEW_SANDBOX) && typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.health === 'number') {
                 const cap = (ADV.stats && ADV.stats().hp) || 30;
                 const next = amt === 'full' ? cap : Math.min(cap, ADV.S.health + amt);
                 const dHp = Math.max(0, next - ADV.S.health);
                 ADV.S.health = next;
                 try { if (ADV.save) ADV.save(); } catch (e) {}
-                try { if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) Promise.resolve(BL.saveMine({ health: next }, amt === 'full' ? { healthDelta: 0, healthSet: next, healthCap: cap } : { healthDelta: dHp, healthCap: cap })).then(() => { if (window.BL_SYNC_SAVED) window.BL_SYNC_SAVED(); }).catch(() => {}); } catch (e) {}
+                try { if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) Promise.resolve(BL.saveMine({ health: next }, amt === 'full' ? { healthDelta: 0, healthSet: next, healthCap: cap } : { healthDelta: dHp, healthCap: cap })).then(() => { if (window.BL_SYNC_SAVED) window.BL_SYNC_SAVED(); }).catch(e => { try { if (window.BL_SAVE_FAILED) window.BL_SAVE_FAILED('Saving to Breadventure Land', e); } catch (x) {} }); } catch (e) {}
               }
             };
             const fillMana = () => {
-              if (typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.mana === 'number') {
+              if (!(typeof window !== 'undefined' && window.BL_PREVIEW_SANDBOX) && typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.mana === 'number') {
                 const cap = (ADV.stats && ADV.stats().mana) || 20;
                 ADV.S.mana = cap;
                 try { if (ADV.save) ADV.save(); } catch (e) {}
-                try { if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) Promise.resolve(BL.saveMine({ mana: cap })).then(() => { if (window.BL_SYNC_SAVED) window.BL_SYNC_SAVED(); }).catch(() => {}); } catch (e) {}
+                try { if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) Promise.resolve(BL.saveMine({ mana: cap })).then(() => { if (window.BL_SYNC_SAVED) window.BL_SYNC_SAVED(); }).catch(e => { try { if (window.BL_SAVE_FAILED) window.BL_SAVE_FAILED('Saving to Breadventure Land', e); } catch (x) {} }); } catch (e) {}
               }
             };
             const unlockNote = () => {
@@ -1166,8 +1221,16 @@ const BL_DUN = (() => {
             else if (it.id === 'sal_wed') { healHp(15); parts.push('+15 HP'); }
             if (['dist_carafe', 'dist_sun', 'dist_reserve'].includes(it.id)) { fillMana(); parts.push('Full Mana'); }
             if (it.id === 'kiln_rain') { s.shopBuffs.anhydrous = true; BL_SYS.save(s); parts.push('Guardian −1 HP debuff'); }
-            if (it.id === 'book_folio' || it.id === 'book_tuethu') { const nt = unlockNote(); if (nt) parts.push(nt); }
-            if (it.id === 'book_tuethu') { const cm = unlockCharm(); if (cm) parts.push(cm); }
+            if (it.id === 'book_folio' || it.id === 'book_tuethu') {
+              const nt = unlockNote();
+              if (nt) parts.push(nt);
+              else { BL_SYS.award({ sci: 'phys', rep: 15 }); parts.push('All 14 Notes owned (+15 PHYS Rep)'); }
+            }
+            if (it.id === 'book_tuethu') {
+              const cm = unlockCharm();
+              if (cm) parts.push(cm);
+              else { BL_SYS.award({ sci: 'chem', rep: 20 }); parts.push('All Charms owned (+20 CHEM Rep)'); }
+            }
             const mvMap = { sal_flask: 2, sal_rain: 3, sal_wed: 2, sal_mega: 3, tock_oil: 3, tock_sun: 3, tock_chrono: 4, book_still: 2, book_tome: 2, kiln_crucible: 2, kiln_ingot: 2, dist_carafe: 2, dist_sun: 2, dist_reserve: 4, barge_tonic: 3 };
             const mvAdd = mvMap[it.id] || 0;
             if (mvAdd > 0) { BL_SYS.addMoves(mvAdd); parts.push(`+${mvAdd} Bonus Moves`); }
@@ -1221,14 +1284,14 @@ const BL_DUN = (() => {
             const cap = (ADV.stats && ADV.stats().hp) || 30;
             ADV.S.health = Math.min(cap, ADV.S.health + op.hp);
             try { if (ADV.save) ADV.save(); } catch (e) {}
-            try { if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) Promise.resolve(BL.saveMine({ health: ADV.S.health }, { healthDelta: op.hp, healthCap: cap })).then(() => { if (window.BL_SYNC_SAVED) window.BL_SYNC_SAVED(); }).catch(() => {}); } catch (e) {}
+            try { if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) Promise.resolve(BL.saveMine({ health: ADV.S.health }, { healthDelta: op.hp, healthCap: cap })).then(() => { if (window.BL_SYNC_SAVED) window.BL_SYNC_SAVED(); }).catch(e => { try { if (window.BL_SAVE_FAILED) window.BL_SAVE_FAILED('Saving to Breadventure Land', e); } catch (x) {} }); } catch (e) {}
             bits.push(`+${op.hp} HP`);
           }
           if (op.mana && typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.mana === 'number') {
             const cap = (ADV.stats && ADV.stats().mana) || 20;
             ADV.S.mana = Math.min(cap, ADV.S.mana + op.mana);
             try { if (ADV.save) ADV.save(); } catch (e) {}
-            try { if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) Promise.resolve(BL.saveMine({ mana: ADV.S.mana })).then(() => { if (window.BL_SYNC_SAVED) window.BL_SYNC_SAVED(); }).catch(() => {}); } catch (e) {}
+            try { if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) Promise.resolve(BL.saveMine({ mana: ADV.S.mana })).then(() => { if (window.BL_SYNC_SAVED) window.BL_SYNC_SAVED(); }).catch(e => { try { if (window.BL_SAVE_FAILED) window.BL_SAVE_FAILED('Saving to Breadventure Land', e); } catch (x) {} }); } catch (e) {}
             bits.push(`+${op.mana} Mana`);
           }
           if (op.moves) { BL_SYS.addMoves(op.moves); bits.push(`+${op.moves} Move`); }

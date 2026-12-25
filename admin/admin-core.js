@@ -33,7 +33,7 @@ function bootAdmin() {
     ME = u;
     $('who').innerHTML = u ? `${esc(u.email)} <button id="so">Sign out</button>` : '';
     if (u) $('so').onclick = () => auth.signOut();
-    const isAdmin = u && (window.ADMIN_EMAILS || []).includes(u.email);
+    const isAdmin = !!(u && isAdminEmail(u.email));
     $('tabs').hidden = !isAdmin; $('gate').style.display = isAdmin ? 'none' : '';
     document.querySelectorAll('.panel').forEach(p => p.style.visibility = isAdmin ? '' : 'hidden');
     if (!u) { $('gateMsg').textContent = 'Sign in with your admin Google account.'; $('gateBtn').innerHTML = '<button class="btn" id="si">Sign in with Google</button>'; $('si').onclick = () => auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()); return; }
@@ -107,7 +107,7 @@ async function load() {
       m7: days7.reduce((n, d) => n + (Number(day(d).m) || 0), 0), c7: days7.reduce((n, d) => n + (Number(day(d).c) || 0), 0),
       d14: days14.map(d => Object.assign({ d }, day(d))), fc, trk, hide: !!(prog && prog.hide),
       used: !!(prog && Object.keys(prog.q || {}).length) || fc > 0 || trk.some(x => x != null) || !!(u.longAnswers) || notesRead.length > 0 || hasPP || hasWork,
-      weak: prog ? Object.keys(prog.weak || {}) : [], coins: Number(game.coins) || 0, bag: (game.bag || []).length,
+      weak: prog ? Object.keys(prog.weak || {}) : [], coins: Number(game.coins) || 0, bag: Array.isArray(game.bag) ? game.bag.length : Object.keys(game.bag || {}).length,
       pending: game.nickPending && !QE.checkName(game.nickPending) ? game.nickPending : '', pendingAt: game.nickAt || 0,
       docBytes: estimateDocBytes(u),
       hwAssigned: 0, hwOpen: [], hwCount: 0, hwOverdue: 0, hw: 0,
@@ -273,5 +273,5 @@ function drawBuild() {
 
 /* Students table columns (user, 18 Nov: "change which columns display, to switch them, and a column for questions attempted").
    Shown + order saved in this browser (localStorage cbs.admin.cols). Student name is always first. */
-const isAdminEmail = email => !!(email && (window.ADMIN_EMAILS || []).includes(email));
+const isAdminEmail = email => !!(email && (window.ADMIN_EMAILS || []).some(a => String(a).toLowerCase() === String(email).toLowerCase()));
 const fmtDue = x => x ? new Date(x + 'T12:00:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }) : '';

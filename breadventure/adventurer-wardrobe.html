@@ -160,11 +160,11 @@
 <script src="/js/diagq.js"></script>
 <script src="/js/course.js"></script>
 <script src="/quiz/cards.js"></script>
-<script src="questing-engine.js?v=20261224"></script>
-<script src="adventurer-items.js?v=20261219"></script>
-<script src="adventurer-pixel.js?v=20261219"></script>
-<script src="bland.js?v=20261224"></script>
-<script src="adventurer-shell.js?v=20261224b"></script>
+<script src="questing-engine.js?v=20261225"></script>
+<script src="adventurer-items.js?v=20261225"></script>
+<script src="adventurer-pixel.js?v=20261225"></script>
+<script src="bland.js?v=20261225"></script>
+<script src="adventurer-shell.js?v=20261225"></script>
 <script>
 ADV.nav('wardrobe');
 const $ = id => document.getElementById(id);
@@ -416,7 +416,7 @@ $('saveLook').onclick = async () => {
   if (QE.user) { try { await QE.within(QE.save(true), 4000); } catch (e) {} }
   if (isNew) { location.href = 'adventurer-home.html'; return; }
   btn.disabled = false; btn.textContent = 'Save look →';
-  $('saved').textContent = 'Saved ✓';
+  $('saved').textContent = (!QE.user || QE.status === 'saved') ? 'Saved ✓' : 'Saved on this device · syncing…';
   nameStatus();
 };
 
@@ -432,6 +432,7 @@ async function claimWardrobeBossLoot() {
       user: QE.user,
       onLog: msg => { try { QE.log('•', msg); } catch (e) {} }
     });
+    if (!res || (QE.online && QE.status !== 'saved')) lootClaimUid = null;
     if (res && (res.claimed || (res.recovered && res.recovered.length))) {
       (ADV.S.bag || []).forEach(id => OWNED.add(id));
       render();
@@ -462,7 +463,7 @@ QE.onChange(() => {
     $('saveLook').textContent = 'Save look →';
   }
   claimWardrobeBossLoot();
-  if (!baseDirty || mode === 'gear') base = ADV.look();
+  if (!baseDirty) base = ADV.look();
   if (!eqDirty) { eq = ADV.rawEq ? ADV.rawEq() : ADV.eq(); pruneEq(false); if (!sel || !byId[sel]) sel = eq[slot] || null; }
   if (document.activeElement !== $('nick')) nick = QE.game.nickPending || approved();
   if (!QE.user || HOLDERS._done) { render(); return; }

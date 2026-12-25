@@ -67,11 +67,11 @@
 <script src="/js/diagq.js"></script>
 <script src="/js/course.js"></script>
 <script src="/quiz/cards.js"></script>
-<script src="questing-engine.js?v=20261224"></script>
-<script src="adventurer-items.js?v=20261219"></script>
-<script src="adventurer-pixel.js?v=20261219"></script>
-<script src="bland.js?v=20261224"></script>
-<script src="adventurer-shell.js?v=20261224b"></script>
+<script src="questing-engine.js?v=20261225"></script>
+<script src="adventurer-items.js?v=20261225"></script>
+<script src="adventurer-pixel.js?v=20261225"></script>
+<script src="bland.js?v=20261225"></script>
+<script src="adventurer-shell.js?v=20261225"></script>
 <script>
 ADV.nav('stats');
 const $ = id => document.getElementById(id);
@@ -90,8 +90,9 @@ async function readLand() {
   readLand.uid = QE.user.uid;
   try { const u = QE.user.uid;
     const [w, st] = await Promise.all(['bland/world', 'bland/state/' + u].map(p => QE.rtGet(p, 12000)));
+    if (!QE.user || QE.user.uid !== u) return;
     LAND_ = { w: w || {}, st: st || {} }; render();
-  } catch (e) { console.warn('Stats: shared world not read', e); }
+  } catch (e) { readLand.uid = null; console.warn('Stats: shared world not read', e); }
 }
 
 /* the map's counters (GAME.tally, QE.tally on the map page): [key, label, section, sub-row] */

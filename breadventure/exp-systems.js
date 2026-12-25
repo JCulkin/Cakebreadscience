@@ -3,7 +3,10 @@
    100% Edexcel IGCSE Double Award (4SD0). */
 const BL_SYS = (() => {
   const KEY_BASE = 'cbs.bv.exp.p2.v1';
-  const storageKey = () => KEY_BASE + '.' + ((typeof QE !== 'undefined' && QE.user && QE.user.uid) ? QE.user.uid : 'anon');
+  /* The admin showcase sets window.BL_PREVIEW_SANDBOX so live previews of quests/shops/dungeons never touch real progress */
+  const isSandbox = () => typeof window !== 'undefined' && !!window.BL_PREVIEW_SANDBOX;
+  const storageKey = () => isSandbox() ? KEY_BASE + '.showcase-sandbox' : KEY_BASE + '.' + ((typeof QE !== 'undefined' && QE.user && QE.user.uid) ? QE.user.uid : 'anon');
+  let cloudSyncedUid = null;   // set once syncFromCloud() has merged this account's cloud copy in this tab
   const todayStr = () => (window.CBSNet && CBSNet.today) ? CBSNet.today() : new Date().toLocaleDateString('en-CA');
 
   const GUILDS = [
@@ -54,7 +57,7 @@ const BL_SYS = (() => {
     { id: 'tardigrade', sci: 'bio', ic: '🐻', cost: 0, name: 'Moss Piglet (Tardigrade)', perk: 'Survives lethal hazards once per week.' },
     { id: 'axolotl', sci: 'bio', ic: '🦎', cost: 50, name: 'Regenerating Axolotl', perk: 'Regenerates +2 HP after every fight.' },
     { id: 'petri', sci: 'bio', ic: '🧫', cost: 45, name: 'Slightly Sentient Petri Dish', perk: 'Comments sarcastically & boosts forage drops.' },
-    { id: 'potassium', sci: 'chem', ic: '💧', cost: 55, name: 'Sodium Fizz-Slime', perk: '+15% damage on wet hexes & −1 HP vs wet bosses (fizzes with lilac-gold alkali sparks!).' },
+    { id: 'potassium', sci: 'chem', ic: '💧', cost: 55, name: 'Sodium Fizz-Slime', perk: '+15% damage on wet hexes & −1 HP vs wet bosses (fizzes with yellow-gold alkali sparks!).' },
     { id: 'saltcrystal', sci: 'chem', ic: '🧊', cost: 50, name: 'The Petty Salt Crystal', perk: 'Refuses to bend; +10% armour vs elemental hits.' },
     { id: 'cat', sci: 'phys', ic: '🐱', cost: 60, name: 'Schrödinger\'s Cat', perk: '50% chance to dodge an attack until observed.' },
     { id: 'kg', sci: 'phys', ic: '⚖️', cost: 55, name: 'Floating Standard Kilogram', perk: 'Weighs exactly 1.000 kg; +10% crit on Physics.' },
@@ -125,7 +128,7 @@ const BL_SYS = (() => {
       cornersVisited: [],
       museumDonated: [],
       updatedAt: 0,
-      localCoins: 100
+      localCoins: isSandbox() ? 2500 : 100
     };
   }
 
@@ -189,16 +192,17 @@ const BL_SYS = (() => {
       }
       // Daily move refresh (2 base moves/day + Feral Shopping Trolley +3 + Grease +1; wait for signed-in live state so RTDB sync never clobbers or double-grants)
       const today = todayStr();
-      const signedInWaiting = typeof QE !== 'undefined' && QE.user && (typeof BL === 'undefined' || !BL.uid || typeof ADV === 'undefined' || !ADV.S);
+      const signedInWaiting = !isSandbox() && typeof QE !== 'undefined' && QE.user && (typeof BL === 'undefined' || !BL.uid || typeof ADV === 'undefined' || !ADV.S || cloudSyncedUid !== QE.user.uid);
       if (s.moveDay && s.moveDay !== today && !signedInWaiting && canActNow()) {
         const bonus = (s.activeSteed === 'pennyfarthing' || s.activeSteed === 'maglev') ? 4 : s.activeSteed === 'trolley' ? 3 : 0;
         const grease = s.shopBuffs.grease ? 1 : 0;
+        const optics = ['snellshard', 'echofork', 'lodestone', 'pendbob'].every(x => s.museumDonated.includes(x)) ? 1 : 0;
         if (s.shopBuffs.grease) delete s.shopBuffs.grease;
-        s.moves = Math.min(10, (s.moves || 0) + 2 + bonus + grease);
+        s.moves = Math.min(10, (s.moves || 0) + 2 + bonus + grease + optics);
         s.moveDay = today;
         save(s);
-        if ((bonus + grease) > 0 && typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.moves === 'number' && typeof QE !== 'undefined' && QE.user) {
-          addMoves(bonus + grease);
+        if ((bonus + grease + optics) > 0 && !isSandbox() && typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.moves === 'number' && typeof QE !== 'undefined' && QE.user) {
+          addMoves(bonus + grease + optics);
         }
       } else if (!s.moveDay) {
         s.moveDay = today;
@@ -221,8 +225,10 @@ const BL_SYS = (() => {
       }
       if (!curWeek) {
         const dt = new Date(today + 'T12:00:00Z');
-        const jan1 = new Date(Date.UTC(dt.getUTCFullYear(), 0, 1));
-        const wk = Math.ceil((((dt - jan1) / 86400000) + jan1.getUTCDay() + 1) / 7);
+        const day = dt.getUTCDay() || 7;
+        dt.setUTCDate(dt.getUTCDate() + 4 - day);
+        const yearStart = new Date(Date.UTC(dt.getUTCFullYear(), 0, 1));
+        const wk = Math.ceil((((dt - yearStart) / 86400000) + 1) / 7);
         curWeek = `${dt.getUTCFullYear()}-W${String(wk).padStart(2, '0')}`;
       }
       for (const ck of Object.keys(s.claimedToday)) {
@@ -231,6 +237,7 @@ const BL_SYS = (() => {
         if (wm) { if (wm[1] < curWeek) delete s.claimedToday[ck]; continue; }
         if (v === 'forever') continue;
         if (ck.startsWith('star:') && ck !== 'star:' + today) { delete s.claimedToday[ck]; continue; }
+        if (ck.startsWith('dunbank_amt:') && !ck.endsWith(':' + today)) { delete s.claimedToday[ck]; continue; }
         if (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) && v < today) delete s.claimedToday[ck];
       }
     }
@@ -238,6 +245,7 @@ const BL_SYS = (() => {
     s.moves = Math.max(0, Math.min(10, Math.round(s.moves || 0)));
     s.updatedAt = Date.now();
     try { localStorage.setItem(storageKey(), JSON.stringify(s)); } catch (e) {}
+    if (isSandbox()) return s;
     if (typeof ADV !== 'undefined' && ADV.S) { ADV.S.exp = s; }
     // Persist to Firebase RTDB bland/exp/{uid} when signed in & online!
     try {
@@ -254,8 +262,11 @@ const BL_SYS = (() => {
 
   async function syncFromCloud() {
     try {
-      if (typeof QE === 'undefined' || !QE.online || !QE.user || !QE.user.uid || !window.CBSNet || !CBSNet.rtGet) return false;
-      const remote = await CBSNet.rtGet('bland/exp/' + QE.user.uid);
+      if (isSandbox() || typeof QE === 'undefined' || !QE.online || !QE.user || !QE.user.uid || !window.CBSNet || !CBSNet.rtGet) return false;
+      const uidNow = QE.user.uid;
+      const remote = await CBSNet.rtGet('bland/exp/' + uidNow);
+      if (!QE.user || QE.user.uid !== uidNow) return false;
+      if (!remote || typeof remote !== 'object') { cloudSyncedUid = uidNow; return true; }   // brand-new Mainland player: nothing to merge
       if (remote && typeof remote === 'object') {
         const local = load();
         const remoteNewer = (remote.updatedAt || 0) > (local.updatedAt || 0);
@@ -289,13 +300,27 @@ const BL_SYS = (() => {
           merged.specialOrders[sk] = Math.max((local.specialOrders && local.specialOrders[sk]) || 0, (remote.specialOrders && remote.specialOrders[sk]) || 0);
         }
         merged.firstLabStage = Math.max(local.firstLabStage || 0, remote.firstLabStage || 0);
-        merged.claimedToday = Object.assign({}, local.claimedToday || {}, remote.claimedToday || {});
-        merged.dilemmas = Object.assign({}, local.dilemmas || {}, remote.dilemmas || {});
+        /* claims: never let an older copy undo a claim (double-claims) — 'forever' wins, later dates win, counters take the max */
+        merged.claimedToday = {};
+        const lc = local.claimedToday || {}, rc = remote.claimedToday || {};
+        for (const ck of new Set([...Object.keys(lc), ...Object.keys(rc)])) {
+          const a = lc[ck], b = rc[ck];
+          if (a === undefined || a === null) { merged.claimedToday[ck] = b; continue; }
+          if (b === undefined || b === null) { merged.claimedToday[ck] = a; continue; }
+          if (a === 'forever' || b === 'forever') merged.claimedToday[ck] = 'forever';
+          else if (typeof a === 'number' || typeof b === 'number') merged.claimedToday[ck] = Math.max(+a || 0, +b || 0);
+          else merged.claimedToday[ck] = String(a) >= String(b) ? a : b;
+        }
+        merged.dilemmas = Object.assign({}, remoteNewer ? (local.dilemmas || {}) : (remote.dilemmas || {}), remoteNewer ? (remote.dilemmas || {}) : (local.dilemmas || {}));
+        const maxStr = (a, b) => ((a || '') >= (b || '') ? (a || b || null) : b);
+        merged.moveDay = maxStr(local.moveDay, remote.moveDay);
+        merged.lostFoundDay = maxStr(local.lostFoundDay, remote.lostFoundDay);
         merged.cityGates = {};
         for (const gk of new Set(['west', 'east', 'south', 'north', ...Object.keys(local.cityGates || {}), ...Object.keys(remote.cityGates || {})])) {
           merged.cityGates[gk] = !!((local.cityGates && local.cityGates[gk]) || (remote.cityGates && remote.cityGates[gk]));
         }
-        merged.shopBuffs = Object.assign({}, remoteNewer ? (local.shopBuffs || {}) : (remote.shopBuffs || {}), remoteNewer ? (remote.shopBuffs || {}) : (local.shopBuffs || {}));
+        /* one-time buffs are deleted when used, so only the newer copy's buffs count (merging would resurrect used ones) */
+        merged.shopBuffs = Object.assign({}, remoteNewer ? (remote.shopBuffs || {}) : (local.shopBuffs || {}));
         if ((local.shopBuffs && local.shopBuffs.bargeDiscount) || (remote.shopBuffs && remote.shopBuffs.bargeDiscount)) {
           merged.shopBuffs.bargeDiscount = true;
         }
@@ -312,6 +337,7 @@ const BL_SYS = (() => {
         merged.updatedAt = Math.max(local.updatedAt || 0, remote.updatedAt || 0);
         try { localStorage.setItem(storageKey(), JSON.stringify(merged)); } catch (e) {}
         if (typeof ADV !== 'undefined' && ADV.S) ADV.S.exp = merged;
+        cloudSyncedUid = uidNow;
         return true;
       }
     } catch (e) {}
@@ -323,11 +349,12 @@ const BL_SYS = (() => {
     return true;
   }
   function flushCoins() {
+    if (isSandbox()) return;
     try { if (typeof ADV !== 'undefined' && ADV.save) ADV.save(); } catch (e) {}
     try { if (typeof QE !== 'undefined' && QE.online && QE.user && QE.save) Promise.resolve(QE.save(true)).catch(() => {}); } catch (e) {}
   }
   function getCoins() {
-    if (typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.coins === 'number' && typeof QE !== 'undefined' && QE.user) return ADV.S.coins;
+    if (!isSandbox() && typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.coins === 'number' && typeof QE !== 'undefined' && QE.user) return ADV.S.coins;
     return load().localCoins || 0;
   }
   function spendCoins(cost) {
@@ -335,7 +362,7 @@ const BL_SYS = (() => {
     if (typeof cost !== 'number' || !isFinite(cost) || cost < 0) return false;
     cost = Math.round(cost);
     if (getCoins() < cost) return false;
-    if (typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.coins === 'number' && typeof QE !== 'undefined' && QE.user) {
+    if (!isSandbox() && typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.coins === 'number' && typeof QE !== 'undefined' && QE.user) {
       ADV.S.coins = Math.max(0, ADV.S.coins - cost);
       flushCoins();
       return true;
@@ -351,9 +378,16 @@ const BL_SYS = (() => {
       if (prev === 'forever' || (!permanent && prev === today)) return { ok: false, msg: permanent ? 'Already claimed!' : 'Already claimed today!' };
       s.claimedToday[onceKey] = permanent ? 'forever' : today;
     }
-    // Apply real progression multipliers: Balanced Lunchbox (+15%, or +25% for Compost Whisperer!), Lucky Pencil (+10%), Familiars & Rank 3 Classes!
+    // Apply real progression multipliers: Balanced Lunchbox (+15%, or +25% for Compost Whisperer!), Herbarium Bundle (+15% forage!), Lucky Pencil (+10%), Familiars & Rank 3 Classes!
     const lunchDone = FOOD_SAMPLES.every(x => s.lunchbox && s.lunchbox.tested && s.lunchbox.tested[x.id]);
     const lunchPct = lunchDone ? (s.activeClass === 'compost' ? 0.25 : 0.15) : 0;
+    const herbDone = ['hypha', 'guardfern', 'turgidturnip', 'zeroapple'].every(x => (s.museumDonated || []).includes(x));
+    const herbBonus = (herbDone && onceKey && /^(den|odd|cove):/.test(onceKey)) ? 0.15 : 0;
+    let grantHerbMove = false;
+    if (herbDone && onceKey && /^(odd|cove|valley_spring)/.test(onceKey) && s.claimedToday['herb_move'] !== today) {
+      s.claimedToday['herb_move'] = today;
+      grantHerbMove = true;
+    }
     const petriBonus = (s.activeFamiliar === 'petri' && onceKey && /^(den|odd):/.test(onceKey)) ? 0.15 : 0;
     const albinoCoinBonus = s.activeFamiliar === 'albinoaxolotl' ? 0.10 : 0;
     const kgBonus = (s.activeFamiliar === 'kg' && sci === 'phys') ? 0.20 : 0;
@@ -362,11 +396,11 @@ const BL_SYS = (() => {
       + (s.activeClass === 'ponddip' && onceKey && /^cove:/.test(onceKey) ? 0.25 : 0);
     const clsRepBonus = (s.activeClass === 'pendulum' ? 0.20 : 0)
       + (s.activeClass === 'ponddip' && onceKey && /^(cove|den):/.test(onceKey) ? 0.20 : 0);
-    const mult = 1 + lunchPct + ((s.charms || []).includes('pencil') ? 0.10 : 0) + petriBonus + albinoCoinBonus + clsCoinBonus;
+    const mult = 1 + lunchPct + herbBonus + ((s.charms || []).includes('pencil') ? 0.10 : 0) + petriBonus + albinoCoinBonus + clsCoinBonus;
     const finalCoins = coins > 0 ? Math.round(coins * mult) : 0;
     const finalRep = rep > 0 ? Math.round(rep * (1 + lunchPct + kgBonus + clsRepBonus)) : 0;
     // Gold Star Sticker charm: +10 real revision XP on first 3 rewards/day!
-    if ((s.charms || []).includes('star') && typeof QE !== 'undefined' && QE.earn) {
+    if (!isSandbox() && (s.charms || []).includes('star') && typeof QE !== 'undefined' && QE.earn) {
       const starKey = 'star:' + today;
       const used = s.claimedToday[starKey] || 0;
       if (used < 3) { s.claimedToday[starKey] = used + 1; try { QE.earn({ xp: 10 }); } catch (e) {} }
@@ -374,14 +408,14 @@ const BL_SYS = (() => {
     // Regenerating Axolotl (+2 HP), Albino Axolotl Sovereign (+4 HP) & Symbiont Ranger Class (+3 HP) after Den/Boss/Dungeon victories!
     const healWin = (s.activeFamiliar === 'albinoaxolotl' && onceKey && /^(den|boss|dun):/.test(onceKey) ? 4 : s.activeFamiliar === 'axolotl' && onceKey && /^(den|boss):/.test(onceKey) ? 2 : 0)
       + (s.activeClass === 'symbiont' && onceKey && /^(den|boss|dun):/.test(onceKey) ? 3 : 0);
-    if (healWin > 0 && typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.health === 'number') {
+    if (!isSandbox() && healWin > 0 && typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.health === 'number') {
       const cap = (ADV.stats && ADV.stats().hp) || 30;
       ADV.S.health = Math.min(cap, ADV.S.health + healWin);
       try { if (ADV.save) ADV.save(); } catch (e) {}
-      try { if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) Promise.resolve(BL.saveMine({ health: ADV.S.health }, { healthDelta: healWin, healthCap: cap })).then(() => { if (window.BL_SYNC_SAVED) window.BL_SYNC_SAVED(); }).catch(() => {}); } catch (e) {}
+      try { if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) Promise.resolve(BL.saveMine({ health: ADV.S.health }, { healthDelta: healWin, healthCap: cap })).then(() => { if (window.BL_SYNC_SAVED) window.BL_SYNC_SAVED(); }).catch(e => { try { if (window.BL_SAVE_FAILED) window.BL_SAVE_FAILED('Saving to Breadventure Land', e); } catch (x) {} }); } catch (e) {}
     }
     if (finalCoins > 0) {
-      if (typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.coins === 'number' && typeof QE !== 'undefined' && QE.user) {
+      if (!isSandbox() && typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.coins === 'number' && typeof QE !== 'undefined' && QE.user) {
         ADV.S.coins += finalCoins;
         flushCoins();
       } else {
@@ -397,19 +431,20 @@ const BL_SYS = (() => {
       if (after > before) rankedUp = ` 🎉 Promoted to Rank ${after}!`;
     }
     save(s);
-    return { ok: true, coins: finalCoins, rep: finalRep, rankedUp };
+    if (grantHerbMove) addMoves(1);
+    return { ok: true, coins: finalCoins, rep: finalRep, rankedUp, herbMove: grantHerbMove };
   }
   function getMoves() {
-    if (typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.moves === 'number' && typeof QE !== 'undefined' && QE.user) return ADV.S.moves;
+    if (!isSandbox() && typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.moves === 'number' && typeof QE !== 'undefined' && QE.user) return ADV.S.moves;
     return load().moves || 0;
   }
   let moveSaveChain = Promise.resolve();
   function spendMoves(count = 1) {
     if (!canActNow()) return false;
-    if (typeof ADV !== 'undefined' && ADV.adminFreeMoves && ADV.adminFreeMoves()) return true;
+    if (!isSandbox() && typeof ADV !== 'undefined' && ADV.adminFreeMoves && ADV.adminFreeMoves()) return true;
     count = Math.max(1, Math.round(count || 1));
     if (getMoves() < count) return false;
-    if (typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.moves === 'number' && typeof QE !== 'undefined' && QE.user) {
+    if (!isSandbox() && typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.moves === 'number' && typeof QE !== 'undefined' && QE.user) {
       let bonusSpent = 0;
       for (let i = 0; i < count; i++) {
         if (ADV.S.moves - (ADV.S.bonus || 0) <= 0 && (ADV.S.bonus || 0) > 0) {
@@ -422,7 +457,7 @@ const BL_SYS = (() => {
       try { if (ADV.save) ADV.save(); } catch (e) {}
       try {
         if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) {
-          moveSaveChain = moveSaveChain.then(() => BL.saveMine({ moves: normalMoves }, bonusSpent ? { bonusSpent } : {})).then(() => { if (window.BL_SYNC_SAVED) window.BL_SYNC_SAVED(); }).catch(() => {});
+          moveSaveChain = moveSaveChain.then(() => BL.saveMine({ moves: normalMoves }, bonusSpent ? { bonusSpent } : {})).then(() => { if (window.BL_SYNC_SAVED) window.BL_SYNC_SAVED(); }).catch(e => { try { if (window.BL_SAVE_FAILED) window.BL_SAVE_FAILED('Saving to Breadventure Land', e); } catch (x) {} });
         }
       } catch (e) {}
       return true;
@@ -461,8 +496,8 @@ const BL_SYS = (() => {
     if (gateId === 'G7') return (g.phys >= 2 || qDone.includes('pneumatic') || qDone.includes('faultline'))
       ? { open: true, why: qDone.includes('pneumatic') ? 'Unlocked via First-Lab Pneumatic Tube!' : qDone.includes('faultline') ? 'Switchbacks balanced with the Calibration Weights!' : 'Switchbacks aligned with Newtonians Rank 2 Tool!' }
       : { open: false, why: 'Needs Newtonians Guild Rank 2, clearing the First-Lab Pneumatic Tube, or recovering the Three Calibration Weights.' };
-    if (gateId === 'G8') return (maxRank >= 3 || qDone.includes('obsidian'))
-      ? { open: true, why: maxRank >= 3 ? 'Valid Guild Rank 3 Candidate Number accepted!' : 'Bypassed via Obsidian Smugglers\' Tunnel!' }
+    if (gateId === 'G8') return (maxRank >= 3 || qDone.includes('obsidian') || qDone.includes('mailbag'))
+      ? { open: true, why: maxRank >= 3 ? 'Valid Guild Rank 3 Candidate Number accepted!' : qDone.includes('mailbag') ? 'Admitted via Barnaby\'s Emergency Mailbag Pass!' : 'Bypassed via Obsidian Smugglers\' Tunnel!' }
       : { open: false, why: 'Needs Rank 3 in any Guild (OR sneak via Obsidian Smugglers\' Tunnel).' };
     return { open: true, why: '' };
   }
@@ -476,7 +511,7 @@ const BL_SYS = (() => {
     s.lunchbox.tested[sampleId] = true;
     save(s);
     const done = FOOD_SAMPLES.every(x => s.lunchbox.tested[x.id]);
-    return { ok: true, msg: f.result + (done ? ' 🍱 BALANCED LUNCHBOX COMPLETE (+15% All-Day Stat Buff!)' : ''), allDone: done };
+    return { ok: true, msg: f.result + (done ? ' 🍱 BALANCED LUNCHBOX COMPLETE (+15% Coins & Guild Rep Buff!)' : ''), allDone: done };
   }
 
   function claimLostFound(dateStr) {
@@ -515,8 +550,8 @@ const BL_SYS = (() => {
         </div>`;
       }).join('') + `</div>`;
     } else if (tab === 'mall') {
-      const bagSet = new Set([...(s.expBag || []), ...((typeof ADV !== 'undefined' && ADV.S && ADV.S.bag) || [])]);
-      const dow = new Date().getDay();
+      const bagSet = new Set([...(s.expBag || []), ...((!isSandbox() && typeof ADV !== 'undefined' && ADV.S && ADV.S.bag) || [])]);
+      const dow = new Date(todayStr() + 'T12:00:00Z').getUTCDay();
       const mallLuxPool = [
         { id: 'cakemonocle', name: 'Professor Cake\'s Spare Brass Monocle', cost: 340, days: [1, 3, 5, 0], tag: '📅 MON/WED/FRI/SUN', desc: 'Rare Head (+3 MAG · +15% Coins)' },
         { id: 'goldlabcoat', name: 'Golden Lab Coat of 0 kJ/g', cost: 650, days: [2, 4, 6, 0], tag: '💎 RARE LUXURY · TUE/THU/WKND', desc: 'Mythic Top (+3 MAG · +1 HP · +25% Coins)' },
@@ -598,7 +633,7 @@ const BL_SYS = (() => {
         }).join('') + `</div>`;
     } else if (tab === 'lunchbox') {
       const courseLbl = (window.CBSCourse && CBSCourse.label) || 'Science (Double Award)';
-      body = `<div style="margin-bottom:8px;font-size:13px"><b>Biomolecule Lunchbox Lab (${courseLbl} · Food Tests)</b> — Test each mystery forage sample with the right reagent to unlock the <b>Balanced Lunchbox All-Day Buff</b>! ${allDone ? '<span style="color:#16a34a;font-weight:800">✓ ALL 4 TESTED!</span>' : ''}</div>
+      body = `<div style="margin-bottom:8px;font-size:13px"><b>Biomolecule Lunchbox Lab (${courseLbl} · Food Tests)</b> — Test each mystery forage sample with the right reagent to unlock the <b>Balanced Lunchbox (+15% Coins &amp; Guild Rep Buff)</b>! ${allDone ? '<span style="color:#16a34a;font-weight:800">✓ ALL 4 TESTED!</span>' : ''}</div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px">` +
         FOOD_SAMPLES.map(f => {
           const ok = !!s.lunchbox.tested[f.id];
@@ -786,17 +821,18 @@ const BL_SYS = (() => {
 
   function addMoves(n) {
     if (!canActNow()) return getMoves();
+    if (!isSandbox() && typeof ADV !== 'undefined' && ADV.adminFreeMoves && ADV.adminFreeMoves()) return getMoves();   // never clamp an admin's unlimited moves to 10
     n = Math.max(0, Math.round(n || 0));
     if (!n) return getMoves();
     // Cap normal moves at 10 to match Firebase RTDB bland/state/$uid/moves <= 10 (keeping teacher bonus separate)
-    if (typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.moves === 'number' && typeof QE !== 'undefined' && QE.user) {
+    if (!isSandbox() && typeof ADV !== 'undefined' && ADV.S && typeof ADV.S.moves === 'number' && typeof QE !== 'undefined' && QE.user) {
       const curNormal = Math.max(0, ADV.S.moves - (ADV.S.bonus || 0));
       const nextNormal = Math.min(10, curNormal + n);
       ADV.S.moves = nextNormal + (ADV.S.bonus || 0);
       try { if (ADV.save) ADV.save(); } catch (e) {}
       try {
         if (typeof BL !== 'undefined' && BL.uid && BL.saveMine) {
-          moveSaveChain = moveSaveChain.then(() => BL.saveMine({ moves: nextNormal })).catch(() => {});
+          moveSaveChain = moveSaveChain.then(() => BL.saveMine({ moves: nextNormal })).catch(e => { try { if (window.BL_SAVE_FAILED) window.BL_SAVE_FAILED('Saving to Breadventure Land', e); } catch (x) {} });
         }
       } catch (e) {}
       return ADV.S.moves;
@@ -811,7 +847,7 @@ const BL_SYS = (() => {
     const name = it ? it.name : itemId;
     if (!canActNow()) return { ok: false, id: itemId, name, already: false };
     let already = false;
-    if (typeof QE !== 'undefined' && QE.game) {
+    if (typeof QE !== 'undefined' && QE.game && !isSandbox()) {
       QE.game.bag = QE.game.bag || [];
       if (QE.game.bag.includes(itemId)) already = true;
       else {
