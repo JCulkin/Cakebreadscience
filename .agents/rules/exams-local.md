@@ -7,7 +7,10 @@ description: The teacher's private exam question bank and exam builder (past-pap
 - The user builds class tests and revision packs from Edexcel past-paper questions (his ExamWizard exports) plus our own questions.
   **It lives only in his private folder `G:\My Drive\THE WEBSITE\Exam bank`** (Google Drive FS, never shared — check `Test-Path "G:\My Drive\THE WEBSITE\Exam bank"` directly in PowerShell, and use `py` rather than `python` on this Windows PC). Layout: `Exams\<year-term>\`
   finished PDFs, `Sources\` his ExamWizard PDFs (read-only), `_system (don't edit)\exam-bank-data.tar.gz` = the tool (`examtool/`: Python
-  extraction with PyMuPDF/tesseract, a node renderer to .docx/PDF, `bank/bank.json`, `log/exams_given.json`).
+  extraction with PyMuPDF/tesseract, `tool/compose_exam.py` automated zero-repeat composer, `tool/render_exam.js` node renderer to `.docx`/HTML/A4 PDF, `bank/bank.json`, `log/exams_given.json`).
+- **Automated Composer CLI (`examtool/tool/compose_exam.py`):** Run from `examtool/` using `py -3`:
+  - Compose & render (300-dpi cropped figures + `.docx` + `.html` + Chrome A4 `.pdf`, auto-excluding every question in `bank.json` `used_in` and live `log/exams_given.json`): `py -3 tool/compose_exam.py --subject <bio|chem|phys> --specs <e.g. B2e,B2f,B2g,B2h | C2.15..C2.21> --course <DA|SA> --target-marks 40 --difficulty <balanced|foundation|higher> --title "..." --out <folder/slug> --render` (3 ready Term 2 KS4 DA drafts live in `out/term2_drafts/`).
+  - Record an administered exam to `log/exams_given.json`: dry-run preview by default (`py -3 tool/compose_exam.py --log-exam out/<path>/exam.json`); pass `--commit --exam-type test --ks KS4` only once actually given to students.
 - **Nothing from it goes into this repo, the website or anything published** (Pearson copyright). It may *read* this repo
   (`/js/spec.js`, `/js/course.js`, `/js/key-words.js`, `/js/diagrams.js`, `/quiz/questions*.js`) but never push.
 - Naming (project instruction): "Term 3 - KS4 - Science depth - Energy and electromagnetism" (+ " - Revision practice"; KS4 adds

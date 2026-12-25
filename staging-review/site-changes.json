@@ -31,12 +31,12 @@
     },
     {
       "id": "exam-bank-showcase",
-      "title": "Exam Bank",
+      "title": "Exam Bank & Paper Builder",
       "color": "#8c0013",
-      "summary": "All original Edexcel-style exam questions & mark schemes rendered in both Revision Notes and 16:9 Class Slides views, filterable by subject, topic and Double/Single Award.",
+      "summary": "All 479 original Edexcel-style multi-part exam questions & 100%-guided mark schemes (60/60 5–6 mark responses, 60/60 data tables, ≥ 2 live SVGs/topic) in Revision Notes & 16:9 Class Slides views, plus the Custom Printable Paper Builder (multi-topic cart, exact Double Award + +25% Extra Time timings, print-clean A4 Student Paper & Mark Scheme).",
       "previewUrl": "/lessons/assets/exam-bank/preview.html",
       "needsSignOffCount": 60,
-      "needsSignOffNote": "All 60 Edexcel IGCSE topics (479 original exam questions, 2,848 marks)"
+      "needsSignOffNote": "All 60 IGCSE topics (479 original exam Qs, 1,097 parts, 2,848 marks) + Custom Paper Builder"
     },
     {
       "id": "diagram-maker-showcase",
