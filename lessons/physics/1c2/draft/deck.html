@@ -189,6 +189,8 @@
     </div>
   </section>
 
+  <section class="ps" data-nomatch><h2>Interactive: Motion Graphs &amp; Terminal Velocity Lab</h2><div data-comp="lab-embed" data-src="/interactive/motion-forces/?embed=1" data-zoom="1.12" data-title="Motion Graphs &amp; Terminal Velocity Lab"></div></section>
+
   <section class="ps" data-nomatch>
     <h2>Vehicle <span class="em">stopping distance</span></h2>
     <div class="eq-card learn" style="margin-bottom:18px">
@@ -381,6 +383,22 @@
 
   <section class="ps" data-nomatch>
     <i class="stag da"></i>
+    <h2>Practical setup: <span class="em">Hooke’s law</span></h2>
+    <div class="row" style="gap:34px;align-items:center;flex:1;min-height:0">
+      <div style="flex:1.08">
+        <img class="photo-bare" src="img/ai-hooke-setup.webp" alt="Helical steel spring on a clamped retort stand with slotted masses, horizontal pointer, G-clamp, and millimetre ruler" style="width:100%;max-height:480px;object-fit:cover;border-radius:16px;box-shadow:0 8px 22px rgba(0,0,0,.15)">
+      </div>
+      <div class="col pt-stack" style="flex:.92;gap:18px">
+        <div class="pt-item" style="--pc:#1565c0"><div class="pt-b"><b style="color:var(--pc)">Variables</b>: Add <b>1.0 N</b> (<span class="nt">100 g</span>) loads; measure <span class="nt"><i>e</i> = <i>l</i> − <i>l</i>₀</span> in mm.</div></div>
+        <div class="pt-item" data-s="1" style="--pc:#d97706"><div class="pt-b"><b style="color:var(--pc)">Zero parallax</b>: Clamp ruler vertical; read pointer at <b>eye level</b>.</div></div>
+        <div class="pt-item" data-s="2" style="--pc:#dc2626"><div class="pt-b"><b style="color:var(--pc)">Safety</b>: <b>G-clamp</b> base to bench; wear <b>goggles</b> against snapping!</div></div>
+      </div>
+    </div>
+    <aside class="t-note"><h4>🧪 Teacher / Technician Prep — Force–Extension Practical (Spring, Wire &amp; Rubber)</h4><ul><li><b>Bench kit per pair:</b> Retort stand + boss + clamp, <b>G-clamp</b> (essential so 600–800 g loads don’t tip the stand!), expendable steel spring (~20–25 N/m), 10 × 100 g slotted masses (100 g ≈ 1.0 N using <i>g</i> = 10 N/kg), metre rule clamped vertically, set square / fiducial pin pointer, and safety goggles.</li><li><b>Copper wire &amp; rubber band comparison:</b> Use 0.28–0.32 mm annealed copper wire stretched horizontally over a bench pulley (2 m length gives measurable mm extensions before breaking — cushion floor with foam block for falling masses) and #32 rubber bands (record both loading and unloading to show elastic hysteresis if curious!).</li><li><b>Top student error:</b> Plotting total stretched length <i>l</i> instead of extension <i>e = l − l₀</i> (line misses the origin!). Insist on a dedicated <i>l₀</i> row at 0 N before adding masses.</li></ul></aside>
+  </section>
+
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
     <h2>Practical: <span class="em">extension curves</span></h2>
     <div class="row" style="gap:34px;align-items:center">
       <div class="col pt-stack" style="flex:1.06;gap:18px">
@@ -411,6 +429,7 @@
         </svg>
       </div>
     </div>
+    <aside class="t-note"><h4>🧪 Teacher / Technician Prep — Comparing Three Curves</h4><ul><li><b>Helical spring:</b> Straight line through (0, 0) obeying Hooke’s law up to limit of proportionality P (~5–6 N on standard school springs); unloading after passing elastic limit leaves permanent plastic extension.</li><li><b>Metal wire:</b> Much steeper initial straight line (high stiffness), then curves past elastic limit before snapping.</li><li><b>Rubber band:</b> Elastic (returns to original length!) yet <b>does NOT obey Hooke’s law</b> — S-shaped curve through (0, 0), getting very stiff near full stretch as polymer chains pull taut.</li></ul></aside>
   </section>
 
   <section class="ps" data-nomatch>
@@ -418,7 +437,7 @@
     <h2>Spring constant: <span class="em"><span class="nt"><i>F</i> = <i>k</i> × <i>e</i></span></span></h2>
     <div class="row" style="gap:36px;align-items:center">
       <div class="col" style="flex:1.12;gap:18px">
-        <div class="eq-card learn">
+        <div class="eq-card" style="background:#f8fafc;border-color:#475569">
           <div class="eq-words"><span>force (N) = spring constant (N/m) × extension (m)</span></div>
           <div class="eq-sym"><i>F</i> = <i>k</i> × <i>e</i></div>
         </div>

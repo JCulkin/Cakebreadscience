@@ -268,7 +268,7 @@
     </div>
   </section>
 
-  <section class="ps" data-nomatch><h2>Interactive: Transverse &amp; Longitudinal Waves</h2><div data-comp="lab-embed" data-scroll="1" data-src="/interactive/waves/?embed=1" data-title="Transverse and Longitudinal Waves"></div></section>
+  <section class="ps" data-nomatch><h2>Interactive: Optics Ray Box — Reflection, Refraction &amp; TIR</h2><div data-comp="lab-embed" data-src="/interactive/optics-lab/?embed=1" data-zoom="1.12" data-title="Optics Ray Box: Reflection, Refraction &amp; TIR"></div></section>
 
   <section class="ps" data-nomatch>
     <i class="stag beyond"></i>
@@ -470,6 +470,20 @@
   </section>
 
   <section class="ps" data-nomatch>
+    <h2>In the lab: <span class="em">ray box &amp; glass block</span></h2>
+    <div class="row" style="gap:36px;align-items:center;flex:1;min-height:0">
+      <div style="flex:1.12">
+        <img class="photo-bare" src="img/ai-raybox-glass.webp" alt="School ray box projecting a narrow beam of light across white paper through a rectangular glass block bending towards the normal and emerging parallel" style="width:100%;max-height:490px;object-fit:cover;border-radius:16px;box-shadow:0 8px 22px rgba(0,0,0,.16)">
+      </div>
+      <div class="col pt-stack" style="flex:.88;gap:20px">
+        <div class="pt-item" style="--pc:#ea580c"><div class="pt-b"><b style="color:var(--pc)">Air → glass</b>: Slows down → bends <b>towards</b> the normal (<i>r</i> &lt; <i>i</i>).</div></div>
+        <div class="pt-item" data-s="1" style="--pc:#0284c7"><div class="pt-b"><b style="color:var(--pc)">Glass → air</b>: Speeds up → bends <b>away</b> (emerges <b>parallel</b>!).</div></div>
+      </div>
+    </div>
+    <aside class="t-note"><h4>🧪 Teacher / Technician Prep — Rectangular Block &amp; Prism Ray-Tracing</h4><ul><li><b>Bench kit per pair:</b> 12 V ray box with single-slit comb (run at 10 V to keep housings cool — warn students metal lids get hot!), rectangular glass/Perspex block (<i>n</i> ≈ 1.49–1.52), 60° triangular prism, A3 plain white paper, sharp H/HB pencil, 30 cm clear ruler, and protractor.</li><li><b>Dimming &amp; crisp rays:</b> Partial blackout blinds + twisting the ray-box cylindrical lens until the slit image is parallel gives razor-sharp rays over 25 cm.</li><li><b>Guaranteeing accurate <i>n</i>:</b> Students must mark two small <code>×</code> crosses at least 6–8 cm apart in the middle of the narrow beam before lifting the block — dots right next to the glass edge amplify protractor error by ±4°!</li></ul></aside>
+  </section>
+
+  <section class="ps" data-nomatch>
     <i class="sico qc"></i>
     <h2>Check: <span class="em">air into glass</span></h2>
     <div class="row" style="gap:34px;align-items:center">
@@ -543,6 +557,7 @@
         </div>
       </div>
     </div>
+    <aside class="t-note"><h4>🧪 Teacher / Technician Prep — Measuring i, r and Plotting sin i vs sin r</h4><ul><li><b>Variables:</b> Independent = angle of incidence <i>i</i> (15°, 30°, 45°, 60°, 75°); Dependent = angle of refraction <i>r</i>; Controls = same glass block, same wavelength/colour filter if beam disperses at 75°.</li><li><b>Top student trap:</b> Measuring angles to the glass surface instead of the <b>90° normal</b>! Have students draw and label the dashed normal BEFORE switching on the ray box.</li></ul></aside>
   </section>
 
   <section class="ps" data-nomatch>
@@ -618,11 +633,15 @@
         <div style="--vc:#dc2626"><b>Traps:</b> <b>DEG</b> mode; never <i>i ÷ r</i>!</div>
       </div>
       <div style="flex:.55;display:flex;justify-content:center">
-        <svg viewBox="0 0 280 210" style="width:100%;max-height:200px;display:block" role="img" aria-label="Angles i in air and r in glass measured from the normal" font-family="Barlow,Arial,sans-serif">
+        <svg viewBox="0 0 280 210" style="width:100%;max-height:200px;display:block" role="img" aria-label="Angles i in air and r in glass measured from the normal with directional ray arrowheads" font-family="Barlow,Arial,sans-serif">
+          <defs>
+            <marker id="riInc" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c2410c"/></marker>
+            <marker id="riRef" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker>
+          </defs>
           <rect x="20" y="105" width="240" height="90" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
           <line x1="140" y1="12" x2="140" y2="196" stroke="#475569" stroke-width="3" stroke-dasharray="7 5"/>
-          <line x1="48" y1="22" x2="140" y2="105" stroke="#c2410c" stroke-width="5"/>
-          <line x1="140" y1="105" x2="188" y2="192" stroke="#1d4ed8" stroke-width="5"/>
+          <line x1="48" y1="22" x2="102" y2="71" stroke="#c2410c" stroke-width="5" marker-end="url(#riInc)"/><line x1="94" y1="64" x2="140" y2="105" stroke="#c2410c" stroke-width="5"/>
+          <line x1="140" y1="105" x2="168" y2="156" stroke="#1d4ed8" stroke-width="5" marker-end="url(#riRef)"/><line x1="163" y1="147" x2="188" y2="192" stroke="#1d4ed8" stroke-width="5"/>
           <text x="112" y="64" font-size="28" font-weight="900" fill="#c2410c">i</text>
           <text x="152" y="168" font-size="28" font-weight="900" fill="#1d4ed8">r</text>
           <text x="234" y="92" text-anchor="end" font-size="22" font-weight="800" fill="#475569">Air</text>
@@ -746,6 +765,7 @@
         </div>
       </div>
     </div>
+    <aside class="t-note"><h4>🧪 Teacher / Technician Prep — Semicircular Block Critical-Angle Practical</h4><ul><li><b>Setup secret:</b> Mark the exact midpoint <b>M</b> of the flat edge on A3 paper first and draw the 90° normal through M. Every ray MUST enter the curved face aimed directly at M so it travels along a radius (<i>i</i> = 0° at the curved surface → zero refraction on entry!).</li><li><b>Expected values:</b> Perspex <i>c</i> ≈ 42° (<i>n</i> = 1.49); crown glass <i>c</i> ≈ 41° (<i>n</i> = 1.52). Notice the faint partial internal reflection even when <i>i &lt; c</i>, which suddenly jumps to 100% bright Total Internal Reflection once <i>i &gt; c</i>!</li></ul></aside>
   </section>
 
   <section class="ps" data-nomatch>

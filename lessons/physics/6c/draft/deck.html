@@ -133,7 +133,7 @@
         <div class="pt-item" data-s="2" style="--pc:#b45309"><div class="pt-b"><b style="color:var(--pc,var(--acc))">Catapult push</b>: Lines reinforce on one side and cancel on the other — pushing wire across!</div></div>
       </div>
       <div class="fig" style="flex:.98;height:100%">
-        <svg viewBox="0 0 640 540" style="width:100%;height:100%;display:block" role="img" aria-label="Catapult field diagram: N pole on left, S pole on right, wire carrying current into page in centre; field lines cancel above wire and bunch tightly below wire, exerting an upward force arrow" font-family="Barlow,Arial,sans-serif">
+        <svg viewBox="0 0 640 540" style="width:100%;height:100%;display:block" role="img" aria-label="Catapult field diagram: N pole on left, S pole on right, wire carrying current out of page in centre; field lines oppose above wire and reinforce tightly below wire, exerting an upward force arrow" font-family="Barlow,Arial,sans-serif">
           <defs>
             <marker id="catB" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0f766e"/></marker>
             <marker id="catF" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker>
@@ -148,8 +148,8 @@
           <rect x="342" y="178" width="166" height="36" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/><text x="425" y="203" text-anchor="middle" font-size="21" font-weight="800" fill="#0f766e">Oppose (weak)</text>
           <rect x="170" y="454" width="300" height="40" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="2.5"/><text x="320" y="481" text-anchor="middle" font-size="23" font-weight="900" fill="#0f766e">Fields reinforce (bunched!)</text>
           <circle cx="320" cy="264" r="32" fill="#fef3c7" stroke="#b45309" stroke-width="6"/>
-          <line x1="302" y1="246" x2="338" y2="282" stroke="#b45309" stroke-width="6" stroke-linecap="round"/><line x1="338" y1="246" x2="302" y2="282" stroke="#b45309" stroke-width="6" stroke-linecap="round"/>
-          <text x="276" y="256" text-anchor="end" font-size="24" font-weight="900" fill="#b45309">Wire (<tspan font-style="italic">I</tspan> in)</text>
+          <circle cx="320" cy="264" r="11" fill="#b45309"/>
+          <text x="276" y="256" text-anchor="end" font-size="24" font-weight="900" fill="#b45309">Wire (<tspan font-style="italic">I</tspan> out)</text>
         </svg>
       </div>
     </div>
@@ -304,7 +304,7 @@
 
   <section class="ps" data-nomatch><h2><span class="nt">3D</span> arrows: <span class="em">out of</span> vs <span class="em">into</span> page</h2>
     <div class="fig" style="flex:1;min-height:0">
-      <svg viewBox="0 0 1480 560" style="width:100%;height:100%;display:block" role="img" aria-label="Left panel: dot in circle symbol means out of the page towards you like an arrow tip, with worked N-top S-bottom current-right example giving Force OUT OF PAGE. Right panel: cross in circle means into the page away from you like arrow feathers, with current-right giving Force INTO PAGE" font-family="Barlow,Arial,sans-serif">
+      <svg viewBox="0 0 1480 560" style="width:100%;height:100%;display:block" role="img" aria-label="Left panel: dot in circle symbol means out of the page towards you like an arrow tip, with worked S-top N-bottom (Field UP) and current-right example giving Force OUT OF PAGE. Right panel: cross in circle means into the page away from you like arrow feathers, with N-top S-bottom (Field DOWN) and current-right giving Force INTO PAGE" font-family="Barlow,Arial,sans-serif">
         <defs>
           <marker id="arB" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0f766e"/></marker>
           <marker id="arI" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b45309"/></marker>
@@ -313,23 +313,23 @@
         <circle cx="118" cy="86" r="42" fill="#fef2f2" stroke="#dc2626" stroke-width="6"/><circle cx="118" cy="86" r="12" fill="#dc2626"/>
         <text x="184" y="76" font-size="34" font-weight="900" fill="#dc2626">OUT OF THE PAGE (towards you)</text>
         <text x="184" y="112" font-size="26" font-weight="700" fill="#475569">Think: sharp <tspan font-weight="900">tip</tspan> of an arrow flying at you</text>
-        <rect x="170" y="156" width="400" height="58" rx="10" fill="#dc2626" stroke="#111" stroke-width="3.5"/><text x="370" y="196" text-anchor="middle" font-size="34" font-weight="900" fill="#fff">N</text>
-        <rect x="170" y="366" width="400" height="58" rx="10" fill="#2563eb" stroke="#111" stroke-width="3.5"/><text x="370" y="406" text-anchor="middle" font-size="34" font-weight="900" fill="#fff">S</text>
-        <g stroke="#0f766e" stroke-width="4" stroke-dasharray="8 6" marker-end="url(#arB)"><line x1="230" y1="222" x2="230" y2="352"/><line x1="370" y1="222" x2="370" y2="352"/><line x1="510" y1="222" x2="510" y2="352"/></g>
+        <rect x="170" y="156" width="400" height="58" rx="10" fill="#2563eb" stroke="#111" stroke-width="3.5"/><text x="370" y="196" text-anchor="middle" font-size="34" font-weight="900" fill="#fff">S</text>
+        <rect x="170" y="366" width="400" height="58" rx="10" fill="#dc2626" stroke="#111" stroke-width="3.5"/><text x="370" y="406" text-anchor="middle" font-size="34" font-weight="900" fill="#fff">N</text>
+        <g stroke="#0f766e" stroke-width="4" stroke-dasharray="8 6" marker-end="url(#arB)"><line x1="230" y1="358" x2="230" y2="228"/><line x1="370" y1="358" x2="370" y2="228"/><line x1="510" y1="358" x2="510" y2="228"/></g>
         <line x1="112" y1="290" x2="612" y2="290" stroke="#b45309" stroke-width="12" stroke-linecap="round" marker-end="url(#arI)"/>
         <text x="300" y="268" text-anchor="middle" font-size="26" font-weight="900" fill="#b45309">Current <tspan font-style="italic">I</tspan> →</text>
-        <g data-s="1"><rect x="46" y="448" width="648" height="72" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="3.5"/><text x="370" y="494" text-anchor="middle" font-size="28" font-weight="900" fill="#15803d">Field ↓ + Current →  ⇒  FORCE OUT OF PAGE (⊙)</text></g>
+        <g data-s="1"><rect x="46" y="448" width="648" height="72" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="3.5"/><text x="370" y="494" text-anchor="middle" font-size="28" font-weight="900" fill="#15803d">Field ↑ + Current →  ⇒  FORCE OUT OF PAGE (⊙)</text></g>
         <rect x="760" y="10" width="700" height="540" rx="22" fill="#fff" stroke="#111" stroke-width="4.5"/>
         <circle cx="858" cy="86" r="42" fill="#eff6ff" stroke="#1d4ed8" stroke-width="6"/>
         <line x1="834" y1="62" x2="882" y2="110" stroke="#1d4ed8" stroke-width="6" stroke-linecap="round"/><line x1="882" y1="62" x2="834" y2="110" stroke="#1d4ed8" stroke-width="6" stroke-linecap="round"/>
         <text x="924" y="76" font-size="34" font-weight="900" fill="#1d4ed8">INTO THE PAGE (away from you)</text>
         <text x="924" y="112" font-size="26" font-weight="700" fill="#475569">Think: tail <tspan font-weight="900">feathers</tspan> of an arrow flying away</text>
-        <rect x="910" y="156" width="400" height="58" rx="10" fill="#2563eb" stroke="#111" stroke-width="3.5"/><text x="1110" y="196" text-anchor="middle" font-size="34" font-weight="900" fill="#fff">S</text>
-        <rect x="910" y="366" width="400" height="58" rx="10" fill="#dc2626" stroke="#111" stroke-width="3.5"/><text x="1110" y="406" text-anchor="middle" font-size="34" font-weight="900" fill="#fff">N</text>
-        <g stroke="#0f766e" stroke-width="4" stroke-dasharray="8 6" marker-end="url(#arB)"><line x1="970" y1="358" x2="970" y2="228"/><line x1="1110" y1="358" x2="1110" y2="228"/><line x1="1250" y1="358" x2="1250" y2="228"/></g>
+        <rect x="910" y="156" width="400" height="58" rx="10" fill="#dc2626" stroke="#111" stroke-width="3.5"/><text x="1110" y="196" text-anchor="middle" font-size="34" font-weight="900" fill="#fff">N</text>
+        <rect x="910" y="366" width="400" height="58" rx="10" fill="#2563eb" stroke="#111" stroke-width="3.5"/><text x="1110" y="406" text-anchor="middle" font-size="34" font-weight="900" fill="#fff">S</text>
+        <g stroke="#0f766e" stroke-width="4" stroke-dasharray="8 6" marker-end="url(#arB)"><line x1="970" y1="222" x2="970" y2="352"/><line x1="1110" y1="222" x2="1110" y2="352"/><line x1="1250" y1="222" x2="1250" y2="352"/></g>
         <line x1="852" y1="290" x2="1352" y2="290" stroke="#b45309" stroke-width="12" stroke-linecap="round" marker-end="url(#arI)"/>
         <text x="1040" y="268" text-anchor="middle" font-size="26" font-weight="900" fill="#b45309">Current <tspan font-style="italic">I</tspan> →</text>
-        <g data-s="2"><rect x="786" y="448" width="648" height="72" rx="14" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3.5"/><text x="1110" y="494" text-anchor="middle" font-size="28" font-weight="900" fill="#1d4ed8">Field ↑ + Current →  ⇒  FORCE INTO PAGE (⊗)</text></g>
+        <g data-s="2"><rect x="786" y="448" width="648" height="72" rx="14" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3.5"/><text x="1110" y="494" text-anchor="middle" font-size="28" font-weight="900" fill="#1d4ed8">Field ↓ + Current →  ⇒  FORCE INTO PAGE (⊗)</text></g>
       </svg>
     </div>
   </section>
@@ -392,7 +392,7 @@
   <section class="ps" data-nomatch><h2>The simple <span class="em"><span class="nt">d.c.</span> electric motor</span></h2>
     <div class="row" style="flex:1;min-height:0;gap:32px;align-items:center">
       <div class="fig" style="flex:1.12;height:100%">
-        <svg viewBox="0 0 740 580" style="width:100%;height:100%;display:block" role="img" aria-label="Simple d.c. electric motor: rectangular wire coil between North and South poles, upward force on left arm carrying current inward, downward force on right arm carrying current outward, split-ring commutator halves, carbon brushes and d.c. battery" font-family="Barlow,Arial,sans-serif">
+        <svg viewBox="0 0 740 580" style="width:100%;height:100%;display:block" role="img" aria-label="Simple d.c. electric motor: rectangular wire coil between North and South poles, upward force on left arm carrying current outward towards viewer, downward force on right arm carrying current inward away from viewer, split-ring commutator halves, carbon brushes and d.c. battery" font-family="Barlow,Arial,sans-serif">
           <defs>
             <marker id="mtB" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0f766e"/></marker>
             <marker id="mtF" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker>
@@ -406,7 +406,7 @@
           <path d="M312 78 A68 22 0 1 1 428 78" fill="none" stroke="#1d4ed8" stroke-width="6" marker-end="url(#mtRot)"/>
           <text x="370" y="26" text-anchor="middle" font-size="26" font-weight="900" fill="#1d4ed8">Clockwise rotation</text>
           <path d="M338 386 V294 L216 294 L254 148 L486 148 L524 294 L402 294 V386" fill="none" stroke="#b45309" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
-          <line x1="226" y1="262" x2="246" y2="184" stroke="#fde68a" stroke-width="5" marker-end="url(#mtI)"/><line x1="494" y1="180" x2="514" y2="258" stroke="#fde68a" stroke-width="5" marker-end="url(#mtI)"/>
+          <line x1="246" y1="184" x2="226" y2="262" stroke="#fde68a" stroke-width="5" marker-end="url(#mtI)"/><line x1="514" y1="258" x2="494" y2="180" stroke="#fde68a" stroke-width="5" marker-end="url(#mtI)"/>
           <line x1="234" y1="212" x2="234" y2="92" stroke="#dc2626" stroke-width="11" stroke-linecap="round" marker-end="url(#mtF)"/><text x="234" y="72" text-anchor="middle" font-size="27" font-weight="900" fill="#dc2626">Force UP</text>
           <line x1="506" y1="232" x2="506" y2="352" stroke="#dc2626" stroke-width="11" stroke-linecap="round" marker-end="url(#mtF)"/><text x="526" y="346" font-size="26" font-weight="900" fill="#dc2626">Force DOWN</text>
           <path d="M356 364 A46 34 0 0 0 356 424" fill="none" stroke="#eab308" stroke-width="16" stroke-linecap="round"/><path d="M384 364 A46 34 0 0 1 384 424" fill="none" stroke="#eab308" stroke-width="16" stroke-linecap="round"/>
@@ -414,8 +414,8 @@
           <text x="256" y="366" text-anchor="end" font-size="25" font-weight="900" fill="#334155">Carbon brushes</text><line x1="262" y1="362" x2="286" y2="380" stroke="#334155" stroke-width="3"/>
           <text x="370" y="464" text-anchor="middle" font-size="24" font-weight="900" fill="#b45309">Split-ring commutator</text><line x1="398" y1="440" x2="406" y2="420" stroke="#b45309" stroke-width="3"/>
           <path d="M274 394 H190 V524 H350 M466 394 H550 V524 H390" fill="none" stroke="#111" stroke-width="4.5"/>
-          <line x1="350" y1="496" x2="350" y2="552" stroke="#111" stroke-width="5"/><line x1="390" y1="508" x2="390" y2="540" stroke="#111" stroke-width="10"/>
-          <text x="328" y="514" text-anchor="end" font-size="30" font-weight="900" fill="#dc2626">+</text><text x="410" y="514" font-size="30" font-weight="900" fill="#2563eb">−</text>
+          <line x1="350" y1="508" x2="350" y2="540" stroke="#111" stroke-width="10"/><line x1="390" y1="496" x2="390" y2="552" stroke="#111" stroke-width="5"/>
+          <text x="328" y="514" text-anchor="end" font-size="30" font-weight="900" fill="#2563eb">−</text><text x="410" y="514" font-size="30" font-weight="900" fill="#dc2626">+</text>
           <text x="370" y="572" text-anchor="middle" font-size="24" font-weight="800" fill="#475569">d.c. supply</text>
         </svg>
       </div>

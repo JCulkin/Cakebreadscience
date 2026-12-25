@@ -244,6 +244,16 @@
 .ebq-ptbl .eb-slide-tbl{font-size:32px;line-height:1.2}
 .ebq-ptbl .eb-slide-tbl th{font-size:32px;padding:10px 16px}
 .ebq-ptbl .eb-slide-tbl td{padding:10px 16px}
+.ebq-wrap.has-vis:has(.ebq-ptbl){gap:22px}
+.ebq-wrap.has-vis:has(.ebq-ptbl) .ebq-text{flex:1.55;gap:8px;padding-top:2px;padding-bottom:2px}
+.ebq-wrap.has-vis:has(.ebq-ptbl) .ebq-vis{flex:.75}
+.ebq-wrap.has-vis:has(.ebq-ptbl) .ebq-stim{font-size:32px;line-height:1.15}
+.ebq-wrap.has-vis:has(.ebq-ptbl) .ebq-qs{gap:6px}
+.ebq-wrap.has-vis:has(.ebq-ptbl) .ebq-part{font-size:32px;line-height:1.15}
+.ebq-wrap.has-vis:has(.ebq-ptbl) .ebq-ptbl{margin-top:6px}
+.ebq-wrap.has-vis:has(.ebq-ptbl) .ebq-ptbl .eb-slide-tbl{font-size:32px;line-height:1.12}
+.ebq-wrap.has-vis:has(.ebq-ptbl) .ebq-ptbl .eb-slide-tbl th{font-size:32px;padding:5px 10px}
+.ebq-wrap.has-vis:has(.ebq-ptbl) .ebq-ptbl .eb-slide-tbl td{padding:5px 10px}
 .ebq-wrap.stack-tbl .ebq-text{gap:12px}
 .ebq-wrap.stack-tbl .ebq-qs{gap:10px}
 .ebq-wrap.stack-tbl .ebq-part{font-size:33px;line-height:1.18}

@@ -101,14 +101,14 @@
       <div class="pt-stack" style="flex:1.12;gap:20px">
         <div class="pt-item" style="--pc:#0284c7"><div class="pt-b"><b style="color:var(--pc)">Phagocytes:</b> engulf pathogens and digest them with <b>enzymes</b> (non-specific).</div></div>
         <div class="pt-item" style="--pc:#7c3aed" data-s="1"><div class="pt-b"><b style="color:var(--pc)">Lymphocytes:</b> release <b>specific antibodies</b> complementary to pathogen <b>antigens</b>!</div></div>
-        <div class="pt-item" style="--pc:#15803d" data-s="2"><div class="pt-b"><b style="color:var(--pc)">Memory cells (DA):</b> stay in blood → <b>faster, bigger</b> antibody response on re-infection!</div></div>
+        <div class="pt-item" style="--pc:#15803d" data-s="2"><div class="pt-b"><b style="color:var(--pc)">Antibody lock:</b> each antibody fits <b>one pathogen only</b> — clumps or destroys it!</div></div>
       </div>
     </div>
   </section>
 
   <!-- S5: PLATELETS & BLOOD CLOTTING -->
   <section class="ps" data-nomatch>
-    <i class="stag da"></i>
+    <i class="stag beyond"></i>
     <h2>Platelets &amp; <span class="em">blood clotting</span></h2>
     <div style="display:flex;gap:34px;align-items:center;flex:1;min-height:0">
       <svg viewBox="0 0 460 320" style="flex:0.88;max-height:360px;width:100%" aria-label="Fibrin mesh trapping red blood cells and platelets at a wound">
@@ -158,6 +158,55 @@
     <aside class="t-note">Remind students the heart diagram is drawn as if looking at a patient: left ventricle is on the RIGHT side of the diagram.</aside>
   </section>
 
+  <section class="ps" data-nomatch>
+    <h2>Circulation map: <span class="em">named blood vessels</span></h2>
+    <div style="display:flex;gap:28px;align-items:center;flex:1;min-height:0">
+      <div style="flex:1.05">
+        <svg viewBox="0 0 680 510" style="width:100%;height:auto;max-height:500px;display:block" role="img" aria-label="Double circulation diagram showing pulmonary artery and vein to lungs, vena cava and aorta to body, hepatic artery, hepatic portal vein and hepatic vein at the liver, and renal artery and renal vein at the kidneys" font-family="Barlow,Arial,sans-serif">
+          <defs>
+            <marker id="bvB" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0284c7"/></marker>
+            <marker id="bvR" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker>
+            <marker id="bvP" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7c3aed"/></marker>
+          </defs>
+          <!-- Organs -->
+          <rect x="240" y="18" width="200" height="58" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="3.5"/><text x="340" y="55" text-anchor="middle" font-size="27" font-weight="900" fill="#0369a1">LUNGS</text>
+          <rect x="230" y="140" width="220" height="72" rx="14" fill="#fee2e2" stroke="#dc2626" stroke-width="4"/><text x="340" y="184" text-anchor="middle" font-size="27" font-weight="900" fill="#991b1b">HEART (R | L)</text>
+          <line x1="340" y1="140" x2="340" y2="212" stroke="#991b1b" stroke-width="3"/>
+          <rect x="245" y="256" width="190" height="52" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="3.5"/><text x="340" y="290" text-anchor="middle" font-size="25" font-weight="900" fill="#92400e">GUT</text>
+          <rect x="245" y="346" width="190" height="56" rx="12" fill="#ffedd5" stroke="#c2410c" stroke-width="3.5"/><text x="340" y="382" text-anchor="middle" font-size="26" font-weight="900" fill="#9a3412">LIVER</text>
+          <rect x="245" y="438" width="190" height="56" rx="12" fill="#f3e8ff" stroke="#7c3aed" stroke-width="3.5"/><text x="340" y="474" text-anchor="middle" font-size="26" font-weight="900" fill="#5b21b6">KIDNEYS</text>
+          <!-- Pulmonary loop -->
+          <path d="M275 140 V96 H175 V47 H232" fill="none" stroke="#0284c7" stroke-width="5.5" marker-end="url(#bvB)"/>
+          <path d="M440 47 H505 V96 H405 V140" fill="none" stroke="#dc2626" stroke-width="5.5" marker-end="url(#bvR)"/>
+          <text x="162" y="102" text-anchor="end" font-size="21" font-weight="900" fill="#0284c7">Pulmonary artery</text>
+          <text x="518" y="102" font-size="21" font-weight="900" fill="#dc2626">Pulmonary vein</text>
+          <!-- Main Aorta (right) & Vena cava (left) -->
+          <path d="M450 176 H585 V466 H443" fill="none" stroke="#dc2626" stroke-width="6" marker-end="url(#bvR)"/>
+          <path d="M585 282 H443" fill="none" stroke="#dc2626" stroke-width="5" marker-end="url(#bvR)"/>
+          <path d="M585 374 H443" fill="none" stroke="#dc2626" stroke-width="5" marker-end="url(#bvR)"/>
+          <path d="M245 466 H95 V176 H222" fill="none" stroke="#0284c7" stroke-width="6" marker-end="url(#bvB)"/>
+          <path d="M245 374 H103" fill="none" stroke="#0284c7" stroke-width="5" marker-end="url(#bvB)"/>
+          <!-- Hepatic portal vein -->
+          <line x1="340" y1="308" x2="340" y2="338" stroke="#7c3aed" stroke-width="6" marker-end="url(#bvP)"/>
+          <text x="600" y="218" font-size="23" font-weight="900" fill="#dc2626">Aorta</text>
+          <text x="82" y="218" text-anchor="end" font-size="23" font-weight="900" fill="#0284c7">Vena cava</text>
+          <text x="572" y="362" text-anchor="end" font-size="20" font-weight="900" fill="#dc2626">Hepatic a.</text>
+          <text x="112" y="362" font-size="20" font-weight="900" fill="#0284c7">Hepatic v.</text>
+          <text x="210" y="295" text-anchor="end" font-size="14" font-weight="800" fill="#7c3aed">Hepatic portal v.</text>
+          <text x="572" y="454" text-anchor="end" font-size="20" font-weight="900" fill="#dc2626">Renal a.</text>
+          <text x="112" y="454" font-size="20" font-weight="900" fill="#0284c7">Renal v.</text>
+        </svg>
+      </div>
+      <div class="pt-stack" style="flex:0.95;gap:14px">
+        <div class="pt-item" style="--pc:#0284c7"><div class="pt-b"><b>Pulmonary</b> = lungs (<b>pulmonary artery</b> carries deoxygenated; <b>pulmonary vein</b> oxygenated!).</div></div>
+        <div class="pt-item" style="--pc:#c2410c" data-s="1"><div class="pt-b"><b>Hepatic</b> = liver (<b>hepatic portal vein</b> brings digested food from gut → liver!).</div></div>
+        <div class="pt-item" style="--pc:#7c3aed" data-s="2"><div class="pt-b"><b>Renal</b> = kidneys (<b>renal artery</b> in · <b>renal vein</b> out with cleaned, low-urea blood!).</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ps" data-nomatch><h2>Interactive: Breathing Mechanics &amp; Double Circulation Lab</h2><div data-comp="lab-embed" data-src="/interactive/breathing-heart/?embed=1" data-zoom="1.12" data-title="Breathing Mechanics &amp; Double Circulation Lab"></div></section>
+
   <!-- S7: ARTERIES, VEINS & CAPILLARIES -->
   <section class="ps" data-nomatch>
     <h2>Arteries, veins &amp; <span class="em">capillaries</span></h2>
@@ -191,7 +240,8 @@
 
   <!-- S9: HEART RATE — EXERCISE & ADRENALINE (2026 GD MEDULLA + UFC!) -->
   <section class="ps" data-nomatch>
-    <h2>Heart rate: <span class="em">exercise &amp; adrenaline</span></h2>
+    <i class="stag da"></i>
+    <h2>Heart rate &amp; <span class="em">adrenaline</span></h2>
     <div style="display:flex;gap:30px;align-items:center;flex:1;min-height:0">
       <div style="flex:0.85;display:flex;flex-direction:column;gap:12px;align-items:center">
         <img class="photo-bare" src="img/pptx-adrenaline-ufc.webp" alt="Fighters in an adrenaline-charged bout triggering fight or flight" style="max-height:220px">
@@ -207,6 +257,7 @@
 
   <!-- S10: CORONARY HEART DISEASE (2026 GD ATHEROSCLEROSIS!) -->
   <section class="ps" data-nomatch>
+    <i class="stag da"></i>
     <h2>Coronary <span class="em">heart disease (CHD)</span></h2>
     <div style="display:flex;gap:30px;align-items:center;flex:1;min-height:0">
       <div style="flex:0.95;text-align:center">
@@ -255,16 +306,16 @@
   <!-- S13: QUICK CHECK -->
   <section class="ps" data-nomatch>
     <i class="sico qc"></i>
-    <h2>Check: <span class="em">heart &amp; immunity</span></h2>
+    <h2>Check: <span class="em">vessels &amp; pressure</span></h2>
     <div class="col" style="flex:1;justify-content:center;gap:16px">
-      <div class="mid" style="font-size:33px">Which statement correctly explains why a <b>vaccinated</b> person rarely falls ill from the same pathogen?</div>
+      <div class="mid" style="font-size:33px">Which vessel carries <b>deoxygenated blood at HIGH pressure</b> — and why?</div>
       <div class="opts hinge" style="grid-template-columns:1fr;font-size:31px;gap:10px">
-        <div class="opt"><b>A</b><span>Red blood cells engulf the pathogen before it enters cells</span></div>
-        <div class="opt correct" data-s="1"><b>B</b><span>Memory cells trigger a <b>faster, larger</b> production of complementary antibodies</span></div>
-        <div class="opt"><b>C</b><span>Platelets convert fibrinogen into fibrin to destroy the antigens</span></div>
-        <div class="opt"><b>D</b><span>Phagocytes permanently block all capillaries in the skin</span></div>
+        <div class="opt"><b>A</b><span>Pulmonary vein — returning blood from the lungs to the left atrium</span></div>
+        <div class="opt correct" data-s="1"><b>B</b><span><b>Pulmonary artery</b> — pumped directly out of the <b>right ventricle</b> towards the lungs</span></div>
+        <div class="opt"><b>C</b><span>Vena cava — carrying blood back from the body with valves</span></div>
+        <div class="opt"><b>D</b><span>Aorta — pumped out of the left ventricle to the whole body</span></div>
       </div>
-      <div class="rule-strip" data-s="1">✓ Memory cells → faster &amp; greater antibody production on second exposure!</div>
+      <div class="rule-strip" data-s="1">✓ Arteries = AWAY from heart (high pressure) · Pulmonary artery is the deoxygenated exception!</div>
     </div>
   </section>
 
@@ -278,9 +329,9 @@
   <section class="ps" data-nomatch><h2>Mark scheme: <span class="em">heart (a)</span></h2><div data-comp="examq" data-id="B2h-04" data-part="a" data-view="answer" data-nohd="1"></div></section>
   <section class="ps" data-nomatch><h2>Mark scheme: <span class="em">ventricles (b)</span></h2><div data-comp="examq" data-id="B2h-04" data-part="b" data-view="answer" data-nohd="1"></div></section>
 
-  <section class="ps" data-nomatch><h2>Exam Q3: <span class="em">exercise &amp; CHD</span></h2><div data-comp="examq" data-id="B2h-06" data-view="question" data-nohd="1"></div></section>
-  <section class="ps" data-nomatch><h2>Mark scheme: <span class="em">heart rate (a)</span></h2><div data-comp="examq" data-id="B2h-06" data-part="a" data-view="answer" data-nohd="1"></div></section>
-  <section class="ps" data-nomatch><h2>Mark scheme: <span class="em">CHD (b)</span></h2><div data-comp="examq" data-id="B2h-06" data-part="b" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Exam Q3: <span class="em">exercise &amp; CHD</span></h2><div data-comp="examq" data-id="B2h-06" data-view="question" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: <span class="em">heart rate (a)</span></h2><div data-comp="examq" data-id="B2h-06" data-part="a" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: <span class="em">CHD (b)</span></h2><div data-comp="examq" data-id="B2h-06" data-part="b" data-view="answer" data-nohd="1"></div></section>
 </div>
 
 <script src="/js/diagrams.js"></script>

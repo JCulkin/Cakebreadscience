@@ -396,7 +396,7 @@
         <img class="photo-cut" src="img/pptx-bromine-tube.webp" alt="Orange liquid bromine water" style="height:190px;flex-shrink:0">
         <div class="pt-stack" style="flex:1;gap:14px">
           <div class="pt-item" style="--pc:#15803d"><div class="pt-b">The <b>C=C opens</b> into a C–C single bond so both Br atoms add across.</div></div>
-          <div class="pt-item" style="--pc:#7c3aed"><div class="pt-b">Ending flips: eth<b>ene</b> → dibromoeth<b>ane</b> (now saturated!).</div></div>
+          <div class="pt-item" style="--pc:#7c3aed"><div class="pt-b">Ending flips: eth<b>ene</b> → <b>1,2-dibromoeth</b><b>ane</b> (now saturated!).</div></div>
         </div>
       </div>
     </div>
@@ -493,8 +493,8 @@
   ];
   const ADD = [
     { a:'alkene', b:'bromine', c:'dibromoalkane', f:'<span class="note">Fast at room temperature — <b>NO UV light</b> · <b>ONE product only</b>!</span>', btn:'↻ Example' },
-    { a:'ethene', b:'bromine', c:'dibromoethane', f:'<span class="eq">C<sub>2</sub>H<sub>4</sub> + Br<sub>2</sub> → C<sub>2</sub>H<sub>4</sub>Br<sub>2</sub></span><span class="note">Orange → colourless · C=C opens</span>', btn:'↻ 1/2' },
-    { a:'propene', b:'bromine', c:'dibromopropane', f:'<span class="eq">C<sub>3</sub>H<sub>6</sub> + Br<sub>2</sub> → C<sub>3</sub>H<sub>6</sub>Br<sub>2</sub></span><span class="note">Orange → colourless · 1 single product</span>', btn:'↻ 2/2' }
+    { a:'ethene', b:'bromine', c:'1,2-dibromoethane', f:'<span class="eq">C<sub>2</sub>H<sub>4</sub> + Br<sub>2</sub> → C<sub>2</sub>H<sub>4</sub>Br<sub>2</sub></span><span class="note">Orange → colourless · C=C opens</span>', btn:'↻ 1/2' },
+    { a:'propene', b:'bromine', c:'1,2-dibromopropane', f:'<span class="eq">C<sub>3</sub>H<sub>6</sub> + Br<sub>2</sub> → C<sub>3</sub>H<sub>6</sub>Br<sub>2</sub></span><span class="note">Orange → colourless · 1 single product</span>', btn:'↻ 2/2' }
   ];
   document.addEventListener('click', e => {
     const btn = e.target.closest && e.target.closest('[data-ex-cycle]');

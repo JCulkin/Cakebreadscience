@@ -117,9 +117,10 @@ L.comps['lab-embed'] = el => {
       const allowScroll = el.dataset.scroll === '1';
       st.textContent = `
         header:not(.hud-top), .stripes, main > h1, main > .lede, main > .spec, main > .spec-row, .q-card, #cbs-home-link, .cbs-home-bar, .cbs-home-float { display: none !important; }
-        html, body { margin: 0 !important; padding: 0 !important; overflow-x: hidden !important; overflow-y: ${allowScroll ? 'auto' : 'hidden'} !important; height: 100% !important; }
+        html, body { margin: 0 !important; padding: 0 !important; overflow-x: hidden !important; overflow-y: ${allowScroll ? 'auto' : 'hidden'} !important; height: 100% !important; ${allowScroll ? '' : 'justify-content: center !important;'} }
         ${zoom !== 1 ? `body { zoom: ${zoom}; }` : ''}
         main.wrap { max-width: 100% !important; width: 100% !important; padding: ${allowScroll ? '16px 28px 36px' : '0'} !important; margin: 0 !important; height: ${allowScroll ? 'auto' : '100%'} !important; ${allowScroll ? '' : 'display: flex !important; flex-direction: column !important;'} }
+        main:not(.wrap) { flex: 0 1 auto !important; margin: auto !important; }
       `;
       doc.head.appendChild(st);
       setTimeout(() => { try { ifr.contentWindow.dispatchEvent(new Event('resize')); } catch(e){} }, 60);

@@ -77,30 +77,6 @@ body.cbs-approved .lock-chip{display:none}
   document.body.classList.add('subj-' + subj.id);
   document.querySelectorAll('#tabs [data-s]').forEach(b => { b.classList.toggle('on', b.dataset.s === subj.id); b.onclick = () => { try{localStorage.setItem('cbs.lessons.subj', b.dataset.s);}catch(e){} location.hash = b.dataset.s; location.reload(); }; });
   const isLive = /^(www\.)?cakebreadscience\.com$/i.test(location.hostname);
-  const saCourse = !!(window.CBSCourse && CBSCourse.sa);
-  const html = subj.sections.map(sec => {
-    const visibleTopics = sec.topics.filter(t => !(saCourse && t.daOnly));
-    if (!visibleTopics.length) return '';
-    return `<div class="sec"><h2>${sec.code} · ${sec.name}</h2>` + visibleTopics.map(t => {
-    const v = (t.versions||[]).slice().sort().reverse(), latest = v[0], url = base + t.code + '/';
-    if(!t.status || (isLive && !latest)) return `<div class="topic none"><div class="code">${t.code}</div><div class="t">${t.title}<small>Spec ${t.spec} · Coming soon</small></div></div>`;
-    const needsReview = t.status === 'draft' || (t.split && t.studentStatus === 'draft');
-    const draftNote = !isLive && needsReview ? `<span class="status draft">Under review</span>` : '';
-    const draftPresent = t.split ? `${url}draft/deck.html#present` : `${url}draft/#present`;
-    const draftLinks = !isLive && latest && needsReview
-      ? (t.studentStatus === 'draft' || !t.split ? `<a class="dr" href="${url}draft/">Draft notes</a>` : '')
-        + (t.status === 'draft' ? `<a class="dr" href="${draftPresent}">▶ Draft slides</a>` : '')
-      : '';
-    const livePresent = t.split ? `${url}v${latest}/deck.html#present` : `${url}v${latest}/#present`;
-    const liveNotes = isLive && t.split && t.studentStatus === 'draft' ? '' : `<a class="main" href="${url}v${latest}/">📖 Revision Notes</a>`;
-    const links = (latest ? `${liveNotes}<a href="${livePresent}">▶ Class Slides</a>` : `<a class="main dr" href="${url}draft/" style="color:#111">📖 Revision Notes</a><a href="${draftPresent}">▶ Class Slides</a>`)
-      + draftLinks;
-    const isFree = window.CBSAuth ? CBSAuth.isFreeHref(url + 'draft/') : false;
-    const chip = isFree ? '' : `<span class="lock-chip locked">🔒 Sign in</span>`;
-    const hasNotes = !latest || !!liveNotes;
-    return `<div class="topic" data-free="${isFree ? '1' : '0'}"${hasNotes ? ` data-nkey="${subj.id}_${t.code}"` : ''}><div class="code">${t.code}</div><div class="t">${t.title}<span class="nr-slot"></span>${chip}<small>Spec ${t.spec} &nbsp;${draftNote}</small></div><div class="links">${links}</div></div>`;
-  }).join('') + '</div>'; }).join('');
-  document.getElementById('list').innerHTML = `<div id="nrSummary"></div>` + html;
   const paintRead = () => {
     if (!window.CBSNotesRead) return;
     const rows = [...document.querySelectorAll('.topic[data-nkey]')];
@@ -114,7 +90,37 @@ body.cbs-approved .lock-chip{display:none}
     const sum = document.getElementById('nrSummary');
     if (sum) sum.innerHTML = done > 0 ? `<div class="read-sum">📖 ${subj.name} revision notes read: ${done} / ${rows.length}</div>` : '';
   };
-  if (window.CBSNotesRead) { CBSNotesRead.onChange(paintRead); paintRead(); }
+  const renderList = () => {
+    const saCourse = !!(window.CBSCourse && CBSCourse.sa);
+    const html = subj.sections.map(sec => {
+      const visibleTopics = sec.topics.filter(t => !(saCourse && t.daOnly));
+      if (!visibleTopics.length) return '';
+      return `<div class="sec"><h2>${sec.code} · ${sec.name}</h2>` + visibleTopics.map(t => {
+        const v = (t.versions||[]).slice().sort().reverse(), latest = v[0], url = base + t.code + '/';
+        if(!t.status || (isLive && !latest)) return `<div class="topic none"><div class="code">${t.code}</div><div class="t">${t.title}<small>Spec ${t.spec} · Coming soon</small></div></div>`;
+        const needsReview = t.status === 'draft' || (t.split && t.studentStatus === 'draft');
+        const draftNote = !isLive && needsReview ? `<span class="status draft">Under review</span>` : '';
+        const draftPresent = t.split ? `${url}draft/deck.html#present` : `${url}draft/#present`;
+        const draftLinks = !isLive && latest && needsReview
+          ? (t.studentStatus === 'draft' || !t.split ? `<a class="dr" href="${url}draft/">Draft notes</a>` : '')
+            + (t.status === 'draft' ? `<a class="dr" href="${draftPresent}">▶ Draft slides</a>` : '')
+          : '';
+        const livePresent = t.split ? `${url}v${latest}/deck.html#present` : `${url}v${latest}/#present`;
+        const liveNotes = isLive && t.split && t.studentStatus === 'draft' ? '' : `<a class="main" href="${url}v${latest}/">📖 Revision Notes</a>`;
+        const links = (latest ? `${liveNotes}<a href="${livePresent}">▶ Class Slides</a>` : `<a class="main dr" href="${url}draft/" style="color:#111">📖 Revision Notes</a><a href="${draftPresent}">▶ Class Slides</a>`)
+          + draftLinks;
+        const isFree = window.CBSAuth ? CBSAuth.isFreeHref(url + 'draft/') : false;
+        const chip = isFree ? '' : `<span class="lock-chip locked">🔒 Sign in</span>`;
+        const hasNotes = !latest || !!liveNotes;
+        return `<div class="topic" data-free="${isFree ? '1' : '0'}"${hasNotes ? ` data-nkey="${subj.id}_${t.code}"` : ''}><div class="code">${t.code}</div><div class="t">${t.title}<span class="nr-slot"></span>${chip}<small>Spec ${t.spec} &nbsp;${draftNote}</small></div><div class="links">${links}</div></div>`;
+      }).join('') + '</div>';
+    }).join('');
+    document.getElementById('list').innerHTML = `<div id="nrSummary"></div>` + html;
+    paintRead();
+  };
+  renderList();
+  window.addEventListener('cbs:course', renderList);
+  if (window.CBSNotesRead) CBSNotesRead.onChange(paintRead);
   if (window.CBSAuth) {
     CBSAuth.onStatus(st => { document.body.classList.toggle('cbs-approved', st.status === 'approved'); });
     document.getElementById('list').addEventListener('click', e => {
