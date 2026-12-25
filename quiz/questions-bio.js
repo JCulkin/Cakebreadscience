@@ -10,7 +10,7 @@ M('B2.1-03', 'Which of these is an <b>organ</b>?',
   ['The heart', 'A red blood cell', 'A mitochondrion', 'Muscle tissue'],
   'An organ is made of several tissues working together. A mitochondrion is an organelle.');
 T('B2.1-04', 'An organ system is a group of organs working together.', true,
-  'True. For example the digestive system: stomach, small intestine, pancreas and more.');
+  'True. Several different organs work together in an organ system (e.g. stomach, pancreas and intestines in digestion), whereas tissues group similar cells.');
 MH('B2.1-05', 'A leaf contains several tissues (e.g. palisade and xylem) working together. What level of organisation is a leaf?',
   ['An organ', 'A tissue', 'An organelle', 'An organ system'],
   'Several different tissues (such as palisade and xylem) working together form an organ; a single tissue contains only similar cells.');
@@ -19,43 +19,43 @@ M('B2.2-01', 'Which structure is found in plant cells but <b>not</b> in animal c
   'Plant cells have a cellulose cell wall. Both have a nucleus, membrane and mitochondria.');
 M('B2.2-02', 'What is the plant cell wall made of?',
   ['Cellulose', 'Starch', 'Chitin', 'Protein'],
-  'Plant cell walls are cellulose. Fungal cell walls are chitin.');
+  'Plant cell walls are rigid cellulose; chitin forms fungal cell walls, while starch is a plant carbohydrate store rather than a structural wall.');
 M('B2.2-03', 'Which structure is a large space in a plant cell filled with cell sap?',
   ['The vacuole', 'The nucleus', 'The chloroplast', 'The cytoplasm'],
   'Plant cells have a large permanent vacuole filled with cell sap to keep them turgid; chloroplasts make food and the nucleus holds DNA.');
 T('B2.2-04', 'All plant cells contain chloroplasts.', false,
-  'False. Cells that get no light, such as root cells, have no chloroplasts.');
+  'False. Only green plant cells exposed to light (such as leaf palisade cells) have chloroplasts; underground root hair cells receive no light so lack them.');
 MH('B2.2-05', 'A cell has a cell wall, chloroplasts and a large permanent vacuole. Which cell could it be?',
   ['A palisade cell from a leaf', 'A cheek cell from the mouth', 'A red blood cell', 'A root hair cell'],
   'Chloroplasts + cell wall + vacuole = a plant cell that photosynthesises. Root hair cells have no chloroplasts.');
 M('B2.3-01', 'What is the function of the <b>nucleus</b>?',
-  ['It contains genetic material and controls the cell’s activities', 'It is where aerobic respiration releases energy from glucose', 'It is where proteins are made from amino acids', 'It controls which substances enter and leave the cell'],
-  'The nucleus holds DNA chromosomes that control cell activities; mitochondria respire, ribosomes make proteins, and membranes control entry.');
-M('B2.3-02', 'Where does aerobic respiration happen?',
-  ['Mitochondria', 'Ribosomes', 'Nucleus', 'Vacuole'],
-  'Mitochondria release energy from glucose in aerobic respiration.');
+  ['It contains genetic material and controls the cell’s activities', 'It is where aerobic respiration releases energy from glucose', 'It absorbs light energy to make glucose by photosynthesis', 'It controls which dissolved substances enter and leave the cell'],
+  'The nucleus holds DNA chromosomes that control cell activities; mitochondria carry out aerobic respiration, chloroplasts photosynthesise, and the cell membrane controls entry and exit.');
+M('B2.3-02', 'Where in a cell does aerobic respiration take place?',
+  ['Mitochondria', 'Chloroplasts', 'Nucleus', 'Permanent vacuole'],
+  'Mitochondria are the site of aerobic respiration releasing energy from glucose; chloroplasts carry out photosynthesis and the nucleus stores genetic material.');
 M('B2.3-03', 'What is the function of <b>ribosomes</b>?',
   ['Making proteins (protein synthesis)', 'Absorbing light for photosynthesis', 'Storing cell sap to keep the cell firm', 'Releasing energy in aerobic respiration'],
-  'Ribosomes are tiny structures in the cytoplasm where proteins are made.');
+  'Ribosomes in the cytoplasm assemble amino acids into proteins; chloroplasts absorb light for photosynthesis and mitochondria do aerobic respiration.');
 M('B2.3-04', 'What does the <b>cell membrane</b> do?',
   ['Controls which substances enter and leave the cell', 'Provides a rigid cellulose layer that stops bursting', 'Absorbs light energy to make glucose in photosynthesis', 'Stores DNA chromosomes that control cell activities'],
-  'The membrane is partially permeable. The cell wall is what makes plant cells rigid.');
+  'The partially permeable cell membrane controls which substances enter and leave; the cellulose cell wall gives rigidity and the nucleus stores DNA.');
 M('B2.3-05', 'What is the function of <b>chloroplasts</b>?',
   ['They absorb light for photosynthesis', 'They release energy in respiration', 'They make proteins', 'They control the cell'],
-  'Chloroplasts contain chlorophyll, which absorbs light energy.');
+  'Chloroplasts contain chlorophyll to absorb light energy for photosynthesis; mitochondria release energy by respiration and the nucleus controls the cell.');
 T('B2.3-06', 'Most of the cell’s chemical reactions happen in the cytoplasm.', true,
-  'True. The cytoplasm is a jelly where many reactions take place.');
+  'True. The cytoplasm is a jelly-like fluid containing dissolved enzymes where most metabolic reactions occur, while the membrane controls entry and exit.');
 MH('B2.3-07', 'Muscle cells contain many more mitochondria than most cells. Why?',
   ['Aerobic respiration in mitochondria supplies energy for contraction', 'Mitochondria synthesise the protein fibres that build new muscle', 'Mitochondria contract and relax directly to shorten the muscle cell', 'Mitochondria store reserves of oxygen and glycogen inside muscle'],
-  'More mitochondria → more aerobic respiration → more energy for contraction.');
+  'Active muscle cells need large amounts of energy for contraction from aerobic respiration in mitochondria; mitochondria do not contract themselves.');
 MH('B2.3-08', 'A plant that has lost a lot of water wilts. Which structure’s job is most affected?',
   ['The vacuole, which keeps the cell firm when full of cell sap', 'The nucleus, which controls how fast the plant grows', 'The chloroplasts, which make food and keep the leaf green', 'The cell membrane, which lets water out of the cell'],
   'Full vacuoles push against the cell wall and keep cells firm. When they lose water, the plant wilts.');
 M('B2.4-01', 'Which structures are found in <b>both</b> plant and animal cells?',
   ['Nucleus, cytoplasm, cell membrane, mitochondria and ribosomes', 'Cell wall, chloroplasts, permanent vacuole and nucleus', 'Nucleus, cell wall, cell membrane, cytoplasm and ribosomes', 'Chloroplasts, mitochondria, ribosomes, nucleus and cytoplasm'],
-  'Plant cells also have a cell wall, chloroplasts and a large permanent vacuole.');
+  'Plant and animal cells both have a nucleus, cytoplasm, membrane, mitochondria and ribosomes; cell walls, chloroplasts and vacuoles are plant-only.');
 T('B2.4-02', 'Animal cells have a cell wall.', false,
-  'False. Animal cells have a cell membrane but no cell wall.');
+  'False. Animal cells are bounded only by a flexible cell membrane; rigid cellulose cell walls occur in plant cells, not in animal cells.');
 T('B2.4-03', 'Both plant and animal cells contain mitochondria.', true,
   'True. Plants respire aerobically all the time to release energy, just like animals; chloroplasts do photosynthesis but do not replace mitochondria.');
 MH('B2.4-04', 'Which three structures could you use to tell a leaf cell from an animal cell under a microscope?',
@@ -73,7 +73,7 @@ T('B1.1-03', 'Plants are not living because they cannot move from place to place
   'False. Plants move parts of themselves, e.g. leaves turn towards light and flowers open and close. Movement is still a characteristic of life.');
 M('B1.1-04', 'Keeping body temperature steady is an example of which characteristic of living things?',
   ['Controlling internal state', 'Excreting metabolic wastes', 'Respiring in body tissues', 'Detecting external stimuli'],
-  'Living things control their internal conditions (homeostasis).');
+  'Maintaining a steady internal body temperature or water balance is homeostasis (controlling internal state), not excretion of waste or respiration.');
 MH('B1.1-05', 'A car uses fuel, releases waste gases, moves and responds to the driver. Why is it still not alive?',
   ['It cannot reproduce, grow or develop by itself', 'It is made of metal instead of living cells', 'It cannot get rid of the waste that it makes', 'It does not need any energy to keep going'],
   'A living thing must show all the characteristics. A car cannot reproduce, grow or develop.');
@@ -82,21 +82,21 @@ M('B1.2-01', 'Which feature do plant cells have that animal cells do not?',
   'Plants are multicellular, have chloroplasts for photosynthesis and cellulose cell walls.');
 M('B1.2-02', 'How do <b>animals</b> usually store carbohydrate?',
   ['As glycogen', 'As starch', 'As cellulose', 'As chitin'],
-  'Animals often store carbohydrate as glycogen. Plants store it as starch or sucrose.');
+  'Animals (and fungi) store excess carbohydrate as compact glycogen granules, whereas plants store starch and build cell walls from cellulose.');
 M('B1.2-03', 'What are the cell walls of <b>fungi</b> made of?',
   ['Chitin', 'Cellulose', 'Starch', 'Glycogen'],
-  'Fungal cell walls are chitin. Plant cell walls are cellulose.');
+  'Fungal cell walls are made of chitin, whereas plant cell walls are cellulose; starch and glycogen are carbohydrate energy stores, not cell wall materials.');
 M('B1.2-04', 'What is <b>saprotrophic nutrition</b>?',
   ['Secreting enzymes onto food outside and absorbing products', 'Making glucose from carbon dioxide and water using sunlight', 'Ingesting solid food and digesting it inside a muscular gut', 'Absorbing pre-digested nutrients directly from a living host'],
-  'Fungi feed this way: extracellular digestion followed by absorption.');
+  'Saprotrophs (such as fungi) secrete digestive enzymes outside onto dead matter and absorb the soluble products, rather than ingesting food into a gut.');
 M('B1.2-05', 'The thread-like structures that make up the body of a fungus such as <i>Mucor</i> are called…',
   ['hyphae', 'villi', 'plasmids', 'chloroplasts'],
-  'Hyphae form a network called a mycelium. Each hypha contains many nuclei.');
+  'Fungi like <i>Mucor</i> grow as thread-like hyphae forming a mycelium; villi line the small intestine and plasmids are small bacterial DNA rings.');
 M('B1.2-06', 'Which of these is a <b>protoctist</b>?',
   ['<i>Amoeba</i>', '<i>Mucor</i>', '<i>Lactobacillus</i>', 'Maize'],
   'Protoctists are microscopic single-celled organisms, e.g. <i>Amoeba</i>, <i>Chlorella</i> and <i>Plasmodium</i>. <i>Mucor</i> is a fungus; <i>Lactobacillus</i> is a bacterium.');
 T('B1.2-07', 'Yeast is a single-celled fungus.', true,
-  'True. Most fungi are made of hyphae, but some, like yeast, are single-celled.');
+  'True. Unlike multicellular fungi such as <i>Mucor</i> made of thread-like hyphae, yeast is a microscopic single-celled fungus with a chitin cell wall.');
 MH('B1.2-08', '<i>Chlorella</i> is single-celled and has chloroplasts. <i>Amoeba</i> is single-celled and has no chloroplasts. Which group do both belong to?',
   ['Protoctists', 'Plants', 'Fungi', 'Bacteria'],
   'Protoctists are a varied group of single-celled organisms: some are plant-like (<i>Chlorella</i>), some animal-like (<i>Amoeba</i>).');
@@ -108,7 +108,7 @@ M('B1.3-01', 'Which structure do bacterial cells <b>not</b> have?',
   'Bacteria are prokaryotes: no nucleus. Their DNA is a circular chromosome loose in the cytoplasm, plus small rings called plasmids.');
 M('B1.3-02', 'What are <b>plasmids</b>?',
   ['Small rings of DNA found in bacteria', 'The cell walls of bacteria', 'Tiny organelles that carry out photosynthesis', 'The threads that make up a fungus'],
-  'Bacteria have a circular chromosome plus extra small rings of DNA called plasmids.');
+  'Plasmids are small extra rings of DNA in bacterial cytoplasm alongside the main circular chromosome, not cell walls, fungal hyphae or organelles.');
 M('B1.3-03', '<i>Lactobacillus bulgaricus</i> is a rod-shaped bacterium. What is it used for?',
   ['Making yoghurt from milk', 'Making bread dough rise', 'Causing pneumonia in the lungs', 'Causing malaria in humans'],
   '<i>Pneumococcus</i> causes pneumonia, <i>Plasmodium</i> causes malaria and yeast makes bread rise.');
@@ -119,12 +119,12 @@ MH('B1.3-05', 'How is the DNA of a bacterium arranged?',
   'Bacteria have no nucleus. Chromosomes in a nucleus = eukaryotes; many nuclei in threads = fungal hyphae; protein coat = virus.');
 M('B1.4-01', 'What is a <b>pathogen</b>?',
   ['A microorganism causing infectious disease', 'Any microscopic single-celled living organism', 'A white blood cell that engulfs foreign cells', 'A chemical antibiotic secreted by saprotrophs'],
-  'Pathogens can be fungi, bacteria, protoctists or viruses.');
+  'A pathogen is a disease-causing microorganism (bacterium, virus, fungus or protoctist); most microbes are harmless, and white cells fight pathogens.');
 T('B1.4-02', 'Viruses are living organisms.', false,
   'False. Viruses are not living organisms: they have no cellular structure and can only reproduce inside living cells.');
 M('B1.4-03', 'What is a virus made of?',
   ['A protein coat around either DNA or RNA', 'A cell wall, membrane and cytoplasm', 'A nucleus surrounded by cytoplasm', 'Hyphae containing many nuclei'],
-  'Viruses have no cells: just a protein coat and one type of nucleic acid.');
+  'Viruses are non-cellular particles with a protein coat surrounding either DNA or RNA; they lack cytoplasm, cell membranes, cell walls and nuclei.');
 M('B1.4-04', 'Which disease is caused by a <b>protoctist</b>?',
   ['Malaria', 'Pneumonia', 'Influenza (flu)', 'AIDS'],
   'Malaria is caused by <i>Plasmodium</i>. Pneumonia: <i>Pneumococcus</i> (bacterium). Flu and AIDS: viruses.');
@@ -144,24 +144,24 @@ M('B2.4-05', 'Which structure is found in animal cells as well as plant cells?',
 /* ===================== BIOLOGY 2(c) Biological molecules (added 7 Nov 2026) ===================== */
 M('B2.7-01', 'Which elements are found in carbohydrates?',
   ['Carbon, hydrogen and oxygen', 'Carbon, hydrogen and nitrogen', 'Carbon, oxygen and nitrogen', 'Hydrogen, oxygen and sulfur'],
-  'Carbohydrates and lipids contain C, H and O only. Proteins also contain nitrogen.');
+  'Carbohydrates (and lipids) contain carbon, hydrogen and oxygen only; nitrogen is present in proteins and amino acids, never in carbohydrates.');
 M('B2.7-02', 'Which type of molecule contains <b>nitrogen</b>?',
   ['Proteins', 'Carbohydrates', 'Lipids', 'Glucose'],
   'Proteins contain carbon, hydrogen, oxygen and nitrogen (from amino acids); carbohydrates (including glucose) and lipids contain only C, H and O.');
 T('B2.7-03', 'Lipids contain nitrogen.', false,
-  'False. Lipids contain only carbon, hydrogen and oxygen. Proteins contain nitrogen.');
+  'False. Lipids (fats and oils) contain carbon, hydrogen and oxygen only, just like carbohydrates; proteins are the molecules that contain nitrogen.');
 MH('B2.7-04', 'A food molecule contains carbon, hydrogen, oxygen and nitrogen. What could it be?',
   ['A protein', 'Starch', 'A fat', 'Glycogen'],
   'Only proteins contain nitrogen as well as C, H and O; starch, glycogen and fats are carbohydrates or lipids containing only C, H and O.');
 M('B2.8-01', 'Starch and glycogen are made from many molecules of…',
   ['simple sugars (glucose)', 'amino acids', 'fatty acids and glycerol', 'nucleotides'],
-  'Starch (plants) and glycogen (animals) are long chains of glucose.');
+  'Starch and glycogen are carbohydrate polymers built from many simple glucose units; amino acids form proteins, and glycerol plus fatty acids form lipids.');
 M('B2.8-02', 'What are proteins made from?',
   ['Amino acids', 'Glucose', 'Fatty acids and glycerol', 'Starch'],
   'Proteins are long chains of amino acids; carbohydrates like starch are built from glucose, while lipids form from fatty acids and glycerol.');
 M('B2.8-03', 'What are lipids made from?',
   ['Fatty acids and glycerol', 'Long chains of amino acids', 'Repeating units of glucose', 'Nucleotides and ribose sugars'],
-  'A lipid (fat or oil) is made of glycerol joined to fatty acids.');
+  'A lipid (fat or oil) consists of glycerol joined to three fatty acids; amino acids build proteins, and glucose units build starch or glycogen.');
 T('B2.8-04', 'Glycogen is made from amino acids.', false,
   'False. Glycogen is a carbohydrate built from many glucose molecules joined together; amino acids are the monomers that build proteins instead.');
 M('B2.9-01', 'Which reagent is used to test for <b>starch</b>?',
@@ -181,21 +181,21 @@ MH('B2.9-05', 'Which food test needs heating?',
   'The Benedict’s mixture is heated in a water bath at about 80 °C. Use a water bath, not a flame.');
 M('B2.10-01', 'What is an enzyme?',
   ['A protein acting as a biological catalyst', 'A lipid hormone carried in blood plasma', 'A carbohydrate polymer storing cell energy', 'A living microorganism digesting substrates'],
-  'Enzymes are proteins that speed up metabolic reactions without being used up.');
+  'Enzymes are protein biological catalysts that speed up metabolic reactions without being used up; they are non-living molecules, not cells or lipids.');
 T('B2.10-02', 'Enzymes are used up in the reactions they catalyse.', false,
-  'False. Like all catalysts, enzymes are not used up; they can be used again and again.');
+  'False. As biological catalysts, enzymes release products unchanged after each reaction, so each enzyme molecule can catalyse reactions repeatedly.');
 M('B2.10-03', 'What type of molecule are enzymes?',
   ['Proteins', 'Carbohydrates', 'Lipids', 'Minerals'],
-  'Enzymes are proteins, so their shape can be changed by heat and pH.');
+  'Enzymes are globular proteins folded from amino acid chains into a specific active site, not carbohydrates, lipids or inorganic mineral ions.');
 MH('B2.10-04', 'Why are enzymes needed in living cells?',
   ['They speed up reactions that would be far too slow at body temperature', 'They raise the body temperature so that reactions are able to happen', 'They provide the energy that is needed for every reaction in the cell', 'They are the raw materials that are used up in metabolic reactions'],
-  'Without enzymes, metabolic reactions would be too slow to keep us alive.');
+  'At body temperature uncatalysed cell reactions are far too slow for life; enzymes speed them up without supplying energy or being used up.');
 M('B2.11-01', 'What happens to an enzyme at a temperature well above its optimum?',
   ['Its active site changes shape (it is denatured)', 'It works faster than ever, because molecules move faster', 'It turns into a different enzyme with a new job', 'It is used up more quickly, so more must be made'],
-  'The substrate no longer fits the active site, so the rate falls.');
+  'High heat breaks bonds holding the protein shape, irreversibly denaturing the active site so substrate cannot fit; the rate falls to zero.');
 M('B2.11-02', 'Why does the rate of an enzyme reaction increase from 10 °C to 30 °C?',
   ['Molecules move faster, so they collide more often', 'The active site gets bigger, so more substrate fits', 'More enzyme is made by the cells as it warms up', 'The substrate changes shape to fit the active site'],
-  'More kinetic energy → more collisions between enzyme and substrate.');
+  'Warming toward the optimum gives molecules more kinetic energy, causing more frequent enzyme–substrate collisions without enlarging the active site.');
 M('B2.11-03', 'What is the optimum temperature for most human enzymes?',
   ['About 37 °C', 'About 0 °C', 'About 100 °C', 'About 60 °C'],
   'Human enzymes have evolved to work fastest at normal body temperature (~37 °C). At 0 °C collisions are slow; at 60 °C or 100 °C enzymes denature.');
@@ -203,21 +203,21 @@ T('B2.11-04', 'A denatured enzyme starts working again when it is cooled down.',
   'False. Denaturing is permanent: the active site has changed shape and does not go back.');
 MH('B2.11-05', 'An enzyme is kept at 5 °C and works very slowly. It is then warmed to 37 °C. What happens?',
   ['It works faster, because the cold did not denature it', 'It stays slow, because the cold denatured its active site', 'It stops working, because warming always denatures enzymes', 'It speeds up only if some fresh enzyme is added as well'],
-  'Low temperatures slow enzymes down but do not change the shape of the active site.');
+  'Low temperatures only reduce kinetic energy and collision frequency without denaturing the active site, so warming to 37 °C restores rapid enzyme activity.');
 M('B2.12-01', 'In the amylase and starch experiment, how do you know when all the starch has been digested?',
   ['A drop no longer turns iodine blue-black', 'The mixture turns brick red on heating', 'Bubbles of gas stop forming in the tube', 'The mixture turns purple with biuret'],
-  'Samples are added to iodine on a spotting tile every 30 seconds.');
+  'Iodine stays brown-orange once all starch has been broken down into maltose; brick-red is Benedict’s test for reducing sugars and biuret tests for protein.');
 M('B2.12-02', 'How are the different temperatures kept steady in the enzyme practical?',
   ['Using water baths', 'Using a Bunsen burner', 'By stirring quickly', 'By adding ice to the tubes'],
-  'Each tube is left in a water bath at a set temperature.');
+  'Thermostatically controlled water baths hold tubes at a constant set temperature; a Bunsen flame or added ice causes rapid, uneven temperature swings.');
 MH('B2.12-03', 'Why are the enzyme and starch solutions left in the water bath for a few minutes before being mixed?',
   ['So both solutions reach the target temperature before mixing', 'So the amylase partially denatures before starch is added', 'So starch granules finish dissolving completely in the water', 'So iodine solution can equilibrate with the starch first'],
-  'Otherwise the reaction would start at the wrong temperature.');
+  'Equilibrating both tubes separately ensures the reaction begins at the exact target temperature on mixing, rather than starting cooler or warmer.');
 T('B2.12-04', 'In the enzyme practical, the volume and concentration of the enzyme should be kept the same.', true,
-  'True. Only the temperature should be changed for a fair test.');
+  'True. Enzyme volume and concentration alter reaction rate, so they must be kept constant as control variables when investigating temperature fairly.');
 M('B2.13-01', 'Why does a change in pH affect an enzyme?',
   ['It can change the shape of the active site', 'It makes the enzyme molecules move faster', 'It adds extra substrate to the reaction', 'It changes the temperature of the enzyme'],
-  'Away from its optimum pH, the substrate no longer fits as well.');
+  'Extreme pH alters charges on amino acids in the protein, distorting and denaturing the active site so substrate fits poorly; pH does not heat molecules.');
 M('B2.13-02', 'The enzyme pepsin works in the stomach. What is its likely optimum pH?',
   ['About 2', 'About 7', 'About 9', 'About 14'],
   'Hydrochloric acid keeps the stomach strongly acidic around pH 2, matching pepsin’s optimum; pH 7 is neutral and pH 9–14 are alkaline.');
@@ -230,35 +230,35 @@ MH('B2.13-04', 'Amylase from saliva enters the stomach. What happens to it?',
 /* ===================== BIOLOGY 2(d) Movement of substances into and out of cells (added 7 Nov 2026) ===================== */
 M('B2.15-01', 'What is <b>diffusion</b>?',
   ['The net movement of particles from a high to a low concentration', 'The movement of water through a membrane only', 'Movement against a concentration gradient using energy', 'The movement of particles from a low to a high concentration'],
-  'Diffusion is passive: it needs no energy from respiration.');
+  'Diffusion is passive net movement of particles down a concentration gradient (high to low); moving against a gradient needs active transport and ATP.');
 M('B2.15-02', 'What is <b>osmosis</b>?',
   ['Net movement of water through a partially permeable membrane, dilute → concentrated', 'Net movement of any substance from a high to a low concentration, through any membrane', 'Movement of glucose into cells against a concentration gradient, using energy', 'Net movement of water through a partially permeable membrane, concentrated → dilute'],
   'Water moves from where there is more water (dilute solution) to where there is less (concentrated solution).');
 M('B2.15-03', 'What is <b>active transport</b>?',
   ['Movement against a concentration gradient using energy from ATP', 'Net movement down a concentration gradient using kinetic energy only', 'Diffusion of water molecules through a partially permeable membrane', 'Bulk flow of dissolved minerals carried passively in transpiration'],
-  'For example, root hair cells take up mineral ions from dilute soil water.');
+  'Active transport uses energy from respiration (ATP) to pump particles from low to high concentration, unlike passive diffusion or osmosis down a gradient.');
 T('B2.15-04', 'Active transport does not need any energy.', false,
   'False. Active transport needs energy from respiration, because it moves substances against a concentration gradient.');
 MH('B2.15-05', 'Root hair cells take in nitrate ions even when the soil has a lower concentration of nitrate than the cell. Which process is this?',
   ['Active transport', 'Diffusion', 'Osmosis', 'Transpiration'],
-  'Moving ions from low to high concentration needs energy.');
+  'Moving nitrate ions from dilute soil water into concentrated root hair cells goes against the concentration gradient using ATP: active transport.');
 M('B2.16-01', 'Which change would make diffusion into a cell <b>faster</b>?',
   ['A steeper concentration gradient', 'A much lower surrounding temperature', 'A thicker membrane diffusion barrier', 'A smaller cell surface area to volume'],
-  'Also: higher temperature, shorter distance and larger surface area.');
+  'A steeper concentration gradient speeds net diffusion into the cell, whereas lower temperature, thicker barriers or smaller surface area slow it.');
 M('B2.16-02', 'Which cube has the largest surface area to volume ratio?',
   ['1 cm cube', '2 cm cube', '3 cm cube', '4 cm cube'],
-  'A 1 cm cube: SA 6 cm², volume 1 cm³ → 6 : 1. Bigger cubes have smaller ratios.');
+  'A 1 cm cube has SA 6 cm² and volume 1 cm³ (ratio 6:1), whereas a 2 cm cube drops to 24:8 (3:1); smaller objects always have larger SA:V ratios.');
 MH('B2.16-03', 'Why do large organisms need specialised exchange surfaces, while single cells do not?',
   ['They have a small surface area to volume ratio, so diffusion is too slow', 'They have a large surface area to volume ratio, so they lose too much water', 'Large organisms do not use oxygen, so they need a different way to get food', 'Diffusion is faster over long distances, so they need to slow it down'],
-  'As size increases, volume grows faster than surface area.');
+  'As size increases, volume grows much faster than surface area, making SA:V too small and diffusion paths too long without specialised exchange surfaces.');
 T('B2.16-04', 'Lowering the temperature speeds up diffusion.', false,
-  'False. Higher temperatures speed up diffusion; lower temperatures slow it down.');
+  'False. Cooling reduces particle kinetic energy so particles move and collide more slowly, slowing diffusion; higher temperatures speed diffusion up.');
 M('B2.17-01', 'Potato cylinders are placed in different sugar solutions. Why are the cylinders weighed before and after?',
   ['To find the change in mass due to water entering or leaving', 'To measure how much sucrose the potato synthesises in light', 'To check whether the temperature of the beaker stayed constant', 'To determine the rate of aerobic respiration in potato tissue'],
-  'A gain in mass means water entered; a loss means water left.');
+  'Comparing initial and final mass measures net water movement into or out of cells by osmosis across membranes, not photosynthesis or respiration rate.');
 MH('B2.17-02', 'A potato cylinder loses mass in a concentrated sugar solution. Why?',
   ['Water leaves the cells by osmosis into the stronger solution', 'Sucrose diffuses out of the potato cells into the beaker', 'Respiration uses up stored starch granules inside the cells', 'Water moves into the vacuole until several potato cells burst'],
-  'Water moves from the dilute cell contents to the concentrated solution.');
+  'Water moves out of the more dilute cell sap into the concentrated sugar solution by osmosis across partially permeable membranes, reducing cylinder mass.');
 M('B2.17-03', 'In the potato osmosis practical, why are the cylinders blotted dry before reweighing?',
   ['Removes surface liquid that would make the mass reading inaccurate', 'Draws extra water out by osmosis so mass changes are easier to see', 'Kills outer cells so osmosis stops immediately on leaving the tube', 'Prevents oxygen reacting with starch on the cut potato surface'],
   'Blotting removes excess solution clinging to the surface so only internal water change is measured; it does not draw out internal water or kill cells.');
@@ -268,7 +268,7 @@ T('B2.17-04', 'Visking tubing can be used as a model of a partially permeable me
 /* ===================== BIOLOGY 2(e) Nutrition (added 7 Nov 2026) ===================== */
 M('B2.18-01', 'In photosynthesis, which energy change happens?',
   ['Light energy to chemical energy', 'Chemical energy to light energy', 'Heat energy to light energy', 'Chemical energy to kinetic energy'],
-  'Light energy is absorbed by chlorophyll and stored as chemical energy in glucose.');
+  'Chlorophyll absorbs light energy and transfers it into chemical energy stored in glucose; respiration releases chemical energy, not light energy.');
 M('B2.18-02', 'Why is photosynthesis important for nearly all life on Earth?',
   ['Transfers light into chemical energy in glucose and releases O₂', 'Uses up excess atmospheric oxygen and releases heat to warm Earth', 'Breaks down glucose to release ATP energy inside plant roots', 'Converts soil minerals directly into starch and cellulose walls'],
   'Producers transfer light into chemical energy in glucose for food chains and release O₂ for respiration; they make oxygen rather than using it up.');
@@ -285,13 +285,13 @@ MH('B2.19-03', 'Where do the raw materials for photosynthesis come from?',
   'Carbon dioxide diffuses from air into leaves through stomata, while roots absorb soil water and xylem carries it up; roots do not absorb CO₂ gas.');
 M('B2.20-01', 'What is a <b>limiting factor</b> in photosynthesis?',
   ['The factor in shortest supply, which stops the rate going higher', 'Any factor that damages or kills the plant if there is too much', 'The amount of oxygen in the air around the leaves', 'The colour of the leaf, which decides which light is absorbed'],
-  'Light intensity, carbon dioxide concentration and temperature can all be limiting.');
+  'A limiting factor (light, CO₂ concentration or temperature) is whichever needed condition is in shortest supply and prevents a higher photosynthesis rate.');
 M('B2.20-02', 'On a sunny, cold morning, which factor is most likely to limit photosynthesis?',
   ['Temperature', 'Light intensity', 'Oxygen concentration', 'Water in the leaf'],
   'Light is already plentiful, so cold temperatures slow photosynthesis enzymes by lowering kinetic energy; O₂ is a product, not a limiting factor.');
 MH('B2.20-03', 'Increasing light intensity no longer increases the rate of photosynthesis. What could explain this?',
   ['CO₂ concentration or temperature is now the limiting factor', 'Chlorophyll molecules have all been used up in the reaction', 'High light intensity has denatured all the leaf cell walls', 'Stomata permanently fuse shut above moderate light levels'],
-  'Once light is not limiting, increasing it further has no effect.');
+  'Once the graph plateaus, light is no longer limiting and low CO₂ or temperature caps the rate; chlorophyll absorbs light repeatedly without being used up.');
 T('B2.20-04', 'Very high temperatures can slow down photosynthesis.', true,
   'True. Photosynthesis is controlled by enzymes whose active sites denature above the optimum temperature, stopping catalysis (enzymes do not die).');
 M('B2.21-01', 'Why is the leaf’s palisade layer near the top surface?',
@@ -302,12 +302,12 @@ M('B2.21-02', 'What is the role of the air spaces in the spongy mesophyll?',
   'Air spaces give a large surface area so CO₂ and O₂ diffuse quickly between stomata and cells; xylem carries water, and palisade cells trap most light.');
 M('B2.21-03', 'What controls the opening and closing of stomata?',
   ['Guard cells', 'Palisade cells', 'Xylem vessels', 'The waxy cuticle'],
-  'Stomata let carbon dioxide in and oxygen and water vapour out.');
+  'Pairs of guard cells change shape as they gain or lose water to open and close stomatal pores; palisade cells photosynthesise and xylem carries water.');
 MH('B2.21-04', 'Why are most leaves broad and thin?',
   ['Broad: large area to absorb light; thin: short distance for gases', 'Broad: stores more water; thin: lets more light pass straight through', 'Broad: keeps the leaf warm; thin: makes the leaf lighter to hold up', 'Broad: reduces water loss; thin: lets the wind cool the leaf down'],
   'A broad blade maximises light absorption and thinness keeps gas diffusion distances short; leaves want to absorb light, not let it pass straight through.');
 T('B2.21-05', 'The waxy cuticle on a leaf reduces water loss.', true,
-  'True. It is transparent so light can still pass through.');
+  'True. The waterproof waxy cuticle cuts evaporation from the leaf surface while staying transparent so light passes straight through to palisade cells.');
 M('B2.22-01', 'Why do plants need <b>magnesium</b> ions?',
   ['To make chlorophyll', 'To make amino acids', 'To make cellulose', 'To make starch'],
   'Magnesium ions are needed to make chlorophyll, so deficiency turns leaves yellow; nitrate ions (not magnesium) are needed to make amino acids.');
@@ -316,7 +316,7 @@ M('B2.22-02', 'Why do plants need <b>nitrate</b> ions?',
   'Nitrate ions supply nitrogen to build amino acids and proteins for growth, so deficiency causes stunted growth; magnesium makes chlorophyll instead.');
 MH('B2.22-03', 'A plant has yellow leaves and grows poorly. Which mineral ion is it most likely short of?',
   ['Magnesium ions', 'Phosphate ions', 'Potassium ions', 'Calcium ions'],
-  'Without enough chlorophyll the leaves turn yellow and photosynthesise less.');
+  'Magnesium ions are needed to make green chlorophyll, so deficiency causes yellow leaves (chlorosis) and poor photosynthesis, unlike calcium or phosphate.');
 T('B2.22-04', 'Plants absorb mineral ions from the soil through their roots.', true,
   'True. Root hair cells absorb mineral ions from soil, often by active transport against a concentration gradient, not through leaves from the air.');
 M('B2.23-01', 'In the starch test on a leaf, why is the leaf boiled in ethanol?',
@@ -327,23 +327,23 @@ M('B2.23-02', 'A plant is kept in the dark for 48 hours before an experiment. Wh
   'Without light, photosynthesis stops while respiration uses up stored starch, ensuring any starch tested later is newly made; respiration keeps running.');
 MH('B2.23-03', 'A variegated leaf (green and white) is tested for starch. Which parts turn blue-black?',
   ['Only the green parts', 'Only the white parts', 'Both green and white parts', 'Neither green nor white parts'],
-  'The white parts have no chlorophyll, so they cannot photosynthesise.');
+  'Only green areas have chlorophyll to absorb light and make starch, turning iodine blue-black; white areas lack chlorophyll and stay brown-orange.');
 M('B2.23-04', 'How can you show that pondweed gives off oxygen in photosynthesis?',
   ['Collect the gas and show it relights a glowing splint', 'Collect the gas and show it turns limewater milky', 'Collect the gas and show it burns with a squeaky pop', 'Show the water turns blue-black when iodine is added'],
-  'Counting bubbles also measures the rate of photosynthesis.');
+  'Oxygen relights a glowing splint; limewater turning milky tests for carbon dioxide, and a squeaky pop with a lit splint tests for hydrogen gas.');
 T('B2.23-05', 'Sodium hydroxide can be placed with a plant to remove carbon dioxide from the air around it.', true,
-  'True. This shows that carbon dioxide is needed for photosynthesis.');
+  'True. Soda lime or sodium hydroxide absorbs CO₂ from the enclosed air, starving the leaf of carbon dioxide so no new starch is made in photosynthesis.');
 M('B2.24-01', 'Which list shows everything in a balanced diet?',
   ['Carbohydrate, protein, lipid, vitamins, minerals, water and fibre', 'Carbohydrate, protein and lipid, with no need for anything else', 'Vitamins, minerals and water, which together give all our energy', 'Protein, fibre and water, with carbohydrate only for athletes'],
   'A balanced diet needs all seven groups in the right proportions; vitamins, minerals, water and fibre are vital even though they supply no energy.');
 T('B2.24-02', 'A balanced diet means eating equal amounts of every food group.', false,
-  'False. It means eating each nutrient in the right proportions, not equal amounts.');
+  'False. A balanced diet supplies every nutrient group in the right proportions for health (far more carbohydrate than vitamins), never equal masses.');
 MH('B2.24-03', 'Why can eating too much food lead to health problems even if it is all “healthy” food?',
   ['Extra energy is stored as fat, which can lead to obesity', 'Healthy foods contain no energy, so the body runs short', 'Eating too much food stops the gut from digesting it', 'The body cannot store any extra nutrients, so they are wasted'],
   'Any food supplies energy; when intake exceeds energy used, the excess is stored as fat, risking obesity. Even healthy foods contain energy.');
 M('B2.24-04', 'Why is water an important part of the diet?',
   ['Acts as a solvent for reactions and transports substances', 'Supplies kilojoules of chemical energy for aerobic respiration', 'Provides amino acids to build and repair damaged muscle fibres', 'Adds insoluble bulk so peristalsis pushes food through the colon'],
-  'Most chemical reactions in the body take place in solution.');
+  'Water dissolves solutes for metabolic reactions, transports substances in blood plasma and cools via sweat; it provides zero kilojoules of energy or fibre.');
 M('B2.25-01', 'What is the main function of <b>protein</b> in the diet?',
   ['Growth and repair of cells', 'Giving quick energy', 'Helping food move through the gut', 'Helping blood to clot'],
   'Protein supplies amino acids for cell growth and tissue repair; carbohydrates provide quick energy and dietary fibre helps move food along the gut.');
@@ -352,19 +352,19 @@ M('B2.25-02', 'Which vitamin is needed to absorb calcium and keep bones strong?'
   'Lack of vitamin D causes rickets. It is made in the skin in sunlight and found in oily fish.');
 M('B2.25-03', 'Why is <b>iron</b> needed in the diet?',
   ['To make haemoglobin in red blood cells', 'To make bones and teeth hard and strong', 'To help food move through the gut', 'To prevent scurvy and keep gums healthy'],
-  'Lack of iron causes anaemia. Sources include red meat and spinach.');
+  'Iron builds oxygen-carrying haemoglobin in red blood cells (shortage causes anaemia); calcium strengthens bones and vitamin C prevents scurvy.');
 M('B2.25-04', 'What does <b>dietary fibre</b> do?',
   ['Helps food move through the gut and prevents constipation', 'Provides most of the energy we need for respiration', 'Builds and repairs cells, especially in growing children', 'Carries oxygen around the body in the blood'],
   'Indigestible fibre adds bulk for gut muscles to push against during peristalsis, preventing constipation; it is not absorbed, so it supplies no energy.');
 M('B2.25-05', 'Which vitamin helps prevent scurvy?',
   ['Vitamin C', 'Vitamin A', 'Vitamin D', 'Calcium'],
-  'Found in citrus fruit. Needed for healthy skin and gums.');
+  'Vitamin C maintains healthy connective tissue in skin and gums, preventing scurvy; vitamin D and calcium build bone, and vitamin A aids dim-light vision.');
 MH('B2.25-06', 'Vitamin A is found in carrots and liver. What is it needed for?',
   ['Seeing clearly in dim light', 'Building strong bones and teeth', 'Keeping skin and gums healthy', 'Making haemoglobin in red cells'],
   'Vitamin A enables vision in dim light, preventing night blindness; vitamin D supports bones, vitamin C protects gums, and iron makes haemoglobin.');
 M('B2.26-01', 'Who needs the most energy from food each day?',
   ['A very active teenage athlete', 'An elderly person who sits most of the day', 'A young child', 'An office worker who does no exercise'],
-  'Energy needs increase with activity level and during growth.');
+  'Daily energy demand rises with heavy muscular activity and rapid adolescent growth, so an active teenage athlete needs far more than sedentary adults.');
 M('B2.26-02', 'Why does a pregnant woman need more energy in her diet?',
   ['Supports growth and development of the fetus and placenta', 'Compensates for a slower metabolic rate during pregnancy', 'Supplies calcium to lengthen the mother’s own skeleton', 'Replaces energy lost because maternal cells stop respiring'],
   'Extra energy (plus protein, calcium and iron) fuels the growing fetus and placenta; maternal cells keep respiring normally rather than slowing down.');
@@ -384,7 +384,7 @@ M('B2.27-03', 'Where are most digested food molecules absorbed into the blood?',
   'The ileum (small intestine) is lined with villi giving a huge surface area for absorbing digested food; the large intestine mainly absorbs water.');
 M('B2.27-04', 'Which part of the alimentary canal contains hydrochloric acid?',
   ['The stomach', 'The duodenum', 'The mouth', 'The colon'],
-  'The acid kills bacteria and gives the best pH for pepsin.');
+  'The stomach lining secretes hydrochloric acid to kill ingested bacteria and provide the acidic optimum pH for pepsin; the duodenum is neutralised by bile.');
 T('B2.27-05', 'The oesophagus carries food from the mouth to the stomach.', true,
   'True. Food is squeezed along the oesophagus to the stomach by waves of muscular contraction (peristalsis), not just pulled down by gravity alone.');
 M('B2.28-01', 'What is <b>peristalsis</b>?',
@@ -397,7 +397,7 @@ MH('B2.28-03', 'How does fibre help peristalsis?',
   'Fibre is indigestible roughage that gives circular gut muscles bulk to grip and push, preventing constipation; it contains no digestive enzymes.');
 M('B2.28-04', 'Which muscles in the gut wall contract to cause peristalsis?',
   ['Circular and longitudinal muscles', 'Skeletal muscles in the abdomen', 'The diaphragm and intercostal muscles', 'The heart muscle'],
-  'Contracting circular muscle behind the food squeezes it forward.');
+  'Antagonistic circular and longitudinal smooth muscles in the gut wall contract in waves to push food along by peristalsis, not skeletal or rib muscles.');
 M('B2.29-01', 'Which enzyme digests starch into maltose?',
   ['Amylase', 'Protease', 'Lipase', 'Maltase'],
   'Amylase breaks starch down into maltose; maltase then digests maltose into glucose, while protease digests proteins and lipase digests lipids.');
@@ -414,29 +414,29 @@ T('B2.29-05', 'Maltase digests starch into maltose.', false,
   'False. Amylase digests starch into maltose; maltase then digests maltose into glucose.');
 M('B2.30-01', 'Where is bile made?',
   ['In the liver', 'In the gall bladder', 'In the pancreas', 'In the stomach'],
-  'Bile is made in the liver and stored in the gall bladder.');
+  'Bile is made continuously in the liver and stored in the gall bladder before entering the duodenum; neither the gall bladder nor pancreas makes bile.');
 T('B2.30-02', 'Bile is made in the gall bladder.', false,
-  'False. Bile is made in the liver and stored in the gall bladder.');
+  'False. Bile is manufactured in the liver and only stored in the gall bladder before passing down the bile duct into the small intestine.');
 M('B2.30-03', 'Which organ <b>stores</b> bile?',
   ['The gall bladder', 'The liver', 'The pancreas', 'The small intestine'],
   'Bile is made in the liver and stored in the gall bladder before release into the duodenum. The pancreas secretes enzymes, not bile.');
 MH('B2.30-04', 'A person has their gall bladder removed. Can they still digest fat?',
   ['Yes, more slowly: the liver still makes bile continuously', 'No: bile is produced by the gall bladder, so none is made', 'Yes, unchanged: bile digests protein rather than lipids', 'No: pancreatic lipase cannot be secreted without a gall bladder'],
-  'The bile drips into the intestine continuously instead.');
+  'The liver still makes bile, which drips continuously into the duodenum to emulsify fats, though fatty meals digest more slowly without stored bile.');
 M('B2.31-01', 'How does bile help the digestion of fats?',
   ['Emulsifies lipids into droplets and neutralises stomach acid', 'Hydrolyses triglycerides directly into fatty acids and glycerol', 'Provides an acidic pH optimum so pancreatic lipase works faster', 'Transports digested fatty acids across villus walls into blood'],
   'Bile is not an enzyme: it emulsifies fat into tiny droplets to raise surface area and neutralises stomach acid so alkaline-optimum lipase works fast.');
 M('B2.31-02', 'Why is bile alkaline?',
   ['To neutralise stomach acid entering the small intestine', 'To digest proteins that the stomach did not break down', 'To kill bacteria that survive the stomach acid', 'To make food move faster along the small intestine'],
-  'Enzymes in the small intestine work best at a slightly alkaline pH.');
+  'Alkaline bile neutralises stomach acid entering the duodenum to give the slightly alkaline optimum pH for pancreatic enzymes; bile itself has no enzymes.');
 T('B2.31-03', 'Bile is an enzyme that breaks fat down into fatty acids and glycerol.', false,
-  'False. Bile emulsifies fat; the enzyme lipase does the chemical digestion.');
+  'False. Bile contains no enzymes: it physically emulsifies fat into tiny droplets, whereas lipase chemically digests lipids into fatty acids and glycerol.');
 MH('B2.31-04', 'Why does emulsifying fat speed up its digestion?',
   ['Smaller droplets have a larger surface area for lipase', 'It turns the fat into amino acids, which are easier to absorb', 'It raises the temperature in the small intestine', 'It lowers the pH to the optimum for lipase'],
   'Bile breaks fat into tiny droplets, giving lipase a larger surface area to act on; bile is not an enzyme and is alkaline, so it raises pH.');
 M('B2.32-01', 'How are villi adapted for absorption?',
   ['Large surface area, one-cell-thick wall and rich capillary network', 'Thick muscular walls, few capillaries and a protective mucus plug', 'Smooth flat lining that minimises friction as digested food passes', 'Waterproof cuticle that prevents water leaving blood into the gut'],
-  'Each villus also has a lacteal that absorbs fatty acids and glycerol.');
+  'Villi and microvilli provide a huge surface area, a one-cell-thick wall and dense capillaries (plus a lacteal) for rapid absorption of digested food.');
 M('B2.32-02', 'Why are the walls of villi only one cell thick?',
   ['To give a short distance for absorption', 'To make the villi strong and rigid', 'To stop large food particles passing', 'To store fat inside each villus'],
   'A one-cell-thick wall keeps the diffusion distance very short for rapid absorption into blood; thin walls aid diffusion rather than giving rigidity.');
@@ -477,9 +477,9 @@ M('B2.36-02', 'When do human muscles respire anaerobically?',
   'During hard exercise, oxygen delivery cannot meet demand so muscles respire anaerobically, building up lactic acid; at rest they respire aerobically.');
 MH('B2.36-03', 'Why does aerobic respiration release more energy than anaerobic respiration?',
   ['Glucose is broken down completely to carbon dioxide and water', 'It uses more glucose for each reaction than anaerobic does', 'It happens much faster than anaerobic respiration', 'It does not need any enzymes to break glucose down'],
-  'In anaerobic respiration, glucose is only partly broken down.');
+  'Aerobic respiration uses oxygen to oxidise glucose completely to CO₂ and water; anaerobic breakdown is incomplete, leaving energy locked in products.');
 T('B2.36-04', 'Anaerobic respiration needs oxygen.', false,
-  'False. Anaerobic respiration happens without oxygen; aerobic respiration needs it.');
+  'False. Anaerobic means without oxygen, releasing a little energy by incomplete glucose breakdown; aerobic respiration is the pathway that requires oxygen.');
 M('B2.37-01', 'What is the word equation for aerobic respiration?',
   ['glucose + oxygen → carbon dioxide + water', 'carbon dioxide + water → glucose + oxygen', 'glucose → lactic acid', 'glucose → ethanol + carbon dioxide'],
   'Aerobic respiration reacts glucose with oxygen to form carbon dioxide and water, releasing energy. Lactic acid and ethanol form anaerobically.');
@@ -487,24 +487,24 @@ M('B2.37-02', 'Which is the balanced symbol equation for aerobic respiration?',
   ['C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O', '6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂', 'C₆H₁₂O₆ + O₂ → CO₂ + H₂O', 'C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂'],
   'Aerobic respiration oxidises glucose into CO₂ and water with 6s balancing C, H and O; 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂ is photosynthesis, the reverse.');
 T('B2.37-03', 'Aerobic respiration produces carbon dioxide and water.', true,
-  'True. Glucose + oxygen → carbon dioxide + water (+ energy released).');
+  'True. Aerobic respiration reacts glucose with oxygen to form carbon dioxide and water while releasing energy (ATP), the reverse products of photosynthesis.');
 M('B2.38-01', 'What is the word equation for anaerobic respiration in animals?',
   ['glucose → lactic acid', 'glucose → ethanol + carbon dioxide', 'glucose + oxygen → carbon dioxide + water', 'glucose → lactic acid + carbon dioxide'],
-  'No carbon dioxide is made in animal anaerobic respiration.');
+  'In animal muscle cells without enough oxygen, glucose breaks down to lactic acid alone; ethanol and carbon dioxide are made by anaerobic yeast and plants.');
 M('B2.38-02', 'What is the word equation for anaerobic respiration in plants (and yeast)?',
   ['glucose → ethanol + carbon dioxide', 'glucose → lactic acid', 'glucose + oxygen → ethanol', 'carbon dioxide + water → glucose'],
-  'This is fermentation, used to make bread rise and in brewing.');
+  'In plants and yeast, anaerobic respiration (fermentation) converts glucose into ethanol and carbon dioxide; lactic acid is only produced in animals.');
 MH('B2.38-03', 'Yeast is used to make bread rise. Which product of anaerobic respiration does this?',
   ['Carbon dioxide', 'Ethanol', 'Lactic acid', 'Oxygen'],
-  'Bubbles of CO₂ get trapped in the dough. The ethanol evaporates during baking.');
+  'Trapped bubbles of carbon dioxide gas expand and make bread dough rise, while ethanol evaporates in the hot oven; yeast never produces lactic acid.');
 T('B2.38-04', 'Anaerobic respiration in human muscles produces carbon dioxide.', false,
-  'False. In animals, anaerobic respiration produces only lactic acid.');
+  'False. Human muscles respiring anaerobically convert glucose into lactic acid only, with no gas made; yeast and plants produce ethanol and carbon dioxide.');
 M('B2.39-01', 'Germinating peas are put in a vacuum flask with a thermometer. What is the control?',
   ['A flask of boiled (dead) peas', 'A flask with no thermometer', 'A flask in the dark', 'A flask of dry, ungerminated peas only'],
   'Boiled peas cannot respire, so any temperature rise in the test flask is due to respiration. (Both are rinsed in disinfectant to kill microbes.)');
 M('B2.39-02', 'Hydrogencarbonate indicator is red in normal air. What colour does it turn when carbon dioxide levels rise?',
   ['Yellow', 'Purple', 'Blue-black', 'Brick red'],
-  'More CO₂ makes it more acidic: red → orange → yellow. Less CO₂ turns it purple.');
+  'Dissolved CO₂ forms a weak acid that turns red hydrogencarbonate indicator yellow; purple appears only when photosynthesis lowers CO₂ below air levels.');
 MH('B2.39-03', 'Why are the seeds in the respiration experiment rinsed in disinfectant?',
   ['Kill microbes whose respiration releases heat', 'Speed up germination so the seeds respire faster', 'Supply extra glucose for the seeds to respire', 'Prevent the seeds absorbing water vapour from air'],
   'Disinfectant kills surface bacteria and fungi whose own respiration would release extra heat and distort results; it does not speed up germination.');
@@ -514,10 +514,10 @@ T('B2.39-04', 'Limewater can be used to show that respiring organisms release ca
 /* ===================== BIOLOGY 2(g) Gas exchange (added 7 Nov 2026) ===================== */
 M('B2.46-01', 'Which list shows the path air takes into the lungs?',
   ['Trachea → bronchi → bronchioles → alveoli', 'Bronchi → trachea → alveoli → bronchioles', 'Alveoli → bronchioles → bronchi → trachea', 'Trachea → bronchioles → alveoli → bronchi'],
-  'The trachea branches into two bronchi, then many bronchioles, ending in alveoli.');
+  'Inhaled air travels down the single trachea, splits into two bronchi, branches through narrow bronchioles and reaches the tiny alveoli for gas exchange.');
 M('B2.46-02', 'What is the job of the pleural membranes?',
   ['To reduce friction as the lungs move', 'To carry air into the lungs', 'To exchange gases with the blood', 'To push air out of the lungs'],
-  'Fluid between the membranes lets the lungs slide smoothly against the ribs.');
+  'Pleural membranes enclose lubricating pleural fluid so the lungs slide smoothly against the ribcage during breathing; alveoli carry out gas exchange.');
 M('B2.46-03', 'What separates the thorax from the abdomen?',
   ['The diaphragm', 'The ribs', 'The trachea', 'The pleural membranes'],
   'The diaphragm is a domed sheet of muscle below the lungs separating thorax from abdomen; ribs surround the thorax and pleural membranes line the lungs.');
@@ -536,7 +536,7 @@ T('B2.47-04', 'When you breathe in, the diaphragm relaxes and moves up.', false,
   'False. When you breathe in, the diaphragm contracts and flattens. It relaxes and domes up when you breathe out.');
 M('B2.48-01', 'Which feature of alveoli helps gas exchange?',
   ['One-cell-thick walls giving a very short diffusion path', 'Thick muscular walls preventing alveoli bursting on inhaling', 'Sparse capillaries slowing blood flow right down to a stop', 'Dry inner lining preventing gases dissolving in surface water'],
-  'Alveoli also have a huge surface area, a moist lining and a rich blood supply.');
+  'Alveolar walls are one flattened cell thick next to thin capillaries, keeping the diffusion path tiny alongside a moist lining and huge total surface area.');
 M('B2.48-02', 'Why do the lungs contain millions of alveoli?',
   ['Provides a huge total surface area for rapid gas exchange', 'Makes the lung tissue thick and resistant to chest injury', 'Stores several litres of reserve oxygen for sprinting', 'Traps dust and bacteria before air reaches the bronchi'],
   'Millions of tiny alveoli create a huge total surface area for rapid gas diffusion. They do not store reserve oxygen, and mucus/cilia trap dust.');
@@ -547,27 +547,27 @@ T('B2.48-04', 'Oxygen moves from the alveoli into the blood by active transport.
   'False. Oxygen moves by diffusion, from high concentration in the alveoli to low concentration in the blood.');
 M('B2.49-01', 'Which substance in tobacco smoke reduces the amount of oxygen the blood can carry?',
   ['Carbon monoxide', 'Tar', 'Nicotine', 'Carbon dioxide'],
-  'Carbon monoxide combines with haemoglobin in red blood cells.');
+  'Carbon monoxide binds irreversibly to haemoglobin to form carboxyhaemoglobin, reducing oxygen transport; tar damages cilia and nicotine causes addiction.');
 M('B2.49-02', 'How does tar in cigarette smoke harm the lungs?',
   ['It contains carcinogens and damages cilia, so mucus builds up', 'It makes the alveolus walls thicker, so they are less likely to burst', 'It reduces the amount of nicotine that gets into the blood', 'It speeds up the heart rate by acting as a hormone'],
   'Sticky tar contains carcinogens causing lung cancer and paralyses cilia so mucus builds up (bronchitis); nicotine, not tar, raises heart rate.');
 MH('B2.49-03', 'Smokers with emphysema are often breathless. Why?',
   ['Alveolar walls break down, drastically reducing gas-exchange area', 'Alveoli divide uncontrollably, blocking air flow in bronchioles', 'Haemoglobin binds oxygen irreversibly so muscles cannot receive it', 'Cilia multiply rapidly and plug the trachea with thick mucus'],
-  'Fewer, larger air spaces mean less oxygen gets into the blood.');
+  'Smoke damages elastic alveolar walls so they break down and fuse into fewer, larger air sacs, shrinking the surface area for oxygen diffusion into blood.');
 M('B2.49-04', 'How can smoking increase the risk of coronary heart disease?',
   ['Carbon monoxide and nicotine raise blood pressure and damage arteries', 'Sticky tar coats the inside of coronary arteries and blocks blood flow', 'Nicotine slows heart rate so low that cardiac muscle wastes away', 'Smoke destroys platelets so blood cannot clot inside the ventricles'],
-  'This can lead to fatty deposits that narrow the coronary arteries.');
+  'Nicotine raises heart rate and blood pressure while CO lowers oxygen, damaging artery walls and speeding fatty plaque build-up; tar stays in airways.');
 T('B2.49-05', 'Nicotine is the addictive substance in tobacco smoke.', true,
-  'True. It also increases heart rate and narrows blood vessels.');
+  'True. Nicotine causes addiction and raises heart rate and blood pressure, whereas tar is the lung carcinogen and carbon monoxide binds haemoglobin.');
 M('B2.50-01', 'How could you show that exhaled air contains more carbon dioxide than inhaled air?',
   ['Bubble both into limewater; exhaled air turns cloudy faster', 'Place a glowing splint in both; exhaled air relights it faster', 'Test both with damp red litmus; exhaled air turns it dark blue', 'Hold a burning splint in both; exhaled air gives a squeaky pop'],
-  'Hydrogencarbonate indicator also works: it turns yellow faster with exhaled air.');
+  'Respiration adds CO₂ to exhaled air (~4% vs 0.04% inhaled), turning limewater milky (or hydrogencarbonate indicator yellow) much faster than inhaled air.');
 M('B2.50-02', 'What happens to breathing rate during exercise?',
   ['Increases to supply more O₂ and remove more CO₂', 'Decreases so oxygen stays in the alveoli for longer', 'Stays constant while only heart rate increases instead', 'Increases solely to cool the blood passing the lungs'],
   'Breathing gets faster and deeper to supply extra O₂ for muscle respiration and remove extra CO₂. Heart rate also rises, rather than acting alone.');
 MH('B2.50-03', 'A student counts breaths per minute at rest and after exercise. Why should she wait until her breathing returns to normal before repeating?',
   ['So each test starts from the same resting rate', 'So her muscles have time to grow between tests', 'So the room temperature has time to change', 'So she can practise breathing faster next time'],
-  'Starting from the same baseline makes the results comparable.');
+  'Returning to her resting rate ensures leftover oxygen debt from one trial does not inflate the starting rate of the next repeat, keeping tests fair.');
 T('B2.50-04', 'During exercise, both breathing rate and depth of breathing increase.', true,
   'True. Faster, deeper breathing brings in more oxygen for muscle respiration and removes extra carbon dioxide.');
 
@@ -585,34 +585,34 @@ M('B2.51-04', 'What limits the size of single-celled organisms?',
   'As a cell grows, its surface-area-to-volume ratio drops and diffusion distances lengthen, making gas and nutrient supply too slow to sustain the cell.');
 M('B2.52-01', 'Why do large multicellular organisms need a transport system?',
   ['Small SA:V ratio and long distances make diffusion too slow', 'Large SA:V ratio causes rapid heat and water loss across skin', 'Internal cells cannot carry out diffusion across membranes', 'Outer skin cells use up all the oxygen before it diffuses in'],
-  'Blood (animals) and xylem and phloem (plants) carry substances long distances.');
+  'Large multicellular organisms have a small surface-area-to-volume ratio and deep internal cells far from the surface, making diffusion alone far too slow.');
 T('B2.52-02', 'Humans can rely on diffusion alone to get oxygen to all their cells.', false,
-  'False. The distances are too great, so we need lungs, blood and a heart.');
+  'False. Humans have a small SA:V ratio and deep internal tissues, so diffusion alone is far too slow; lungs, blood vessels and a heart are essential.');
 MH('B2.52-03', 'Which two features do all transport systems of large organisms have?',
   ['A network of vessels and a way of moving substances through them', 'A heart to pump blood and a pair of lungs to add oxygen to it', 'Xylem to carry water and phloem to carry sugars around', 'Large surface areas and no need for any vessels at all'],
-  'Plants move substances by transpiration and translocation; animals pump blood.');
+  'Large organisms share a network of vessels plus a transport mechanism (a heart pumping blood in animals; transpiration and translocation in plants).');
 M('B2.52-04', 'Why does a whale need a circulatory system but a bacterium does not?',
   ['Most whale cells are too far from the surface for diffusion', 'Bacteria do not need oxygen, so they need no transport', 'Whales do not respire, so they need a system to bring food', 'Whale cells have a smaller surface area each than bacteria'],
   'Whales have a tiny surface-area-to-volume ratio so deep cells are far from oxygen, requiring mass transport; bacteria still respire but are microscopic.');
 M('B2.53-01', 'What does phloem transport?',
   ['Sucrose and amino acids', 'Water and mineral ions', 'Oxygen and carbon dioxide', 'Starch and cellulose'],
-  'Phloem carries food made in the leaves to other parts of the plant.');
+  'Living phloem tubes transport dissolved sucrose and amino acids from leaves to other organs, whereas xylem vessels carry water and mineral ions.');
 M('B2.53-02', 'In which direction(s) can phloem carry substances?',
   ['Both up and down the plant', 'Only up from the roots', 'Only down from the leaves', 'Only sideways into leaves'],
-  'Sucrose goes wherever it is needed: growing tips, roots, fruits and storage organs.');
+  'Phloem translocates sucrose and amino acids both upwards (to shoot tips and flowers) and downwards (to roots), unlike xylem which flows upwards only.');
 T('B2.53-03', 'Phloem transports water from the roots to the leaves.', false,
-  'False. That is xylem. Phloem transports sucrose and amino acids.');
+  'False. Hollow xylem vessels carry water and mineral ions upwards from roots to leaves; phloem tubes transport dissolved sucrose and amino acids.');
 MH('B2.53-04', 'A ring of bark (containing phloem) is removed from a tree trunk. What happens to the roots over time?',
   ['They are starved of sugars from the leaves and eventually die', 'They receive more water than usual, so they swell and burst', 'They grow faster, because more sugar stays in the trunk', 'Nothing happens to them, because xylem carries their food'],
   'Phloem transports dissolved sucrose down from leaves to roots, so removing it starves the roots; xylem carries water upwards, not organic food.');
 M('B2.54-01', 'What does xylem transport?',
   ['Water and mineral ions', 'Sucrose and amino acids', 'Oxygen only', 'Starch and glucose'],
-  'Xylem carries water and minerals from the roots to the rest of the plant.');
+  'Xylem vessels carry water and dissolved mineral ions upwards from roots in the transpiration stream; dissolved sucrose and amino acids travel in phloem.');
 M('B2.54-02', 'In which direction does xylem carry water?',
   ['Up from the roots to the leaves', 'Down from the leaves to the roots', 'Both up and down', 'Only into the flowers'],
   'Transpiration from leaves pulls water and minerals one-way UP xylem from the roots; bidirectional transport of sugars happens in phloem, not xylem.');
 T('B2.54-03', 'Xylem transports sucrose to the roots.', false,
-  'False. Xylem transports water and mineral ions upwards. Phloem transports sucrose.');
+  'False. Xylem carries only water and dissolved mineral ions upwards from roots; sucrose made in leaves is transported to roots via living phloem tubes.');
 MH('B2.54-04', 'A celery stalk is stood in water with red dye. Where does the red colour appear when the stalk is cut across?',
   ['In the xylem vessels', 'In the phloem only', 'Evenly through the whole stalk', 'Only in the outer skin'],
   'Water and dissolved dye travel upwards through xylem vessels in vascular bundles. Phloem transports sugars, so dye does not spread evenly.');
@@ -626,10 +626,10 @@ T('B2.59-03', 'Blood is made of red blood cells, white blood cells, platelets an
   'True. Plasma carries dissolved substances, red blood cells carry oxygen, white blood cells defend against pathogens, and platelets clot blood.');
 MH('B2.59-04', 'A blood sample is spun in a centrifuge. Which part makes up just over half the volume?',
   ['Plasma', 'Red blood cells', 'White blood cells', 'Platelets'],
-  'Plasma is about 55% of blood; red cells make up most of the rest.');
+  'Liquid plasma makes up about 55% of blood volume at the top of a spun tube, while red blood cells (~45%), white cells and platelets settle beneath.');
 M('B2.60-01', 'Which substance is carried in the <b>plasma</b>?',
   ['Urea', 'Oxygen bound to haemoglobin', 'Haemoglobin', 'Antibodies inside red cells'],
-  'Plasma carries carbon dioxide, digested food, urea, hormones and heat energy.');
+  'Liquid plasma carries dissolved urea, CO₂, digested food and hormones; oxygen bound to haemoglobin stays inside red blood cells, not free in plasma.');
 M('B2.60-02', 'How are hormones carried around the body?',
   ['Dissolved in the plasma', 'Inside red blood cells', 'Along nerves', 'Attached to platelets'],
   'Hormones are chemical messengers secreted by glands into blood plasma to reach target organs; nerves carry electrical impulses and red cells carry O₂.');
@@ -648,27 +648,27 @@ M('B2.61-03', 'What does haemoglobin do?',
   ['It combines with oxygen to carry it around the body', 'It digests bacteria that enter the bloodstream', 'It makes antibodies to fight specific pathogens', 'It helps the blood clot to seal wounds quickly'],
   'Oxygen + haemoglobin → oxyhaemoglobin in the lungs; it releases the oxygen in the tissues.');
 T('B2.61-04', 'Red blood cells have a large nucleus.', false,
-  'False. Red blood cells have no nucleus, which leaves more room for haemoglobin.');
+  'False. Mature red blood cells have no nucleus at all, freeing internal volume for oxygen-carrying haemoglobin; white blood cells are the ones with nuclei.');
 M('B2.62-01', 'What do <b>phagocytes</b> do?',
   ['Engulf and digest pathogens', 'Secrete specific antibodies', 'Transport oxygen as oxyhaemoglobin', 'Release clotting factors at wounds'],
   'Phagocytes are white blood cells that ingest and digest invading pathogens with enzymes; lymphocytes make specific antibodies and platelets aid clotting.');
 M('B2.62-02', 'What do <b>lymphocytes</b> do?',
   ['Produce antibodies specific to a pathogen', 'Engulf pathogens and digest them inside', 'Carry carbon dioxide back to the lungs', 'Transport hormones to their target organs'],
-  'Antibodies fit the specific antigens on a particular pathogen.');
+  'Lymphocytes secrete soluble antibodies complementary to a pathogen’s specific surface antigens, whereas phagocytes engulf and digest pathogens directly.');
 T('B2.62-03', 'One type of antibody can destroy every type of pathogen.', false,
-  'False. Antibodies are specific: each fits only one particular antigen.');
+  'False. Each antibody has a specific binding site complementary to only one antigen shape, so different pathogens require different specific antibodies.');
 MH('B2.62-04', 'Why do people rarely catch measles twice?',
   ['Lymphocytes remember it and make antibodies quickly next time', 'Phagocytes stop working after the first measles infection', 'The measles virus cannot get into the body a second time', 'Red blood cells carry measles antibodies for the rest of life'],
-  'Memory lymphocytes give a faster, bigger response, so the person is immune.');
+  'Memory lymphocytes remain in blood after recovery and rapidly produce large amounts of specific antibodies on re-infection before measles symptoms develop.');
 M('B2.65-01', 'Which chamber of the heart pumps blood to the body?',
   ['The left ventricle', 'The right ventricle', 'The left atrium', 'The right atrium'],
-  'The left ventricle pumps oxygenated blood into the aorta.');
+  'The muscular left ventricle pumps oxygenated blood through the aorta around the whole body; the right ventricle pumps deoxygenated blood to the lungs.');
 M('B2.65-02', 'Why does the left ventricle have a thicker muscle wall than the right ventricle?',
   ['It pumps blood around the whole body at much higher pressure', 'It pumps blood to the lungs, which offer far greater resistance', 'It holds twice the volume of blood as the right ventricle', 'It has to push deoxygenated blood upwards against gravity'],
-  'The right ventricle only pumps blood to the nearby lungs.');
+  'The left ventricle generates high pressure to drive blood around the entire body, whereas the right ventricle pumps the same volume gently to nearby lungs.');
 M('B2.65-03', 'What is the job of the valves in the heart?',
   ['To stop blood flowing backwards', 'To pump blood around the body', 'To add oxygen to the blood', 'To control the heart rate'],
-  'Valves make sure blood flows one way: atria → ventricles → arteries.');
+  'Valves snap shut when pressure reverses to prevent backflow, keeping blood flowing one way (atria → ventricles → arteries); heart muscle does the pumping.');
 MH('B2.65-04', 'Which blood vessel carries oxygenated blood from the lungs to the heart?',
   ['The pulmonary vein', 'The pulmonary artery', 'The vena cava', 'The aorta'],
   'Veins carry blood TO the heart, making the pulmonary vein the only vein with oxygenated blood; the pulmonary artery carries deoxygenated blood out.');
@@ -698,16 +698,16 @@ T('B2.67-04', 'Smoking increases the risk of coronary heart disease.', true,
   'True. Chemicals in tobacco smoke damage artery linings and raise blood pressure, making fatty deposits and clots more likely.');
 M('B2.68-01', 'Which blood vessels have thick, muscular, elastic walls?',
   ['Arteries', 'Veins', 'Capillaries', 'All of them equally'],
-  'Arteries carry blood at high pressure away from the heart.');
+  'Arteries have thick muscular, elastic walls and a narrow lumen to withstand and smooth high-pressure surges from the ventricles; veins have thinner walls.');
 M('B2.68-02', 'Why do veins have valves?',
   ['Prevent backflow of blood travelling at low pressure', 'Contract actively to pump venous blood back to the heart', 'Slow high-pressure blood down so oxygen can diffuse out', 'Filter urea and carbon dioxide out of returning blood'],
   'Blood in veins returns to the heart at low pressure, so one-way valves stop it flowing backwards; veins do not actively pump blood or filter urea.');
 M('B2.68-03', 'Why are capillary walls only one cell thick?',
   ['To give a short distance for substances to diffuse', 'To withstand the very high pressure of the blood', 'To stop blood flowing backwards to the arteries', 'To carry blood back to the heart as fast as possible'],
-  'Capillaries are where exchange with the tissues happens.');
+  'A one-cell-thick capillary wall gives a tiny diffusion path for rapid exchange of oxygen and nutrients with tissues; valves stop backflow in veins.');
 MH('B2.68-04', 'Which vessel has a large lumen (space inside) and thin walls?',
   ['A vein', 'An artery', 'A capillary', 'The aorta'],
-  'A large lumen reduces resistance to the slow, low-pressure blood.');
+  'Veins have thin walls, valves and a wide lumen that minimises resistance so low-pressure blood returns smoothly to the heart; arteries have narrow lumens.');
 M('B2.69-01', 'Which blood vessel carries blood from the heart to the lungs?',
   ['The pulmonary artery', 'The pulmonary vein', 'The aorta', 'The vena cava'],
   'Arteries carry blood AWAY from the heart and "pulmonary" refers to the lungs; the aorta serves the body, while veins carry blood back to the heart.');
@@ -724,7 +724,7 @@ MH('B2.69-04', 'Why is human circulation called a <b>double</b> circulation?',
 /* ===================== BIOLOGY 2(i) Excretion (added 7 Nov 2026) ===================== */
 M('B2.70-01', 'In bright light, which gas does a leaf give out overall?',
   ['Oxygen', 'Carbon dioxide', 'Nitrogen', 'Water vapour only'],
-  'Photosynthesis is faster than respiration, so there is a net release of oxygen.');
+  'In bright light, photosynthesis uses CO₂ and produces oxygen much faster than respiration uses oxygen, giving a net release of oxygen from the leaf.');
 M('B2.70-02', 'In the dark, which gas does a leaf give out?',
   ['Carbon dioxide', 'Oxygen and H₂', 'Ammonia vapour', 'Methane vapour'],
   'Without light, photosynthesis stops while aerobic respiration continues, so a leaf releases CO₂. Net oxygen release only happens in bright light.');
@@ -756,7 +756,7 @@ T('B2.80-02', 'Plants as well as animals respond to changes in their environment
   'True. Plants respond using growth hormones—for example shoots bend towards light and roots grow towards gravity—even without a nervous system.');
 M('B2.80-03', 'A woodlouse moves from a dry, bright area into a damp, dark one. What is this?',
   ['A response to a change in the environment', 'An example of excretion of waste products', 'An example of photosynthesis in animals', 'Homeostasis happening inside its cells'],
-  'Damp, dark places help woodlice avoid drying out and being eaten.');
+  'Moving into damp, dark shelter is a behavioural response to environmental stimuli that reduces water loss and predation, not excretion or homeostasis.');
 MH('B2.80-04', 'Which is an example of an organism responding to a change in its <b>external</b> environment?',
   ['A cat’s pupils shrinking in bright light', 'Insulin lowering blood glucose after a meal', 'The kidneys making more concentrated urine', 'Cells respiring to make ATP'],
   'Bright light is an external stimulus outside the cat; lowering blood glucose and concentrating urine are internal homeostatic responses instead.');
@@ -773,7 +773,7 @@ MH('B2.81-04', 'Why is it important to keep body temperature close to 37 °C?',
   'Human enzymes work best near 37 °C; too cold slows collisions, while too hot denatures active sites (enzymes are non-living proteins, so they do not die).');
 M('B2.82-01', 'What is the correct order of a co-ordinated response?',
   ['Stimulus → receptor → effector → response', 'Receptor → stimulus → response → effector', 'Effector → receptor → stimulus → response', 'Stimulus → effector → receptor → response'],
-  'A co-ordinator (e.g. the brain) links the receptor and effector.');
+  'A stimulus is detected by a receptor, processed by a coordinator (such as the CNS) and sent to an effector (muscle or gland) to bring about the response.');
 M('B2.82-02', 'What is an <b>effector</b>?',
   ['A muscle or gland that produces a response', 'A cell that detects a stimulus', 'A change in the environment', 'A nerve that carries impulses to the brain'],
   'An effector is a muscle (contracts) or gland (secretes) that produces the response. Receptors detect stimuli, and nerves carry impulses to the CNS.');
@@ -792,10 +792,10 @@ M('B2.83-03', 'Why is it useful for a plant shoot to grow towards light?',
   'Growing towards light exposes leaves to more sunlight for photosynthesis to make glucose; water and minerals are absorbed by roots, not leaves.');
 MH('B2.83-04', 'Which two stimuli are plant roots and shoots mainly responding to when a seed germinates underground?',
   ['Gravity and light', 'Water and carbon dioxide', 'Temperature and touch', 'Oxygen and nitrogen'],
-  'Roots grow down (gravity); shoots grow up and towards light.');
+  'Roots show positive geotropism downwards to anchor and find water, while shoots grow upwards against gravity and bend towards light for photosynthesis.');
 M('B2.84-01', 'How do roots respond to gravity?',
   ['They grow downwards (positive geotropism)', 'They grow upwards (negative geotropism)', 'They grow sideways', 'They do not respond'],
-  'Shoots show negative geotropism: they grow upwards, against gravity.');
+  'Roots grow downwards towards gravity (positive geotropism) to anchor the plant in moist soil, whereas shoots grow upwards (negative geotropism).');
 M('B2.84-02', 'What is <b>phototropism</b>?',
   ['A growth response to light', 'A growth response to gravity', 'A response to touch', 'The making of food using light'],
   'Phototropism is a directional growth response to light (positive in shoots). Gravity response is geotropism; making food is photosynthesis.');
@@ -810,20 +810,20 @@ M('B2.85-01', 'Where is auxin made in a shoot?',
   'Auxin is produced in the growing shoot tip and diffuses downwards to control cell elongation. Removing the tip stops phototropic bending.');
 M('B2.85-02', 'When light comes from one side, how does auxin make a shoot bend towards it?',
   ['Auxin accumulates on the shaded side, making those cells elongate faster', 'Auxin accumulates on the illuminated side, making those cells divide faster', 'Light destroys all cells on the bright side, pulling the shoot tip over', 'Auxin inhibits elongation on the shaded side, bending the shoot away'],
-  'Faster growth on the shaded side bends the shoot towards the light.');
+  'Auxin diffuses to and accumulates on the shaded side of a shoot, stimulating faster cell elongation there so the shoot bends towards the light source.');
 T('B2.85-03', 'Auxin is a plant hormone.', true,
   'True. Auxin is a plant growth hormone that redistributes to the shaded side of a shoot, causing cells there to elongate so the shoot bends towards light.');
 MH('B2.85-04', 'A shoot tip is covered with a foil cap and lit from one side. What happens?',
   ['It grows straight up: the covered tip can’t detect the light', 'It bends towards the light even more strongly than usual', 'It bends away from the light, towards the darker side', 'It stops growing, because auxin can no longer be made'],
-  'The tip detects light and makes auxin; covering it prevents the response.');
+  'The shoot tip detects one-sided light; an opaque foil cap blocks sideways light so auxin spreads evenly down and the shoot grows straight upwards.');
 M('B2.86-01', 'How does nervous communication compare with hormonal communication?',
   ['Nervous: faster, short-lived. Hormonal: slower, longer-lasting', 'Nervous: slower, longer-lasting. Hormonal: faster, short-lived', 'Both equally fast, and both use chemicals carried in the blood', 'Nervous uses the blood; hormonal uses electrical impulses in nerves'],
-  'Nerves use electrical impulses; hormones travel in the blood.');
+  'Nerve impulses travel rapidly along neurones for brief, pinpoint responses, whereas hormones travel more slowly in blood plasma for longer-lasting effects.');
 M('B2.86-02', 'How do hormones travel to their target organs?',
   ['In the blood', 'Along nerves', 'Inside red blood cells', 'Along the spinal cord'],
   'Endocrine glands secrete hormones into the bloodstream to travel dissolved in plasma; nerves carry electrical impulses and red blood cells carry oxygen.');
 T('B2.86-03', 'Hormonal responses are usually faster than nervous responses.', false,
-  'False. Nervous responses are faster; hormonal responses are slower but last longer.');
+  'False. Electrical impulses along neurones act far faster than hormones carried in the bloodstream, though hormonal effects typically last much longer.');
 MH('B2.86-04', 'Which response is most likely to be controlled by hormones?',
   ['Changes at puberty over several years', 'Pulling your hand away from a flame', 'Blinking when something flies at your eye', 'Catching a ball'],
   'Hormones travel in blood to produce slower, long-lasting changes like puberty; withdrawing from a flame, blinking and catching are fast nervous responses.');
@@ -837,13 +837,13 @@ M('B2.87-03', 'What links the sense organs to the central nervous system?',
   'Nerves (bundles of neurones) carry rapid electrical impulses from sense organs to the CNS. Blood vessels carry hormones, not nervous impulses.');
 MH('B2.87-04', 'A person’s spinal cord is damaged in the neck. Why might they lose feeling in their legs?',
   ['Impulses from the legs can no longer reach the brain', 'The legs stop making blood cells after the injury', 'Hormones can no longer travel to the leg muscles', 'The receptors in the legs are all destroyed'],
-  'The spinal cord carries impulses between the body and the brain.');
+  'Sensory receptors in the legs still detect stimuli, but a severed neck spinal cord blocks sensory nerve impulses from reaching the conscious brain.');
 M('B2.88-01', 'In what form is information carried along nerves?',
   ['Electrical impulses', 'Hormones in the blood', 'Neurotransmitter flowing along the nerve', 'Waves of muscle contraction'],
   'Nerves carry rapid electrical impulses along neurones. Chemical neurotransmitters only diffuse across tiny synapse gaps, and hormones travel in blood.');
 M('B2.88-02', 'Which neurones carry impulses <b>from</b> receptors to the CNS?',
   ['Sensory neurones', 'Motor neurones', 'Relay neurones', 'Effector neurones'],
-  'Motor neurones carry impulses from the CNS to effectors.');
+  'Sensory neurones carry impulses from receptors to the CNS; relay neurones connect neurones in the CNS, and motor neurones carry impulses to effectors.');
 T('B2.88-03', 'Sensory neurones carry impulses from the CNS to effectors.', false,
   'False. Motor neurones carry impulses to effectors. Sensory neurones carry impulses from receptors to the CNS.');
 MH('B2.88-04', 'Light enters the eye and you press a button. Put the path in order.',
@@ -854,7 +854,7 @@ M('B2.89-01', 'What is a <b>synapse</b>?',
   'A synapse is a microscopic gap between two neurones crossed by chemical neurotransmitters. It is not a receptor, gland or muscle end.');
 M('B2.89-02', 'How does an impulse cross a synapse?',
   ['Neurotransmitter diffuses across the gap to trigger the next neurone', 'The electrical impulse jumps directly across the fluid-filled cleft', 'Blood plasma carries the electrical signal across to the next neurone', 'Two neurones touch briefly so the electrical current passes across'],
-  'This also makes sure impulses travel in one direction only.');
+  'Electrical impulses cannot jump the gap; arriving impulses release neurotransmitter chemicals that diffuse across the synapse to trigger the next neurone.');
 MH('B2.89-03', 'Why can impulses only travel one way across a synapse?',
   ['Neurotransmitter is released by one side and detected only by the other', 'The gap is too wide for impulses to cross in the opposite direction', 'Impulses can only travel downwards, towards the feet', 'Synapses contain valves that stop impulses going backwards'],
   'Only the first neurone releases neurotransmitter; only the second has receptors for it.');
@@ -865,13 +865,13 @@ M('B2.90-01', 'In the reflex arc for pulling a finger away from a hot object, wh
   'An effector carries out the response—here an arm muscle contracting to pull the hand away; skin detects the stimulus and the spinal cord coordinates.');
 M('B2.90-02', 'Why are reflexes fast?',
   ['Impulses bypass the conscious part of the brain', 'Hormones carry the signal rapidly in the blood', 'Reflexes travel straight from receptor to muscle', 'Impulses move faster in motor neurones than brain'],
-  'The pathway goes through the spinal cord via a relay neurone.');
+  'Reflex arcs route electrical impulses directly from sensory to relay to motor neurones in the spinal cord, bypassing slower conscious decision-making.');
 M('B2.90-03', 'Which neurone in a reflex arc is found inside the spinal cord, linking the other two?',
   ['The relay neurone', 'The sensory neurone', 'The motor neurone', 'The optic nerve'],
   'The reflex pathway is receptor → sensory → relay (inside spinal cord) → motor → effector; sensory brings signals in and motor sends signals out.');
 MH('B2.90-04', 'Why are reflexes useful?',
   ['They protect the body by acting automatically and quickly', 'They let us think carefully before deciding what to do', 'They only work when we are asleep, to keep us safe', 'They control how fast we grow during childhood'],
-  'Thinking would take too long when touching something hot.');
+  'Automatic, rapid reflex actions pull body parts away from danger (such as a hot object) before tissues suffer severe damage, without waiting for thought.');
 M('B2.91-01', 'Which part of the eye contains light receptors?',
   ['The retina', 'The cornea', 'The iris', 'The lens'],
   'Rods and cones in the retina detect light and send nerve impulses to the brain; the cornea and lens focus light, while the iris controls pupil size.');
@@ -880,10 +880,10 @@ M('B2.91-02', 'What does the iris do?',
   'The coloured iris uses circular and radial muscles to change pupil size and control light entry; the cornea and lens focus light instead.');
 M('B2.91-03', 'What carries impulses from the retina to the brain?',
   ['The optic nerve', 'The ciliary muscle', 'The suspensory ligaments', 'The cornea'],
-  'The retina is the receptor; the brain interprets the image.');
+  'Light receptors on the retina trigger electrical impulses along the optic nerve to the brain; ciliary muscles and suspensory ligaments adjust lens shape.');
 MH('B2.91-04', 'Which two parts of the eye refract (bend) light to focus it on the retina?',
   ['The cornea and the lens', 'The iris and the pupil', 'The retina and the optic nerve', 'The ciliary muscle and the iris'],
-  'The cornea does most of the bending; the lens fine-tunes the focus.');
+  'The curved transparent cornea performs most light refraction and the elastic lens fine-tunes focus onto the retina; the iris only adjusts pupil diameter.');
 M('B2.92-01', 'How does the eye focus on a <b>near</b> object?',
   ['Ciliary muscles contract, suspensory ligaments slacken, and the lens becomes fatter', 'Ciliary muscles relax, suspensory ligaments tighten, and the lens becomes thinner', 'The iris contracts, and the pupil gets bigger', 'The retina moves closer to the lens'],
   'Near light diverges strongly, so ciliary muscles contract, ligaments slacken and the lens thickens to refract more. The retina never moves.');
@@ -894,7 +894,7 @@ MH('B2.92-03', 'When you look at a distant object, what shape is the lens?',
   ['Thin: ciliary muscles relax and the ligaments pull tight', 'Fat: ciliary muscles contract and the ligaments slacken', 'Thin: ciliary muscles contract and the ligaments slacken', 'Fat: ciliary muscles relax and the ligaments pull tight'],
   'Parallel rays from distant objects need less refraction, so ciliary muscles relax, pulling ligaments tight to stretch the lens thin, not fat.');
 T('B2.92-04', 'In dim light, the pupil gets smaller.', false,
-  'False. In dim light the pupil gets larger, to let more light in.');
+  'False. In dim light, radial iris muscles contract to dilate (widen) the pupil so more light reaches the retina; bright light makes the pupil constrict.');
 M('B2.93-01', 'How does sweating help cool the body?',
   ['Evaporation of water in sweat takes heat energy from skin', 'Liquid sweat acts as a mirror reflecting infrared radiation', 'Sweat glands pull skin capillaries up to touch the epidermis', 'Sweating switches off aerobic respiration in nearby muscles'],
   'Sweat cools skin only when water evaporates, absorbing heat energy from blood below; capillaries never move closer to the skin and respiration continues.');
@@ -903,7 +903,7 @@ M('B2.93-02', 'What is <b>vasodilation</b>?',
   'When too hot, skin arterioles widen so more warm blood flows near the surface to lose heat. Blood vessels never physically move closer to the skin.');
 M('B2.93-03', 'What happens to blood vessels in the skin when the body is too cold?',
   ['Skin arterioles narrow (vasoconstriction), reducing heat loss', 'Skin arterioles widen (vasodilation), increasing heat radiation', 'Surface capillaries migrate deeper into the dermis away from air', 'Sweat glands secrete warm sweat to heat up the skin epidermis'],
-  'Shivering also releases heat from respiration in muscles.');
+  'Skin arterioles narrow (vasoconstriction) to cut warm blood flow through surface capillaries and reduce heat loss; capillaries never move deeper.');
 T('B2.93-04', 'In vasodilation, blood vessels move closer to the surface of the skin.', false,
   'False. Blood vessels do not move. The arterioles widen, so more blood flows through the capillaries near the surface.');
 MH('B2.93-05', 'Why does a person look pale when they are very cold?',
@@ -923,7 +923,7 @@ M('B2.94-04', 'Which hormone, made in the ovaries, maintains the lining of the u
   'Oestrogen (also from the ovaries) causes female secondary sexual characteristics and repairs the uterus lining.');
 MH('B2.94-05', 'A person’s pancreas makes too little insulin. What happens to their blood glucose after a meal?',
   ['It rises too high and stays high', 'It falls too low and stays low', 'It stays exactly at a normal level', 'It is converted into adrenaline'],
-  'This is type 1 diabetes; it is treated with insulin injections.');
+  'Without enough insulin to make liver and muscle cells absorb glucose and convert it into stored glycogen, blood glucose spikes and stays dangerously high.');
 M('B2.18-04', 'Which substance absorbs the light energy for photosynthesis?',
   ['Chlorophyll', 'Haemoglobin', 'Starch', 'Cellulose'],
   'Chlorophyll is the green pigment in chloroplasts that absorbs light energy; haemoglobin carries oxygen in blood, while starch and cellulose are carbs.');
@@ -940,12 +940,12 @@ M('B3.1-01', 'Which is a feature of <b>asexual</b> reproduction?',
   'Asexual reproduction uses one parent and mitosis to produce genetically identical clones. Gametes, zygotes and meiosis belong to sexual reproduction.');
 M('B3.1-02', 'Which is an advantage of sexual reproduction?',
   ['It produces variation, so a species can adapt to change', 'It is faster and needs only one parent to find a mate', 'All offspring are identical to the parent', 'No gametes need to be produced'],
-  'Variation helps a species survive changes in the environment.');
+  'Mixing alleles from two gametes creates genetic variation among offspring, helping some individuals survive environmental change or disease, unlike clones.');
 T('B3.1-03', 'Asexual reproduction involves the fusion of gametes.', false,
   'False. Sexual reproduction involves the fusion of gametes; asexual reproduction does not.');
 MH('B3.1-04', 'Why can asexual reproduction be an advantage for a plant in a stable environment?',
   ['It is quick and copies a well-adapted parent exactly', 'It produces lots of variation in the offspring each year', 'It needs a partner, so genes are mixed', 'It lets the plant evolve faster than others'],
-  'A disadvantage: one disease could affect all the identical offspring.');
+  'Needing one parent and no gametes or pollinators, asexual reproduction quickly makes genetically identical clones well suited to stable conditions.');
 M('B3.2-01', 'What is formed when a male and female gamete fuse?',
   ['A zygote', 'An embryo', 'A gamete', 'A placenta'],
   'Fertilisation fuses a male and female gamete to form one diploid cell called a zygote; the zygote only becomes an embryo after dividing by mitosis.');
@@ -953,7 +953,7 @@ M('B3.2-02', 'What happens to the zygote after fertilisation?',
   ['It divides by mitosis and develops into an embryo', 'It divides by meiosis to form four new gametes quickly', 'It fuses with another zygote', 'It stays as a single cell for months'],
   'The diploid zygote divides repeatedly by mitosis to build an embryo of identical diploid cells; meiosis makes haploid gametes, not an embryo.');
 T('B3.2-03', 'Fertilisation is the fusion of a sperm nucleus with an egg nucleus.', true,
-  'True. In plants, a pollen nucleus fuses with an ovule nucleus.');
+  'True. Fertilisation fuses haploid male and female gamete nuclei (sperm and egg; or pollen and ovule nuclei in plants) to form a diploid zygote.');
 MH('B3.2-04', 'A zygote contains how many sets of chromosomes?',
   ['Two: one set from each parent', 'One: only from the mother', 'One: only from the father', 'Four: two from each parent'],
   'Each gamete is haploid (one set of chromosomes), so fusing egg and sperm restores two sets (diploid) in the zygote—never one set or four.');
@@ -965,31 +965,31 @@ M('B3.3-02', 'Why do insect-pollinated flowers have brightly coloured petals?',
   'Bright petals, scent and nectar attract insects so pollen rubs onto their bodies. Wind-pollinated flowers instead have dull, small petals.');
 M('B3.3-03', 'What is the job of the <b>anther</b>?',
   ['To produce pollen', 'To catch pollen', 'To make nectar', 'To hold the ovules'],
-  'The anther is on the end of the filament (together, the stamen).');
+  'The anther (on the filament in the stamen) makes pollen grains holding male gametes; the stigma catches pollen and the ovary holds the ovules.');
 T('B3.3-04', 'Wind-pollinated flowers produce small amounts of sticky, spiky pollen.', false,
   'False. They produce large amounts of light, smooth pollen; sticky, spiky pollen suits insects.');
 MH('B3.3-05', 'Grass flowers have anthers that hang outside the flower on long filaments. Why?',
   ['So the wind can easily carry the pollen away', 'So insects can land on them and collect the nectar', 'So the anthers can make nectar', 'So the pollen stays inside the flower'],
-  'Insect-pollinated flowers keep anthers inside, where insects brush past.');
+  'Anthers hanging outside the flower let wind easily shake loose light pollen grains; insect-pollinated flowers keep stiff anthers enclosed inside.');
 M('B3.4-01', 'After pollination, what grows down through the style to the ovary?',
   ['A pollen tube', 'A seed coat', 'The stigma', 'A root hair'],
   'A pollen tube grows down the style to deliver the male gamete nucleus to the ovule for fertilisation; the stigma only receives pollen at the top.');
-M('B3.4-02', 'After fertilisation, what does the ovule become?',
-  ['A seed', 'A fruit', 'A petal', 'A pollen grain'],
-  'After fertilisation, the ovule becomes the seed containing the embryo, while the ovary develops into the fruit — students often swap those two.');
+M('B3.4-02', 'After fertilisation in a flowering plant, what does the fertilised ovule develop into?',
+  ['A seed containing the embryo', 'A brightly coloured petal', 'A protective green sepal', 'A haploid pollen grain'],
+  'After the male nucleus fuses with the female egg nucleus inside the ovule, the fertilised ovule develops into a seed containing the embryo plant and its food store.');
 T('B3.4-03', 'After fertilisation, the ovary develops into the seed.', false,
-  'False. The ovary becomes the fruit; the ovules inside become the seeds.');
+  'False. After fertilisation, each fertilised ovule develops into a seed containing the embryo, whereas the surrounding ovary wall develops into the fruit.');
 MH('B3.4-04', 'What is the order of events from pollination to seed formation?',
   ['Pollination → pollen tube grows → fertilisation → seed forms', 'Fertilisation → pollination → pollen tube grows → seed forms', 'Pollen tube grows → pollination → seed forms → fertilisation', 'Pollination → seed forms → fertilisation → pollen tube grows'],
-  'The pollen tube must reach the ovule before fertilisation.');
+  'Pollination lands pollen on the stigma first, then a pollen tube grows down the style to the ovule so gamete nuclei fuse (fertilisation) to form a seed.');
 M('B3.5-01', 'Which three conditions do seeds need to germinate?',
   ['Water, oxygen and a suitable temperature', 'Light, water and carbon dioxide from the air', 'Soil, light and fertiliser', 'Oxygen, light and soil'],
   'Seeds need water (for enzymes), oxygen (for respiration) and warmth; light and soil are not needed yet because seeds use their own stored food.');
 M('B3.5-02', 'In a germination experiment, seeds are kept in boiled, cooled water with a layer of oil on top. Which condition is being tested?',
   ['Oxygen', 'Light', 'Temperature', 'Water'],
-  'Boiling removes dissolved oxygen; the oil stops more dissolving.');
+  'Boiling removes dissolved oxygen from water and the oil layer stops air re-entering, testing whether seeds can germinate without oxygen to respire.');
 T('B3.5-03', 'Seeds need light to germinate.', false,
-  'False. They need water, oxygen and warmth. Light is needed later, for photosynthesis.');
+  'False. Seeds need water, oxygen and warmth (WOW) to activate enzymes and respire food stores during germination; light is needed only after leaves grow.');
 MH('B3.5-04', 'Seeds on dry cotton wool do not germinate, but seeds on damp cotton wool do. What is the control variable that must be the same?',
   ['Temperature (and oxygen)', 'The amount of water', 'Whether the seeds germinate', 'The number of seeds that grow'],
   'Water is the independent variable being tested and germination is the dependent variable, so temperature and oxygen must be kept constant as controls.');
@@ -998,7 +998,7 @@ M('B3.6-01', 'Where does a germinating seed get its energy before it has leaves?
   'Enzymes break down stored starch in the seed to glucose for respiration; without leaves it cannot photosynthesise, and soil supplies only water/ions.');
 M('B3.6-02', 'Why does the dry mass of a germinating seed decrease at first?',
   ['The stored food is used up in respiration', 'Water is absorbed and replaces the food', 'The seed photosynthesises too slowly', 'Minerals are taken in from the soil'],
-  'Once leaves form, photosynthesis increases the dry mass.');
+  'Before green leaves emerge above ground, aerobic respiration breaks down stored starch and lipids to release energy for growth, reducing dry mass.');
 T('B3.6-03', 'A seedling can only make its own food once it can carry out photosynthesis.', true,
   'True. Until green leaves grow to photosynthesise, the seedling relies entirely on its stored food reserves and cannot absorb organic food from soil.');
 MH('B3.6-04', 'What do enzymes do to the starch in a germinating seed?',
@@ -1017,7 +1017,7 @@ MH('B3.7-04', 'Why might a grower dip cuttings in rooting powder?',
   'Rooting powder contains plant hormones (auxins) that stimulate fast root growth to absorb water and minerals; it does not supply glucose or kill bacteria.');
 M('B3.8-01', 'Where are sperm produced?',
   ['In the testes', 'In the prostate gland', 'In the sperm duct', 'In the urethra'],
-  'The scrotum keeps the testes slightly cooler than the body.');
+  'Sperm (and testosterone) are produced in the testes inside the cooler scrotum; sperm ducts carry sperm and the prostate adds fluid to make semen.');
 M('B3.8-02', 'Where does fertilisation usually happen in a woman?',
   ['In the oviduct', 'In the uterus', 'In the ovary', 'In the vagina'],
   'Sperm swim up to meet and fertilise the egg in the oviduct; the fertilised egg then travels to the uterus to implant, while ovaries release eggs.');
@@ -1047,15 +1047,15 @@ M('B3.11-02', 'Which substance passes from the embryo\'s blood to the mother\'s 
   ['Carbon dioxide', 'Glucose and amino acids', 'Oxygen', 'Amino acids'],
   'Wastes like carbon dioxide and urea diffuse from embryo to mother for excretion. Oxygen, glucose and amino acids travel from mother to embryo.');
 T('B3.11-03', 'In the placenta, the mother\'s blood mixes with the embryo\'s blood.', false,
-  'False. They are close but separate; substances diffuse across.');
+  'False. Maternal and fetal blood stay separated by a thin barrier so higher maternal pressure cannot damage fetal vessels while solutes diffuse across.');
 MH('B3.11-04', 'How is the placenta adapted for exchange?',
   ['It has villi giving a large surface area and a thin barrier', 'It has a thick wall that stops diffusion of any harmful waste', 'It has a small surface area, so it uses less of the mother\'s energy', 'It joins the two bloodstreams so that blood flows directly across'],
-  'Short diffusion distance, large surface area, good blood supply.');
+  'Placental villi provide a huge surface area, thin barrier and rich maternal and fetal blood supplies for rapid diffusion without mixing the blood.');
 M('B3.12-01', 'How is the developing embryo protected?',
   ['By the amniotic fluid, which cushions it', 'By the placenta, which surrounds it completely', 'By the uterus lining breaking down', 'By the oviduct, which holds it'],
   'Amniotic fluid inside the amniotic sac cushions the embryo from knocks and bumps. The placenta exchanges materials rather than cushioning it.');
 T('B3.12-02', 'Amniotic fluid supplies the embryo with all of its food.', false,
-  'False. Food comes via the placenta; amniotic fluid protects the embryo from bumps.');
+  'False. Glucose, amino acids and oxygen diffuse from maternal blood across the placenta; amniotic fluid cushions the fetus against physical bumps.');
 M('B3.12-03', 'Where is the amniotic fluid found?',
   ['In the amniotic sac around the embryo', 'Inside the placenta\'s blood vessels', 'Inside the umbilical cord\'s vessels', 'In the oviduct, above the uterus'],
   'Amniotic fluid fills the amniotic sac (membranes) surrounding the embryo in the uterus, not inside placental or umbilical cord blood vessels.');
@@ -1072,7 +1072,7 @@ T('B3.13-03', 'Secondary sexual characteristics are fully developed at birth.', 
   'False. Secondary sexual characteristics develop at puberty under sex hormones (testosterone/oestrogen); only primary sex organs exist at birth.');
 MH('B3.13-04', 'Which change happens at puberty in both boys and girls?',
   ['Pubic and underarm hair grows', 'The voice breaks and deepens', 'Breasts develop', 'Sperm production starts'],
-  'Both testosterone and oestrogen cause body hair growth.');
+  'Pubic and underarm hair grow in both sexes at puberty; voice breaking and sperm production occur in boys (testosterone) and breast growth in girls.');
 M('B3.14-01', 'What is a gene?',
   ['A section of DNA that codes for a specific protein', 'The whole of the DNA found inside an organism', 'A whole chromosome found inside the nucleus', 'A different form of an inherited characteristic'],
   'A gene is a section of DNA coding for a specific protein. The genome is all the DNA, chromosomes hold many genes, and alleles are gene versions.');
@@ -1155,7 +1155,7 @@ T('B3.24-03', 'In a pedigree chart, shaded symbols usually show people with the 
   'True. Shaded symbols represent affected individuals, squares represent males and circles represent females.');
 MH('B3.24-04', 'Two affected parents have an unaffected child. What does this show?',
   ['The condition is dominant and both parents are heterozygous', 'The condition is recessive and both parents are carriers', 'Both parents are homozygous recessive for the condition', 'The condition cannot be inherited from parents at all'],
-  'If it were recessive, two affected (aa) parents could only have aa children.');
+  'Two heterozygous parents (Aa × Aa) are affected by a dominant condition yet can have an aa child (1 in 4); two recessive aa parents only have aa.');
 M('B3.25-01', 'Two carriers of cystic fibrosis (Ff × Ff) have a child. What is the probability the child has cystic fibrosis?',
   ['25% (1 in 4)', '50% (1 in 2)', '75% (3 in 4)', '0%'],
   'Ff × Ff gives FF, Ff, Ff and ff; cystic fibrosis is recessive, so only ff (1 in 4 = 25%) has the condition while Ff are unaffected carriers.');
@@ -1166,12 +1166,12 @@ T('B3.25-03', 'If two carriers already have one affected child, the chance the n
   'True. Each fertilisation is an independent event with a 1 in 4 (25%) chance of two recessive alleles; previous children never alter future odds.');
 MH('B3.25-04', 'Two Bb parents have a child that shows the dominant phenotype. What is the probability that this child is heterozygous?',
   ['2 in 3', '1 in 2', '1 in 4', '3 in 4'],
-  'Dominant offspring are BB, Bb, Bb: two of the three are Bb.');
+  'Crossing Bb × Bb gives BB, Bb, Bb, bb; knowing the child shows the dominant phenotype rules out bb, leaving 2 heterozygous (Bb) out of 3 possible outcomes.');
 M('B3.26-01', 'What are the sex chromosomes of a human male?',
   ['XY', 'XX', 'YY', 'XXY'],
   'Human males have one X and one Y sex chromosome (XY), whereas females have two X chromosomes (XX). A YY combination cannot form because eggs carry X.');
 T('B3.26-02', 'The sex of a person is controlled by all 23 pairs of chromosomes.', false,
-  'False. One pair controls it: XX in females, XY in males.');
+  'False. Only one pair of sex chromosomes determines biological sex (XX in females, XY in males); the other 22 pairs are autosomes shared by both sexes.');
 M('B3.26-03', 'Which sex chromosomes can be found in a woman\'s eggs?',
   ['X only', 'Y only', 'X or Y', 'XX'],
   'Females are XX and meiosis halves chromosome pairs into gametes, so every egg carries a single X chromosome — never Y and never a pair (XX).');
@@ -1202,7 +1202,7 @@ MH('B3.28-04', 'Why must DNA be copied before mitosis?',
   'Replicating DNA first lets each copy move to opposite ends so both daughter cells get a full diploid set; without copying, chromosome count would halve.');
 M('B3.29-01', 'Which of these uses mitosis?',
   ['Repairing a cut in the skin', 'Making sperm cells in testes', 'Making egg cells in ovaries', 'Fertilisation of an egg cell'],
-  'Growth, repair, cloning and asexual reproduction use mitosis.');
+  'Mitosis produces identical diploid body cells for growth, tissue repair and asexual reproduction, whereas meiosis makes haploid sperm and egg gametes.');
 M('B3.29-02', 'Why is mitosis used in asexual reproduction?',
   ['It makes identical copies of the parent\'s cells', 'It halves the number of chromosomes in each new cell', 'It mixes genes from two parents', 'It produces gametes'],
   'Mitosis copies chromosomes accurately to produce genetically identical clones from one parent. Halving chromosomes and mixing genes occur in meiosis.');
@@ -1210,7 +1210,7 @@ T('B3.29-03', 'Gametes are produced by mitosis.', false,
   'False. Gametes are haploid (23 chromosomes in humans) and form by meiosis; mitosis produces identical diploid body cells for growth and repair.');
 MH('B3.29-04', 'A zygote grows into a baby. Which type of cell division is mainly involved?',
   ['Mitosis', 'Meiosis', 'Fertilisation', 'Binary fission'],
-  'All body cells are genetically identical to the zygote.');
+  'Repeated mitosis divides the single diploid zygote into millions of genetically identical body cells as the embryo grows; meiosis only produces gametes.');
 M('B3.30-01', 'What does meiosis produce?',
   ['Four genetically different haploid cells', 'Two genetically identical diploid cells', 'Four genetically identical diploid cells', 'Two genetically different diploid cells'],
   'Meiosis divides twice to halve chromosome number and shuffle alleles, making four genetically different haploid gametes — unlike mitotic clones.');
@@ -1229,10 +1229,10 @@ T('B3.31-02', 'Offspring from sexual reproduction are genetically identical to e
   'False. Meiosis and random fertilisation produce unique allele combinations in each offspring, causing variation (only identical twins share exact DNA).');
 M('B3.31-03', 'Which two processes together produce genetic variation in offspring?',
   ['Meiosis and random fertilisation', 'Mitosis and growth', 'Mitosis and repair', 'Respiration and photosynthesis'],
-  'Meiosis makes different gametes; fertilisation combines them at random.');
+  'Meiosis makes genetically varied haploid gametes and random fertilisation combines any two gametes, creating variation; mitosis produces clones.');
 MH('B3.31-04', 'Why are identical twins genetically identical, but non-identical twins not?',
   ['Identical twins come from one zygote that splits; non-identical twins come from two different eggs and sperm', 'Identical twins have the same mother and father; non-identical twins have the same mother but different fathers', 'Identical twins are made by meiosis; non-identical twins by mitosis', 'Non-identical twins have more chromosomes than identical twins'],
-  'Any differences between identical twins are environmental.');
+  'Identical twins form when one fertilised zygote splits by mitosis, sharing 100% of alleles; non-identical twins arise from two separate eggs and two sperm.');
 M('B3.32-01', 'What is the diploid number of chromosomes in human cells?',
   ['46', '23', '92', '44'],
   'Human diploid body cells contain 23 pairs of chromosomes (46 in total); haploid gametes contain 23.');
@@ -1243,7 +1243,7 @@ T('B3.32-03', 'A human skin cell contains 23 chromosomes.', false,
   'False. Body cells like skin cells are diploid with 46 chromosomes (23 pairs); only haploid gametes (sperm and eggs) contain 23 single chromosomes.');
 MH('B3.32-04', 'How many pairs of chromosomes are in a human body cell?',
   ['23', '46', '22', '11'],
-  '22 pairs of non-sex chromosomes and one pair of sex chromosomes.');
+  'Diploid human body cells contain 23 homologous pairs (46 chromosomes in total: 22 autosomal pairs plus 1 sex pair); 46 is the individual count, not pairs.');
 M('B3.33-01', 'Which variation is caused only by the environment?',
   ['A scar from an accident', 'Natural eye colour at birth', 'Blood group', 'Natural hair colour'],
   'A scar results solely from an injury during life with no genetic cause. Natural eye colour, hair colour and blood group are determined by alleles.');
@@ -1251,10 +1251,10 @@ M('B3.33-02', 'Which characteristic is affected by both genes and the environmen
   ['Body mass', 'Blood group', 'Eye colour', 'A scar'],
   'Body mass depends on inherited genes (metabolism, build) as well as diet and exercise. Blood group is purely genetic; a scar is purely environmental.');
 T('B3.33-03', 'All variation within a species is caused by genes alone.', false,
-  'False. Variation can be genetic, environmental, or a combination of both.');
+  'False. Phenotypic variation arises from genes alone (e.g. blood group), environment alone (e.g. scars), or both together (e.g. height and body mass).');
 MH('B3.33-04', 'Identical twins raised apart have different body masses. What does this show?',
   ['The environment affects body mass', 'Body mass is only genetic', 'The twins have different genes', 'Body mass is not affected by diet'],
-  'Their genes are identical, so differences must be environmental.');
+  'Identical twins share identical alleles from one zygote, so different body masses when raised apart show that environmental factors like diet affect mass.');
 M('B3.34-01', 'What is a mutation?',
   ['A rare, random change in genetic material', 'A planned change in the genes of an organism', 'A different form of a characteristic', 'A change caused by exercise'],
   'A mutation is a rare, random change in DNA base sequence (inherited only if in gametes); it is never planned and cannot be caused by exercise.');
@@ -1284,7 +1284,7 @@ M('B3.39-02', 'How does resistance first appear in a population of bacteria?',
   ['A random mutation', 'The bacteria learn to resist', 'The antibiotic changes the bacteria on purpose', 'The patient becomes resistant'],
   'Resistance arises first from a random DNA mutation; the antibiotic then selects for it. Bacteria cannot learn resistance, nor do patients resist.');
 T('B3.39-03', 'Finishing a course of antibiotics helps to reduce the spread of resistant bacteria.', true,
-  'True. It kills more of the bacteria, so fewer partly resistant ones survive.');
+  'True. Completing the full course kills even slightly less susceptible bacteria, stopping them surviving, multiplying and passing resistance alleles on.');
 MH('B3.39-04', 'Why are infections with antibiotic-resistant bacteria hard to control?',
   ['Antibiotics no longer kill them, so they spread from person to person', 'They are really viruses, so no antibiotic has ever worked on them', 'They cannot reproduce at all, so they stay inside the same person', 'They only infect plants, so doctors are unable to reach the bacteria'],
   'Resistant bacteria (like MRSA) survive antibiotic treatment, keep reproducing and spread between people. They are still living bacteria, not viruses.');
@@ -1300,7 +1300,7 @@ M('B4.1-03', 'What is a <b>habitat</b>?',
   ['The place where an organism lives', 'All the organisms of one species', 'All the living things in an area', 'The food that an organism eats'],
   'A habitat is the place where an organism lives (e.g. a rock pool). One species in an area is a population; all living species form a community.');
 T('B4.1-04', 'A community is made up of one population of a single species.', false,
-  'False. A community is all the populations of different species in an area.');
+  'False. Members of one species in a habitat form a population; a community includes the populations of all the different species living there together.');
 MH('B4.1-05', 'A pond contains frogs, fish, pondweed, water and mud. Which describes all of these together?',
   ['An ecosystem', 'A community', 'A population', 'A habitat'],
   'An ecosystem includes both living organisms (frogs, fish, pondweed) and non-living abiotic parts (water, mud); a community includes only living things.');
@@ -1322,7 +1322,7 @@ M('B4.5-02', 'Which is a <b>biotic</b> factor?',
   ['The number of predators', 'The amount of light', 'The pH of the soil', 'The water temperature'],
   'Biotic factors are living influences such as predators, prey and pathogens. Light, soil pH and water temperature are non-living (abiotic) factors.');
 T('B4.5-03', 'Competition for food is an abiotic factor.', false,
-  'False. Competition involves living organisms, so it is biotic.');
+  'False. Competition for food is an interaction between living organisms (a biotic factor); abiotic factors are non-living, such as light, pH or temperature.');
 MH('B4.5-04', 'Few plants grow under a dense tree. Which factor most likely explains this?',
   ['Low light intensity under the tree', 'Too much carbon dioxide from the tree', 'A high soil temperature', 'A lack of any predators'],
   'Dense canopy shade lowers light intensity—an abiotic factor that limits photosynthesis—whereas extra CO₂ would actually help plants rather than harm them.');
@@ -1348,9 +1348,9 @@ M('B4.7-02', 'What is a <b>food web</b>?',
   'A food web links many food chains together because most species feed on more than one organism, showing real feeding links better than a single chain.');
 M('B4.7-03', 'Why is a pyramid of biomass always a pyramid shape?',
   ['Biomass is lost at each trophic level', 'There are always more animals than plants', 'Producers are smaller than consumers', 'Each level gains biomass from the next'],
-  'A pyramid of numbers can be inverted, e.g. one tree with many insects.');
+  'Dry biomass falls at each trophic level due to uneaten parts, egestion and respiration losses, unlike pyramids of numbers which can be inverted.');
 T('B4.7-04', 'A pyramid of numbers is always a true pyramid shape.', false,
-  'False. One large tree can feed many caterpillars, giving an inverted shape.');
+  'False. A single large producer such as an oak tree can feed thousands of caterpillars, producing an inverted base unlike a pyramid of dry biomass.');
 MH('B4.7-05', 'A pyramid of numbers for oak tree → caterpillars → birds is not a pyramid shape. Why?',
   ['One large oak tree supports thousands of caterpillars', 'Birds are much more numerous than the caterpillars they eat', 'Oak trees are consumers', 'Caterpillars are producers'],
   'Counting individuals gives a tiny bottom bar because one huge oak feeds thousands of caterpillars; a pyramid of biomass stays pyramid-shaped by mass.');
@@ -1375,7 +1375,7 @@ T('B4.9-03', 'Most of the energy in an organism is passed on to the next trophic
   'False. Only ~10% of energy passes on; ~90% is lost via respiration (heat), movement, excretion and uneaten or undigested parts, limiting chain length.');
 MH('B4.9-04', 'Grass contains 10 000 kJ. Roughly how much reaches the secondary consumer in grass → rabbit → fox?',
   ['100 kJ', '1000 kJ', '10 kJ', '9000 kJ'],
-  '10% of 10 000 = 1000 kJ for the rabbit; 10% of that = <b>100 kJ</b>.');
+  'Only ~10% transfers at each step: 10% of 10 000 kJ gives 1000 kJ in rabbits, and 10% of 1000 kJ gives 100 kJ in the fox (1000 kJ stops one step early).');
 M('B4.10-01', 'Which process removes carbon dioxide from the atmosphere?',
   ['Photosynthesis', 'Respiration', 'Combustion', 'Decomposition'],
   'Photosynthesis is the only biological process that removes atmospheric CO₂, fixing it into glucose. Respiration, combustion and decay all release CO₂.');
@@ -1428,9 +1428,9 @@ M('B4.15-01', 'How do greenhouse gases warm the Earth?',
   'Greenhouse gases absorb long-wave infrared heat radiated from Earth’s surface and re-emit some back down; they do not thicken the ozone layer.');
 M('B4.15-02', 'Which is a possible consequence of global warming?',
   ['Rising sea levels as ice melts', 'More ice at the poles', 'Lower sea levels everywhere', 'A cooler climate worldwide'],
-  'Also more extreme weather and changes in species distribution.');
+  'Global warming melts land ice sheets and expands warming ocean water, causing sea levels to rise rather than cooling climate or growing polar ice.');
 T('B4.15-03', 'Without any greenhouse effect, the Earth would be much colder.', true,
-  'True. The natural greenhouse effect keeps the Earth warm enough for life.');
+  'True. Natural greenhouse gases trap infrared heat so Earth stays warm enough for liquid water and life; extra human emissions enhance warming too much.');
 MH('B4.15-04', 'Why might global warming reduce biodiversity?',
   ['Some species cannot adapt or move as their habitats change', 'Warmer weather always increases the number of species', 'It removes all predators from ecosystems', 'It stops plants from photosynthesising'],
   'Rapid warming alters habitats faster than species can adapt or migrate (e.g. coral bleaching), causing extinctions rather than boosting biodiversity.');
@@ -1441,7 +1441,7 @@ T('B4.16-02', 'Sewage in rivers increases the number of bacteria.', true,
   'True. Sewage supplies rich organic matter that aerobic decomposer bacteria feed on and multiply rapidly, using up dissolved oxygen needed by fish.');
 M('B4.16-03', 'Which organisms might increase in a river polluted by sewage?',
   ['Bacteria and organisms that tolerate low oxygen', 'Fish that need lots of dissolved oxygen to survive', 'Mayfly larvae and stonefly larvae', 'Freshwater shrimps and water plants'],
-  'Sludgeworms and rat-tailed maggots are indicator species.');
+  'Bacteria multiply on sewage and use up dissolved oxygen by aerobic respiration, leaving low-oxygen species (like sludgeworms) while fish and mayflies die.');
 MH('B4.16-04', 'Why can sewage pollution spread disease?',
   ['It can contain pathogens, such as cholera bacteria', 'It adds oxygen to the water, which helps viruses grow', 'It kills all bacteria in the water', 'It makes the water too clean'],
   'Untreated sewage carries pathogens like cholera bacteria that infect people via water; it depletes dissolved oxygen rather than cleaning rivers.');
@@ -1452,7 +1452,7 @@ M('B4.17-02', 'In eutrophication, why do plants below the surface die?',
   ['Algae on the surface block the light', 'They receive too much light from the Sun', 'They absorb too much oxygen', 'Fish eat all of them'],
   'A thick surface algal bloom blocks sunlight from reaching submerged plants, stopping photosynthesis so they die; fish grazing is not the main cause.');
 T('B4.17-03', 'In eutrophication, fish die because the water contains too much oxygen.', false,
-  'False. Bacteria decomposing dead plants use up the oxygen.');
+  'False. Bacteria decomposing dead shaded plants respire aerobically and strip dissolved oxygen from the water, causing fish to die of suffocation.');
 MH('B4.17-04', 'Which is the correct sequence of eutrophication?',
   ['Minerals → algae grow → light blocked → plants die → bacteria use oxygen → fish die', 'Algae grow → minerals → fish die → light blocked → plants die → bacteria grow', 'Fish die → minerals → algae grow → bacteria use oxygen → plants die', 'Minerals → fish die → algae grow → plants die → light blocked'],
   'Leached minerals trigger algal blooms that block light, killing plants; aerobic bacteria decomposing them then deplete oxygen so fish die last.');
@@ -1487,10 +1487,10 @@ M('B5.3-02', 'Why do plants need nitrates?',
   ['To make amino acids and proteins', 'To make glucose in photosynthesis', 'To make chlorophyll only', 'To absorb water'],
   'Nitrates supply nitrogen to build amino acids and proteins for growth. Magnesium (not nitrate) makes chlorophyll, and glucose needs only C, H and O.');
 T('B5.3-03', 'Fertiliser increases crop yield by supplying minerals.', true,
-  'True. NPK fertilisers supply nitrogen, phosphorus and potassium.');
+  'True. NPK fertilisers supply soluble nitrate, phosphate and potassium ions absorbed by roots to build amino acids, DNA and proteins for higher yield.');
 MH('B5.3-04', 'Why do farmers need to add fertiliser to fields year after year?',
   ['Harvesting removes the minerals taken up by the crops', 'Rain adds too many minerals to the soil each year', 'Plants make minerals and store them in the soil', 'Fertiliser kills the crops if not replaced'],
-  'The crops are taken away instead of decaying back into the soil.');
+  'Harvesting removes crops before they can decay back into the soil, depleting mineral ions like nitrates unless farmers replace them with fertiliser.');
 M('B5.4-01', 'What is <b>biological control</b>?',
   ['Using a natural predator to control a pest', 'Spraying a chemical made from plants to kill pests', 'Using fertiliser to grow bigger crops', 'Using a glasshouse to keep pests out'],
   'Biological control introduces a living natural predator or parasite (e.g. ladybirds eating aphids) to cut pest numbers, rather than chemical sprays.');
@@ -1518,7 +1518,7 @@ M('B5.6-01', 'How can you measure the rate of anaerobic respiration in yeast?',
   'Anaerobic respiration in yeast produces CO₂ gas, so counting bubbles per minute (or collecting gas in a syringe) tracks rate; no oxygen is produced.');
 M('B5.6-02', 'Why is a layer of oil put on top of the yeast and sugar solution?',
   ['To stop oxygen getting in, so respiration is anaerobic', 'To feed the yeast with oil as an extra food source', 'To keep the solution warm so the yeast works faster', 'To let the carbon dioxide escape from the solution faster'],
-  'The water is often boiled first to remove dissolved oxygen.');
+  'An oil layer seals boiled, cooled sugar solution from the air so oxygen cannot dissolve in, forcing the yeast to respire anaerobically.');
 T('B5.6-03', 'Yeast produces carbon dioxide during anaerobic respiration.', true,
   'True. In yeast, anaerobic respiration follows glucose → ethanol + carbon dioxide (unlike human muscles, which produce lactic acid and no CO₂).');
 MH('B5.6-04', 'Yeast is tested at 20, 30, 40 and 60 °C. Bubbling is fastest at 40 °C and stops at 60 °C. Why?',
@@ -1592,10 +1592,10 @@ T('B5.13-03', 'Viruses can be used as vectors to insert DNA into cells.', true,
   'True. Modified viruses (alongside bacterial plasmids) act as vectors because viruses naturally inject their genetic material directly into host cells.');
 MH('B5.13-04', 'What is <b>recombinant DNA</b>?',
   ['DNA made by joining DNA from two different sources', 'DNA that has been copied many times in a fermenter', 'DNA that has been cut into pieces by an enzyme', 'DNA that is found only in viruses, not in bacteria'],
-  'For example, a plasmid containing the human insulin gene.');
-M('B5.14-01', 'How are bacteria used to make human insulin?',
+  'Recombinant DNA joins DNA from two different sources (e.g. ligating a human insulin gene into a bacterial plasmid), not merely cut or copied DNA.');
+M('B5.14-01', 'How are bacteria used to manufacture human insulin?',
   ['The human insulin gene is inserted into bacteria, which make insulin', 'Bacteria take in insulin from human blood and then store it for later', 'Living bacteria are injected into people with diabetes to make insulin', 'The bacteria are bred selectively over many generations to make insulin'],
-  'The human insulin gene is spliced into bacterial plasmids and grown in fermenters to produce insulin — live bacteria are never injected into patients.');
+  'The human insulin gene is cut out and inserted into bacterial plasmids so the genetically modified bacteria divide rapidly and produce pure human insulin; live bacteria are never injected into patients.');
 M('B5.14-02', 'Why are bacteria grown in a fermenter to make insulin?',
   ['So they reproduce quickly and make large amounts', 'To kill them all before the insulin is made', 'To stop them making insulin', 'To mix them with human cells'],
   'Fermenters maintain optimum temperature, pH, nutrients and oxygen so GM bacteria divide rapidly and yield huge amounts of insulin continuously.');
@@ -1619,7 +1619,7 @@ M('B5.16-01', 'What does <b>transgenic</b> mean?',
   ['Containing genetic material transferred from a different species', 'Produced by selective breeding of the same species over many generations', 'A clone of the parent organism made from a cutting', 'Having many more chromosomes than normal for its species'],
   'Transgenic organisms carry DNA inserted from a DIFFERENT species (e.g. bacteria with a human insulin gene), unlike cuttings or same-species breeding.');
 T('B5.16-02', 'A transgenic organism has been produced by selective breeding.', false,
-  'False. A transgenic organism contains a gene from another species.');
+  'False. Selective breeding crosses organisms of the same species, whereas a transgenic organism is genetically modified with DNA from another species.');
 M('B5.16-03', 'Which is an example of a transgenic organism?',
   ['A bacterium containing the human insulin gene', 'A cow selectively bred over many years for milk', 'A strawberry plant grown from a runner', 'A wheat plant grown in a glasshouse'],
   'A transgenic organism contains DNA transferred from a different species (human gene in bacteria). Selective breeding and runners use only one species.');
@@ -1644,7 +1644,7 @@ M('B2.8-05', 'Which large molecule is built from two different kinds of smaller 
   ['A lipid', 'Starch', 'Glycogen', 'A protein'],
   'A lipid is made from fatty acids and glycerol. Starch and glycogen are made only from simple sugars, and proteins only from amino acids.')
 TH('B2.8-06', 'Starch and glycogen are both made from simple sugars joined together.', true,
-  'True. Both are large carbohydrate molecules built from many simple sugar units.')
+  'True. Starch (in plants) and glycogen (in animals and fungi) are both insoluble carbohydrate polymers built from many glucose units joined together.')
 M('B2.12-05', 'In the amylase practical, which is the independent variable?',
   ['The temperature of the water bath', 'The time taken to digest the starch', 'The volume of starch solution', 'The concentration of the amylase'],
   'The temperature is the variable you change on purpose. The time taken for the starch to be digested is what you measure.')
@@ -1693,12 +1693,12 @@ M('B2.50-05', 'Which solution could you use to compare the carbon dioxide in inh
   ['Hydrogencarbonate indicator', 'Iodine solution', 'Benedict’s solution', 'Sodium hydroxide solution'],
   'Hydrogencarbonate indicator changes from red towards yellow as carbon dioxide increases. Limewater turning cloudy also works.')
 TH('B2.50-06', 'After exercise stops, breathing rate returns to its resting value straight away.', false,
-  'False. It stays high for a while and falls back gradually as the body recovers.')
+  'False. Breathing stays raised after exercise to supply extra oxygen that breaks down lactic acid (repaying the oxygen debt) before returning to rest.')
 MH('B2.61-05', 'Why does the biconcave shape help a red blood cell do its job?',
   ['It gives a large surface area for oxygen to diffuse in and out', 'It lets the cell make extra haemoglobin inside its large nucleus', 'It allows the cell to engulf pathogens in the blood', 'It makes the cell stick to the walls of capillaries'],
   'The dished shape gives a large surface area compared with the volume, so oxygen diffuses in and out quickly.')
 T('B2.61-06', 'Haemoglobin is found in the plasma, not inside red blood cells.', false,
-  'False. Haemoglobin is packed inside red blood cells, where it carries oxygen.')
+  'False. Haemoglobin is packed inside red blood cells to carry oxygen as oxyhaemoglobin; plasma carries dissolved CO₂, urea, digested food and hormones.')
 M('B2.62-05', 'Which type of white blood cell releases antibodies?',
   ['Lymphocytes', 'Phagocytes', 'Platelets', 'Red blood cells'],
   'Lymphocytes release antibodies that are specific to a pathogen. Phagocytes ingest pathogens.')
@@ -1717,15 +1717,15 @@ T('B2.81-06', 'Homeostasis means letting the conditions inside the body change t
   'False. Homeostasis is the maintenance of a constant internal environment, whatever happens outside.')
 M('B2.88-05', 'Why are nervous responses so rapid?',
   ['Information travels as electrical impulses along nerves', 'Information travels as chemicals in the blood', 'Receptors are found only in the brain', 'Impulses do not pass through the central nervous system'],
-  'Electrical impulses travel very quickly along neurones, so the response is fast.')
+  'Nerves carry rapid electrical impulses directly along neurones to effectors, whereas hormones travel much more slowly dissolved in blood plasma.')
 MH('B2.88-06', 'What is the job of a receptor in a sense organ?',
   ['To detect a stimulus and start an electrical impulse', 'To carry out the response, for example by contracting', 'To carry impulses from the CNS to a muscle', 'To decide which response the body should make'],
   'Receptors detect changes (stimuli) and send electrical impulses along sensory nerves to the central nervous system.')
 M('B3.2-05', 'What is a gamete?',
   ['A sex cell, such as a sperm or an egg', 'A fertilised egg cell', 'A ball of cells that becomes a baby', 'Any body cell with a nucleus'],
-  'Gametes are the sex cells. A male and a female gamete fuse at fertilisation.')
+  'A gamete is a haploid sex cell (sperm or egg) with half the chromosome number; two gametes fuse at fertilisation to form a zygote, then an embryo.')
 T('B3.2-06', 'An embryo develops from a zygote by cell division.', true,
-  'True. The zygote divides again and again and develops into an embryo.')
+  'True. After fertilisation forms a single diploid zygote, repeated cell division produces a multicellular ball of cells that develops into an embryo.')
 M('B3.5-05', 'In a germination experiment, one tube of seeds is put in a fridge and one is left in a warm room. Which condition is being tested?',
   ['A suitable temperature', 'The presence of oxygen', 'The presence of water', 'The presence of light'],
   'Only the temperature differs between the tubes, so the experiment tests whether warmth is needed.')
@@ -1739,14 +1739,14 @@ T('B3.7-06', 'A runner is a natural method of asexual reproduction.', true,
   'True. Plants such as strawberries send out runners, which root and grow into new, identical plants.')
 M('B3.14-05', 'What does a gene code for?',
   ['A specific protein', 'A specific carbohydrate', 'A whole organism', 'A single cell'],
-  'A gene is a section of a DNA molecule that codes for a specific protein.')
+  'A gene is a specific sequence of DNA bases on a chromosome that codes for the amino acid sequence of one specific protein, not a sugar or whole cell.')
 TH('B3.14-06', 'The genome is just one gene of an organism.', false,
-  'False. The genome is the entire DNA of an organism, containing all of its genes.')
+  'False. An organism’s genome is the entirety of its DNA base sequence across every chromosome, encompassing thousands of individual protein-coding genes.')
 M('B3.30-05', 'A human cell with 46 chromosomes divides by meiosis. How many chromosomes are in each cell produced?',
   ['23', '46', '92', '12'],
-  'Meiosis halves the chromosome number, so each gamete has 23.')
+  'Meiosis is reduction division that halves the diploid chromosome number (46) to produce haploid gametes containing 23 single chromosomes; mitosis keeps 46.')
 T('B3.30-06', 'The cells produced by meiosis are genetically identical to each other.', false,
-  'False. Meiosis produces genetically different cells. Mitosis produces identical ones.')
+  'False. Meiosis shuffles alleles to make four genetically different haploid gametes; mitosis is the division that produces genetically identical cells.')
 MH('B3.39-05', 'A patient stops taking antibiotics as soon as they feel better. Why can this increase resistance?',
   ['The most resistant bacteria may survive and multiply', 'The antibiotic makes the bacteria mutate on purpose', 'The patient’s body becomes immune to the antibiotic', 'The bacteria learn to avoid the antibiotic next time'],
   'The bacteria killed last are the most resistant. If they survive, they reproduce and pass on their resistance.')
@@ -1757,7 +1757,7 @@ M('B4.2-05', 'How would you compare the daisy populations of two areas fairly?',
   'Keeping the quadrat size and number the same, and placing them randomly, makes it a fair comparison.')
 MH('B4.2-06', 'A quadrat is 0.25 m². Ten quadrats contain 30 dandelions in total. Estimate the number in a 200 m² lawn.',
   ['2400', '600', '6000', '240'],
-  'Ten quadrats cover 2.5 m², so there are 30 ÷ 2.5 = 12 per m². 12 × 200 = 2400.')
+  'Ten 0.25 m² quadrats cover 2.5 m², giving 30 ÷ 2.5 = 12 per m²; scaling to 200 m² gives 12 × 200 = 2400 (600 forgets each quadrat is 0.25 m², not 1 m²).')
 M('B4.15-05', 'What is meant by the enhanced greenhouse effect?',
   ['Extra greenhouse gases trap more heat than before', 'The natural warming that makes life possible', 'A hole forming in the ozone layer', 'More sunlight reaching the Earth each year'],
   'Human activities add greenhouse gases, so more heat is trapped. This enhanced effect may lead to global warming.')
@@ -1765,14 +1765,14 @@ T('B4.15-06', 'Global warming could change where species are able to live.', tru
   'True. As the climate changes, some species may have to move, and some may not survive.')
 M('B5.6-05', 'In the yeast practical, what gas is in the bubbles?',
   ['Carbon dioxide', 'Ethanol vapour', 'Hydrogen gas', 'Nitrogen gas'],
-  'Yeast respiring anaerobically produces carbon dioxide (and ethanol).')
+  'Yeast respiring anaerobically ferments glucose into dissolved ethanol and bubbles of carbon dioxide gas (which turns limewater milky), not hydrogen.')
 MH('B5.6-06', 'A student wants to test how sugar concentration affects respiration in yeast. What must be kept the same?',
   ['The temperature and the amount of yeast', 'The sugar concentration in each tube', 'The number of bubbles in each tube', 'The time taken for the first bubble'],
   'Only the sugar concentration should change. Temperature and the amount of yeast are control variables.')
 
 M('C1.4-06', 'Sugar is stirred into tea until it disappears. What is the sugar?',
   ['The solute', 'The solvent', 'The solution', 'The saturated solution'],
-  'The solute is the substance that dissolves. The tea (mostly water) is the solvent.')
+  'The solid sugar that dissolves is the solute, the liquid water in the tea is the solvent, and the resulting uniform mixture of both is the solution.')
 MH('C1.4-07', 'More salt is added to a salt solution and it sinks to the bottom without dissolving, however long it is stirred. What does this show?',
   ['The solution is saturated', 'The salt is not a solute', 'The water has evaporated', 'The solution is too dilute'],
   'A saturated solution contains as much dissolved solute as it can hold at that temperature.')
@@ -1784,13 +1784,13 @@ MH('C1.10-07', 'In filtration, what are the residue and the filtrate?',
   'The insoluble solid stays in the filter paper as the residue, and the liquid that runs through is the filtrate.')
 M('C2.10-05', 'About what percentage of the air is used up when iron rusts in a sealed tube?',
   ['21%', '78%', '1%', '50%'],
-  'Rusting uses up the oxygen, which is about 21% of the air by volume.')
+  'Rusting reacts iron with oxygen (and water), consuming all the oxygen gas, which makes up ~21% of dry air; unreactive nitrogen (~78%) remains behind.')
 MH('C2.10-06', 'Phosphorus burns in a bell jar of air over water. Why does the water level rise inside the jar?',
   ['Oxygen is used up, so the gas takes up less space', 'Nitrogen is used up, so the gas takes up less space', 'The burning makes extra water inside the jar', 'The phosphorus pulls the water upwards as it burns'],
   'The phosphorus reacts with the oxygen. With about a fifth of the gas gone, water moves in to fill the space.')
 M('C2.14-05', 'In the hot copper experiment, how do you know all the oxygen has reacted?',
   ['The volume of gas stops going down', 'The copper turns back to pink', 'The syringes become too hot to hold', 'The gas in the syringes turns black'],
-  'When the reading no longer changes, there is no oxygen left to react with the copper.')
+  'Hot excess copper turns black as it forms copper(II) oxide; when the gas syringe volume stops falling (at ~79% left), all the oxygen has reacted.')
 T('C2.14-06', 'The copper in the experiment must be in excess, so that all the oxygen can react.', true,
   'True. If the copper ran out, some oxygen would be left and the result would be too low.')
 M('C2.15-05', 'What gas is made when a metal reacts with dilute hydrochloric acid?',
@@ -1801,17 +1801,17 @@ MH('C2.15-06', 'Metal X fizzes steadily in cold water. Metal Y only reacts with 
   'A metal that reacts with cold water is more reactive than one that needs acid, and one that reacts with neither is the least reactive.')
 M('C2.16-05', 'Zinc is heated with copper(II) oxide. What happens?',
   ['Zinc oxide and copper are formed', 'Nothing, because zinc is less reactive', 'Copper oxide and zinc are formed', 'Zinc and copper join to make an alloy'],
-  'Zinc is more reactive than copper, so it takes the oxygen from the copper(II) oxide.')
+  'Zinc sits higher in the reactivity series than copper, so it reduces copper(II) oxide in a displacement redox reaction to form zinc oxide and copper metal.')
 T('C2.16-06', 'Silver will displace copper from copper(II) sulfate solution.', false,
-  'False. Silver is less reactive than copper, so there is no reaction.')
+  'False. Silver is below copper in the reactivity series, so it cannot displace Cu²⁺ ions from copper(II) sulfate solution and no reaction happens.')
 M('C2.20-06', 'What is an oxidising agent?',
   ['A substance that oxidises something else', 'A substance that is itself oxidised', 'A substance that always contains oxygen', 'A substance that stops a redox reaction'],
-  'An oxidising agent oxidises another substance, and is itself reduced in the process.')
+  'An oxidising agent oxidises another substance (by giving oxygen or accepting electrons) while being reduced itself; a reducing agent is the one oxidised.')
 TH('C2.20-07', 'When magnesium burns to form magnesium oxide, the magnesium is oxidised.', true,
-  'True. The magnesium gains oxygen and its atoms lose electrons to form Mg²⁺ ions.')
+  'True. Oxidation is gain of oxygen or loss of electrons (OIL RIG): magnesium gains oxygen and each Mg atom loses two electrons to become an Mg²⁺ ion.')
 M('C2.21-05', 'What would you see when zinc is added to dilute sulfuric acid?',
   ['Bubbles of gas and the zinc slowly disappearing', 'A blue solution and a pink-brown solid forming', 'A white precipitate forming at once', 'No change at all, however long you wait'],
-  'Zinc reacts with the acid to give zinc sulfate solution and bubbles of hydrogen.')
+  'Zinc is above hydrogen in the reactivity series, so it dissolves into colourless soluble zinc sulfate while fizzing as hydrogen gas bubbles escape.')
 MH('C2.21-06', 'Why should the metals in the acid practical be in pieces of the same size?',
   ['Surface area also affects how fast the bubbles form', 'Larger pieces are always more reactive', 'Smaller pieces make a different salt', 'The mass of metal decides which gas is given off'],
   'To compare reactivity fairly, only the metal should change. Surface area changes the rate too.')
@@ -1819,15 +1819,15 @@ M('C2.29-05', 'A solution has a pH of 5. How is it classified?',
   ['Weakly acidic', 'Strongly acidic', 'Neutral', 'Weakly alkaline'],
   'On the pH scale, pH 4–6 is weakly acidic, pH 0–3 is strongly acidic, pH 7 is neutral, and values above 7 are alkaline—so pH 5 is weakly acidic.')
 T('C2.29-06', 'A solution with a pH of 12 is weakly alkaline.', false,
-  'False. pH 11–14 is strongly alkaline. Weakly alkaline is pH 8–10.')
+  'False. On the pH scale, pH 11–14 indicates a strongly alkaline solution, whereas weakly alkaline solutions lie closer to neutral at pH 8–10.')
 M('C2.34-06', 'Which of these compounds is insoluble in water?',
   ['Calcium carbonate', 'Potassium carbonate', 'Sodium chloride', 'Ammonium nitrate'],
   'Most carbonates are insoluble. Sodium, potassium and ammonium carbonates are the exceptions.')
 M('C2.34-07', 'Which sulfate is insoluble in water?',
   ['Lead(II) sulfate', 'Copper(II) sulfate', 'Sodium sulfate', 'Zinc sulfate'],
-  'Common sulfates are soluble, except those of barium, calcium and lead(II).')
+  'Most sulfates are soluble in water (including copper, sodium and zinc sulfates); barium, calcium and lead(II) sulfates are the insoluble exceptions.')
 TH('C2.34-08', 'All common ammonium compounds are soluble in water.', true,
-  'True. Common sodium, potassium and ammonium compounds are all soluble.')
+  'True. Like all common sodium, potassium and nitrate salts, every common ammonium compound dissolves completely in water with no insoluble exceptions.')
 M('C2.42-05', 'In the copper(II) sulfate practical, how is the excess copper(II) oxide removed?',
   ['By filtering the mixture', 'By evaporating all the water', 'By adding more sulfuric acid', 'By picking it out with tweezers'],
   'The unreacted copper(II) oxide is an insoluble solid, so it is filtered off, leaving copper(II) sulfate solution.')
@@ -1836,22 +1836,22 @@ MH('C2.42-06', 'Why is the copper(II) sulfate solution heated only until crystal
   'Slow cooling gives hydrated blue crystals. Heating to dryness would leave white anhydrous powder instead.')
 M('C2.44-06', 'A gas turns damp red litmus paper blue. Which gas is it?',
   ['Ammonia', 'Chlorine', 'Carbon dioxide', 'Hydrogen'],
-  'Ammonia is the alkaline gas: it turns damp red litmus paper blue.')
+  'Ammonia (NH₃) dissolves in water on damp paper to form an alkaline solution turning red litmus blue; chlorine bleaches litmus and CO₂ is acidic.')
 TH('C2.44-07', 'A glowing splint relights in carbon dioxide.', false,
-  'False. A glowing splint relights in oxygen. Carbon dioxide turns limewater cloudy.')
+  'False. Oxygen is the gas that relights a glowing splint; carbon dioxide extinguishes flames and is identified because it turns colourless limewater milky.')
 M('C2.46-05', 'What colour flame does lithium give?',
   ['Red', 'Yellow', 'Lilac', 'Blue-green'],
-  'Li⁺ gives a red flame. Na⁺ is yellow, K⁺ is lilac and Cu²⁺ is blue-green.')
+  'Lithium ions (Li⁺) produce a crimson-red flame test colour, whereas sodium (Na⁺) gives yellow, potassium (K⁺) gives lilac and copper(II) gives blue-green.')
 M('C2.46-06', 'A compound gives an orange-red flame. Which ion is present?',
   ['Ca²⁺', 'Na⁺', 'K⁺', 'Cu²⁺'],
   'Calcium ions (Ca²⁺) produce an orange-red flame test colour. Na⁺ gives yellow, K⁺ gives lilac, and Cu²⁺ gives blue-green.')
 T('C2.46-07', 'Potassium ions give a yellow flame.', false,
-  'False. Potassium gives a lilac flame. Yellow is sodium.')
+  'False. Potassium ions (K⁺) produce a lilac flame in a flame test, whereas sodium ions (Na⁺) are responsible for a bright yellow flame.')
 M('C2.47-05', 'What colour precipitate does Fe²⁺ give with sodium hydroxide solution?',
   ['Green', 'Blue', 'Orange-brown', 'White'],
   'Iron(II) ions give a green precipitate, copper(II) gives blue and iron(III) gives orange-brown.')
 TH('C2.47-06', 'When an ammonium compound is warmed with sodium hydroxide solution, the gas given off turns damp red litmus blue.', true,
-  'True. Ammonia gas is given off, and ammonia is alkaline.')
+  'True. Warming ammonium ions (NH₄⁺) with hydroxide ions releases alkaline ammonia gas (NH₃), which dissolves in water on damp red litmus and turns it blue.')
 M('C3.8-05', 'Ammonium nitrate dissolves in water and the temperature falls. What type of change is this?',
   ['Endothermic', 'Exothermic', 'Neutralisation', 'Combustion'],
   'A fall in temperature means heat energy has been taken in from the surroundings: an endothermic change.')
@@ -1859,21 +1859,21 @@ M('C3.8-06', 'Why is a polystyrene cup used instead of a glass beaker for temper
   ['It is a good insulator, so less heat is lost', 'It is a good conductor, so heat spreads evenly', 'It does not react with acids, unlike glass', 'It is transparent, so the colour can be seen'],
   'Polystyrene is a good insulator, so less heat escapes to the surroundings and the result is more accurate.')
 T('C3.8-07', 'When an acid neutralises an alkali, the temperature of the mixture rises.', true,
-  'True. Neutralisation is exothermic, so heat is given out.')
+  'True. Acid–alkali neutralisation (H⁺ + OH⁻ → H₂O) is exothermic, releasing thermal energy to the solution so its temperature increases rather than falls.')
 MH('C3.8-08', 'When heating water with a burning fuel, the measured temperature rise is much smaller than expected. What is the main reason?',
   ['Much of the heat is lost to the surrounding air', 'The fuel takes in heat as it burns', 'The thermometer absorbs most of the heat given out', 'Water cannot be heated by a flame'],
   'In simple combustion experiments a lot of heat warms the air and the apparatus instead of the water.')
 M('C3.9-05', 'Magnesium ribbon reacts with acid. Which measurement could you use to compare rates at different temperatures?',
   ['The time taken for the magnesium to disappear', 'The colour of the acid at the end', 'The mass of the empty flask', 'The length of the ribbon before it is added'],
-  'The shorter the time for the reaction to finish, the faster the rate.')
+  'Timing how long equal strips of magnesium take to disappear tracks reaction rate (shorter time = faster rate); initial ribbon length is a control variable.')
 MH('C3.9-06', 'In the “disappearing cross” experiment, why must the same cross and the same depth of solution be used every time?',
   ['So the same amount of precipitate hides the cross each time', 'So the solution stays at the same temperature each time', 'So the same volume of gas is made each time', 'So the reaction finishes at the same moment'],
   'The cross must disappear at the same point in each reaction, or the times cannot be compared fairly.')
 M('C3.10-05', 'What does a catalyst do to the rate of a reaction?',
   ['It increases it', 'It decreases it', 'It has no effect', 'It stops the reaction'],
-  'A catalyst speeds up a reaction and is chemically unchanged at the end.')
+  'A catalyst provides an alternative pathway of lower activation energy so more collisions succeed, increasing reaction rate without being used up.')
 TH('C3.10-06', 'Raising the concentration of a solution slows down its reaction.', false,
-  'False. A higher concentration increases the rate of reaction.')
+  'False. Raising concentration packs more reactant particles into a given volume, causing more frequent collisions per second and a faster rate of reaction.')
 M('C3.11-05', 'Why does increasing the pressure of a gas increase the rate of reaction?',
   ['The particles are closer together, so they collide more often', 'The particles move faster, so they hit harder', 'The particles get bigger, so they are much easier to hit', 'The activation energy of the reaction is lowered'],
   'At higher pressure there are more gas particles in the same volume, so collisions are more frequent.')
@@ -1890,42 +1890,42 @@ MH('C3.15-07', 'The same mass of marble is used as large chips and then as powde
   'Powder has a larger surface area, so it reacts faster. The mass of marble is the same, so the final volume of gas is the same.')
 M('C3.16-05', 'Which solid is commonly used as a catalyst for the decomposition of hydrogen peroxide?',
   ['Manganese(IV) oxide', 'Sodium chloride', 'Calcium carbonate', 'Copper(II) sulfate'],
-  'Manganese(IV) oxide is the usual catalyst for this reaction.')
+  'Black solid manganese(IV) oxide (MnO₂) rapidly catalyses hydrogen peroxide decomposition into water and oxygen gas while remaining chemically unchanged.')
 TH('C3.16-06', 'At the end of the experiment, the mass of the catalyst is less than at the start.', false,
-  'False. A catalyst is not used up, so its mass is unchanged.')
+  'False. Because a catalyst is not consumed in the reaction it speeds up, filtering and drying the solid at the end recovers the exact starting mass.')
 M('C4.6-05', 'Methane burns in air to form carbon dioxide and water. What type of reaction is this?',
   ['Combustion', 'Addition', 'Substitution', 'Polymerisation'],
   'Burning a fuel in oxygen to make CO₂ and water is combustion. Addition and polymerisation require C=C double bonds in alkenes, not saturated methane.')
 T('C4.6-06', 'In an addition reaction, two molecules join to form a single product.', true,
-  'True. For example, ethene and bromine join to form one product, 1,2-dibromoethane.')
+  'True. In an addition reaction, a C=C double bond opens so two molecules join into one single product (e.g. 1,2-dibromoethane), unlike substitution.')
 M('C4.13-05', 'When is carbon monoxide formed from a hydrocarbon fuel?',
   ['When it burns in a limited supply of oxygen', 'When it burns in a plentiful supply of oxygen', 'When it is stored in a sealed container', 'When it is mixed with water vapour'],
-  'Incomplete combustion, when there is not enough oxygen, can produce carbon monoxide.')
+  'Burning a hydrocarbon in a limited supply of oxygen causes incomplete combustion, forming toxic carbon monoxide (and soot) instead of only CO₂ and water.')
 T('C4.13-06', 'Carbon monoxide reduces the amount of oxygen the blood can carry.', true,
   'True. Carbon monoxide binds strongly to haemoglobin in red blood cells, preventing oxygen transport to tissues for respiration — making CO toxic.')
 M('C4.21-05', 'What is the molecular formula of butane?',
   ['C₄H₁₀', 'C₄H₈', 'C₃H₈', 'C₅H₁₂'],
-  'Alkanes have the general formula CₙH₂ₙ₊₂, and butane has four carbon atoms.')
+  'Butane is the four-carbon alkane (CₙH₂ₙ₊₂ with n = 4), giving C₄H₁₀; C₄H₈ is an alkene (butene), C₃H₈ is propane and C₅H₁₂ is pentane.')
 T('C4.21-06', 'The structural formula of propane is CH₃CH₂CH₃.', true,
-  'True. Propane has three carbon atoms in a chain: CH₃CH₂CH₃.')
+  'True. Propane is the three-carbon alkane (C₃H₈), written structurally carbon by carbon along its chain as CH₃CH₂CH₃ with all single covalent bonds.')
 M('C4.22-05', 'Bromine is mixed with methane and left in the dark. What happens?',
   ['Nothing: ultraviolet radiation is needed', 'Bromomethane forms straight away', 'The mixture explodes after a while', 'The methane slowly turns into ethene'],
-  'Alkanes only react with halogens in the presence of ultraviolet radiation.')
+  'Saturated alkanes like methane have only C–C and C–H single bonds, so substitution with bromine needs ultraviolet radiation and fails in the dark.')
 TH('C4.22-06', 'When methane reacts with chlorine in ultraviolet light, hydrogen chloride is one of the products.', true,
   'True. UV light triggers substitution (CH₄ + Cl₂ → CH₃Cl + HCl), where a Cl atom swaps for an H atom rather than adding across a double bond.')
 M('C4.26-05', 'What is the molecular formula of propene?',
   ['C₃H₆', 'C₃H₈', 'C₂H₄', 'C₄H₈'],
-  'Alkenes have the general formula CₙH₂ₙ, and propene has three carbon atoms.')
+  'Propene is the three-carbon alkene following general formula CₙH₂ₙ (n = 3), giving C₃H₆; C₃H₈ is saturated propane and C₂H₄ is ethene.')
 TH('C4.26-06', 'But-1-ene and but-2-ene have the same molecular formula.', true,
   'True. Both are C₄H₈: the double bond is just in a different position, so they are isomers.')
 M('C4.45-05', 'Which monomer is used to make poly(chloroethene)?',
   ['Chloroethene', 'Ethene', 'Chloroethane', 'Tetrafluoroethene'],
   'An addition polymer is named after its monomer: poly(chloroethene) is made from chloroethene.')
 T('C4.45-06', 'When ethene polymerises, the double bond in each monomer becomes a single bond.', true,
-  'True. The double bond opens so that the monomers can join into a long chain.')
+  'True. During addition polymerisation, the C=C double bond in each ethene monomer opens to form C–C single bonds linking monomers into poly(ethene).')
 M('C4.47-05', 'Why is burying plastic waste in landfill a long-term problem?',
   ['The polymers do not biodegrade, so they stay for many years', 'The polymers dissolve and pollute the groundwater at once', 'The polymers react violently with the soil', 'The polymers quickly turn into toxic gases'],
-  'Addition polymers are inert, so microorganisms cannot break them down.')
+  'Addition polymers have unreactive C–C and C–H bonds that decomposers cannot break down, so non-biodegradable plastics persist in landfill for centuries.')
 TH('C4.47-06', 'Burning addition polymers is a completely clean way to dispose of them.', false,
   'False. Incinerating addition polymers releases greenhouse gases like CO₂ and can produce toxic fumes (such as HCl from PVC), causing air pollution.')
 M('P1.5-05', 'A toy car travels 2.0 m down a ramp in 4.0 s. What is its average speed?',
@@ -1936,9 +1936,9 @@ MH('P1.5-06', 'A student wants to see how the height of a ramp affects the speed
   'The ramp height is changed and the time is measured, so the distance (and the car) must stay the same.')
 M('P1.22-05', 'A spring gives a straight-line force–extension graph through the origin. What does this show?',
   ['The extension is directly proportional to the force', 'The spring has been permanently stretched out of shape', 'The spring gets stiffer as it stretches', 'The force does not affect the extension'],
-  'A straight line through the origin means the spring obeys Hooke’s law.')
+  'A straight line passing through (0, 0) means force and extension increase in constant ratio (Hooke’s law), before the elastic limit where the graph curves.')
 T('P1.22-06', 'A spring stretched beyond its elastic limit returns to its original length when the load is removed.', false,
-  'False. Past the elastic limit, it stays permanently stretched.')
+  'False. Stretching past the elastic limit causes permanent deformation so the spring stays longer when unloaded; elastic return occurs only below it.')
 M('P2.3-05', 'Which domestic appliance is designed to use the heating effect of a current?',
   ['An electric kettle', 'A radio', 'A doorbell', 'A phone charger'],
   'A kettle uses a heating element: the current in its resistance transfers energy by heating.')
@@ -1947,7 +1947,7 @@ MH('P2.3-06', 'How does a fuse use the heating effect of a current?',
   'A current that is too large heats the thin fuse wire so much that it melts and breaks the circuit.')
 M('P2.20-05', 'Which unit is the same as a volt?',
   ['A joule per coulomb', 'A coulomb per second', 'A joule per second', 'A coulomb per joule'],
-  'Voltage is the energy transferred per unit charge, so 1 V = 1 J/C.')
+  'Voltage is energy transferred per unit charge (V = E ÷ Q), so 1 V equals 1 J/C; 1 C/s is an ampere (current) and 1 J/s is a watt (power).')
 MH('P2.20-06', '24 J of energy is transferred when 4 C of charge passes through a lamp. What is the voltage across it?',
   ['6 V', '96 V', '28 V', '0.17 V'],
   'Voltage = energy ÷ charge = 24 ÷ 4 = 6 V (1 V = 1 J/C); multiplying gives 96 V and flipping the division gives 0.17 V.')
@@ -1955,10 +1955,10 @@ M('P4.5-05', 'A motor is supplied with 200 J of energy and transfers 150 J usefu
   ['50 J', '350 J', '150 J', '75 J'],
   'By conservation of energy, total input = useful + wasted, so wasted = 200 − 150 = 50 J; adding 200 + 150 = 350 J creates energy out of nowhere.')
 T('P4.5-06', 'In a Sankey diagram, the widths of the output arrows add up to the width of the input arrow.', true,
-  'True. Energy is conserved, so the total output equals the input.')
+  'True. Because energy cannot be created or destroyed, the useful and wasted output arrow widths in a Sankey diagram must sum to the total input arrow width.')
 M('P4.9-05', 'In the Leslie cube experiment, which surface gives the highest reading on the infrared detector?',
   ['Matt black', 'Shiny silver', 'Shiny white', 'Polished copper'],
-  'Dull black surfaces are the best emitters of infrared radiation.')
+  'Matt black surfaces are the best emitters (and absorbers) of infrared radiation at a given temperature, whereas shiny silver surfaces are the worst.')
 MH('P4.9-06', 'A purple crystal is dropped into one side of a beaker of water, which is then heated gently below the crystal. What do you see?',
   ['Purple streaks rise, move across and sink: a convection current', 'The purple colour stays at the bottom of the beaker', 'The purple colour spreads evenly in all directions at once', 'The purple colour sinks further as the water warms'],
   'Warm water is less dense and rises, cooler water sinks, and the colour shows the convection current.')
@@ -1967,49 +1967,49 @@ M('P5.4-05', 'A block has a mass of 120 g and a volume of 40 cm³. What is its d
   'Density = mass ÷ volume = 120 ÷ 40 = 3 g/cm³; dividing volume by mass gives 0.33 and multiplying gives 4800, which are common rearrangement traps.')
 MH('P5.4-06', 'A stone is lowered into a measuring cylinder and the water level rises from 50 cm³ to 62 cm³. Its mass is 30 g. What is its density?',
   ['2.5 g/cm³', '0.48 g/cm³', '0.4 g/cm³', '360 g/cm³'],
-  'Volume = 62 − 50 = 12 cm³. Density = 30 ÷ 12 = 2.5 g/cm³.')
+  'Displaced water gives stone volume = 62 − 50 = 12 cm³, so density = mass ÷ volume = 30 ÷ 12 = 2.5 g/cm³ (0.48 g/cm³ divides by 62 cm³ instead of the rise).')
 M('P5.20-05', 'A fixed amount of gas at constant volume is cooled. What happens to its pressure?',
   ['It decreases', 'It increases', 'It stays the same', 'It drops to zero at once'],
   'Cooler molecules move more slowly and hit the walls less hard and less often, so the pressure falls.')
 MH('P5.20-06', 'The Kelvin temperature of a fixed amount of gas is doubled at constant volume. What happens to the pressure?',
   ['It doubles', 'It halves', 'It stays the same', 'It increases by 273'],
-  'At constant volume, pressure is proportional to Kelvin temperature.')
+  'At constant volume, gas pressure is directly proportional to Kelvin temperature (p ÷ T = constant), so doubling absolute temperature doubles pressure.')
 M('P6.6-05', 'In which direction do magnetic field lines point around a bar magnet?',
   ['From the north pole to the south pole', 'From the south pole to the north pole', 'In circles around the middle', 'Straight out from both poles'],
   'Field lines show the direction a north pole would move: away from north and towards south.')
 TH('P6.6-06', 'The field lines are closest together where the magnetic field is strongest.', true,
-  'True. The lines are most crowded near the poles, where the field is strongest.')
+  'True. Closer spacing of magnetic field lines represents a stronger magnetic field (greatest right at the poles), while wider spacing shows a weaker field.')
 M('P6.15-05', 'Which change would increase the voltage induced when a magnet is moved into a coil?',
   ['Using a coil with more turns', 'Using a weaker magnet', 'Moving the magnet more slowly', 'Using a coil with fewer turns'],
-  'More turns, a stronger magnet or faster movement all increase the induced voltage.')
+  'More turns cut the magnetic field lines together to induce a larger voltage; a weaker magnet, fewer turns or slower motion all reduce induced voltage.')
 T('P6.15-06', 'A voltage is induced in a wire that is held still in a steady magnetic field.', false,
-  'False. The wire must move through the field, or the field through it must change.')
+  'False. Induction requires the wire to cut magnetic field lines or the field through it to change; a stationary wire in a steady field induces 0 V.')
 M('P6.16-05', 'Which change would not increase the voltage from a generator?',
   ['Using thinner wire for the coil', 'Using a stronger magnet', 'Using more turns on the coil', 'Spinning the coil faster'],
-  'A stronger magnet, more turns and faster rotation all increase the induced voltage.')
+  'Thinner wire only raises resistance without cutting field lines faster, unlike a stronger magnet, more coil turns or spinning the generator faster.')
 T('P6.16-06', 'Electricity can be generated by rotating a magnet inside a coil of wire.', true,
-  'True. The changing magnetic field through the coil induces a voltage.')
+  'True. Rotating a magnet inside a coil continuously changes the magnetic field linking the turns, inducing an alternating voltage across the coil.')
 M('P8.2-05', 'What is the universe?',
   ['A large collection of billions of galaxies', 'A large collection of billions of stars', 'A star with planets in orbit around it', 'The eight planets and the Sun'],
   'The universe is a large collection of billions of galaxies. A galaxy is a large collection of billions of stars.')
 T('P8.2-06', 'The Milky Way is our solar system.', false,
-  'False. The Milky Way is the galaxy that our solar system is in.')
+  'False. The Milky Way is a vast galaxy of billions of stars, whereas our solar system is just one star (the Sun) and the bodies orbiting it within it.')
 M('P8.4-05', 'What keeps a comet in orbit around the Sun?',
   ['The gravitational force of the Sun', 'The pull of the planets it passes', 'The solar wind pushing on its tail', 'The magnetic field of the Earth'],
-  'Gravitational force causes comets, like planets, to orbit the Sun.')
+  'The Sun’s gravitational pull provides the inward force keeping comets and planets in orbit around it; solar wind only blows a comet’s tail outwards.')
 M('P8.4-06', 'What does the Moon orbit?',
   ['The Earth', 'The Sun directly', 'Mars', 'The Milky Way'],
-  'Gravitational force causes moons to orbit planets. Our Moon orbits the Earth.')
+  'Natural satellites (moons) are held by gravity in orbit around their planet, so the Moon orbits the Earth while Earth and Mars orbit the Sun.')
 TH('P8.4-07', 'Artificial satellites stay in orbit because there is no gravity where they are.', false,
-  'False. It is the Earth’s gravitational force that keeps them in orbit.')
+  'False. Earth’s gravity is still strong in orbit and pulls satellites inward to curve their path; without gravity they would fly off in a straight line.')
 M('P8.9-05', 'Which stage is the Sun in now?',
   ['Main sequence', 'Nebula', 'Red giant', 'White dwarf'],
   'The Sun is a stable main sequence star where gravity balances fusion pressure. It formed from a nebula and will become a red giant then white dwarf.')
 M('P8.9-06', 'What is a nebula?',
   ['A cloud of gas and dust', 'A small, hot, dense star', 'A very large, cool star', 'A group of billions of stars'],
-  'A star begins as a nebula: a cloud of gas and dust pulled together by gravity.')
+  'A nebula is an interstellar cloud of gas and dust pulled together by gravity to form stars; billions of stars make a galaxy, and dense remnants are dwarfs.')
 T('P8.9-07', 'A star like the Sun will become a red giant before it becomes a white dwarf.', true,
-  'True. The order is nebula, main sequence star, red giant, white dwarf.')
+  'True. After main-sequence hydrogen fusion ends, a Sun-like star expands into a red giant before shedding its outer layers to leave a hot white dwarf.')
 
 /* ---- added 16 Nov 2026 (second batch): one more on every point that still had only four ---- */
 M('P1.7-05', 'On a velocity–time graph, what does a straight line sloping upwards show?',
@@ -2028,22 +2028,22 @@ MH('P1.11-05', 'A car hits a wall and its bonnet crumples. Which two effects of 
   'The force from the wall slows the car (change of speed) and crumples the bonnet (change of shape).')
 M('P1.12-05', 'Which force pulls a dropped ball towards the ground?',
   ['Gravitational force', 'Electrostatic force', 'Magnetic force', 'Friction'],
-  'The ball’s weight is the gravitational force of the Earth pulling on it.')
+  'Earth’s gravitational pull acts downwards on the ball as weight; air resistance (friction) opposes falling, and non-magnetic balls feel no magnetic pull.')
 M('P1.13-05', 'Which of these is a vector quantity?',
   ['Velocity', 'Mass', 'Time', 'Temperature'],
-  'Velocity has a size and a direction. Mass, time and temperature only have a size.')
+  'Velocity is a vector because it has both magnitude (speed) and direction, whereas mass, time and temperature are scalars with magnitude only.')
 M('P1.14-05', 'Two forces of 5 N act on a box in opposite directions. What is the resultant force?',
   ['0 N', '10 N', '5 N', '25 N'],
-  'Force is a vector, so direction matters: equal forces in opposite directions cancel.')
+  'Forces are vectors, so equal 5 N forces in opposite directions cancel out (5 − 5 = 0 N); 10 N would require both 5 N forces to act the same way.')
 M('P1.15-04', 'A rocket’s engines push up with 5000 N and its weight is 3000 N. What is the resultant force?',
   ['2000 N upwards', '8000 N upwards', '2000 N downwards', '8000 N downwards'],
-  'The forces act along a line in opposite directions: 5000 − 3000 = 2000 N upwards.')
+  'Subtract opposing vertical forces: 5000 N thrust up minus 3000 N weight down leaves 2000 N upwards (adding to 8000 N ignores their opposite directions).')
 M('P1.16-05', 'A box slides across the floor and stops. Which force slowed it down?',
   ['Friction', 'Weight', 'Upthrust', 'Magnetic force'],
-  'Friction opposes motion, so it acts against the sliding box and slows it.')
+  'Friction between box and floor acts opposite to the sliding motion to slow it down; weight acts vertically downwards and upthrust acts in fluids.')
 MH('P1.19-05', 'A car’s thinking distance is 12 m and its braking distance is 24 m. What is its stopping distance?',
   ['36 m', '12 m', '24 m', '288 m'],
-  'Stopping distance = thinking distance + braking distance = 12 + 24 = 36 m.')
+  'Stopping distance is the sum of thinking distance and braking distance: 12 m + 24 m = 36 m (never multiply them together to get 288 m).')
 M('P1.20-05', 'A driver is using a phone. Which part of the stopping distance does this increase?',
   ['Thinking distance only', 'Braking distance only', 'Both thinking and braking distance', 'Neither distance'],
   'Distractions increase the reaction time, so the car travels further before the brakes go on. The braking distance is not affected.')
@@ -2051,13 +2051,13 @@ M('P1.21-05', 'As a falling object speeds up, what happens to the air resistance
   ['It increases', 'It decreases', 'It stays the same', 'It becomes zero'],
   'Air resistance gets bigger as speed increases, until it balances the weight at terminal velocity.')
 T('P1.23-05', 'On a force–extension graph, the straight-line part is where Hooke’s law is obeyed.', true,
-  'True. In the initial linear region, extension is directly proportional to force.')
+  'True. Along the straight-line section through the origin, extension is directly proportional to force (Hooke’s law) up to the elastic limit.')
 MH('P1.24-05', 'A piece of modelling clay is squashed and stays squashed. Why is this not elastic behaviour?',
   ['It does not recover its original shape', 'It did not need a force to change shape', 'Its mass changed when it was squashed', 'It changed shape too slowly'],
   'Elastic behaviour means returning to the original shape when the force is removed. The clay does not.')
 MH('P2.5-04', 'A 6 V motor draws 2 A and transfers 360 J. How long was it running?',
   ['30 s', '4320 s', '720 s', '180 s'],
-  'E = I × V × t, so t = E ÷ (I × V) = 360 ÷ (2 × 6) = 30 s.')
+  'From E = I × V × t, electrical power is 2 × 6 = 12 J/s, so t = 360 ÷ 12 = 30 s (4320 s multiplies by 12 instead of dividing, and 180 s forgets the 6 V).')
 T('P2.6-05', 'Direct current (d.c.) constantly reverses direction.', false,
   'False. Direct current flows in one direction only (e.g. from cells and batteries); alternating current (a.c.) constantly reverses direction.')
 M('P2.7-05', 'What is a disadvantage of wiring decorative lights in series?',
@@ -2067,22 +2067,22 @@ M('P2.8-05', 'One of the lamps in a series circuit is replaced by a resistor wit
   ['It decreases', 'It increases', 'It stays the same', 'It reverses direction'],
   'The current in a series circuit depends on the components in it: more resistance means less current.')
 T('P2.9-05', 'The current–voltage graph for a filament lamp is a straight line.', false,
-  'False. It curves, because the resistance of the filament increases as it gets hotter.')
+  'False. Increasing current heats the metal filament so its resistance rises, making the I–V graph curve rather than stay straight like a fixed resistor.')
 T('P2.10-05', 'Decreasing the resistance in a circuit decreases the current.', false,
-  'False. With less resistance (and the same voltage), the current increases.')
+  'False. Since V = I × R, reducing resistance across a constant supply voltage lets charge flow more easily, so circuit current increases rather than falls.')
 MH('P2.11-05', 'Which component would you use in a circuit that switches on a heater when a room gets cold?',
   ['A thermistor', 'An LDR', 'An LED', 'A fuse'],
   'A thermistor’s resistance changes with temperature, so it can be used to sense when the room is cold.')
 M('P2.12-05', 'A “power on” light on a TV is usually which component?',
   ['An LED', 'A thermistor', 'A fuse', 'An LDR'],
-  'LEDs are used as indicators: they light up when a current flows.')
+  'An LED emits light efficiently when a small current flows, making an ideal “power on” indicator; LDRs and thermistors are sensors and fuses melt on surges.')
 T('P2.14-05', 'Current is the amount of energy flowing per second.', false,
   'False. Current is the rate of flow of charge. Power is the rate of transfer of energy.')
 MH('P2.15-04', 'A charge of 30 C flows in a circuit carrying a current of 0.5 A. How long does this take?',
   ['60 s', '15 s', '30.5 s', '0.017 s'],
   'Using Q = I × t, rearrange to t = Q ÷ I = 30 ÷ 0.5 = 60 s; multiplying 30 × 0.5 gives 15 s, a common trap when dividing by a decimal below 1.')
 T('P2.16-05', 'The electrons in a metal wire carry a negative charge.', true,
-  'True. Current in a solid metal conductor is a flow of negatively charged electrons.')
+  'True. Electric current in a metal wire is a flow of negatively charged delocalised electrons, while positive metal ions remain fixed in the lattice.')
 M('P2.17-05', 'Currents of 2 A and 3 A flow into a junction from two wires. What current flows out along the single wire leaving it?',
   ['5 A', '1 A', '6 A', '2.5 A'],
   'Electric charge is conserved at a junction, so total current in equals total current out: 2 + 3 = 5 A (never subtract, multiply or average them).')
@@ -2090,16 +2090,16 @@ T('P2.18-05', 'In a parallel circuit, the branch with the bigger resistance has 
   'False. Components in parallel have the same voltage across them, whatever their resistance.')
 M('P4.3-05', 'A lamp is supplied with 100 J of energy and transfers 20 J as light. How much energy is transferred in other ways?',
   ['80 J', '120 J', '20 J', '5 J'],
-  'Energy is conserved: 100 − 20 = 80 J, mostly heating the surroundings.')
+  'Conservation of energy means total output equals total input: 100 J − 20 J useful light = 80 J dissipated thermally to the surroundings (not 120 J added).')
 M('P4.6-05', 'By which method does thermal energy reach the Earth from the Sun?',
   ['Radiation', 'Conduction', 'Convection', 'Evaporation'],
-  'Space is a vacuum, and only radiation can travel through a vacuum.')
+  'Electromagnetic infrared and light radiation travel through the vacuum of space without particles, whereas conduction and convection both require matter.')
 M('P4.7-05', 'Why is the freezer compartment at the top of an old-style fridge?',
   ['Cold air sinks, cooling the whole fridge', 'Cold air rises, so it stays at the top', 'Heat cannot travel downwards', 'It keeps the motor away from the food'],
   'Air cooled at the top becomes denser and sinks, and warmer air rises to be cooled: a convection current.')
 MH('P4.8-05', 'Why are solar heating panels painted dull black?',
   ['Dull black surfaces are the best absorbers of radiation', 'Dull black surfaces are the best reflectors of radiation', 'Dull black paint stops conduction through the panel', 'Dull black paint is the cheapest colour to make'],
-  'Dull black surfaces absorb infrared radiation well, so the panel heats up more.')
+  'Dull black surfaces are the best absorbers of solar infrared radiation so the water heats rapidly, whereas shiny white surfaces reflect radiation away.')
 M('P4.10-05', 'Why does a foam jacket round a hot water tank reduce energy loss?',
   ['It traps air, which is a poor conductor', 'It reflects infrared back into the tank', 'It stops the water from evaporating', 'It makes the water in the tank denser'],
   'Foam contains pockets of trapped air. Air is a poor conductor, and trapped air cannot carry heat away by convection.')
@@ -2107,7 +2107,7 @@ T('P4.12-05', 'If 200 J of work is done on an object, 200 J of energy is transfe
   'True. Mechanical work done equals energy transferred (both measured in joules), so doing 200 J of work transfers exactly 200 J of energy.')
 MH('P4.13-04', 'A 0.5 kg ball gains 20 J of gravitational potential energy. How high was it lifted? (g = 10 N/kg)',
   ['4 m', '100 m', '10 m', '40 m'],
-  'GPE = m × g × h, so h = GPE ÷ (m × g) = 20 ÷ (0.5 × 10) = 4 m.')
+  'Using GPE = m × g × h gives h = 20 ÷ (0.5 × 10) = 20 ÷ 5 = 4 m (100 m multiplies instead of dividing, and 40 m forgets to multiply by g = 10 N/kg).')
 M('P4.14-04', 'A 2 kg trolley moves at 5 m/s. What is its kinetic energy?',
   ['25 J', '50 J', '10 J', '5 J'],
   'Using KE = ½mv² = ½ × 2 × 5² = 25 J. Forgetting the ½ gives 50 J, and forgetting to square the speed (5) gives the common wrong answers 5 J or 10 J.')
@@ -2119,20 +2119,20 @@ M('P4.16-05', 'A motor transfers 600 J of energy in 20 s. What is its power?',
   'Power is the rate of energy transfer: P = E ÷ t = 600 ÷ 20 = 30 W (J/s); multiplying 600 × 20 gives 12 000 W and inverting gives 0.033 W.')
 M('P5.6-05', 'A balloon is pushed under water. In which directions does the water press on it?',
   ['Equally from all directions', 'Only downwards from above', 'Only upwards from below', 'Only inwards from the sides'],
-  'Pressure at a point in a liquid at rest acts equally in all directions.')
+  'Randomly moving water molecules bombard every surface, so liquid pressure at a given depth acts equally in all directions rather than downwards only.')
 T('P5.15-05', 'The pressure of a gas is caused by its molecules colliding with the walls of the container.', true,
   'True. Each collision exerts a tiny force, and many collisions over an area give a pressure.')
 M('P5.16-05', 'What is absolute zero on the Kelvin scale?',
   ['0 K', '273 K', '−273 K', '100 K'],
   'Absolute zero is 0 K (−273 °C), where particles have minimal kinetic energy. Kelvin has no negative values, so −273 K is impossible and 273 K is 0 °C.')
 T('P5.18-05', 'When a gas is heated, its molecules gain kinetic energy and move faster on average.', true,
-  'True. A higher temperature means a higher average speed of the molecules.')
+  'True. Heating transfers energy to the kinetic store of gas molecules, increasing both their average kinetic energy and average speed.')
 M('P5.19-05', 'At which of these temperatures do gas molecules have the smallest average kinetic energy?',
   ['100 K', '0 °C', '300 K', '100 °C'],
   '100 K is −173 °C, the coldest of the four. Kelvin temperature is proportional to average kinetic energy.')
 M('P5.21-04', 'A gas at 300 K has a pressure of 120 kPa. It is cooled to 150 K at constant volume. What is the new pressure?',
   ['60 kPa', '240 kPa', '120 kPa', '30 kPa'],
-  'p₁ ÷ T₁ = p₂ ÷ T₂, so halving the Kelvin temperature halves the pressure.')
+  'At constant volume, p₁ ÷ T₁ = p₂ ÷ T₂: halving Kelvin temperature from 300 K to 150 K halves pressure from 120 kPa to 60 kPa (240 kPa doubles by mistake).')
 M('P6.2-05', 'A north pole is brought near a south pole. What happens?',
   ['They attract', 'They repel', 'Nothing happens', 'They both lose their magnetism'],
   'Opposite (unlike) magnetic poles attract each other, whereas like poles (N–N or S–S) repel; bringing magnets together does not demagnetise them.')
@@ -2140,36 +2140,36 @@ T('P6.3-05', 'A magnetically soft material is easy to magnetise and loses its ma
   'True. That is why soft iron is used in electromagnets. Hard materials such as steel keep their magnetism.')
 M('P6.4-05', 'Where are the magnetic field lines of a bar magnet closest together?',
   ['At the poles', 'At the middle of the magnet', 'Far away from the magnet', 'They are evenly spaced everywhere'],
-  'The field is strongest at the poles, so the lines are closest together there.')
+  'Magnetic field lines are closest together at the north and south poles where the field is strongest, and spread further apart away from the poles.')
 T('P6.5-05', 'A copper rod becomes an induced magnet when it is placed in a magnetic field.', false,
-  'False. Magnetism is only induced in magnetic materials such as iron and steel.')
+  'False. Copper is non-magnetic so no magnetism is induced in it; only magnetic materials (iron, steel, nickel and cobalt) become induced magnets.')
 M('P6.7-05', 'How would you describe the strength of a uniform magnetic field?',
   ['The same at every point', 'Strongest in the middle', 'Strongest at the edges', 'Changing all the time'],
   'In a uniform field the lines are parallel and evenly spaced, so the field has the same strength and direction everywhere.')
 M('P6.8-05', 'What happens to the magnetic field around a wire when the current is switched off?',
   ['It disappears', 'It gets stronger', 'It reverses direction', 'It stays exactly the same'],
-  'The field is produced by the current, so with no current there is no field.')
+  'The circular magnetic field around a conductor exists only while charge flows, so switching the current off makes the field vanish completely.')
 MH('P6.13-05', 'In the left-hand rule, the first finger points left to right and the second finger points away from you. Which way does the thumb point?',
   ['Upwards', 'Downwards', 'Towards you', 'To the left'],
   'Hold your left hand with the first finger pointing right and the second finger pointing away: the thumb points up. That is the direction of the force.')
 M('P6.14-05', 'The current in a wire in a magnetic field is reversed. What happens to the force on the wire?',
   ['It reverses direction', 'It doubles in size', 'It becomes zero', 'It stays the same'],
-  'Reversing either the current or the field reverses the direction of the force.')
+  'By Fleming’s left-hand rule, reversing current direction in an unchanged magnetic field reverses the motor force to the opposite direction (not zero).')
 MH('P7.11-04', '1200 nuclei of a source decay in 60 s. What is its activity?',
   ['20 Bq', '72 000 Bq', '1200 Bq', '0.05 Bq'],
-  'Activity is the number of decays per second: 1200 ÷ 60 = 20 Bq.')
+  'Activity in becquerels is decays per second: 1200 ÷ 60 s = 20 Bq (72 000 Bq multiplies by 60 instead of dividing, and 1200 Bq forgets to divide by time).')
 T('P7.17-05', 'Fission is the only nuclear reaction that can release energy.', false,
   'False. Nuclear reactions, including fission, fusion and radioactive decay, can be a source of energy.')
 M('P7.25-05', 'Which process releases the energy that makes the Sun shine?',
   ['Fusion of hydrogen nuclei', 'Fission of uranium nuclei', 'Burning of hydrogen gas', 'Radioactive decay of helium'],
   'In the Sun’s core, small nuclei fuse to form larger ones, releasing energy. It is not burning.')
 T('P8.5-05', 'A comet’s orbit around the Sun is almost circular.', false,
-  'False. Planets have nearly circular orbits, while comets have highly elliptical ones.')
+  'False. Comets follow highly stretched elliptical orbits with the Sun near one focus, whereas planets follow nearly circular orbits around the Sun.')
 M('P8.7-05', 'Two stars are seen in the night sky: one red and one blue-white. What can you say about them?',
   ['They have different surface temperatures', 'They are at different distances from Earth', 'They must be different sizes', 'The red one is moving faster'],
-  'Stars are classified by colour, and colour is related to surface temperature.')
+  'A star’s colour depends directly on its surface temperature (blue-white stars are much hotter than cool red stars), regardless of distance or size.')
 TH('P8.8-05', 'A white star is hotter than a red star.', true,
-  'True. Red stars are the coolest. White and blue stars are hotter.')
+  'True. Star colours follow surface temperature from coolest red, through orange and yellow, to much hotter white and hottest blue stars.')
 M('P8.10-05', 'Which stage does a star much more massive than the Sun go through that the Sun never will?',
   ['Supernova', 'Main sequence', 'Nebula', 'Red giant'],
   'A massive star becomes a red supergiant and then explodes as a supernova, leaving a neutron star or a black hole.')
@@ -2182,9 +2182,9 @@ M('C2.6-05', 'Astatine is below iodine in Group 7. Predict what happens when chl
   'Reactivity decreases down Group 7, so chlorine is more reactive than astatine and displaces it.')
 MH('C2.9-05', 'Which list gives the four most abundant gases in dry air, starting with the most abundant?',
   ['Nitrogen, oxygen, argon, carbon dioxide', 'Oxygen, nitrogen, carbon dioxide, argon', 'Nitrogen, oxygen, carbon dioxide, argon', 'Nitrogen, argon, oxygen, carbon dioxide'],
-  'Nitrogen 78%, oxygen 21%, argon 0.9%, carbon dioxide 0.04%.')
+  'Clean dry air is ~78% nitrogen, ~21% oxygen, ~0.9% argon and ~0.04% carbon dioxide; a common slip is placing carbon dioxide ahead of noble gas argon.')
 T('C2.11-05', 'When sulfur burns in oxygen it makes an alkaline gas.', false,
-  'False. Sulfur burns with a blue flame to form sulfur dioxide, which is acidic.')
+  'False. Non-metal sulfur burns with a blue flame to form sulfur dioxide (SO₂), which dissolves in water to form an acidic solution, not an alkali.')
 M('C2.12-05', 'Which equation shows the thermal decomposition of copper(II) carbonate?',
   ['CuCO₃ → CuO + CO₂', 'CuCO₃ → Cu + CO₃', 'CuCO₃ + O₂ → CuO + CO₂', 'CuO + CO₂ → CuCO₃'],
   'On heating, copper(II) carbonate breaks down into copper(II) oxide and carbon dioxide.')
@@ -2200,9 +2200,9 @@ M('C2.28-05', 'What colour is methyl orange in an alkali?',
   'Methyl orange is yellow in alkali and red in acid; pink is phenolphthalein in alkali, and blue is litmus in alkali—avoid mixing up indicator colours.')
 M('C2.30-05', 'Universal indicator turns red in a solution. What does this show?',
   ['It is strongly acidic', 'It is weakly acidic', 'It is neutral', 'It is strongly alkaline'],
-  'Red shows a strongly acidic solution, with a pH of about 0–3.')
+  'Universal indicator turns red in strong acids (pH 0–3); yellow-orange shows weak acid (pH 4–6), green is neutral (pH 7) and purple is strong alkali.')
 T('C2.31-05', 'Sodium hydroxide solution is a source of hydroxide ions.', true,
-  'True. Alkalis in aqueous solution are a source of OH⁻ ions.')
+  'True. Alkalis such as sodium hydroxide dissolve in water to release hydroxide ions (OH⁻), whereas acids in aqueous solution release hydrogen ions (H⁺).')
 M('C2.32-05', 'Why is an alkali used to treat an acid spill?',
   ['It neutralises the acid', 'It makes the acid evaporate', 'It dilutes the acid so it is less harmful', 'It soaks up the acid like a sponge'],
   'An alkali reacts with the acid in a neutralisation reaction to form a neutral salt and water, removing acidity rather than just diluting or soaking it.')
@@ -2211,23 +2211,23 @@ MH('C2.35-05', 'When sulfuric acid reacts with copper(II) oxide, which substance
   'The acid donates protons (H⁺) and the base accepts them: the oxide ions accept protons to form water.')
 MH('C2.36-05', 'In the reaction NH₃ + HCl → NH₄Cl, which substance is the proton donor?',
   ['Hydrogen chloride', 'Ammonia', 'Ammonium chloride', 'Neither of them'],
-  'HCl gives a proton (H⁺) to ammonia, so HCl is the acid and ammonia is the base.')
+  'By the Brønsted–Lowry definition, HCl transfers an H⁺ ion (proton) to NH₃, making HCl the proton donor (acid) and NH₃ the proton acceptor (base).')
 M('C2.38-05', 'Which of these bases is an alkali?',
   ['Sodium hydroxide', 'Copper(II) oxide', 'Iron(III) oxide', 'Copper(II) hydroxide'],
   'An alkali is a base that dissolves in water. Sodium hydroxide is soluble; the others are not.')
 M('C2.39-05', 'In making a soluble salt from an insoluble base, how do you get dry crystals at the end?',
   ['Filter off crystals and pat dry between filter papers', 'Boil the filtrate dry fiercely over a roaring Bunsen flame', 'Rinse the wet crystals thoroughly in plenty of boiling water', 'Bake the damp crystals in a very hot oven set above 250 °C'],
   'After crystallising, the crystals are filtered off and dried between filter papers or left in a warm place.')
-M('C2.45-05', 'What is used to hold the sample in the flame during a flame test?',
-  ['A clean platinum or nichrome wire', 'A wooden splint dipped in water', 'A glass rod', 'A copper wire'],
-  'A clean wire loop of an unreactive metal is used. Copper would colour the flame itself.')
+M('C2.45-05', 'What is used to hold the solid sample in a roaring Bunsen flame during a flame test?',
+  ['A clean platinum or nichrome wire loop', 'A reactive magnesium or zinc metal strip', 'A damp plastic rod dipped in indicator', 'A copper wire coated in universal oil'],
+  'Platinum or nichrome wire is unreactive, has a high melting point, and produces no flame colour of its own, whereas copper or magnesium would mask the test flame with their own colours.');
 T('C2.49-05', 'Anhydrous copper(II) sulfate is blue.', false,
   'False. Anhydrous (water-free) copper(II) sulfate is white and turns blue when hydrated by adding water—making it the standard chemical test for water.')
 M('C2.50-05', 'At what temperature does pure water boil?',
   ['100 °C', '0 °C', '102 °C', '78 °C'],
   'Pure water boils at exactly 100 °C (and freezes at 0 °C). Impurities change these values.')
 T('C3.2-05', 'In a calorimetry experiment, the temperature is measured before and after the reaction.', true,
-  'True. The temperature change is needed to work out the heat energy change.')
+  'True. Measuring initial and final temperatures gives the temperature change ΔT needed in Q = m × c × ΔT to calculate the heat energy transferred.')
 MH('C3.3-04', '100 g of solution rises in temperature from 20 °C to 26 °C. How much heat energy was released? (c = 4.2 J/g/°C)',
   ['2520 J', '10 920 J', '420 J', '25.2 J'],
   'Q = m × c × ΔT = 100 × 4.2 × (26 − 20) = 2520 J; using the final temperature 26 °C instead of ΔT = 6 °C gives the common wrong answer 10 920 J.')
@@ -2235,7 +2235,7 @@ T('C3.4-04', 'An endothermic reaction has a positive value of ΔH.', true,
   'True. Heat energy is taken in, so ΔH is positive. For exothermic reactions it is negative.')
 M('C3.12-05', '1.0 g of catalyst is added to a reaction. What mass of catalyst is left at the end?',
   ['1.0 g', '0 g', '0.5 g', '2.0 g'],
-  'A catalyst is chemically unchanged at the end, so all of it is still there.')
+  'A catalyst speeds up a reaction via a lower activation-energy route without being chemically used up, so the full 1.0 g remains unchanged at the end.')
 TH('C3.13-05', 'A catalyst gives the reacting particles more energy.', false,
   'False. It provides an alternative pathway with a lower activation energy, so more collisions are successful.')
 T('C3.17-05', 'The symbol ⇌ shows that a reaction can go in both directions.', true,
@@ -2245,7 +2245,7 @@ M('C3.18-05', 'What colour is anhydrous copper(II) sulfate?',
   'Heating blue hydrated copper(II) sulfate drives off the water and leaves white anhydrous copper(II) sulfate.')
 M('C4.1-05', 'Which two elements are found in every hydrocarbon?',
   ['Hydrogen and carbon', 'Hydrogen and oxygen', 'Carbon and oxygen', 'Carbon and nitrogen'],
-  'A hydrocarbon is a compound of hydrogen and carbon only.')
+  'By definition, a hydrocarbon contains hydrogen and carbon atoms only; compounds also containing oxygen (such as alcohols or glucose) are not hydrocarbons.')
 M('C4.5-05', 'How are the structural isomers drawn from a single molecular formula such as C₄H₁₀ related?',
   ['Same molecular formula, different structural formulae', 'Same structural formula, different relative molecular masses', 'Atoms of one element having different numbers of neutrons', 'Successive members of a series differing by a CH₂ unit'],
   'Structural isomers share the exact same molecular formula (e.g. C₄H₁₀) but connect their atoms in different chains or branches.')
@@ -2259,10 +2259,10 @@ M('C4.10-05', 'Which fraction has the lowest boiling point?',
   ['Refinery gases', 'Gasoline', 'Diesel', 'Bitumen'],
   'Refinery gases have the shortest molecules and the lowest boiling points. Bitumen has the highest.')
 T('C4.11-05', 'Burning a fuel is an endothermic reaction.', false,
-  'False. It is exothermic: a fuel releases heat energy when it burns.')
+  'False. Combustion of a fuel transfers chemical energy out to the surroundings as heat and light, raising temperature, which makes it strongly exothermic.')
 M('C4.12-05', 'What solid can be produced by the incomplete combustion of a hydrocarbon?',
   ['Carbon (soot)', 'Sulfur', 'Carbon dioxide', 'Calcium carbonate'],
-  'With too little oxygen, carbon monoxide and carbon (soot) can form as well as water.')
+  'When oxygen is limited, incomplete combustion of a hydrocarbon produces black solid carbon particles (soot) alongside toxic carbon monoxide gas and water.')
 T('C4.14-05', 'Oxides of nitrogen form in car engines because petrol contains a lot of nitrogen.', false,
   'False. The nitrogen and oxygen come from the air, and they react at the high temperature in the engine.')
 M('C4.15-05', 'Which gas is formed when sulfur impurities in a fuel burn?',
@@ -2270,38 +2270,38 @@ M('C4.15-05', 'Which gas is formed when sulfur impurities in a fuel burn?',
   'Burning sulfur impurities oxidises sulfur with oxygen to form sulfur dioxide (SO₂), causing acid rain; CO comes from incomplete carbon combustion.')
 M('C4.16-05', 'Which two pollutants contribute to acid rain?',
   ['Sulfur dioxide and nitrogen oxides', 'Carbon monoxide and unburnt carbon', 'Methane gas and carbon dioxide gas', 'Water vapour and tropospheric ozone'],
-  'Sulfur dioxide and oxides of nitrogen dissolve in rainwater to form acids.')
+  'Sulfur dioxide and nitrogen oxides dissolve and oxidise in clouds to form sulfuric and nitric acid rain; CO is toxic and CH₄/CO₂ are greenhouse gases.')
 T('C4.18-05', 'Cracking breaks long-chain hydrocarbons into shorter ones.', true,
   'True. Long-chain fractions are in low demand, so they are cracked into more useful short-chain alkanes and alkenes.')
 M('C4.19-05', 'What is the formula of the alkane with 3 carbon atoms?',
   ['C₃H₈', 'C₃H₆', 'C₃H₄', 'C₃H₁₀'],
   'Alkanes follow the general formula CₙH₂ₙ₊₂, so n = 3 gives C₃H₈ (propane); C₃H₆ follows CₙH₂ₙ and is the alkene propene instead.')
 T('C4.20-05', 'A saturated hydrocarbon contains at least one double bond.', false,
-  'False. Saturated means every carbon–carbon bond is a single bond.')
+  'False. Saturated hydrocarbons (alkanes) contain only C–C single bonds between carbon atoms; hydrocarbons with a C=C double bond (alkenes) are unsaturated.')
 M('C4.23-05', 'How many bonds are there between the two carbon atoms in ethene?',
   ['Two', 'One', 'Three', 'Four'],
-  'Ethene has a C=C double bond, the functional group of the alkenes.')
+  'Ethene (C₂H₄) is an alkene with a C=C double bond (two covalent bonds) between its carbon atoms, unlike saturated ethane (C₂H₆) which has one single bond.')
 M('C4.24-05', 'An alkene has 4 carbon atoms. How many hydrogen atoms does it have?',
   ['8', '10', '6', '4'],
   'Alkenes have general formula CₙH₂ₙ, so n = 4 gives C₄H₈ (8 hydrogens). C₄H₁₀ (10 hydrogens) is the alkane butane (CₙH₂ₙ₊₂), not an alkene.')
 M('C4.25-05', 'What does “unsaturated” mean for a hydrocarbon?',
   ['Contains at least one C=C double bond', 'Contains only C–C and C–H single bonds', 'Cannot dissolve further in cold water', 'Contains oxygen as well as C and H'],
-  'Unsaturated molecules have a C=C double bond, so more atoms can add on.')
+  'In organic chemistry, unsaturated means possessing at least one carbon–carbon double bond (C=C) that can open to add extra atoms, not water solubility.')
 M('C4.27-05', 'What is the formula of the product when ethene reacts with bromine?',
   ['C₂H₄Br₂', 'C₂H₅Br', 'C₂H₂Br₂', 'C₂H₆Br₂'],
-  'Bromine adds across the double bond: C₂H₄ + Br₂ → C₂H₄Br₂ (1,2-dibromoethane).')
+  'Both bromine atoms add across the opening C=C double bond in an addition reaction (C₂H₄ + Br₂ → C₂H₄Br₂, 1,2-dibromoethane) with no HBr lost.')
 M('C4.28-05', 'Two colourless liquids are hexane and hexene. Which test tells them apart?',
   ['Shake each with bromine water', 'Add universal indicator to each', 'Test each with a glowing splint', 'Add anhydrous copper(II) sulfate'],
   'Hexene (an alkene) turns bromine water from orange to colourless. Hexane (an alkane) does not.')
 T('C4.44-05', 'An addition polymer is one long molecule made from many monomers.', true,
-  'True. Many small monomer molecules join together to form the polymer chain.')
+  'True. Thousands of small unsaturated alkene monomers open their C=C double bonds and join end-to-end into one giant addition polymer macromolecule.')
 M('C4.46-05', 'A polymer has the repeat unit –CF₂–CF₂–. What is its monomer?',
   ['CF₂=CF₂', 'CF₃–CF₃', 'CH₂=CH₂', 'CF₂=CH₂'],
   'Put a double bond between the two carbon atoms of the repeat unit: tetrafluoroethene, CF₂=CF₂.')
 
 M('B2.7-05', 'Which element is found in proteins but not in carbohydrates or lipids?',
   ['Nitrogen', 'Carbon', 'Hydrogen', 'Oxygen'],
-  'All three contain carbon, hydrogen and oxygen. Proteins also contain nitrogen.')
+  'Carbohydrates, lipids and proteins all contain carbon, hydrogen and oxygen, but only proteins (built from amino acids) always contain nitrogen as well.')
 T('B2.10-05', 'Enzymes speed up metabolic reactions in cells.', true,
   'True. Enzymes are biological catalysts: they speed up reactions without being used up.')
 M('B2.13-05', 'An enzyme is put in a solution far from its optimum pH. What happens to its active site?',
@@ -2310,12 +2310,12 @@ M('B2.13-05', 'An enzyme is put in a solution far from its optimum pH. What happ
 T('B2.18-05', 'Photosynthesis converts light energy into chemical energy.', true,
   'True. Chlorophyll absorbs light energy and photosynthesis transfers it into chemical energy stored in glucose bonds, rather than creating energy.')
 T('B2.19-05', 'Oxygen is one of the reactants in photosynthesis.', false,
-  'False. It is a product. Carbon dioxide + water → glucose + oxygen.')
+  'False. Oxygen is a product of photosynthesis (carbon dioxide + water → glucose + oxygen); aerobic respiration is the reaction that uses oxygen.')
 M('B2.20-05', 'A plant is moved further away from a lamp. What happens to its rate of photosynthesis?',
   ['It decreases', 'It increases', 'It stays the same', 'It stops completely'],
   'Lower light intensity means less energy for photosynthesis, so the rate falls (if light is the limiting factor).')
 T('B2.26-05', 'A builder doing heavy work needs less energy from food than an office worker of the same age and size.', false,
-  'False. The more active you are, the more energy you need.')
+  'False. Heavy physical labour requires far more aerobic respiration in contracting muscles, so the builder needs much more food energy than a desk worker.')
 MH('B2.28-05', 'During peristalsis, what do the circular muscles just behind a ball of food do?',
   ['Contract, squeezing the food forwards', 'Relax, letting the food slide back', 'Release enzymes onto the food', 'Absorb the food into the blood'],
   'Circular muscles contract behind the food, narrowing the gut and pushing the food along.')
@@ -2328,35 +2328,35 @@ M('B2.32-05', 'What are villi?',
   ['Tiny finger-like folds lining the small intestine', 'Rings of muscle pushing food along the gut wall', 'Acid-secreting glands in the lining of the stomach', 'Microscopic air sacs at the ends of bronchioles'],
   'Villi line the small intestine and give a very large surface area for absorbing digested food.')
 T('B2.34-05', 'Respiration only happens in animal cells.', false,
-  'False. All living cells respire, including plant cells, to produce ATP.')
+  'False. Every living cell—including plant, fungal and bacterial cells—respires continuously day and night to transfer energy from glucose into ATP.')
 T('B2.35-05', 'ATP is made during photosynthesis in order to store glucose.', false,
-  'False. ATP is produced in respiration and provides energy for cells.')
+  'False. Respiration breaks down glucose to make ATP as the cell’s immediate energy supply, whereas photosynthesis traps light energy to make glucose.')
 M('B2.36-05', 'Which type of respiration needs oxygen?',
   ['Aerobic', 'Anaerobic', 'Both types', 'Neither type'],
-  'Aerobic respiration uses oxygen. Anaerobic respiration happens without it.')
+  'Aerobic respiration requires oxygen to break down glucose completely into CO₂ and water, whereas anaerobic respiration releases less energy without oxygen.')
 MH('B2.37-05', 'In the balanced equation for aerobic respiration, how many molecules of oxygen react with one molecule of glucose?',
   ['6', '1', '2', '12'],
   'Balancing C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O requires 6 O₂ molecules (18 O atoms on each side). Using 1 or 2 O₂ leaves the carbon and hydrogen unbalanced.')
 T('B2.38-05', 'Anaerobic respiration in yeast produces ethanol and carbon dioxide.', true,
-  'True. glucose → ethanol + carbon dioxide. In animals the product is lactic acid.')
+  'True. Yeast cells respire anaerobically (fermentation) to convert glucose into ethanol and carbon dioxide, whereas animal cells produce lactic acid only.')
 M('B2.47-05', 'When you breathe in, what do the intercostal muscles do to the ribs?',
   ['Pull them up and out', 'Pull them down and in', 'Hold them completely still', 'Push them into the lungs'],
   'The intercostal muscles contract, moving the ribs up and out. This increases the volume of the chest.')
 T('B2.48-05', 'Alveoli have a rich supply of blood capillaries.', true,
   'True. The blood carries oxygen away quickly, keeping a steep concentration gradient for diffusion.')
 T('B2.51-05', 'A single-celled organism needs a heart and blood vessels to move oxygen around.', false,
-  'False. It is so small that diffusion alone is fast enough.')
+  'False. Single-celled organisms have a large SA:V ratio and tiny internal distances, so simple diffusion across the cell membrane is fast enough.')
 M('B2.52-05', 'What is the transport system in a flowering plant made of?',
   ['Xylem and phloem', 'Arteries and veins', 'Stomata and guard cells', 'Roots and petals'],
-  'Xylem carries water and mineral ions. Phloem carries sucrose and amino acids.')
+  'Xylem (carrying water and mineral ions) and phloem (carrying sucrose and amino acids) form the plant transport system; stomata are leaf gas pores.')
 M('B2.53-05', 'Sucrose made in the leaves is needed by the roots. Which tissue carries it there?',
   ['Phloem', 'Xylem', 'Epidermis', 'Root hair cells'],
   'Phloem transports sucrose and amino acids between the leaves and the rest of the plant.')
 T('B2.54-05', 'Xylem carries mineral ions as well as water.', true,
-  'True. Water and mineral ions travel up from the roots in the xylem.')
+  'True. Xylem vessels carry dissolved mineral ions (such as nitrates and magnesium) along with water upwards from the roots in the transpiration stream.')
 M('B2.59-05', 'Which part of the blood carries oxygen?',
   ['Red blood cells', 'White blood cells', 'Platelets', 'Plasma'],
-  'Red blood cells contain haemoglobin, which carries oxygen.')
+  'Red blood cells contain haemoglobin to carry oxygen; white blood cells fight pathogens, platelets help clotting and plasma carries CO₂ and urea.')
 T('B2.60-05', 'Most carbon dioxide is carried around the body dissolved in the plasma.', true,
   'True. Plasma transports carbon dioxide, digested food, urea, hormones and heat energy.')
 M('B2.66-05', 'What happens to your heart rate when you start to exercise?',
@@ -2395,7 +2395,7 @@ M('B2.90-05', 'What is the correct order of neurones in a reflex arc?',
   'The sensory neurone carries the impulse to the spinal cord, a relay neurone passes it on, and a motor neurone carries it to the effector.')
 M('B2.91-05', 'What is the pupil?',
   ['The hole in the iris that lets light in', 'The coloured part of the eye', 'The clear layer at the front of the eye', 'The nerve at the back of the eye'],
-  'Light enters the eye through the pupil. The iris controls its size.')
+  'The pupil is the central hole letting light enter the eye, surrounded by the coloured muscular iris; the cornea is the clear front refracting layer.')
 T('B2.92-05', 'To focus on a near object, the lens becomes fatter.', true,
   'True. The ciliary muscles contract, the suspensory ligaments slacken and the lens becomes fatter, bending light more.')
 M('B3.1-05', 'How many parents are needed for asexual reproduction?',
@@ -2403,16 +2403,16 @@ M('B3.1-05', 'How many parents are needed for asexual reproduction?',
   'Asexual reproduction needs only one parent, and the offspring are genetically identical to it.')
 M('B3.4-05', 'After fertilisation in a flower, what does the ovary become?',
   ['The fruit', 'The seed', 'The pollen tube', 'The petal'],
-  'The ovule becomes the seed and the ovary becomes the fruit around it.')
+  'After fertilisation, the ovary wall develops into the fruit around the seeds, while each fertilised ovule inside develops into a seed.')
 T('B3.6-05', 'A seed that has just started to germinate gets its food by photosynthesis.', false,
-  'False. It uses its food reserves until it has leaves that can photosynthesise.')
+  'False. A newly germinating seed has no green leaves yet, so enzymes break down its stored food reserves for respiration until green shoots reach light.')
 MH('B3.9-05', 'Which hormone repairs and thickens the uterus lining after menstruation?',
   ['Oestrogen', 'Progesterone', 'Testosterone', 'Insulin'],
-  'Oestrogen rebuilds the lining. Progesterone then maintains it.')
+  'Oestrogen from the ovaries repairs and thickens the uterus lining after menstruation, whereas progesterone maintains that thick lining after ovulation.')
 T('B3.11-05', 'Oxygen passes from the mother’s blood to the embryo’s blood in the placenta.', true,
   'True. Oxygen and food diffuse to the embryo. Carbon dioxide and urea diffuse the other way.')
 T('B3.12-05', 'Amniotic fluid cushions the embryo against bumps.', true,
-  'True. The fluid surrounds the embryo and protects it from knocks.')
+  'True. Amniotic fluid enclosed by the amnion acts as a shock absorber to cushion the fetus against bumps, whereas nutrients diffuse across the placenta.')
 T('B3.13-05', 'Oestrogen causes the voice to deepen in boys at puberty.', false,
   'False. That is caused by testosterone. Oestrogen causes the female secondary sexual characteristics.')
 M('B3.15-05', 'How is a gene structurally related to a chromosome?',
@@ -2422,45 +2422,45 @@ MH('B3.19-05', 'A gene for flower colour has a version for red and a version for
   ['Alleles', 'Gametes', 'Chromosomes', 'Phenotypes'],
   'Alternative versions of the same gene are called alleles; gametes are sex cells, chromosomes carry many genes, and phenotypes are observable traits.')
 T('B3.22-05', 'A polygenic characteristic is controlled by several genes.', true,
-  'True. Most phenotypic features, such as height, are polygenic.')
+  'True. Polygenic traits (such as height and skin colour) are controlled by alleles of several genes acting together rather than a single gene.')
 M('B3.24-05', 'In a family pedigree, what does a circle usually represent?',
   ['A female', 'A male', 'A carrier', 'A person who has died'],
   'In pedigree charts, circles represent females and squares represent males; carriers or affected individuals are shown by shading, not by circle shape.')
 MH('B3.25-05', 'A homozygous dominant parent (TT) is crossed with a homozygous recessive parent (tt). What fraction of the offspring show the dominant feature?',
   ['All of them', 'Half of them', 'A quarter of them', 'None of them'],
-  'Every offspring is Tt, so all show the dominant phenotype.')
+  'Crossing TT × tt gives 100% heterozygous (Tt) offspring; because T is dominant over t, every single offspring expresses the dominant phenotype.')
 T('B3.26-05', 'A human female has the sex chromosomes XX.', true,
   'True. Human females carry two X chromosomes (XX), while males carry one X and one Y (XY); eggs therefore always carry X whereas sperm carry X or Y.')
 M('B3.27-05', 'A sperm carrying a Y chromosome fertilises an egg. What is the sex of the baby?',
   ['Male (XY)', 'Female (XX)', 'Male (YY)', 'It cannot be predicted'],
-  'Every egg carries an X, so X from the egg and Y from the sperm gives XY: a boy.')
+  'Every egg carries an X chromosome, so fertilisation by a Y sperm always produces a male (XY) zygote (an X sperm gives female XX; YY cannot form).')
 T('B3.28-05', 'The two cells made by mitosis are genetically different from each other.', false,
-  'False. Mitosis produces two cells with identical sets of chromosomes.')
+  'False. Mitosis copies chromosomes and divides once to make two genetically identical diploid cells; meiosis is what produces genetically varied gametes.')
 M('B3.29-05', 'A gardener grows new plants from cuttings. Which type of cell division makes the new plant’s cells?',
   ['Mitosis', 'Meiosis', 'Fertilisation', 'Mutation'],
-  'Cloning, growth, repair and asexual reproduction all use mitosis.')
+  'Growing cuttings is asexual cloning of one parent plant, so new cells divide by mitosis to stay genetically identical; meiosis only produces gametes.')
 T('B3.31-05', 'Random fertilisation means any sperm can fuse with any egg.', true,
-  'True. This is one reason offspring from sexual reproduction are genetically varied.')
+  'True. Since meiosis makes genetically varied gametes, random fusion of any sperm with any egg produces unique allele combinations in every zygote.')
 T('B3.32-05', 'A human egg cell contains 46 chromosomes.', false,
-  'False. Gametes are haploid: 23 chromosomes. Body cells are diploid: 46.')
+  'False. Human gametes (eggs and sperm) are haploid with 23 unpaired chromosomes so that fertilisation restores the diploid body-cell number of 46.')
 M('B3.33-05', 'Which of these is caused by genes only?',
   ['Blood group', 'A suntan', 'The language you speak', 'A pierced ear'],
-  'Blood group is inherited and not changed by the environment.')
+  'Blood group is determined solely by inherited alleles and unaffected by lifestyle, whereas suntans, language and ear piercings are environmental.')
 T('B3.34-05', 'A mutation can be inherited.', true,
-  'True. A mutation in a gamete can be passed on to offspring.')
+  'True. A DNA mutation in a gamete (sperm or egg) passes into every cell of the offspring, whereas mutations in ordinary body cells are not inherited.')
 MH('B3.38-05', 'A population of insects is sprayed with insecticide for many years. Why do most of them become resistant?',
   ['Resistant insects survive and pass the allele on', 'The spray makes each insect change its genes', 'Insects learn to avoid the spray', 'The insects need to become resistant'],
   'A few insects were already resistant by chance. They survive, breed and pass on the allele, so it becomes more common.')
 M('B4.5-05', 'A new predator arrives in a habitat. What is likely to happen to its prey population?',
   ['It decreases', 'It increases', 'It stays the same', 'It doubles'],
-  'Predators are a biotic factor: more predators means more prey are eaten.')
+  'Predation is a biotic factor: introducing an extra predator increases mortality rate among prey, driving the prey population down rather than up.')
 M('B4.8-05', 'In the food chain grass → rabbit → fox, how does the fox get its energy?',
   ['By eating rabbits', 'By eating grass', 'Directly from sunlight', 'From the soil'],
-  'Energy and substances pass along a food chain when one organism eats another.')
+  'Food-chain arrows show energy transfer by feeding: grass traps sunlight, rabbits eat grass, and secondary-consumer foxes get energy by eating rabbits.')
 T('B4.9-05', 'Some energy is lost from a food chain in faeces.', true,
   'True. Energy is also lost in respiration as heat, in urine, and in parts that are not eaten.')
 T('B4.12-05', 'Carbon monoxide is dangerous to humans because it binds to haemoglobin in red blood cells instead of oxygen.', true,
-  'True. Carbon monoxide forms carboxyhaemoglobin, starving respiring tissues of oxygen.')
+  'True. Carbon monoxide binds irreversibly to haemoglobin as carboxyhaemoglobin, reducing blood oxygen transport and starving respiring organs of oxygen.')
 T('B4.13-05', 'Nitrogen is a greenhouse gas.', false,
   'False. The greenhouse gases are water vapour, carbon dioxide, nitrous oxide, methane and CFCs.')
 M('B4.14-05', 'Which human activity adds carbon dioxide to the atmosphere?',
@@ -2468,15 +2468,15 @@ M('B4.14-05', 'Which human activity adds carbon dioxide to the atmosphere?',
   'Combusting fossil fuels like coal oxidises carbon into CO₂; flooded rice fields emit methane, nitrogen fertilisers emit N₂O, and old sprays emitted CFCs.')
 MH('B4.16-05', 'What happens to the oxygen level in a river just downstream of a sewage outflow?',
   ['It falls sharply', 'It rises sharply', 'It stays the same', 'It rises then stays high'],
-  'Bacteria feeding on the sewage multiply and use up oxygen in respiration.')
+  'Decomposer bacteria multiply rapidly on organic sewage and consume dissolved oxygen in aerobic respiration, making river oxygen fall sharply.')
 M('B4.17-05', 'In eutrophication, what uses up the oxygen in the water?',
   ['Bacteria decomposing dead plants and algae', 'Fish breathing faster', 'The fertiliser reacting with the water', 'Algae photosynthesising at the surface'],
   'Decomposers feed on the dead plants and algae, and their respiration uses up the oxygen.')
 T('B5.1-05', 'A polythene tunnel protects crops from wind and frost.', true,
-  'True. Like a glasshouse, it keeps crops warm and sheltered, which increases yield.')
+  'True. Transparent polythene tunnels let light in while trapping warmth and shielding crops from wind and frost, speeding growth and raising yield.')
 M('B5.2-05', 'A glasshouse is kept much too hot. What happens to the yield?',
   ['It falls, because enzymes are denatured', 'It rises, because reactions are faster', 'It stays the same', 'It rises, because the plants get more light'],
-  'Above the optimum temperature, the enzymes for photosynthesis start to denature.')
+  'Moderate warmth speeds photosynthesis, but excessive heat denatures plant enzyme active sites (and increases wilting), causing crop yield to fall.')
 MH('B5.3-05', 'A crop has yellow leaves and poor growth. Which mineral is most likely to be missing?',
   ['Nitrate', 'Sodium', 'Chloride', 'Carbonate'],
   'Nitrates are needed for making amino acids and proteins for growth. Fertiliser replaces them.')
@@ -2485,31 +2485,31 @@ M('B5.4-05', 'Why do farmers control pests?',
   'Pests feed on or damage crop plants, reducing biomass and marketable harvest yield; pests do not add soil minerals or speed up crop growth.')
 M('B5.5-05', 'Which gas makes bread dough rise?',
   ['Carbon dioxide', 'Oxygen gas', 'Ethanol vapour', 'Nitrogen gas'],
-  'Yeast respires and produces carbon dioxide, and the bubbles make the dough rise.')
+  'Yeast respires dough sugars to produce carbon dioxide bubbles that get trapped and expand during baking, while ethanol evaporates in the oven.')
 M('B5.7-05', 'What do Lactobacillus bacteria produce from the lactose in milk?',
   ['Lactic acid', 'Ethanol', 'Carbon dioxide', 'Glucose'],
-  'The bacteria ferment lactose to lactic acid, which sours and thickens the milk.')
+  '<i>Lactobacillus</i> bacteria ferment milk lactose anaerobically to lactic acid, lowering pH to clot milk into yoghurt; yeast makes ethanol and CO₂.')
 MH('B5.10-05', 'A farmer wants a wheat variety with a short stem and large grain. What is the first step?',
   ['Cross a short-stemmed plant with a large-grained one', 'Add extra nitrate fertiliser to all the wheat plants', 'Trim the stems of every wheat plant before harvesting', 'Wait several years for a random mutation to turn up'],
   'Selective breeding starts by choosing parents with the desired characteristics and breeding them together.')
 T('B5.11-05', 'In selective breeding, the best offspring are chosen and bred again over many generations.', true,
-  'True. Repeating the selection gradually makes the desired characteristic more common.')
+  'True. Choosing and breeding only offspring with the desired trait over many generations steadily increases the frequency of those favourable alleles.')
 M('B5.12-05', 'Which enzyme would you use to join a human gene into a cut plasmid?',
   ['Ligase', 'Restriction enzyme', 'Amylase', 'Protease'],
-  'Restriction enzymes cut DNA. Ligase joins pieces of DNA together.')
+  'DNA ligase joins the human gene and cut plasmid backbones into recombinant DNA, whereas restriction enzymes cut DNA and amylase/protease digest food.')
 T('B5.13-05', 'A plasmid can be used as a vector to carry a gene into a bacterium.', true,
   'True. Circular DNA plasmids (as well as viruses) act as vectors to transfer a desired gene into a host bacterium during genetic modification.')
 T('B5.14-05', 'Genetically modified bacteria can only make very small amounts of insulin.', false,
-  'False. Grown in a fermenter, they multiply quickly and make large amounts.')
+  'False. Genetically modified bacteria reproduce rapidly in huge numbers, allowing large quantities of pure human insulin to be manufactured for people with diabetes.');
 T('B5.15-05', 'Genetic modification can be used to make crop plants resistant to insect pests.', true,
-  'True. This can raise yield and reduce the need for pesticide.')
+  'True. Inserting an insect-resistance gene creates GM crops that suffer less pest damage, raising yield and reducing chemical insecticide spraying.')
 M('B5.16-05', 'A sheep is given a human gene so that its milk contains a human protein. What word describes this sheep?',
   ['Transgenic', 'Cloned', 'Selectively bred', 'Polygenic'],
   'Transgenic means genetic material has been transferred from one species to a different species.')
 /* 19 Nov 2026: extra questions on the narrower Single Award wording (still correct for everyone) */
 M('C2.19-06', 'Which of these is a <b>barrier method</b> of stopping iron rusting?',
   ['Oiling a bicycle chain', 'Bolting a block of magnesium to it', 'Adding more carbon to the iron', 'Attaching it to a copper plate'],
-  'Oil, grease, paint and plastic keep oxygen and water away from the iron.');
+  'Oil, grease, paint or plastic coats iron in a physical barrier keeping oxygen and water away; adding carbon makes steel, which still rusts.');
 
 /* ---- Diagnostic MCQ batch (BEST / Taber RSC / IOP Spark / Edexcel MS traps) ---- */
 MH('B1.1-11', 'Dry pea seeds in a sealed jar slowly take in oxygen and warm up slightly. Which statement best explains this?',
@@ -3259,3 +3259,66 @@ MH('B5.16-07', 'A scientist transfers an antifreeze gene from an Arctic fish int
 MH('B5.14-08', 'Why does inserting the human insulin gene into bacterial plasmids allow large amounts of human insulin to be manufactured?',
   ['GM bacteria reproduce very rapidly, copying the plasmid and expressing human insulin', 'Human pancreatic cells fuse directly with bacteria to form giant insulin-storing cells', 'Each bacterium makes one molecule of insulin and then stops dividing permanently', 'The inserted human gene turns bacterial cell walls directly into pure liquid insulin'],
   'Genetically modified bacteria divide rapidly so huge populations carry the human insulin gene on their plasmids and translate it into identical human insulin; bacteria do not fuse with human cells.');
+MH('B3.4-08', 'Pollen lands on a flower’s stigma, yet no seeds develop even though the ovules inside the ovary are healthy. Which failure best explains why fertilisation did not happen?',
+  ['No pollen tube grew down the style, so the male gamete nucleus never reached the ovule', 'The petals fell off after pollination, so sunlight could not reach the ovule to form a seed', 'No water entered the anthers, so the female gamete nucleus could not swim up the style', 'The stigma absorbed the ovule directly, preventing the male gamete from dividing by mitosis'],
+  'Pollination only places pollen on the stigma; a pollen tube must then grow down the style into the ovule so the male gamete nucleus can travel down and fuse with the female egg nucleus to form a seed.');
+MH('B1.1-12', 'A student classifies passing undigested dietary fibre out of the anus as "excretion". Why is the student’s classification biologically incorrect?',
+  ['Passing undigested waste is egestion; excretion removes metabolic waste made in cells', 'Passing undigested waste is respiration; excretion only removes excess liquid sweat', 'Passing undigested waste is assimilation; excretion only happens inside plant leaves', 'Passing undigested waste is osmoregulation; excretion only removes inhaled nitrogen'],
+  'Excretion removes waste products of chemical reactions inside cells (such as CO₂ and urea), whereas passing undigested food that never entered body cells is egestion.');
+MH('B1.2-11', 'A student groups Mucor (bread mould) with green plants because its hyphae have cell walls. Which combination of features proves Mucor is a fungus and NOT a plant?',
+  ['Chitin cell walls, no chloroplasts, and saprotrophic feeding by extracellular enzymes', 'Cellulose cell walls, green chloroplasts, and starch storage inside a large vacuole', 'Peptidoglycan cell walls, circular DNA without a nucleus, and binary fission division', 'Protein capsid coat without cytoplasm, reproducing only inside living host cells'],
+  'Fungi have chitin cell walls (not plant cellulose), lack chloroplasts so cannot photosynthesise, and feed saprotrophically by secreting enzymes onto organic matter.');
+MH('B2.2-08', 'A student claims green palisade leaf cells have chloroplasts instead of mitochondria because plants make their own glucose in daylight. What is wrong with this claim?',
+  ['Palisade cells have both chloroplasts to make glucose and mitochondria to respire 24 h', 'Palisade cells only use mitochondria at night and destroy all chloroplasts at sunset', 'Palisade cells respire inside their cellulose cell wall without needing mitochondria', 'Palisade cells absorb ATP directly from soil water so they never carry out respiration'],
+  'Plant cells possess BOTH chloroplasts (to synthesise glucose in light) and mitochondria (to release energy from glucose by aerobic respiration continuously day and night).');
+MH('B2.9-08', 'Three food extracts give these results: Extract 1 turns blue Biuret reagent purple; Extract 2 turns heated Benedict’s brick-red; Extract 3 turns iodine blue-black. Which row identifies Extracts 1, 2 and 3?',
+  ['Extract 1 = protein, Extract 2 = glucose, Extract 3 = starch', 'Extract 1 = glucose, Extract 2 = protein, Extract 3 = lipid', 'Extract 1 = starch, Extract 2 = glucose, Extract 3 = protein', 'Extract 1 = protein, Extract 2 = starch, Extract 3 = glucose'],
+  'Biuret turns blue to purple/lilac with protein; Benedict’s (heated) turns blue to brick-red with glucose; iodine turns orange-brown to blue-black with starch.');
+MH('B2.12-09', 'Amylase is cooled to 4 °C in Tube A and boiled at 85 °C in Tube B, then both tubes are returned to 37 °C and mixed with starch. What happens in each tube at 37 °C, and why?',
+  ['Tube A digests starch normally, whereas Tube B fails because 85 °C denatured active sites', 'Neither tube digests starch, because both 4 °C and 85 °C permanently kill enzyme cells', 'Tube B digests starch faster, whereas Tube A fails because 4 °C shattered active sites', 'Both tubes digest starch equally, because returning to 37 °C restores every active site'],
+  'Low temperature (4 °C) only lowers kinetic energy reversibly without altering the active site, whereas 85 °C irreversibly denatures the enzyme protein (never say "killed").');
+MH('B2.15-07', 'A Visking tubing bag containing concentrated sucrose solution is tied tightly and immersed in a beaker of pure water for 30 minutes. Why does the bag swell and become firm?',
+  ['Net movement of water molecules enters the bag across the partially permeable membrane', 'Sucrose molecules diffuse rapidly out through the membrane until concentrations match', 'Active transport pumps pure water into the bag using ATP released by sucrose molecules', 'Water molecules stop moving completely once they enter and bind permanently to sucrose'],
+  'Osmosis is the net movement of WATER molecules across a partially permeable membrane from dilute pure water into the concentrated sucrose solution (sucrose is too large to pass).');
+MH('B2.18-08', 'A willow sapling planted in 90 kg of dry soil gains 75 kg of biomass over five years, while the dry soil loses only 0.06 kg. Where did almost all of the tree’s new biomass come from?',
+  ['Carbon dioxide from the air and water absorbed by roots converted during photosynthesis', 'Dissolved organic humus and glucose absorbed directly from soil water through root hairs', 'Light energy converted directly into solid wood mass without needing atmospheric gases', 'Nitrogen gas absorbed directly through leaf stomata and turned into cellulose cell walls'],
+  'Photosynthesis builds glucose (and plant biomass) from atmospheric carbon dioxide and water using light energy; soil supplies water and tiny masses of mineral ions, not food.');
+MH('B2.31-08', 'In a lipase investigation, Tube 1 has oil + lipase at pH 8, and Tube 2 has oil + lipase + bile at pH 8. Both digest oil into fatty acids, yet Tube 2 reaches the end-point three times faster. Why?',
+  ['Bile emulsifies large oil drops into tiny droplets, increasing surface area for lipase', 'Bile contains a second lipid-digesting enzyme that hydrolyses oil alongside lipase', 'Bile lowers the pH strongly so lipase works under acidic stomach conditions faster', 'Bile converts insoluble fatty acids directly into glucose without needing any water'],
+  'Bile contains NO enzymes: it physically emulsifies large lipid globules into tiny droplets with a much larger total surface area so lipase digests lipids faster.');
+MH('B2.34-08', 'A student writes in an essay: "Breathing and aerobic respiration are the same process, and mitochondria create new energy for muscle contraction." Which correction fixes BOTH errors?',
+  ['Breathing ventilates the lungs, whereas respiration is a cell reaction releasing energy', 'Breathing happens inside mitochondria, whereas respiration creates fresh energy in blood', 'Breathing releases ATP from glucose, whereas respiration only ventilates the alveoli', 'Breathing only occurs in animals, whereas respiration creates energy out of pure oxygen'],
+  'Breathing is physical lung ventilation, whereas respiration is a chemical reaction in living cells; energy can never be created, only released/transferred from glucose to ATP.');
+MH('B2.47-07', 'During inhalation at rest, what is the correct causal chain linking respiratory muscles, thorax volume, pressure, and airflow?',
+  ['Diaphragm and external intercostals contract, thorax volume rises, pressure drops, air enters', 'Air rushes into the lungs first, pushing the ribs outward and forcing the diaphragm down', 'Diaphragm relaxes upward, thorax volume falls, pressure rises above atmospheric, air enters', 'Internal intercostals contract, thorax volume rises, lung pressure rises, forcing air inside'],
+  'Muscle contraction drives inhalation: external intercostals and diaphragm contract (flattening), increasing thorax volume and lowering lung pressure below atmospheric so air flows in.');
+MH('B2.48-08', 'A student analyses inhaled air (21% O₂, 0.04% CO₂, 78% N₂) and predicts exhaled air will contain "0% oxygen and 96% carbon dioxide". What are the actual approximate values in exhaled air?',
+  ['About 16% oxygen, 4% carbon dioxide, 78% nitrogen, and more water vapour', 'About 0% oxygen, 21% carbon dioxide, 78% nitrogen, and zero water vapour', 'About 21% oxygen, 4% carbon dioxide, 74% nitrogen, and less water vapour', 'About 4% oxygen, 78% carbon dioxide, 16% nitrogen, and more water vapour'],
+  'Only part of inhaled oxygen diffuses into blood, so exhaled air still holds ~16% O₂ (with ~4% CO₂, unchanged ~78% N₂, and saturated water vapour).');
+MH('B2.65-07', 'On a standard front-view diagram of the mammalian heart, Chamber W lies on the right side of the printed page and has the thickest muscular wall. What is Chamber W, and where does it pump blood?',
+  ['Left ventricle: pumps oxygenated blood at high pressure through the aorta to the body', 'Right ventricle: pumps deoxygenated blood at low pressure through the pulmonary artery', 'Left atrium: pumps deoxygenated blood across a valve straight into the pulmonary vein', 'Right atrium: pumps oxygenated blood at high pressure through the vena cava to lungs'],
+  'Heart diagrams face you like a patient’s chest, so the left ventricle appears on the right of the page; its thick muscular wall generates high pressure to pump blood round the whole body.');
+MH('B2.93-08', 'On a hot afternoon, a runner’s face looks flushed and warm. Which statement accurately explains how skin blood vessels increase heat loss (avoiding the classic exam trap)?',
+  ['Arterioles supplying skin capillaries dilate (vasodilation), increasing surface blood flow', 'Skin capillaries themselves contract their muscle walls and migrate closer to the epidermis', 'Skin capillaries dilate using smooth muscle and move physically upwards towards sweat pores', 'Arterioles supplying skin capillaries constrict (vasoconstriction), trapping blood near skin'],
+  'Capillaries are one-cell-thick tubes with NO muscle and NEVER move closer to the skin; muscular arterioles dilate (vasodilation) so more warm blood flows through surface capillary loops.');
+MH('B2.85-07', 'A coleoptile shoot tip is illuminated from the right side only and bends towards the light within hours. How does auxin cause this positive phototropic bending?',
+  ['Auxin accumulates on the shaded left side and stimulates faster cell elongation there', 'Auxin accumulates on the lit right side and destroys cells so the right side shrinks', 'Auxin accumulates on the lit right side and stimulates faster cell division by meiosis', 'Auxin breaks down completely on the shaded side so shaded cells contract and pull right'],
+  'In shoots, auxin moves to the shaded side and stimulates greater cell ELONGATION on the shaded side than on the lit side, bending the growing shoot towards the light.');
+MH('B3.22-08', 'Huntington’s disease is caused by a dominant allele (H), yet fewer than 1 in 10 000 people in a population have the condition. What misconception does this fact disprove?',
+  ['It disproves that dominant alleles are always more common in a population than recessive ones', 'It disproves that one copy of a dominant allele is expressed in a heterozygote (Hh) phenotype', 'It disproves that recessive alleles (h) require two copies (hh) to show in the phenotype', 'It disproves that alleles are inherited equally from both biological parents at fertilisation'],
+  '"Dominant" only means one copy masks the recessive allele in a heterozygote (Hh); it says nothing about allele frequency — a dominant allele can be very rare in a population.');
+MH('B3.29-08', 'How do the cells produced by <b>mitosis</b> in human skin compare with the cells produced by <b>meiosis</b> in human testes?',
+  ['Mitosis makes 2 genetically identical diploid cells; meiosis makes 4 varied haploid gametes', 'Mitosis makes 4 genetically varied haploid cells; meiosis makes 2 identical diploid gametes', 'Mitosis makes 2 genetically varied haploid cells; meiosis makes 4 identical diploid cells', 'Mitosis and meiosis both make 4 diploid cells, differing only in how fast DNA replicates'],
+  'Mitosis divides once to form 2 genetically identical diploid (46-chromosome) body cells for growth/repair; meiosis divides twice to form 4 genetically different haploid (23-chromosome) gametes.');
+MH('B3.39-08', 'After an Incomplete 3-day antibiotic course, a patient’s bacterial infection returns and no longer responds to that antibiotic. How did antibiotic resistance increase in the bacterial population?',
+  ['A random resistant mutant already existed, survived the antibiotic, and reproduced rapidly', 'Exposure to the antibiotic taught individual bacteria how to design a new resistance gene', 'The patient’s white blood cells became resistant to the antibiotic and protected bacteria', 'All bacteria mutated identically on purpose as soon as they detected the antibiotic dose'],
+  'Mutations arise randomly BEFORE antibiotic exposure; the antibiotic acts as a selection pressure killing non-resistant bacteria, leaving resistant mutants without competition to multiply.');
+MH('B4.2-09', 'To estimate daisy abundance across a 50 m × 50 m sports field, a student throws three quadrats over their shoulder near the gate where daisies look brightest. Identify TWO flaws and their fix.',
+  ['Throwing near daisies is biased and 3 is too few; use random grid coordinates and ≥10 quadrats', 'Quadrats only work in water and 50 m is too big; count every daisy on the whole field by eye', 'Throwing backwards is truly random, so the student only needed to use a larger 10 m quadrat', 'Daisies move between throws, so the student should place 3 quadrats in a neat straight row'],
+  'Aiming or throwing by hand introduces human sampling bias and 3 samples are unrepresentative; generate random x,y grid coordinates with a tape-measure grid and place many (≥10) quadrats.');
+MH('B4.17-07', 'Nitrate fertiliser leaches from farmland into a slow-moving lake, and two weeks later dead fish float on the surface. What actually killed the fish during eutrophication?',
+  ['Algal bloom blocked light, plants died, and aerobic decomposers depleted dissolved oxygen', 'Nitrate ions acted as a direct chemical poison binding irreversibly to fish gill filaments', 'Underwater plants photosynthesised too fast and poisoned the lake with excess pure oxygen', 'Surface algae ate all the fish directly after mutating into carnivorous protoctist colonies'],
+  'Nitrates are not a direct fish poison: algal bloom blocks light → submerged plants die → aerobic bacteria decompose dead plants and consume dissolved O₂ → fish suffocate.');
+MH('B5.13-08', 'In genetic modification to insert a human gene into a bacterial plasmid vector, students often swap the two enzymes required. Which row states the exact roles of both enzymes?',
+  ['Restriction enzyme cuts DNA at specific base sequences; DNA ligase joins sticky ends together', 'DNA ligase cuts the human gene out of chromosome DNA; restriction enzyme glues plasmid rings', 'Amylase digests the bacterial nuclear envelope; protease joins amino acids onto the plasmid', 'Restriction enzyme replicates the whole bacterial chromosome; DNA ligase digests cell walls'],
+  'Restriction enzymes act as molecular scissors cutting DNA/plasmids at specific recognition sequences, while DNA ligase acts as molecular glue joining the gene into the opened plasmid.');

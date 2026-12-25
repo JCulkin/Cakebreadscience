@@ -864,6 +864,126 @@
       "da": false,
       "course": "SA+DA",
       "marks": 7
+    },
+    {
+      "id": "P6b-09",
+      "title": "Comparing magnetically hard and soft materials and evaluating field-mapping methods",
+      "spec": [
+        "P6.4",
+        "P6.6",
+        "P6.7"
+      ],
+      "level": "stretch",
+      "stimulus": "A student tests two unlabelled metal rods (Rod X and Rod Y) inside a d.c. coil carrying current, counting paperclips picked up while the current is ON and after the current is switched OFF.",
+      "table": {
+        "headers": [
+          "Metal rod",
+          "Paperclips held with current ON",
+          "Paperclips still held with current OFF"
+        ],
+        "rows": [
+          [
+            "Rod X",
+            "18",
+            "0"
+          ],
+          [
+            "Rod Y",
+            "9",
+            "8"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Deduce",
+          "spec": [
+            "P6.4"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Identify which rod is <b>magnetically soft iron</b> and which is <b>magnetically hard steel</b>, giving a reason from the table.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>Rod X = soft iron</b> because it magnetises strongly while current flows (18 clips) and <b>loses its magnetism immediately</b> when switched off (0 clips)"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Rod Y = hard steel</b> because it <b>retains its magnetism permanently</b> after the current is switched off (8 clips)"
+              }
+            ],
+            "accept": [
+              "X suitable for electromagnet core; Y suitable for permanent bar magnet"
+            ],
+            "reject": [
+              "swapping X and Y",
+              "calling physically soft/bendy the meaning of magnetically soft"
+            ],
+            "ora": "Accept clear paired explanation"
+          }
+        },
+        {
+          "label": "b",
+          "command": "Evaluate",
+          "spec": [
+            "P6.6",
+            "P6.7"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 5,
+          "text": "Two permanent bar magnets are placed 5 cm apart with the <b>North pole of one facing the South pole of the other</b>. Describe how to map the magnetic field pattern between them using a <b>plotting compass</b>, and evaluate <b>one advantage and one limitation</b> of using <b>iron filings</b> instead of a plotting compass.",
+          "markScheme": {
+            "rule": "5 marks (3 for compass method + 2 for filings evaluation)",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Place the magnets on white paper, put a small <b>plotting compass</b> near the North pole, and mark a pencil dot at both ends (tip and tail) of the needle"
+              },
+              {
+                "code": "MP2",
+                "text": "Move the compass so its tail sits on the previous tip dot, mark the new tip dot, repeat across to the South pole, and join dots smoothly with an <b>arrow from N to S</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "Repeat from several starting positions to show <b>parallel, equally spaced uniform field lines</b> directly between the opposite poles (curving outwards at edges)"
+              },
+              {
+                "code": "MP4",
+                "text": "<b>Iron filings advantage:</b> reveals the <b>entire field shape and line spacing (field strength) quickly</b> all at once when card is tapped gently"
+              },
+              {
+                "code": "MP5",
+                "text": "<b>Iron filings limitation:</b> filings <b>cannot show the direction</b> of the magnetic field (no N → S arrows), and clump/stick if magnets are too weak or strong"
+              }
+            ],
+            "accept": [
+              "field lines never cross one another"
+            ],
+            "reject": [
+              "arrows drawn from South to North outside the magnets"
+            ],
+            "ignore": [
+              "safety goggles for filings unless extra to MP5"
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 7
     }
   ]
 }

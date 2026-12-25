@@ -860,6 +860,146 @@
       "da": false,
       "course": "MIXED",
       "marks": 7
+    },
+    {
+      "id": "C4c-08",
+      "title": "Evaluating alkane combustion-product apparatus and photochemical halogenation",
+      "spec": [
+        "C4.12",
+        "C4.19",
+        "C4.20",
+        "C4.21",
+        "C4.22"
+      ],
+      "level": "stretch",
+      "stimulus": "Exhaust gases from a small butane (<b>C₄H₁₀</b>) burner are drawn by a pump first through a U-tube cooled in crushed ice containing white powder A, and second through a test tube containing colourless solution B. Separately, ethane gas is mixed with bromine vapour under two lighting conditions.",
+      "table": {
+        "headers": [
+          "Apparatus stage / Tube",
+          "Reagent / Condition",
+          "Observation recorded"
+        ],
+        "rows": [
+          [
+            "Ice-cooled U-tube",
+            "White anhydrous copper(II) sulfate (Powder A)",
+            "Turns blue"
+          ],
+          [
+            "Second bubbling tube",
+            "Colourless limewater (Solution B)",
+            "Turns milky white, then clears on long bubbling"
+          ],
+          [
+            "Ethane + Br₂ (Tube 1)",
+            "Kept in dark cupboard at 25 °C",
+            "Stays red-brown"
+          ],
+          [
+            "Ethane + Br₂ (Tube 2)",
+            "Irradiated with ultraviolet (UV) lamp",
+            "Decolourises; misty acidic fumes of HBr detected"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": [
+            "C4.19",
+            "C4.20",
+            "C4.21"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Explain why butane (<b>C₄H₁₀</b>) is classified as a <b>saturated</b> hydrocarbon, and give the condensed structural formulae of the <b>two</b> alkanes with molecular formula <b>C₄H₁₀</b>.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Contains <b>only carbon–carbon single covalent bonds (C–C)</b> (no double/multiple bonds) and only C and H atoms"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>CH₃CH₂CH₂CH₃</b> (butane)"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>CH₃CH(CH₃)CH₃</b> or <b>(CH₃)₃CH</b> (methylpropane)"
+              }
+            ],
+            "accept": [
+              "displayed diagrams showing all C–H bonds for MP2/MP3"
+            ],
+            "reject": [
+              "contains maximum atoms without mentioning single bonds",
+              "C₄H₁₀ repeated twice"
+            ],
+            "ignore": [
+              "isomer terminology on SA"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Evaluate",
+          "spec": [
+            "C4.12",
+            "C4.22"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 5,
+          "text": "Evaluate why the U-tube MUST be placed <b>before</b> the limewater tube in the combustion experiment (and what the two observations prove), and write the <b>balanced equation</b> for the reaction in <b>Ethane + Br₂ (Tube 2)</b>, explaining why UV light is required and why this proves substitution rather than addition.",
+          "markScheme": {
+            "rule": "5 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Powder A turning blue proves <b>water (H₂O)</b> formed (from H in butane), and limewater turning milky proves <b>carbon dioxide (CO₂)</b> formed (from C in butane)"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Sequence evaluation:</b> limewater is an <b>aqueous solution</b>, so putting limewater first would carry water vapour from the limewater into the U-tube, invalidating the water test"
+              },
+              {
+                "code": "MP3",
+                "text": "Ethane + Br₂ balanced equation: <b>C₂H₆ + Br₂ → C₂H₅Br + HBr</b> (forming bromoethane and hydrogen bromide)"
+              },
+              {
+                "code": "MP4",
+                "text": "<b>UV radiation</b> provides the energy needed to break the Br–Br bond / overcome activation energy since saturated alkanes are unreactive in the dark"
+              },
+              {
+                "code": "MP5",
+                "text": "<b>Proof of substitution:</b> one H atom in C₂H₆ is replaced by Br, producing <b>two products including acidic HBr fumes</b> (an addition reaction would form a single product with no HBr)"
+              }
+            ],
+            "accept": [
+              "CH₃CH₂Br for C₂H₅Br"
+            ],
+            "reject": [
+              "C₂H₆ + Br₂ → C₂H₄Br₂ + H₂"
+            ],
+            "ignore": [
+              "further polysubstitution unless accurate"
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "MIXED",
+      "marks": 8
     }
   ]
 }

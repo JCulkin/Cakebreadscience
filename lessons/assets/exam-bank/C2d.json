@@ -211,7 +211,7 @@
     },
     {
       "id": "C2d-03",
-      "title": "Rusting of iron and sacrificial protection",
+      "title": "Rusting of iron and rust prevention",
       "spec": [
         "C2.18",
         "C2.19"
@@ -863,6 +863,156 @@
       "da": false,
       "course": "SA+DA",
       "marks": 6
+    },
+    {
+      "id": "C2d-09",
+      "title": "Evaluating metal displacement calorimetry data, OIL RIG redox and corrosion protection",
+      "spec": [
+        "C2.16",
+        "C2.18",
+        "C2.19",
+        "C2.20",
+        "C2.21"
+      ],
+      "level": "stretch",
+      "stimulus": "Excess powdered metals W, X, Y and Z are added separately to 25 cm³ portions of 0.50 mol/dm³ copper(II) sulfate solution in an insulated cup.",
+      "table": {
+        "headers": [
+          "Powdered metal added",
+          "Initial temp (°C)",
+          "Maximum temp (°C)",
+          "Temp rise ΔT (°C)",
+          "Solid observed"
+        ],
+        "rows": [
+          [
+            "Metal W (Magnesium)",
+            "20.0",
+            "48.5",
+            "+28.5",
+            "Red-brown solid; blue fades"
+          ],
+          [
+            "Metal X (Zinc)",
+            "20.0",
+            "37.0",
+            "+17.0",
+            "Red-brown solid; blue fades"
+          ],
+          [
+            "Metal Y (Silver)",
+            "20.0",
+            "20.0",
+            "0.0",
+            "No change; solution stays blue"
+          ],
+          [
+            "Metal Z (Iron)",
+            "20.0",
+            "29.5",
+            "+9.5",
+            "Red-brown solid; pale green solution"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Write",
+          "spec": [
+            "C2.16",
+            "C2.20"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Write the <b>ionic equation</b> for zinc reacting with copper(II) sulfate solution, and explain in terms of <b>electron transfer</b> why zinc acts as the <b>reducing agent</b>.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Ionic equation: <b>Zn + Cu²⁺ → Zn²⁺ + Cu</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Cu²⁺ ions gain electrons</b> (Cu²⁺ + 2e⁻ → Cu), so Cu²⁺ is reduced"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Zinc atoms donate / lose electrons</b> to Cu²⁺ (causing Cu²⁺ to be reduced), so Zn is the <b>reducing agent</b> (and is itself oxidised)"
+              }
+            ],
+            "accept": [
+              "OIL RIG stated alongside electron loss by Zn and gain by Cu²⁺"
+            ],
+            "reject": [
+              "SO₄²⁻ included in the ionic equation",
+              "zinc ions lose electrons (zinc ATOMS lose electrons)"
+            ],
+            "ignore": [
+              "state symbols unless wrong"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Evaluate",
+          "spec": [
+            "C2.16",
+            "C2.19",
+            "C2.21"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 5,
+          "text": "Use the ΔT data to place <b>W, X, Y, Z and copper</b> in full reactivity order, explain why <b>excess powdered</b> metal and the <b>same CuSO₄ volume/concentration</b> were essential for a fair test, and evaluate which metal from the table could provide <b>sacrificial protection</b> for an underground iron (Metal Z) pipeline.",
+          "markScheme": {
+            "rule": "5 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Full reactivity order (most to least reactive): <b>W (Mg) > X (Zn) > Z (Fe) > copper (Cu) > Y (Ag)</b> (larger ΔT = greater reactivity difference above Cu; Y below Cu since ΔT = 0)"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Excess powdered metal</b> ensures <b>all Cu²⁺ ions react completely and rapidly</b> so ΔT reflects the full enthalpy change rather than running out of metal or slow cooling losses"
+              },
+              {
+                "code": "MP3",
+                "text": "Same <b>volume and concentration of CuSO₄</b> keeps the <b>number of moles of Cu²⁺ reacting (and solution mass heated)</b> constant"
+              },
+              {
+                "code": "MP4",
+                "text": "Select <b>Metal W (magnesium) or Metal X (zinc)</b> blocks attached to the iron pipeline"
+              },
+              {
+                "code": "MP5",
+                "text": "Because W and X are <b>more reactive than iron (Z)</b>, they <b>lose electrons / oxidise preferentially instead of iron</b> (whereas Y/Cu are less reactive and would speed up iron rusting)"
+              }
+            ],
+            "accept": [
+              "accept reverse order if clearly labelled least to most reactive"
+            ],
+            "reject": [
+              "choosing silver or copper for sacrificial protection"
+            ],
+            "ignore": [
+              "painting underground pipe"
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 8
     }
   ]
 }

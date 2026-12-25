@@ -708,6 +708,131 @@
       "da": false,
       "course": "SA+DA",
       "marks": 7
+    },
+    {
+      "id": "P4c-08",
+      "title": "Evaluating winch power, gravitational potential energy and frictional energy dissipation",
+      "spec": [
+        "P4.11",
+        "P4.13",
+        "P4.14",
+        "P4.15",
+        "P4.16",
+        "P4.17"
+      ],
+      "level": "stretch",
+      "stimulus": "An electric warehouse winch lifts a <b>150 kg</b> crate vertically through <b>8.0 m</b> at steady speed in <b>6.0 s</b>. A joulemeter records <b>16 000 J</b> of electrical energy supplied to the winch motor. Take <b>g = 10 N/kg</b>.",
+      "table": {
+        "headers": [
+          "Crate mass (kg)",
+          "Vertical height lifted (m)",
+          "Time taken (s)",
+          "Electrical energy input (J)"
+        ],
+        "rows": [
+          [
+            "150",
+            "8.0",
+            "6.0",
+            "16 000"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": [
+            "P4.13",
+            "P4.16",
+            "P4.17"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 3,
+          "text": "Calculate the <b>gravitational potential energy (GPE)</b> gained by the crate and the <b>useful mechanical output power</b> of the winch.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "ΔGPE = m × g × h = 150 × 10 × 8.0 = <b>12 000 J</b> (12 kJ)"
+              },
+              {
+                "code": "MP2",
+                "text": "Useful power P = W ÷ t = 12 000 ÷ 6.0"
+              },
+              {
+                "code": "MP3",
+                "text": "Useful power = <b>2000 W</b> (2.0 kW)"
+              }
+            ],
+            "accept": [
+              "12 000 J and 2000 W"
+            ],
+            "reject": [
+              "using 16 000 ÷ 6.0 = 2667 W (that is electrical input power, not useful output power)"
+            ],
+            "ecf": "Allow MP2/MP3 = candidate’s GPE ÷ 6.0"
+          }
+        },
+        {
+          "label": "b",
+          "command": "Evaluate",
+          "spec": [
+            "P4.11",
+            "P4.14",
+            "P4.15"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 5,
+          "text": "Account quantitatively for the difference between the <b>16 000 J</b> electrical input and the crate’s GPE gain, and calculate the <b>maximum impact speed</b> of the crate if the cable snapped at <b>8.0 m</b> height (explaining why the real impact speed would be slightly lower).",
+          "markScheme": {
+            "rule": "5 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "16 000 − 12 000 = <b>4000 J</b> of energy is dissipated to the <b>thermal store of the surroundings</b> (heating in motor coils and work done against pulley friction)"
+              },
+              {
+                "code": "MP2",
+                "text": "Equating GPE lost to maximum KE gained: <b>½ × m × v² = 12 000</b> → ½ × 150 × v² = 12 000"
+              },
+              {
+                "code": "MP3",
+                "text": "Algebraic rearrangement: v² = (2 × 12 000) ÷ 150 = <b>160</b>"
+              },
+              {
+                "code": "MP4",
+                "text": "Maximum theoretical speed v = √160 = <b>12.6 m/s</b> (accept 12.65 or 13 m/s)"
+              },
+              {
+                "code": "MP5",
+                "text": "Real impact speed is slightly lower because <b>work is done against air resistance</b> during the fall, transferring some GPE to thermal energy of the air"
+              }
+            ],
+            "accept": [
+              "v = √(2gh) = √(2 × 10 × 8.0) = √160 = 12.6 m/s"
+            ],
+            "reject": [
+              "using 16 000 J in ½mv² (motor heat is not stored as GPE in the crate)",
+              "forgetting square root (160 m/s)"
+            ],
+            "ecf": "Allow MP2–MP4 using candidate’s GPE from part (a)"
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 8
     }
   ]
 }

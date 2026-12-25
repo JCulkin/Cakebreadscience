@@ -679,6 +679,147 @@
       "da": true,
       "course": "DA",
       "marks": 7
+    },
+    {
+      "id": "C2g-08",
+      "title": "Deducing three unknown ionic compounds and evaluating chemical test precautions",
+      "spec": [
+        "C2.45",
+        "C2.46",
+        "C2.47",
+        "C2.48",
+        "C2.49",
+        "C2.50"
+      ],
+      "level": "stretch",
+      "stimulus": "Three unlabelled white solids (<b>Compound X, Compound Y and Compound Z</b>) are dissolved in pure water and subjected to qualitative chemical tests.",
+      "table": {
+        "headers": [
+          "Compound",
+          "Flame test / NaOH(aq) test",
+          "Dilute HCl + BaCl₂(aq)",
+          "Dilute HNO₃ + AgNO₃(aq)"
+        ],
+        "rows": [
+          [
+            "Compound X",
+            "Lilac flame; no precipitate with NaOH",
+            "No change",
+            "Cream precipitate"
+          ],
+          [
+            "Compound Y",
+            "No flame colour; pungent gas on warming with NaOH turns damp red litmus blue",
+            "White precipitate",
+            "No change"
+          ],
+          [
+            "Compound Z",
+            "Brick-red (orange-red) flame",
+            "Fizzing with dilute HCl alone; gas turns limewater milky",
+            "—"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Describe",
+          "spec": [
+            "C2.49",
+            "C2.50"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Before dissolving the solids, the chemist checks the wash bottle liquid: describe <b>one chemical test</b> to prove the liquid contains water, and <b>one physical test</b> to prove the water is completely <b>pure</b>.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Chemical test for presence of water: add to <b>white anhydrous copper(II) sulfate</b> → turns <b>blue</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Physical test for purity of water: measure its <b>boiling point = sharply 100 °C</b> (or freezing/melting point = sharply 0 °C)"
+              }
+            ],
+            "accept": [
+              "anhydrous cobalt(II) chloride paper blue to pink ONLY as secondary note; prefer anhydrous copper(II) sulfate per spec C2.49"
+            ],
+            "reject": [
+              "swapping chemical presence test with physical purity test"
+            ],
+            "ignore": [
+              "pH 7 (dissolved salts like NaCl also give pH 7)"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Evaluate",
+          "spec": [
+            "C2.45",
+            "C2.46",
+            "C2.47",
+            "C2.48"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 6,
+          "text": "Deduce the full chemical names (and formulae) of <b>Compounds X, Y and Z</b> from the table, and explain why <b>dilute nitric acid</b> (and NOT dilute hydrochloric acid) must be added before silver nitrate when testing for halide ions.",
+          "markScheme": {
+            "rule": "6 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>Compound X = potassium bromide (KBr)</b> (lilac flame = K⁺; cream AgBr precipitate = Br⁻)"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Compound Y = ammonium sulfate ((NH₄)₂SO₄)</b> (NH₃ gas turning damp red litmus blue = NH₄⁺; white BaSO₄ precipitate = SO₄²⁻)"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Compound Z = calcium carbonate (CaCO₃)</b> (brick-red/orange-red flame = Ca²⁺; CO₂ with HCl turning limewater milky = CO₃²⁻) — note tested directly as solid with HCl"
+              },
+              {
+                "code": "MP4",
+                "text": "Acidifying before AgNO₃ removes any <b>carbonate ions (CO₃²⁻)</b> (or hydroxide ions)"
+              },
+              {
+                "code": "MP5",
+                "text": "Otherwise carbonate ions would react with Ag⁺ to form a <b>false-positive white precipitate of silver carbonate (Ag₂CO₃)</b>"
+              },
+              {
+                "code": "MP6",
+                "text": "<b>Hydrochloric acid cannot be used</b> because HCl introduces <b>chloride ions (Cl⁻)</b>, which always give a white AgCl precipitate regardless of the sample"
+              }
+            ],
+            "accept": [
+              "correct names alone earn MP1–MP3 if formulae omitted, unless wrong formula written"
+            ],
+            "reject": [
+              "NH₄SO₄ without brackets/2 if formula given",
+              "yellow precipitate for bromide (iodide is yellow)"
+            ],
+            "ignore": [
+              "cleaning nichrome wire in HCl"
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 8
     }
   ]
 }

@@ -755,6 +755,155 @@
       "da": false,
       "course": "MIXED",
       "marks": 7
+    },
+    {
+      "id": "C2b-08",
+      "title": "Evaluating Group 7 boiling-point trends, displacement evidence and halogen reactivity",
+      "spec": [
+        "C1.48",
+        "C2.5",
+        "C2.6",
+        "C2.7"
+      ],
+      "level": "stretch",
+      "stimulus": "The table shows physical properties of four Group 7 halogens and observations when aqueous chlorine, bromine and iodine are mixed with potassium halide solutions.",
+      "table": {
+        "headers": [
+          "Halogen",
+          "Room-temp appearance",
+          "Boiling point (°C)",
+          "Reacts with KBr(aq)?",
+          "Reacts with KI(aq)?"
+        ],
+        "rows": [
+          [
+            "Chlorine (Cl₂)",
+            "Pale green gas",
+            "−34",
+            "Yes (turns orange)",
+            "Yes (turns brown)"
+          ],
+          [
+            "Bromine (Br₂)",
+            "Red-brown liquid",
+            "+59",
+            "—",
+            "Yes (turns brown)"
+          ],
+          [
+            "Iodine (I₂)",
+            "Grey-black solid",
+            "+184",
+            "No change",
+            "—"
+          ],
+          [
+            "Astatine (At₂)",
+            "Predicted solid",
+            "Predicted ~335",
+            "?",
+            "?"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Predict",
+          "spec": [
+            "C2.5",
+            "C2.6"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Predict the <b>colour and physical state</b> of astatine at room temperature, and state what would be observed if <b>astatine</b> were added to aqueous potassium bromide (<b>KBr</b>).",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Astatine appearance: <b>black / very dark grey solid</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "With KBr(aq): <b>no reaction / no colour change</b> (because astatine is less reactive than bromine)"
+              }
+            ],
+            "accept": [
+              "dark solid"
+            ],
+            "reject": [
+              "turns orange / displaces bromine",
+              "gas or liquid"
+            ],
+            "ignore": [
+              "radioactivity of astatine"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Evaluate",
+          "spec": [
+            "C1.48",
+            "C2.7"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 6,
+          "text": "Write the <b>ionic equation</b> for chlorine reacting with aqueous potassium iodide, and explain carefully:<br>• why boiling points <b>increase</b> down Group 7 (−34 °C → +184 °C), whereas<br>• chemical reactivity <b>decreases</b> down Group 7 (Cl₂ > Br₂ > I₂).",
+          "markScheme": {
+            "rule": "6 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Ionic equation: <b>Cl₂ + 2I⁻ → 2Cl⁻ + I₂</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Boiling-point trend:</b> halogens exist as simple diatomic molecules (X₂); going down Group 7, <b>relative molecular mass / molecule size increases</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "Larger molecules have <b>stronger intermolecular forces of attraction</b> between X₂ molecules, requiring <b>more thermal energy</b> to separate them"
+              },
+              {
+                "code": "MP4",
+                "text": "<b>Reactivity trend:</b> when halogens react they <b>gain 1 electron</b> into their outer shell to form X⁻ ions"
+              },
+              {
+                "code": "MP5",
+                "text": "Going down Group 7, atoms have <b>more occupied electron shells</b>, so the outer shell is <b>further from the positive nucleus</b> and more shielded"
+              },
+              {
+                "code": "MP6",
+                "text": "This weakens the <b>electrostatic attraction for an incoming electron</b>, so electrons are gained less easily down the group"
+              }
+            ],
+            "accept": [
+              "full balanced symbol equation Cl₂ + 2KI → 2KCl + I₂ earns max 0 on MP1 since ionic equation asked, unless ionic also given"
+            ],
+            "reject": [
+              "covalent X–X bonds break when halogens boil",
+              "halogens lose outer electrons when reacting"
+            ],
+            "ignore": [
+              "spectator K⁺ ions if crossed out"
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "MIXED",
+      "marks": 8
     }
   ]
 }

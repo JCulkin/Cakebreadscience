@@ -884,6 +884,148 @@
       "da": false,
       "course": "SA+DA",
       "marks": 5
+    },
+    {
+      "id": "C1d-10",
+      "title": "Evaluating Period 3 element data: electronic configurations, conductivity and acid–base oxides",
+      "spec": [
+        "C1.19",
+        "C1.20",
+        "C1.22",
+        "C1.23",
+        "C1.24"
+      ],
+      "level": "stretch",
+      "stimulus": "The table shows experimental observations for four elements in Period 3 of the Periodic Table (labelled <b>J, K, L and M</b>).",
+      "table": {
+        "headers": [
+          "Element",
+          "Atomic number",
+          "Electrical conductivity of solid",
+          "pH of aqueous solution formed when oxide meets water"
+        ],
+        "rows": [
+          [
+            "J",
+            "11",
+            "High",
+            "13"
+          ],
+          [
+            "K",
+            "12",
+            "High",
+            "9 (sparingly soluble)"
+          ],
+          [
+            "L",
+            "16",
+            "None (insulator)",
+            "2"
+          ],
+          [
+            "M",
+            "18",
+            "None (gas at room temp)",
+            "Forms no oxide"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Write",
+          "spec": [
+            "C1.19",
+            "C1.22"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Write the <b>electronic configurations</b> of elements <b>J, L and M</b>, and state how each electronic configuration confirms that all three elements belong to <b>Period 3</b>.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>J = 2, 8, 1</b> and <b>L = 2, 8, 6</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>M = 2, 8, 8</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "All three atoms have <b>3 occupied electron shells</b>, which equals the Period number (Period 3)"
+              }
+            ],
+            "accept": [
+              "2.8.1, 2.8.6, 2.8.8"
+            ],
+            "reject": [
+              "3 electrons in outer shell means Period 3 (outer electrons give Group, occupied shells give Period)"
+            ],
+            "ignore": [
+              "naming Na, S, Ar unless contradicting configs"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Evaluate",
+          "spec": [
+            "C1.20",
+            "C1.23",
+            "C1.24"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 5,
+          "text": "Use the table and electronic structure to classify <b>J, K, L and M</b> as metals or non-metals, explain the contrast in oxide pH between <b>J/K</b> and <b>L</b>, explain why <b>M</b> forms no oxide, and predict how an element directly below <b>J</b> in Period 4 would behave.",
+          "markScheme": {
+            "rule": "5 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>J and K are metals</b> (conduct electricity as solids, Groups 1 & 2); <b>L and M are non-metals</b> (electrical insulators, Groups 6 & 0)"
+              },
+              {
+                "code": "MP2",
+                "text": "Metal oxides (J and K: Na₂O, MgO) are <b>basic</b> (dissolve to form alkaline solutions pH > 7)"
+              },
+              {
+                "code": "MP3",
+                "text": "Non-metal oxides (L: SO₂/SO₃) are <b>acidic</b> (dissolve in water to form acidic solutions pH < 7, pH 2)"
+              },
+              {
+                "code": "MP4",
+                "text": "M (argon, Group 0) already has a <b>stable full outer shell of 8 electrons</b>, so it does not easily lose, gain or share electrons to form an oxide"
+              },
+              {
+                "code": "MP5",
+                "text": "The Period 4 element below J (potassium, <b>2, 8, 8, 1</b>) also has <b>1 outer-shell electron</b> so it conducts electricity, reacts similarly (even more vigorously), and forms a strongly basic/alkaline oxide (pH ~13–14)"
+              }
+            ],
+            "accept": [
+              "identifying J=Na, K=Mg, L=S, M=Ar"
+            ],
+            "reject": [
+              "non-metal oxides are basic"
+            ],
+            "ora": "Accept clear metal vs non-metal oxide comparison"
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 8
     }
   ]
 }

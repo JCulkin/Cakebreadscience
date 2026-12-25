@@ -822,6 +822,147 @@
       "da": false,
       "course": "SA+DA",
       "marks": 7
+    },
+    {
+      "id": "P1c-09",
+      "title": "Classifying forces on a braking car and evaluating Highway Code stopping-distance data",
+      "spec": [
+        "P1.12",
+        "P1.16",
+        "P1.19",
+        "P1.20"
+      ],
+      "level": "stretch",
+      "stimulus": "A road-safety engineer records the thinking distance and braking distance of the same test car on a dry tarmac track at four speeds.",
+      "table": {
+        "headers": [
+          "Initial speed (m/s)",
+          "Thinking distance (m)",
+          "Braking distance (m)",
+          "Total stopping distance (m)"
+        ],
+        "rows": [
+          [
+            "10",
+            "6.0",
+            "7.5",
+            "13.5"
+          ],
+          [
+            "20",
+            "12.0",
+            "30.0",
+            "42.0"
+          ],
+          [
+            "30",
+            "18.0",
+            "67.5",
+            "85.5"
+          ],
+          [
+            "40",
+            "24.0",
+            "",
+            ""
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Identify",
+          "spec": [
+            "P1.12",
+            "P1.16"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Identify <b>three different types of force</b> acting on the car while it is braking to a stop on a horizontal road, stating the direction in which each force acts.",
+          "markScheme": {
+            "rule": "3 marks (1 per named force + correct direction)",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>Gravitational force (weight)</b> acting vertically <b>downwards</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Normal contact (reaction) force</b> from the road acting vertically <b>upwards</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Friction</b> (from brakes/road) and/or <b>air resistance (drag)</b> acting horizontally <b>backwards</b> (opposing motion)"
+              }
+            ],
+            "accept": [
+              "electrostatic force mentioned only if contrasted as non-contact not significant here; thrust = 0 once foot off accelerator"
+            ],
+            "reject": [
+              "upthrust in water",
+              "forward force of motion (velocity is not a force)"
+            ],
+            "ignore": [
+              "engine thrust unless driver still accelerating"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Evaluate",
+          "spec": [
+            "P1.19",
+            "P1.20"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 5,
+          "text": "Use the quantitative patterns in the table to:<br>• calculate the driver’s <b>reaction time</b>,<br>• deduce the missing <b>braking distance</b> and <b>total stopping distance</b> at <b>40 m/s</b>, and<br>• evaluate a learner driver’s claim that <i>\"doubling your speed simply doubles both thinking distance and braking distance\"</i>.",
+          "markScheme": {
+            "rule": "5 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Driver reaction time = thinking distance ÷ speed = 6.0 ÷ 10 = <b>0.60 s</b> (constant across 12/20, 18/30, 24/40)"
+              },
+              {
+                "code": "MP2",
+                "text": "Thinking distance IS directly proportional to speed (doubling speed from 10 to 20 m/s doubles thinking distance from 6.0 m to 12.0 m), so the first half of the claim is <b>correct</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "Braking distance is proportional to <b>speed²</b>: doubling speed from 10 to 20 m/s multiplies braking distance by <b>4</b> (7.5 m → 30.0 m), so the second half of the claim is <b>incorrect</b>"
+              },
+              {
+                "code": "MP4",
+                "text": "At 40 m/s (4 × 10 m/s, or 2 × 20 m/s): braking distance = 4 × 30.0 = <b>120 m</b> (120.0 m)"
+              },
+              {
+                "code": "MP5",
+                "text": "Total stopping distance at 40 m/s = 24.0 + 120 = <b>144 m</b>"
+              }
+            ],
+            "accept": [
+              "kinetic energy KE = ½mv² quadruples when speed doubles so 4× work must be done by brakes"
+            ],
+            "reject": [
+              "braking distance at 40 m/s = 90 m or 105 m (linear addition)"
+            ],
+            "ecf": "Allow MP5 = 24.0 + candidate’s MP4 braking distance"
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 8
     }
   ]
 }

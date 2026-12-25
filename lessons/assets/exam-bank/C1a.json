@@ -731,6 +731,137 @@
       "sa": true,
       "course": "MIXED",
       "marks": 7
+    },
+    {
+      "id": "C1a-08",
+      "title": "Evaluating cooling-curve purity data and relative molecular mass effects on gas diffusion",
+      "spec": [
+        "C1.1",
+        "C1.2",
+        "C1.3"
+      ],
+      "level": "stretch",
+      "stimulus": "A student records the temperature every minute as two molten organic wax samples (Sample P and Sample Q) cool in air, and separately places cotton wool soaked in concentrated ammonia (NH₃, Mᵣ = 17) at the left end and concentrated hydrochloric acid (HCl, Mᵣ = 36.5) at the right end of a 60 cm horizontal glass tube.",
+      "table": {
+        "headers": [
+          "Sample",
+          "Temp at 0 min (°C)",
+          "Temp behaviour between 3 min and 8 min",
+          "Temp at 12 min (°C)"
+        ],
+        "rows": [
+          [
+            "Sample P",
+            "75",
+            "Stays constant at 54.0 °C throughout",
+            "32"
+          ],
+          [
+            "Sample Q",
+            "75",
+            "Falls steadily from 52.5 °C down to 46.0 °C",
+            "31"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": [
+            "C1.1",
+            "C1.2"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Explain in terms of <b>particle arrangement, movement and energy</b> why the temperature of Sample P stays constant at <b>54.0 °C</b> while it freezes between 3 min and 8 min.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Sample P is changing state from <b>liquid to solid (freezing)</b> at its fixed freezing/melting point (54.0 °C)"
+              },
+              {
+                "code": "MP2",
+                "text": "Particles move from random, sliding positions into a <b>regular fixed lattice arrangement</b> (vibrating in fixed positions)"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Forces of attraction form between particles, releasing thermal energy</b> at the same rate heat is lost to the room, keeping temperature constant"
+              }
+            ],
+            "accept": [
+              "intermolecular forces strengthen releasing energy"
+            ],
+            "reject": [
+              "particles stop moving completely when solid",
+              "particles shrink as they cool"
+            ],
+            "ignore": [
+              "purity comparison here (tested in part b)"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Evaluate",
+          "spec": [
+            "C1.1",
+            "C1.3"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 5,
+          "text": "Evaluate what the cooling data reveal about the <b>purity</b> of Sample P versus Sample Q, and predict (with kinetic-particle reasoning) <b>where along the 60 cm diffusion tube</b> the white ring of ammonium chloride forms and how warming the tube would change the observation.",
+          "markScheme": {
+            "rule": "5 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>Sample P is a pure substance</b> because it freezes sharply at one fixed temperature (54.0 °C)"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Sample Q is an impure mixture</b> because impurities lower the freezing point and cause freezing across a <b>range of temperatures</b> (52.5–46.0 °C)"
+              },
+              {
+                "code": "MP3",
+                "text": "In the diffusion tube, the white NH₄Cl ring forms <b>closer to the hydrochloric acid (right) end</b> (further from the NH₃ end, e.g. ~38–41 cm from NH₃)"
+              },
+              {
+                "code": "MP4",
+                "text": "Because <b>NH₃ molecules have a smaller relative molecular mass (17 vs 36.5)</b> so at the same temperature they move/diffuse <b>faster</b> than HCl molecules"
+              },
+              {
+                "code": "MP5",
+                "text": "Warming the tube gives both gases <b>more kinetic energy</b>, so the white ring forms <b>in a shorter time</b> (at the same position)"
+              }
+            ],
+            "accept": [
+              "exact ring distance ~40 cm from NH₃ / ~20 cm from HCl"
+            ],
+            "reject": [
+              "ring forms exactly in the middle at 30 cm",
+              "heavier HCl diffuses faster"
+            ],
+            "ignore": [
+              "safety fume cupboard mention"
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 8
     }
   ]
 }

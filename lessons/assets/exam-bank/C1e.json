@@ -922,6 +922,141 @@
       "da": false,
       "course": "SA+DA",
       "marks": 6
+    },
+    {
+      "id": "C1e-11",
+      "title": "The mole as unit of amount, empirical formula deduction and percentage yield evaluation",
+      "spec": [
+        "C1.27",
+        "C1.28",
+        "C1.29",
+        "C1.30",
+        "C1.32"
+      ],
+      "level": "stretch",
+      "stimulus": "In Experiment 1, a chemist analyses an oxide of iron and finds <b>2.24 g of iron</b> combined with <b>0.96 g of oxygen</b>. In Experiment 2, the chemist reduces <b>8.0 g of iron(III) oxide (Fe₂O₃, Mᵣ = 160)</b> with excess carbon monoxide in a furnace:<br><b>Fe₂O₃(s) + 3CO(g) → 2Fe(s) + 3CO₂(g)</b>",
+      "table": {
+        "headers": [
+          "Experiment 2 Trial",
+          "Starting mass of Fe₂O₃ (g)",
+          "Theoretical maximum mass of Fe (g)",
+          "Actual mass of Fe collected (g)"
+        ],
+        "rows": [
+          [
+            "Trial 1",
+            "8.0",
+            "5.6",
+            "4.76"
+          ],
+          [
+            "Trial 2 (shorter heating)",
+            "8.0",
+            "5.6",
+            "3.92"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": [
+            "C1.27",
+            "C1.28",
+            "C1.32"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 4,
+          "text": "State what quantity the <b>mole (mol)</b> is the unit for, and calculate the <b>amount in moles</b> of iron atoms and oxygen atoms in Experiment 1 to deduce the <b>empirical formula</b> of the iron oxide. <i>(Aᵣ: O = 16, Fe = 56)</i>",
+          "markScheme": {
+            "rule": "4 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "The mole (mol) is the unit for the <b>amount of a substance</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Moles: n(Fe) = 2.24 ÷ 56 = <b>0.040 mol</b> AND n(O) = 0.96 ÷ 16 = <b>0.060 mol</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "Divide by smaller (0.040): Fe : O = 1 : 1.5 → multiply by 2 to get simplest whole-number ratio <b>2 : 3</b>"
+              },
+              {
+                "code": "MP4",
+                "text": "Empirical formula = <b>Fe₂O₃</b>"
+              }
+            ],
+            "accept": [
+              "Fe₂O₃ with valid mole calculation"
+            ],
+            "reject": [
+              "mass ratio 2.24 : 0.96 rounded to Fe₂O without dividing by Ar",
+              "rounding 1 : 1.5 down to FeO"
+            ],
+            "ecf": "Allow MP3/MP4 simplification of candidate’s MP2 mole ratio if non-trivial"
+          }
+        },
+        {
+          "label": "b",
+          "command": "Evaluate",
+          "spec": [
+            "C1.28",
+            "C1.29",
+            "C1.30"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 5,
+          "text": "Verify by mole calculation that <b>8.0 g of Fe₂O₃</b> gives a theoretical yield of <b>5.6 g of Fe</b>, calculate the <b>percentage yield</b> in <b>Trial 1</b>, and give <b>two</b> practical reasons explaining why Trial 1 and Trial 2 produced less than 5.6 g of iron.",
+          "markScheme": {
+            "rule": "5 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "n(Fe₂O₃) = 8.0 ÷ 160 = <b>0.050 mol</b>; from 1 : 2 equation ratio, n(Fe) = 2 × 0.050 = <b>0.10 mol</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Theoretical mass of Fe = 0.10 × 56 = <b>5.6 g</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "Trial 1 percentage yield = (4.76 ÷ 5.6) × 100 = <b>85%</b>"
+              },
+              {
+                "code": "MP4",
+                "text": "Reason 1: the reaction was <b>incomplete</b> (especially in Trial 2 with shorter heating, leaving unreacted Fe₂O₃)"
+              },
+              {
+                "code": "MP5",
+                "text": "Reason 2: <b>transfer / mechanical loss</b> when scraping or separating solid iron from the furnace tube (or side reactions / re-oxidation on cooling in air)"
+              }
+            ],
+            "accept": [
+              "85.0% for MP3"
+            ],
+            "reject": [
+              "human error / misreading balance without specific physical mechanism",
+              "(5.6 ÷ 4.76) × 100 = 118%"
+            ],
+            "ecf": "Allow 1 mark for valid % yield formula applied cleanly"
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 9
     }
   ]
 }

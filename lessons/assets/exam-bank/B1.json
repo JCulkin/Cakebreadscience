@@ -770,6 +770,149 @@
       "sa": true,
       "course": "SA+DA",
       "marks": 7
+    },
+    {
+      "id": "B1-08",
+      "title": "Comparing cell sizes and classification features across four kingdoms",
+      "spec": [
+        "B1.2",
+        "B1.3",
+        "B1.4"
+      ],
+      "level": "higher",
+      "stimulus": "A microbiologist measures micrograph image widths of four single cells from different groups of organisms.",
+      "table": {
+        "headers": [
+          "Organism",
+          "Cell wall material",
+          "Nucleus present?",
+          "Image width (mm)",
+          "Magnification"
+        ],
+        "rows": [
+          [
+            "Palisade leaf cell",
+            "Cellulose",
+            "Yes",
+            "32",
+            "×400"
+          ],
+          [
+            "Mucor hypha tip",
+            "Chitin",
+            "Yes",
+            "18",
+            "×1500"
+          ],
+          [
+            "Amoeba",
+            "None",
+            "Yes",
+            "45",
+            "×300"
+          ],
+          [
+            "Lactobacillus",
+            "Peptidoglycan",
+            "No",
+            "12",
+            "×6000"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": [
+            "B1.2",
+            "B1.3"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 3,
+          "text": "Calculate the <b>actual width</b> of the <i>Lactobacillus</i> cell in <b>micrometres (μm)</b>, and calculate how many times wider the palisade cell (actual width <b>80 μm</b>) is than <i>Lactobacillus</i>. <i>(1 mm = 1000 μm)</i>",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Convert or divide using Actual = Image ÷ Magnification: 12 mm ÷ 6000 = <b>0.002 mm</b> (or 12 000 μm ÷ 6000)"
+              },
+              {
+                "code": "MP2",
+                "text": "Actual width of <i>Lactobacillus</i> = <b>2.0 μm</b> (accept 2 μm)"
+              },
+              {
+                "code": "MP3",
+                "text": "Size ratio: 80 ÷ 2.0 = <b>40 times wider</b>"
+              }
+            ],
+            "accept": [
+              "40 : 1 for MP3"
+            ],
+            "reject": [
+              "multiplying 12 × 6000",
+              "forgetting ×1000 mm to μm conversion (0.002 μm)"
+            ],
+            "ecf": "Allow MP3 = 80 ÷ candidate’s MP2 width if clearly shown"
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": [
+            "B1.2",
+            "B1.3",
+            "B1.4"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 4,
+          "text": "A student claims that <i>Mucor</i> is a microscopic plant because it has a cell wall, and that viruses belong in the same prokaryotic group as <i>Lactobacillus</i> because neither has a nucleus. Evaluate <b>both</b> parts of the student’s claim.",
+          "markScheme": {
+            "rule": "4 marks (2 for Mucor + 2 for viruses)",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<i>Mucor</i> is a <b>fungus</b>, not a plant, because its cell wall is made of <b>chitin</b> rather than cellulose"
+              },
+              {
+                "code": "MP2",
+                "text": "Fungi also lack <b>chloroplasts</b> so cannot photosynthesise (they feed by <b>saprotrophic nutrition</b> secreting extracellular enzymes)"
+              },
+              {
+                "code": "MP3",
+                "text": "Viruses are <b>not prokaryotes / not living cells</b> (they have no cytoplasm, cell membrane or cell wall, only a <b>protein coat</b> around DNA or RNA)"
+              },
+              {
+                "code": "MP4",
+                "text": "Viruses are <b>parasitic particles</b> that can reproduce <b>only inside living host cells</b>, whereas <i>Lactobacillus</i> is a living prokaryotic cell"
+              }
+            ],
+            "accept": [
+              "Mucor stores carbohydrate as glycogen rather than starch"
+            ],
+            "reject": [
+              "viruses are bacteria",
+              "Mucor photosynthesises"
+            ],
+            "ignore": [
+              "pathogen examples unless linked to classification"
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 7
     }
   ]
 }

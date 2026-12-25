@@ -489,7 +489,7 @@
             "points": [
               {
                 "code": "MP1",
-                "text": "<b>Both</b> have a nucleus, cytoplasm, cell membrane and mitochondria (and ribosomes on DA)"
+                "text": "<b>Both</b> have a nucleus, cytoplasm, cell membrane and mitochondria"
               },
               {
                 "code": "MP2",
@@ -517,6 +517,9 @@
             ],
             "reject": [
               "animal cells have a cell wall"
+            ],
+            "accept": [
+              "both also contain ribosomes"
             ]
           },
           "course": "SA+DA"

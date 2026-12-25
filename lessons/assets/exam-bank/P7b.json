@@ -729,6 +729,154 @@
       "da": false,
       "course": "MIXED",
       "marks": 7
+    },
+    {
+      "id": "P7b-08",
+      "title": "Evaluating GM absorption data and selecting a radioisotope for medical blood-flow tracing",
+      "spec": [
+        "P7.4",
+        "P7.5",
+        "P7.10",
+        "P7.12",
+        "P7.14",
+        "P7.15"
+      ],
+      "level": "stretch",
+      "stimulus": "With no radioactive sources in the laboratory, a Geiger–Müller (GM) counter records <b>150 counts in 5 minutes</b>. Four candidate medical radioisotopes are listed in the table.",
+      "table": {
+        "headers": [
+          "Isotope",
+          "Radiation emitted",
+          "Half-life",
+          "GM count/min through 5 mm aluminium (including background)"
+        ],
+        "rows": [
+          [
+            "Isotope P",
+            "Alpha (α)",
+            "140 days",
+            "30"
+          ],
+          [
+            "Isotope Q",
+            "Gamma (γ)",
+            "6 hours",
+            "630"
+          ],
+          [
+            "Isotope R",
+            "Beta (β⁻)",
+            "28 years",
+            "31"
+          ],
+          [
+            "Isotope S",
+            "Gamma (γ)",
+            "15 seconds",
+            "610 (at t = 0)"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": [
+            "P7.10",
+            "P7.12"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 3,
+          "text": "Calculate the <b>background count rate</b> in counts/min, state one natural source of background radiation, and calculate the <b>total GM count rate</b> recorded through 5 mm aluminium for <b>Isotope Q after 18 hours</b>.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Background = 150 ÷ 5 = <b>30 counts/min</b>; natural source: <b>radon gas / cosmic rays / rocks & soil / food & drink</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Corrected initial count rate of Q = 630 − 30 = <b>600 counts/min</b>; 18 hours = 18 ÷ 6 = <b>3 half-lives</b> → 600 ÷ 2³ = <b>75 counts/min</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "Total recorded GM count rate after 18 h (adding background back) = 75 + 30 = <b>105 counts/min</b>"
+              }
+            ],
+            "accept": [
+              "75 counts/min earns MP1+MP2 if background clearly subtracted first"
+            ],
+            "reject": [
+              "630 ÷ 8 = 78.75 counts/min (forgot to subtract and re-add background — max 1 mark for 3 half-lives)"
+            ],
+            "ecf": "Allow MP3 = candidate’s decayed corrected rate + candidate’s background"
+          }
+        },
+        {
+          "label": "b",
+          "command": "Evaluate",
+          "spec": [
+            "P7.4",
+            "P7.5",
+            "P7.14",
+            "P7.15"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 6,
+          "text": "A doctor needs to inject a radioisotope into a patient’s bloodstream and detect the radiation using a camera <b>outside the body</b> 1 hour later. Evaluate all <b>four</b> isotopes (<b>P, Q, R and S</b>) using the data in the table, justifying which one is suitable and why each of the other three must be rejected.",
+          "markScheme": {
+            "rule": "6 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Select <b>Isotope Q</b> as the only suitable medical tracer"
+              },
+              {
+                "code": "MP2",
+                "text": "Q emits <b>gamma rays</b>, which have <b>high penetrating power</b> (pass through tissue/5 mm Al to reach the external camera) and <b>low ionising power</b> inside the body"
+              },
+              {
+                "code": "MP3",
+                "text": "Q’s <b>6-hour half-life</b> is long enough to circulate and be imaged at 1 hour, yet short enough to decay to safe background levels within a couple of days"
+              },
+              {
+                "code": "MP4",
+                "text": "Reject <b>Isotope P (alpha):</b> stopped by a few mm of tissue (count = 30 = background only) so cannot be detected outside, AND is <b>strongly ionising</b> internally (+ long 140-day half-life)"
+              },
+              {
+                "code": "MP5",
+                "text": "Reject <b>Isotope R (beta, 28 yr):</b> blocked by 5 mm Al / thick tissue (31 ≈ background) AND <b>28-year half-life</b> irradiates patient dangerously for life"
+              },
+              {
+                "code": "MP6",
+                "text": "Reject <b>Isotope S (gamma, 15 s):</b> <b>15-second half-life is far too short</b> — decays completely to background long before the 1-hour scan (240 half-lives!)"
+              }
+            ],
+            "accept": [
+              "contamination vs irradiation distinction properly linked to internal tracer"
+            ],
+            "reject": [
+              "choosing alpha or beta because they stay inside the body"
+            ],
+            "ignore": [
+              "cost of isotopes"
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 9
     }
   ]
 }

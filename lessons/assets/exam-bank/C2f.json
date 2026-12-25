@@ -685,6 +685,147 @@
       "da": true,
       "course": "DA",
       "marks": 7
+    },
+    {
+      "id": "C2f-08",
+      "title": "Evaluating salt solubility rules, proton transfer and salt-preparation methods from data",
+      "spec": [
+        "C2.34",
+        "C2.35",
+        "C2.36",
+        "C2.37",
+        "C2.38",
+        "C2.39",
+        "C2.42"
+      ],
+      "level": "stretch",
+      "stimulus": "A student plans methods to prepare pure, dry samples of three different salts listed in the table.",
+      "table": {
+        "headers": [
+          "Target salt",
+          "Solubility in water",
+          "Proposed starting reagents",
+          "Proposed method"
+        ],
+        "rows": [
+          [
+            "Magnesium nitrate, Mg(NO₃)₂",
+            "Soluble",
+            "Excess MgO(s) + warm HNO₃(aq)",
+            "Filter excess solid, crystallise filtrate"
+          ],
+          [
+            "Potassium sulfate, K₂SO₄",
+            "Soluble",
+            "Excess KOH(aq) + H₂SO₄(aq)",
+            "Filter off excess KOH, crystallise filtrate"
+          ],
+          [
+            "Barium sulfate, BaSO₄",
+            "Insoluble",
+            "Ba(NO₃)₂(aq) + Na₂SO₄(aq)",
+            "Mix, filter precipitate, wash and dry"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": [
+            "C2.35",
+            "C2.36",
+            "C2.38"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Define an <b>acid</b> and a <b>base</b> in terms of <b>proton (H⁺) transfer</b>, and explain why <b>KOH</b> is classified as both a base and an alkali whereas <b>MgO</b> is a base but not an alkali.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "An <b>acid is a proton (H⁺) donor</b> and a <b>base is a proton (H⁺) acceptor</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "An <b>alkali is a soluble base</b> (dissolves in water to release <b>OH⁻ ions</b>), which applies to soluble KOH"
+              },
+              {
+                "code": "MP3",
+                "text": "MgO neutralises acids (proton acceptor = base) but is <b>insoluble / virtually insoluble in water</b>, so it is not an alkali"
+              }
+            ],
+            "accept": [
+              "H⁺ ion for proton"
+            ],
+            "reject": [
+              "protons are electrons",
+              "all bases are alkalis"
+            ],
+            "ora": "Accept clear contrast between soluble KOH and insoluble MgO"
+          }
+        },
+        {
+          "label": "b",
+          "command": "Evaluate",
+          "spec": [
+            "C2.34",
+            "C2.37",
+            "C2.39",
+            "C2.42"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 5,
+          "text": "Evaluate the student’s three proposed methods in the table: explain why the <b>K₂SO₄ proposal fails</b>, describe the correct titration-based procedure to obtain pure, dry <b>K₂SO₄ crystals</b> without indicator contamination, and explain why the <b>BaSO₄ precipitate</b> must be washed with distilled water before drying.",
+          "markScheme": {
+            "rule": "5 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>Why K₂SO₄ proposal fails:</b> KOH is <b>soluble in water</b>, so excess KOH <b>cannot be removed by filtration</b> (it passes into the filtrate and contaminates the K₂SO₄)"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Correct K₂SO₄ step 1:</b> titrate a fixed pipette volume (e.g. 25.0 cm³) of KOH(aq) with H₂SO₄(aq) from a burette using an indicator (e.g. phenolphthalein/methyl orange) to find the <b>exact neutralisation volume</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Correct K₂SO₄ step 2:</b> <b>repeat using the exact same volumes WITHOUT any indicator</b> (or treat with charcoal and filter) so crystals are uncoloured"
+              },
+              {
+                "code": "MP4",
+                "text": "<b>Correct K₂SO₄ step 3:</b> gently evaporate solution to the <b>crystallisation point</b>, cool to crystallise, filter off crystals and pat dry between filter papers"
+              },
+              {
+                "code": "MP5",
+                "text": "<b>Washing BaSO₄:</b> rinsing residue on the filter paper with distilled water removes soluble <b>sodium nitrate (NaNO₃) and excess reactant solution</b> clinging to the insoluble precipitate"
+              }
+            ],
+            "accept": [
+              "Mg(NO₃)₂ and BaSO₄ methods confirmed valid"
+            ],
+            "reject": [
+              "boil K₂SO₄ solution completely dry to powder"
+            ],
+            "ignore": [
+              "balanced equations unless incorrect"
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 8
     }
   ]
 }

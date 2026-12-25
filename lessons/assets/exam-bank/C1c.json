@@ -709,6 +709,144 @@
       "da": false,
       "course": "SA+DA",
       "marks": 7
+    },
+    {
+      "id": "C1c-08",
+      "title": "Calculating relative atomic mass of silicon and evaluating subatomic particle claims",
+      "spec": [
+        "C1.14",
+        "C1.15",
+        "C1.16",
+        "C1.17"
+      ],
+      "level": "stretch",
+      "stimulus": "Naturally occurring silicon consists of three stable isotopes whose mass numbers and percentage abundances are shown in the table.",
+      "table": {
+        "headers": [
+          "Isotope",
+          "Atomic number",
+          "Mass number",
+          "Natural abundance (%)"
+        ],
+        "rows": [
+          [
+            "Silicon-28",
+            "14",
+            "28",
+            "92.2"
+          ],
+          [
+            "Silicon-29",
+            "14",
+            "29",
+            "4.7"
+          ],
+          [
+            "Silicon-30",
+            "14",
+            "30",
+            "3.1"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": [
+            "C1.16",
+            "C1.17"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 3,
+          "text": "State the number of <b>protons, neutrons and electrons</b> in one neutral atom of <b>silicon-30</b>, and calculate the <b>relative atomic mass (Aᵣ)</b> of silicon to <b>2 decimal places</b>.",
+          "markScheme": {
+            "rule": "3 marks (1 for particles + 2 for Ar)",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Silicon-30 neutral atom: <b>14 protons, 16 neutrons, 14 electrons</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Aᵣ = [(28 × 92.2) + (29 × 4.7) + (30 × 3.1)] ÷ 100 = (2581.6 + 136.3 + 93.0) ÷ 100 = 2810.9 ÷ 100"
+              },
+              {
+                "code": "MP3",
+                "text": "Aᵣ = <b>28.11</b> (to 2 d.p., no unit)"
+              }
+            ],
+            "accept": [
+              "28.11 alone for MP2+MP3"
+            ],
+            "reject": [
+              "simple unweighted mean (28 + 29 + 30) ÷ 3 = 29.00",
+              "28.1 (not 2 d.p. — max 1 calculation mark)",
+              "giving g as unit"
+            ],
+            "ecf": "Allow 1 calculation mark if weighted sum expression is correct with one arithmetic slip"
+          }
+        },
+        {
+          "label": "b",
+          "command": "Evaluate",
+          "spec": [
+            "C1.14",
+            "C1.15",
+            "C1.16"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 5,
+          "text": "A student writes three statements about silicon:<br>1. <i>\"An atom of silicon-30 is positively charged because it has two extra particles in its nucleus.\"</i><br>2. <i>\"Silicon-30 reacts differently with oxygen than silicon-28 because its mass number is bigger.\"</i><br>3. <i>\"Most of the mass of a silicon atom comes from its 14 electrons orbiting outside the nucleus.\"</i><br>Evaluate all <b>three</b> statements, explaining carefully why each is scientifically wrong.",
+          "markScheme": {
+            "rule": "5 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>Statement 1 error:</b> the two extra nuclear particles in Si-30 are <b>neutrons, which have zero charge (0)</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "A neutral Si-30 atom still has <b>14 protons (+1 each) and 14 electrons (−1 each)</b>, whose equal and opposite charges cancel to <b>0 overall charge</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Statement 2 error:</b> chemical reactions depend on <b>electronic configuration / outer-shell electrons</b>, not neutrons"
+              },
+              {
+                "code": "MP4",
+                "text": "Both Si-28 and Si-30 have <b>14 electrons</b> in the exact same shells, so their chemical properties are <b>identical</b>"
+              },
+              {
+                "code": "MP5",
+                "text": "<b>Statement 3 error:</b> electrons have <b>negligible relative mass (~1/1836 or ~1/2000)</b>; almost all the atom’s mass is concentrated in the <b>nucleus (protons and neutrons, relative mass 1 each)</b>"
+              }
+            ],
+            "accept": [
+              "electronic configuration 2,8,4 cited for MP4"
+            ],
+            "reject": [
+              "neutrons are negatively charged",
+              "electrons have mass 1"
+            ],
+            "ignore": [
+              "density differences between isotopes"
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 8
     }
   ]
 }

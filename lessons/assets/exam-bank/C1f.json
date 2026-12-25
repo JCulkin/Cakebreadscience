@@ -819,6 +819,143 @@
       "sa": true,
       "course": "MIXED",
       "marks": 7
+    },
+    {
+      "id": "C1f-08",
+      "title": "Evaluating melting point and electrical conductivity data of Group 1 and Group 2 ionic compounds",
+      "spec": [
+        "C1.37",
+        "C1.38",
+        "C1.39",
+        "C1.41",
+        "C1.42"
+      ],
+      "level": "stretch",
+      "stimulus": "The table shows physical property data for sodium fluoride and magnesium oxide.",
+      "table": {
+        "headers": [
+          "Compound",
+          "Ions present",
+          "Melting point (°C)",
+          "Conducts when solid?",
+          "Conducts when molten?"
+        ],
+        "rows": [
+          [
+            "Sodium fluoride",
+            "Na⁺ and F⁻",
+            "993",
+            "No",
+            "Yes"
+          ],
+          [
+            "Magnesium oxide",
+            "Mg²⁺ and O²⁻",
+            "2852",
+            "No",
+            "Yes"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Write",
+          "spec": [
+            "C1.37",
+            "C1.38",
+            "C1.39"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Describe in terms of <b>electron transfer</b> how magnesium atoms and oxygen atoms form <b>Mg²⁺</b> and <b>O²⁻</b> ions, and give the chemical formula of <b>magnesium fluoride</b>.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Each magnesium atom <b>loses 2 outer electrons</b> to an oxygen atom, which <b>gains 2 electrons</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Formula of magnesium fluoride: <b>MgF₂</b>"
+              }
+            ],
+            "accept": [
+              "2 electrons transferred from Mg to O"
+            ],
+            "reject": [
+              "sharing electrons (covalent)",
+              "MgF or Mg₂F"
+            ],
+            "ignore": [
+              "shell numbers 2,8,2 → 2,8 unless incorrect"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Evaluate",
+          "spec": [
+            "C1.41",
+            "C1.42"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 6,
+          "text": "Use structure and bonding to explain:<br>• why both compounds have <b>high melting points</b>,<br>• why magnesium oxide melts at a <b>much higher temperature (2852 °C)</b> than sodium fluoride (993 °C), and<br>• why both compounds are insulators when solid yet conduct electricity when molten.",
+          "markScheme": {
+            "rule": "6 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Both form a <b>giant three-dimensional ionic lattice</b> of alternating positive and negative ions"
+              },
+              {
+                "code": "MP2",
+                "text": "There are <b>strong electrostatic forces of attraction</b> between oppositely charged ions in all directions, requiring <b>large amounts of thermal energy</b> to overcome"
+              },
+              {
+                "code": "MP3",
+                "text": "In MgO the ions have <b>higher (double) charges: Mg²⁺ and O²⁻ versus Na⁺ and F⁻</b>"
+              },
+              {
+                "code": "MP4",
+                "text": "Higher ionic charges produce <b>much stronger electrostatic attractions</b> in the MgO lattice, requiring far more energy (2852 °C) to break"
+              },
+              {
+                "code": "MP5",
+                "text": "When <b>solid</b>, the ions are held in <b>fixed positions</b> in the lattice and cannot move to carry charge"
+              },
+              {
+                "code": "MP6",
+                "text": "When <b>molten</b>, the lattice breaks down so the <b>ions are free to move</b> and carry electrical charge"
+              }
+            ],
+            "accept": [
+              "mobile ions in molten state"
+            ],
+            "reject": [
+              "delocalised / free electrons carry current through molten NaF or MgO (automatic deduction on conductivity MP)",
+              "strong intermolecular forces between MgO molecules"
+            ],
+            "ignore": [
+              "solubility in water"
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 8
     }
   ]
 }

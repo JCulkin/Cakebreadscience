@@ -731,6 +731,135 @@
       "da": false,
       "course": "MIXED",
       "marks": 7
+    },
+    {
+      "id": "C3a-08",
+      "title": "Evaluating spirit-burner combustion calorimetry errors and molar enthalpy ΔH",
+      "spec": [
+        "C3.1",
+        "C3.2",
+        "C3.3",
+        "C3.4",
+        "C3.8"
+      ],
+      "level": "stretch",
+      "stimulus": "A student burns liquid ethanol (<b>C₂H₅OH, Mᵣ = 46</b>) in a spirit burner beneath a copper can containing <b>100 g of water</b> (<i>c</i> = 4.2 J/g °C). Burning <b>0.46 g</b> of ethanol raises the water temperature from <b>21.0 °C to 41.0 °C</b>. The textbook data-book value for ethanol combustion is <b>ΔH = −1367 kJ/mol</b>.",
+      "table": {
+        "headers": [
+          "Mass of water (g)",
+          "Mass of ethanol burned (g)",
+          "Initial water temp (°C)",
+          "Final water temp (°C)"
+        ],
+        "rows": [
+          [
+            "100",
+            "0.46",
+            "21.0",
+            "41.0"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": [
+            "C3.3",
+            "C3.4"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 4,
+          "text": "Calculate the heat energy <i>Q</i> transferred to the water (in <b>kJ</b>), the number of moles of ethanol burned, and the student’s experimental <b>molar enthalpy change ΔH</b> (in <b>kJ/mol</b>, including the correct sign).",
+          "markScheme": {
+            "rule": "4 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Q = m × c × ΔT = 100 × 4.2 × (41.0 − 21.0) = 100 × 4.2 × 20.0 = <b>8400 J = 8.4 kJ</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "n(ethanol) = mass ÷ Mᵣ = 0.46 ÷ 46 = <b>0.010 mol</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "Magnitude = Q ÷ n = 8.4 ÷ 0.010 = <b>840 kJ/mol</b>"
+              },
+              {
+                "code": "MP4",
+                "text": "Correct exothermic sign: <b>−840 kJ/mol</b>"
+              }
+            ],
+            "accept": [
+              "−840 kJ/mol with working"
+            ],
+            "reject": [
+              "using m = 0.46 g in Q = mcΔT",
+              "+840 kJ/mol (missing negative sign loses MP4)"
+            ],
+            "ecf": "Allow MP3/MP4 = −(candidate’s Q in kJ ÷ candidate’s moles)"
+          }
+        },
+        {
+          "label": "b",
+          "command": "Evaluate",
+          "spec": [
+            "C3.1",
+            "C3.2",
+            "C3.8"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 5,
+          "text": "Evaluate <b>three</b> major sources of error explaining why the student’s experimental heat release is far smaller in magnitude than the data-book value, and state <b>two</b> apparatus improvements to reduce these errors.",
+          "markScheme": {
+            "rule": "5 marks (3 error sources + 2 apparatus improvements)",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>Error 1:</b> large <b>heat loss to the surrounding air / draughts</b> (and energy absorbed heating the copper can itself rather than the water)"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Error 2:</b> <b>incomplete combustion</b> of ethanol (yellow smoky flame forming soot/CO), which releases less heat energy per gram than complete combustion"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Error 3:</b> <b>evaporation of volatile ethanol</b> from the wick after extinguishing the flame before re-weighing (making mass burned appear larger)"
+              },
+              {
+                "code": "MP4",
+                "text": "<b>Improvement 1:</b> place a <b>draught shield</b> around the burner and fit an <b>insulating lid</b> on the copper can (and clamp can closer to flame)"
+              },
+              {
+                "code": "MP5",
+                "text": "<b>Improvement 2:</b> cap the spirit burner <b>immediately</b> upon extinguishing the flame (and stir the water continuously with the thermometer)"
+              }
+            ],
+            "accept": [
+              "pass oxygen / pure O₂ bomb calorimeter to ensure complete combustion"
+            ],
+            "reject": [
+              "use a polystyrene cup over a naked Bunsen/spirit flame (polystyrene melts and catches fire!)"
+            ],
+            "ignore": [
+              "repeat and take average (systematic heat loss is not removed by repeating)"
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "MIXED",
+      "marks": 9
     }
   ]
 }

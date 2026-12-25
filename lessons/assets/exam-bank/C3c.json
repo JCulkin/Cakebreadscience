@@ -706,6 +706,136 @@
       "da": true,
       "course": "DA",
       "marks": 10
+    },
+    {
+      "id": "C3c-08",
+      "title": "Evaluating reversible hydration of copper(II) sulfate and thermal dissociation of ammonium chloride",
+      "spec": [
+        "C1.26",
+        "C1.28",
+        "C3.17",
+        "C3.18"
+      ],
+      "level": "stretch",
+      "stimulus": "In Tube 1, <b>2.50 g of blue hydrated copper(II) sulfate (CuSO₄·5H₂O, Mᵣ = 250)</b> is heated until all water of crystallisation is driven off, leaving white solid <b>CuSO₄ (Mᵣ = 160)</b>. In Tube 2, white solid <b>ammonium chloride (NH₄Cl)</b> is heated at the bottom of a long tilted boiling tube; white powder reforms near the cool mouth of the tube.",
+      "table": {
+        "headers": [
+          "Tube",
+          "Starting solid",
+          "Observation on heating bottom of tube",
+          "Observation on cooling / adding water back"
+        ],
+        "rows": [
+          [
+            "Tube 1",
+            "Blue CuSO₄·5H₂O (2.50 g)",
+            "Turns white; colourless liquid condenses at mouth",
+            "Adding water turns white solid blue and hot"
+          ],
+          [
+            "Tube 2",
+            "White NH₄Cl",
+            "White solid disappears from hot bottom",
+            "White solid reforms on cool upper glass wall"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": [
+            "C1.26",
+            "C1.28",
+            "C3.18"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 3,
+          "text": "Write the reversible chemical equation (using <b>⇌</b>) for heating hydrated copper(II) sulfate, and calculate the theoretical mass of white <b>anhydrous CuSO₄</b> left when <b>2.50 g of CuSO₄·5H₂O</b> is completely dehydrated.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>CuSO₄·5H₂O(s) ⇌ CuSO₄(s) + 5H₂O(l/g)</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "n(CuSO₄·5H₂O) = 2.50 ÷ 250 = <b>0.010 mol</b> (= moles of CuSO₄)"
+              },
+              {
+                "code": "MP3",
+                "text": "Mass of anhydrous CuSO₄ = 0.010 × 160 = <b>1.60 g</b> (accept 1.6 g)"
+              }
+            ],
+            "accept": [
+              "mass ratio (160/250) × 2.50 = 1.60 g"
+            ],
+            "reject": [
+              "using single arrow → when ⇌ requested (loses MP1)",
+              "0.90 g (that is mass of water lost, max 1 calc mark)"
+            ],
+            "ecf": "Allow MP3 = candidate’s moles × 160"
+          }
+        },
+        {
+          "label": "b",
+          "command": "Evaluate",
+          "spec": [
+            "C3.17",
+            "C3.18"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 5,
+          "text": "A student claims that <i>\"ammonium chloride in Tube 2 simply sublimed physically without any chemical reaction, and reversible reactions violate conservation of energy because one direction releases heat.\"</i> Evaluate and refute <b>both</b> claims using chemical equations and energy reasoning.",
+          "markScheme": {
+            "rule": "5 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>Refuting sublimation claim:</b> NH₄Cl undergoes a <b>reversible chemical reaction</b> (thermal decomposition + recombination), NOT physical sublimation of intact NH₄Cl vapour"
+              },
+              {
+                "code": "MP2",
+                "text": "Reversible equation: <b>NH₄Cl(s) ⇌ NH₃(g) + HCl(g)</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "Hot bottom decomposes NH₄Cl into colourless <b>ammonia (NH₃) and hydrogen chloride (HCl) gases</b>, which diffuse up and <b>react back together</b> on the cooler glass to reform solid NH₄Cl"
+              },
+              {
+                "code": "MP4",
+                "text": "<b>Refuting energy claim:</b> in any reversible reaction, if one direction is <b>endothermic</b> (heating CuSO₄·5H₂O absorbs thermal energy), the reverse direction is <b>exothermic</b> (adding water releases heat)"
+              },
+              {
+                "code": "MP5",
+                "text": "The <b>exact same amount of energy</b> absorbed per mole in the endothermic forward reaction is released per mole in the exothermic reverse reaction, obeying conservation of energy"
+              }
+            ],
+            "accept": [
+              "testing tube mouth with damp litmus shows alkaline NH₃ ahead of acidic HCl proving two separate gases formed"
+            ],
+            "reject": [
+              "calling NH₄Cl change physical sublimation"
+            ],
+            "ignore": [
+              "closed system mention"
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 8
     }
   ]
 }

@@ -154,7 +154,7 @@
     },
     {
       "id": "C4a-02",
-      "title": "Displayed, structural, general and empirical formulae",
+      "title": "Representing organic molecules with chemical formulae",
       "spec": [
         "C4.2"
       ],
@@ -1055,6 +1055,154 @@
       "da": false,
       "course": "SA+DA",
       "marks": 5
+    },
+    {
+      "id": "C4a-10",
+      "title": "Evaluating composition data, homologous series criteria and structural isomers of hydrocarbons",
+      "spec": [
+        "C4.1",
+        "C4.2",
+        "C4.3",
+        "C4.4",
+        "C4.5",
+        "C4.6"
+      ],
+      "level": "stretch",
+      "stimulus": "Three volatile organic compounds (<b>Compound X, Compound Y and Compound Z</b>) are analysed for elemental composition, relative molecular mass (Mᵣ) and reaction with bromine water in darkness.",
+      "table": {
+        "headers": [
+          "Compound",
+          "% Carbon by mass",
+          "% Hydrogen by mass",
+          "Relative molecular mass Mᵣ",
+          "Bromine water (dark)"
+        ],
+        "rows": [
+          [
+            "Compound X",
+            "85.7%",
+            "14.3%",
+            "56",
+            "Turns colourless immediately"
+          ],
+          [
+            "Compound Y",
+            "82.8%",
+            "17.2%",
+            "58",
+            "Stays orange"
+          ],
+          [
+            "Compound Z",
+            "52.2%",
+            "13.0% (+ 34.8% O)",
+            "46",
+            "Stays orange"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": [
+            "C4.1",
+            "C4.2"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 3,
+          "text": "Use the percentage composition and Mᵣ of <b>Compound X</b> to deduce both its <b>empirical formula</b> and its <b>molecular formula</b>. <i>(Aᵣ: H = 1, C = 12)</i>",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Mole ratio C : H = (85.7 ÷ 12) : (14.3 ÷ 1) = <b>7.14 : 14.3 = 1 : 2</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Empirical formula = <b>CH₂</b> (empirical mass = 14)"
+              },
+              {
+                "code": "MP3",
+                "text": "Multiplier = 56 ÷ 14 = <b>4</b> → molecular formula = <b>C₄H₈</b>"
+              }
+            ],
+            "accept": [
+              "CH₂ and C₄H₈ with clear working"
+            ],
+            "reject": [
+              "swapping empirical and molecular labels"
+            ],
+            "ecf": "Allow MP3 scaling from candidate’s empirical formula if divides into 56"
+          }
+        },
+        {
+          "label": "b",
+          "command": "Evaluate",
+          "spec": [
+            "C4.1",
+            "C4.3",
+            "C4.4",
+            "C4.5",
+            "C4.6"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 6,
+          "text": "Evaluate the data in the table to:<br>• explain why <b>Compound Z is not a hydrocarbon</b> and why <b>X and Y belong to different homologous series</b>,<br>• classify the reaction of <b>Compound X</b> with bromine water, and<br>• give the <b>IUPAC names and condensed structural formulae</b> of <b>two</b> straight-chain or branched alkenes that could be <b>Compound X (C₄H₈)</b>.",
+          "markScheme": {
+            "rule": "6 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>Compound Z is not a hydrocarbon</b> because it contains <b>oxygen (34.8%)</b>, whereas a hydrocarbon contains <b>hydrogen and carbon ONLY</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>X (C₄H₈, alkene) and Y (C₄H₁₀, alkane)</b> are in different homologous series because they have <b>different general formulae (CₙH₂ₙ vs CₙH₂ₙ₊₂) and different functional groups</b> (X has C=C, decolourising Br₂; Y is saturated)"
+              },
+              {
+                "code": "MP3",
+                "text": "Reaction of X with bromine water is an <b>addition reaction</b> (one dibromoalkane product C₄H₈Br₂ forms as C=C opens)"
+              },
+              {
+                "code": "MP4",
+                "text": "Structural isomers have the <b>same molecular formula (C₄H₈) but different structural formulae</b>"
+              },
+              {
+                "code": "MP5",
+                "text": "Isomer 1 name & structure: <b>but-1-ene, CH₂=CHCH₂CH₃</b>"
+              },
+              {
+                "code": "MP6",
+                "text": "Isomer 2 name & structure: <b>but-2-ene, CH₃CH=CHCH₃</b> (also accept <b>methylpropene / 2-methylpropene, CH₂=C(CH₃)₂</b>)"
+              }
+            ],
+            "accept": [
+              "cyclobutane ONLY if noted saturated ring cannot decolourise Br₂, so rejected for X!"
+            ],
+            "reject": [
+              "but-3-ene (same as but-1-ene numbered from wrong end)",
+              "calling X + Br₂ substitution"
+            ],
+            "ignore": [
+              "cis/trans stereoisomerism"
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 9
     }
   ]
 }

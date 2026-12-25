@@ -715,6 +715,129 @@
       "sa": true,
       "course": "MIXED",
       "marks": 8
+    },
+    {
+      "id": "P1b-08",
+      "title": "Evaluating light-gate versus stopwatch measurements of trolley acceleration on a ramp",
+      "spec": [
+        "P1.3",
+        "P1.4",
+        "P1.6",
+        "P1.7"
+      ],
+      "level": "stretch",
+      "stimulus": "Two students measure the acceleration of a 0.10 m interrupt card mounted on a trolley rolling down a ramp. Student A uses a handheld stopwatch; Student B uses two electronic light gates connected to a data-logger spaced 1.20 m apart.",
+      "table": {
+        "headers": [
+          "Measurement at Gate 1 & Gate 2",
+          "Gate 1 time for 0.10 m card (s)",
+          "Gate 2 time for 0.10 m card (s)",
+          "Travel time between gates (s)"
+        ],
+        "rows": [
+          [
+            "Light-gate data-logger",
+            "0.20",
+            "0.050",
+            "1.20"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": [
+            "P1.3",
+            "P1.6"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 3,
+          "text": "Using Student B’s table, calculate the trolley’s instantaneous speed at <b>Gate 1</b>, its instantaneous speed at <b>Gate 2</b>, and its <b>acceleration</b> between the two gates.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "u = 0.10 ÷ 0.20 = <b>0.50 m/s</b> and v = 0.10 ÷ 0.050 = <b>2.0 m/s</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "a = (v − u) ÷ t = (2.0 − 0.50) ÷ 1.20"
+              },
+              {
+                "code": "MP3",
+                "text": "a = <b>1.25 m/s²</b> (accept 1.3 m/s²)"
+              }
+            ],
+            "accept": [
+              "using v² = u² + 2as: (4.0 − 0.25) ÷ (2 × 1.20) = 1.56 m/s² ONLY if ramp spacing 1.20 m used with justification, otherwise 1.25 m/s² from given t = 1.20 s"
+            ],
+            "reject": [
+              "using 1.20 m ÷ 0.20 s for Gate 1 speed (must use 0.10 m card length)"
+            ],
+            "ecf": "Allow MP2/MP3 using candidate’s u and v values if substituted cleanly into (v − u) ÷ 1.20"
+          }
+        },
+        {
+          "label": "b",
+          "command": "Evaluate",
+          "spec": [
+            "P1.3",
+            "P1.4",
+            "P1.7"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 5,
+          "text": "Evaluate why Student B’s light-gate method gives far more accurate and repeatable acceleration values than Student A’s stopwatch method, and describe <b>three</b> practical precautions needed to ensure valid results.",
+          "markScheme": {
+            "rule": "5 marks (2 for light-gate evaluation + 3 precautions)",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Light gates eliminate <b>human reaction-time error</b> (~0.2–0.3 s), which is a large percentage error over a 1.20 s run"
+              },
+              {
+                "code": "MP2",
+                "text": "Short 0.10 m interrupt card measures near-<b>instantaneous speed</b> at each gate, whereas a stopwatch only gives overall average speed"
+              },
+              {
+                "code": "MP3",
+                "text": "Release the trolley from <b>rest at the exact same starting mark</b> without pushing it"
+              },
+              {
+                "code": "MP4",
+                "text": "Align the interrupt card <b>perpendicular to the light beam</b> so the full 0.10 m length breaks both beams cleanly"
+              },
+              {
+                "code": "MP5",
+                "text": "<b>Repeat readings</b> at the same ramp angle, check for anomalies, and calculate a <b>mean</b>"
+              }
+            ],
+            "accept": [
+              "keep ramp angle and trolley mass constant across repeats"
+            ],
+            "reject": [
+              "light gates eliminate friction on the ramp"
+            ],
+            "ignore": [
+              "vague statements like \"more accurate equipment\" without mentioning reaction time or resolution"
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 8
     }
   ]
 }

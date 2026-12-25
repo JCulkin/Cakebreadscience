@@ -832,6 +832,143 @@
       "da": false,
       "course": "MIXED",
       "marks": 7
+    },
+    {
+      "id": "P7c-09",
+      "title": "Nuclear reactor components and evaluating fission versus nuclear fusion for power generation",
+      "spec": [
+        "P7.17",
+        "P7.18",
+        "P7.19",
+        "P7.22",
+        "P7.23",
+        "P7.25"
+      ],
+      "level": "stretch",
+      "stimulus": "The table compares a commercial uranium-235 nuclear fission power station with an experimental hydrogen nuclear fusion reactor.",
+      "table": {
+        "headers": [
+          "Feature",
+          "Uranium-235 Fission Reactor",
+          "Hydrogen Isotopes Fusion Reactor"
+        ],
+        "rows": [
+          [
+            "Nuclear process",
+            "Heavy U-235 nucleus splits after absorbing a slow neutron",
+            "Two light hydrogen nuclei join to form helium"
+          ],
+          [
+            "Required core temperature",
+            "~600 K",
+            "> 100 000 000 K (plus extreme pressure)"
+          ],
+          [
+            "Radioactive waste products",
+            "Long-lived fission fragments (thousands of years)",
+            "Helium gas (non-radioactive; minimal short-lived casing activation)"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": [
+            "P7.17",
+            "P7.18",
+            "P7.19"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Explain how a <b>chain reaction</b> is sustained in uranium-235 fission, and state why thick <b>concrete / lead shielding</b> surrounds the fission reactor vessel.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "A slow neutron absorbed by a <b>U-235 nucleus</b> causes it to split into two smaller daughter nuclei, releasing thermal/kinetic energy and <b>2 or 3 more neutrons</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "At least <b>one released neutron goes on to be absorbed by another U-235 nucleus</b>, repeating the fission process continuously"
+              },
+              {
+                "code": "MP3",
+                "text": "Thick concrete/lead shielding <b>absorbs penetrating neutrons and gamma radiation</b> so workers outside are protected from ionising radiation"
+              }
+            ],
+            "accept": [
+              "controlled steady chain reaction = exactly 1 neutron per fission triggers the next"
+            ],
+            "reject": [
+              "protons or electrons trigger U-235 fission"
+            ],
+            "ignore": [
+              "moderator/control rods here unless accurate"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Evaluate",
+          "spec": [
+            "P7.22",
+            "P7.23",
+            "P7.25"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 5,
+          "text": "Explain in terms of forces and particles why nuclear fusion requires temperatures above <b>100 000 000 K</b> and very high pressure whereas neutron-induced fission occurs at 600 K, and evaluate the advantages and practical difficulties of generating electricity by <b>fusion rather than fission</b>.",
+          "markScheme": {
+            "rule": "5 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Hydrogen nuclei are both <b>positively charged</b>, so strong <b>electrostatic repulsion</b> pushes them apart (whereas an uncharged neutron experiences no electrostatic repulsion entering U-235)"
+              },
+              {
+                "code": "MP2",
+                "text": "Extreme temperature gives nuclei <b>huge kinetic energy / speed</b> to overcome electrostatic repulsion and get close enough to fuse, while high pressure increases <b>collision frequency</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Fusion advantage 1:</b> produces <b>no long-lived high-level radioactive waste</b> (product is harmless helium, unlike fission waste needing deep storage for millennia)"
+              },
+              {
+                "code": "MP4",
+                "text": "<b>Fusion advantage 2:</b> abundant hydrogen fuel (from water) and <b>no risk of a runaway meltdown chain reaction</b>"
+              },
+              {
+                "code": "MP5",
+                "text": "<b>Fusion difficulty:</b> containing 10⁸ K plasma (magnetic confinement) currently requires huge energy input so sustaining net continuous commercial power output remains extremely difficult/expensive"
+              }
+            ],
+            "accept": [
+              "fusion releases more energy per kilogram of fuel than fission"
+            ],
+            "reject": [
+              "fusion happens at room temperature (\"cold fusion\")",
+              "atoms overcome gravitational repulsion"
+            ],
+            "ignore": [
+              "CO₂ emissions if accurate for both (neither burns fossil fuel)"
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "MIXED",
+      "marks": 8
     }
   ]
 }

@@ -962,6 +962,109 @@
       "da": true,
       "course": "DA",
       "marks": 8
+    },
+    {
+      "id": "B2j-08",
+      "title": "Responding to environmental stimuli: nervous conduction speed versus hormonal coordination",
+      "spec": [
+        "B2.80",
+        "B2.81",
+        "B2.82",
+        "B2.90"
+      ],
+      "level": "higher",
+      "stimulus": "Living organisms increase their chances of survival by responding to changes in their internal and external environment. In a human withdrawal reflex when touching a hot pan, electrical impulses travel along a <b>0.84 m</b> sensory neurone, cross two synapses in the spinal cord (each synapse adds a <b>1.5 ms</b> chemical diffusion delay), and travel along a <b>0.76 m</b> motor neurone to the biceps muscle. Total reflex pathway time = <b>23.0 ms</b>.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": [
+            "B2.80",
+            "B2.90"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 3,
+          "text": "Calculate the mean <b>conduction speed</b> (in <b>m/s</b>) of the electrical nerve impulses along the neurones alone (excluding the two synaptic delays). <i>(1 s = 1000 ms)</i>",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Total neurone distance = 0.84 + 0.76 = <b>1.60 m</b>; synaptic delay = 2 × 1.5 = <b>3.0 ms</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Neurone travel time = 23.0 − 3.0 = <b>20.0 ms = 0.020 s</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "Conduction speed = 1.60 ÷ 0.020 = <b>80 m/s</b>"
+              }
+            ],
+            "accept": [
+              "80 m/s alone for 3 marks"
+            ],
+            "reject": [
+              "dividing 1.60 by 0.023 = 69.6 m/s (forgot to subtract synaptic delay — award 1 mark for 1.60 m + unit conversion)",
+              "0.08 m/s (ms not converted to s)"
+            ],
+            "ecf": "Allow MP3 speed = distance ÷ candidate’s converted time in seconds"
+          }
+        },
+        {
+          "label": "b",
+          "command": "Compare",
+          "spec": [
+            "B2.80",
+            "B2.81",
+            "B2.82"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 4,
+          "text": "Explain why organisms must respond to environmental changes, and give <b>three</b> differences between coordination by the <b>nervous system</b> and coordination by the <b>endocrine (hormonal) system</b>.",
+          "markScheme": {
+            "rule": "4 marks (1 for survival role + 3 paired differences)",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Responding to stimuli enables organisms to <b>avoid danger/damage, find food/light, or maintain stable internal conditions (homeostasis)</b> for survival"
+              },
+              {
+                "code": "MP2",
+                "text": "Nervous uses <b>electrical impulses along neurones</b> (plus neurotransmitters at synapses), whereas hormonal uses <b>chemical hormones transported in blood plasma</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "Nervous transmission is <b>very fast / almost instantaneous</b>, whereas hormonal transmission is <b>slower</b>"
+              },
+              {
+                "code": "MP4",
+                "text": "Nervous responses are <b>short-lived and localised</b> to a specific effector, whereas hormonal responses are <b>longer-lasting and can act on widespread target organs</b>"
+              }
+            ],
+            "accept": [
+              "CNS vs endocrine glands as origin"
+            ],
+            "reject": [
+              "hormones travel along nerves",
+              "electrical impulses jump across the synaptic cleft"
+            ],
+            "ora": "Accept clear paired comparisons in either order"
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 7
     }
   ]
 }

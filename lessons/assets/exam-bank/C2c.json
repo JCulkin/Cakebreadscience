@@ -742,6 +742,148 @@
       "da": false,
       "course": "MIXED",
       "marks": 7
+    },
+    {
+      "id": "C2c-08",
+      "title": "Evaluating oxygen-in-air syringe errors, atmospheric composition and greenhouse warming",
+      "spec": [
+        "C2.9",
+        "C2.10",
+        "C2.13",
+        "C2.14"
+      ],
+      "level": "stretch",
+      "stimulus": "Three student groups pass 100 cm³ of dry air backwards and forwards over heated copper turnings between two gas syringes to measure the percentage of oxygen in air.",
+      "table": {
+        "headers": [
+          "Group",
+          "Starting air volume (cm³)",
+          "Final recorded gas volume (cm³)",
+          "Apparent % O₂ calculated",
+          "Procedural note recorded by teacher"
+        ],
+        "rows": [
+          [
+            "Group 1",
+            "100",
+            "79",
+            "21%",
+            "Excess copper heated until volume constant; cooled to 20 °C"
+          ],
+          [
+            "Group 2",
+            "100",
+            "87",
+            "13%",
+            "Very small pinch of copper used; all turned black early"
+          ],
+          [
+            "Group 3",
+            "100",
+            "85",
+            "15%",
+            "Excess copper used; syringe read immediately while still hot"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "State",
+          "spec": [
+            "C2.9",
+            "C2.10"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Name the <b>two</b> main gases remaining in Group 1’s <b>79 cm³</b> of gas at the end (giving their approximate percentages in dry unpolluted air), and write the <b>balanced equation</b> for copper reacting with oxygen.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>Nitrogen (~78%)</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Argon (~0.9% / ~1%)</b> (accept carbon dioxide ~0.04% alongside nitrogen/argon)"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>2Cu + O₂ → 2CuO</b>"
+              }
+            ],
+            "accept": [
+              "78% N₂ and 0.9% Ar"
+            ],
+            "reject": [
+              "hydrogen or helium as major air components",
+              "Cu + O₂ → CuO₂"
+            ],
+            "ignore": [
+              "water vapour (dry air specified)"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Evaluate",
+          "spec": [
+            "C2.10",
+            "C2.13",
+            "C2.14"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 5,
+          "text": "Evaluate the procedural errors that caused <b>Group 2 (13%)</b> and <b>Group 3 (15%)</b> to obtain values below 21%, and explain how rising atmospheric <b>carbon dioxide</b> (~0.04%) contributes to <b>climate change</b>.",
+          "markScheme": {
+            "rule": "5 marks (2 for syringe errors + 3 for greenhouse mechanism)",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>Group 2 error:</b> copper was <b>not in excess</b> (ran out before all O₂ reacted), leaving unreacted oxygen in the syringes (87 cm³ > 79 cm³)"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Group 3 error:</b> reading taken while gas was still <b>hot and thermally expanded</b>, making final volume artificially large (85 cm³) and O₂ loss appear too small"
+              },
+              {
+                "code": "MP3",
+                "text": "Carbon dioxide is a <b>greenhouse gas</b> that absorbs outgoing long-wavelength <b>infrared (thermal) radiation</b> emitted from Earth’s warmed surface"
+              },
+              {
+                "code": "MP4",
+                "text": "CO₂ re-radiates thermal energy back towards Earth, <b>trapping heat in the atmosphere</b> (enhanced greenhouse effect / global warming)"
+              },
+              {
+                "code": "MP5",
+                "text": "Leading to <b>climate change</b> consequences (melting polar ice caps, sea-level rise, extreme weather / habitat loss)"
+              }
+            ],
+            "accept": [
+              "syringe leak ONLY if inbound leak during cooling specified, otherwise use teacher notes given"
+            ],
+            "reject": [
+              "CO₂ depletes the ozone layer (CFCs cause ozone depletion, not CO₂)"
+            ],
+            "ignore": [
+              "burning fossil fuels source unless linked to mechanism"
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 8
     }
   ]
 }

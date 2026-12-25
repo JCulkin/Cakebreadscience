@@ -743,6 +743,148 @@
       "da": false,
       "course": "SA+DA",
       "marks": 7
+    },
+    {
+      "id": "P3c-08",
+      "title": "Evaluating electromagnetic radiation hazards, vacuum speed and protective measures",
+      "spec": [
+        "P3.10",
+        "P3.11",
+        "P3.12",
+        "P3.13"
+      ],
+      "level": "stretch",
+      "stimulus": "All electromagnetic waves travel at <b>3.0 × 10⁸ m/s</b> in a vacuum. The table compares four electromagnetic radiations used in medicine and communications.",
+      "table": {
+        "headers": [
+          "Radiation band",
+          "Typical wavelength in vacuum (m)",
+          "Application",
+          "Primary biological effect of overexposure"
+        ],
+        "rows": [
+          [
+            "Microwaves",
+            "0.12",
+            "Mobile & satellite links",
+            "Internal heating of body water"
+          ],
+          [
+            "Infrared",
+            "1.0 × 10⁻⁵",
+            "Thermal imaging & grills",
+            "Skin burns"
+          ],
+          [
+            "Ultraviolet (UV)",
+            "3.0 × 10⁻⁷",
+            "Disinfecting water & bank notes",
+            "Eye damage, skin cancer"
+          ],
+          [
+            "X-rays",
+            "1.5 × 10⁻¹⁰",
+            "Bone fracture imaging",
+            "Cell mutation & cancer"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": [
+            "P3.10",
+            "P3.11"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 2,
+          "text": "Calculate the <b>frequency</b> of the <b>0.12 m</b> microwaves in a vacuum, giving the correct unit.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Rearrangement & substitution: f = v ÷ λ = (3.0 × 10⁸) ÷ 0.12"
+              },
+              {
+                "code": "MP2",
+                "text": "Frequency = <b>2.5 × 10⁹ Hz</b> (accept 2.5 GHz)"
+              }
+            ],
+            "accept": [
+              "2 500 000 000 Hz"
+            ],
+            "reject": [
+              "multiplying 3.0 × 10⁸ × 0.12 = 3.6 × 10⁷"
+            ],
+            "ecf": "Allow 1 mark for valid algebraic rearrangement f = v ÷ λ"
+          }
+        },
+        {
+          "label": "b",
+          "command": "Evaluate",
+          "spec": [
+            "P3.11",
+            "P3.12",
+            "P3.13"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 6,
+          "text": "Using the pattern in the table, explain why the <b>type of biological hazard</b> changes across the electromagnetic spectrum as wavelength decreases, and evaluate how safety precautions differ between using a <b>microwave oven</b> and operating a <b>hospital X-ray machine</b>.",
+          "markScheme": {
+            "rule": "6 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "As wavelength decreases from microwaves to X-rays, <b>frequency (and energy) increases</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Longer-wavelength microwaves and infrared are <b>non-ionising</b>: microwaves penetrate and cause <b>internal heating of body tissue</b> (water molecules), while IR causes surface <b>skin burns</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "Short-wavelength UV, X-rays and gamma rays are <b>ionising</b> (high frequency): they knock electrons off atoms and <b>damage/mutate DNA</b>, causing cell death or <b>cancer</b>"
+              },
+              {
+                "code": "MP4",
+                "text": "Microwave oven precaution: <b>metal mesh screen</b> in the door and safety interlock switch reflect/contain microwaves to prevent internal tissue heating"
+              },
+              {
+                "code": "MP5",
+                "text": "Hospital X-ray precaution: radiographer stands behind a <b>lead-lined screen / leaves room</b> (or wears a lead apron) to absorb penetrating X-rays"
+              },
+              {
+                "code": "MP6",
+                "text": "Patient X-ray dose is kept to the <b>minimum exposure time / targeted beam</b> so diagnostic benefit outweighs ionising mutation risk"
+              }
+            ],
+            "accept": [
+              "film badge dosimeter monitors cumulative staff X-ray exposure"
+            ],
+            "reject": [
+              "microwaves are ionising and cause DNA mutation",
+              "lead apron needed to block household microwave ovens"
+            ],
+            "ignore": [
+              "visible light"
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 8
     }
   ]
 }

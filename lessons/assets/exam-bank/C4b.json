@@ -874,6 +874,152 @@
       "da": true,
       "course": "DA",
       "marks": 7
+    },
+    {
+      "id": "C4b-08",
+      "title": "Evaluating crude-oil fraction properties and combustion pollutant impacts",
+      "spec": [
+        "C4.7",
+        "C4.9",
+        "C4.11",
+        "C4.12",
+        "C4.13",
+        "C4.14",
+        "C4.15",
+        "C4.16"
+      ],
+      "level": "stretch",
+      "stimulus": "Crude oil is a complex mixture of hydrocarbons separated into fractions. An environmental agency compares exhaust emissions from burning two crude-oil fuel fractions in older engines.",
+      "table": {
+        "headers": [
+          "Fraction",
+          "Typical carbon chain length",
+          "Boiling range (°C)",
+          "Relative viscosity",
+          "Sulfur impurity (% by mass)"
+        ],
+        "rows": [
+          [
+            "Gasoline (petrol)",
+            "C₅–C₁₀",
+            "40–175",
+            "Low (runny)",
+            "0.001%"
+          ],
+          [
+            "Heavy fuel oil",
+            "C₃₀–C₅₀",
+            "300–370",
+            "Very high (thick)",
+            "2.40%"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "State",
+          "spec": [
+            "C4.7",
+            "C4.9",
+            "C4.11"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 3,
+          "text": "State what <b>crude oil</b> is, give one major use each for <b>gasoline</b> and <b>heavy fuel oil</b>, and state how <b>colour and flammability</b> differ between the two fractions.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Crude oil is a <b>complex mixture of hydrocarbons</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Uses: <b>gasoline = fuel for cars</b>; <b>heavy fuel oil = fuel for ships / power stations</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "Heavy fuel oil is <b>darker in colour</b> and <b>less flammable</b> (harder to ignite) than gasoline"
+              }
+            ],
+            "accept": [
+              "gasoline paler and more flammable (ORA)"
+            ],
+            "reject": [
+              "crude oil is a single pure compound",
+              "fuel oil used for aircraft (that is kerosene)"
+            ],
+            "ora": "Accept clearly paired comparison"
+          }
+        },
+        {
+          "label": "b",
+          "command": "Evaluate",
+          "spec": [
+            "C4.12",
+            "C4.13",
+            "C4.14",
+            "C4.15",
+            "C4.16"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 6,
+          "text": "Using the table and combustion chemistry, evaluate the <b>three distinct air-pollution hazards</b> produced when heavy fuel oil burns in a high-temperature ship engine with a restricted air supply (covering <b>carbon monoxide, sulfur dioxide and oxides of nitrogen</b>), explaining how each pollutant forms and its specific harmful effect.",
+          "markScheme": {
+            "rule": "6 marks (2 per pollutant: formation + specific harm)",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>Carbon monoxide (CO) formation:</b> <b>incomplete combustion</b> of the long-chain hydrocarbon fuel in a <b>limited supply of oxygen</b> (also produces carbon soot)"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>CO harm:</b> poisonous gas that binds irreversibly to haemoglobin, <b>reducing the capacity of the blood to carry oxygen</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Sulfur dioxide (SO₂) formation:</b> the high <b>2.40% sulfur impurity</b> in heavy fuel oil reacts with oxygen when burned (S + O₂ → SO₂)"
+              },
+              {
+                "code": "MP4",
+                "text": "<b>Oxides of nitrogen (NOₓ) formation:</b> <b>very high temperatures inside the engine</b> cause <b>nitrogen and oxygen from the air</b> to react together"
+              },
+              {
+                "code": "MP5",
+                "text": "<b>Acid rain formation:</b> both SO₂ and NOₓ dissolve and oxidise in rainwater / clouds to form <b>acid rain</b> (sulfuric and nitric acids)"
+              },
+              {
+                "code": "MP6",
+                "text": "<b>Acid rain harm:</b> acidifies lakes killing fish, <b>kills forest trees</b> (leaching soil minerals), and corrodes limestone buildings / iron structures"
+              }
+            ],
+            "accept": [
+              "soot particulates dim sunlight / cause respiratory problems if extra"
+            ],
+            "reject": [
+              "nitrogen in NOₓ comes from the hydrocarbon fuel",
+              "CO causes acid rain",
+              "SO₂/acid rain causes the greenhouse effect"
+            ],
+            "ignore": [
+              "CO₂ greenhouse effect (question specifies the three pollutants)"
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 9
     }
   ]
 }

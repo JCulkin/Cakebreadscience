@@ -122,7 +122,7 @@
     },
     {
       "id": "C2e-02",
-      "title": "Litmus, phenolphthalein and methyl orange indicators",
+      "title": "Testing acidic and alkaline solutions with indicators",
       "spec": [
         "C2.28"
       ],
@@ -728,6 +728,148 @@
       "da": false,
       "course": "MIXED",
       "marks": 7
+    },
+    {
+      "id": "C2e-08",
+      "title": "Evaluating acid–alkali titration burette data, concordant titres and indicator selection",
+      "spec": [
+        "C2.28",
+        "C2.29",
+        "C2.30",
+        "C2.31",
+        "C2.32"
+      ],
+      "level": "stretch",
+      "stimulus": "A student pipettes 25.0 cm³ of aqueous sodium hydroxide into a conical flask, adds 3 drops of methyl orange, and titrates with dilute hydrochloric acid from a burette.",
+      "table": {
+        "headers": [
+          "Titration run",
+          "Rough",
+          "Run 1",
+          "Run 2",
+          "Run 3"
+        ],
+        "rows": [
+          [
+            "Final burette reading (cm³)",
+            "24.60",
+            "23.85",
+            "47.95",
+            "23.75"
+          ],
+          [
+            "Initial burette reading (cm³)",
+            "0.00",
+            "0.10",
+            "24.00",
+            "0.05"
+          ],
+          [
+            "Titre volume added (cm³)",
+            "24.60",
+            "23.75",
+            "23.95",
+            "23.70"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": [
+            "C2.28",
+            "C2.31",
+            "C2.32"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 3,
+          "text": "State the colour change of <b>methyl orange</b> at the end-point, write the <b>ionic equation</b> for neutralisation, and calculate the <b>mean concordant titre</b> from the table.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Methyl orange changes from <b>yellow</b> (in alkali) to <b>orange / peach / red</b> at the end-point"
+              },
+              {
+                "code": "MP2",
+                "text": "Ionic equation: <b>H⁺(aq) + OH⁻(aq) → H₂O(l)</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "Selects concordant titres within 0.10–0.20 cm³ (Run 1 = 23.75 and Run 3 = 23.70; excludes Rough 24.60 and Run 2 23.95): mean = (23.75 + 23.70) ÷ 2 = <b>23.73 cm³</b> (accept 23.725 cm³)"
+              }
+            ],
+            "accept": [
+              "yellow to orange for end-point"
+            ],
+            "reject": [
+              "including Rough 24.60 in mean",
+              "colourless to pink (that is phenolphthalein)"
+            ],
+            "ecf": "Allow 1 mark if concordant selection stated clearly with minor rounding"
+          }
+        },
+        {
+          "label": "b",
+          "command": "Evaluate",
+          "spec": [
+            "C2.28",
+            "C2.29",
+            "C2.32"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 5,
+          "text": "Evaluate three student suggestions for modifying this titration:<br>1. <i>\"Replace methyl orange with universal indicator so we can watch the pH fall continuously.\"</i><br>2. <i>\"Rinse the burette with distilled water immediately before filling it with hydrochloric acid.\"</i><br>3. <i>\"Wash down the inside walls of the conical flask with distilled water near the end-point.\"</i><br>Explain which suggestion is <b>good practice</b> and why the other two cause <b>errors</b>.",
+          "markScheme": {
+            "rule": "5 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>Suggestion 1 (error):</b> universal indicator is a mixture of dyes that changes <b>gradually through many colours</b>, giving <b>no sharp single end-point</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Suggestion 2 (error):</b> water left in the burette <b>dilutes the hydrochloric acid</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "Diluted acid requires a <b>larger titre volume</b> to neutralise the 25.0 cm³ alkali (burette must receive a final rinse with the <b>acid itself</b>)"
+              },
+              {
+                "code": "MP4",
+                "text": "<b>Suggestion 3 (good practice):</b> washing down splashed droplets from the flask walls ensures <b>all measured acid and alkali react together</b>"
+              },
+              {
+                "code": "MP5",
+                "text": "Adding distilled water to the conical flask <b>does not change the number of moles of NaOH</b> pipetted into the flask, so the titre is unaffected"
+              }
+            ],
+            "accept": [
+              "pipette rinsed with alkali, conical flask rinsed with distilled water"
+            ],
+            "reject": [
+              "distilled water in conical flask dilutes NaOH so changes the titre volume"
+            ],
+            "ignore": [
+              "white tile mention unless accurate"
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 8
     }
   ]
 }

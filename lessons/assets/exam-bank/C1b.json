@@ -707,6 +707,149 @@
       "sa": true,
       "course": "SA+DA",
       "marks": 7
+    },
+    {
+      "id": "C1b-08",
+      "title": "Designing a multi-stage separation scheme and evaluating chromatogram evidence",
+      "spec": [
+        "C1.8",
+        "C1.9",
+        "C1.10",
+        "C1.12",
+        "C1.13"
+      ],
+      "level": "stretch",
+      "stimulus": "A forensic chemist receives an aqueous ink spill contaminated with insoluble silica grit and dissolved sodium chloride. Separately, paper chromatography in water (solvent front = 8.0 cm) is run on the ink spill against three pure reference dyes.",
+      "table": {
+        "headers": [
+          "Sample on baseline",
+          "Number of spots",
+          "Distance moved by spot(s) from baseline (cm)"
+        ],
+        "rows": [
+          [
+            "Ink spill",
+            "3",
+            "2.0, 5.2, 0.0 (remained on baseline)"
+          ],
+          [
+            "Pure Dye A",
+            "1",
+            "2.0"
+          ],
+          [
+            "Pure Dye B",
+            "1",
+            "6.4"
+          ],
+          [
+            "Pure Dye C",
+            "1",
+            "5.2"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": [
+            "C1.11",
+            "C1.12",
+            "C1.13"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 3,
+          "text": "Calculate the <b>R<sub>f</sub> value</b> of Dye C, deduce what the chromatogram proves about the dyes in the ink spill, and explain why one component remained at <b>0.0 cm</b> on the baseline.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "R_f = 5.2 ÷ 8.0 = <b>0.65</b> (no unit)"
+              },
+              {
+                "code": "MP2",
+                "text": "The ink spill contains <b>Dye A and Dye C</b> (matching spot heights 2.0 cm and 5.2 cm), does <b>not contain Dye B</b>, and contains at least one other component"
+              },
+              {
+                "code": "MP3",
+                "text": "The spot at 0.0 cm is <b>insoluble in water</b> (the mobile phase), so it could not travel up the paper (repeat with ethanol / organic solvent)"
+              }
+            ],
+            "accept": [
+              "0.65 alone for MP1"
+            ],
+            "reject": [
+              "8.0 ÷ 5.2 = 1.54 (R_f can never exceed 1)",
+              "giving cm as a unit for R_f"
+            ],
+            "ecf": "Allow 1 mark if valid spot ÷ solvent ratio shown"
+          }
+        },
+        {
+          "label": "b",
+          "command": "Plan",
+          "spec": [
+            "C1.10",
+            "C1.9"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 6,
+          "text": "Plan a complete sequence of laboratory separation techniques to obtain from a second mixture containing <b>insoluble silica sand, dissolved sodium chloride and water</b>:<br>• a pure, dry sample of <b>silica sand</b>,<br>• a sample of <b>pure liquid water</b> (plus a physical purity check), and<br>• pure, dry <b>sodium chloride crystals</b>.",
+          "markScheme": {
+            "rule": "6 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>Filtration:</b> pour mixture through filter paper in a funnel; insoluble <b>silica sand remains as residue</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Wash and dry sand:</b> rinse the sand residue on the filter paper with <b>distilled water</b> (to remove trapped salt solution) and dry in a warm oven / between filter papers"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Simple distillation for pure water:</b> heat a portion (or the filtrate) in a distillation flask with a <b>condenser</b>; water boils at 100 °C and condenses as pure distillate"
+              },
+              {
+                "code": "MP4",
+                "text": "<b>Physical purity check on water:</b> verify that the collected water <b>boils sharply at 100 °C</b> (or freezes sharply at 0 °C)"
+              },
+              {
+                "code": "MP5",
+                "text": "<b>Crystallisation for NaCl:</b> gently heat the aqueous NaCl filtrate (or concentrated solution left in flask) in an evaporating basin until the <b>crystallisation point</b> is reached, then leave to cool"
+              },
+              {
+                "code": "MP6",
+                "text": "Filter off the sodium chloride crystals and <b>pat dry between filter papers</b> (or dry in a warm oven)"
+              }
+            ],
+            "accept": [
+              "distilling first to collect pure water then crystallising remaining NaCl solution"
+            ],
+            "reject": [
+              "using anhydrous copper(II) sulfate to prove water is pure (that only proves water is present, not pure)",
+              "drawing chromatography baseline in ink"
+            ],
+            "ignore": [
+              "apparatus clamp details"
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 9
     }
   ]
 }

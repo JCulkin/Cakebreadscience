@@ -807,6 +807,148 @@
       "da": false,
       "course": "SA+DA",
       "marks": 7
+    },
+    {
+      "id": "C4e-08",
+      "title": "Addition polymerisation of ethene and evaluating municipal plastic disposal strategies",
+      "spec": [
+        "C4.44",
+        "C4.45",
+        "C4.46",
+        "C4.47"
+      ],
+      "level": "stretch",
+      "stimulus": "A city council reviews three methods for managing 50 000 tonnes per year of waste poly(ethene) and chlorine-containing addition polymer packaging.",
+      "table": {
+        "headers": [
+          "Disposal option",
+          "Land space used",
+          "Energy recovered?",
+          "Main operational or environmental drawback"
+        ],
+        "rows": [
+          [
+            "Landfill burial",
+            "Very high",
+            "None",
+            "Persists unchanged in soil for centuries"
+          ],
+          [
+            "Incineration (burning)",
+            "Very low",
+            "Yes (district heating & electricity)",
+            "Releases CO₂ and toxic acidic gases (e.g. HCl)"
+          ],
+          [
+            "Mechanical recycling",
+            "Low",
+            "Saves crude-oil feedstock",
+            "Labour-intensive sorting; polymer degrades on remelting"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Write",
+          "spec": [
+            "C4.44",
+            "C4.45",
+            "C4.46"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Explain how many small <b>ethene (CH₂=CH₂)</b> monomer molecules join to form <b>poly(ethene)</b>, write the structural representation of the <b>repeat unit of poly(ethene)</b>, and deduce the monomer structure that forms the repeat unit <b>–[CH₂–CH(CH₃)]–</b>.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "The <b>C=C double bond in many ethene monomers opens up</b> so carbon atoms join together into one long saturated chain (addition polymerisation)"
+              },
+              {
+                "code": "MP2",
+                "text": "Repeat unit of poly(ethene): <b>–[CH₂–CH₂]–</b> (two C–C single-bonded carbons, 4 C–H bonds, continuation bonds extending through brackets)"
+              },
+              {
+                "code": "MP3",
+                "text": "Monomer for –[CH₂–CH(CH₃)]–: <b>CH₂=CHCH₃</b> (propene, with C=C double bond restored and no continuation bonds)"
+              }
+            ],
+            "accept": [
+              "full displayed repeat unit with all H atoms and continuation bonds"
+            ],
+            "reject": [
+              "double bond C=C left inside the poly(ethene) repeat unit",
+              "single bond in propene monomer CH₃–CH₂–CH₃"
+            ],
+            "ignore": [
+              "n outside repeat unit unless asked"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Evaluate",
+          "spec": [
+            "C4.47"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 6,
+          "text": "Explain in terms of <b>chemical bonding</b> why addition polymers do not biodegrade in landfill, and evaluate the <b>advantages and disadvantages</b> of <b>incineration versus recycling</b> using the table and your chemical knowledge.",
+          "markScheme": {
+            "rule": "6 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Addition polymers are <b>chemically inert / unreactive</b> because their chains consist of <b>strong non-polar C–C and C–H single covalent bonds</b> that bacterial/fungal enzymes cannot break down (non-biodegradable)"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Landfill evaluation:</b> wastes scarce land, creates eyesores/wildlife entanglement, and locks away non-renewable crude-oil resources permanently"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Incineration advantage:</b> dramatically reduces waste volume and <b>generates useful thermal/electrical energy</b> (replacing some fossil fuel)"
+              },
+              {
+                "code": "MP4",
+                "text": "<b>Incineration disadvantage:</b> releases greenhouse gas <b>CO₂</b> AND burning halogenated polymers like PVC releases <b>toxic/corrosive gases (e.g. HCl, CO)</b> requiring expensive gas scrubbers"
+              },
+              {
+                "code": "MP5",
+                "text": "<b>Recycling advantage:</b> conserves finite <b>crude-oil feedstock</b>, uses less energy than making virgin plastic, and reduces both landfill and toxic emissions"
+              },
+              {
+                "code": "MP6",
+                "text": "<b>Recycling disadvantage:</b> mixed plastics must be <b>collected, cleaned and sorted by polymer type</b> (expensive), and chains shorten so plastic can only be remelted a limited number of times"
+              }
+            ],
+            "accept": [
+              "balanced conclusion recommending reduce/reuse + recycling first, with scrubbed energy-recovery incineration for unrecyclable waste"
+            ],
+            "reject": [
+              "addition polymers rot slowly releasing methane in weeks",
+              "PVC releases pure harmless oxygen on burning"
+            ],
+            "ignore": [
+              "paper/glass recycling"
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 9
     }
   ]
 }

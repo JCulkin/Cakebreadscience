@@ -834,6 +834,137 @@
       "da": true,
       "course": "DA",
       "marks": 7
+    },
+    {
+      "id": "P6d-09",
+      "title": "Evaluating data-logger voltage pulses from a falling magnet and a.c. generator traces",
+      "spec": [
+        "P6.15",
+        "P6.16"
+      ],
+      "level": "stretch",
+      "stimulus": "A student drops a bar magnet North-pole first from rest straight through a vertical solenoid connected to a fast voltage data-logger. As the magnet enters the top of the coil, a positive peak of <b>+0.42 V</b> lasting <b>0.08 s</b> is recorded; as it leaves the bottom of the coil, a negative peak of <b>−0.68 V</b> lasting <b>0.05 s</b> is recorded.",
+      "table": {
+        "headers": [
+          "Stage of fall",
+          "Peak induced voltage (V)",
+          "Pulse duration (s)"
+        ],
+        "rows": [
+          [
+            "Magnet entering top of coil",
+            "+0.42",
+            "0.08"
+          ],
+          [
+            "Magnet completely inside middle of long coil",
+            "0.00",
+            "0.03"
+          ],
+          [
+            "Magnet exiting bottom of coil",
+            "−0.68",
+            "0.05"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": [
+            "P6.15",
+            "P6.16"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Explain why a voltage is induced as the magnet enters the coil, and state <b>two</b> modifications to the coil or magnet (keeping drop height the same) that would increase the <b>+0.42 V</b> entry peak.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "The moving magnet’s <b>magnetic field lines cut through the turns of wire</b> (the magnetic field linking the coil changes), inducing a voltage"
+              },
+              {
+                "code": "MP2",
+                "text": "Modification 1: use a coil with <b>more turns of wire</b> (packed over the same length)"
+              },
+              {
+                "code": "MP3",
+                "text": "Modification 2: use a <b>stronger bar magnet</b>"
+              }
+            ],
+            "accept": [
+              "rate of change of magnetic flux linkage"
+            ],
+            "reject": [
+              "connect a battery to the coil",
+              "drop from higher height (question specifies keeping drop height the same)"
+            ],
+            "ignore": [
+              "thicker wire if voltage rather than current is measured"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Evaluate",
+          "spec": [
+            "P6.15",
+            "P6.16"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 5,
+          "text": "Evaluate all three features of the exit pulse compared with the entry pulse (<b>opposite sign</b>, <b>larger 0.68 V peak magnitude</b>, and <b>shorter 0.05 s duration</b>), and predict two changes to the voltage–time trace of a rotating-coil <b>a.c. generator (dynamo)</b> when its rotation frequency is <b>doubled</b>.",
+          "markScheme": {
+            "rule": "5 marks (3 for falling-magnet pulse evaluation + 2 for generator doubling)",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>Opposite sign (−0.68 V vs +0.42 V):</b> as the South pole leaves (field in coil decreases instead of increases), field lines cut in the opposite relative sense, reversing induced voltage polarity"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Larger peak (0.68 V > 0.42 V):</b> gravity accelerates the falling magnet, so it moves <b>faster</b> at the bottom and cuts magnetic field lines at a <b>greater rate</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Shorter duration (0.05 s < 0.08 s):</b> because the magnet is travelling faster at exit, it takes <b>less time</b> to pass through the end of the coil"
+              },
+              {
+                "code": "MP4",
+                "text": "Doubling generator rotation frequency <b>doubles the peak induced voltage (amplitude)</b> because the coil cuts field lines twice as fast"
+              },
+              {
+                "code": "MP5",
+                "text": "Doubling generator rotation frequency <b>halves the time period T</b> (twice as many a.c. cycles appear in the same time interval)"
+              }
+            ],
+            "accept": [
+              "area under entry and exit voltage–time pulses is equal"
+            ],
+            "reject": [
+              "peak voltage stays the same when generator spins faster"
+            ],
+            "ignore": [
+              "transformers"
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 8
     }
   ]
 }

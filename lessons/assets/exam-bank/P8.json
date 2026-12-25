@@ -828,6 +828,155 @@
       "sa": false,
       "course": "DA",
       "marks": 10
+    },
+    {
+      "id": "P8-08",
+      "title": "Evaluating planetary gravity data, stellar colour–temperature claims and star life cycles",
+      "spec": [
+        "P8.3",
+        "P8.4",
+        "P8.5",
+        "P8.7",
+        "P8.8",
+        "P8.9"
+      ],
+      "level": "stretch",
+      "stimulus": "Table 1 gives data for two Solar System bodies, and Table 2 compares two main-sequence stars in the Milky Way.",
+      "table": {
+        "headers": [
+          "Star / Body",
+          "Mass (relative to Sun or g in N/kg)",
+          "Surface temperature (K)",
+          "Observed colour"
+        ],
+        "rows": [
+          [
+            "Sun (main-sequence star)",
+            "1.0 solar mass",
+            "5 800",
+            "Yellow-white"
+          ],
+          [
+            "Rigel B-type star",
+            "15 solar masses",
+            "20 000",
+            "Blue-white"
+          ],
+          [
+            "Mars (planet, g = 3.7 N/kg)",
+            "g = 3.7 N/kg",
+            "210",
+            "Red-orange rock (reflected light)"
+          ],
+          [
+            "Jupiter (planet, g = 25 N/kg)",
+            "g = 25 N/kg",
+            "125",
+            "Banded cream/brown (reflected light)"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": [
+            "P8.3",
+            "P8.4"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 3,
+          "text": "Calculate the <b>weight</b> of an <b>80 kg</b> space probe on the surface of <b>Mars</b>, and state <b>two</b> factors that explain why gravitational field strength <i>g</i> varies between different planets and moons.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "W = m × g = 80 × 3.7 = <b>296 N</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "<i>g</i> increases when the planet/moon has a <b>greater mass</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "<i>g</i> decreases when the planet/moon has a <b>larger radius</b> (greater distance from its centre of mass)"
+              }
+            ],
+            "accept": [
+              "296 N alone for MP1"
+            ],
+            "reject": [
+              "mass of probe changes on Mars",
+              "296 kg"
+            ],
+            "ecf": "Allow 1 mark for valid W = mg substitution"
+          }
+        },
+        {
+          "label": "b",
+          "command": "Evaluate",
+          "spec": [
+            "P8.7",
+            "P8.8",
+            "P8.9"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 6,
+          "text": "A student claims: <i>\"Hotter objects look red like fire while colder stars look icy blue, and every star eventually explodes as a supernova.\"</i> Use the data in the table to refute <b>both</b> errors in the student’s claim, comparing the full future evolutionary stages of the <b>1.0 solar-mass Sun</b> with the <b>15 solar-mass blue-white star</b>.",
+          "markScheme": {
+            "rule": "6 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>Colour–temperature refutation:</b> star colour depends on surface temperature — <b>hotter stars are blue/blue-white</b> (20 000 K) whereas cooler stars are yellow (5800 K) or red (~3000 K) (Mars looks red only by reflected sunlight, not stellar emission)"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Supernova refutation:</b> ONLY <b>massive stars (much larger than the Sun, e.g. 15 solar masses)</b> explode as supernovae; Sun-sized stars never undergo a supernova"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Future of 1.0 solar-mass Sun:</b> once core hydrogen runs out, it expands and cools into a <b>red giant</b>"
+              },
+              {
+                "code": "MP4",
+                "text": "The Sun then sheds its outer layers, leaving a hot dense <b>white dwarf</b> that gradually cools to a <b>black dwarf</b>"
+              },
+              {
+                "code": "MP5",
+                "text": "<b>Future of 15 solar-mass star:</b> expands into a <b>red supergiant</b> and then collapses and explodes violently as a <b>supernova</b>"
+              },
+              {
+                "code": "MP6",
+                "text": "Depending on core mass remaining after the supernova, it leaves behind either a <b>neutron star</b> or (if most massive) a <b>black hole</b>"
+              }
+            ],
+            "accept": [
+              "planetary nebula stage mentioned between red giant and white dwarf"
+            ],
+            "reject": [
+              "the Sun becomes a supernova, neutron star or black hole",
+              "white dwarf occurs in a 15-solar-mass star"
+            ],
+            "ignore": [
+              "nebula / protostar formation before main sequence"
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 9
     }
   ]
 }

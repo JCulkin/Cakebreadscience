@@ -693,6 +693,156 @@
       "da": false,
       "course": "MIXED",
       "marks": 7
+    },
+    {
+      "id": "P4b-08",
+      "title": "Evaluating cooling-curve insulation data across conduction, convection and radiation",
+      "spec": [
+        "P4.3",
+        "P4.5",
+        "P4.6",
+        "P4.7",
+        "P4.8",
+        "P4.9"
+      ],
+      "level": "stretch",
+      "stimulus": "A student pours 200 cm³ of boiling water at 90 °C into four identical metal cans fitted with different outer coverings and lids, recording the water temperature after 15 minutes.",
+      "table": {
+        "headers": [
+          "Can",
+          "Outer surface finish",
+          "2 cm fibreglass wrap?",
+          "Plastic lid fitted?",
+          "Temp after 15 min (°C)"
+        ],
+        "rows": [
+          [
+            "A",
+            "Matt black paint",
+            "No",
+            "No",
+            "48"
+          ],
+          [
+            "B",
+            "Polished shiny silver",
+            "No",
+            "No",
+            "55"
+          ],
+          [
+            "C",
+            "Polished shiny silver",
+            "No",
+            "Yes",
+            "68"
+          ],
+          [
+            "D",
+            "Polished shiny silver",
+            "Yes",
+            "Yes",
+            "81"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": [
+            "P4.3",
+            "P4.5"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 2,
+          "text": "An electric kettle transfers <b>80 kJ</b> of electrical energy to supply <b>68 kJ</b> of useful thermal energy to the water before pouring. Calculate the <b>percentage efficiency</b> of the kettle.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Efficiency = (useful energy output ÷ total energy input) × 100 = (68 ÷ 80) × 100"
+              },
+              {
+                "code": "MP2",
+                "text": "Efficiency = <b>85%</b> (accept 0.85 if not asked as %, here % asked so 85%)"
+              }
+            ],
+            "accept": [
+              "85% alone for 2 marks"
+            ],
+            "reject": [
+              "(80 ÷ 68) × 100 = 118% (efficiency can never exceed 100%)"
+            ],
+            "ecf": "Allow 1 mark for 0.85 without % sign"
+          }
+        },
+        {
+          "label": "b",
+          "command": "Evaluate",
+          "spec": [
+            "P4.6",
+            "P4.7",
+            "P4.8",
+            "P4.9"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 6,
+          "text": "Use paired comparisons from the table (<b>A vs B</b>, <b>B vs C</b>, and <b>C vs D</b>) to explain how each design feature reduces thermal energy transfer by <b>conduction, convection and thermal radiation</b>, and state <b>two</b> control variables essential for a valid test.",
+          "markScheme": {
+            "rule": "6 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>A vs B (48 °C vs 55 °C — radiation):</b> matt black is the <b>best emitter of infrared radiation</b>, whereas polished shiny silver is a <b>poor emitter</b>, reducing radiative heat loss"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>B vs C (55 °C vs 68 °C — convection):</b> fitting a lid stops warm, less-dense air rising away above the water surface, preventing <b>convection currents</b> (and evaporation)"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>C vs D (68 °C vs 81 °C — conduction & convection):</b> fibreglass wool traps pockets of <b>air, which is a very good thermal insulator (poor conductor)</b>"
+              },
+              {
+                "code": "MP4",
+                "text": "Trapping the air inside fibres also prevents the air from circulating freely, stopping <b>convection</b> within the insulation layer"
+              },
+              {
+                "code": "MP5",
+                "text": "Control variable 1: same <b>initial volume/mass of water (200 cm³)</b> and same <b>starting temperature (90 °C)</b>"
+              },
+              {
+                "code": "MP6",
+                "text": "Control variable 2: same <b>ambient room temperature / cooling time (15 min) / can dimensions</b>"
+              }
+            ],
+            "accept": [
+              "lid also reduces heat loss by evaporation"
+            ],
+            "reject": [
+              "shiny silver reflects heat back from the outside air into the hot can (silver is a poor emitter from the hot outer wall; inner reflection only applies inside a double-walled flask)",
+              "free electrons carry heat through air or fibreglass"
+            ],
+            "ignore": [
+              "time interval if not framed as control"
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "MIXED",
+      "marks": 8
     }
   ]
 }

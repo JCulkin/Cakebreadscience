@@ -149,7 +149,7 @@
     },
     {
       "id": "B3a-02",
-      "title": "Insect-pollinated flowers, pollen tube growth and seed/fruit formation",
+      "title": "Insect-pollinated flowers, pollen tube growth and seed formation",
       "spec": [
         "B3.3",
         "B3.4"
@@ -937,6 +937,151 @@
       "sa": false,
       "da": true,
       "course": "DA",
+      "marks": 7
+    },
+    {
+      "id": "B3a-08",
+      "title": "Quantitative investigation of pollination, seed formation and germination conditions",
+      "spec": [
+        "B3.1",
+        "B3.2",
+        "B3.4",
+        "B3.5"
+      ],
+      "level": "higher",
+      "stimulus": "A botanist pollinates 160 flowers on self-sterile apple trees by hand (128 ovules successfully form mature seeds), and then sets up four dishes of 50 mature seeds each to test germination requirements.",
+      "table": {
+        "headers": [
+          "Dish",
+          "Water supplied?",
+          "Oxygen present?",
+          "Temperature (°C)",
+          "Number of seeds germinated (out of 50)"
+        ],
+        "rows": [
+          [
+            "1",
+            "Yes (moist cotton wool)",
+            "Yes (air)",
+            "20",
+            "46"
+          ],
+          [
+            "2",
+            "No (dry cotton wool)",
+            "Yes (air)",
+            "20",
+            "0"
+          ],
+          [
+            "3",
+            "Yes (boiled water + oil layer)",
+            "No",
+            "20",
+            "0"
+          ],
+          [
+            "4",
+            "Yes (moist cotton wool)",
+            "Yes (air)",
+            "2",
+            "3"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": [
+            "B3.1",
+            "B3.2",
+            "B3.4"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 3,
+          "text": "Calculate the <b>percentage</b> of hand-pollinated ovules (128 out of 160) that formed seeds, and explain why seeds produced by sexual fertilisation are <b>genetically different</b> from one another.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Percentage forming seeds = (128 ÷ 160) × 100 = <b>80%</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Fertilisation involves the random fusion of <b>male and female gametes</b> (from pollen tube and ovule)"
+              },
+              {
+                "code": "MP3",
+                "text": "Gametes are genetically varied (produced by meiosis / combining alleles from two parents), producing <b>genetic variation</b> in the embryos within the seeds"
+              }
+            ],
+            "accept": [
+              "80% alone for MP1"
+            ],
+            "reject": [
+              "seeds from sexual reproduction are clones",
+              "pollination is the fusion of gametes"
+            ],
+            "ignore": [
+              "dispersal methods"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": [
+            "B3.5"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 4,
+          "text": "Calculate the percentage germination in <b>Dish 1</b>, and use the experimental data in the table to explain the biological role of each of the <b>three conditions</b> required for seed germination.",
+          "markScheme": {
+            "rule": "4 marks (1 for % + 3 condition explanations linked to dishes)",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Dish 1 germination = (46 ÷ 50) × 100 = <b>92%</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Water</b> (absent in Dish 2 → 0%): needed to swell the seed, rupture the testa and <b>activate enzymes</b> that digest stored starch/protein"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Oxygen</b> (excluded by boiled water + oil in Dish 3 → 0%): needed for <b>aerobic respiration</b> to release ATP energy for embryo growth"
+              },
+              {
+                "code": "MP4",
+                "text": "<b>Warmth / suitable temperature</b> (2 °C in Dish 4 → 6% vs 20 °C → 92%): needed to give enzymes enough kinetic energy to work near their <b>optimum temperature</b>"
+              }
+            ],
+            "accept": [
+              "6% cited for Dish 4 comparison"
+            ],
+            "reject": [
+              "light is required for germination in all seeds (germinating seeds use stored food, not photosynthesis)",
+              "2 °C denatures enzymes"
+            ],
+            "ignore": [
+              "soil mineral ions"
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "MIXED",
       "marks": 7
     }
   ]

@@ -807,6 +807,149 @@
       "da": false,
       "course": "MIXED",
       "marks": 7
+    },
+    {
+      "id": "C4d-08",
+      "title": "Evaluating alkene unsaturation tests and structural isomers of C₄H₈ with bromine",
+      "spec": [
+        "C4.23",
+        "C4.24",
+        "C4.25",
+        "C4.26",
+        "C4.27",
+        "C4.28"
+      ],
+      "level": "stretch",
+      "stimulus": "Three cylinders contain unlabelled colourless C₄ hydrocarbon gases: <b>butane</b>, <b>but-1-ene</b> and <b>but-2-ene</b>.",
+      "table": {
+        "headers": [
+          "Cylinder",
+          "Molecular formula",
+          "Shaken with orange bromine water (no UV)",
+          "Condensed structure of organic product"
+        ],
+        "rows": [
+          [
+            "Gas 1",
+            "C₄H₁₀",
+            "Remains orange",
+            "No reaction"
+          ],
+          [
+            "Gas 2",
+            "C₄H₈",
+            "Turns colourless immediately",
+            "CH₂BrCHBrCH₂CH₃"
+          ],
+          [
+            "Gas 3",
+            "C₄H₈",
+            "Turns colourless immediately",
+            "CH₃CHBrCHBrCH₃"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Identify",
+          "spec": [
+            "C4.23",
+            "C4.24",
+            "C4.25",
+            "C4.28"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Name the <b>functional group</b> present in Gas 2 and Gas 3, state the <b>general formula</b> of alkenes, and explain why Gas 2 and Gas 3 are described as <b>unsaturated</b>.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Functional group: <b>carbon–carbon double bond (C=C)</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "General formula: <b>CₙH₂ₙ</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "Unsaturated means the molecule contains at least one <b>C=C double bond</b> (so it can add more atoms across the double bond)"
+              }
+            ],
+            "accept": [
+              "alkene double bond C=C"
+            ],
+            "reject": [
+              "CH₂ without n for general formula",
+              "unsaturated means does not dissolve in water"
+            ],
+            "ignore": [
+              "specific isomer names here"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Evaluate",
+          "spec": [
+            "C4.26",
+            "C4.27",
+            "C4.28"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 5,
+          "text": "Identify which cylinder contains <b>but-1-ene</b> and which contains <b>but-2-ene</b> using the dibromoalkane products in the table, explain why bromine water alone can separate <b>Gas 1</b> from <b>Gas 2/3</b> yet cannot distinguish Gas 2 from Gas 3, and give the structural formula of a <b>third alkene isomer</b> of C₄H₈.",
+          "markScheme": {
+            "rule": "5 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>Gas 2 = but-1-ene (CH₂=CHCH₂CH₃)</b> because the two Br atoms added onto <b>carbons 1 and 2</b> (CH₂BrCHBrCH₂CH₃)"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Gas 3 = but-2-ene (CH₃CH=CHCH₃)</b> because the two Br atoms added across the central double bond onto <b>carbons 2 and 3</b> (CH₃CHBrCHBrCH₃)"
+              },
+              {
+                "code": "MP3",
+                "text": "In an addition reaction, the <b>C=C double bond opens</b> and one Br atom bonds to <b>each of the two carbons that formed the C=C</b>"
+              },
+              {
+                "code": "MP4",
+                "text": "Bromine water separates saturated Gas 1 (stays orange) from unsaturated Gas 2 & 3, but <b>both Gas 2 and Gas 3 contain a C=C bond</b> so both decolourise orange bromine water identically"
+              },
+              {
+                "code": "MP5",
+                "text": "Third alkene isomer of C₄H₈: <b>CH₂=C(CH₃)₂</b> (methylpropene / 2-methylpropene)"
+              }
+            ],
+            "accept": [
+              "1,2-dibromobutane and 2,3-dibromobutane named to justify MP1/MP2"
+            ],
+            "reject": [
+              "bromine water turns clear instead of colourless (must say colourless)",
+              "but-3-ene as third isomer"
+            ],
+            "ignore": [
+              "boiling point comparison of products"
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "MIXED",
+      "marks": 8
     }
   ]
 }

@@ -712,6 +712,125 @@
       "da": false,
       "course": "MIXED",
       "marks": 7
+    },
+    {
+      "id": "P5b-08",
+      "title": "Solid pressure calculation and evaluating irregular-solid density measurements",
+      "spec": [
+        "P5.3",
+        "P5.4",
+        "P5.5",
+        "P5.6"
+      ],
+      "level": "stretch",
+      "stimulus": "A geologist finds an irregularly shaped granite cobble of mass <b>0.54 kg</b> (weight <b>5.4 N</b>). When placed flat on soft clay, its contact area is <b>0.0018 m²</b>.",
+      "table": {
+        "headers": [
+          "Mass on balance (g)",
+          "Initial water reading in cylinder (cm³)",
+          "Final water reading with stone submerged (cm³)"
+        ],
+        "rows": [
+          [
+            "540",
+            "140",
+            "340"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": [
+            "P5.5",
+            "P5.6"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 3,
+          "text": "Calculate the <b>pressure</b> exerted by the granite cobble on the clay (in <b>Pa</b>), and explain why turning the cobble onto a sharper narrow edge makes it sink deeper into the clay.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "P = F ÷ A = 5.4 ÷ 0.0018"
+              },
+              {
+                "code": "MP2",
+                "text": "Pressure = <b>3000 Pa</b> (accept 3.0 kPa or 3000 N/m²)"
+              },
+              {
+                "code": "MP3",
+                "text": "Same weight (5.4 N) acts over a <b>smaller contact area</b>, producing a <b>much greater pressure</b> that exceeds what the clay supports"
+              }
+            ],
+            "accept": [
+              "3000 Pa alone for MP1+MP2"
+            ],
+            "reject": [
+              "using mass 0.54 kg instead of force 5.4 N (gives 300)",
+              "multiplying 5.4 × 0.0018"
+            ],
+            "ecf": "Allow 1 mark if mass 0.54 used in F/A = 300 with valid method"
+          }
+        },
+        {
+          "label": "b",
+          "command": "Describe",
+          "spec": [
+            "P5.3",
+            "P5.4"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 5,
+          "text": "Calculate the <b>density</b> of the granite in <b>g/cm³</b> from the table, and describe a complete, accurate displacement method (including <b>three</b> precautions against experimental error) for measuring the density of an irregular stone too wide for a narrow measuring cylinder.",
+          "markScheme": {
+            "rule": "5 marks (2 for density + 3 practical steps/precautions)",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Stone volume V = 340 − 140 = <b>200 cm³</b>; density ρ = m ÷ V = 540 ÷ 200 = <b>2.7 g/cm³</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Measure the mass of the <b>dry stone first</b> on a calibrated zeroed top-pan balance (weighing it wet adds water mass)"
+              },
+              {
+                "code": "MP3",
+                "text": "Fill a <b>eureka (displacement) can</b> with water above the spout on a level bench and wait until <b>all dripping stops</b> before placing an empty measuring cylinder under the spout"
+              },
+              {
+                "code": "MP4",
+                "text": "Lower the stone gently on a <b>thin thread</b> until completely submerged without splashing or touching the sides"
+              },
+              {
+                "code": "MP5",
+                "text": "Read the displaced water volume at <b>eye level to the bottom of the meniscus</b> (avoiding parallax error)"
+              }
+            ],
+            "accept": [
+              "2700 kg/m³ if unit explicitly stated"
+            ],
+            "reject": [
+              "540 ÷ 340 = 1.59 g/cm³ (forgot to subtract initial 140 cm³)"
+            ],
+            "ecf": "Allow 1 mark for ρ = 540 ÷ candidate’s V"
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "MIXED",
+      "marks": 8
     }
   ]
 }

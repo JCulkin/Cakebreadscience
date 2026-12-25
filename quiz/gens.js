@@ -1677,6 +1677,225 @@ eqGen('P7.13-g3', r => {
     x: `Number of half-lives = ${tTot} ÷ ${hl} = ${k}. Doubling backwards ${k} times gives A₀ = ${aEnd} × 2^${k} = ${aEnd} × ${2 ** k} = <b>${R.n(a0)} Bq</b>.` };
 }, true);
 
+/* ---------- Wave 7 Quantitative Generators (+10 Bio, +8 Chem, +6 Phys) ---------- */
+eqGen('B2.2-g1', r => {
+  const specs = [['palisade cell', 50, 400], ['cheek cell', 60, 250], ['root hair cell', 120, 150], ['guard cell', 25, 600], ['onion epidermal cell', 80, 300], ['leaf mesophyll cell', 40, 500]];
+  const [cell, actUm, mag] = r.pick(specs), imgMm = +(actUm * mag / 1000).toFixed(1);
+  if (r.int(0, 1)) {
+    return { q: `On a photomicrograph at ×${mag} magnification, a ${cell} measures ${imgMm} mm across. What is its actual width in micrometres (μm)? (1 mm = 1000 μm)`,
+      ans: actUm, wrong: [+(imgMm / mag).toFixed(4), imgMm * mag, actUm * 10, actUm / 10], unit: 'μm',
+      x: `Convert image size to μm first: ${imgMm} mm × 1000 = ${R.n(imgMm * 1000)} μm. Actual size A = I ÷ M = ${R.n(imgMm * 1000)} ÷ ${mag} = <b>${actUm} μm</b>.` };
+  }
+  return { q: `A ${cell} has an actual width of ${actUm} μm and appears ${imgMm} mm wide in a drawing. What is the magnification of the drawing? (1 mm = 1000 μm)`,
+    ans: mag, wrong: [+(imgMm / actUm).toFixed(3), mag / 10, mag * 10, Math.round(actUm * imgMm)], unit: '×',
+    x: `Convert both to μm: ${imgMm} mm = ${R.n(imgMm * 1000)} μm. Magnification M = I ÷ A = ${R.n(imgMm * 1000)} ÷ ${actUm} = <b>${mag} ×</b> (always match units before dividing).` };
+}, true);
+
+eqGen('B2.15-g1', r => {
+  const L = r.pick([1, 2, 3, 4, 5, 6, 10]), sa = 6 * L * L, vol = L * L * L, ratio = +(6 / L).toFixed(2);
+  return { q: `An agar cube modelling a cell has side length ${L} cm. What is its surface area to volume ratio (expressed as single value SA ÷ V in cm⁻¹)?`,
+    ans: ratio, wrong: [+(L / 6).toFixed(2), sa, vol, +(sa * vol).toFixed(0), ratio * 2], unit: 'cm⁻¹',
+    x: `Surface area = 6 × ${L}² = ${sa} cm² and volume = ${L}³ = ${vol} cm³, so SA ÷ V = ${sa} ÷ ${vol} = <b>${R.n(ratio)} cm⁻¹</b> (larger cubes have smaller SA:V ratios).` };
+}, true);
+
+eqGen('B2.17-g3', r => {
+  const m0 = r.pick([2.0, 2.5, 4.0, 5.0]), pct = r.pick([8, 10, 12, 15, 20, 25]), dm = +(m0 * pct / 100).toFixed(2), m1 = +(m0 + dm).toFixed(2);
+  if (r.int(0, 1)) {
+    return { q: `A potato cylinder of initial mass ${m0.toFixed(2)} g is placed in pure water for 40 minutes and its final mass rises to ${m1.toFixed(2)} g. What is the percentage increase in mass?`,
+      ans: pct, wrong: [+(dm / m1 * 100).toFixed(1), +(dm * 100).toFixed(1), +(m1 / m0 * 10).toFixed(1), pct * 2], unit: '%',
+      x: `Mass gain = ${m1.toFixed(2)} − ${m0.toFixed(2)} = ${dm.toFixed(2)} g. Percentage change = (change ÷ initial mass) × 100 = (${dm.toFixed(2)} ÷ ${m0.toFixed(2)}) × 100 = <b>${pct}%</b> (divide by initial mass, not final mass).` };
+  }
+  return { q: `A potato cylinder of initial mass ${m0.toFixed(2)} g gains ${pct}% in mass by osmosis in dilute sucrose solution. What is its final mass in grams?`,
+    ans: m1, wrong: [+(m0 - dm).toFixed(2), dm, +(m0 + pct / 100).toFixed(2), +(m0 * (1 + pct / 10)).toFixed(2)], unit: 'g',
+    x: `Mass gained by osmosis = ${pct}% of ${m0.toFixed(2)} g = ${dm.toFixed(2)} g, giving final mass = ${m0.toFixed(2)} + ${dm.toFixed(2)} = <b>${m1.toFixed(2)} g</b>.` };
+}, true);
+
+eqGen('B2.26-g1', r => {
+  const mw = r.pick([20, 25, 50]), dT = r.pick([10, 15, 20, 25, 30]), mf = r.pick([0.5, 1.0, 1.5, 2.0]);
+  const Q = mw * 4.2 * dT, perG = +(Q / mf).toFixed(0);
+  return { q: `Burning ${mf} g of a dry snack food heats ${mw} g of water in a boiling tube by ${dT} °C (specific heat capacity of water = 4.2 J/g °C). How much thermal energy was transferred to the water per gram of food burned?`,
+    ans: perG, wrong: [Q, +(Q * mf).toFixed(0), +(mw * dT / mf).toFixed(1), +(perG / 10).toFixed(0)], unit: 'J/g',
+    x: `Energy gained by water Q = ${mw} × 4.2 × ${dT} = ${R.n(Q)} J. Dividing by the ${mf} g mass of food burned gives ${R.n(Q)} ÷ ${mf} = <b>${R.n(perG)} J/g</b>.` };
+}, true);
+
+eqGen('B2.39-g1', r => {
+  const dist = r.pick([18, 24, 30, 36, 45, 60]), mins = r.pick([10, 15, 20, 30]), mass = r.pick([2, 3, 5]);
+  const rate = +(dist / (mins * mass)).toFixed(2);
+  return { q: `In a respirometer containing ${mass} g of germinating pea seeds (with soda lime absorbing CO₂), the coloured oil drop moves ${dist} mm in ${mins} minutes. What is the rate of movement per gram of seeds?`,
+    ans: rate, wrong: [+(dist / mins).toFixed(2), +(dist * mass / mins).toFixed(2), +(mins / dist).toFixed(2), +(rate * 10).toFixed(1)], unit: 'mm/(min·g)',
+    x: `Rate per minute = ${dist} ÷ ${mins} = ${R.n(dist / mins)} mm/min; dividing by ${mass} g of seeds standardises for biomass: ${R.n(dist / mins)} ÷ ${mass} = <b>${R.n(rate)} mm/(min·g)</b>.` };
+}, true);
+
+eqGen('B2.53-g1', r => {
+  const mm = r.pick([15, 20, 24, 30, 36, 45]), mins = r.pick([5, 6, 10, 12, 15]), perHr = Math.round(mm * 60 / mins);
+  return { q: `A leafy shoot draws an air bubble ${mm} mm along a calibrated capillary tube in ${mins} minutes. At this steady rate, how far would the bubble move in 1 hour (60 minutes)?`,
+    ans: perHr, wrong: [+(mm / mins).toFixed(1), mm * mins, +(perHr / 10).toFixed(1), mm + 60], unit: 'mm/h',
+    x: `Rate per minute = ${mm} ÷ ${mins} = ${R.n(mm / mins)} mm/min. Multiply by 60 minutes per hour: ${R.n(mm / mins)} × 60 = <b>${R.n(perHr)} mm/h</b>.` };
+}, true);
+
+eqGen('B2.59-g1', r => {
+  const volMl = r.pick([200, 300, 400, 450, 500]), plasmaPct = r.pick([52, 55, 56, 60]);
+  const cellsPct = 100 - plasmaPct, cellVol = +(volMl * cellsPct / 100).toFixed(1);
+  return { q: `A donated blood bag holds ${volMl} cm³ of whole blood, of which ${plasmaPct}% by volume is liquid plasma. What total volume is occupied by the blood cells and platelets?`,
+    ans: cellVol, wrong: [+(volMl * plasmaPct / 100).toFixed(1), cellsPct, volMl - plasmaPct, +(cellVol / 2).toFixed(1)], unit: 'cm³',
+    x: `Cells and platelets make up 100% − ${plasmaPct}% = ${cellsPct}% of whole blood volume: (${cellsPct} ÷ 100) × ${volMl} = <b>${R.n(cellVol)} cm³</b> (do not give the ${R.n(volMl * plasmaPct / 100)} cm³ plasma volume).` };
+}, true);
+
+eqGen('B2.90-g1', r => {
+  const len = r.pick([1.2, 1.4, 1.5, 1.6, 1.8]), speed = r.pick([60, 75, 80, 100]), synMs = r.pick([2.0, 3.0, 4.0]);
+  const condMs = +(len / speed * 1000).toFixed(1), totMs = +(condMs + synMs).toFixed(1);
+  return { q: `In a withdrawal reflex arc of total neurone length ${len} m, impulses travel along neurones at ${speed} m/s and cross two synapses adding ${synMs} ms of total synaptic delay. What is the total reflex time in milliseconds (ms)?`,
+    ans: totMs, wrong: [condMs, +(len / speed + synMs).toFixed(2), +(condMs - synMs).toFixed(1), +(totMs * 10).toFixed(0)], unit: 'ms',
+    x: `Neurone conduction time = (${len} ÷ ${speed}) s × 1000 = ${condMs} ms. Adding the ${synMs} ms synaptic chemical diffusion delay gives ${condMs} + ${synMs} = <b>${totMs} ms</b>.` };
+}, true);
+
+eqGen('B4.8-g1', r => {
+  const prod = r.pick([20000, 40000, 50000, 80000]), eff1 = r.pick([8, 10, 12]), eff2 = r.pick([10, 15, 20]);
+  const c1 = prod * eff1 / 100, c2 = c1 * eff2 / 100, lost1 = prod - c1;
+  if (r.int(0, 1)) {
+    return { q: `Producers fix ${R.n(prod)} kJ/m²/yr of biomass energy. Primary consumers incorporate ${eff1}% of this energy, and secondary consumers incorporate ${eff2}% of primary consumer energy. How much energy reaches the secondary consumers?`,
+      ans: c2, wrong: [c1, +(prod * (eff1 + eff2) / 100).toFixed(0), c2 * 10, +(c1 - c2).toFixed(0)], unit: 'kJ/m²/yr',
+      x: `Primary consumers receive ${eff1}% of ${R.n(prod)} = ${R.n(c1)} kJ/m²/yr; secondary consumers receive ${eff2}% of ${R.n(c1)} = <b>${R.n(c2)} kJ/m²/yr</b> (multiply successive fractions, never add percentages).` };
+  }
+  return { q: `Grass fixes ${R.n(prod)} kJ of energy, and caterpillars incorporate ${eff1}% into new caterpillar biomass. How much energy is NOT transferred into caterpillar biomass (lost via respiration, heat and undigested waste)?`,
+    ans: lost1, wrong: [c1, prod - eff1, +(lost1 / 10).toFixed(0), prod + c1], unit: 'kJ',
+    x: `Energy transferred = ${eff1}% of ${R.n(prod)} = ${R.n(c1)} kJ, so energy lost/untransferred = ${R.n(prod)} − ${R.n(c1)} = <b>${R.n(lost1)} kJ</b> (${100 - eff1}%).` };
+}, true);
+
+eqGen('B4.10-g1', r => {
+  const photo = r.pick([110, 120, 125]), resp = r.pick([55, 60]), decomp = r.pick([50, 55]), comb = r.pick([12, 15, 18, 22]);
+  const added = resp + decomp + comb, net = added - photo;
+  return { q: `In one year, global photosynthesis removes ${photo} Gt of carbon from the atmosphere, while plant/animal respiration releases ${resp} Gt, decomposers release ${decomp} Gt, and fossil-fuel combustion releases ${comb} Gt. What is the net annual increase in atmospheric carbon?`,
+    ans: net, wrong: [added, photo - resp, added + photo, Math.abs(photo - comb)], unit: 'Gt C/yr',
+    x: `Total carbon released = ${resp} + ${decomp} + ${comb} = ${added} Gt C/yr; subtracting ${photo} Gt C/yr removed by photosynthesis gives a net increase of <b>${net} Gt C/yr</b>.` };
+}, true);
+
+eqGen('C1.12-g2', r => {
+  const rf = r.pick([0.25, 0.35, 0.40, 0.60, 0.75, 0.80]), solv = r.pick([8.0, 10.0, 12.0]), spot = +(rf * solv).toFixed(2);
+  if (r.int(0, 1)) {
+    return { q: `A food dye has an Rf value of ${rf.toFixed(2)} in ethanol. If the ethanol solvent front travels ${solv.toFixed(1)} cm above the pencil baseline, how far above the baseline does the dye spot travel?`,
+      ans: spot, wrong: [+(solv / rf).toFixed(1), +(solv - rf).toFixed(2), +(rf / solv).toFixed(3), +(spot + 1.6).toFixed(1)], unit: 'cm',
+      x: `Rearranging Rf = spot distance ÷ solvent distance gives spot distance = Rf × solvent distance = ${rf.toFixed(2)} × ${solv.toFixed(1)} = <b>${R.n(spot)} cm</b>.` };
+  }
+  return { q: `A pigment with Rf = ${rf.toFixed(2)} moved ${R.n(spot)} cm from the baseline on a chromatogram. How far did the solvent front travel from the baseline?`,
+    ans: solv, wrong: [+(spot * rf).toFixed(2), +(spot + rf).toFixed(2), +(rf / spot).toFixed(2), +(solv * 1.5).toFixed(1)], unit: 'cm',
+    x: `Rearranging Rf = spot ÷ solvent gives solvent distance = spot ÷ Rf = ${R.n(spot)} ÷ ${rf.toFixed(2)} = <b>${R.n(solv)} cm</b> (solvent front always travels further than the spot).` };
+}, true);
+
+eqGen('C1.26-g4', r => {
+  const ferts = [
+    ['ammonium nitrate, NH₄NO₃', 'N', 28, 80, '2 × 14 = 28', '80'],
+    ['ammonium sulfate, (NH₄)₂SO₄', 'N', 28, 132, '2 × 14 = 28', '132'],
+    ['urea, CO(NH₂)₂', 'N', 28, 60, '2 × 14 = 28', '60'],
+    ['calcium carbonate, CaCO₃', 'Ca', 40, 100, '40', '100'],
+    ['magnesium oxide, MgO', 'Mg', 24, 40, '24', '40'],
+    ['water, H₂O', 'O', 16, 18, '16', '18']
+  ];
+  const [name, el, mEl, mr, numStr, mrStr] = r.pick(ferts), pct = +(mEl / mr * 100).toFixed(1);
+  return { q: `What is the percentage by mass of ${el} in ${name} (Mᵣ = ${mrStr})? (Aᵣ: H = 1, C = 12, N = 14, O = 16, Mg = 24, S = 32, Ca = 40)`,
+    ans: pct, wrong: [+(pct / 2).toFixed(1), +(100 - pct).toFixed(1), +(mr / mEl * 10).toFixed(1), +((mEl + 14) / mr * 100).toFixed(1)], unit: '%',
+    x: `Total mass of ${el} in one formula unit = ${numStr}; % by mass = (${mEl} ÷ ${mrStr}) × 100 = <b>${R.n(pct)}%</b> (count every atom of ${el} inside brackets!).` };
+}, true);
+
+eqGen('C1.27-g1', r => {
+  const subs = [['CaCO₃', 100], ['NaOH', 40], ['MgO', 40], ['H₂SO₄', 98], ['CuSO₄', 160]];
+  const [f, mr] = r.pick(subs), mol = r.pick([0.02, 0.05, 0.25, 0.5, 1.5, 2.5]), massG = +(mol * mr).toFixed(2);
+  return { q: `The mole (mol) is the unit for amount of substance. What amount in moles is present in ${R.n(massG)} g of ${f} (Mᵣ = ${mr})?`,
+    ans: mol, wrong: [+(massG * mr).toFixed(0), +(mr / massG).toFixed(2), +(mol * 10).toFixed(2), +(mol / 10).toFixed(3)], unit: 'mol',
+    x: `Amount in moles n = mass ÷ Mᵣ = ${R.n(massG)} ÷ ${mr} = <b>${R.n(mol)} mol</b> (dividing mass in grams by relative formula mass gives moles).` };
+}, true);
+
+eqGen('C2.10-g2', r => {
+  const v0 = r.pick([60, 80, 100, 120, 150, 200]), pct = 21, vO2 = +(v0 * pct / 100).toFixed(1), vEnd = +(v0 - vO2).toFixed(1);
+  return { q: `${v0} cm³ of dry unpolluted air (21% oxygen) is passed repeatedly over excess hot copper until no further reaction occurs, then cooled back to room temperature. What final volume of gas remains in the syringes?`,
+    ans: vEnd, wrong: [vO2, v0 - 21, +(v0 * 0.78).toFixed(1), +(vEnd + 10).toFixed(1)], unit: 'cm³',
+    x: `Oxygen reacted = 21% of ${v0} = ${R.n(vO2)} cm³, leaving ${v0} − ${R.n(vO2)} = <b>${R.n(vEnd)} cm³</b> (79% of ${v0} cm³, mostly nitrogen and argon; do not give the ${R.n(vO2)} cm³ oxygen used).` };
+}, true);
+
+eqGen('C3.1-g1', r => {
+  const brk = r.pick([1370, 1850, 2240, 2650]), rel = brk + r.pick([180, 240, 360, 480, 570]), net = rel - brk;
+  return { q: `In an exothermic gas reaction, breaking all reactant bonds absorbs ${brk} kJ/mol and forming all product bonds releases ${rel} kJ/mol. How much net heat energy is released to the surroundings per mole of reaction?`,
+    ans: net, wrong: [brk + rel, brk, rel, Math.round(net / 2)], unit: 'kJ/mol',
+    x: `ΔH = energy in (bond breaking) − energy out (bond making) = ${brk} − ${rel} = −${net} kJ/mol, so <b>${net} kJ/mol</b> of net thermal energy is released to the surroundings.` };
+}, true);
+
+eqGen('C3.10-g2', r => {
+  const t1 = r.pick([10, 15, 20]), dt = r.pick([20, 25, 30, 40]), t2 = t1 + dt;
+  const v1 = r.pick([18, 24, 30]), dv = dt * r.pick([0.6, 0.8, 1.2, 1.5]), v2 = +(v1 + dv).toFixed(1), rate = +(dv / dt).toFixed(2);
+  return { q: `In a gas-syringe rate experiment, collected gas volume is ${v1} cm³ at t = ${t1} s and ${R.n(v2)} cm³ at t = ${t2} s. What is the mean rate of reaction between ${t1} s and ${t2} s?`,
+    ans: rate, wrong: [+(v2 / t2).toFixed(2), +(dv / t2).toFixed(2), +(v2 / dt).toFixed(2), +(dt / dv).toFixed(2)], unit: 'cm³/s',
+    x: `Use change in volume divided by change in time: ΔV = ${R.n(v2)} − ${v1} = ${R.n(dv)} cm³ and Δt = ${t2} − ${t1} = ${dt} s, so rate = ${R.n(dv)} ÷ ${dt} = <b>${R.n(rate)} cm³/s</b> (not V₂ ÷ t₂).` };
+}, true);
+
+eqGen('C4.2-g1', r => {
+  const isAlkane = r.int(0, 1) === 1, nC = r.pick([3, 4, 5, 6, 7, 8]);
+  const mr = isAlkane ? 14 * nC + 2 : 14 * nC;
+  const fam = isAlkane ? 'alkane (general formula CₙH₂ₙ₊₂)' : 'alkene (general formula CₙH₂ₙ)';
+  return { q: `A straight-chain ${fam} has a relative molecular mass (Mᵣ) of ${mr}. How many carbon atoms are in one molecule of this hydrocarbon? (Aᵣ: H = 1, C = 12)`,
+    ans: nC, wrong: [nC + 1, nC - 1 || nC + 2, Math.round(mr / 12), nC * 2], unit: 'carbon atoms',
+    x: isAlkane
+      ? `For CₙH₂ₙ₊₂, Mᵣ = 12n + 1(2n + 2) = 14n + 2 = ${mr}, so 14n = ${mr - 2} and n = <b>${nC} carbon atoms</b> (dividing ${mr} by 12 ignores hydrogen mass!).`
+      : `For CₙH₂ₙ, each CH₂ unit has mass 14 so Mᵣ = 14n = ${mr}, giving n = ${mr} ÷ 14 = <b>${nC} carbon atoms</b>.` };
+}, true);
+
+eqGen('C4.12-g1', r => {
+  const fuels = [['methane (CH₄)', 2, 'CH₄ + 2O₂ → CO₂ + 2H₂O'], ['ethene (C₂H₄)', 3, 'C₂H₄ + 3O₂ → 2CO₂ + 2H₂O'], ['propane (C₃H₈)', 5, 'C₃H₈ + 5O₂ → 3CO₂ + 4H₂O'], ['propene (C₃H₆)', 4.5, '2C₃H₆ + 9O₂ → 6CO₂ + 6H₂O']];
+  const [name, ratio, eq] = r.pick(fuels), vFuel = r.pick([20, 40, 50, 60, 100]), vO2 = vFuel * ratio;
+  return { q: `At constant temperature and pressure, gas volumes react in the same ratio as coefficients in the balanced equation. What volume of pure oxygen gas (O₂) is needed for complete combustion of ${vFuel} cm³ of ${name}?`,
+    ans: vO2, wrong: [vFuel, vFuel * (ratio - 1), vFuel * (ratio + 1), +(vFuel / ratio).toFixed(1)], unit: 'cm³',
+    x: `Balanced equation: ${eq} (1 volume of fuel reacts with ${ratio} volumes of O₂), so O₂ needed = ${vFuel} × ${ratio} = <b>${R.n(vO2)} cm³</b>.` };
+}, true);
+
+eqGen('P1.7-g1', r => {
+  const v = r.pick([8, 10, 12, 15, 20]), t1 = r.pick([4, 6, 8, 10]), t2 = r.pick([10, 15, 20, 25]);
+  const d1 = 0.5 * v * t1, d2 = v * t2, tot = d1 + d2;
+  return { q: `On a velocity–time graph, a train accelerates uniformly from rest to ${v} m/s in ${t1} s, then travels at a constant ${v} m/s for a further ${t2} s. What total distance does it travel in these ${t1 + t2} s?`,
+    ans: tot, wrong: [v * (t1 + t2), d2, d1, +(0.5 * v * (t1 + t2)).toFixed(0)], unit: 'm',
+    x: `Distance = area under v–t graph = triangle (½ × ${t1} × ${v} = ${d1} m) + rectangle (${t2} × ${v} = ${d2} m) = <b>${R.n(tot)} m</b> (multiplying ${v} × ${t1 + t2} forgets the ½ during acceleration).` };
+}, true);
+
+eqGen('P2.8-g1', r => {
+  const I1 = r.pick([0.6, 0.9, 1.2, 1.8, 2.4]), vMult = r.pick([2, 3]), nRes = r.pick([2, 3, 4]);
+  if (vMult === nRes) return { q: `A series circuit with one resistor across a 6 V supply carries ${I1} A. If the supply voltage is multiplied by ${vMult} AND ${nRes} identical resistors are now connected in series, what is the new current?`,
+    ans: I1, wrong: [+(I1 * vMult).toFixed(2), +(I1 / nRes).toFixed(2), +(I1 * vMult * nRes).toFixed(2), +(I1 * 1.5).toFixed(2)], unit: 'A',
+    x: `In series, current I = V ÷ R_total: multiplying V by ${vMult} and R_total by ${nRes} cancels out (${vMult} ÷ ${nRes} = 1), leaving the current unchanged at <b>${R.n(I1)} A</b>.` };
+  const I2 = +(I1 * vMult / nRes).toFixed(2);
+  return { q: `One resistor across a battery draws a current of ${I1} A. If the supply voltage is multiplied by ${vMult} while ${nRes} of those identical resistors are connected in series, what current flows?`,
+    ans: I2, wrong: [+(I1 * vMult * nRes).toFixed(2), +(I1 * nRes / vMult).toFixed(2), I1, +(I1 / nRes).toFixed(2)], unit: 'A',
+    x: `Series current increases with voltage (×${vMult}) and decreases with total series resistance (÷${nRes}): I = ${I1} × ${vMult} ÷ ${nRes} = <b>${R.n(I2)} A</b>.` };
+}, true);
+
+eqGen('P3.10-g1', r => {
+  const tUs = r.pick([20, 40, 50, 80, 100, 200, 400]), dKm = +(0.5 * 3e8 * (tUs * 1e-6) / 1000).toFixed(1);
+  return { q: `An aircraft radar emits a microwave pulse (speed = 3.0 × 10⁸ m/s) and detects the reflected echo from another plane ${tUs} μs later (1 μs = 10⁻⁶ s). How far away is the other plane in kilometres (km)?`,
+    ans: dKm, wrong: [+(dKm * 2).toFixed(1), +(dKm * 1000).toFixed(0), +(dKm / 10).toFixed(2), +(dKm * 10).toFixed(1)], unit: 'km',
+    x: `Round-trip distance = v × t = 3.0 × 10⁸ × (${tUs} × 10⁻⁶) = ${R.n(dKm * 2000)} m; halving for one-way echo distance gives ${R.n(dKm * 1000)} m = <b>${R.n(dKm)} km</b> (forgetting ÷ 2 gives ${R.n(dKm * 2)} km).` };
+}, true);
+
+eqGen('P4.5-g1', r => {
+  const pKw = r.pick([1.5, 2.0, 2.5, 3.0, 4.0]), eff = r.pick([60, 70, 75, 80, 85]), mins = r.pick([2, 4, 5, 10]);
+  const totKj = pKw * (mins * 60), wastePct = 100 - eff, wasteKj = +(totKj * wastePct / 100).toFixed(1);
+  return { q: `An electric motor with ${eff}% efficiency draws ${pKw} kW of electrical power for ${mins} minutes. How much energy is wasted (dissipated to thermal stores) in kilojoules (kJ)?`,
+    ans: wasteKj, wrong: [+(totKj * eff / 100).toFixed(1), +(pKw * mins * wastePct / 100).toFixed(2), totKj, +(wasteKj / 60).toFixed(1)], unit: 'kJ',
+    x: `Total energy in = ${pKw} kW × (${mins} × 60 s) = ${R.n(totKj)} kJ. Since efficiency is ${eff}%, wasted share is ${wastePct}%: (${wastePct} ÷ 100) × ${R.n(totKj)} = <b>${R.n(wasteKj)} kJ</b> (do not forget ×60 s or give useful output!).` };
+}, true);
+
+eqGen('P5.19-g1', r => {
+  const t1C = r.pick([27, 47, 77, 127]), T1 = t1C + 273, p1 = r.pick([100, 120, 150]), mult = r.pick([1.5, 2, 2.5]);
+  const p2 = p1 * mult, T2 = T1 * mult, t2C = T2 - 273;
+  return { q: `Gas sealed in a rigid container at ${t1C} °C and ${p1} kPa is heated at constant volume until its pressure reaches ${p2} kPa. What is the final temperature of the gas in degrees Celsius (°C)?`,
+    ans: t2C, wrong: [T2, Math.round(t1C * mult), T2 + 273, Math.round(t1C * mult + 273)], unit: '°C',
+    x: `Convert to Kelvin first: T₁ = ${t1C} + 273 = ${T1} K. From p₁/T₁ = p₂/T₂, T₂ = ${T1} × (${p2} ÷ ${p1}) = ${T2} K; subtract 273 to get <b>${t2C} °C</b> (never scale °C directly or forget −273).` };
+}, true);
+
+eqGen('P8.4-g1', r => {
+  const bodies = [['Mars', 3.7], ['the Moon', 1.6], ['Jupiter’s cloud tops', 25], ['Venus', 8.9], ['Mercury', 3.7], ['Saturn’s moon Titan', 1.4]];
+  const [body, gP] = r.pick(bodies), m = r.pick([50, 60, 75, 80, 90, 120]), wE = m * 10, wP = +(m * gP).toFixed(1);
+  return { q: `An astronaut plus spacesuit has a weight of ${wE} N on Earth (where g = 10 N/kg). What is their weight on ${body}, where gravitational field strength is ${gP} N/kg?`,
+    ans: wP, wrong: [+(wE * gP).toFixed(0), m, +(wE / gP).toFixed(1), +(wP * 10).toFixed(0)], unit: 'N',
+    x: `First find invariant mass from Earth weight: m = W ÷ g = ${wE} ÷ 10 = ${m} kg. On ${body}, W = m × g = ${m} × ${gP} = <b>${R.n(wP)} N</b> (multiplying ${wE} × ${gP} forgets to divide by 10 N/kg first).` };
+}, true);
+
 const CALC_IDS = new Set(['P3.5-01', 'P3.5-02', 'P3.5-03', 'P3.6-01', 'P3.6-02', 'P3.6-03', 'P3.6-04', 'P3.7-01', 'P3.7-02', 'P3.7-03', 'P3.7-04',
   'P7.11-03', 'P7.13-01', 'P7.13-02', 'P7.13-03', 'P3.18-01', 'P3.19-02', 'P3.22-01', 'P3.22-02',
   'C1.12-01', 'C1.17-01', 'C1.17-03', 'C1.26-01', 'C1.26-02', 'C1.26-03', 'C1.26-04', 'C1.28-01', 'C1.28-02', 'C1.28-04',
@@ -1696,5 +1915,6 @@ const CALC_IDS = new Set(['P3.5-01', 'P3.5-02', 'P3.5-03', 'P3.6-01', 'P3.6-02',
   'C1.17-06', 'C1.26-05', 'C1.26-06', 'C1.28-05', 'C1.28-06', 'P1.6-05', 'P1.6-06', 'P1.17-05', 'P2.5-05', 'P2.5-06', 'P2.15-05',
   'B2.19-g1', 'B2.20-g1', 'B2.37-g1', 'B2.66-g2', 'B5.2-g1', 'C1.30-g2', 'C1.32-g1', 'C1.36-g2', 'C2.14-g1', 'C3.10-g1', 'C3.4-g2', 'P1.8-g1', 'P2.10-g1', 'P3.5-g2', 'P3.19-g1', 'P4.12-g1', 'P4.16-g1', 'P7.12-g1',
   'B2.17-g2', 'B4.2-g2', 'B2.23-g2', 'C1.16-g1', 'C1.29-g2', 'C4.19-g2', 'P1.14-g1', 'P1.23-g2', 'P2.19-g2', 'P3.22-g2', 'P4.4-g2', 'P4.14-g2', 'P5.5-g2', 'P5.21-g2', 'P7.7-g1',
-  'B2.11-g1', 'B2.47-g1', 'B3.25-g3', 'B4.9-g3', 'C1.25-g2', 'C1.26-g3', 'C1.33-g3', 'C3.3-g3', 'C4.46-g1', 'P1.4-g2', 'P1.16-g1', 'P2.4-g3', 'P2.17-g1', 'P2.18-g1', 'P3.3-g2', 'P3.18-g2', 'P4.11-g2', 'P5.3-g2', 'P7.13-g3']);
+  'B2.11-g1', 'B2.47-g1', 'B3.25-g3', 'B4.9-g3', 'C1.25-g2', 'C1.26-g3', 'C1.33-g3', 'C3.3-g3', 'C4.46-g1', 'P1.4-g2', 'P1.16-g1', 'P2.4-g3', 'P2.17-g1', 'P2.18-g1', 'P3.3-g2', 'P3.18-g2', 'P4.11-g2', 'P5.3-g2', 'P7.13-g3',
+  'B2.2-g1', 'B2.15-g1', 'B2.17-g3', 'B2.26-g1', 'B2.39-g1', 'B2.53-g1', 'B2.59-g1', 'B2.90-g1', 'B4.8-g1', 'B4.10-g1', 'C1.12-g2', 'C1.26-g4', 'C1.27-g1', 'C2.10-g2', 'C3.1-g1', 'C3.10-g2', 'C4.2-g1', 'C4.12-g1', 'P1.7-g1', 'P2.8-g1', 'P3.10-g1', 'P4.5-g1', 'P5.19-g1', 'P8.4-g1']);
 QUESTIONS.forEach(q => { if (CALC_IDS.has(q.id)) q.calc = true; });

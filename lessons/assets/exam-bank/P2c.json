@@ -693,6 +693,146 @@
       "da": false,
       "course": "MIXED",
       "marks": 7
+    },
+    {
+      "id": "P2c-08",
+      "title": "Current in series circuits and investigating the I–V characteristic of a filament lamp",
+      "spec": [
+        "P2.8",
+        "P2.9",
+        "P2.13"
+      ],
+      "level": "stretch",
+      "stimulus": "A student connects identical 12 Ω resistors in series across a variable d.c. power supply and records the ammeter reading as the supply voltage and number of resistors are changed.",
+      "table": {
+        "headers": [
+          "Trial",
+          "Applied supply voltage (V)",
+          "Components in series",
+          "Ammeter current (A)"
+        ],
+        "rows": [
+          [
+            "1",
+            "6.0",
+            "One 12 Ω resistor",
+            "0.50"
+          ],
+          [
+            "2",
+            "12.0",
+            "One 12 Ω resistor",
+            "1.00"
+          ],
+          [
+            "3",
+            "12.0",
+            "Two 12 Ω resistors",
+            "0.50"
+          ],
+          [
+            "4",
+            "12.0",
+            "One 12 Ω resistor + one filament lamp",
+            "0.32"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": [
+            "P2.8",
+            "P2.13"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 3,
+          "text": "Use Trials 1–3 to state <b>two</b> factors that determine the current in a series circuit, and use Trial 4 to calculate the <b>resistance of the filament lamp</b> when the current is 0.32 A.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Current increases proportionally with <b>applied voltage</b> (Trials 1→2) and decreases when <b>more components / higher resistance</b> are added in series (Trials 2→3)"
+              },
+              {
+                "code": "MP2",
+                "text": "Total resistance in Trial 4: R_total = V ÷ I = 12.0 ÷ 0.32 = <b>37.5 Ω</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "Resistance of filament lamp = 37.5 − 12 = <b>25.5 Ω</b> (accept V_res = 0.32 × 12 = 3.84 V → V_lamp = 8.16 V → R = 8.16 ÷ 0.32 = 25.5 Ω)"
+              }
+            ],
+            "accept": [
+              "nature/type of components affects series current"
+            ],
+            "reject": [
+              "37.5 Ω alone without subtracting the 12 Ω series resistor"
+            ],
+            "ecf": "Allow MP3 = candidate’s R_total − 12 if ≥ 0"
+          }
+        },
+        {
+          "label": "b",
+          "command": "Describe",
+          "spec": [
+            "P2.9",
+            "P2.13"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 5,
+          "text": "Describe a complete experimental method to investigate how <b>current varies with voltage</b> for the <b>metal filament lamp</b> across both positive and negative voltages, and explain the curved shape of the resulting graph.",
+          "markScheme": {
+            "rule": "5 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Connect the filament lamp in <b>series with an ammeter</b> and a <b>variable resistor</b> (or variable d.c. power pack), and connect a <b>voltmeter in parallel</b> across the lamp"
+              },
+              {
+                "code": "MP2",
+                "text": "Adjust the variable resistor / power supply in small steps to record at least <b>5–6 pairs of V and I readings</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Reverse the battery / power-supply connections</b> and repeat to obtain negative V and I readings"
+              },
+              {
+                "code": "MP4",
+                "text": "The I–V graph is an <b>S-shaped curve through the origin</b> whose gradient (ΔI/ΔV) decreases at higher voltages"
+              },
+              {
+                "code": "MP5",
+                "text": "Because higher current <b>heats the metal filament</b>, causing metal ions to vibrate more vigorously and <b>increasing resistance</b>"
+              }
+            ],
+            "accept": [
+              "labelled circuit diagram showing ammeter in series and voltmeter in parallel for MP1"
+            ],
+            "reject": [
+              "voltmeter connected in series or ammeter in parallel",
+              "resistance decreases as filament heats up"
+            ],
+            "ignore": [
+              "fixed resistor straight-line graph unless contrasted accurately"
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 8
     }
   ]
 }

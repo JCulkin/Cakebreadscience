@@ -720,6 +720,162 @@
       "da": false,
       "course": "MIXED",
       "marks": 7
+    },
+    {
+      "id": "P5c-08",
+      "title": "Testing Boyle’s law pV data, detecting a temperature anomaly and absolute zero",
+      "spec": [
+        "P5.15",
+        "P5.16",
+        "P5.17",
+        "P5.18",
+        "P5.19",
+        "P5.20"
+      ],
+      "level": "stretch",
+      "stimulus": "A student compresses a fixed mass of dry air trapped inside a sealed syringe connected to a digital pressure sensor at room temperature (<b>22 °C</b>). On Reading 4, the student pushes the plunger in rapidly and records the pressure immediately without waiting.",
+      "table": {
+        "headers": [
+          "Reading",
+          "Trapped air volume V (cm³)",
+          "Measured pressure p (kPa)",
+          "Product p × V (kPa·cm³)"
+        ],
+        "rows": [
+          [
+            "1",
+            "60",
+            "100",
+            "6000"
+          ],
+          [
+            "2",
+            "40",
+            "150",
+            "6000"
+          ],
+          [
+            "3",
+            "30",
+            "200",
+            "6000"
+          ],
+          [
+            "4 (rapid push)",
+            "20",
+            "335",
+            "6700"
+          ],
+          [
+            "5 (waited 2 min)",
+            "15",
+            "400",
+            "6000"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": [
+            "P5.19",
+            "P5.20"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 3,
+          "text": "Convert the room temperature of <b>22 °C</b> into <b>kelvin (K)</b>, and use Boyle’s law (<i>p₁V₁ = p₂V₂</i>) to calculate what the pressure in Reading 4 <b>should</b> have been at constant room temperature.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "T = 22 + 273 = <b>295 K</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "p₁V₁ = p₂V₂ → 100 × 60 = p₂ × 20 → p₂ = 6000 ÷ 20"
+              },
+              {
+                "code": "MP3",
+                "text": "Expected pressure = <b>300 kPa</b>"
+              }
+            ],
+            "accept": [
+              "295 K and 300 kPa"
+            ],
+            "reject": [
+              "subtracting 273 (22 − 273 = −251 K — negative kelvin is impossible)"
+            ],
+            "ecf": "Allow 1 mark for valid p₁V₁ = p₂V₂ substitution"
+          }
+        },
+        {
+          "label": "b",
+          "command": "Evaluate",
+          "spec": [
+            "P5.15",
+            "P5.16",
+            "P5.17",
+            "P5.18",
+            "P5.20"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 6,
+          "text": "Use particle kinetic theory to evaluate the data in the table: explain why <i>p × V</i> stays constant at <b>6000 kPa·cm³</b> in Readings 1, 2, 3 and 5, explain why Reading 4 gave <b>335 kPa</b> instead of 300 kPa, and explain what happens to gas particles and pressure at <b>absolute zero (−273 °C / 0 K)</b>.",
+          "markScheme": {
+            "rule": "6 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Gas molecules move randomly at high speed and exert pressure by <b>colliding with container walls</b> (producing a force per unit area)"
+              },
+              {
+                "code": "MP2",
+                "text": "At constant temperature, halving volume packs the same number of molecules into less space so they <b>collide with the walls more frequently</b>, doubling pressure so <b>p × V = constant</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "In Reading 4, rapid compression <b>warmed the trapped air</b> (student did not wait for heat to conduct out to room temperature)"
+              },
+              {
+                "code": "MP4",
+                "text": "Higher temperature increased the <b>average kinetic energy and speed</b> of the molecules, causing <b>harder and even more frequent collisions</b> (335 kPa > 300 kPa), invalidating the constant-T assumption"
+              },
+              {
+                "code": "MP5",
+                "text": "Kelvin temperature is directly proportional to the <b>average kinetic energy</b> of gas molecules"
+              },
+              {
+                "code": "MP6",
+                "text": "At <b>absolute zero (0 K / −273 °C)</b>, molecules have <b>zero kinetic energy / stop moving</b>, so wall collisions cease and ideal gas pressure drops to <b>zero</b>"
+              }
+            ],
+            "accept": [
+              "pause 1–2 minutes between compressions so temperature equilibrates"
+            ],
+            "reject": [
+              "gas particles themselves expand when heated",
+              "negative kelvin temperatures exist"
+            ],
+            "ignore": [
+              "syringe air leak (leak would lower p, not raise p to 335 kPa)"
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 9
     }
   ]
 }

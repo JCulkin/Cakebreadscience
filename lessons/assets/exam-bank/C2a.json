@@ -747,6 +747,145 @@
       "da": false,
       "course": "SA+DA",
       "marks": 7
+    },
+    {
+      "id": "C2a-08",
+      "title": "Evaluating Group 1 reactivity trends with water and electronic shielding",
+      "spec": [
+        "C1.19",
+        "C1.23",
+        "C2.1",
+        "C2.2",
+        "C2.3"
+      ],
+      "level": "stretch",
+      "stimulus": "Small 3 mm cubes of three Group 1 alkali metals are dropped separately onto a trough of water containing universal indicator.",
+      "table": {
+        "headers": [
+          "Alkali metal",
+          "Electronic configuration",
+          "Time for cube to disappear (s)",
+          "Observations on water"
+        ],
+        "rows": [
+          [
+            "Lithium (Li)",
+            "2, 1",
+            "34",
+            "Floats, fizzes steadily, moves across surface"
+          ],
+          [
+            "Sodium (Na)",
+            "2, 8, 1",
+            "14",
+            "Floats, melts into silver ball, fizzes rapidly"
+          ],
+          [
+            "Potassium (K)",
+            "2, 8, 8, 1",
+            "5",
+            "Floats, melts, fizzes violently, lilac flame"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Write",
+          "spec": [
+            "C2.1",
+            "C2.3"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Write the <b>balanced chemical equation</b> for potassium reacting with water, state the final colour of universal indicator (or red litmus), and predict <b>two</b> observations when <b>rubidium (Rb)</b> is added to water.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>2K + 2H₂O → 2KOH + H₂</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Indicator colour: universal indicator turns <b>purple / dark blue</b> (or red litmus turns <b>blue</b>) due to alkaline KOH"
+              },
+              {
+                "code": "MP3",
+                "text": "Rubidium predictions (any two): <b>sinks / explodes or shatters trough / sparks & burns immediately / disappears in < 5 s</b>"
+              }
+            ],
+            "accept": [
+              "state symbols (s), (l), (aq), (g) if correct"
+            ],
+            "reject": [
+              "KO or K(OH)₂ in equation",
+              "indicator turns red"
+            ],
+            "ignore": [
+              "rubidium flame colour"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": [
+            "C1.19",
+            "C1.23",
+            "C2.2"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 5,
+          "text": "Explain in terms of <b>atomic structure and electrostatic attraction</b> why reaction time drops from <b>34 s for lithium to 5 s for potassium</b>, and evaluate one control variable and one safety precaution essential in this demonstration.",
+          "markScheme": {
+            "rule": "5 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Going down Group 1 from Li to K, atoms have <b>more occupied electron shells</b>, so the outer-shell electron is <b>further from the positive nucleus</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Inner electron shells <b>shield</b> the outer electron, weakening the <b>electrostatic attraction between the nucleus and the outer electron</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "Therefore the single outer electron is <b>lost more easily</b> to form a 1+ ion, making K react much faster than Li"
+              },
+              {
+                "code": "MP4",
+                "text": "<b>Control variable:</b> use equal <b>surface area / volume / mole or size cubes (3 mm)</b> and the <b>same water temperature</b> so times are validly comparable"
+              },
+              {
+                "code": "MP5",
+                "text": "<b>Safety precaution:</b> place a <b>transparent safety screen</b> between trough and class (and wear goggles, handle metal with forceps, store under oil)"
+              }
+            ],
+            "accept": [
+              "larger atomic radius for MP1"
+            ],
+            "reject": [
+              "potassium gains an electron more easily (metals lose electrons)"
+            ],
+            "ignore": [
+              "gloves alone without forceps/screen"
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "MIXED",
+      "marks": 8
     }
   ]
 }

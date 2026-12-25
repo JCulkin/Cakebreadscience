@@ -719,6 +719,150 @@
       "da": false,
       "course": "MIXED",
       "marks": 7
+    },
+    {
+      "id": "C3b-08",
+      "title": "Evaluating catalyst criteria and collision-theory rate data for hydrogen peroxide decomposition",
+      "spec": [
+        "C3.10",
+        "C3.11",
+        "C3.13",
+        "C3.15",
+        "C3.16"
+      ],
+      "level": "stretch",
+      "stimulus": "A student tests three 0.50 g powdered metal oxides on 25 cm³ of aqueous hydrogen peroxide (2H₂O₂ → 2H₂O + O₂), measuring oxygen collected in 30 s and re-weighing the dried filtered solid afterwards.",
+      "table": {
+        "headers": [
+          "Solid added (0.50 g)",
+          "O₂ collected in 30 s (cm³)",
+          "Final total O₂ volume (cm³)",
+          "Dried solid mass after reaction (g)"
+        ],
+        "rows": [
+          [
+            "None (control)",
+            "2",
+            "60 (after 24 hours)",
+            "—"
+          ],
+          [
+            "Manganese(IV) oxide, MnO₂",
+            "48",
+            "60",
+            "0.50"
+          ],
+          [
+            "Copper(II) oxide, CuO",
+            "19",
+            "60",
+            "0.50"
+          ],
+          [
+            "Reactive powder W",
+            "35",
+            "82",
+            "0.12 (partially reacted)"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": [
+            "C3.10",
+            "C3.13"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 2,
+          "text": "Calculate the mean rate of oxygen production over the first 30 s with <b>MnO₂</b> (in <b>cm³/s</b>), and state how a catalyst increases reaction rate in terms of <b>activation energy</b>.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Mean rate = 48 ÷ 30 = <b>1.6 cm³/s</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Provides an <b>alternative reaction pathway with a lower activation energy</b>"
+              }
+            ],
+            "accept": [
+              "1.6 cm³ s⁻¹"
+            ],
+            "reject": [
+              "catalyst increases the kinetic energy of reactant particles",
+              "60 ÷ 30 = 2.0 cm³/s"
+            ],
+            "ecf": "Allow 1 mark if valid volume ÷ time setup shown"
+          }
+        },
+        {
+          "label": "b",
+          "command": "Evaluate",
+          "spec": [
+            "C3.11",
+            "C3.13",
+            "C3.15",
+            "C3.16"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 6,
+          "text": "Evaluate the table to determine which solids are genuine <b>catalysts</b> (and which is the better catalyst), explain why <b>Reactive powder W is NOT a catalyst</b>, and explain using <b>collision theory</b> why warming the H₂O₂ solution with MnO₂ increases the initial rate without changing the <b>60 cm³</b> final volume.",
+          "markScheme": {
+            "rule": "6 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>MnO₂ and CuO are both genuine catalysts</b> because they speed up O₂ release (48 and 19 vs 2 cm³) AND remain <b>chemically unchanged in mass at the end (still 0.50 g)</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>MnO₂ is the better catalyst</b> because it produces a faster initial rate (48 cm³ vs 19 cm³ in 30 s)"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Powder W is NOT a catalyst</b> (it is a reactant): its mass <b>decreased from 0.50 g to 0.12 g</b> and it produced extra gas (82 cm³ > 60 cm³)"
+              },
+              {
+                "code": "MP4",
+                "text": "Warming gives H₂O₂ particles <b>more kinetic energy so they move faster and collide more frequently</b> with the MnO₂ surface"
+              },
+              {
+                "code": "MP5",
+                "text": "A much larger <b>proportion of collisions have energy ≥ activation energy</b> (more successful collisions per second)"
+              },
+              {
+                "code": "MP6",
+                "text": "Final O₂ volume stays <b>60 cm³</b> because the <b>number of moles of H₂O₂</b> in 25 cm³ is unchanged"
+              }
+            ],
+            "accept": [
+              "filtration, washing with distilled water and drying to constant mass needed to check 0.50 g accurately"
+            ],
+            "reject": [
+              "catalyst increases final yield of O₂ from 60 to 82 cm³"
+            ],
+            "ignore": [
+              "surface area of powder if equal"
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 8
     }
   ]
 }

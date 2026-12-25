@@ -710,6 +710,144 @@
       "da": true,
       "course": "DA",
       "marks": 8
+    },
+    {
+      "id": "B2h-08",
+      "title": "Blood composition, altitude adaptation and immune response from blood count data",
+      "spec": [
+        "B2.59",
+        "B2.60",
+        "B2.61",
+        "B2.62"
+      ],
+      "level": "higher",
+      "stimulus": "The table shows blood component measurements for a healthy adult at sea level, an endurance runner after training at high altitude for six weeks, and Patient X visiting a clinic with a high fever.",
+      "table": {
+        "headers": [
+          "Blood component",
+          "Normal sea-level adult",
+          "High-altitude runner",
+          "Patient X"
+        ],
+        "rows": [
+          [
+            "Red blood cells (×10¹² per dm³)",
+            "5.0",
+            "6.4",
+            "4.9"
+          ],
+          [
+            "White blood cells (×10⁹ per dm³)",
+            "7.0",
+            "7.1",
+            "19.6"
+          ],
+          [
+            "Platelets (×10⁹ per dm³)",
+            "250",
+            "255",
+            "245"
+          ],
+          [
+            "Liquid plasma (% of blood volume)",
+            "55%",
+            "48%",
+            "55%"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "State",
+          "spec": [
+            "B2.59",
+            "B2.60"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 3,
+          "text": "State the role of <b>platelets</b> in the blood, and name <b>two</b> dissolved substances (other than water) transported in the <b>liquid plasma</b>.",
+          "markScheme": {
+            "rule": "3 marks (1 for platelets + 2 for plasma solutes)",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Platelets help the <b>blood to clot</b> at a wound (preventing blood loss and entry of microorganisms)"
+              },
+              {
+                "code": "MP2",
+                "text": "Any one plasma solute: <b>carbon dioxide / digested food (glucose, amino acids) / urea</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "Second distinct plasma solute: <b>hormones / heat energy / antibodies / mineral ions</b>"
+              }
+            ],
+            "accept": [
+              "fibrin clot formation for platelets"
+            ],
+            "reject": [
+              "oxygen carried mainly by plasma (oxygen is carried by haemoglobin in red blood cells)"
+            ],
+            "ignore": [
+              "red or white blood cells suspended in plasma"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Calculate",
+          "spec": [
+            "B2.59",
+            "B2.61",
+            "B2.62"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 4,
+          "text": "(i) Calculate the <b>percentage increase</b> in red blood cell count of the high-altitude runner compared with the normal sea-level adult, and explain one advantage this gives during a race. [2]<br>(ii) Calculate how many times higher Patient X’s white blood cell count is than normal, and describe <b>two</b> ways white blood cells defend the body against infection. [2]",
+          "markScheme": {
+            "rule": "4 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "(i) Percentage increase = ((6.4 − 5.0) ÷ 5.0) × 100 = <b>28%</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "More <b>haemoglobin / oxygen</b> transported to respiring muscle cells for faster <b>aerobic respiration</b> (less lactic acid)"
+              },
+              {
+                "code": "MP3",
+                "text": "(ii) Ratio = 19.6 ÷ 7.0 = <b>2.8 times higher</b>"
+              },
+              {
+                "code": "MP4",
+                "text": "<b>Phagocytes engulf and digest</b> pathogens AND <b>lymphocytes produce specific antibodies</b> (or antitoxins)"
+              }
+            ],
+            "accept": [
+              "28% alone for MP1; 2.8× alone for MP3"
+            ],
+            "reject": [
+              "dividing by 6.4 instead of 5.0 (21.9%)",
+              "red blood cells have nuclei"
+            ],
+            "ecf": "Allow 1 mark if arithmetic slip shown in valid % change working"
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 7
     }
   ]
 }

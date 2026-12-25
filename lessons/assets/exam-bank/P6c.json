@@ -742,6 +742,148 @@
       "da": false,
       "course": "SA+DA",
       "marks": 7
+    },
+    {
+      "id": "P6c-08",
+      "title": "Evaluating motor-effect force data on a magnetic balance and d.c. motor rotation",
+      "spec": [
+        "P6.8",
+        "P6.12",
+        "P6.13",
+        "P6.14"
+      ],
+      "level": "stretch",
+      "stimulus": "A stiff horizontal copper rod is clamped rigidly between the poles of a U-shaped magnet resting on a digital top-pan balance. With zero current in the rod, the balance reads <b>120.0 g</b>.",
+      "table": {
+        "headers": [
+          "Current in copper rod (A)",
+          "Current direction",
+          "Balance reading (g)",
+          "Apparent mass change (g)"
+        ],
+        "rows": [
+          [
+            "0.0",
+            "—",
+            "120.0",
+            "0.0"
+          ],
+          [
+            "2.0",
+            "Left to right",
+            "121.6",
+            "+1.6"
+          ],
+          [
+            "4.0",
+            "Left to right",
+            "123.2",
+            "+3.2"
+          ],
+          [
+            "4.0",
+            "Right to left",
+            "116.8",
+            "−3.2"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": [
+            "P6.8",
+            "P6.12"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Explain why a force acts on the current-carrying copper rod between the magnet poles, and explain why reversing the current in the last row changed the balance reading from <b>123.2 g to 116.8 g</b>.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "The electric current in the rod produces its <b>own magnetic field</b> around the wire"
+              },
+              {
+                "code": "MP2",
+                "text": "This field <b>interacts with the permanent magnet’s field</b>, exerting an equal and opposite force on the wire and the magnet"
+              },
+              {
+                "code": "MP3",
+                "text": "Reversing the current <b>reverses the direction of the magnetic force</b> (upwards on magnet instead of downwards, reducing the balance reading by the exact same 3.2 g magnitude)"
+              }
+            ],
+            "accept": [
+              "reference to Fleming’s left-hand rule for direction reversal"
+            ],
+            "reject": [
+              "copper rod is attracted because copper is a magnetic metal (copper is non-magnetic)"
+            ],
+            "ignore": [
+              "calculating force in newtons unless accurate (0.032 N)"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": [
+            "P6.13",
+            "P6.14"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 5,
+          "text": "A rectangular coil of wire is placed on an axle between the poles of a permanent magnet in a simple <b>d.c. electric motor</b>. Explain how forces on the two sides of the coil and the <b>split-ring commutator</b> keep the coil rotating continuously in one direction, and state <b>two</b> design changes that increase rotation speed.",
+          "markScheme": {
+            "rule": "5 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Current flows in <b>opposite directions</b> along the left and right sides of the coil, so one side experiences an <b>upward force</b> while the other experiences a <b>downward force</b> (turning couple)"
+              },
+              {
+                "code": "MP2",
+                "text": "Without a commutator, the coil would stop / oscillate back and forth once it passed the vertical position"
+              },
+              {
+                "code": "MP3",
+                "text": "The <b>split-ring commutator</b> swaps contact with the carbon brushes and <b>reverses the current direction in the coil every half-turn</b> (at the vertical)"
+              },
+              {
+                "code": "MP4",
+                "text": "This keeps the force on whichever side passes each pole pushing in the <b>same rotational direction</b> (continuous rotation)"
+              },
+              {
+                "code": "MP5",
+                "text": "Two speed increases: <b>increase the current</b>, use a <b>stronger magnet</b>, or wind <b>more turns on the coil</b> (or add a soft-iron core)"
+              }
+            ],
+            "accept": [
+              "momentum carries coil past the brief vertical zero-contact gap"
+            ],
+            "reject": [
+              "slip rings reverse the current (slip rings are for a.c., split-ring commutator is for d.c.)"
+            ],
+            "ignore": [
+              "lubricating bearings alone unless accompanied by magnetic/current change"
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 8
     }
   ]
 }

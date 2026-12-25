@@ -875,6 +875,152 @@
       "sa": true,
       "course": "MIXED",
       "marks": 7
+    },
+    {
+      "id": "C1g-08",
+      "title": "Evaluating structure, bonding and physical properties across four covalent substances",
+      "spec": [
+        "C1.45",
+        "C1.46",
+        "C1.48",
+        "C1.50",
+        "C1.51"
+      ],
+      "level": "stretch",
+      "stimulus": "Four covalent substances (<b>P, Q, R and S</b>) are tested in a materials laboratory. Three are allotropes of pure carbon and one is carbon dioxide.",
+      "table": {
+        "headers": [
+          "Substance",
+          "Sublimation / melting point (°C)",
+          "Hardness / texture",
+          "Electrical conductivity of solid"
+        ],
+        "rows": [
+          [
+            "P",
+            "−78 (sublimes)",
+            "Gas at room temperature",
+            "Does not conduct"
+          ],
+          [
+            "Q",
+            "600 (sublimes)",
+            "Soft slippery powder",
+            "Very poor conductor"
+          ],
+          [
+            "R",
+            "3650",
+            "Soft, slippery layered solid",
+            "Good conductor"
+          ],
+          [
+            "S",
+            "3800",
+            "Extremely hard transparent crystal",
+            "Does not conduct"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": [
+            "C1.45",
+            "C1.46"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Define a <b>covalent bond</b> in terms of electrostatic attraction, and state how many pairs of electrons are shared in one molecule of <b>carbon dioxide (CO₂)</b>.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Strong <b>electrostatic attraction between a shared pair of electrons and the nuclei</b> of the two bonded atoms"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>4 shared pairs</b> of electrons in total (two C=O double bonds, 2 pairs per double bond)"
+              }
+            ],
+            "accept": [
+              "8 shared electrons in total"
+            ],
+            "reject": [
+              "attraction between positive and negative ions",
+              "2 shared pairs in total"
+            ],
+            "ignore": [
+              "lone pairs on oxygen"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Evaluate",
+          "spec": [
+            "C1.48",
+            "C1.50",
+            "C1.51"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 6,
+          "text": "Identify <b>P, Q, R and S</b> (choosing from <b>diamond, graphite, C₆₀ fullerene and carbon dioxide</b>), and use structure and bonding to explain the differences in <b>melting/sublimation point, hardness and electrical conductivity</b> across all four substances.",
+          "markScheme": {
+            "rule": "6 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Identifications: <b>P = carbon dioxide, Q = C₆₀ fullerene, R = graphite, S = diamond</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>P (CO₂) and Q (C₆₀) are simple molecular:</b> only <b>weak intermolecular forces</b> between molecules need overcoming (not covalent bonds), though larger C₆₀ molecules have stronger intermolecular forces than tiny CO₂ (600 °C vs −78 °C)"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>R (graphite) and S (diamond) are giant covalent lattices:</b> melting requires breaking <b>many strong covalent C–C bonds</b> throughout the lattice (3650–3800 °C)"
+              },
+              {
+                "code": "MP4",
+                "text": "<b>S (diamond) hardness & non-conduction:</b> each carbon forms <b>4 strong covalent bonds</b> in a rigid 3D lattice with <b>no delocalised electrons</b>"
+              },
+              {
+                "code": "MP5",
+                "text": "<b>R (graphite) softness:</b> each carbon forms <b>3 covalent bonds</b> in flat hexagonal layers with <b>weak forces between layers</b> so layers slide easily"
+              },
+              {
+                "code": "MP6",
+                "text": "<b>R (graphite) conductivity vs Q (C₆₀):</b> in graphite the 4th outer electron per carbon is <b>delocalised and free to move along the layers</b>, whereas in C₆₀ electrons cannot move freely between separate cage molecules"
+              }
+            ],
+            "accept": [
+              "weak van der Waals forces between layers/molecules"
+            ],
+            "reject": [
+              "covalent bonds break when CO₂ or C₆₀ sublimes",
+              "free ions conduct electricity in graphite"
+            ],
+            "ignore": [
+              "uses such as drill bits/lubricant unless linked to structure"
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 8
     }
   ]
 }

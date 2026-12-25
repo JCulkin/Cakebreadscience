@@ -800,6 +800,137 @@
       "da": false,
       "course": "MIXED",
       "marks": 7
+    },
+    {
+      "id": "P3b-09",
+      "title": "Evaluating ripple-tank measurements of water wave speed, frequency and wavelength",
+      "spec": [
+        "P3.3",
+        "P3.4",
+        "P3.5",
+        "P3.7"
+      ],
+      "level": "stretch",
+      "stimulus": "Two students use a ripple tank to measure the speed of water waves passing from deep water into a shallower region placed over a submerged Perspex plate.",
+      "table": {
+        "headers": [
+          "Region",
+          "Distance across 10 wave gaps (cm)",
+          "Time for 25 crests to pass marker (s)",
+          "Calculated wave speed (m/s)"
+        ],
+        "rows": [
+          [
+            "Deep water",
+            "36.0",
+            "5.0",
+            ""
+          ],
+          [
+            "Shallow water",
+            "22.0",
+            "5.0",
+            ""
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": [
+            "P3.3",
+            "P3.4",
+            "P3.5"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 3,
+          "text": "Using the table, calculate the <b>frequency</b> of the waves, the <b>time period</b>, and the <b>wave speed in deep water</b> in <b>m/s</b>.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Frequency f = 25 ÷ 5.0 = <b>5.0 Hz</b> AND period T = 1 ÷ f = 1 ÷ 5.0 = <b>0.20 s</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Wavelength in deep water λ = 36.0 cm ÷ 10 = <b>3.6 cm = 0.036 m</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "Wave speed v = f × λ = 5.0 × 0.036 = <b>0.18 m/s</b> (accept 18 cm/s only if unit explicitly converted to 0.18 m/s)"
+              }
+            ],
+            "accept": [
+              "0.18 m/s with 5.0 Hz and 0.20 s"
+            ],
+            "reject": [
+              "dividing 36.0 by 11 instead of 10 gaps (table explicitly states 10 wave gaps)",
+              "18 m/s (forgot cm → m conversion)"
+            ],
+            "ecf": "Allow MP3 = candidate’s f × candidate’s λ"
+          }
+        },
+        {
+          "label": "b",
+          "command": "Evaluate",
+          "spec": [
+            "P3.4",
+            "P3.5",
+            "P3.7"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 5,
+          "text": "Explain what the table shows about frequency, wavelength and wave speed when waves enter shallow water, and evaluate <b>three</b> techniques the students should use to reduce measurement uncertainty in a ripple tank.",
+          "markScheme": {
+            "rule": "5 marks (2 for shallow transition + 3 experimental improvements)",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>Frequency stays constant at 5.0 Hz</b> (set by the vibrating dipper), while <b>wavelength decreases</b> (3.6 cm → 2.2 cm)"
+              },
+              {
+                "code": "MP2",
+                "text": "Since v = f × λ, <b>wave speed decreases</b> in shallow water (from 0.18 m/s to 5.0 × 0.022 = <b>0.11 m/s</b>)"
+              },
+              {
+                "code": "MP3",
+                "text": "Measure across <b>10 wavelengths and divide by 10</b> (as done) rather than 1 wavelength to reduce percentage ruler uncertainty"
+              },
+              {
+                "code": "MP4",
+                "text": "Photograph / video the projected wavefronts <b>next to a ruler on the screen</b> (or use a stroboscope) to freeze moving crests"
+              },
+              {
+                "code": "MP5",
+                "text": "Time at least <b>20–25 waves</b> (or film in slow motion with an on-screen timer) and repeat to reduce human stopwatch reaction-time error"
+              }
+            ],
+            "accept": [
+              "place ruler on projection screen and account for magnification scale factor"
+            ],
+            "reject": [
+              "frequency decreases in shallow water"
+            ],
+            "ignore": [
+              "changing water temperature"
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 8
     }
   ]
 }

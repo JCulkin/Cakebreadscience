@@ -488,14 +488,14 @@
     },
     {
       "id": "P3d-06",
-      "title": "Sound wave reflection, refraction and longitudinal wave properties",
+      "title": "Reflection and refraction of sound waves",
       "spec": [
         "P3.3",
         "P3.6",
         "P3.23"
       ],
       "level": "stretch",
-      "stimulus": "Sound waves travel through air as a series of compressions and rarefactions, and can be reflected and refracted at boundaries. The diagram compares a longitudinal sound wave (<b>Wave P</b>) with a transverse wave (<b>Wave Q</b>).",
+      "stimulus": "Sound waves travel through air and can be reflected and refracted when they meet boundaries or air layers at different temperatures.",
       "diagram": {
         "source": "dg",
         "maker": "longwave",
@@ -553,7 +553,7 @@
           "ao": "AO2",
           "kind": "calc",
           "marks": 3,
-          "text": "Using <b>Wave P</b> in the diagram, state how the direction of air-particle oscillation compares with the direction of energy transfer, and calculate the <b>frequency</b> of a tuning fork whose sound wave has a time period of <b>0.0025 s</b>.",
+          "text": "The diagram compares a longitudinal sound wave (<b>Wave P</b>) with a transverse wave (<b>Wave Q</b>). Using <b>Wave P</b> in the diagram, state how the direction of air-particle oscillation compares with the direction of energy transfer, and calculate the <b>frequency</b> of a tuning fork whose sound wave has a time period of <b>0.0025 s</b>.",
           "markScheme": {
             "style": "calc",
             "rule": "1 mark oscillation direction + 2 marks calculation",
@@ -720,6 +720,153 @@
             "reject": [
               "oscillations perpendicular to energy transfer",
               "sound slows down instead of stopping in a vacuum"
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "MIXED",
+      "marks": 8
+    },
+    {
+      "id": "P3d-08",
+      "title": "Refraction of light in a rectangular glass block: Snell’s law data and anomaly evaluation",
+      "spec": [
+        "P3.15",
+        "P3.17",
+        "P3.18",
+        "P3.21"
+      ],
+      "level": "stretch",
+      "stimulus": "A student shines a narrow ray of light from air into a rectangular glass block and records four pairs of angle of incidence <i>i</i> and angle of refraction <i>r</i>.",
+      "table": {
+        "headers": [
+          "Reading",
+          "Recorded angle i (°)",
+          "Recorded angle r (°)",
+          "sin i",
+          "sin r"
+        ],
+        "rows": [
+          [
+            "1",
+            "20",
+            "13",
+            "0.342",
+            "0.225"
+          ],
+          [
+            "2",
+            "40",
+            "25",
+            "0.643",
+            "0.423"
+          ],
+          [
+            "3",
+            "60",
+            "71",
+            "0.866",
+            "0.946"
+          ],
+          [
+            "4",
+            "70",
+            "38",
+            "0.940",
+            "0.616"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": [
+            "P3.18"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 3,
+          "text": "Using valid readings from the table (excluding the anomalous reading), calculate the mean <b>refractive index <i>n</i></b> of the glass block to 2 decimal places.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Excludes Reading 3 (anomalous because r > i in glass) and applies <b>n = sin i ÷ sin r</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Individual n values: 0.342/0.225 = <b>1.52</b>; 0.643/0.423 = <b>1.52</b>; 0.940/0.616 = <b>1.53</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "Mean refractive index n = <b>1.52</b> (no unit)"
+              }
+            ],
+            "accept": [
+              "1.52 or 1.53"
+            ],
+            "reject": [
+              "including Reading 3 (0.92) in the mean",
+              "dividing raw angles 40 ÷ 25 = 1.60",
+              "giving degrees ° as a unit for n"
+            ],
+            "ecf": "Allow 1 mark if n = sin i ÷ sin r applied correctly to one valid row"
+          }
+        },
+        {
+          "label": "b",
+          "command": "Evaluate",
+          "spec": [
+            "P3.15",
+            "P3.17",
+            "P3.21"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 5,
+          "text": "Identify which reading in the table is <b>anomalous</b>, deduce the exact mistake the student made with the protractor on that reading, and describe <b>three</b> practical steps for tracing rays accurately through a rectangular glass block.",
+          "markScheme": {
+            "rule": "5 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>Reading 3</b> (i = 60°, r = 71°) is anomalous because light slowing down from air into glass bends <b>towards the normal</b> so r must be smaller than i"
+              },
+              {
+                "code": "MP2",
+                "text": "The student measured the <b>complement angle between the refracted ray and the glass block edge</b> instead of measuring between the ray and the <b>90° normal</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "Draw around the glass block with a sharp pencil and construct a <b>90° normal line</b> using a protractor at the point of entry before measuring angles"
+              },
+              {
+                "code": "MP4",
+                "text": "Use a <b>very narrow ray-box slit</b> in a darkened room and mark the centre of the incident and emergent rays with <b>two small pencil crosses spaced far apart</b>"
+              },
+              {
+                "code": "MP5",
+                "text": "Remove the block, join the entry and exit points through the block with a ruler to find the refracted ray, and measure both <b>i and r between the ray and the normal</b>"
+              }
+            ],
+            "accept": [
+              "misread protractor scale / measured angle from block edge rather than normal for MP2"
+            ],
+            "reject": [
+              "measuring angles between the ray and the glass edge"
+            ],
+            "ignore": [
+              "critical angle calculation unless accurate"
             ]
           }
         }

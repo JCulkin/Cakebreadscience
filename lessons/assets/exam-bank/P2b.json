@@ -789,6 +789,149 @@
       "da": false,
       "course": "SA+DA",
       "marks": 6
+    },
+    {
+      "id": "P2b-09",
+      "title": "Electrical safety audit of domestic mains appliances and heating energy transfer",
+      "spec": [
+        "P2.2",
+        "P2.3",
+        "P2.4",
+        "P2.5",
+        "P2.6"
+      ],
+      "level": "stretch",
+      "stimulus": "An electrician inspects three 230 V UK a.c. mains appliances in a kitchen. Standard UK plug fuses available are <b>3 A, 5 A and 13 A</b>.",
+      "table": {
+        "headers": [
+          "Appliance",
+          "Outer casing",
+          "Power rating (W)",
+          "Earth wire connected?",
+          "Fitted fuse"
+        ],
+        "rows": [
+          [
+            "Toaster",
+            "Stainless steel",
+            "1150",
+            "No (disconnected)",
+            "13 A"
+          ],
+          [
+            "Travel kettle",
+            "Rigid plastic (□回 symbol)",
+            "920",
+            "No",
+            "3 A"
+          ],
+          [
+            "Espresso machine",
+            "Brushed aluminium",
+            "1840",
+            "Yes",
+            "13 A"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": [
+            "P2.4",
+            "P2.6"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 3,
+          "text": "Calculate the normal operating <b>current</b> of the toaster and the travel kettle at <b>230 V</b>, and state why mains electricity is described as <b>alternating current (a.c.)</b>.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Toaster current: I = P ÷ V = 1150 ÷ 230 = <b>5.0 A</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Travel kettle current: I = P ÷ V = 920 ÷ 230 = <b>4.0 A</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "Alternating current continually <b>reverses / changes direction</b> back and forth"
+              }
+            ],
+            "accept": [
+              "5 A and 4 A"
+            ],
+            "reject": [
+              "multiplying P × V"
+            ],
+            "ecf": "Allow 1 calculation mark if valid I = P ÷ V rearrangement is shown with one arithmetic slip"
+          }
+        },
+        {
+          "label": "b",
+          "command": "Evaluate",
+          "spec": [
+            "P2.2",
+            "P2.3",
+            "P2.5"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 6,
+          "text": "Evaluate the safety and operation of all <b>three</b> appliances in the table, identifying every fault and recommending exact corrections, and calculate the electrical energy transferred by the espresso machine in <b>2.5 minutes</b>.",
+          "markScheme": {
+            "rule": "6 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>Toaster fault 1 (severe shock hazard):</b> metal casing has <b>no earth wire</b>; if a live wire touches the steel case a user gets electrocuted → reconnect earth wire to metal case"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Toaster fuse check:</b> normal current is <b>5.0 A</b>, so a 3 A or 5 A fuse would blow on startup surges; once earthed, a fuse rated <b>just above 5.0 A</b> (13 A from standard 3/5/13 A UK fuses) melts rapidly if a live-to-earth fault causes a large surge"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Travel kettle fault:</b> plastic casing is <b>double insulated</b> so needing no earth wire is safe, BUT its <b>3 A fuse is below its 4.0 A operating current</b> so the fuse will melt immediately during normal use → fit a <b>5 A fuse</b>"
+              },
+              {
+                "code": "MP4",
+                "text": "<b>Espresso machine (safe):</b> draws 1840 ÷ 230 = <b>8.0 A</b>, has an earthed metal case AND a <b>13 A fuse</b> (smallest standard rating above 8.0 A)"
+              },
+              {
+                "code": "MP5",
+                "text": "Espresso energy formula & time conversion: t = 2.5 × 60 = <b>150 s</b>; E = I × V × t (or P × t) = 1840 × 150"
+              },
+              {
+                "code": "MP6",
+                "text": "Energy transferred = <b>276 000 J</b> (accept 276 kJ)"
+              }
+            ],
+            "accept": [
+              "accept recommending a 10 A fuse if available or keeping 13 A above 5.0 A for toaster provided reasoning \"just above normal 5.0 A current\" is clear"
+            ],
+            "reject": [
+              "plastic travel kettle needs an earth wire attached to plastic",
+              "using t = 2.5 s without ×60 (4600 J)"
+            ],
+            "ecf": "Allow MP6 from E = P × candidate’s converted time"
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "MIXED",
+      "marks": 9
     }
   ]
 }
