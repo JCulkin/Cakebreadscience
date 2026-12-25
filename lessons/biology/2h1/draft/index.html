@@ -4,67 +4,398 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>Biology 2h · Part 1: Transport in plants · Revision Notes · Cakebread Science</title>
+<title>Biology 2h1 · Transport in plants · Cakebread Science</title>
+<script>if(location.hash==='#present')location.replace('deck.html'+location.search+'#present');</script>
 <link rel="icon" type="image/png" href="/favicon.png">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/lessons/assets/study.css">
-<link rel="stylesheet" href="/lessons/tags.css">
 <link rel="stylesheet" href="/lessons/assets/exam-bank.css">
+<style>
+.tp-rimg{border:0!important;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.tp-cut{mix-blend-mode:multiply;border:0!important;background:transparent!important}
+</style>
 </head>
-<body class="subj-biology" data-status="draft" data-updated="2026-12-20" data-topic="biology/2h1">
+<body class="subj-biology" data-status="draft" data-updated="2026-12-25" data-topic="biology/2h1">
 <div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
-<header class="lhead">
-  <div class="kick">IGCSE Biology · 2 Structures &amp; functions · Revision Notes</div>
-  <h1>2h · Part 1: Transport in plants</h1>
-  <div class="navrow"><a href="/lessons/">← All lessons</a><a href="deck.html">🎞 Class Slides</a></div>
+
+<header class="shead">
+  <div class="shead-in">
+    <div class="crumb">
+      <a href="/">🏠 Home</a>
+      <span>·</span>
+      <a href="/lessons/">← All lessons</a>
+      <span>·</span>
+      <a href="deck.html">🎞 Class Slides</a>
+      <span class="status-chip">Under review</span>
+    </div>
+    <div class="kick">IGCSE Biology · 2 Structures and functions in living organisms</div>
+    <h1>2h1 <span>Transport in plants</span></h1>
+  </div>
 </header>
 <div class="stripes"><i style="height:3px;background:var(--acc)"></i><i style="height:8px;background:var(--paper)"></i><i style="height:2px;background:#111"></i></div>
 
-<main class="study-wrap">
-  <section class="step" id="s1">
-    <h2>1. Unicellular vs multicellular organisms</h2>
-    <ul>
-      <li><b>Unicellular organisms</b> (e.g. <i>Amoeba</i>, <i>Paramecium</i>) have a <b>large surface area to volume ratio (SA:V)</b> and a very short diffusion distance, so gases and nutrients diffuse rapidly across the cell membrane without a transport system.</li>
-      <li><b>Multicellular organisms</b> have a <b>small SA:V ratio</b> and internal cells far from the outside, so diffusion alone is far too slow and a <b>mass transport system</b> is required.</li>
-    </ul>
-  </section>
+<main class="wrap">
+<details class="specbox">
+  <summary>What you need to know (Edexcel IGCSE specification 2.51–2.54)</summary>
+  <ol>
+    <li><b>2.51</b><span>understand why simple, unicellular organisms can rely on diffusion for movement of substances in and out of the cell</span></li>
+    <li><b>2.52</b><span>understand the need for a transport system in multicellular organisms</span></li>
+    <li class="da-only"><b>2.53</b><span>describe the role of phloem in transporting sucrose and amino acids between the leaves and other parts of the plant</span></li>
+    <li class="da-only"><b>2.54</b><span>describe the role of xylem in transporting water and mineral ions from the roots to other parts of the plant</span></li>
+  </ol>
+</details>
 
-  <section class="step da-only" id="s2">
-    <h2>2. Xylem and phloem</h2>
-    <p>Plant stems and leaves contain <b>vascular bundles</b> made of two specialised transport vessels:</p>
-    <img src="img/b2h1-xylem-phloem.webp" alt="Cutaway comparison of hollow lignified xylem vessel and living sieve-plate phloem tube" style="width:100%;max-height:280px;object-fit:contain;mix-blend-mode:multiply">
+<!-- ==================== STEP 1: SA:V & WHY MULTICELLULAR PLANTS NEED TRANSPORT ==================== -->
+<section class="step" id="sav-transport" data-toc="SA:V &amp; transport">
+  <h2>Why multicellular organisms need transport systems <span class="spec">2.51</span><span class="spec">2.52</span></h2>
+  <p>A microscopic pond organism such as <i>Paramecium</i> absorbs all its oxygen and nutrients straight across its outer membrane, whereas a 30-metre oak tree would starve and suffocate without internal pipelines:</p>
+
+  <div class="grid2" style="align-items:stretch">
+    <figure class="pic cover" style="margin:0">
+      <img class="tp-rimg" decoding="async" loading="lazy" src="img/pptx-paramecium.webp" alt="Light micrograph of a single-celled Paramecium swimming in pond water" style="height:205px">
+      <figcaption><b>Unicellular (<i>Paramecium</i>, <i>Amoeba</i>):</b> huge <b>surface area to volume ratio (SA:V)</b> and microscopic diffusion distance (~0.05 mm) — <b>diffusion alone</b> is fast enough.</figcaption>
+    </figure>
+    <figure class="pic cover" style="margin:0">
+      <img class="tp-rimg" decoding="async" loading="lazy" src="img/pptx-oak-forest.webp" alt="Tall multicellular oak trees towering in a forest canopy" style="height:205px">
+      <figcaption><b>Multicellular plants:</b> small <b>SA:V ratio</b> and millions of deep internal cells far from the air or soil — diffusion alone is far too slow, so a <b>mass transport system</b> is essential.</figcaption>
+    </figure>
+  </div>
+
+  <figure class="pic" data-nomatch>
+    <svg viewBox="0 0 1040 250" style="width:100%;height:auto;display:block" role="img" aria-label="Scaling comparison of a 1 cm cube with SA to V ratio 6 to 1 versus a 10 cm cube with SA to V ratio 0.6 to 1" font-family="Barlow,Arial,sans-serif">
+      <!-- Small cube -->
+      <rect x="16" y="16" width="488" height="218" rx="14" fill="#f0fdf4" stroke="#15803d" stroke-width="2.5"/>
+      <rect x="52" y="96" width="54" height="54" fill="#86efac" stroke="#14532d" stroke-width="3"/>
+      <polygon points="52,96 72,78 126,78 106,96" fill="#bbf7d0" stroke="#14532d" stroke-width="2.5"/>
+      <polygon points="106,96 126,78 126,132 106,150" fill="#4ade80" stroke="#14532d" stroke-width="2.5"/>
+      <text x="152" y="64" font-size="20" font-weight="900" fill="#14532d">1. Tiny cell (1 × 1 × 1 unit)</text>
+      <text x="152" y="102" font-size="17.5" font-weight="700" fill="#111">Surface area = 6 × 1² = 6</text>
+      <text x="152" y="132" font-size="17.5" font-weight="700" fill="#111">Volume = 1³ = 1</text>
+      <text x="152" y="170" font-size="20" font-weight="900" fill="#15803d">SA : V = 6 : 1 (6.0)</text>
+      <text x="152" y="204" font-size="15.5" font-weight="700" fill="#166534">Short distance → diffusion supplies cell</text>
+      <!-- Large cube -->
+      <rect x="536" y="16" width="488" height="218" rx="14" fill="#fef2f2" stroke="#c8001e" stroke-width="2.5"/>
+      <rect x="558" y="76" width="102" height="102" fill="#fecaca" stroke="#991b1b" stroke-width="3"/>
+      <polygon points="558,76 590,50 692,50 660,76" fill="#fee2e2" stroke="#991b1b" stroke-width="2.5"/>
+      <polygon points="660,76 692,50 692,152 660,178" fill="#f87171" stroke="#991b1b" stroke-width="2.5"/>
+      <circle cx="609" cy="127" r="9" fill="#991b1b"/>
+      <text x="712" y="64" font-size="20" font-weight="900" fill="#991b1b">2. Large body (10 × 10 × 10)</text>
+      <text x="712" y="102" font-size="17.5" font-weight="700" fill="#111">Surface area = 6 × 10² = 600</text>
+      <text x="712" y="132" font-size="17.5" font-weight="700" fill="#111">Volume = 10³ = 1000</text>
+      <text x="712" y="170" font-size="20" font-weight="900" fill="#c8001e">SA : V = 0.6 : 1 (0.6)</text>
+      <text x="712" y="204" font-size="15.5" font-weight="700" fill="#991b1b">Long distance → deep core cells starve!</text>
+    </svg>
+    <figcaption>Every 10× increase in length increases surface area 100× (<i>L</i><sup>2</sup>) but volume 1000× (<i>L</i><sup>3</sup>), causing <b>SA:V to drop 10-fold</b>.</figcaption>
+  </figure>
+
+  <div class="key-box">
+    <div class="callout-tag">Three reasons multicellular plants cannot rely on diffusion alone</div>
+    <ul class="pts" style="margin-bottom:0">
+      <li><b>Small surface area to volume ratio (SA:V):</b> outer surface area is too small relative to the huge respiring volume of cells inside roots, stems and fruits.</li>
+      <li><b>Long diffusion distances:</b> water is absorbed underground in the <b>roots</b> while sugars are made by photosynthesis high up in the <b>leaves</b> — diffusion over metres would take years.</li>
+      <li><b>Metabolic demand:</b> root cells in dark soil cannot photosynthesise so they constantly need <b>sucrose and oxygen</b>, while leaf mesophyll cells constantly need <b>water and mineral ions</b>.</li>
+    </ul>
+  </div>
+
+  <div class="worked">
+    <div class="callout-tag">Worked example — Comparing unicellular and multicellular transport</div>
+    <p><b>Question:</b> Explain why single-celled <i>Chlorella</i> algae need no transport vessels whereas a multicellular bean plant needs xylem and phloem. [4]</p>
+    <ol>
+      <li><i>Chlorella</i> is unicellular so it has a <b>very large surface area to volume ratio (SA:V)</b> [1] and a <b>very short diffusion distance</b> from its cell membrane to every organelle [1].</li>
+      <li>A bean plant is large and multicellular so it has a <b>small SA:V ratio</b> [1] and <b>long distances</b> between roots and leaves, meaning diffusion alone is too slow to supply its cells [1].</li>
+    </ol>
+    <details class="your-turn">
+      <summary>Now you try: calculate the SA:V ratio of a cube of side 2 cm versus a cube of side 4 cm (accept ratio or decimal). [2]</summary>
+      <div class="yt-ans"><b>2 cm cube:</b> SA = 6 × 2² = 24 cm²; V = 2³ = 8 cm³ → <b>SA:V = 3 : 1 (or 3)</b> [1]. <b>4 cm cube:</b> SA = 6 × 4² = 96 cm²; V = 4³ = 64 cm³ → <b>SA:V = 1.5 : 1 (or 1.5)</b> — doubling side length halves SA:V! [1]</div>
+    </details>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="1" data-why="As an organism increases in size, volume grows with the cube of length (L³) while surface area only grows with the square (L²), so SA:V decreases.">
+      <div class="mq-stem">1. What happens to the surface area to volume ratio (SA:V) as an organism grows larger?</div>
+      <div class="mq-opts">
+        <button>SA:V increases rapidly</button>
+        <button>SA:V decreases</button>
+        <button>SA:V stays exactly constant</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="0" data-why="Unicellular organisms combine a huge SA:V ratio with a microscopic diffusion distance across the cell membrane, so simple diffusion meets all metabolic needs.">
+      <div class="mq-stem">2. Why can a single-celled <i>Amoeba</i> exchange gases without lungs or transport vessels?</div>
+      <div class="mq-opts">
+        <button>It has a large SA:V ratio and a very short diffusion distance across its cell membrane</button>
+        <button>It does not carry out cellular respiration so never needs oxygen</button>
+        <button>It contains lignified xylem tubes inside its cytoplasm</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== STEP 2: ROOT HAIR CELLS & VASCULAR BUNDLES ==================== -->
+<section class="step" id="roots-bundles" data-toc="Root hairs &amp; veins">
+  <h2>Root hair absorption &amp; vascular bundles <span class="spec">2.52</span><span class="spec da-only">2.54</span></h2>
+  <p>Before water and dissolved mineral ions can travel up a plant, millions of microscopic <b>root hair cells</b> near each root tip absorb them from the soil and feed them into a continuous network of <b>vascular bundles</b>:</p>
+
+  <div class="grid2" style="align-items:stretch">
+    <figure class="pic" style="margin:0">
+      <img class="tp-cut" decoding="async" loading="lazy" src="img/b2h1-root-hair.webp" alt="Diagram of a root hair cell extending between damp soil particles showing a long hair-like projection, thin cell wall and large vacuole" style="max-height:230px">
+      <figcaption><b>Root hair cell:</b> long hair-like extension creates a huge <b>surface area</b> pushing between soil films.</figcaption>
+    </figure>
+    <figure class="pic cover" style="margin:0">
+      <img class="tp-rimg" decoding="async" loading="lazy" src="img/pptx-veins-macro.webp" alt="Macro backlit green leaf showing a dense branching network of vascular veins" style="height:230px">
+      <figcaption><b>Continuous vascular bundles:</b> veins run unbroken from root → stem → leaf petiole → finest leaf veins reaching every mesophyll cell.</figcaption>
+    </figure>
+  </div>
+
+  <div class="grid2" style="align-items:center">
+    <div class="key-box" style="margin:0">
+      <div class="callout-tag">How root hair cells absorb water &amp; mineral ions</div>
+      <ul class="pts" style="margin-bottom:0">
+        <li><b>Large surface area &amp; thin wall:</b> the microscopic hair projection vastly increases surface area and gives a short pathway across the permeable wall and partially permeable membrane.</li>
+        <li><b>Water enters by osmosis:</b> soil water has a <b>higher water potential</b> (more dilute) than the concentrated cell sap in the root hair vacuole, so water moves in passively down the water potential gradient.</li>
+        <li><b>Mineral ions enter by active transport:</b> soil water is very dilute in ions (such as nitrate NO<sub>3</sub><sup>−</sup> and magnesium Mg<sup>2+</sup>), so carrier proteins pump ions <b>against their concentration gradient</b> using <b>energy (ATP) from aerobic respiration</b> in mitochondria.</li>
+        <li><b>No chloroplasts:</b> root hair cells live underground in darkness so they contain <b>no chloroplasts</b>.</li>
+      </ul>
+    </div>
+    <figure class="pic" style="margin:0" data-nomatch>
+      <svg viewBox="0 0 475 260" style="width:100%;height:auto;display:block" role="img" aria-label="Cross-section of a dicot stem showing a ring of vascular bundles with xylem on the inside and phloem on the outside" font-family="Barlow,Arial,sans-serif">
+        <circle cx="135" cy="130" r="106" fill="#dcfce7" stroke="#15803d" stroke-width="4.5"/>
+        <circle cx="135" cy="130" r="56" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="2"/>
+        <g transform="translate(135,130)">
+          <g transform="rotate(0)"><ellipse cx="0" cy="-78" rx="19" ry="12" fill="#d97706" stroke="#78350f" stroke-width="2.5"/><ellipse cx="0" cy="-62" rx="15" ry="11" fill="#0284c7" stroke="#0c4a6e" stroke-width="2.5"/></g>
+          <g transform="rotate(60)"><ellipse cx="0" cy="-78" rx="19" ry="12" fill="#d97706" stroke="#78350f" stroke-width="2.5"/><ellipse cx="0" cy="-62" rx="15" ry="11" fill="#0284c7" stroke="#0c4a6e" stroke-width="2.5"/></g>
+          <g transform="rotate(120)"><ellipse cx="0" cy="-78" rx="19" ry="12" fill="#d97706" stroke="#78350f" stroke-width="2.5"/><ellipse cx="0" cy="-62" rx="15" ry="11" fill="#0284c7" stroke="#0c4a6e" stroke-width="2.5"/></g>
+          <g transform="rotate(180)"><ellipse cx="0" cy="-78" rx="19" ry="12" fill="#d97706" stroke="#78350f" stroke-width="2.5"/><ellipse cx="0" cy="-62" rx="15" ry="11" fill="#0284c7" stroke="#0c4a6e" stroke-width="2.5"/></g>
+          <g transform="rotate(240)"><ellipse cx="0" cy="-78" rx="19" ry="12" fill="#d97706" stroke="#78350f" stroke-width="2.5"/><ellipse cx="0" cy="-62" rx="15" ry="11" fill="#0284c7" stroke="#0c4a6e" stroke-width="2.5"/></g>
+          <g transform="rotate(300)"><ellipse cx="0" cy="-78" rx="19" ry="12" fill="#d97706" stroke="#78350f" stroke-width="2.5"/><ellipse cx="0" cy="-62" rx="15" ry="11" fill="#0284c7" stroke="#0c4a6e" stroke-width="2.5"/></g>
+        </g>
+        <text x="268" y="66" font-size="20" font-weight="900" fill="#111">Stem vascular ring</text>
+        <circle cx="278" cy="108" r="9" fill="#0284c7"/><text x="296" y="114" font-size="18" font-weight="800" fill="#0284c7">Xylem (inner)</text>
+        <circle cx="278" cy="146" r="9" fill="#d97706"/><text x="296" y="152" font-size="18" font-weight="800" fill="#b45309">Phloem (outer)</text>
+        <text x="268" y="190" font-size="15" font-weight="700" fill="#475569">In a leaf vein, xylem</text>
+        <text x="268" y="210" font-size="15" font-weight="700" fill="#475569">sits on TOP, phloem BELOW</text>
+      </svg>
+      <figcaption><b>Where to spot each tissue:</b> inside a stem ring, <b>xylem</b> faces inwards and <b>phloem</b> faces outwards (near the bark).</figcaption>
+    </figure>
+  </div>
+
+  <div class="mistake-box">
+    <div class="callout-tag">Examiner warning — Water and mineral ions do NOT enter roots by the same mechanism!</div>
+    <p style="margin-bottom:0">Never lump water and minerals together as “absorbed by osmosis.” <b>Osmosis</b> applies <i>exclusively to water</i> moving down a water potential gradient across a partially permeable membrane. Dissolved <b>mineral ions</b> are pumped in by <b>active transport</b> using energy from aerobic respiration (which is why waterlogged, oxygen-poor soil stops mineral uptake!).</p>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="2" data-why="Water enters passively by osmosis (high to low water potential), whereas mineral ions are at lower concentration in soil so require active transport using ATP from respiration.">
+      <div class="mq-stem">1. Which row correctly states how a root hair cell absorbs water and mineral ions from normal damp soil?</div>
+      <div class="mq-opts">
+        <button>Water: active transport · Mineral ions: osmosis</button>
+        <button>Water: osmosis · Mineral ions: osmosis</button>
+        <button>Water: osmosis · Mineral ions: active transport</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="1" data-why="Waterlogged soil lacks air spaces so oxygen cannot diffuse into root hair cells; without aerobic respiration, insufficient ATP is released for active transport of mineral ions.">
+      <div class="mq-stem">2. Why do plants growing in waterlogged, airless soil rapidly show mineral ion deficiency symptoms?</div>
+      <div class="mq-opts">
+        <button>Root hair chloroplasts cannot absorb light underwater</button>
+        <button>Lack of oxygen slows aerobic respiration, stopping active transport of mineral ions</button>
+        <button>Excess water dissolves the cellulose cell walls of the root hairs</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== STEP 3: XYLEM — WATER & MINERAL IONS (DA ONLY) ==================== -->
+<section class="step da-only" id="xylem" data-toc="Xylem vessels">
+  <h2>Xylem: water &amp; mineral ion transport <span class="spec da-only">2.54</span></h2>
+  <p>Once water and dissolved mineral ions cross the root cortex into the central vascular cylinder, tough microscopic pipes called <b>xylem vessels</b> carry them rapidly upwards to the stems, leaves and flowers:</p>
+
+  <div class="grid3">
+    <figure class="pic" style="margin:0">
+      <img class="tp-cut" decoding="async" loading="lazy" src="img/pptx-seedling-hands.webp" alt="Hands cradling a young green seedling with soil and branching roots" style="max-height:175px">
+      <figcaption><b>1. Entry at roots:</b> water &amp; dissolved mineral ions enter root xylem.</figcaption>
+    </figure>
+    <figure class="pic" style="margin:0">
+      <img class="tp-cut" decoding="async" loading="lazy" src="img/pptx-woody-stem.webp" alt="Woody plant stem reinforced by tough lignified xylem tissue" style="max-height:175px">
+      <figcaption><b>2. Up the stem:</b> woody <b>lignified xylem</b> supports the stem against gravity &amp; wind.</figcaption>
+    </figure>
+    <figure class="pic" style="margin:0">
+      <img class="tp-cut" decoding="async" loading="lazy" src="img/pptx-transpiration-tree.webp" alt="Diagram of the continuous transpiration stream pulling water from roots up the trunk and evaporating from leaves" style="max-height:175px">
+      <figcaption><b>3. Transpiration pull:</b> evaporation from leaves pulls an unbroken column of water up.</figcaption>
+    </figure>
+  </div>
+
+  <div class="key-box">
+    <div class="callout-tag">Role &amp; structural adaptations of xylem vessels (2.54)</div>
+    <ul class="pts" style="margin-bottom:0">
+      <li><b>Substances transported:</b> <b>water</b> (needed for photosynthesis, keeping cells turgid, and evaporative cooling) and dissolved <b>mineral ions</b> (e.g. nitrates for amino acids, magnesium for chlorophyll).</li>
+      <li><b>Direction of flow:</b> strictly <b>one-way only (↑)</b> — from the <b>roots up through the stem to the leaves</b> in the continuous <b>transpiration stream</b>.</li>
+      <li><b>Dead, hollow continuous tubes:</b> mature xylem cells are <b>dead</b> and have lost their cytoplasm, nuclei, organelles and <b>end walls</b>, forming uninterrupted open pipes with zero obstruction to water flow.</li>
+      <li><b>Thick walls strengthened with lignin:</b> impermeable woody <b>lignin</b> spirals/rings reinforce the cell walls so the vessels do not collapse inwards under the strong suction tension of transpiration, while structurally supporting the plant.</li>
+    </ul>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="0" data-why="Xylem vessels are dead, hollow tubes lacking cytoplasm and end walls so water flows without obstruction, and lignin rings stop the tubes collapsing under tension.">
+      <div class="mq-stem">1. How does the structure of mature <b>xylem vessels</b> adapt them for rapid water transport?</div>
+      <div class="mq-opts">
+        <button>Dead, hollow cells with no end walls or cytoplasm, strengthened with waterproof lignin</button>
+        <button>Living cells packed with chloroplasts and one-way muscular valves</button>
+        <button>Living tubes divided by perforated sieve plates that pump water using ATP</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="2" data-why="Xylem carries water and dissolved mineral ions in one direction only: upwards from the roots to the stems and leaves.">
+      <div class="mq-stem">2. What substances travel inside xylem vessels, and in which direction?</div>
+      <div class="mq-opts">
+        <button>Sucrose and amino acids · both upwards and downwards</button>
+        <button>Starch and oxygen · downwards from leaves to roots only</button>
+        <button>Water and dissolved mineral ions · one way only from roots up to leaves</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== STEP 4: PHLOEM & XYLEM VS PHLOEM (DA ONLY) ==================== -->
+<section class="step da-only" id="phloem" data-toc="Phloem &amp; comparison">
+  <h2>Phloem translocation &amp; xylem vs phloem <span class="spec da-only">2.53</span><span class="spec da-only">2.54</span></h2>
+  <p>Leaves manufacture glucose and amino acids, but non-green roots, growing buds, fruits and storage tubers cannot photosynthesise — living <b>phloem</b> tubes distribute dissolved food to every part of the plant in a process called <b>translocation</b>:</p>
+
+  <div class="grid2" style="align-items:center">
+    <figure class="pic" style="margin:0">
+      <img class="tp-cut" decoding="async" loading="lazy" src="img/b2h1-xylem-phloem.webp" alt="Side-by-side cutaway diagram of a hollow lignified xylem vessel flowing upwards and a living phloem sieve tube with perforated sieve plates flowing both ways" style="max-height:255px">
+      <figcaption><b>Side-by-side cutaway:</b> <b>xylem</b> (left) is an open lignified pipe (↑ only); <b>phloem</b> (right) has living sieve-tube cells with perforated <b>sieve plates</b> (↑↓ both ways).</figcaption>
+    </figure>
+    <figure class="pic cover" style="margin:0">
+      <img class="tp-rimg" decoding="async" loading="lazy" src="img/pptx-veins-green.webp" alt="Close-up photograph of emerald green leaf veins carrying sucrose away from photosynthesising cells" style="height:255px">
+      <figcaption><b>Sources to sinks:</b> leaves export soluble <b>sucrose</b> and <b>amino acids</b> down to roots/tubers and up to growing shoot tips, flowers and fruits.</figcaption>
+    </figure>
+  </div>
+
+  <div class="table-scroll">
     <table class="cmp">
-      <thead><tr><th>Feature</th><th>Xylem</th><th>Phloem</th></tr></thead>
+      <thead><tr><th>Feature</th><th>Xylem vessels (2.54)</th><th>Phloem tubes (2.53)</th></tr></thead>
       <tbody>
-        <tr><th>Substances carried</th><td>Water and mineral ions</td><td>Sucrose and amino acids</td></tr>
-        <tr><th>Direction</th><td>One way only: roots → leaves</td><td>Both ways (up &amp; down) — <b>translocation</b></td></tr>
-        <tr><th>Cell structure</th><td>Dead hollow tubes strengthened with lignin</td><td>Living sieve tubes with perforated sieve plates</td></tr>
+        <tr><th><b>Substances transported</b></th><td><b>Water</b> and dissolved <b>mineral ions</b></td><td>Dissolved <b>sucrose</b> and <b>amino acids</b></td></tr>
+        <tr><th><b>Direction of transport</b></th><td><b>One direction only (↑):</b> from roots up to stem and leaves</td><td><b>Both directions (↑ and ↓):</b> between leaves and growing tips, fruits or storage roots</td></tr>
+        <tr><th><b>Name of process</b></th><td><b>Transpiration stream</b> (passive physical pull; requires no ATP)</td><td><b>Translocation</b> (active process requiring energy from respiration)</td></tr>
+        <tr><th><b>Living or dead cells?</b></th><td><b>Dead</b> hollow cells (no cytoplasm, nucleus or end walls)</td><td><b>Living</b> sieve-tube elements (thin cytoplasm, supported by companion cells)</td></tr>
+        <tr><th><b>Cell wall &amp; end-wall structure</b></th><td>Thick walls reinforced with waterproof woody <b>lignin</b></td><td>Cellulose walls (no lignin); end walls have pores forming <b>sieve plates</b></td></tr>
       </tbody>
     </table>
-    <div class="callout warn"><b>Exam tip:</b> Examiners reject "starch" in phloem — starch is insoluble and stored in roots; plants transport soluble <b>sucrose</b>.</div>
-  </section>
+  </div>
 
-  <section class="step" id="s3">
-    <details class="beyond-block">
-      <summary>Beyond IGCSE: Root hair absorption, transpiration &amp; the bubble potometer</summary>
-      <ul>
-        <li><b>Root hair cells:</b> Long hair-like projections create a huge surface area; water enters by <b>osmosis</b> from high water potential in the soil to low water potential in the root cell.</li>
-        <li><b>Transpiration:</b> Evaporation of water from leaf cells and diffusion of water vapour out through open stomata, pulling a continuous <b>transpiration stream</b> up the xylem.</li>
-        <li><b>Factors:</b> Transpiration rate increases with higher <b>light intensity</b>, <b>temperature</b>, and <b>wind speed</b>, and <b>decreases</b> with higher <b>humidity</b>.</li>
-        <li><b>Bubble potometer:</b> Cut and assemble underwater so no air blocks the xylem; estimate rate = distance moved by air bubble ÷ time.</li>
-      </ul>
+  <div class="mistake-box">
+    <div class="callout-tag">Examiner warning — NEVER write “starch” (or “glucose”) as the sugar transported in phloem!</div>
+    <p style="margin-bottom:0">Plants make <b>glucose</b> during photosynthesis, convert it into soluble, less reactive <b>sucrose</b> for transport through the <b>phloem</b>, and then convert it into insoluble <b>starch</b> for storage inside root tubers or seeds. Examiners explicitly reject “starch is transported in phloem” because starch is insoluble in water!</p>
+  </div>
+
+  <div class="worked">
+    <div class="callout-tag">Worked example — Explaining bark-ringing (“girdling”) experiments</div>
+    <p><b>Question:</b> Squirrels strip a complete ring of outer bark and <b>phloem</b> around a young tree trunk while leaving the inner woody <b>xylem</b> undamaged. Explain why the leaves stay green and upright for weeks, yet a bulge forms just above the ring and the tree eventually dies. [4]</p>
+    <ol>
+      <li>Because the inner <b>xylem is intact</b>, <b>water and mineral ions</b> continue travelling upwards from the roots to the leaves, keeping leaf cells turgid and able to photosynthesise. [1]</li>
+      <li>Because the outer <b>phloem is severed</b>, <b>sucrose and amino acids</b> made in the leaves cannot move downwards past the cut, accumulating to cause a swollen bulge just above the ring. [1]</li>
+      <li>Underground <b>root cells receive no sucrose</b> for aerobic respiration. [1]</li>
+      <li>Eventually the starving root cells die and stop absorbing water and mineral ions, killing the whole tree. [1]</li>
+    </ol>
+    <details class="your-turn">
+      <summary>Now you try: in early spring before new leaves open, a potato tuber sprouts underground. Which direction does sucrose travel in the phloem, and why? [2]</summary>
+      <div class="yt-ans">Insoluble starch stored in the underground tuber is broken down into soluble <b>sucrose</b>, which travels <b>upwards</b> through the <b>phloem</b> [1] from the storage tuber (acting as source) to the growing shoot buds (acting as sink) to supply glucose for respiration and growth [1].</div>
     </details>
-  </section>
+  </div>
 
-  <section class="step" id="s4">
-    <h2>4. Exam practice</h2>
-    <div data-comp="examq" data-id="B2h-01"></div>
-    <div data-comp="examq" data-id="B2h-02"></div>
-  </section>
+  <details class="beyond-block">
+    <summary><span class="tag-pill beyond">Beyond IGCSE</span> Transpiration factors &amp; the bubble potometer</summary>
+    <p style="margin-top:8px"><b>Transpiration</b> is the evaporation of water from the surfaces of spongy mesophyll cells inside a leaf followed by diffusion of water vapour out through open <b>stomata</b>. Transpiration rate <b>increases</b> in brighter <b>light</b> (stomata open wider), higher <b>temperature</b> (faster evaporation &amp; diffusion) and higher <b>wind speed</b> (blows moist air away to keep a steep gradient), and <b>decreases</b> in high <b>humidity</b> (flattens the water vapour gradient).</p>
+    <div class="grid2" style="margin-top:10px;align-items:center">
+      <figure class="pic cover" style="margin:0"><img class="tp-rimg" decoding="async" loading="lazy" src="img/pptx-stoma-sem.webp" alt="Scanning electron micrograph of an open stoma pore on a leaf epidermis" style="height:175px"><figcaption><b>Open stoma (SEM):</b> water vapour diffuses out down its concentration gradient.</figcaption></figure>
+      <figure class="pic" style="margin:0"><img class="tp-cut" decoding="async" loading="lazy" src="img/b2h1-potometer.webp" alt="Bubble potometer measuring rate of water uptake by a leafy shoot in a graduated capillary tube" style="max-height:175px"><figcaption><b>Bubble potometer:</b> cut stem underwater &amp; seal Vaseline joints airtight; rate = bubble distance ÷ time.</figcaption></figure>
+    </div>
+  </details>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="1" data-why="Phloem transports soluble sucrose and amino acids both upwards and downwards (translocation); starch is insoluble so cannot dissolve in phloem sap.">
+      <div class="mq-stem">1. Which organic molecules are transported in <b>phloem</b> tubes between leaves and other parts of a plant?</div>
+      <div class="mq-opts">
+        <button>Insoluble starch and cellulose</button>
+        <button>Soluble sucrose and amino acids</button>
+        <button>Water and nitrate mineral ions only</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="2" data-why="Phloem sieve-tube cells are living cells connected end-to-end via perforated sieve plates, allowing two-way translocation.">
+      <div class="mq-stem">2. Which structural feature belongs to <b>phloem</b> rather than xylem?</div>
+      <div class="mq-opts">
+        <button>Dead cells reinforced with thick rings of lignin</button>
+        <button>One-way transport strictly from roots up to leaves</button>
+        <button>Living cells joined end-to-end by perforated sieve plates</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SUMMARY & END-OF-TOPIC TEST ==================== -->
+<section class="step" id="check" data-toc="Summary &amp; test">
+  <h2>Summary &amp; end-of-topic test</h2>
+  <div class="summary-box">
+    <div class="callout-tag">Topic summary — the big picture</div>
+    <ul class="pts">
+      <li><b>Unicellular vs multicellular (2.51–2.52):</b> single-celled organisms have a <b>large SA:V ratio</b> and tiny diffusion distance so <b>diffusion alone</b> suffices; multicellular plants have a <b>small SA:V ratio</b> and long distances between roots and leaves, requiring mass transport.</li>
+      <li><b>Root hair uptake:</b> long hair extensions give a huge surface area; <b>water</b> enters passively by <b>osmosis</b>, while <b>mineral ions</b> enter by <b>active transport</b> using ATP from respiration.</li>
+      <li class="da-only"><b>Xylem (2.54, DA):</b> <b>dead, hollow, lignified</b> continuous tubes carrying <b>water and mineral ions one way only (↑)</b> from roots to stems and leaves.</li>
+      <li class="da-only"><b>Phloem (2.53, DA):</b> <b>living</b> sieve tubes with perforated <b>sieve plates</b> carrying soluble <b>sucrose and amino acids in both directions (↑↓)</b> between leaves, growing shoots, fruits and roots (never insoluble starch!).</li>
+    </ul>
+  </div>
+
+  <h3 class="test-head" style="margin-top:20px">End-of-topic test</h3>
+  <p style="margin-bottom:12px">Test yourself one question at a time without looking back — answer each question to unlock the next, or tap <b>Show all</b>.</p>
+  <div id="qs"></div>
+
+  <h3 style="margin-top:24px">Exam-style questions</h3>
+  <p class="cap">Write your answer to each part before opening the mark scheme, then tick every mark point you earned.</p>
+  <div data-comp="examq" data-topic="B2h" data-ids="B2h-01,B2h-02"></div>
+
+  <h3 style="margin-top:24px" class="da-only">Diagram questions</h3>
+  <p class="cap da-only">Click an answer, then press <b>↻ Another example</b> to generate a fresh question.</p>
+  <div data-comp="dq" data-id="B2.53-d1" data-seed="202653"></div>
+  <div data-comp="dq" data-id="B2.54-d1" data-seed="202654"></div>
+
+  <div class="next-hub">
+    <h3>Keep practising Biology 2h1</h3>
+    <p style="font-size:15px">Lock SA:V scaling, root hair absorption, xylem and phloem into long-term memory:</p>
+    <div class="next-links">
+      <a href="/lessons/biology/2g/">← Previous: 2g Gas exchange</a>
+      <a href="/lessons/biology/2h2/">Next: 2h2 Transport in humans →</a>
+      <a href="/Flashcards/?sub=B2h">🃏 Flashcards (2h) →</a>
+      <a href="/quiz/practice.html?sub=B2h">📝 Practice Questions (2h) →</a>
+      <a href="/breadventure/adventurer-mission.html?sub=B2h">⚔️ Breadventure Land (2h) →</a>
+      <a href="/printables/worksheets/biology/ks4/2h1_transport_plants.html">📄 Worksheet 2h1 (Transport in Plants)</a>
+    </div>
+  </div>
+</section>
 </main>
+
+<div id="qsrc">
+  <div class="q" data-type="mc" data-a="1" data-why="Single-celled organisms have a large surface area to volume ratio (SA:V) and a microscopic diffusion distance across the cell membrane, so simple diffusion is fast enough."><p>Why can a unicellular organism such as <i>Paramecium</i> rely on <b>diffusion alone</b> to obtain oxygen and nutrients?</p><ol><li>It has a very small surface area to volume ratio</li><li>It has a large SA:V ratio and a very short diffusion distance</li><li>It pumps pond water through lignified xylem tubes</li><li>It stores oxygen as insoluble starch in its cell wall</li></ol></div>
+  <div class="q" data-type="mc" data-a="2" data-why="Multicellular plants have a small SA:V ratio and large distances between underground roots and photosynthesising leaves, making simple diffusion far too slow."><p>Why do large multicellular flowering plants require internal <b>transport systems</b>?</p><ol><li>Their cells have a larger SA:V ratio than single-celled bacteria</li><li>Diffusion moves water too rapidly and would burst the leaves</li><li>They have a small SA:V ratio and long distances between roots and leaves, so diffusion is too slow</li><li>Their root cells photosynthesise faster than their leaves</li></ol></div>
+  <div class="q" data-type="mc" data-a="0" data-why="Root hair cells absorb water passively down a water potential gradient by osmosis, and pump dilute mineral ions up their concentration gradient by active transport using ATP."><p>How do <b>root hair cells</b> absorb water and mineral ions from soil?</p><ol><li>Water by osmosis; mineral ions by active transport</li><li>Water by active transport; mineral ions by osmosis</li><li>Both water and mineral ions by osmosis only</li><li>Both water and mineral ions by translocation</li></ol></div>
+  <div class="q" data-type="mc" data-a="2" data-da="1" data-why="Xylem vessels are dead, hollow tubes strengthened with lignin that carry water and dissolved mineral ions strictly upwards from roots to leaves."><p>Which row accurately describes <b>xylem</b> vessels in a flowering plant?</p><ol><li>Living cells with sieve plates · sucrose &amp; amino acids · both directions</li><li>Dead lignified tubes · sucrose &amp; starch · downwards only</li><li>Dead hollow lignified tubes · water &amp; mineral ions · one way only (roots → leaves)</li><li>Living companion cells · water &amp; oxygen · both directions</li></ol></div>
+  <div class="q" data-type="mc" data-a="1" data-da="1" data-why="Sugars are transported in phloem as soluble SUCROSE (alongside amino acids) — never insoluble starch!"><p>In what form is carbohydrate transported from leaves to roots inside <b>phloem</b> tubes?</p><ol><li>Insoluble starch</li><li>Soluble sucrose</li><li>Insoluble cellulose</li><li>Glycogen</li></ol></div>
+  <div class="q" data-type="mc" data-a="3" data-da="1" data-why="Stripping outer phloem leaves inner xylem intact so water still reaches the leaves, but blocks sucrose from travelling down to the roots, eventually starving the roots."><p>A complete ring of outer bark and <b>phloem</b> is removed around a tree trunk while inner <b>xylem</b> stays intact. What is the immediate effect?</p><ol><li>Water cannot reach the leaves, so leaves wilt within an hour</li><li>Mineral ions can no longer travel up the stem</li><li>Starch stops moving upwards from the roots to the leaves</li><li>Water still reaches the leaves via xylem, but sucrose accumulates above the cut and cannot reach the roots</li></ol></div>
+</div>
 
 <script src="/js/diagrams.js"></script>
 <script src="/js/diagq.js"></script>
+<script src="/lessons/assets/bio.js"></script>
 <script src="/lessons/assets/exam-bank.js"></script>
 <script src="/lessons/assets/study.js"></script>
 </body>

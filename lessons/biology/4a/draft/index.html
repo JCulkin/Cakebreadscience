@@ -11,8 +11,11 @@
 <link rel="stylesheet" href="/lessons/assets/study.css">
 <link rel="stylesheet" href="/lessons/tags.css">
 <link rel="stylesheet" href="/lessons/assets/exam-bank.css">
+<style>
+.ec-rimg{border:0!important;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.12);width:100%;display:block;object-fit:cover}
+</style>
 </head>
-<body class="subj-biology" data-status="draft" data-updated="2026-12-20" data-topic="biology/4a">
+<body class="subj-biology" data-status="draft" data-updated="2026-12-25" data-topic="biology/4a">
 <div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
 
 <header class="shead">
@@ -41,41 +44,390 @@
   </ol>
 </details>
 
-<section class="step" id="s1" data-toc="Key terms &amp;amp; environmental factors">
-  <h2>1. Key terms &amp; environmental factors</h2>
-  <ul>
-      <li><strong>Habitat:</strong> the place where an organism lives.</li>
-      <li><strong>Population:</strong> all organisms of one species in a habitat.</li>
-      <li><strong>Community:</strong> all populations of all different species in a habitat.</li>
-      <li><strong>Ecosystem:</strong> the community plus all non-living (abiotic) factors interacting in an area.</li>
-      <li><strong>Abiotic factors</strong> (non-living): light intensity, temperature, water, mineral ions, soil pH. <strong>Biotic factors</strong> (living): food, predators, competition, pathogens.</li>
-    </ul>
-</section>
+<!-- ==================== STEP 1: LEVELS OF ORGANISATION IN ECOLOGY ==================== -->
+<section class="step" id="levels" data-toc="Ecological levels">
+  <h2>Habitat, population, community &amp; ecosystem <span class="spec">4.1</span></h2>
+  <p>Peer into a meadow or coastal rockpool and hundreds of organisms share one space — ecologists separate one species, all living species, and non-living surroundings with four exact definitions:</p>
 
-<section class="step" id="s2" data-toc="Quadrat sampling practical">
-  <h2>2. Quadrat sampling practical</h2>
-  <p>Lay out a grid, place same-sized quadrats at <strong>random coordinates</strong> (avoiding bias), count organisms in at least 10 quadrats, calculate the <strong>mean per m<sup>2</sup></strong>, and multiply by total area.</p>
-</section>
+  <figure class="pic" data-nomatch>
+    <svg viewBox="0 0 1120 290" style="width:100%;height:auto;display:block" role="img" aria-label="Nested ecological levels diagram progressing from one individual organism to a population of one species, a community of all living species, and an ecosystem combining the community with abiotic non-living factors inside a habitat" font-family="Barlow,Arial,sans-serif">
+      <rect x="14" y="14" width="1092" height="262" rx="22" fill="#f0fdf4" stroke="#15803d" stroke-width="3.5"/>
+      <text x="1082" y="48" text-anchor="end" font-size="21.5" font-weight="900" fill="#15803d">4. ECOSYSTEM = Community + Abiotic environment</text>
 
-<section class="step" id="traps" data-toc="Common exam traps">
-  <h2>Common exam traps</h2>
-  <p>Watch out for these classic Edexcel IGCSE misconceptions — they cost marks every year:</p>
+      <rect x="38" y="64" width="760" height="192" rx="18" fill="#fefce8" stroke="#d97706" stroke-width="3"/>
+      <text x="776" y="96" text-anchor="end" font-size="20" font-weight="900" fill="#b45309">3. COMMUNITY = All populations of DIFFERENT species</text>
+
+      <rect x="62" y="112" width="466" height="126" rx="15" fill="#eff6ff" stroke="#0284c7" stroke-width="3"/>
+      <text x="508" y="142" text-anchor="end" font-size="19" font-weight="900" fill="#0369a1">2. POPULATION = ONE species only</text>
+
+      <rect x="84" y="154" width="196" height="68" rx="12" fill="#fff" stroke="#1e293b" stroke-width="2.5"/>
+      <text x="182" y="185" text-anchor="middle" font-size="18" font-weight="900" fill="#0f172a">1. Individual</text>
+      <text x="182" y="208" text-anchor="middle" font-size="15.5" font-weight="700" fill="#475569">(1 daisy plant)</text>
+
+      <text x="404" y="184" text-anchor="middle" font-size="17" font-weight="800" fill="#0369a1">All 600 daisies</text>
+      <text x="404" y="208" text-anchor="middle" font-size="15.5" font-weight="700" fill="#334155">on the same lawn</text>
+
+      <text x="662" y="160" text-anchor="middle" font-size="17" font-weight="800" fill="#b45309">+ Grass + Clover</text>
+      <text x="662" y="186" text-anchor="middle" font-size="17" font-weight="800" fill="#b45309">+ Worms + Bees</text>
+      <text x="662" y="212" text-anchor="middle" font-size="15.5" font-weight="700" fill="#78350f">+ Soil microbes</text>
+
+      <rect x="822" y="72" width="262" height="184" rx="16" fill="#fff" stroke="#15803d" stroke-width="2.5"/>
+      <text x="953" y="104" text-anchor="middle" font-size="20" font-weight="900" fill="#15803d">HABITAT (the place)</text>
+      <text x="953" y="136" text-anchor="middle" font-size="16.5" font-weight="800" fill="#0284c7">Sunlight &amp; temperature</text>
+      <text x="953" y="166" text-anchor="middle" font-size="16.5" font-weight="800" fill="#0284c7">Water &amp; soil moisture</text>
+      <text x="953" y="196" text-anchor="middle" font-size="16.5" font-weight="800" fill="#0284c7">Soil pH &amp; mineral ions</text>
+      <text x="953" y="226" text-anchor="middle" font-size="16.5" font-weight="800" fill="#0284c7">O₂ &amp; CO₂ levels</text>
+    </svg>
+    <figcaption>One species forms a <b>population</b>; all living species form a <b>community</b>; the community plus abiotic conditions form an <b>ecosystem</b>.</figcaption>
+  </figure>
+
+  <div class="grid3" style="margin:14px 0">
+    <figure class="pic" style="margin:0">
+      <img class="ec-rimg" decoding="async" loading="lazy" src="img/pptx-daisies.webp" alt="Cluster of white lawn daisies belonging to a single plant species" style="height:170px">
+      <figcaption><b>Population:</b> all daisies (<i>Bellis perennis</i>) on one lawn — <b>one species only</b>.</figcaption>
+    </figure>
+    <figure class="pic" style="margin:0">
+      <img class="ec-rimg" decoding="async" loading="lazy" src="img/pptx-coral-community.webp" alt="Vibrant coral reef teeming with shoals of fish, corals, sponges and invertebrates" style="height:170px">
+      <figcaption><b>Community:</b> all populations of fish, corals, algae and crabs living on the reef.</figcaption>
+    </figure>
+    <figure class="pic" style="margin:0">
+      <img class="ec-rimg" decoding="async" loading="lazy" src="img/pptx-river-ecosystem.webp" alt="Freshwater river winding through green banks with flowing water, rocks and sunlight" style="height:170px">
+      <figcaption><b>Ecosystem:</b> the river community interacting with water flow, dissolved O<sub>2</sub>, light and pH.</figcaption>
+    </figure>
+  </div>
+
+  <div class="table-scroll">
+    <table class="cmp">
+      <thead><tr><th>Term</th><th>Exact Edexcel IGCSE definition</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><th><b>Habitat</b></th><td>The natural <b>place where an organism lives</b></td><td>A rocky shore rockpool or oak woodland floor</td></tr>
+        <tr><th><b>Population</b></th><td><b>All the organisms of ONE species</b> living in a habitat at the same time</td><td>All periwinkle snails living in one rocky bay</td></tr>
+        <tr><th><b>Community</b></th><td><b>All the populations of DIFFERENT living species</b> in the same habitat</td><td>All seaweeds, limpets, crabs, fish and bacteria in that bay</td></tr>
+        <tr><th><b>Ecosystem</b></th><td>A <b>community of living organisms interacting with the non-living (abiotic)</b> parts of their environment</td><td>The rocky shore community plus tides, salinity, light and temperature</td></tr>
+      </tbody>
+    </table>
+  </div>
+
   <div class="mistake-box">
-    <div class="callout-tag">Examiner warning — Avoid these traps</div>
-    <ul class="pts" style="margin-bottom:0">
-      <li><b>Myth:</b> <i>“A population is all the living things in a habitat”</i> — <b>Truth:</b> A population is all individuals of ONE species in an area; a community is all the populations of different species living there.</li>
-      <li><b>Myth:</b> <i>“Place quadrats where you see lots of the plant”</i> — <b>Truth:</b> Quadrats must be placed randomly (e.g. random coordinates on a grid) to avoid sampling bias, with many repeats to give a reliable mean.</li>
-    </ul>
+    <div class="callout-tag">Examiner warning — Population vs Community!</div>
+    <p style="margin-bottom:0">Saying “the animal population of a forest” scores <b>zero marks</b>. A <b>population</b> is strictly <b>one single species</b>; two or more living species together belong to a <b>community</b>, and adding non-living factors makes an <b>ecosystem</b>.</p>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="1" data-why="A population consists of all individuals of ONE species living in the same habitat at the same time.">
+      <div class="mq-stem">1. Which phrase gives the exact biological definition of a <b>population</b>?</div>
+      <div class="mq-opts">
+        <button>All the plants, animals and fungi living in a woodland</button>
+        <button>All the organisms of one particular species living in a habitat at the same time</button>
+        <button>All the living organisms plus soil, water and sunlight in an area</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="2" data-why="An ecosystem combines the living community (all species) with the non-living abiotic environment.">
+      <div class="mq-stem">2. What distinguishes an <b>ecosystem</b> from a <b>community</b>?</div>
+      <div class="mq-opts">
+        <button>An ecosystem contains only one species, whereas a community contains many</button>
+        <button>An ecosystem includes only green plants, whereas a community includes animals</button>
+        <button>An ecosystem includes the non-living (abiotic) environment interacting with the living community</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
   </div>
 </section>
 
+<!-- ==================== STEP 2: ABIOTIC FACTORS ==================== -->
+<section class="step" id="abiotic" data-toc="Abiotic factors">
+  <h2>Abiotic (non-living) factors <span class="spec">4.5</span></h2>
+  <p>Walk from open sunlit turf into deep woodland shade — or down a rocky shore between tides — and species numbers shift sharply as physical and chemical conditions change:</p>
+
+  <div class="grid2" style="margin:14px 0">
+    <figure class="pic" style="margin:0">
+      <img class="ec-rimg" decoding="async" loading="lazy" src="img/b4a-hero.webp" alt="Sunbeams filtering through dense woodland canopy onto shaded forest-floor ferns and moss" style="height:205px">
+      <figcaption><b>Woodland shade:</b> tree canopies lower light intensity and wind speed while raising humidity.</figcaption>
+    </figure>
+    <figure class="pic" style="margin:0">
+      <img class="ec-rimg" decoding="async" loading="lazy" src="img/b4a-rockpool.webp" alt="Intertidal rocky shore pool holding seawater, seaweeds, limpets and anemones between tides" style="height:205px">
+      <figcaption><b>Rockpool stress:</b> intertidal species face swings in temperature, salinity, wave force and dissolved O<sub>2</sub>.</figcaption>
+    </figure>
+  </div>
+
+  <div class="key-box">
+    <div class="callout-tag">Abundance vs Distribution</div>
+    <p style="margin-bottom:0"><b>Population size</b> is <i>how many</i> individuals of a species live in a habitat; <b>distribution</b> is <i>where</i> they are spread. Both are shaped by non-living <b>abiotic factors</b>:</p>
+  </div>
+
+  <div class="table-scroll">
+    <table class="cmp">
+      <thead><tr><th>Abiotic factor</th><th>Biological effect on population size &amp; distribution</th></tr></thead>
+      <tbody>
+        <tr><th><b>Light intensity</b></th><td>Needed for <b>photosynthesis</b>; deep shade limits glucose production, excluding sun-loving plants.</td></tr>
+        <tr><th><b>Temperature</b></th><td>Controls <b>enzyme kinetic energy</b> in photosynthesis and respiration; excessive heat <b>denatures enzymes</b>.</td></tr>
+        <tr><th><b>Soil moisture / water</b></th><td>Reactant in photosynthesis and maintains cell <b>turgidity</b>; dry sand dunes restrict plants to xerophytes like marram grass.</td></tr>
+        <tr><th><b>Soil pH &amp; mineral ions</b></th><td>pH affects mineral solubility and root enzymes; low <b>nitrate ions (NO<sub>3</sub><sup>−</sup>)</b> limit amino acid and protein synthesis, stunting growth.</td></tr>
+        <tr><th><b>Wind intensity</b></th><td>High winds speed up <b>transpiration water loss</b> and damage tall stems, favouring low cushion plants on cliffs.</td></tr>
+        <tr><th><b>Dissolved O<sub>2</sub> &amp; CO<sub>2</sub></b></th><td>Cold, fast streams hold high <b>dissolved O<sub>2</sub></b> for fish <b>aerobic respiration</b>; atmospheric <b>CO<sub>2</sub></b> is needed for photosynthesis.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="worked">
+    <div class="callout-tag">Worked example — Linking abiotic factors to plant numbers</div>
+    <p><b>Question:</b> Open school turf has <b>18 daisies per m<sup>2</sup></b>, whereas shaded ground under a beech tree has <b>2 daisies per m<sup>2</sup></b>. Explain how <b>two abiotic factors</b> cause this difference. [4]</p>
+    <ol>
+      <li><b>Lower light intensity</b> under the canopy [1] slows <b>photosynthesis</b>, so daisies make less <b>glucose</b> for growth. [1]</li>
+      <li><b>Lower soil water or nitrate ions</b> (absorbed by tree roots) [1] limits water for photosynthesis/turgor or nitrates for <b>amino acids and proteins</b>. [1]</li>
+    </ol>
+    <details class="your-turn">
+      <summary>Now you try: explain why trout populations drop if river water warms from 12 °C to 28 °C in summer.</summary>
+      <div class="yt-ans">Warm water holds much <b>less dissolved oxygen</b> (abiotic factor) while raising the trout’s metabolic rate, so fish cannot absorb enough O<sub>2</sub> across their gills for <b>aerobic respiration</b> and migrate or die.</div>
+    </details>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="0" data-why="Light intensity, soil pH, wind speed and dissolved oxygen are all non-living physical or chemical factors.">
+      <div class="mq-stem">1. Which list contains <b>only abiotic</b> factors?</div>
+      <div class="mq-opts">
+        <button>Light intensity, soil pH, wind speed and dissolved oxygen concentration</button>
+        <button>Temperature, soil moisture, new pathogens and soil nitrate ions</button>
+        <button>Light intensity, predation, food availability and temperature</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="2" data-why="Nitrate ions supply nitrogen to convert glucose into amino acids and proteins for cell growth.">
+      <div class="mq-stem">2. Why does nitrate-deficient soil reduce plant population size?</div>
+      <div class="mq-opts">
+        <button>Plants absorb glucose directly from nitrate ions</button>
+        <button>Nitrate ions reflect light onto stomata</button>
+        <button>Without nitrates, plants cannot synthesise enough amino acids and proteins for growth</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== STEP 3: BIOTIC FACTORS & INTERDEPENDENCE ==================== -->
+<section class="step" id="biotic" data-toc="Biotic factors">
+  <h2>Biotic (living) factors &amp; competition <span class="spec">4.5</span></h2>
+  <p>Even in ideal weather and fertile soil, every species depends on living neighbours — a new predator, pathogen, or stronger competitor can rapidly collapse a population:</p>
+
+  <figure class="pic" data-nomatch>
+    <svg viewBox="0 0 1120 305" style="width:100%;height:auto;display:block" role="img" aria-label="Left graph shows predator population peaks lagging behind prey population peaks; right graph shows invasive grey squirrels outcompeting native red squirrels and transmitting squirrelpox virus" font-family="Barlow,Arial,sans-serif">
+      <rect x="10" y="10" width="538" height="285" rx="16" fill="#fff" stroke="#cbd5e1" stroke-width="2.5"/>
+      <text x="279" y="42" text-anchor="middle" font-size="20.5" font-weight="900" fill="#0f172a">1. Predator–prey cycles (out of phase)</text>
+      <path d="M64,64 V246 H516" fill="none" stroke="#111" stroke-width="3"/>
+      <path d="M68,205 C102,205 118,84 154,84 C190,84 212,225 250,225 C288,225 308,90 344,90 C380,90 404,225 442,225 C470,225 492,150 510,118" fill="none" stroke="#15803d" stroke-width="5" stroke-linecap="round"/>
+      <path d="M68,232 C122,234 152,132 190,132 C228,132 252,238 290,238 C328,238 350,136 386,136 C422,136 448,238 486,238 L510,226" fill="none" stroke="#dc2626" stroke-width="4.5" stroke-dasharray="10 6" stroke-linecap="round"/>
+      <text x="154" y="73" text-anchor="middle" font-size="16" font-weight="900" fill="#15803d">Prey peak (hares)</text>
+      <text x="232" y="122" text-anchor="start" font-size="16" font-weight="900" fill="#dc2626">Predator lags (lynx)</text>
+      <text x="290" y="280" text-anchor="middle" font-size="17.5" font-weight="800" fill="#111">Time (years) →</text>
+      <text x="28" y="156" text-anchor="middle" font-size="17.5" font-weight="800" fill="#111" transform="rotate(-90 28 156)">Population →</text>
+
+      <rect x="572" y="10" width="538" height="285" rx="16" fill="#fff" stroke="#cbd5e1" stroke-width="2.5"/>
+      <text x="841" y="42" text-anchor="middle" font-size="20.5" font-weight="900" fill="#0f172a">2. Competition &amp; pathogen (squirrels)</text>
+      <path d="M626,64 V246 H1078" fill="none" stroke="#111" stroke-width="3"/>
+      <path d="M632,94 C720,98 790,154 876,208 C944,232 1012,238 1072,240" fill="none" stroke="#c8001e" stroke-width="5" stroke-linecap="round"/>
+      <path d="M674,242 C742,228 806,138 894,102 C956,84 1016,82 1072,82" fill="none" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
+      <text x="720" y="88" font-size="16" font-weight="900" fill="#c8001e">Native red squirrel</text>
+      <text x="965" y="73" text-anchor="middle" font-size="16" font-weight="900" fill="#334155">Grey squirrel</text>
+      <rect x="752" y="166" width="308" height="60" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="2"/>
+      <text x="906" y="191" text-anchor="middle" font-size="15" font-weight="800" fill="#991b1b">Grey outcompetes red for acorns</text>
+      <text x="906" y="212" text-anchor="middle" font-size="15" font-weight="800" fill="#991b1b">+ spreads fatal squirrelpox virus!</text>
+      <text x="852" y="280" text-anchor="middle" font-size="17.5" font-weight="800" fill="#111">Time after grey arrival →</text>
+    </svg>
+    <figcaption>Predator peaks lag behind prey peaks (left); competition and squirrelpox virus replaced native red squirrels across most UK broadleaf woods (right).</figcaption>
+  </figure>
+
+  <div class="table-scroll">
+    <table class="cmp">
+      <thead><tr><th>Biotic (living) factor</th><th>How it alters population size &amp; distribution</th></tr></thead>
+      <tbody>
+        <tr><th><b>Availability of food</b></th><td>Plentiful food supports survival and breeding; scarce prey or food plants cause starvation, fewer offspring or migration.</td></tr>
+        <tr><th><b>New predators</b></th><td>Native prey often lack defences against an newly introduced predator, causing rapid population decline.</td></tr>
+        <tr><th><b>New pathogens</b></th><td>An unfamiliar virus, bacterium or fungus entering a host population with <b>no natural immunity/resistance</b> causes high mortality.</td></tr>
+        <tr><th><b>Competition</b></th><td>Organisms compete for scarce resources — better-adapted competitors outbreed rivals:<ul><li><b>Plants compete for:</b> <b>light, water, soil mineral ions and space</b>.</li><li><b>Animals compete for:</b> <b>food, mates and territory / shelter</b>.</li></ul></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="worked">
+    <div class="callout-tag">Worked example — Predator–prey lag cycles</div>
+    <p><b>Question:</b> Explain why the lynx population always peaks <b>after</b> the snowshoe hare population, and why both populations then fall. [3]</p>
+    <ol>
+      <li>More hares provide <b>more food</b>, so more lynx survive and breed — gestation and cub growth create a <b>time lag</b>. [1]</li>
+      <li>Higher lynx numbers increase <b>predation</b>, driving hare numbers down. [1]</li>
+      <li>Fewer hares intensify food competition among lynx, so lynx starve/breed less and their population falls. [1]</li>
+    </ol>
+    <details class="your-turn">
+      <summary>Now you try: state two biotic reasons why introduced grey squirrels caused native red squirrel numbers to crash.</summary>
+      <div class="yt-ans"><b>1. Competition for food:</b> larger grey squirrels eat green acorns before red squirrels can use them. <b>2. New pathogen:</b> grey squirrels carry <b>squirrelpox virus</b> without symptoms, which kills red squirrels.</div>
+    </details>
+  </div>
+
+  <div class="mistake-box">
+    <div class="callout-tag">Examiner warning — Plants NEVER compete for “food”!</div>
+    <p style="margin-bottom:0">Plants make their own glucose by photosynthesis — never write that plants compete for “food”. Always write <b>light, water, mineral ions and space</b>.</p>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="1" data-why="Plants synthesise their own food by photosynthesis, so they compete for light, water, dissolved mineral ions and space.">
+      <div class="mq-stem">1. Which resources do <b>plants</b> compete for in a crowded woodland?</div>
+      <div class="mq-opts">
+        <button>Glucose, mates, nesting territory and soil oxygen</button>
+        <button>Light, water, mineral ions from the soil and space</button>
+        <button>Starch in the soil, carbon monoxide and prey</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="2" data-why="Fungal pathogens are living organisms, making disease a biotic factor.">
+      <div class="mq-stem">2. Ash dieback fungus kills 80% of ash trees in a wood. What type of factor is this?</div>
+      <div class="mq-opts">
+        <button>Abiotic, because spores blow in the wind</button>
+        <button>Abiotic, because trees are rooted in soil</button>
+        <button>Biotic, because it is caused by a living pathogenic organism</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== STEP 4: QUADRAT PRACTICAL (4.2) & BEYOND TRANSECTS ==================== -->
+<section class="step" id="quadrats" data-toc="Quadrat practical">
+  <h2>Practical: estimating population size using quadrats <span class="spec">4.2</span> <span class="chip">practical</span></h2>
+  <p>Counting every plantain across two playing fields is impractical — instead, ecologists sample with a square <b>quadrat</b> frame placed at <b>random coordinates</b> and scale up to the total area:</p>
+
+  <div class="grid2" style="margin:14px 0">
+    <figure class="pic" style="margin:0">
+      <img class="ec-rimg" decoding="async" loading="lazy" src="img/pptx-students-quadrat.webp" alt="Students laying tape measures across grass and counting plants inside a square quadrat frame" style="height:205px">
+      <figcaption><b>Coordinate grid:</b> two tape measures at 90° allow unbiased placement via random number pairs.</figcaption>
+    </figure>
+    <figure class="pic" style="margin:0">
+      <img class="ec-rimg" decoding="async" loading="lazy" src="img/b4a-quadrat.webp" alt="Close-up of a square metal quadrat resting on a lawn containing broad-leaved weeds and grass" style="height:205px">
+      <figcaption><b>Consistent counting:</b> count individuals inside each quadrat using a fixed edge rule (include top/left edges; ignore bottom/right).</figcaption>
+    </figure>
+  </div>
+
+  <figure class="pic" data-nomatch>
+    <svg viewBox="0 0 1120 280" style="width:100%;height:auto;display:block" role="img" aria-label="20 metre by 20 metre field coordinate grid formed by two perpendicular tape measures showing random number coordinates (4,14), (11,6) and (17,16) alongside the 4-step random sampling method" font-family="Barlow,Arial,sans-serif">
+      <rect x="74" y="20" width="440" height="214" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+      <g stroke="#86efac" stroke-width="1.5">
+        <line x1="162" y1="20" x2="162" y2="234"/><line x1="250" y1="20" x2="250" y2="234"/>
+        <line x1="338" y1="20" x2="338" y2="234"/><line x1="426" y1="20" x2="426" y2="234"/>
+        <line x1="74" y1="63" x2="514" y2="63"/><line x1="74" y1="106" x2="514" y2="106"/>
+        <line x1="74" y1="149" x2="514" y2="149"/><line x1="74" y1="192" x2="514" y2="192"/>
+      </g>
+      <path d="M74,14 V234 H522" fill="none" stroke="#b45309" stroke-width="5"/>
+      <text x="294" y="266" text-anchor="middle" font-size="18" font-weight="900" fill="#b45309">Tape measure X (0 m → 20 m)</text>
+      <text x="34" y="130" text-anchor="middle" font-size="18" font-weight="900" fill="#b45309" transform="rotate(-90 34 130)">Tape Y (0–20 m)</text>
+
+      <rect x="148" y="72" width="28" height="28" fill="#fff" stroke="#0284c7" stroke-width="3.5"/>
+      <text x="162" y="64" text-anchor="middle" font-size="15" font-weight="900" fill="#0369a1">(4, 14)</text>
+      <rect x="302" y="158" width="28" height="28" fill="#fff" stroke="#0284c7" stroke-width="3.5"/>
+      <text x="316" y="150" text-anchor="middle" font-size="15" font-weight="900" fill="#0369a1">(11, 6)</text>
+      <rect x="434" y="50" width="28" height="28" fill="#fff" stroke="#0284c7" stroke-width="3.5"/>
+      <text x="448" y="98" text-anchor="middle" font-size="15" font-weight="900" fill="#0369a1">(17, 16)</text>
+
+      <rect x="556" y="18" width="544" height="244" rx="16" fill="#fff" stroke="#cbd5e1" stroke-width="2.5"/>
+      <text x="582" y="52" font-size="20.5" font-weight="900" fill="#0f172a">4-step random quadrat method (Area A vs Area B)</text>
+      <text x="582" y="88" font-size="17" font-weight="700" fill="#1e293b"><tspan font-weight="900" fill="#0284c7">1. Grid:</tspan> Lay two 20 m tape measures at 90° along edges.</text>
+      <text x="582" y="120" font-size="17" font-weight="700" fill="#1e293b"><tspan font-weight="900" fill="#0284c7">2. Randomise:</tspan> Use random number (x, y) coordinates — NO bias!</text>
+      <text x="582" y="152" font-size="17" font-weight="700" fill="#1e293b"><tspan font-weight="900" fill="#0284c7">3. Repeat:</tspan> Sample ≥ 10 quadrats per area for a reliable mean.</text>
+      <text x="582" y="184" font-size="17" font-weight="700" fill="#1e293b"><tspan font-weight="900" fill="#0284c7">4. Scale up:</tspan> Mean per quadrat × (Total area ÷ Quadrat area).</text>
+      <rect x="582" y="206" width="492" height="38" rx="9" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+      <text x="828" y="231" text-anchor="middle" font-size="16" font-weight="900" fill="#c8001e">NEVER “throw quadrats at random” — unsafe &amp; biased!</text>
+    </svg>
+    <figcaption>Random coordinates give every square metre an equal chance of selection, preventing bias toward bright flower patches.</figcaption>
+  </figure>
+
+  <div class="eqn-box">
+    <div class="eqn-box-tag">Learn — Scaling quadrat counts to total population size</div>
+    <div class="eqn-box-main"><span class="eqn-side">estimated population</span><span class="eqn-arr">=</span><span class="eqn-side">mean per quadrat × (total habitat area ÷ quadrat area)</span></div>
+    <div class="eqn-box-sub">Area trap: a <b>0.5 m × 0.5 m</b> quadrat has area <b>0.25 m<sup>2</sup></b> (4 quadrats per m<sup>2</sup>), NOT 0.5 m<sup>2</sup>!</div>
+  </div>
+
+  <div class="lab-card">
+    <div class="lab-card-head"><b>Practical 4.2 — Comparing population size in two areas (CORMS)</b></div>
+    <div class="prac-vars" style="grid-template-columns:1fr">
+      <div style="--vc:#1565c0"><b>Independent:</b> Two contrasting areas — e.g. <strong>Area A</strong> (trampled pitch) vs <strong>Area B</strong> (untrampled meadow)</div>
+      <div style="--vc:#005e22"><b>Dependent:</b> Number of individuals of the <strong>same species</strong> (e.g. daisy) counted per quadrat</div>
+      <div style="--vc:#b45309"><b>Bias &amp; Reliability:</b> <strong>Two perpendicular tape measures + random number generator</strong> (avoids bias); <strong>≥ 10 quadrats</strong> per area (reliable mean)</div>
+      <div style="--vc:#c62828"><b>Controls &amp; Safety:</b> Same quadrat size (e.g. 0.5 m × 0.5 m = 0.25 m<sup>2</sup>), same edge rule, same season; wash hands after soil contact</div>
+    </div>
+  </div>
+
+  <div class="worked">
+    <div class="callout-tag">Worked example — Scaling up from a 0.5 m × 0.5 m quadrat</div>
+    <p><b>Question:</b> Ten <b>0.5 m × 0.5 m</b> quadrats placed at random coordinates in a <b>30 m × 20 m</b> meadow give dandelion counts of <code>3, 5, 2, 6, 4, 3, 5, 4, 2, 6</code>. Estimate the total dandelion population. [3]</p>
+    <ol>
+      <li><b>Mean per quadrat:</b> 40 ÷ 10 = <b>4.0 dandelions</b>. [1]</li>
+      <li><b>Areas:</b> total meadow = 30 × 20 = <b>600 m<sup>2</sup></b>; one quadrat = 0.5 × 0.5 = <b>0.25 m<sup>2</sup></b>. [1]</li>
+      <li><b>Estimated population:</b> 4.0 × (600 ÷ 0.25) = 4.0 × 2,400 = <b>9,600 dandelions</b>. [1]</li>
+    </ol>
+    <details class="your-turn">
+      <summary>Now you try: ten 0.5 m × 0.5 m quadrats in a shaded 15 m × 10 m lawn contain 15 dandelions in total. Estimate the population size.</summary>
+      <div class="yt-ans">Mean = 15 ÷ 10 = <b>1.5 per quadrat</b>. Lawn area = <b>150 m<sup>2</sup></b>; quadrat area = <b>0.25 m<sup>2</sup></b>. Population = 1.5 × (150 ÷ 0.25) = 1.5 × 600 = <b>900 dandelions</b>.</div>
+    </details>
+  </div>
+
+  <div class="mistake-box">
+    <div class="callout-tag">Examiner warning — Randomness vs Repeats</div>
+    <p style="margin-bottom:0">Never write “throw the quadrat over your shoulder”. <b>Random number coordinates</b> eliminate <b>human bias</b>; <b>many repeats (≥ 10 quadrats)</b> make the mean <b>reliable</b>.</p>
+  </div>
+
+  <details class="beyond-block">
+    <summary><span class="tag-pill beyond">Beyond IGCSE</span> Biodiversity &amp; measuring distribution with transects</summary>
+    <p style="margin-top:8px"><b>Biodiversity</b> measures both the <b>number of different species</b> and the <b>abundance within each species</b> (high in rainforests; low in single-crop wheat monocultures). To investigate how distribution changes across an abiotic gradient (e.g. woodland shade → sunny field), lay a tape measure straight across the gradient and place quadrats systematically at <b>regular intervals</b> (e.g. every 2 m — a <b>belt transect</b>) alongside light or moisture readings.</p>
+    <div class="grid3" style="margin-top:10px">
+      <figure class="pic" style="margin:0"><img class="ec-rimg" decoding="async" loading="lazy" src="img/pptx-rainforest-high-biodiv.webp" alt="Lush multi-layered tropical rainforest teeming with diverse plant species" style="height:150px"><figcaption><b>High biodiversity:</b> resilient rainforest web</figcaption></figure>
+      <figure class="pic" style="margin:0"><img class="ec-rimg" decoding="async" loading="lazy" src="img/pptx-wheat-low-biodiv.webp" alt="Uniform agricultural wheat monoculture field containing a single crop species" style="height:150px"><figcaption><b>Low biodiversity:</b> wheat monoculture</figcaption></figure>
+      <figure class="pic" style="margin:0"><img class="ec-rimg" decoding="async" loading="lazy" src="img/pptx-woodland-transect.webp" alt="Straight tape-measure transect stretching from shaded woodland trees out into open sunny grass" style="height:150px"><figcaption><b>Belt transect:</b> regular 2 m stations</figcaption></figure>
+    </div>
+  </details>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 3 done</span></div>
+    <div class="mq" data-a="1" data-why="Two perpendicular tape measures plus random number coordinates ensure unbiased random placement.">
+      <div class="mq-stem">1. How should quadrats be positioned to avoid human sampling bias?</div>
+      <div class="mq-opts">
+        <button>Place quadrats where you see the brightest flower patches</button>
+        <button>Lay two tape measures at right angles and use random number (x, y) coordinates</button>
+        <button>Close your eyes and throw the metal quadrat backwards</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="2" data-why="0.5 m × 0.5 m = 0.25 m². 200 ÷ 0.25 = 800 quadrats, so 3 × 800 = 2,400 plants.">
+      <div class="mq-stem">2. Ten <b>0.5 m × 0.5 m</b> quadrats in a <b>200 m<sup>2</sup></b> field have a mean of <b>3 clover plants</b>. What is the estimated total population?</div>
+      <div class="mq-opts">
+        <button>600 clover plants</button>
+        <button>1,200 clover plants</button>
+        <button>2,400 clover plants</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="0" data-why="Sampling ≥ 10 quadrats averages out anomalous clumps and produces a reliable mean.">
+      <div class="mq-stem">3. Why count <b>at least 10 quadrats</b> in each area instead of just 2?</div>
+      <div class="mq-opts">
+        <button>To obtain a more reliable mean by reducing the effect of anomalies</button>
+        <button>To convert abiotic factors into biotic factors</button>
+        <button>Because quadrats only measure abiotic temperature</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SUMMARY & END-OF-TOPIC TEST ==================== -->
 <section class="step" id="check" data-toc="Summary &amp; test">
   <h2>Summary &amp; end-of-topic test</h2>
   <div class="summary-box">
     <div class="callout-tag">Topic summary — the big picture</div>
     <ul class="pts">
-      <li><b>Key terms &amp;amp; environmental factors:</b> <strong>Habitat:</strong> the place where an organism lives.</li>
-      <li><b>Quadrat sampling practical:</b> Lay out a grid, place same-sized quadrats at <strong>random coordinates</strong> (avoiding bias), count organisms in at least 10 quadrats, calculate the <strong>mean per m<sup>2</sup></strong>, and multiply by total area.</li>
+      <li><b>Definitions (4.1):</b> <b>habitat</b> = place an organism lives; <b>population</b> = all individuals of <b>one species</b>; <b>community</b> = all populations of <b>different species</b>; <b>ecosystem</b> = community + non-living abiotic environment.</li>
+      <li><b>Abiotic factors (4.5):</b> light intensity, temperature, soil moisture, soil pH &amp; mineral ions (nitrates/magnesium), wind, and dissolved O<sub>2</sub> / CO<sub>2</sub>.</li>
+      <li><b>Biotic factors (4.5):</b> food availability, new predators, new pathogens, and competition (plants: light, water, minerals, space; animals: food, mates, territory).</li>
+      <li><b>Quadrat practical (4.2):</b> perpendicular tape grid + <b>random number coordinates</b> (no bias), <b>≥ 10 quadrats</b> (reliable mean), <b>population = mean per quadrat × (total area ÷ quadrat area)</b>.</li>
     </ul>
   </div>
 
@@ -83,26 +435,38 @@
   <p style="margin-bottom:12px">Test yourself one question at a time without looking back — answer each question to unlock the next, or tap <b>Show all</b>.</p>
   <div id="qs"></div>
 
+  <h3 style="margin-top:24px">Exam-style questions</h3>
+  <p class="cap">Write your answer to each part before opening the mark scheme, then tick every mark point you earned.</p>
+  <div data-comp="examq" data-topic="B4a" data-ids="B4a-02"></div>
+
+  <h3 style="margin-top:24px">Diagram questions</h3>
+  <p class="cap">Click an answer, then press <b>↻ Another example</b> to generate a fresh question.</p>
+  <div data-comp="dq" data-id="B4.2-d1" data-seed="202641"></div>
+  <div data-comp="dq" data-id="B4.5-d1" data-seed="202645"></div>
+
   <div class="next-hub">
     <h3>Keep practising Biology 4a</h3>
-    <p style="font-size:15px">Lock the organism in the environment into long-term memory with flashcards, practice questions and spaced review:</p>
+    <p style="font-size:15px">Lock ecological terms, abiotic &amp; biotic factors, and quadrat sampling into long-term memory:</p>
     <div class="next-links">
+      <a href="/lessons/biology/3b2/">← Previous: 3b2 Variation &amp; natural selection</a>
+      <a href="/lessons/biology/4b/">Next: 4b Feeding relationships &amp; carbon cycle →</a>
       <a href="/Flashcards/?sub=B4a">🃏 Flashcards (4a) →</a>
       <a href="/quiz/practice.html?sub=B4a">📝 Practice Questions (4a) →</a>
       <a href="/breadventure/adventurer-mission.html?sub=B4a">⚔️ Breadventure Land (4a) →</a>
+      <a href="/printables/worksheets/biology/ks4/4ab_ecosystems_feeding.html">📄 Worksheet 4a–4b (Ecosystems &amp; Feeding)</a>
       <a href="deck.html">🎞 Open Class Slides</a>
-      <a href="/lessons/#biology">📚 All Biology lessons</a>
     </div>
   </div>
 </section>
 </main>
 
 <div id="qsrc">
-<div class="q" data-type="mc" data-a="0" data-why="Correct answer: All the organisms of ONE species living in a habitat."><p>What is a population in ecology?</p><ol><li>All the organisms of ONE species living in a habitat</li><li>All the different species living in a habitat</li><li>All the living and non-living factors in an area</li><li>The physical place where an organism lives</li></ol></div>
-<div class="q" data-type="mc" data-a="1" data-why="Correct answer: All the living organisms (community) interacting with all the non-living (abiotic) factors in an area."><p>What is an ecosystem?</p><ol><li>Only the plants growing in one field</li><li>All the living organisms (community) interacting with all the non-living (abiotic) factors in an area</li><li>A single species of animal</li><li>A square frame used to count daisies</li></ol></div>
-<div class="q" data-type="mc" data-a="1" data-why="Correct answer: Light intensity, temperature, soil pH and water availability."><p>Which list contains ONLY abiotic (non-living) factors?</p><ol><li>Predators, food availability and disease</li><li>Light intensity, temperature, soil pH and water availability</li><li>Light intensity, competition and pathogens</li><li>Soil pH, predators and temperature</li></ol></div>
-<div class="q" data-type="mc" data-a="2" data-why="Correct answer: To avoid human bias and ensure a representative sample."><p>Why should quadrats be placed using random coordinates when estimating population size?</p><ol><li>So you only count the patch with the most flowers</li><li>To make sure the quadrat is thrown as far as possible</li><li>To avoid human bias and ensure a representative sample</li><li>Because plants only grow at random coordinates</li></ol></div>
-<div class="q" data-type="mc" data-a="1" data-why="Correct answer: 600 daisies."><p>A 100 m² lawn has a mean of 6 daisies per 1 m² quadrat. What is the estimated total daisy population?</p><ol><li>60 daisies</li><li>600 daisies</li><li>106 daisies</li><li>16 daisies</li></ol></div>
+  <div class="q" data-type="mc" data-a="0" data-why="A population consists strictly of all the organisms of ONE species living in the same habitat at the same time."><p>In ecology, what is the exact meaning of a <b>population</b>?</p><ol><li>All the organisms of one species living in the same habitat at the same time</li><li>All the populations of different species living in a habitat</li><li>The physical place where an organism lives</li><li>A community of organisms plus all abiotic factors</li></ol></div>
+  <div class="q" data-type="mc" data-a="1" data-why="An ecosystem is the living community of all species interacting with the non-living (abiotic) factors in an area."><p>Which term describes all the living species in a lake interacting with water temperature, light and dissolved oxygen?</p><ol><li>A population</li><li>An ecosystem</li><li>A habitat</li><li>A quadrat</li></ol></div>
+  <div class="q" data-type="mc" data-a="2" data-why="Light intensity, temperature, soil pH and water availability are all non-living (abiotic) factors."><p>Which list contains <b>only abiotic</b> (non-living) environmental factors?</p><ol><li>Predators, food availability and viral pathogens</li><li>Light intensity, competition for mates and soil moisture</li><li>Light intensity, temperature, soil pH and water availability</li><li>Soil nitrate ions, fungal disease and wind speed</li></ol></div>
+  <div class="q" data-type="mc" data-a="3" data-why="Plants make their own glucose by photosynthesis; they compete with neighbours for light, water, soil mineral ions and space."><p>Which set of resources do neighbouring <b>weed plants and crop plants</b> compete for?</p><ol><li>Soil glucose, mates and territory</li><li>Starch, prey and carbon monoxide</li><li>Protein in rainwater and nesting sites</li><li>Light, water, mineral ions and space</li></ol></div>
+  <div class="q" data-type="mc" data-a="2" data-why="Random coordinates along two perpendicular tape measures remove human sampling bias."><p>Why should quadrats be positioned using <b>two tape measures and a random number generator</b>?</p><ol><li>So you only sample the patches with the most flowers</li><li>To measure how fast plants grow along a shadow</li><li>To eliminate human bias and obtain a representative random sample</li><li>Because quadrats must touch one another in a line</li></ol></div>
+  <div class="q" data-type="mc" data-a="3" data-why="One 0.5 m × 0.5 m quadrat = 0.25 m². 400 ÷ 0.25 = 1,600 quadrats; 5 × 1,600 = 8,000 daisies."><p>A <b>400 m<sup>2</sup></b> lawn is sampled with twenty <b>0.5 m × 0.5 m</b> quadrats, giving a mean of <b>5 daisies per quadrat</b>. What is the estimated total daisy population?</p><ol><li>1,000 daisies</li><li>2,000 daisies</li><li>4,000 daisies</li><li>8,000 daisies</li></ol></div>
 </div>
 
 <script src="/js/diagrams.js"></script>

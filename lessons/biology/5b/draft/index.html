@@ -11,9 +11,13 @@
 <link rel="stylesheet" href="/lessons/assets/study.css">
 <link rel="stylesheet" href="/lessons/tags.css">
 <link rel="stylesheet" href="/lessons/assets/exam-bank.css">
+<style>
+.gm-rimg{border:0!important;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.12);width:100%;display:block;object-fit:cover}
+.gm-dimg{border:0!important;border-radius:14px;background:#fff;padding:8px;box-shadow:0 6px 18px rgba(0,0,0,.1);width:100%;display:block;object-fit:contain}
+</style>
 </head>
-<body class="subj-biology" data-status="draft" data-updated="2026-12-21" data-topic="biology/5b">
-<div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:#111"></i></div>
+<body class="subj-biology" data-status="draft" data-updated="2026-12-25" data-topic="biology/5b">
+<div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
 
 <header class="shead">
   <div class="shead-in">
@@ -45,105 +49,370 @@
   </ol>
 </details>
 
-<section class="step da-only" id="s1" data-toc="Selective breeding (DA)">
-  <h2>1. Selective breeding in animals &amp; plants <span class="spec">5.10–5.11</span></h2>
-  <p><b>Selective breeding</b> (artificial selection) is when humans choose parents with desired traits and breed them repeatedly over many generations.</p>
-  <figure class="pic" style="margin:12px 0">
-    <img src="img/b5b-cattle.webp" alt="Friesian, Hereford and Jersey cattle breeds in pasture" style="width:100%;border-radius:10px;display:block">
-    <figcaption>One species, three selectively bred jobs: Friesian (high milk yield), Hereford (lean beef), Jersey (creamy milk).</figcaption>
-  </figure>
-  <ol>
-    <li><b>Select parents</b> showing the desired characteristic (e.g. high milk yield or disease-resistant wheat).</li>
-    <li><b>Breed them together</b> (by mating / artificial insemination in animals, or brushing pollen onto a stigma in plants).</li>
-    <li><b>Select the best offspring</b> that inherited the desired trait most strongly (germinating collected seeds for plants).</li>
-    <li><b>Repeat over many generations</b> until all offspring reliably show the trait.</li>
-  </ol>
-  <div class="grid2" style="margin-top:12px">
-    <div class="card">
-      <h3>Desired traits</h3>
-      <ul>
-        <li><b>Animals:</b> high milk/meat/egg yield, disease resistance, fast growth, thick wool, gentle nature.</li>
-        <li><b>Plants:</b> high crop yield (like wild teosinte → modern sweetcorn), disease/pest resistance, strong stems, drought/frost tolerance, flavour.</li>
-      </ul>
+<!-- ==================== STEP 1: SELECTIVE BREEDING IN PLANTS & ANIMALS (DA) ==================== -->
+<section class="step da-only" id="selective-breeding" data-toc="Selective breeding (DA)">
+  <h2>Selective breeding in plants &amp; animals <span class="spec">5.10</span><span class="spec">5.11</span></h2>
+  <p>From tiny wild teosinte grass to modern sweetcorn — and from wild cattle to high-milk Friesians and double-muscled Belgian Blues — humans have reshaped domestic species over generations through <b>selective breeding (artificial selection)</b>:</p>
+
+  <div class="grid3" style="margin:14px 0">
+    <figure class="pic" style="margin:0">
+      <img class="gm-rimg" decoding="async" loading="lazy" src="img/pptx-belgian-blue.webp" alt="Heavily muscled Belgian Blue bull bred over generations for high lean meat yield" style="height:165px">
+      <figcaption><b>Belgian Blue cattle:</b> bred for extreme muscle mass and lean beef.</figcaption>
+    </figure>
+    <figure class="pic" style="margin:0">
+      <img class="gm-dimg" decoding="async" loading="lazy" src="img/pptx-watermelon-1645.webp" alt="1645 painting of pale, seedy wild watermelon compared with red modern watermelon" style="height:165px">
+      <figcaption><b>1645 → today:</b> pale, starchy wild melons bred into sweet red fruit.</figcaption>
+    </figure>
+    <figure class="pic" style="margin:0">
+      <img class="gm-dimg" decoding="async" loading="lazy" src="img/b5b-corn.webp" alt="Tiny wild teosinte seed spike beside a large modern golden maize cob" style="height:165px">
+      <figcaption><b>Teosinte → maize:</b> grain yield per cob rose over tenfold.</figcaption>
+    </figure>
+  </div>
+
+  <div class="grid3" style="margin:12px 0">
+    <figure class="pic" style="margin:0">
+      <img class="gm-rimg" decoding="async" loading="lazy" src="img/b5b-cattle.webp" alt="Friesian dairy cow, Hereford beef cow and Jersey cow grazing in pasture" style="height:160px">
+      <figcaption><b>Specialised breeds:</b> Friesian (milk volume), Hereford (beef), Jersey (creamy milk).</figcaption>
+    </figure>
+    <figure class="pic" style="margin:0">
+      <img class="gm-rimg" decoding="async" loading="lazy" src="img/pptx-wheat-ears.webp" alt="Golden ears of modern dwarf high-yield wheat" style="height:160px">
+      <figcaption><b>Dwarf wheat (5.10):</b> large grain ears, disease resistance and short sturdy stems.</figcaption>
+    </figure>
+    <figure class="pic" style="margin:0">
+      <img class="gm-rimg" decoding="async" loading="lazy" src="img/b5b-pollination.webp" alt="Transferring pollen onto a flower stigma with a fine paintbrush" style="height:160px">
+      <figcaption><b>Plant crossing:</b> brush pollen onto stigma and bag flower to block stray pollen.</figcaption>
+    </figure>
+  </div>
+
+  <div class="key-box">
+    <div class="callout-tag">Locked 4-mark recipe for Selective Breeding (5.10–5.11)</div>
+    <ol style="margin-bottom:0">
+      <li><b>Select parents</b> from a mixed population showing the <b>desired characteristic(s)</b>.</li>
+      <li><b>Breed them together</b> (mating/artificial insemination in animals; controlled cross-pollination in plants).</li>
+      <li><b>Select the best offspring</b> displaying the desired trait most strongly.</li>
+      <li><b>Repeat over MANY generations</b> until all offspring reliably inherit the trait.</li>
+    </ol>
+  </div>
+
+  <div class="grid2" style="align-items:center;margin:12px 0">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px">
+      <figure class="pic" style="margin:0"><img class="gm-rimg" decoding="async" loading="lazy" src="img/pptx-hip-dysplasia.webp" alt="German shepherd dog alongside pelvic X-ray showing inherited hip dysplasia" style="height:165px"><figcaption><b>Inbreeding defect:</b> hip dysplasia</figcaption></figure>
+      <figure class="pic" style="margin:0"><img class="gm-rimg" decoding="async" loading="lazy" src="img/b5b-pug.webp" alt="Pedigree pug with extreme flat-faced skull causing breathing difficulty" style="height:165px"><figcaption><b>Welfare risk:</b> narrowed pug airways</figcaption></figure>
     </div>
-    <div class="card">
-      <h3>Risks of inbreeding</h3>
-      <p>Breeding closely related individuals <b>reduces genetic variation (narrows the gene pool)</b> — increasing harmful recessive genetic disorders and leaving the whole crop/herd vulnerable to one new disease.</p>
+    <ul class="pts" style="margin:0 0 0 18px">
+      <li><b>Desired traits:</b> high yield (milk, meat, eggs, grain), disease/pest resistance, frost/drought tolerance, short stems, docile nature.</li>
+      <li><b>Inbreeding risks:</b> mating close relatives <b>reduces genetic variation (narrows the gene pool)</b> — raising homozygous <b>recessive genetic disorders</b> and leaving uniform crops/herds <b>vulnerable to one new pathogen</b>.</li>
+    </ul>
+  </div>
+
+  <div class="worked">
+    <div class="callout-tag">Worked example — Breeding wind-resistant, high-yield wheat</div>
+    <p><b>Question:</b> Wheat <b>A</b> has large ears but tall weak stems; Wheat <b>B</b> has short strong stems but small ears. Describe how to breed high-yield, wind-proof wheat. [4]</p>
+    <ol>
+      <li><b>Select parents</b> from A (large ears) and B (short strong stems). [1]</li>
+      <li><b>Cross-pollinate</b> them with a brush, bag flowers, and sow the resulting seeds. [1]</li>
+      <li><b>Select offspring</b> showing BOTH large ears and short strong stems. [1]</li>
+      <li>Cross-breed the best offspring and <b>repeat over many generations</b>. [1]</li>
+    </ol>
+    <details class="your-turn">
+      <summary>Now you try: bulls make no milk — how does a farmer pick which bull to breed for high milk yield?</summary>
+      <div class="yt-ans">Select a bull whose <b>mother, sisters or female daughters</b> produced high milk yields, proving he carries high-milk alleles.</div>
+    </details>
+  </div>
+
+  <div class="mistake-box">
+    <div class="callout-tag">Examiner warning — NEVER omit “repeat over many generations”!</div>
+    <p style="margin-bottom:0">Stopping after one cross caps you at 3/4 marks — always end with <b>“repeat over many generations”</b>.</p>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq da-only" data-a="2" data-why="Selective breeding requires selecting the best offspring and repeating breeding over many generations.">
+      <div class="mq-stem">1. Which final step earns the 4th mark in every <b>selective breeding</b> question?</div>
+      <div class="mq-opts">
+        <button>Cut the allele out with a restriction enzyme</button>
+        <button>Release wild predators to eat small offspring</button>
+        <button>Select the best offspring and repeat breeding over many generations</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq da-only" data-a="1" data-why="Inbreeding reduces genetic variation so one new pathogen can wipe out every genetically similar plant.">
+      <div class="mq-stem">2. Why does inbreeding leave a crop variety vulnerable to disease?</div>
+      <div class="mq-opts">
+        <button>It inserts viral vectors into chloroplasts</button>
+        <button>It reduces genetic variation, so few or no plants carry resistance alleles against a new pathogen</button>
+        <button>It causes excessive genetic diversity</button>
+      </div>
+      <div class="mq-fb"></div>
     </div>
   </div>
 </section>
 
-<section class="step" id="s2" data-toc="Enzymes &amp; vectors">
-  <h2>2. Genetic modification: enzymes &amp; vectors <span class="spec">5.12–5.13, 5.16</span></h2>
-  <p>Because the DNA code is <b>universal</b> across all living organisms, a gene cut from one species works inside another — creating a <b>transgenic</b> organism.</p>
-  <ul>
-    <li><b>Restriction enzymes (“scissors”):</b> cut DNA at specific base sites to isolate a gene and open up a vector.</li>
-    <li><b>Ligase enzymes (“glue”):</b> join cut DNA pieces together to form <b>recombinant DNA</b>.</li>
-    <li><b>Vectors (“carriers”):</b> transfer recombinant DNA into a host cell — the two IGCSE examples are <b>bacterial plasmids</b> (small circular DNA loops) and <b>viruses</b>.</li>
-    <li><b>Transgenic:</b> transferring genetic material (a gene) from <b>one species into a different species</b>.</li>
-  </ul>
-</section>
+<!-- ==================== STEP 2: GENETIC MODIFICATION — ENZYMES & VECTORS ==================== -->
+<section class="step" id="gm-tools" data-toc="Enzymes &amp; vectors">
+  <h2>Genetic modification: enzymes, vectors &amp; transgenic DNA <span class="spec">5.12</span><span class="spec">5.13</span><span class="spec">5.16</span></h2>
+  <p>Because the DNA base code (<code>A, T, C, G</code>) is universal, scientists can cut one gene from a donor species and splice it into another species — creating a <b>transgenic</b> organism in one generation:</p>
 
-<section class="step" id="s3" data-toc="Making human insulin">
-  <h2>3. Manufacturing human insulin in bacteria <span class="spec">5.14</span></h2>
-  <p>Diabetics need large supplies of pure human insulin — made safely by inserting the human insulin gene into rapidly multiplying bacteria.</p>
-  <figure class="pic" style="margin:12px 0">
-    <img src="img/b5c-gm.webp" alt="Steps for genetically modifying bacteria with a human insulin plasmid" style="width:100%;max-width:760px;margin:0 auto;display:block">
-    <figcaption>Cut human insulin gene &amp; bacterial plasmid with the same restriction enzyme → seal with ligase → insert into bacteria → harvest insulin.</figcaption>
-  </figure>
-  <ol>
-    <li>Cut the human insulin gene out of human DNA using a <b>restriction enzyme</b>.</li>
-    <li>Cut open a bacterial <b>plasmid</b> (vector) using the <b>same restriction enzyme</b> so the cut ends match.</li>
-    <li>Join the insulin gene into the plasmid using <b>ligase</b> to form a <b>recombinant plasmid</b>.</li>
-    <li>Insert the recombinant plasmid into bacteria — they are now <b>transgenic</b>.</li>
-    <li>Grow the GM bacteria in huge numbers <span class="da-only">(inside an industrial <b>fermenter</b> with optimum temperature, pH, oxygen and nutrients)</span> and purify the human insulin produced.</li>
-  </ol>
-</section>
+  <div class="grid2" style="align-items:center;margin:14px 0">
+    <figure class="pic" style="margin:0">
+      <img class="gm-dimg" decoding="async" loading="lazy" src="img/pptx-restriction-ligase.webp" alt="Diagram showing restriction enzyme cutting DNA to leave sticky ends and DNA ligase sealing fragments together" style="height:205px">
+      <figcaption><b>Molecular scissors &amp; glue (5.12):</b> <b>restriction enzymes</b> cut DNA; <b>DNA ligase</b> joins DNA pieces.</figcaption>
+    </figure>
+    <figure class="pic" style="margin:0">
+      <img class="gm-rimg" decoding="async" loading="lazy" src="img/pptx-glowing-mice.webp" alt="Transgenic mice expressing green fluorescent protein gene transferred from a jellyfish" style="height:205px">
+      <figcaption><b>Transgenic (5.16):</b> mice expressing a jellyfish fluorescence gene carry DNA from a different species.</figcaption>
+    </figure>
+  </div>
 
-<section class="step" id="s4" data-toc="GM crops &amp; comparison">
-  <h2>4. GM crops &amp; comparing the two methods <span class="spec">5.15</span></h2>
-  <p>Genetically modified plants improve global food production, though scientists and farmers weigh their benefits against ecological concerns.</p>
-  <figure class="pic" style="margin:12px 0">
-    <img src="img/b5b-golden-rice.webp" alt="White rice beside Vitamin A enriched Golden Rice" style="width:100%;max-width:680px;margin:0 auto;border-radius:10px;display:block">
-    <figcaption>Golden Rice contains an added beta-carotene gene so the body can make Vitamin A, preventing night blindness.</figcaption>
+  <figure class="pic" data-nomatch>
+    <svg viewBox="0 0 1120 255" style="width:100%;height:auto;display:block" role="img" aria-label="Three-panel diagram: 1 same restriction enzyme cuts target gene and plasmid leaving matching sticky ends, 2 DNA ligase joins them into a recombinant plasmid, 3 plasmid or virus vector inserts recombinant DNA into host cell" font-family="Barlow,Arial,sans-serif">
+      <rect x="10" y="10" width="348" height="235" rx="15" fill="#fff" stroke="#dc2626" stroke-width="3"/>
+      <text x="184" y="42" text-anchor="middle" font-size="19.5" font-weight="900" fill="#c8001e">1. Cut with SAME restriction enzyme</text>
+      <rect x="34" y="64" width="300" height="46" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="2"/>
+      <text x="184" y="93" text-anchor="middle" font-size="17" font-weight="900" fill="#991b1b">Target gene sticky ends: —A A T T</text>
+      <circle cx="184" cy="170" r="42" fill="none" stroke="#15803d" stroke-width="7" stroke-dasharray="210 58"/>
+      <text x="184" y="176" text-anchor="middle" font-size="15.5" font-weight="900" fill="#15803d">Cut plasmid</text>
+      <text x="184" y="232" text-anchor="middle" font-size="15" font-weight="800" fill="#334155">Complementary ends: T T A A—</text>
+      <polygon points="362,118 384,128 362,138" fill="#0284c7"/>
+
+      <rect x="388" y="10" width="344" height="235" rx="15" fill="#fff" stroke="#0284c7" stroke-width="3"/>
+      <text x="560" y="42" text-anchor="middle" font-size="19.5" font-weight="900" fill="#0369a1">2. Join with DNA ligase (“glue”)</text>
+      <circle cx="560" cy="140" r="52" fill="none" stroke="#15803d" stroke-width="8"/>
+      <path d="M519,106 A52,52 0 0,1 601,106" fill="none" stroke="#dc2626" stroke-width="10" stroke-linecap="round"/>
+      <text x="560" y="142" text-anchor="middle" font-size="16" font-weight="900" fill="#0f172a">Recombinant</text>
+      <text x="560" y="162" text-anchor="middle" font-size="16" font-weight="900" fill="#0f172a">plasmid DNA</text>
+      <text x="560" y="228" text-anchor="middle" font-size="15.5" font-weight="800" fill="#0369a1">Sugar-phosphate backbone sealed!</text>
+      <polygon points="736,118 758,128 736,138" fill="#15803d"/>
+
+      <rect x="762" y="10" width="348" height="235" rx="15" fill="#fff" stroke="#15803d" stroke-width="3"/>
+      <text x="936" y="42" text-anchor="middle" font-size="19.5" font-weight="900" fill="#15803d">3. Vector inserts DNA into host</text>
+      <rect x="816" y="80" width="240" height="102" rx="46" fill="#f0fdf4" stroke="#15803d" stroke-width="3.5"/>
+      <circle cx="882" cy="131" r="24" fill="none" stroke="#15803d" stroke-width="5"/>
+      <path d="M866,113 A24,24 0 0,1 898,113" fill="none" stroke="#dc2626" stroke-width="6"/>
+      <text x="976" y="127" text-anchor="middle" font-size="16" font-weight="900" fill="#14532d">Transgenic</text>
+      <text x="976" y="148" text-anchor="middle" font-size="16" font-weight="900" fill="#14532d">host cell</text>
+      <text x="936" y="214" text-anchor="middle" font-size="15" font-weight="800" fill="#334155">Two IGCSE vectors:</text>
+      <text x="936" y="235" text-anchor="middle" font-size="16" font-weight="900" fill="#15803d">Bacterial PLASMIDS or VIRUSES</text>
+    </svg>
+    <figcaption>Using the <b>same restriction enzyme</b> gives complementary <b>sticky ends</b> that base-pair before <b>DNA ligase</b> joins them.</figcaption>
   </figure>
-  <ul>
-    <li><b>GM crop benefits:</b> <b>herbicide-resistant soya</b> (weeds killed without harming crop), <b>insect-resistant maize</b> (less pesticide sprayed, higher yield), <b>drought/frost tolerance</b>, and extra nutrition (<b>Golden Rice</b>).</li>
-    <li><b>Concerns:</b> modified genes could cross into wild plants (“superweeds”), possible effects on food chains/insects, unknown long-term effects, and expensive GM seeds.</li>
-  </ul>
-  <div class="da-block">
-    <span class="tag-pill da">Double Award comparison · 5.10–5.16</span>
-    <table class="cmp" style="margin-top:8px">
-      <thead><tr><th>Feature</th><th>Selective breeding</th><th>Genetic modification</th></tr></thead>
+
+  <div class="table-scroll">
+    <table class="cmp">
+      <thead><tr><th>GM toolkit term</th><th>Exact role / definition</th></tr></thead>
       <tbody>
-        <tr><td><b>Speed</b></td><td>Slow (many generations)</td><td>Very fast (single generation)</td></tr>
-        <tr><td><b>Species</b></td><td>Same species only</td><td>Between different species (transgenic)</td></tr>
-        <tr><td><b>Precision</b></td><td>Mixes many existing alleles</td><td>Transfers one exact gene</td></tr>
+        <tr><th><b>Restriction enzymes (5.12)</b></th><td><b>Cut DNA at specific base sites</b> to isolate a target gene and open a vector with complementary sticky ends.</td></tr>
+        <tr><th><b>Ligase enzymes (5.12)</b></th><td><b>Join cut pieces of DNA together</b> to produce recombinant DNA.</td></tr>
+        <tr><th><b>Recombinant DNA (5.13)</b></th><td>Hybrid DNA combining genetic material from two different sources.</td></tr>
+        <tr><th><b>Vectors (5.13)</b></th><td>Carriers that take up DNA and insert recombinant DNA into host cells: <b>1. Bacterial plasmids</b> (small circular DNA loops) and <b>2. Viruses</b>.</td></tr>
+        <tr><th><b>Transgenic (5.16)</b></th><td>Transfer of genetic material (DNA / a gene) from <b>one species to a different species</b>.</td></tr>
       </tbody>
     </table>
   </div>
-</section>
 
-<section class="step" id="traps" data-toc="Common exam traps">
-  <h2>Common exam traps</h2>
-  <p>Avoid these high-frequency Edexcel IGCSE mistakes:</p>
   <div class="mistake-box">
-    <div class="callout-tag">Examiner warning — Avoid these traps</div>
-    <ul class="pts" style="margin-bottom:0">
-      <li><b>Myth:</b> <i>“Ligase cuts DNA; restriction joins DNA”</i> — <b>Truth:</b> <b>R</b>estriction = <b>R</b>ips/cuts DNA · <b>L</b>igase = <b>L</b>inks/joins DNA!</li>
-      <li><b>Myth:</b> <i>“Selective breeding finishes in one generation”</i> — <b>Truth:</b> Always write <b>repeat over many generations</b> for the final mark!</li>
-    </ul>
+    <div class="callout-tag">Examiner warning — Restriction RIPS, Ligase LINKS, Plasmids CARRY!</div>
+    <p style="margin-bottom:0"><b><u>R</u>estriction</b> = cuts DNA; <b><u>L</u>igase</b> = joins DNA; <b>plasmids and viruses</b> are nucleic-acid <b>vectors</b>, never enzymes!</p>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="0" data-why="Restriction enzymes cut DNA at specific base sequences; DNA ligase joins cut DNA fragments together.">
+      <div class="mq-stem">1. Which row matches each GM enzyme to its job?</div>
+      <div class="mq-opts">
+        <button>Restriction enzyme: cuts DNA at specific sites; Ligase enzyme: joins DNA pieces together</button>
+        <button>Restriction enzyme: joins DNA pieces; Ligase enzyme: cuts DNA at specific sites</button>
+        <button>Restriction enzyme: carries plasmids; Ligase enzyme: digests protein coats</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="2" data-why="Bacterial plasmids and viruses are the two named IGCSE vectors.">
+      <div class="mq-stem">2. Which two structures act as <b>vectors</b> in genetic modification?</div>
+      <div class="mq-opts">
+        <button>Ribosomes and mitochondria</button>
+        <button>Restriction enzymes and ligase</button>
+        <button>Bacterial plasmids and viruses</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
   </div>
 </section>
 
+<!-- ==================== STEP 3: MANUFACTURING HUMAN INSULIN IN GM BACTERIA ==================== -->
+<section class="step" id="insulin" data-toc="GM human insulin">
+  <h2>Manufacturing human insulin from GM bacteria <span class="spec">5.14</span></h2>
+  <p>Instead of extracting pig or cow insulin from slaughterhouses, people with Type 1 diabetes inject pure <b>human insulin</b> manufactured in bulk by transgenic bacteria:</p>
+
+  <div class="grid2" style="align-items:center;margin:14px 0">
+    <figure class="pic" style="margin:0">
+      <img class="gm-dimg" decoding="async" loading="lazy" src="img/b5c-gm.webp" alt="Diagram showing isolation of human insulin gene, insertion into a bacterial plasmid with ligase, uptake by bacteria, and insulin production" style="max-height:235px">
+      <figcaption><b>GM insulin pipeline (5.14):</b> human gene + cut plasmid → recombinant plasmid → transgenic bacteria make human insulin.</figcaption>
+    </figure>
+    <figure class="pic" style="margin:0">
+      <img class="gm-rimg" decoding="async" loading="lazy" src="img/pptx-diabetes-test.webp" alt="Finger-prick blood glucose meter testing for diabetes" style="height:235px">
+      <figcaption><b>Identical human protein:</b> zero immune rejection, unlimited supply, no animal viruses, suitable for vegans/religions.</figcaption>
+    </figure>
+  </div>
+
+  <div class="key-box">
+    <div class="callout-tag">5-mark sequence for making GM human insulin (5.14)</div>
+    <ol style="margin-bottom:0">
+      <li>Cut the <b>human insulin gene</b> out of human DNA using a <b>restriction enzyme</b>.</li>
+      <li>Cut open a bacterial <b>plasmid</b> vector using the <b>SAME restriction enzyme</b> (matching sticky ends).</li>
+      <li>Join the insulin gene into the plasmid using <b>DNA ligase</b> to form a <b>recombinant plasmid</b>.</li>
+      <li>Insert the recombinant plasmid into host <b>bacteria</b> (creating <b>transgenic</b> bacteria).</li>
+      <li>Culture the multiplying GM bacteria and <b>extract and purify the human insulin</b>.</li>
+    </ol>
+  </div>
+
+  <div class="da-block">
+    <span class="tag-pill da">Double Award detail · 5.14 &amp; 5.8</span>
+    <h3 style="margin-top:6px">Culturing GM bacteria in an industrial fermenter</h3>
+    <p style="margin-bottom:0">Transgenic bacteria are grown in huge numbers inside an <b>industrial fermenter</b> with <b>aseptic steam sterilisation</b>, <b>glucose/amino acid nutrients</b>, a <b>water-cooled jacket</b> (~37 °C optimum), <b>pH buffers</b>, <b>sterile oxygen</b> and <b>stirring paddles</b>.</p>
+  </div>
+
+  <div class="worked">
+    <div class="callout-tag">Worked example — Why the SAME restriction enzyme is mandatory</div>
+    <p><b>Question:</b> Explain why cutting human DNA with restriction enzyme <b>A</b> and the plasmid with enzyme <b>B</b> fails, and state two advantages of GM human insulin over pig insulin. [4]</p>
+    <ol>
+      <li>Different restriction enzymes cut at <b>different base sequences</b>. [1]</li>
+      <li>Sticky ends are <b>not complementary</b>, so they cannot base-pair for ligase to join. [1]</li>
+      <li><b>Advantage 1:</b> chemically <b>identical to human insulin</b> (no allergic/immune rejection). [1]</li>
+      <li><b>Advantage 2:</b> rapid, large-scale pure supply with no animal pathogens or ethical/religious slaughter issues. [1]</li>
+    </ol>
+    <details class="your-turn">
+      <summary>Now you try: why is an insulin-making E. coli bacterium described as “transgenic”?</summary>
+      <div class="yt-ans">Because it contains genetic material (the human insulin gene) transferred from <b>one species (human) into a different species (bacterium)</b>.</div>
+    </details>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="1" data-why="The same restriction enzyme cuts the same base sequence on both DNAs, leaving complementary sticky ends.">
+      <div class="mq-stem">1. Why cut both human DNA and the bacterial plasmid with the <b>same restriction enzyme</b>?</div>
+      <div class="mq-opts">
+        <button>So the bacterial cell wall dissolves without ligase</button>
+        <button>To produce complementary sticky ends that base-pair together</button>
+        <button>Because only one restriction enzyme exists</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="2" data-why="Transgenic means transferring genetic material from one species to a different species.">
+      <div class="mq-stem">2. What does <b>transgenic</b> mean?</div>
+      <div class="mq-opts">
+        <button>Inbreeding two related cows over generations</button>
+        <button>Taking asexual stem cuttings</button>
+        <button>Transferring genetic material from one species to a different species</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== STEP 4: GM CROPS & EVALUATING BIOTECHNOLOGY ==================== -->
+<section class="step" id="gm-crops" data-toc="GM crops">
+  <h2>Genetically modified crops: benefits &amp; concerns <span class="spec">5.15</span></h2>
+  <p>Inserting bacterial pest-toxin, herbicide-resistance or vitamin genes into crop plants boosts yields and nutrition in one generation — balanced against ecological and economic concerns:</p>
+
+  <div class="grid2" style="align-items:center;margin:14px 0">
+    <figure class="pic" style="margin:0">
+      <img class="gm-rimg" decoding="async" loading="lazy" src="img/pptx-gm-maize.webp" alt="Healthy undamaged Bt insect-resistant GM maize cob compared with caterpillar-damaged non-GM cob" style="height:200px">
+      <figcaption><b><i>Bt</i> insect-resistant maize:</b> bacterial <i>Bt</i> toxin kills chewing caterpillars, cutting insecticide sprays.</figcaption>
+    </figure>
+    <figure class="pic" style="margin:0">
+      <img class="gm-rimg" decoding="async" loading="lazy" src="img/b5b-golden-rice.webp" alt="White polished rice grains beside yellow beta-carotene-enriched Golden Rice grains" style="height:200px">
+      <figcaption><b>Golden Rice:</b> added beta-carotene genes make <b>Vitamin A</b>, preventing childhood night blindness.</figcaption>
+    </figure>
+  </div>
+
+  <div class="table-scroll">
+    <table class="cmp">
+      <thead><tr><th>GM crop trait (5.15)</th><th>Food-production benefit</th><th>Ecological &amp; economic concerns</th></tr></thead>
+      <tbody>
+        <tr><th><b>Insect resistance</b> (<i>Bt</i> maize/cotton)</th><td>Cells make bacterial <i>Bt</i> toxin killing pest larvae → <b>higher yield</b> and <b>less chemical insecticide</b> sprayed.</td><td>Pests may evolve <i>Bt</i> resistance; toxin could harm non-target wild insects (food-web impact).</td></tr>
+        <tr><th><b>Herbicide resistance</b> (soya/oilseed)</th><td>Herbicide spray kills competing weeds without harming crop → more light, water &amp; minerals → <b>higher yield</b>.</td><td>Pollen transfer to wild relatives could create herbicide-resistant <b>“superweeds”</b>; fewer weeds reduce farmland biodiversity.</td></tr>
+        <tr><th><b>Nutrition &amp; stress tolerance</b></th><td><b>Golden Rice</b> supplies Vitamin A precursor; drought/frost tolerance grows crops in harsh climates.</td><td><b>Patented GM seeds are expensive</b> each season; consumer concern over long-term ecosystem/health effects.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="da-block">
+    <span class="tag-pill da">Double Award comparison · 5.10–5.11</span>
+    <h3 style="margin-top:6px">Selective breeding vs Genetic modification</h3>
+    <div class="table-scroll">
+      <table class="cmp" style="margin-top:6px;margin-bottom:0">
+        <thead><tr><th>Feature</th><th>Selective breeding</th><th>Genetic modification</th></tr></thead>
+        <tbody>
+          <tr><th><b>Speed</b></th><td>Slow (<b>many generations</b>)</td><td>Fast (<b>single generation</b>)</td></tr>
+          <tr><th><b>Species</b></th><td><b>Same species</b> only</td><td><b>Different species</b> (transgenic)</td></tr>
+          <tr><th><b>Precision</b></th><td>Mixes many alleles; risks <b>inbreeding</b></td><td>Transfers <b>one exact target gene</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="worked">
+    <div class="callout-tag">Worked example — Evaluating herbicide-resistant GM soya</div>
+    <p><b>Question:</b> Evaluate growing <b>herbicide-resistant GM soya</b> to boost food production. [4]</p>
+    <ol>
+      <li><b>Pro 1:</b> weedkiller kills competing weeds without harming soya, leaving more <b>light, water and minerals</b> for higher yield. [1]</li>
+      <li><b>Pro 2:</b> reduces labour and mechanical weeding. [1]</li>
+      <li><b>Con 1:</b> pollen could transfer resistance genes to wild plants, creating <b>“superweeds”</b> (and loss of weeds harms farmland food webs). [1]</li>
+      <li><b>Con 2:</b> patented GM seeds are <b>expensive</b> for poorer farmers to buy annually. [1]</li>
+    </ol>
+    <details class="your-turn">
+      <summary>Now you try: outline how vectors are used to engineer Bt insect-resistant maize.</summary>
+      <div class="yt-ans">Cut the <i>Bt</i> toxin gene from <i>Bacillus thuringiensis</i> DNA and open a <b>plasmid vector</b> with the <b>same restriction enzyme</b>, join with <b>DNA ligase</b> (recombinant DNA), and transfer into young maize cells to grow <b>transgenic</b> insect-resistant maize.</div>
+    </details>
+  </div>
+
+  <details class="beyond-block">
+    <summary><span class="tag-pill beyond">Beyond IGCSE</span> Micropropagation (tissue culture) &amp; adult cell cloning (Dolly)</summary>
+    <p style="margin-top:8px;margin-bottom:0"><b>Micropropagation</b> grows thousands of genetically identical plant clones year-round from sterilised shoot-tip <b>explants</b> on sterile nutrient agar containing plant hormones. In <b>adult cell cloning</b> (Dolly the sheep), a haploid egg cell nucleus is removed (<b>enucleated</b>) and replaced with a <b>diploid adult body-cell nucleus</b>; a mild <b>electric shock</b> triggers mitosis into an embryo implanted into a <b>surrogate mother’s uterus</b>.</p>
+  </details>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 3 done</span></div>
+    <div class="mq" data-a="1" data-why="Herbicide kills competing weeds while leaving the resistant crop unharmed with more light, water and minerals.">
+      <div class="mq-stem">1. How does <b>herbicide resistance</b> increase GM soya yield?</div>
+      <div class="mq-opts">
+        <button>Soya leaves turn weedkiller into Vitamin A</button>
+        <button>Weedkiller eliminates competing weeds without harming the soya crop</button>
+        <button>It stops stomata opening</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="2" data-why="Cross-pollination with wild relatives could transfer herbicide-resistance genes into weeds.">
+      <div class="mq-stem">2. What is an ecological risk of growing herbicide-resistant GM crops?</div>
+      <div class="mq-opts">
+        <button>They emit sulfur dioxide causing acid rain</button>
+        <button>They lose resistance immediately</button>
+        <button>Pollen transfer to wild relatives could produce herbicide-resistant “superweeds”</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="0" data-why="Bt maize cells synthesise their own bacterial protein toxin that kills chewing pest larvae.">
+      <div class="mq-stem">3. Why do farmers growing <b><i>Bt</i> GM maize</b> spray less chemical insecticide?</div>
+      <div class="mq-opts">
+        <button>Maize cells produce their own bacterial toxin that kills pest caterpillars eating the crop</button>
+        <button>Maize roots release carbon monoxide</button>
+        <button><i>Bt</i> maize grows underground</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SUMMARY & END-OF-TOPIC TEST ==================== -->
 <section class="step" id="check" data-toc="Summary &amp; test">
   <h2>Summary &amp; end-of-topic test</h2>
   <div class="summary-box">
     <div class="callout-tag">Topic summary — the big picture</div>
     <ul class="pts">
-      <li class="da-only"><b>Selective breeding:</b> Choose parents with desired traits → breed → pick best offspring → repeat over many generations (risk: inbreeding narrows the gene pool).</li>
-      <li><b>GM toolkit:</b> Restriction enzymes cut DNA; ligase joins DNA into a vector (plasmid or virus) → recombinant DNA.</li>
-      <li><b>Insulin &amp; GM crops:</b> Transgenic bacteria manufacture pure human insulin; GM crops boost yield, pest/herbicide resistance, and nutrition (Golden Rice).</li>
+      <li class="da-only"><b>Selective breeding (5.10–5.11, DA):</b> select parents with desired traits → breed → select best offspring → <b>repeat over many generations</b> (risk: <b>inbreeding</b> narrows gene pool, raising recessive disorders and disease risk).</li>
+      <li><b>GM toolkit (5.12–5.13, 5.16):</b> <b>restriction enzymes</b> cut DNA; <b>DNA ligase</b> joins DNA into <b>recombinant DNA</b>; <b>plasmids and viruses</b> are <b>vectors</b>; <b>transgenic</b> = cross-species gene transfer.</li>
+      <li><b>GM human insulin (5.14):</b> cut human insulin gene &amp; plasmid with the <b>same restriction enzyme</b> → seal with <b>DNA ligase</b> → insert into bacteria <span class="da-only">→ culture in an <b>industrial fermenter</b></span> → purify insulin.</li>
+      <li><b>GM crops (5.15):</b> <b><i>Bt</i> pest resistance</b>, <b>herbicide resistance</b> &amp; <b>Golden Rice</b> boost yield/nutrition fast, weighed against “superweeds”, food-web effects and seed cost.</li>
     </ul>
   </div>
 
@@ -151,28 +420,42 @@
   <p style="margin-bottom:12px">Test yourself one question at a time without looking back — answer each question to unlock the next, or tap <b>Show all</b>.</p>
   <div id="qs"></div>
 
+  <h3 style="margin-top:24px">Exam-style questions</h3>
+  <p class="cap">Write your answer to each part before opening the mark scheme, then tick every mark point you earned.</p>
+  <div class="da-only" data-comp="examq" data-topic="B5b" data-ids="B5b-01,B5b-04" style="margin-bottom:14px"></div>
+  <div data-comp="examq" data-topic="B5c" data-ids="B5c-02"></div>
+
+  <h3 style="margin-top:24px">Diagram questions</h3>
+  <p class="cap">Click an answer, then press <b>↻ Another example</b> to generate a fresh question.</p>
+  <div data-comp="dq" data-id="B5.10-d1" data-seed="202650"></div>
+  <div data-comp="dq" data-id="B5.12-d1" data-seed="202652"></div>
+  <div data-comp="dq" data-id="B5.13-d1" data-seed="202653"></div>
+
   <div class="next-hub">
     <h3>Keep practising Biology 5b</h3>
-    <p style="font-size:15px">Lock selective breeding and genetic modification into long-term memory:</p>
+    <p style="font-size:15px">Lock selective breeding, restriction &amp; ligase enzymes, vectors, GM insulin and GM crops into long-term memory:</p>
     <div class="next-links">
-      <a href="/lessons/biology/5a/draft/">← Back: 5a Food production</a>
-      <a href="/Flashcards/?sub=B5b">🃏 Flashcards (5b) →</a>
-      <a href="/Flashcards/?sub=B5c">🃏 Flashcards (5c) →</a>
-      <a href="/quiz/practice.html?sub=B5b">📝 Practice Questions (5b) →</a>
+      <a href="/lessons/biology/5a/">← Previous: 5a Food production</a>
+      <a class="da-only" href="/Flashcards/?sub=B5b">🃏 Flashcards (5b Selective Breeding) →</a>
+      <a href="/Flashcards/?sub=B5c">🃏 Flashcards (5c Genetic Modification) →</a>
+      <a class="da-only" href="/quiz/practice.html?sub=B5b">📝 Practice Questions (5b) →</a>
       <a href="/quiz/practice.html?sub=B5c">📝 Practice Questions (5c) →</a>
+      <a href="/breadventure/adventurer-mission.html?sub=B5b">⚔️ Breadventure Land (5b) →</a>
+      <a class="da-only" href="/printables/worksheets/biology/ks4/5b_selective_breeding.html">📄 Worksheet 5b (Selective Breeding — DA)</a>
+      <a href="/printables/worksheets/biology/ks4/5c_genetic_modification.html">📄 Worksheet 5c (Genetic Modification)</a>
       <a href="deck.html">🎞 Open Class Slides</a>
-      <a href="/lessons/#biology">📚 All Biology lessons</a>
     </div>
   </div>
 </section>
 </main>
 
 <div id="qsrc">
-<div class="q" data-type="mc" data-a="3" data-da="1" data-why="Selective breeding chooses parents with desired traits, breeds them, selects the best offspring, and repeats over many generations."><p>Which statement describes <b>selective breeding</b>?</p><ol><li>Cutting a human gene with a restriction enzyme</li><li>Letting predators pick which wild animals survive</li><li>Growing clones from plant cuttings</li><li>Choosing parents with desired traits, breeding them, and repeating over many generations</li></ol></div>
-<div class="q" data-type="mc" data-a="0" data-da="1" data-why="Inbreeding narrows the gene pool, raising the chance of recessive genetic disorders and leaving populations vulnerable to new diseases."><p>What is a major risk of repeated selective breeding?</p><ol><li>Inbreeding narrows the gene pool, increasing inherited defects and disease vulnerability</li><li>It creates too much genetic diversity</li><li>It transfers genes between unrelated species</li><li>It prevents seed germination</li></ol></div>
-<div class="q" data-type="mc" data-a="0" data-why="Restriction enzymes cut DNA at specific sites; ligase enzymes join DNA fragments together."><p>What are the roles of <b>restriction</b> and <b>ligase</b> enzymes?</p><ol><li>Restriction enzymes cut DNA; ligase enzymes join DNA pieces</li><li>Ligase cuts DNA; restriction joins DNA</li><li>Both break down starch</li><li>Both transport plasmids into cells</li></ol></div>
-<div class="q" data-type="mc" data-a="2" data-why="Vectors carry recombinant DNA into host cells — bacterial plasmids and viruses are the two IGCSE vectors."><p>What are the two IGCSE examples of <b>vectors</b> used in genetic modification?</p><ol><li>Restriction enzymes and ligase enzymes</li><li>Nitrates and phosphates</li><li>Bacterial plasmids and viruses</li><li>Anthers and stigmas</li></ol></div>
-<div class="q" data-type="mc" data-a="2" data-why="Transgenic means transferring genetic material (a gene) from one species into a different species."><p>What does <b>transgenic</b> mean?</p><ol><li>Selective breeding inside one species</li><li>Growing identical clones from cuttings</li><li>Transferring a gene from one species into a different species</li><li>A random DNA mutation</li></ol></div>
+  <div class="q" data-type="mc" data-a="3" data-da="1" data-why="Selective breeding chooses parents with desired traits, breeds them, selects the best offspring, and repeats over many generations."><p>Which sequence accurately describes <b>selective breeding</b>?</p><ol><li>Cutting a gene with a restriction enzyme and inserting a virus vector</li><li>Exposing seeds to radiation and cloning them on agar</li><li>Letting wild predators eat weak individuals</li><li>Choosing parents with desired traits, breeding them, selecting the best offspring, and repeating over many generations</li></ol></div>
+  <div class="q" data-type="mc" data-a="0" data-da="1" data-why="Inbreeding reduces genetic variation, increasing recessive genetic disorders and vulnerability to new diseases."><p>What is a major biological risk of repeated <b>selective breeding</b>?</p><ol><li>Inbreeding reduces genetic variation, increasing recessive disorders and disease vulnerability</li><li>It creates transgenic hybrids across kingdoms</li><li>It increases genetic variation too rapidly</li><li>It prevents gamete fusion</li></ol></div>
+  <div class="q" data-type="mc" data-a="1" data-why="Restriction enzymes cut DNA at specific base sites; DNA ligase joins cut DNA pieces together."><p>What are the roles of <b>restriction enzymes</b> and <b>ligase enzymes</b>?</p><ol><li>Ligase cuts DNA; restriction enzymes join DNA</li><li>Restriction enzymes cut DNA at specific sites; ligase enzymes join DNA pieces together</li><li>Both digest unwanted proteins in fermenters</li><li>Restriction enzymes carry plasmids; ligase builds cell walls</li></ol></div>
+  <div class="q" data-type="mc" data-a="2" data-why="Bacterial plasmids and viruses are the two IGCSE vectors that insert recombinant DNA into host cells."><p>Which two biological structures act as <b>vectors</b> in genetic modification?</p><ol><li>Chloroplasts and cell walls</li><li>Restriction enzymes and DNA ligase</li><li>Plasmids and viruses</li><li>Antibodies and platelets</li></ol></div>
+  <div class="q" data-type="mc" data-a="1" data-why="Cutting both DNAs with the same restriction enzyme creates complementary sticky ends that base-pair cleanly."><p>When making GM <b>human insulin</b>, why cut both human DNA and the bacterial plasmid with the <b>same restriction enzyme</b>?</p><ol><li>To sterilise the plasmid</li><li>To create complementary sticky ends so the insulin gene base-pairs with the open plasmid</li><li>To destroy bacterial ribosomes</li><li>To convert insulin into glucose</li></ol></div>
+  <div class="q" data-type="mc" data-a="2" data-why="Transgenic means transferring genetic material (a gene) from one species into a different species."><p>Why is <b><i>Bt</i> insect-resistant maize</b> classified as <b>transgenic</b>?</p><ol><li>It was selectively bred over fifty generations</li><li>It grows inside polythene tunnels</li><li>It contains genetic material transferred from a different species</li><li>It reproduces asexually using runners</li></ol></div>
 </div>
 
 <script src="/js/diagrams.js"></script>

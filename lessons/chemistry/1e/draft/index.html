@@ -4,59 +4,668 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>Chemistry 1e · Formulae, equations &amp; calculations · Revision Notes · Cakebread Science</title>
+<title>Chemistry 1e · Chemical formulae, equations and calculations · Cakebread Science</title>
+<script>if(location.hash==='#present')location.replace('deck.html'+location.search+'#present');</script>
 <link rel="icon" type="image/png" href="/favicon.png">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/lessons/assets/study.css">
-<link rel="stylesheet" href="/lessons/tags.css">
 <link rel="stylesheet" href="/lessons/assets/exam-bank.css">
+<style>
+.nt{text-transform:none!important}
+.mol-card{background:#fff;border:1.8px solid #d5cfc0;border-top:5px solid var(--mc,var(--acc));border-radius:10px;padding:12px 10px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
+.mol-card img{height:112px;width:auto;max-width:100%;object-fit:contain;display:block}
+.mol-card b{font-size:16px;color:#111}
+.mol-card span{font-size:14px;color:#334155;font-weight:700}
+table.cmp tr.ans td,table.cmp tr.ans th{background:#fef2f2;color:#991b1b;font-weight:800}
+</style>
 </head>
-<body class="subj-chemistry" data-status="draft" data-updated="2026-12-20" data-topic="chemistry/1e">
+<body class="subj-chemistry" data-status="draft" data-updated="2026-12-25" data-topic="chemistry/1e">
 <div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
-<header class="lhead">
-  <div class="kick">IGCSE Chemistry · 1 Principles of chemistry · Revision Notes</div>
-  <h1>1e Formulae, equations &amp; calculations</h1>
-  <div class="navrow"><a href="/lessons/">← All lessons</a><a href="deck.html">🎞 Class Slides</a></div>
+
+<header class="shead">
+  <div class="shead-in">
+    <div class="crumb">
+      <a href="/">🏠 Home</a>
+      <span>·</span>
+      <a href="/lessons/">← All lessons</a>
+      <span>·</span>
+      <a href="deck.html">🎞 Class Slides</a>
+      <span class="status-chip">Under review</span>
+    </div>
+    <div class="kick">IGCSE Chemistry · 1 Principles of chemistry</div>
+    <h1>1e Chemical formulae, equations <span>&amp; calculations</span></h1>
+  </div>
 </header>
 <div class="stripes"><i style="height:3px;background:var(--acc)"></i><i style="height:8px;background:var(--paper)"></i><i style="height:2px;background:#111"></i></div>
 
-<main class="study-wrap">
-  <section class="step" id="s1">
-    <h2>1. Balanced equations, state symbols &amp; M<sub>r</sub></h2>
-    <ul>
-      <li><b>State symbols:</b> <b>(s)</b> solid · <b>(l)</b> liquid · <b>(g)</b> gas · <b>(aq)</b> aqueous (dissolved in water).</li>
-      <li>Balance equations by placing coefficients in front of formulae — never change small subscripts!</li>
-      <li><b>Relative formula mass (M<sub>r</sub>):</b> sum of the relative atomic masses (A<sub>r</sub>) of all atoms in the formula (e.g. Fe<sub>2</sub>O<sub>3</sub> = 2×56 + 3×16 = 160).</li>
-    </ul>
-  </section>
+<main class="wrap">
+<details class="specbox">
+  <summary>What you need to know (Edexcel IGCSE specification 1.25–1.33, 1.36)</summary>
+  <ol>
+    <li><b>1.25</b><span>write word equations and balanced chemical equations (including state symbols): (a) for reactions studied in this specification, (b) for unfamiliar reactions where suitable information is provided</span></li>
+    <li><b>1.26</b><span>calculate relative formula masses (including relative molecular masses) (<i>M</i><sub>r</sub>) from relative atomic masses (<i>A</i><sub>r</sub>)</span></li>
+    <li class="da-only"><b>1.27</b><span><span class="tag-pill da">Double Award only · 1.27</span> know that the mole (mol) is the unit for the amount of a substance</span></li>
+    <li class="da-only"><b>1.28</b><span><span class="tag-pill da">Double Award only · 1.28</span> understand how to carry out calculations involving amount of substance, relative atomic mass (<i>A</i><sub>r</sub>) and relative formula mass (<i>M</i><sub>r</sub>)</span></li>
+    <li class="da-only"><b>1.29</b><span><span class="tag-pill da">Double Award only · 1.29</span> calculate reacting masses using experimental data and chemical equations</span></li>
+    <li class="da-only"><b>1.30</b><span><span class="tag-pill da">Double Award only · 1.30</span> calculate percentage yield</span></li>
+    <li class="da-only"><b>1.31</b><span><span class="tag-pill da">Double Award only · 1.31</span> understand how the formulae of simple compounds can be obtained experimentally, including metal oxides, water and salts containing water of crystallisation</span></li>
+    <li class="da-only"><b>1.32</b><span><span class="tag-pill da">Double Award only · 1.32</span> know what is meant by the terms ‘empirical formula’ and ‘molecular formula’</span></li>
+    <li class="da-only"><b>1.33</b><span><span class="tag-pill da">Double Award only · 1.33</span> calculate empirical and molecular formulae from experimental data</span></li>
+    <li class="da-only"><b>1.36</b><span><span class="tag-pill da">Double Award only · 1.36</span> practical: know how to determine the formula of a metal oxide by combustion (e.g. magnesium oxide) or by reduction (e.g. copper(II) oxide)</span></li>
+  </ol>
+</details>
 
-  <section class="step da-only" id="s2">
-    <h2>2. Moles, reacting masses &amp; percentage yield</h2>
-    <ul>
-      <li><b>Moles:</b> <b>n = mass (g) ÷ M<sub>r</sub></b> (1 mole = 6.02 × 10<sup>23</sup> particles).</li>
-      <li><b>Reacting masses:</b> (1) Find moles of known substance → (2) Use balanced-equation ratio → (3) Convert moles to mass (m = n × M<sub>r</sub>).</li>
-      <li><b>Percentage yield:</b> <b>(actual yield ÷ theoretical yield) × 100</b>. Real yields are &lt; 100% due to incomplete/reversible reactions, transfer losses, or side reactions.</li>
-    </ul>
-  </section>
+<!-- ==================== STEP 1 ==================== -->
+<section class="step" id="equations" data-toc="Equations &amp; Mr">
+  <h2>Word equations, balanced equations &amp; relative formula mass <span class="spec">1.25</span><span class="spec">1.26</span></h2>
+  <p>When shiny magnesium ribbon burns in air with a dazzling white flame, no atoms are created or destroyed — magnesium atoms and oxygen atoms simply rearrange to form white solid magnesium oxide, and a <b>balanced chemical equation</b> accounts for every atom and physical state.</p>
 
-  <section class="step da-only" id="s3">
-    <h2>3. Empirical formula, molecular formula &amp; practicals</h2>
-    <ul>
-      <li><b>Empirical formula:</b> simplest whole-number ratio of atoms (divide each element's mass/% by A<sub>r</sub>, then divide by the smallest mole value).</li>
-      <li><b>Molecular formula:</b> multiplier = actual M<sub>r</sub> ÷ empirical M<sub>r</sub>.</li>
-      <li><b>Water of crystallisation:</b> heat hydrated salt to <b>constant mass</b>, subtract anhydrous mass to get mass of water lost, and find the mole ratio salt : H<sub>2</sub>O.</li>
-      <li><b>Metal oxides:</b> burn Mg in a crucible (lift lid briefly to admit O<sub>2</sub> without losing MgO smoke; heat to constant mass), or reduce black CuO with H<sub>2</sub>/CH<sub>4</sub> (keep gas flowing while cooling so hot Cu doesn't re-oxidise).</li>
-    </ul>
-  </section>
+  <div class="grid2" style="align-items:stretch">
+    <figure class="pic cover" style="margin:0">
+      <img decoding="async" loading="lazy" src="img/wiki-mg-burn.webp" alt="Magnesium ribbon burning with a brilliant white flame in air">
+      <figcaption><b>2Mg(s) + O<sub>2</sub>(g) → 2MgO(s):</b> two solid magnesium atoms combine with one diatomic oxygen molecule to form two formula units of solid magnesium oxide.</figcaption>
+    </figure>
+    <figure class="pic cover" style="margin:0">
+      <img decoding="async" loading="lazy" src="img/pptx-flask-pour.webp" alt="Aqueous solutions mixed between laboratory flasks during a chemical reaction">
+      <figcaption><b>Conservation of mass:</b> whether mixing <b>(aq)</b> solutions or burning <b>(s)</b> metals, the total number of atoms of each element on the left equals the total on the right.</figcaption>
+    </figure>
+  </div>
 
-  <section class="step" id="s4">
-    <h2>4. Exam practice</h2>
-    <div data-comp="examq" data-id="C1e-01"></div>
-    <div data-comp="examq" data-id="C1e-02"></div>
-    <div data-comp="examq" data-id="C1e-04"></div>
-    <div data-comp="examq" data-id="C1e-06"></div>
-  </section>
+  <div class="eqn-box sym" style="margin:14px 0">
+    <span class="eqn-box-tag">Balanced symbol equation + state symbols</span>
+    <div class="eqn-box-main">
+      <span class="eqn-side"><b>2</b>Mg<b>(s)</b> + O<sub>2</sub><b>(g)</b></span>
+      <span class="eqn-arr">→</span>
+      <span class="eqn-side"><b>2</b>MgO<b>(s)</b></span>
+    </div>
+    <div class="eqn-box-sub"><b>Word equation:</b> magnesium + oxygen → magnesium oxide &nbsp;·&nbsp; Large numbers in front = <b>coefficients</b>; small lowered numbers = <b>subscripts</b>.</div>
+  </div>
+
+  <div class="table-scroll">
+    <table class="cmp">
+      <thead>
+        <tr><th>State symbol</th><th>Meaning</th><th>Typical IGCSE examples</th></tr>
+      </thead>
+      <tbody>
+        <tr><th><span class="nt">(s)</span></th><td><b>Solid</b></td><td>Metals (<b>Mg(s), Cu(s)</b>), insoluble oxides/carbonates (<b>CuO(s), CaCO<sub>3</sub>(s)</b>), precipitates (<b>AgCl(s), BaSO<sub>4</sub>(s)</b>)</td></tr>
+        <tr><th><span class="nt">(l)</span></th><td><b>Pure liquid</b></td><td>Pure water (<b>H<sub>2</sub>O(l)</b>), liquid bromine (<b>Br<sub>2</sub>(l)</b>), molten ionic electrolytes (<b>PbBr<sub>2</sub>(l)</b>)</td></tr>
+        <tr><th><span class="nt">(g)</span></th><td><b>Gas</b></td><td>Diatomic gases (<b>H<sub>2</sub>(g), O<sub>2</sub>(g), N<sub>2</sub>(g), Cl<sub>2</sub>(g)</b>), gaseous oxides/hydrides (<b>CO<sub>2</sub>(g), NH<sub>3</sub>(g), SO<sub>2</sub>(g)</b>), steam (<b>H<sub>2</sub>O(g)</b>)</td></tr>
+        <tr><th><span class="nt">(aq)</span></th><td><b>Aqueous</b> (dissolved in water)</td><td>Dilute acids (<b>HCl(aq), H<sub>2</sub>SO<sub>4</sub>(aq), HNO<sub>3</sub>(aq)</b>), alkalis (<b>NaOH(aq)</b>), soluble salt solutions (<b>CuSO<sub>4</sub>(aq)</b>)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="key-box">
+    <div class="callout-tag">Three golden rules for balancing equations</div>
+    <ol style="margin-bottom:0">
+      <li><b>Know the 7 diatomic elements:</b> hydrogen (<b>H<sub>2</sub></b>), nitrogen (<b>N<sub>2</sub></b>), fluorine (<b>F<sub>2</sub></b>), oxygen (<b>O<sub>2</sub></b>), iodine (<b>I<sub>2</sub></b>), chlorine (<b>Cl<sub>2</sub></b>) and bromine (<b>Br<sub>2</sub></b>) always travel in pairs as free elements (<i><b>H</b>ave <b>N</b>o <b>F</b>ear <b>O</b>f <b>I</b>ce <b>C</b>old <b>B</b>eer</i>).</li>
+      <li><b>Only place whole-number coefficients IN FRONT of formulae:</b> a coefficient multiplies every atom in that formula (e.g. <b>2NH<sub>3</sub></b> contains <b>2 N</b> and <b>2 × 3 = 6 H</b>). Balance metals and polyatomic groups first, leaving free <b>O<sub>2</sub></b> or <b>H<sub>2</sub></b> until last.</li>
+      <li><b>NEVER change small subscripts</b> to force an equation to balance — changing <b>H<sub>2</sub>O</b> to <b>H<sub>2</sub>O<sub>2</sub></b> changes water into corrosive hydrogen peroxide!</li>
+    </ol>
+  </div>
+
+  <a class="linkcard" href="/interactive/balancing-equations/" target="_blank" rel="noopener">
+    <span class="ic">⚖️</span>
+    <span class="lt"><b>Interactive visualiser</b><span>Balancing Equations Visualiser — adjust coefficients and see atom counts balance live</span><small>/interactive/balancing-equations/ ↗</small></span>
+  </a>
+
+  <h3>Calculating relative formula mass (<span class="nt"><i>M</i><sub>r</sub></span>)</h3>
+  <p>The <b>relative formula mass (<i>M</i><sub>r</sub>)</b> of a substance (also called <i>relative molecular mass</i> for covalent molecules) is the <b>sum of the relative atomic masses (<i>A</i><sub>r</sub>) of all the atoms shown in its formula</b>. Because <i>A</i><sub>r</sub> values are relative ratios on the carbon-12 scale, <b><i>M</i><sub>r</sub> has NO units</b>:</p>
+
+  <div class="grid3" style="margin:12px 0">
+    <div class="mol-card" style="--mc:#0284c7">
+      <img decoding="async" loading="lazy" src="/lessons/assets/molecules/svg/h2o.svg" alt="Covalent water molecule H2O">
+      <b>Water · H<sub>2</sub>O</b>
+      <span>(2 × 1) + 16 = <b>18</b></span>
+    </div>
+    <div class="mol-card" style="--mc:#15803d">
+      <img decoding="async" loading="lazy" src="/lessons/assets/molecules/svg/c2h5oh.svg" alt="Ethanol molecule C2H5OH">
+      <b>Ethanol · C<sub>2</sub>H<sub>5</sub>OH</b>
+      <span>(2 × 12) + (6 × 1) + 16 = <b>46</b></span>
+    </div>
+    <div class="mol-card" style="--mc:#c8001e">
+      <img decoding="async" loading="lazy" src="img/pptx-rust-powder.webp" alt="Red-brown iron(III) oxide powder Fe2O3" style="mix-blend-mode:multiply">
+      <b>Iron(III) oxide · Fe<sub>2</sub>O<sub>3</sub></b>
+      <span>(2 × 56) + (3 × 16) = <b>160</b></span>
+    </div>
+  </div>
+
+  <div class="worked">
+    <div class="callout-tag">Worked example — Brackets in formulae &amp; state-symbol equations</div>
+    <p style="margin-top:4px"><b>Question:</b> (a) Calculate the relative formula mass (<i>M</i><sub>r</sub>) of calcium hydroxide, <b>Ca(OH)<sub>2</sub></b> (<i>A</i><sub>r</sub>: Ca = 40, O = 16, H = 1). (b) Write a balanced symbol equation, including state symbols, for aqueous calcium hydroxide reacting with dilute hydrochloric acid to form aqueous calcium chloride and water.</p>
+    <ol>
+      <li><b>(a) Multiply everything inside the brackets by the subscript outside:</b> in <b>Ca(OH)<sub>2</sub></b>, the subscript <b>2</b> doubles both O and H (1 Ca, 2 O, 2 H) → <i>M</i><sub>r</sub> = 40 + 2 × (16 + 1) = 40 + 34 = <b>74</b> (no units!).</li>
+      <li><b>(b) Write correct formulae + states first:</b> Ca(OH)<sub>2</sub>(aq) + HCl(aq) → CaCl<sub>2</sub>(aq) + H<sub>2</sub>O(l).</li>
+      <li><b>Balance Cl and H/O using coefficients:</b> 2 Cl on the right needs <b>2HCl</b> on the left, giving 4 H and 2 O → <b>2H<sub>2</sub>O</b> on the right:<br><b>Ca(OH)<sub>2</sub>(aq) + 2HCl(aq) → CaCl<sub>2</sub>(aq) + 2H<sub>2</sub>O(l)</b>.</li>
+    </ol>
+    <details class="your-turn">
+      <summary>Now you try: (a) calculate the Mr of ammonium sulfate, (NH₄)₂SO₄ (Ar: N = 14, H = 1, S = 32, O = 16), and (b) balance Al(s) + O₂(g) → Al₂O₃(s)</summary>
+      <div class="yt-ans">
+        <b>(a)</b> Inside <b>(NH<sub>4</sub>)</b>: 14 + (4 × 1) = 18. Double for <b>(NH<sub>4</sub>)<sub>2</sub></b> → 2 × 18 = 36. Add S (32) + 4 O (4 × 16 = 64): 36 + 32 + 64 = <b>132</b>.<br>
+        <b>(b)</b> Odd/even oxygen (2 vs 3) balances at 6 O atoms (<b>3O<sub>2</sub></b> and <b>2Al<sub>2</sub>O<sub>3</sub></b>), needing <b>4Al</b>:<br>
+        <b>4Al(s) + 3O<sub>2</sub>(g) → 2Al<sub>2</sub>O<sub>3</sub>(s)</b>.
+      </div>
+    </details>
+  </div>
+
+  <div class="mistake-box">
+    <div class="callout-tag">Examiner warning — Two easy marks lost on <i>M</i><sub>r</sub> and state symbols</div>
+    <p style="margin-bottom:0"><b>1. Never write “g” after <i>M</i><sub>r</sub>:</b> relative formula mass is dimensionless (write <b>74</b>, never “74 g” — grams only apply to the mass of <i>one mole</i>).<br>
+    <b>2. Pure water is <code>H₂O(l)</code>, NEVER <code>H₂O(aq)</code>:</b> <code>(aq)</code> means dissolved <i>in</i> water; liquid water itself is a pure liquid <code>(l)</code> (or <code>(g)</code> when formed as steam).</p>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 3 done</span></div>
+    <div class="mq" data-a="2" data-why="In Mg(NO₃)₂, the subscript 2 outside the bracket multiplies both N and O₃: 24 + 2 × (14 + 3×16) = 24 + 2 × 62 = 148 (no units).">
+      <div class="mq-stem">1. What is the relative formula mass (<i>M</i><sub>r</sub>) of magnesium nitrate, <b>Mg(NO<sub>3</sub>)<sub>2</sub></b>? (<i>A</i><sub>r</sub>: Mg = 24, N = 14, O = 16)</div>
+      <div class="mq-opts cols2">
+        <button>86</button>
+        <button>134</button>
+        <button>148</button>
+        <button>172 g</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="1" data-why="N₂ + 3H₂ → 2NH₃ gives 2 N atoms and 6 H atoms on both sides without altering any chemical formula.">
+      <div class="mq-stem">2. Which equation is correctly balanced for the synthesis of ammonia from nitrogen and hydrogen?</div>
+      <div class="mq-opts cols2">
+        <button>N<sub>2</sub> + H<sub>2</sub> → N<sub>2</sub>H<sub>2</sub></button>
+        <button>N<sub>2</sub>(g) + 3H<sub>2</sub>(g) → 2NH<sub>3</sub>(g)</button>
+        <button>2N(g) + 3H<sub>2</sub>(g) → 2NH<sub>3</sub>(g)</button>
+        <button>N<sub>2</sub>(g) + 2H<sub>3</sub>(g) → 2NH<sub>3</sub>(g)</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="3" data-why="Barium sulfate is an insoluble solid precipitate (s), sodium chloride stays dissolved in water (aq), and pure water is (l).">
+      <div class="mq-stem">3. When aqueous barium chloride and aqueous sodium sulfate are mixed, a white precipitate of barium sulfate forms in sodium chloride solution. What is the state symbol of <b>BaSO<sub>4</sub></b>?</div>
+      <div class="mq-opts cols2">
+        <button>(aq)</button>
+        <button>(l)</button>
+        <button>(g)</button>
+        <button>(s)</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== STEP 2 (WHOLE-PAGE DA) ==================== -->
+<section class="step da-only" id="moles" data-toc="The mole">
+  <h2>The mole &amp; mass–mole calculations <span class="spec">1.27</span><span class="spec">1.28</span></h2>
+  <p>Atoms and molecules are far too tiny to count one by one, so chemists use the <b>mole (mol)</b> as the SI counting unit for the <b>amount of substance</b> — just as “1 dozen” always means 12 items, <b>1 mole</b> always contains <b>6.02 × 10<sup>23</sup> particles</b> (Avogadro's constant).</p>
+
+  <div class="grid2" style="align-items:stretch">
+    <figure class="pic cover" style="margin:0">
+      <img decoding="async" loading="lazy" src="img/pptx-one-mole-beakers.webp" alt="Six laboratory beakers each holding one mole of sucrose, copper(II) sulfate, copper, sulfur, sodium chloride and mercury(II) oxide">
+      <figcaption><b>One mole of six different substances:</b> every beaker holds the exact same number of particles (6.02 × 10<sup>23</sup>), yet each weighs a different mass in grams.</figcaption>
+    </figure>
+    <figure class="pic cover" style="margin:0">
+      <img decoding="async" loading="lazy" src="img/pptx-one-mole-cubes.webp" alt="One-mole cubes of aluminium (27.0 g), copper (63.5 g), and carbon (12.0 g) beside a coin">
+      <figcaption><b>Mass of 1 mole = <i>A</i><sub>r</sub> or <i>M</i><sub>r</sub> in grams:</b> 1 mol of carbon weighs <b>12 g</b>, 1 mol of aluminium weighs <b>27 g</b>, and 1 mol of copper weighs <b>63.5 g</b>.</figcaption>
+    </figure>
+  </div>
+
+  <div class="eq-card learn" style="margin:14px 0">
+    <span class="eq-tag">Learn this equation · 1.28</span>
+    <div class="eq-words">amount in moles (mol) = <span class="eq-frac"><span>mass (g)</span><span>relative formula mass (<i>M</i><sub>r</sub> or <i>A</i><sub>r</sub>)</span></span></div>
+    <div class="eq-sym"><i>n</i> = <span class="eq-frac"><span><i>m</i></span><span><i>M</i><sub>r</sub></span></span></div>
+  </div>
+
+  <div class="key-box">
+    <div class="callout-tag">Algebraic rearrangements &amp; unit traps</div>
+    <ul style="margin-bottom:0">
+      <li><b>To find mass (g):</b> multiply both sides by <i>M</i><sub>r</sub> → <b><i>m</i> = <i>n</i> × <i>M</i><sub>r</sub></b>.</li>
+      <li><b>To find an unknown <i>M</i><sub>r</sub>:</b> rearrange to → <b><i>M</i><sub>r</sub> = <i>m</i> ÷ <i>n</i></b>.</li>
+      <li><b>Always convert mass to grams (g) first:</b> <b>1 kg = 1000 g</b> &nbsp;·&nbsp; <b>1 tonne = 1000 kg = 1 × 10<sup>6</sup> g</b> &nbsp;·&nbsp; <b>1 mg = 0.001 g</b>.</li>
+    </ul>
+  </div>
+
+  <div class="grid2" style="margin:12px 0;align-items:stretch">
+    <figure class="pic cover" style="margin:0">
+      <img decoding="async" loading="lazy" src="img/pptx-silver-bar.webp" alt="Solid 5000 g bullion bar of pure silver">
+      <figcaption><b>Mass → moles:</b> a 5.00 kg (<b>5000 g</b>) silver bar (<i>A</i><sub>r</sub> = 108) contains 5000 ÷ 108 = <b>46.3 mol</b> of Ag atoms.</figcaption>
+    </figure>
+    <figure class="pic cover" style="margin:0">
+      <img decoding="async" loading="lazy" src="img/pptx-pyrite.webp" alt="Golden cubic crystal of iron pyrite FeS2">
+      <figcaption><b>Moles → mass:</b> 6.0 mol of pyrite, <b>FeS<sub>2</sub></b> (<i>M</i><sub>r</sub> = 56 + 2×32 = 120), has mass 6.0 × 120 = <b>720 g</b>.</figcaption>
+    </figure>
+  </div>
+
+  <div class="worked">
+    <div class="callout-tag">Worked example — Converting between mass, moles and <i>M</i><sub>r</sub></div>
+    <p style="margin-top:4px"><b>Question:</b> (a) Calculate the amount, in moles, of calcium carbonate (<b>CaCO<sub>3</sub></b>) in <b>0.25 kg</b> of limestone (<i>A</i><sub>r</sub>: Ca = 40, C = 12, O = 16). (b) A <b>0.15 mol</b> sample of an unknown diatomic gas has a mass of <b>4.20 g</b>. Calculate its <i>M</i><sub>r</sub> and identify the gas.</p>
+    <ol>
+      <li><b>(a) Convert kg → g and find <i>M</i><sub>r</sub>:</b> <i>m</i> = 0.25 × 1000 = <b>250 g</b>. <i>M</i><sub>r</sub>(CaCO<sub>3</sub>) = 40 + 12 + (3 × 16) = <b>100</b>.</li>
+      <li><b>Apply <i>n</i> = <i>m</i> ÷ <i>M</i><sub>r</sub>:</b> <i>n</i> = 250 ÷ 100 = <b>2.50 mol</b>.</li>
+      <li><b>(b) Rearrange for <i>M</i><sub>r</sub>:</b> <i>M</i><sub>r</sub> = <i>m</i> ÷ <i>n</i> = 4.20 ÷ 0.15 = <b>28</b> → diatomic nitrogen gas, <b>N<sub>2</sub></b> (2 × 14 = 28).</li>
+    </ol>
+    <details class="your-turn">
+      <summary>Now you try: (a) find the moles in 11.0 g of CO₂ (Ar: C = 12, O = 16), and (b) find the mass of 0.40 mol of NaOH (Ar: Na = 23, O = 16, H = 1)</summary>
+      <div class="yt-ans">
+        <b>(a)</b> <i>M</i><sub>r</sub>(CO<sub>2</sub>) = 12 + (2 × 16) = 44 → <i>n</i> = 11.0 ÷ 44 = <b>0.25 mol</b>.<br>
+        <b>(b)</b> <i>M</i><sub>r</sub>(NaOH) = 23 + 16 + 1 = 40 → <i>m</i> = <i>n</i> × <i>M</i><sub>r</sub> = 0.40 × 40 = <b>16.0 g</b>.
+      </div>
+    </details>
+  </div>
+
+  <details class="beyond-block">
+    <summary><span class="tag-pill beyond">Beyond IGCSE</span> Molar gas volume (24 dm³) &amp; solution concentration (mol/dm³)</summary>
+    <div class="beyond-in">
+      <p>In extended chemistry courses, two extra mole bridges join <b><i>n</i> = <i>m</i> ÷ <i>M</i><sub>r</sub></b>:</p>
+      <ul style="margin-bottom:0">
+        <li><b>Molar volume of any gas at r.t.p. (20 °C, 1 atm):</b> 1 mole of <i>any</i> gas occupies <b>24 dm<sup>3</sup></b> (<b>24 000 cm<sup>3</sup></b>), so <b><i>n</i> = volume (dm<sup>3</sup>) ÷ 24</b>.</li>
+        <li><b>Solution concentration (titration bridge):</b> <b>concentration (mol/dm<sup>3</sup>) = moles (mol) ÷ volume (dm<sup>3</sup>)</b>, converting cm<sup>3</sup> → dm<sup>3</sup> by dividing by 1000.</li>
+      </ul>
+    </div>
+  </details>
+
+  <div class="mistake-box">
+    <div class="callout-tag">Examiner warning — Specify the species (`O` atoms vs `O₂` molecules)!</div>
+    <p style="margin-bottom:0"><b>16 g</b> of oxygen is 1.0 mol of oxygen <i>atoms</i> (O, <i>A</i><sub>r</sub> = 16), whereas 1.0 mol of oxygen <i>gas molecules</i> (<b>O<sub>2</sub></b>, <i>M</i><sub>r</sub> = 32) has a mass of <b>32 g</b> — so 16 g of O<sub>2</sub>(g) is 16 ÷ 32 = <b>0.50 mol of O<sub>2</sub> molecules</b>!</p>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq da-only" data-a="1" data-why="Mr(H₂O) = 2(1) + 16 = 18. Rearranging n = m ÷ Mr gives m = n × Mr = 3.0 × 18 = 54 g.">
+      <div class="mq-stem">1. What is the mass, in grams, of <b>3.0 mol</b> of water (<b>H<sub>2</sub>O</b>)? (<i>A</i><sub>r</sub>: H = 1, O = 16)</div>
+      <div class="mq-opts cols2">
+        <button>6.0 g</button>
+        <button>54 g</button>
+        <button>18 g</button>
+        <button>0.17 g</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq da-only" data-a="2" data-why="1 mole of any substance contains 6.02 × 10²³ particles. n(He) = 4÷4 = 1.0 mol; n(H₂O) = 18÷18 = 1.0 mol; so both contain 1.0 mol of particles.">
+      <div class="mq-stem">2. Which sample contains the <b>same number of particles</b> as <b>12 g of carbon</b> (<i>A</i><sub>r</sub> = 12)?</div>
+      <div class="mq-opts">
+        <button>12 g of magnesium (<i>A</i><sub>r</sub> = 24)</button>
+        <button>16 g of oxygen gas, O<sub>2</sub> (<i>M</i><sub>r</sub> = 32)</button>
+        <button>18 g of water molecules, H<sub>2</sub>O (<i>M</i><sub>r</sub> = 18)</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== STEP 3 (WHOLE-PAGE DA) ==================== -->
+<section class="step da-only" id="reacting-masses" data-toc="Reacting masses &amp; yield">
+  <h2>Reacting masses, limiting reactants &amp; percentage yield <span class="spec">1.29</span><span class="spec">1.30</span></h2>
+  <p>The big coefficients in a balanced equation tell you the exact <b>mole ratio</b> in which reactants are consumed and products are formed — letting you predict the maximum <b>theoretical yield</b> in grams and compare it against your <b>actual yield</b> on the balance.</p>
+
+  <div class="grid2" style="align-items:stretch">
+    <figure class="pic cover" style="margin:0">
+      <img decoding="async" loading="lazy" src="img/pptx-cuso4-blue.webp" alt="Bright blue copper(II) sulfate crystals collected in a laboratory dish">
+      <figcaption><b>Actual vs theoretical yield:</b> filtering and drying copper(II) sulfate crystals always recovers slightly less pure solid than the equation predicts (&lt; 100% yield).</figcaption>
+    </figure>
+    <figure class="pic cover" style="margin:0">
+      <img decoding="async" loading="lazy" src="img/pptx-burning-tube.webp" alt="High-temperature reaction glowing inside a laboratory glass tube">
+      <figcaption><b>Why yields fall short of 100%:</b> incomplete or reversible reactions, unwanted side reactions, and mechanical loss on filter paper or glassware.</figcaption>
+    </figure>
+  </div>
+
+  <div class="key-box">
+    <div class="callout-tag">The 3-step “Moles → Ratio → Mass” method &amp; limiting reactants</div>
+    <ol style="margin-bottom:0">
+      <li><b>Moles of known substance:</b> divide the given mass (in g) by its <i>M</i><sub>r</sub> (ignoring any balancing coefficient in front!).</li>
+      <li><b>Mole ratio from balanced equation:</b> use the balancing coefficients to scale from known moles to target moles. <i>If masses of BOTH reactants are given, calculate moles of both and check the ratio to spot the <b>limiting reactant</b> (the one that runs out first) — always calculate product moles from the limiting reactant, never the reactant in excess!</i></li>
+      <li><b>Mass of target substance:</b> multiply target moles by its single-formula <i>M</i><sub>r</sub> (<b><i>m</i> = <i>n</i> × <i>M</i><sub>r</sub></b>).</li>
+    </ol>
+  </div>
+
+  <div class="worked">
+    <div class="callout-tag">Worked example 1 — Reacting masses &amp; spotting the limiting reactant</div>
+    <p style="margin-top:4px"><b>Question:</b> <b>6.0 g</b> of magnesium (<i>A</i><sub>r</sub> = 24) is heated in a sealed vessel containing <b>6.4 g</b> of oxygen gas (<b>O<sub>2</sub></b>, <i>M</i><sub>r</sub> = 32): <b>2Mg(s) + O<sub>2</sub>(g) → 2MgO(s)</b>. Show which reactant is limiting and calculate the maximum mass of <b>MgO</b> (<i>M</i><sub>r</sub> = 40) formed.</p>
+    <div class="table-scroll" style="margin:10px 0">
+      <table class="cmp">
+        <thead><tr><th>Step</th><th>2Mg (<i>A</i><sub>r</sub> = 24)</th><th>O<sub>2</sub> (<i>M</i><sub>r</sub> = 32)</th><th>2MgO (<i>M</i><sub>r</sub> = 40)</th></tr></thead>
+        <tbody>
+          <tr><th>1. Mass given</th><td>6.0 g</td><td>6.4 g</td><td>? (to find)</td></tr>
+          <tr><th>2. Moles (<i>m</i> ÷ <i>M</i><sub>r</sub>)</th><td>6.0 ÷ 24 = <b>0.25 mol</b></td><td>6.4 ÷ 32 = <b>0.20 mol</b></td><td>—</td></tr>
+          <tr><th>3. Equation ratio (2 : 1 : 2)</th><td><b>0.25 mol (LIMITING)</b></td><td>Needs 0.125 mol (0.20 &gt; 0.125 → <b>excess</b>)</td><td>1 : 1 with Mg → <b>0.25 mol</b></td></tr>
+          <tr class="ans"><th>4. Theoretical mass (<i>n</i> × <i>M</i><sub>r</sub>)</th><td>All 6.0 g reacts</td><td>0.075 mol (2.4 g) left over</td><td>0.25 × 40 = <b>10.0 g MgO</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <details class="your-turn">
+      <summary>Now you try: calculate the maximum mass of calcium oxide, CaO (Mr = 56), formed by heating 25.0 g of CaCO₃ (Mr = 100): CaCO₃(s) → CaO(s) + CO₂(g)</summary>
+      <div class="yt-ans">
+        <b>1. Moles of CaCO<sub>3</sub>:</b> 25.0 ÷ 100 = <b>0.25 mol</b>.<br>
+        <b>2. Mole ratio:</b> 1 mol CaCO<sub>3</sub> → 1 mol CaO, so <b>0.25 mol CaO</b> forms.<br>
+        <b>3. Mass of CaO:</b> 0.25 × 56 = <b>14.0 g</b>.
+      </div>
+    </details>
+  </div>
+
+  <div class="eq-card learn" style="margin:14px 0">
+    <span class="eq-tag">Learn this equation · 1.30</span>
+    <div class="eq-words">percentage yield (%) = <span class="eq-frac"><span>actual yield (g)</span><span>theoretical yield (g)</span></span> × 100</div>
+  </div>
+
+  <h3>Three exam-approved reasons why percentage yield is less than 100%</h3>
+  <div class="prac-vars">
+    <div style="--pc:#c8001e"><b>1. Incomplete or reversible reaction</b>Not all reactant particles react (or products react backwards to re-form reactants).</div>
+    <div style="--pc:#d97706"><b>2. Mechanical / transfer losses</b>Some product remains stuck to beakers, is lost during pouring/filtration, or stays dissolved during crystallisation.</div>
+    <div style="--pc:#0284c7"><b>3. Unwanted side reactions</b>Competing reactions produce by-products (e.g. Mg reacting with N<sub>2</sub> in air to form Mg<sub>3</sub>N<sub>2</sub>).</div>
+  </div>
+
+  <div class="worked">
+    <div class="callout-tag">Worked example 2 — Calculating percentage yield</div>
+    <p style="margin-top:4px"><b>Question:</b> A student calculates a theoretical yield of <b>8.0 g</b> of dry copper(II) sulfate crystals, <b>CuSO<sub>4</sub>·5H<sub>2</sub>O</b>, from excess copper(II) oxide and dilute sulfuric acid. After filtering and drying on filter paper, they collect <b>6.0 g</b>. Calculate the percentage yield.</p>
+    <ol>
+      <li><b>Check smaller actual mass sits on top:</b> actual yield = <b>6.0 g</b>; theoretical yield = <b>8.0 g</b>.</li>
+      <li><b>Substitute:</b> % yield = (6.0 ÷ 8.0) × 100 = 0.75 × 100 = <b>75%</b>.</li>
+    </ol>
+    <details class="your-turn">
+      <summary>Now you try: heating 25.0 g of CaCO₃ has a theoretical yield of 14.0 g of CaO, and a student collects 11.9 g of CaO. Calculate the percentage yield</summary>
+      <div class="yt-ans">
+        <b>% yield</b> = (actual ÷ theoretical) × 100 = (11.9 ÷ 14.0) × 100 = <b>85%</b>.
+      </div>
+    </details>
+  </div>
+
+  <div class="mistake-box">
+    <div class="callout-tag">Examiner warning — Don't double-count balancing numbers or wet crystals!</div>
+    <p style="margin-bottom:0"><b>1. Never multiply <i>M</i><sub>r</sub> by the balancing coefficient:</b> in <b>2Mg + O<sub>2</sub> → 2MgO</b>, use <i>M</i><sub>r</sub>(MgO) = <b>40</b> (not 80!) because the <b>2 : 2</b> coefficient ratio is already used in Step 2.<br>
+    <b>2. Apparent yield &gt; 100%:</b> a pure dry product can never exceed 100% yield — if a student obtains 108% yield of crystals, the crystals were <b>not dried completely</b> (water adds extra mass).</p>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 3 done</span></div>
+    <div class="mq da-only" data-a="2" data-why="n(Fe₂O₃) = 32.0 ÷ 160 = 0.20 mol. From Fe₂O₃ + 3CO → 2Fe + 3CO₂, 1 mol Fe₂O₃ gives 2 mol Fe, so 0.20 × 2 = 0.40 mol Fe → 0.40 × 56 = 22.4 g.">
+      <div class="mq-stem">1. What maximum mass of iron (<i>A</i><sub>r</sub> = 56) can be extracted from <b>32.0 g</b> of <b>Fe<sub>2</sub>O<sub>3</sub></b> (<i>M</i><sub>r</sub> = 160)? &nbsp;(<b>Fe<sub>2</sub>O<sub>3</sub> + 3CO → 2Fe + 3CO<sub>2</sub></b>)</div>
+      <div class="mq-opts cols2">
+        <button>11.2 g</button>
+        <button>16.0 g</button>
+        <button>22.4 g</button>
+        <button>44.8 g</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq da-only" data-a="0" data-why="% yield = (actual ÷ theoretical) × 100 = (1.4 ÷ 2.0) × 100 = 70%.">
+      <div class="mq-stem">2. A reaction has a theoretical yield of <b>2.0 g</b> and produces <b>1.4 g</b> of pure product. What is the percentage yield?</div>
+      <div class="mq-opts cols2">
+        <button>70%</button>
+        <button>143%</button>
+        <button>30%</button>
+        <button>2.8%</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq da-only" data-a="1" data-why="If crystals are still damp with water or solvent when weighed, the extra mass of water makes actual mass exceed theoretical dry mass (> 100%).">
+      <div class="mq-stem">3. After preparing hydrated copper(II) sulfate crystals, a student calculates a percentage yield of <b>114%</b>. What is the most likely explanation?</div>
+      <div class="mq-opts">
+        <button>Some product stayed dissolved in the filtrate during filtration</button>
+        <button>The crystals were still wet with water when weighed on the balance</button>
+        <button>The reaction between copper(II) oxide and sulfuric acid was incomplete</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== STEP 4 (WHOLE-PAGE DA) ==================== -->
+<section class="step da-only" id="empirical" data-toc="Empirical &amp; hydrated">
+  <h2>Empirical formulae, molecular formulae &amp; water of crystallisation <span class="spec">1.31</span><span class="spec">1.32</span><span class="spec">1.33</span></h2>
+  <p>Elemental analysis of white glucose sugar reveals carbon, hydrogen and oxygen in a <b>1 : 2 : 1</b> atom ratio (<b>CH<sub>2</sub>O</b>) — its <b>empirical formula</b> — whereas every real glucose molecule actually contains six times as many atoms (<b>C<sub>6</sub>H<sub>12</sub>O<sub>6</sub></b>), its <b>molecular formula</b>.</p>
+
+  <div class="grid3" style="align-items:stretch">
+    <figure class="pic" style="margin:0">
+      <img decoding="async" loading="lazy" src="img/pptx-sugar-spoon.webp" alt="Crystalline white glucose sugar on a spoon" style="max-height:165px;object-fit:contain;mix-blend-mode:multiply">
+      <figcaption><b>Glucose crystals:</b> 40.0% C, 6.7% H, 53.3% O by mass → simplest ratio <b>CH<sub>2</sub>O</b>.</figcaption>
+    </figure>
+    <figure class="pic" style="margin:0">
+      <img decoding="async" loading="lazy" src="/lessons/assets/molecules/svg/glucose.svg" alt="Glucose molecule C6H12O6 ring structure" style="max-height:165px;object-fit:contain">
+      <figcaption><b>Molecular formula C<sub>6</sub>H<sub>12O<sub>6</sub></sub>:</b> actual <i>M</i><sub>r</sub> = 180 (6 × empirical <i>M</i><sub>r</sub> of 30).</figcaption>
+    </figure>
+    <figure class="pic cover" style="margin:0">
+      <img decoding="async" loading="lazy" src="img/pptx-salt-crystal.webp" alt="Cubic ionic salt crystal lattice">
+      <figcaption><b>Giant ionic lattices (e.g. NaCl, MgCl<sub>2</sub>):</b> always written using their simplest <b>empirical formula</b>.</figcaption>
+    </figure>
+  </div>
+
+  <div class="table-scroll" style="margin-top:14px">
+    <table class="cmp">
+      <thead><tr><th>Term</th><th>Exact Edexcel IGCSE definition (1.32)</th><th>Examples</th></tr></thead>
+      <tbody>
+        <tr><th>Empirical formula</th><td>The <b>simplest whole-number ratio</b> of atoms (or ions) of each element present in a compound.</td><td><b>CH<sub>2</sub>O</b> (for glucose), <b>CH<sub>2</sub></b> (for ethene/propene), <b>MgO</b>, <b>Fe<sub>2</sub>O<sub>3</sub></b></td></tr>
+        <tr><th>Molecular formula</th><td>The <b>actual number of atoms</b> of each element present in a single molecule of a compound.</td><td><b>C<sub>6</sub>H<sub>12</sub>O<sub>6</sub></b> (glucose), <b>C<sub>2</sub>H<sub>4</sub></b> (ethene), <b>C<sub>3</sub>H<sub>6</sub></b> (propene), <b>H<sub>2</sub>O<sub>2</sub></b> (empirical <b>HO</b>)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="worked">
+    <div class="callout-tag">Worked example 1 — Finding empirical &amp; molecular formulae by the 4-row table</div>
+    <p style="margin-top:4px"><b>Question:</b> (a) <b>0.96 g</b> of magnesium (<i>A</i><sub>r</sub> = 24) combines completely with <b>2.84 g</b> of chlorine (<i>A</i><sub>r</sub> = 35.5). Find the empirical formula. (b) An alkene has empirical formula <b>CH<sub>2</sub></b> and relative molecular mass <b><i>M</i><sub>r</sub> = 42</b>. Find its molecular formula.</p>
+    <div class="table-scroll" style="margin:10px 0">
+      <table class="cmp">
+        <thead><tr><th>Table step</th><th>Mg (<i>A</i><sub>r</sub> = 24)</th><th>Cl (<i>A</i><sub>r</sub> = 35.5)</th></tr></thead>
+        <tbody>
+          <tr><th>1. Mass (g) or percentage (%)</th><td>0.96</td><td>2.84</td></tr>
+          <tr><th>2. Divide by <i>A</i><sub>r</sub> (moles)</th><td>0.96 ÷ 24 = <b>0.040</b></td><td>2.84 ÷ 35.5 = <b>0.080</b></td></tr>
+          <tr><th>3. Divide by smallest mole value (0.040)</th><td>0.040 ÷ 0.040 = <b>1</b></td><td>0.080 ÷ 0.040 = <b>2</b></td></tr>
+          <tr class="ans"><th>4. Whole-number ratio → empirical formula</th><td colspan="2">1 : 2 &nbsp;→&nbsp; <b>MgCl<sub>2</sub></b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-bottom:6px"><b>(b) Empirical → molecular multiplier:</b> empirical <i>M</i><sub>r</sub>(CH<sub>2</sub>) = 12 + 2(1) = <b>14</b>. Multiplier = actual <i>M</i><sub>r</sub> ÷ empirical <i>M</i><sub>r</sub> = 42 ÷ 14 = <b>3</b> → multiply every subscript by 3 → <b>C<sub>3</sub>H<sub>6</sub></b>.</p>
+    <details class="your-turn">
+      <summary>Now you try: an oxide of iron contains 70.0% iron (Ar = 56) and 30.0% oxygen (Ar = 16) by mass. Calculate its empirical formula</summary>
+      <div class="yt-ans">
+        <b>1. Treat % as mass in 100 g:</b> Fe = 70.0 g, O = 30.0 g.<br>
+        <b>2. Divide by <i>A</i><sub>r</sub>:</b> Fe = 70.0 ÷ 56 = <b>1.25 mol</b>; O = 30.0 ÷ 16 = <b>1.875 mol</b>.<br>
+        <b>3. Divide by smallest (1.25):</b> Fe = <b>1</b>; O = 1.875 ÷ 1.25 = <b>1.5</b>.<br>
+        <b>4. Clear the .5 decimal by multiplying BOTH by 2:</b> 1 × 2 = 2 Fe and 1.5 × 2 = 3 O → <b>Fe<sub>2</sub>O<sub>3</sub></b>!
+      </div>
+    </details>
+  </div>
+
+  <h3>Finding <span class="nt"><i>x</i></span> in hydrated salts (<span class="nt">water of crystallisation</span>)</h3>
+  <p><b>Hydrated salts</b> (such as blue <b>CuSO<sub>4</sub>·5H<sub>2</sub>O</b> or Epsom salts <b>MgSO<sub>4</sub>·7H<sub>2</sub>O</b>) contain a fixed mole ratio of water molecules chemically locked inside their crystal lattice, separated in the formula by a raised dot (<b>·</b>). Heating a weighed hydrated crystal drives off steam to leave dry <b>anhydrous salt</b> — always reheat, cool and reweigh until two readings match (<b>heating to constant mass</b>) to be sure <i>all</i> water of crystallisation has escaped.</p>
+
+  <div class="worked">
+    <div class="callout-tag">Worked example 2 — Finding <i>x</i> in MgSO<sub>4</sub>·<i>x</i>H<sub>2</sub>O</div>
+    <p style="margin-top:4px"><b>Question:</b> <b>4.92 g</b> of hydrated magnesium sulfate, <b>MgSO<sub>4</sub>·<i>x</i>H<sub>2</sub>O</b>, is heated to constant mass, leaving <b>2.40 g</b> of anhydrous <b>MgSO<sub>4</sub></b> (<i>M</i><sub>r</sub> = 120). Find the value of <b><i>x</i></b> (<i>M</i><sub>r</sub> of H<sub>2</sub>O = 18).</p>
+    <div class="table-scroll" style="margin:10px 0">
+      <table class="cmp">
+        <thead><tr><th>Table step</th><th>Anhydrous MgSO<sub>4</sub> (<i>M</i><sub>r</sub> = 120)</th><th>H<sub>2</sub>O lost (<i>M</i><sub>r</sub> = 18)</th></tr></thead>
+        <tbody>
+          <tr><th>1. Mass (g)</th><td>2.40 g</td><td>4.92 − 2.40 = <b>2.52 g</b></td></tr>
+          <tr><th>2. Divide by <i>M</i><sub>r</sub> (moles)</th><td>2.40 ÷ 120 = <b>0.020 mol</b></td><td>2.52 ÷ 18 = <b>0.140 mol</b></td></tr>
+          <tr><th>3. Divide by moles of anhydrous salt</th><td>0.020 ÷ 0.020 = <b>1</b></td><td>0.140 ÷ 0.020 = <b>7</b></td></tr>
+          <tr class="ans"><th>4. Formula &amp; value of <i>x</i></th><td colspan="2"><b><i>x</i> = 7</b> &nbsp;(<b>MgSO<sub>4</sub>·7H<sub>2</sub>O</b>)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <details class="your-turn">
+      <summary>Now you try: 12.50 g of blue CuSO₄·xH₂O is heated to constant mass, leaving 8.00 g of white anhydrous CuSO₄ (Mr = 160). Calculate x</summary>
+      <div class="yt-ans">
+        <b>1. Mass of H<sub>2</sub>O lost:</b> 12.50 − 8.00 = <b>4.50 g</b>.<br>
+        <b>2. Moles:</b> <i>n</i>(CuSO<sub>4</sub>) = 8.00 ÷ 160 = <b>0.050 mol</b>; &nbsp;<i>n</i>(H<sub>2</sub>O) = 4.50 ÷ 18 = <b>0.250 mol</b>.<br>
+        <b>3. Ratio:</b> 0.250 ÷ 0.050 = <b>5</b> → <b><i>x</i> = 5</b> (<b>CuSO<sub>4</sub>·5H<sub>2</sub>O</b>).
+      </div>
+    </details>
+  </div>
+
+  <div class="mistake-box">
+    <div class="callout-tag">Examiner warning — Never round `.5` or `.33`, and divide water by `18`!</div>
+    <p style="margin-bottom:0"><b>1. Decimal mole ratios:</b> if dividing by the smallest gives <b>1 : 1.5</b>, multiply both by <b>2</b> (→ 2 : 3); if <b>1 : 1.33</b> or <b>1 : 1.67</b>, multiply both by <b>3</b> (→ 3 : 4 or 3 : 5). Only round values within ±0.05 of an integer (e.g. 1.98 → 2).<br>
+    <b>2. Water of crystallisation:</b> divide the mass lost by <b>18</b> (<i>M</i><sub>r</sub> of H<sub>2</sub>O), never 16, and divide the dry residue mass by the <i>anhydrous</i> salt's <i>M</i><sub>r</sub>!</p>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 3 done</span></div>
+    <div class="mq da-only" data-a="2" data-why="Divide subscripts of C₄H₈O₂ by their highest common factor (2) to obtain the simplest whole-number ratio: C₂H₄O.">
+      <div class="mq-stem">1. Butanoic acid has the molecular formula <b>C<sub>4</sub>H<sub>8</sub>O<sub>2</sub></b>. What is its <b>empirical formula</b>?</div>
+      <div class="mq-opts cols2">
+        <button>CH<sub>2</sub>O</button>
+        <button>C<sub>4</sub>H<sub>8</sub>O<sub>2</sub></button>
+        <button>C<sub>2</sub>H<sub>4</sub>O</button>
+        <button>CHO</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq da-only" data-a="1" data-why="Heating to constant mass ensures the decomposition is complete and every last water molecule has escaped from the crystal lattice.">
+      <div class="mq-stem">2. Why must hydrated crystals be heated, cooled and reweighed repeatedly until they reach <b>constant mass</b>?</div>
+      <div class="mq-opts">
+        <button>To evaporate some of the anhydrous salt so the ratio simplifies</button>
+        <button>To make sure all the water of crystallisation has been driven off completely</button>
+        <button>To allow oxygen from the air to combine with the anhydrous salt</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div data-comp="dq" data-id="C1.33-d1" data-seed="105331"></div>
+  </div>
+</section>
+
+<!-- ==================== STEP 5 (WHOLE-PAGE DA) ==================== -->
+<section class="step da-only" id="oxide-practicals" data-toc="Oxide practicals">
+  <h2>Practical: Finding the formula of a metal oxide <span class="spec">1.31</span><span class="spec">1.36</span><span class="chip">practical</span></h2>
+  <p>Which laboratory method finds a metal oxide's empirical formula depends on the <b>reactivity series</b>: reactive metals like <b>magnesium</b> are <b>burned in oxygen inside a crucible</b> (measuring mass gained), whereas unreactive oxides like <b>copper(II) oxide</b> are <b>reduced in a stream of hydrogen or methane gas</b> (measuring mass lost).</p>
+
+  <div class="grid2" style="align-items:stretch">
+    <figure class="pic" style="margin:0">
+      <img decoding="async" loading="lazy" src="img/c1e-crucible.webp" alt="Porcelain crucible with coiled magnesium ribbon heated on a pipe-clay triangle over a Bunsen flame while tongs briefly lift the lid">
+      <figcaption><b>Method A — Combustion (Mg → MgO):</b> crucible on a pipe-clay triangle; lift lid briefly with tongs so O<sub>2</sub> enters without losing white MgO smoke.</figcaption>
+    </figure>
+    <figure class="pic" style="margin:0">
+      <img decoding="async" loading="lazy" src="img/c1e-cuo-reduction.webp" alt="Horizontal combustion tube reducing black CuO to pink-brown copper in a stream of reducing gas with excess gas burning at the exit jet">
+      <figcaption><b>Method B — Reduction (CuO → Cu):</b> black CuO heated in reducing gas (H<sub>2</sub> or CH<sub>4</sub>) turns pink-brown Cu; excess flammable gas burns safely at the exit jet.</figcaption>
+    </figure>
+  </div>
+
+  <div class="lab-card" style="margin:14px 0">
+    <div class="lab-card-head">
+      <img decoding="async" loading="lazy" src="img/pptx-crucible-masses.webp" alt="Laboratory mass table for crucible, magnesium and magnesium oxide">
+      <b>Practical 1.36A — Empirical formula of magnesium oxide by combustion</b>
+    </div>
+    <ol style="margin:6px 0 6px 20px;font-size:15px">
+      <li>Clean a 10–15 cm strip of magnesium ribbon with <b>emery paper</b> (removes surface oxide), coil loosely so air reaches all surfaces, and record: <b>(1) mass of empty crucible + lid</b>, then <b>(2) mass of crucible + lid + Mg</b>.</li>
+      <li>Heat strongly on a <b>pipe-clay triangle</b> with the lid on. Use tongs to <b>lift the lid briefly every few seconds</b> to admit fresh <b>oxygen (O<sub>2</sub>)</b>, replacing it immediately so <b>white MgO smoke cannot escape</b>.</li>
+      <li>Reheat, allow to cool, and reweigh until two consecutive readings match (<b>constant mass</b>) → record <b>(3) final mass of crucible + lid + MgO</b>.</li>
+    </ol>
+  </div>
+
+  <div class="lab-card" style="margin:14px 0">
+    <div class="lab-card-head">
+      <img decoding="async" loading="lazy" src="img/pptx-reactor.webp" alt="Reaction apparatus icon">
+      <b>Practical 1.36B — Empirical formula of copper(II) oxide by reduction</b>
+    </div>
+    <ol style="margin:6px 0 6px 20px;font-size:15px">
+      <li>Weigh <b>(1) empty dry combustion tube</b>, add black copper(II) oxide powder, and weigh <b>(2) tube + CuO</b>.</li>
+      <li><b>Flush the tube with reducing gas (H<sub>2</sub> or CH<sub>4</sub>) for 15–20 s BEFORE lighting</b> the exit pilot jet and heating the CuO (lighting a mixture of H<sub>2</sub>/CH<sub>4</sub> and air explodes!). Reaction: <b>CuO(s) + H<sub>2</sub>(g) → Cu(s) + H<sub>2</sub>O(g)</b> (<b>black → pink-brown</b>).</li>
+      <li>Heat to constant mass. When turning off the Bunsen burner, <b>keep the reducing gas flowing until the tube has cooled completely to room temperature</b> so hot copper cannot <b>re-oxidise in air</b> back to black CuO, then weigh <b>(3) tube + Cu</b>.</li>
+    </ol>
+  </div>
+
+  <div class="prac-vars">
+    <div style="--pc:#c8001e"><b>Why lift crucible lid briefly?</b>Lets <b>oxygen enter</b> so all Mg reacts, while keeping the lid on most of the time prevents <b>loss of white MgO smoke</b>.</div>
+    <div style="--pc:#0284c7"><b>Why flush CuO tube first?</b>Expels air before lighting so flammable H<sub>2</sub> or CH<sub>4</sub> cannot form an <b>explosive gas–air mixture</b> inside hot glass.</div>
+    <div style="--pc:#15803d"><b>Why cool Cu under gas stream?</b>Prevents hot pink-brown copper reacting with oxygen in incoming air and <b>re-oxidising back to CuO</b>.</div>
+  </div>
+
+  <div class="worked">
+    <div class="callout-tag">Worked example — Calculating empirical formula from crucible weighings</div>
+    <p style="margin-top:4px"><b>Question:</b> A student records: empty crucible + lid = <b>25.10 g</b>; crucible + lid + clean Mg = <b>25.58 g</b>; crucible + lid + white solid at constant mass = <b>25.90 g</b>. Determine the empirical formula of magnesium oxide (<i>A</i><sub>r</sub>: Mg = 24, O = 16).</p>
+    <ol>
+      <li><b>Subtract to isolate element masses:</b><br>Mass of <b>Mg</b> = 25.58 − 25.10 = <b>0.48 g</b>.<br>Mass of <b>O gained</b> = 25.90 − 25.58 = <b>0.32 g</b>.</li>
+      <li><b>Convert both to moles (÷ <i>A</i><sub>r</sub>):</b> <i>n</i>(Mg) = 0.48 ÷ 24 = <b>0.020 mol</b>; &nbsp;<i>n</i>(O) = 0.32 ÷ 16 = <b>0.020 mol</b>.</li>
+      <li><b>Divide by smallest (0.020):</b> 1 : 1 → empirical formula = <b>MgO</b>.</li>
+    </ol>
+    <details class="your-turn">
+      <summary>Now you try: in a CuO reduction, empty tube = 31.20 g; tube + black CuO = 33.20 g; tube + cooled pink Cu = 32.80 g. Find the empirical formula (Ar: Cu = 64, O = 16)</summary>
+      <div class="yt-ans">
+        <b>1. Mass of Cu left:</b> 32.80 − 31.20 = <b>1.60 g</b> (never use 33.20 − 31.20 = 2.00 g, that is CuO!).<br>
+        <b>2. Mass of O removed:</b> 33.20 − 32.80 = <b>0.40 g</b>.<br>
+        <b>3. Moles:</b> <i>n</i>(Cu) = 1.60 ÷ 64 = <b>0.025 mol</b>; &nbsp;<i>n</i>(O) = 0.40 ÷ 16 = <b>0.025 mol</b> → 1 : 1 → <b>CuO</b>.
+      </div>
+    </details>
+  </div>
+
+  <div class="mistake-box">
+    <div class="callout-tag">Examiner warning — Subtraction traps &amp; error direction</div>
+    <p style="margin-bottom:0"><b>1. In CuO reduction, subtract carefully:</b> <code>mass of Cu = (tube + Cu) − (empty tube)</code>, whereas <code>mass of O = (tube + CuO) − (tube + Cu)</code>.<br>
+    <b>2. Predicting how lab errors shift the ratio:</b> if white MgO smoke escapes with the lid off, final mass is <b>too low</b> → calculated mass/moles of O are <b>too small</b>. If gas stops early while Cu is hot, some Cu re-oxidises → final mass is <b>too high</b> → calculated O lost is <b>too small</b>.</p>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 3 done</span></div>
+    <div class="mq da-only" data-a="1" data-why="Keeping the reducing gas flowing prevents air entering while the copper is hot, stopping the hot pink-brown copper from re-oxidising back into black copper(II) oxide.">
+      <div class="mq-stem">1. In the reduction of copper(II) oxide with hydrogen, why must hydrogen gas continue flowing over the solid <b>after</b> the Bunsen burner is turned off until cool?</div>
+      <div class="mq-opts">
+        <button>To burn off any remaining copper atoms in the tube</button>
+        <button>To stop hot copper reacting with oxygen in the air and re-oxidising to CuO</button>
+        <button>To evaporate condensed water from the outside of the clamp stand</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq da-only" data-a="0" data-why="Leaving the lid off completely lets white MgO smoke escape into the room, reducing the final weighed mass so the calculated mass of combined oxygen is too low.">
+      <div class="mq-stem">2. A student heats magnesium ribbon in an <b>open crucible with no lid</b> and sees clouds of white smoke escape. How does this affect the calculated mass of oxygen?</div>
+      <div class="mq-opts">
+        <button>Calculated mass of oxygen is too low because white MgO smoke was lost</button>
+        <button>Calculated mass of oxygen is too high because extra air entered</button>
+        <button>It has no effect provided the magnesium burns with a white flame</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div data-comp="dq" data-id="C1.36-d1" data-seed="105361"></div>
+  </div>
+</section>
+
+<!-- ==================== STEP 6: SUMMARY & TEST ==================== -->
+<section class="step" id="check" data-toc="Summary &amp; test">
+  <h2>Summary &amp; end-of-topic test</h2>
+  <div class="summary-box">
+    <div class="callout-tag">Topic summary — the big picture</div>
+    <ul class="pts">
+      <li><b>Balanced equations, state symbols &amp; <i>M</i><sub>r</sub> (1.25, 1.26):</b> use <b>(s), (l), (g), (aq)</b> and balance solely with front <b>coefficients</b> (never alter subscripts; remember the 7 diatomics <b>H<sub>2</sub>, N<sub>2</sub>, F<sub>2</sub>, O<sub>2</sub>, I<sub>2</sub>, Cl<sub>2</sub>, Br<sub>2</sub></b>). Relative formula mass <b><i>M</i><sub>r</sub></b> sums every atom's <i>A</i><sub>r</sub> (multiply everything inside brackets by the outer subscript) and has <b>no units</b>.</li>
+      <li class="da-only"><b>The mole, reacting masses &amp; % yield (1.27–1.30, DA):</b> <b><i>n</i> = <i>m</i> ÷ <i>M</i><sub>r</sub></b> (mass in <b>g</b>; 1 mol = 6.02 × 10<sup>23</sup> particles). Solve reacting masses via <b>Moles → Ratio → Mass</b> (using the <b>limiting reactant</b>). <b>% yield = (actual ÷ theoretical) × 100</b>; yields are &lt; 100% due to incomplete/reversible reactions, transfer/filtration losses, and side reactions.</li>
+      <li class="da-only"><b>Empirical, molecular &amp; hydrated formulae (1.31–1.33, DA):</b> <b>empirical formula</b> = simplest whole-number atom ratio (<b>Mass or % → ÷ <i>A</i><sub>r</sub> → ÷ smallest → clear .5/.33</b>); <b>molecular formula</b> = actual atoms per molecule (multiplier = actual <i>M</i><sub>r</sub> ÷ empirical <i>M</i><sub>r</sub>). For hydrated salts (e.g. <b>CuSO<sub>4</sub>·5H<sub>2</sub>O</b>), heat to <b>constant mass</b> and compare moles of anhydrous salt : H<sub>2</sub>O lost (÷ 18).</li>
+      <li class="da-only"><b>Metal oxide practicals (1.36, DA):</b> <b>MgO crucible combustion</b> — clean Mg, lift lid briefly to let O<sub>2</sub> in without losing white MgO smoke, heat to constant mass. <b>CuO gas reduction</b> — flush air out before lighting, reduce black CuO → pink-brown Cu, and keep gas flowing while cooling so hot copper cannot re-oxidise.</li>
+    </ul>
+  </div>
+
+  <h3 class="test-head" style="margin-top:20px">End-of-topic test</h3>
+  <p style="margin-bottom:12px">Test yourself one question at a time without looking back — answer each question to unlock the next, or tap <b>Show all</b>.</p>
+  <div id="qs"></div>
+
+  <h3 style="margin-top:24px">Exam-style questions</h3>
+  <p class="cap">Write your answer to each part before opening the mark scheme, then tick every mark point you earned.</p>
+  <div data-comp="examq" data-topic="C1e" data-ids="C1e-01,C1e-02,C1e-03,C1e-04,C1e-05,C1e-06"></div>
+
+  <div class="da-only">
+    <h3>Diagram questions</h3>
+    <p class="cap">Click an answer, then press <b>↻ Another example</b> to generate a fresh question.</p>
+    <div data-comp="dq" data-id="C1.36-d2" data-seed="105362"></div>
+  </div>
+
+  <div class="next-hub">
+    <h3>Keep practising Chemistry 1e</h3>
+    <p style="font-size:15px">Lock formulae, balancing and mole calculations into long-term memory with interactives, flashcards, quizzes and printable worksheets:</p>
+    <div class="next-links">
+      <a href="/interactive/balancing-equations/" target="_blank" rel="noopener">⚖️ Balancing Equations Visualiser →</a>
+      <a href="/Flashcards/?sub=C1e">🃏 Flashcards (1e) →</a>
+      <a href="/quiz/practice.html?sub=C1e">📝 Practice Questions (1e) →</a>
+      <a href="/breadventure/adventurer-mission.html?sub=C1e">⚔️ Breadventure Land (1e) →</a>
+      <a href="/printables/worksheets/chemistry/ks4/1e1_balancing_equations.html">📄 Worksheet 1e1 (Balancing Equations)</a>
+      <a class="da-only" href="/printables/worksheets/chemistry/ks4/1e2_moles_1.html">📄 Worksheet 1e2 (Moles)</a>
+      <a class="da-only" href="/printables/worksheets/chemistry/ks4/1e3_reacting_masses.html">📄 Worksheet 1e3 (Reacting Masses)</a>
+      <a class="da-only" href="/printables/worksheets/chemistry/ks4/1e4_empirical_formulae.html">📄 Worksheet 1e4 (Empirical Formulae)</a>
+      <a href="/lessons/chemistry/1d/">← Previous: 1d The Periodic Table</a>
+      <a href="/lessons/chemistry/1f/">📖 Next: 1f Ionic bonding →</a>
+    </div>
+  </div>
+</section>
 </main>
+
+<div id="qsrc">
+  <div class="q" data-type="mc" data-a="2" data-why="In Ca(OH)₂, the subscript 2 outside the brackets multiplies both O and H: 40 + 2 × (16 + 1) = 40 + 34 = 74. Relative formula mass has no units."><p>What is the relative formula mass (<i>M</i><sub>r</sub>) of calcium hydroxide, <b>Ca(OH)<sub>2</sub></b>? (<i>A</i><sub>r</sub>: Ca = 40, O = 16, H = 1)</p><ol><li>57</li><li>58</li><li>74</li><li>114 g</li></ol></div>
+  <div class="q" data-type="mc" data-a="1" data-why="Calcium carbonate is an insoluble solid (s), hydrochloric acid and soluble calcium chloride are aqueous (aq), pure water is a liquid (l), and carbon dioxide escapes as a gas (g)."><p>Which equation has both correct balancing and correct <b>state symbols</b> for marble chips reacting with dilute hydrochloric acid?</p><ol><li>CaCO<sub>3</sub>(s) + HCl(aq) → CaCl(aq) + H<sub>2</sub>O(aq) + CO<sub>2</sub>(g)</li><li>CaCO<sub>3</sub>(s) + 2HCl(aq) → CaCl<sub>2</sub>(aq) + H<sub>2</sub>O(l) + CO<sub>2</sub>(g)</li><li>CaCO<sub>3</sub>(aq) + 2HCl(l) → CaCl<sub>2</sub>(s) + H<sub>2</sub>O(aq) + CO<sub>2</sub>(g)</li><li>CaCO<sub>3</sub>(s) + 2HCl(aq) → CaCl<sub>2</sub>(aq) + H<sub>2</sub>O(g) + CO(g)</li></ol></div>
+  <div class="q" data-type="mc" data-a="0" data-da="1" data-why="Convert 0.11 kg to 110 g first. Mr(CO₂) = 12 + 2(16) = 44. Then n = m ÷ Mr = 110 ÷ 44 = 2.50 mol."><p>How many moles of carbon dioxide (<b>CO<sub>2</sub></b>) are present in <b>0.11 kg</b> of dry ice? (<i>A</i><sub>r</sub>: C = 12, O = 16)</p><ol><li>2.50 mol</li><li>0.0025 mol</li><li>4.84 mol</li><li>0.40 mol</li></ol></div>
+  <div class="q" data-type="mc" data-a="3" data-da="1" data-why="n(Mg) = 12.0 ÷ 24 = 0.50 mol. From 2Mg + O₂ → 2MgO, the Mg : MgO mole ratio is 1 : 1, so 0.50 mol MgO forms → theoretical mass = 0.50 × 40 = 20.0 g. % yield = (15.0 ÷ 20.0) × 100 = 75%."><p>Burning <b>12.0 g</b> of magnesium (<i>A</i><sub>r</sub> = 24) in excess oxygen yields <b>15.0 g</b> of collected <b>MgO</b> (<i>M</i><sub>r</sub> = 40). What is the <b>percentage yield</b>? (<b>2Mg + O<sub>2</sub> → 2MgO</b>)</p><ol><li>80%</li><li>125%</li><li>60%</li><li>75%</li></ol></div>
+  <div class="q" data-type="mc" data-a="1" data-da="1" data-why="Empirical Mr(CH₂O) = 12 + 2(1) + 16 = 30. Multiplier = actual Mr ÷ empirical Mr = 180 ÷ 30 = 6, giving C₆H₁₂O₆."><p>A compound has empirical formula <b>CH<sub>2</sub>O</b> and relative molecular mass <b><i>M</i><sub>r</sub> = 180</b>. What is its <b>molecular formula</b>? (<i>A</i><sub>r</sub>: C = 12, H = 1, O = 16)</p><ol><li>C<sub>3</sub>H<sub>6</sub>O<sub>3</sub></li><li>C<sub>6</sub>H<sub>12</sub>O<sub>6</sub></li><li>C<sub>2</sub>H<sub>4</sub>O<sub>2</sub></li><li>C<sub>5</sub>H<sub>10</sub>O<sub>5</sub></li></ol></div>
+  <div class="q" data-type="mc" data-a="2" data-da="1" data-why="Lifting the crucible lid briefly lets fresh oxygen enter so all magnesium reacts, while replacing it immediately prevents white MgO smoke escaping; reheating to constant mass confirms complete reaction."><p>In the crucible experiment to determine the empirical formula of <b>magnesium oxide</b>, why is the lid lifted briefly during heating and the crucible reheated to <b>constant mass</b>?</p><ol><li>To let white MgO smoke escape and cool the porcelain faster</li><li>To drive off water of crystallisation from the magnesium ribbon</li><li>To admit oxygen without losing MgO smoke, and prove all magnesium has reacted</li><li>To prevent magnesium reacting with oxygen too quickly</li></ol></div>
+</div>
 
 <script src="/js/diagrams.js"></script>
 <script src="/js/diagq.js"></script>

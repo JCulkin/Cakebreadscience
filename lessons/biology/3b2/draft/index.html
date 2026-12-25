@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="/lessons/tags.css">
 <link rel="stylesheet" href="/lessons/assets/exam-bank.css">
 </head>
-<body class="subj-biology" data-status="draft" data-updated="2026-12-21" data-topic="biology/3b2">
+<body class="subj-biology" data-status="draft" data-updated="2026-12-25" data-topic="biology/3b2">
 <div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
 
 <header class="shead">
@@ -36,43 +36,365 @@
   <summary>What you need to know (Edexcel IGCSE specification 3.33–3.39)</summary>
   <ol>
     <li><b>3.33</b><span>understand that variation within a species can be genetic, environmental, or a combination of both</span></li>
-    <li><b>3.34</b><span>understand that mutation is a rare, random change in genetic material that can be inherited</span></li>
+    <li class="da-only"><b>3.34</b><span>understand that mutation is a rare, random change in genetic material that can be inherited</span></li>
     <li><b>3.38</b><span>explain Darwin’s theory of evolution by natural selection</span></li>
-    <li><b>3.39</b><span>understand how resistance to antibiotics can increase in bacterial populations, and appreciate how such an increase can lead to infections being difficult to control</span></li>
+    <li class="da-only"><b>3.39</b><span>understand how resistance to antibiotics can increase in bacterial populations, and appreciate how such an increase can lead to infections being difficult to control</span></li>
   </ol>
 </details>
 
-<section class="step" id="s1" data-toc="Variation &amp; mutations">
-  <h2>1. Variation &amp; mutations</h2>
-  <p>Variation within a species can be <strong>genetic</strong> (alleles inherited from parents), <strong>environmental</strong> (diet, climate, scars), or a combination of both (height, skin colour).</p>
-  <p class="da-only">A <strong>mutation</strong> is a rare, random change in genetic material (DNA) that can be inherited. Most mutations are neutral, some are harmful, and occasionally one gives a survival advantage.</p>
-</section>
+<!-- ==================== STEP 1: CAUSES OF VARIATION WITHIN A SPECIES ==================== -->
+<section class="step" id="variation" data-toc="Causes of variation">
+  <h2>Variation: genetic, environmental &amp; both <span class="spec">3.33</span></h2>
+  <p>Individuals of the same species show phenotypic differences called <b>variation</b> — caused by inherited <b>genes</b>, the <b>environment</b>, or an interaction of <b>both</b>:</p>
 
-<section class="step" id="s2" data-toc="Darwin's natural selection">
-  <h2>2. Darwin's natural selection &amp; antibiotic resistance</h2>
-  <p><strong>Natural selection:</strong> genetic variation (from random mutations) → competition → better-adapted individuals are more likely to survive → reproduce and pass advantageous alleles to offspring → allele frequency increases over generations.</p>
-  <p class="da-only"><strong>Antibiotic resistance:</strong> random mutation gives a bacterium resistance → antibiotic kills non-resistant bacteria → resistant bacteria survive and multiply without competition → infections become hard to treat.</p>
-</section>
+  <div class="grid2" style="align-items:center">
+    <figure class="pic cover">
+      <img decoding="async" loading="lazy" src="img/b3b2-hero.webp" alt="Two Galápagos finches showing variation in plumage and beak depth">
+      <figcaption><b>Variation within a species:</b> individuals differ in beak shape, size and camouflage.</figcaption>
+    </figure>
+    <figure class="pic" data-nomatch>
+      <svg viewBox="0 0 580 300" style="width:100%;height:auto;display:block" role="img" aria-label="Venn diagram of variation causes: Genetic only (ABO blood group, eye colour), Environmental only (scars, accent), and Both in overlap (height, body mass, skin colour)" font-family="Barlow,Arial,sans-serif">
+        <circle cx="205" cy="156" r="122" fill="#dcfce7" fill-opacity="0.78" stroke="#15803d" stroke-width="3.5"/>
+        <circle cx="375" cy="156" r="122" fill="#dbeafe" fill-opacity="0.72" stroke="#0284c7" stroke-width="3.5"/>
+        <text x="142" y="84" text-anchor="middle" font-size="18" font-weight="900" fill="#14532d">GENETIC ONLY</text>
+        <text x="135" y="128" text-anchor="middle" font-size="15.5" font-weight="700">• ABO blood group</text>
+        <text x="135" y="154" text-anchor="middle" font-size="15.5" font-weight="700">• Natural eye colour</text>
+        <text x="135" y="180" text-anchor="middle" font-size="15.5" font-weight="700">• XX / XY sex</text>
 
-<section class="step" id="traps" data-toc="Common exam traps">
-  <h2>Common exam traps</h2>
+        <text x="438" y="84" text-anchor="middle" font-size="17" font-weight="900" fill="#0369a1">ENVIRONMENTAL</text>
+        <text x="445" y="128" text-anchor="middle" font-size="15.5" font-weight="700">• Scars &amp; injuries</text>
+        <text x="445" y="154" text-anchor="middle" font-size="15.5" font-weight="700">• Spoken accent</text>
+        <text x="445" y="180" text-anchor="middle" font-size="15.5" font-weight="700">• −Mg²⁺ yellow leaf</text>
+
+        <rect x="236" y="102" width="108" height="26" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+        <text x="290" y="120" text-anchor="middle" font-size="15.5" font-weight="900" fill="#92400e">BOTH</text>
+        <text x="290" y="148" text-anchor="middle" font-size="15" font-weight="800">Height</text>
+        <text x="290" y="172" text-anchor="middle" font-size="15" font-weight="800">Body mass</text>
+        <text x="290" y="196" text-anchor="middle" font-size="15" font-weight="800">Skin colour</text>
+      </svg>
+      <figcaption><b>Causes of variation (3.33):</b> continuous traits like height and mass depend on <b>both</b> alleles and environment.</figcaption>
+    </figure>
+  </div>
+
+  <div class="table-scroll">
+    <table class="cmp">
+      <thead><tr><th>Cause</th><th>Explanation</th><th>Examples</th><th>Inherited?</th></tr></thead>
+      <tbody>
+        <tr><th><b>Genetic only</b></th><td>Determined solely by inherited <b>alleles</b> (discontinuous categories)</td><td>ABO blood group, natural iris colour, cystic fibrosis, pea petal colour</td><td><b>Yes</b></td></tr>
+        <tr><th><b>Environmental only</b></th><td>Caused by external lifetime conditions without changing DNA</td><td>Scars, spoken language/accent, torn or mineral-deficient leaves</td><td><b>No</b></td></tr>
+        <tr><th><b>Both genetic &amp; environmental</b></th><td>Polygenic alleles set potential; diet/climate/light shape outcome (continuous range)</td><td>Human <b>height</b>, <b>body mass</b>, <b>skin colour</b>; plant height &amp; crop yield</td><td><b>Genetic part only</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="worked">
+    <div class="callout-tag">Worked example — Plant clones in different pots</div>
+    <p><b>Question:</b> Ten cuttings from one geranium plant grow to heights between 14 cm and 29 cm around a garden. Explain why. [2]</p>
+    <ol>
+      <li>Cuttings are <b>genetically identical clones</b> made by mitosis (zero genetic variation). [1]</li>
+      <li>Height differences come purely from <b>environmental variation</b> (light intensity, water, soil mineral ions, temperature). [1]</li>
+    </ol>
+    <details class="your-turn">
+      <summary>Now you try: explain why identical twins always share the same ABO blood group but can differ in body mass. [2]</summary>
+      <div class="yt-ans"><b>ABO blood group</b> is <b>purely genetic</b> (identical twins share identical alleles) [1], whereas <b>body mass</b> depends on <b>both genetics and environment</b> (diet and exercise) [1].</div>
+    </details>
+  </div>
+
   <div class="mistake-box">
-    <div class="callout-tag">Examiner warning — Avoid these traps</div>
-    <ul class="pts" style="margin-bottom:0">
-      <li><b>Myth:</b> <i>“Bacteria become resistant because they ‘try’ or ‘get used to’ an antibiotic”</i> — <b>Truth:</b> Random mutations already exist; the antibiotic acts as a selection pressure killing non-resistant bacteria so resistant ones survive and reproduce.</li>
-      <li><b>Myth:</b> <i>“Bacteria become immune to antibiotics”</i> — <b>Truth:</b> Never write “immune” for bacteria — always write <b>resistant</b>!</li>
-    </ul>
+    <div class="callout-tag">Examiner warning — Environmental traits are NEVER inherited!</div>
+    <p style="margin-bottom:0">Scars, gym-built muscle or shade-stunted stems do not alter <b>DNA alleles in gametes</b>, so they cannot be passed to offspring.</p>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="0" data-why="ABO blood group is controlled solely by inherited alleles and never altered by environment.">
+      <div class="mq-stem">1. Which characteristic is caused by <b>genetic variation ONLY</b>?</div>
+      <div class="mq-opts">
+        <button>ABO blood group</button>
+        <button>Body mass</button>
+        <button>A scar on the knee</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="2" data-why="Polygenic alleles set potential height, while childhood nutrition and health determine actual growth achieved.">
+      <div class="mq-stem">2. Why is human <b>height</b> caused by <b>both genetic and environmental</b> factors?</div>
+      <div class="mq-opts">
+        <button>Diet rewrites chromosome pairs in bone cells</button>
+        <button>Height is caused by one single injury</button>
+        <button>Inherited alleles set potential height while childhood diet and health affect growth</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
   </div>
 </section>
 
+<!-- ==================== STEP 2: RANDOM MUTATIONS (DA) ==================== -->
+<section class="step da-only" id="mutations" data-toc="Mutations &amp; new alleles">
+  <h2>Mutations: rare, random changes in DNA <span class="spec">3.34</span></h2>
+  <p>Sexual reproduction shuffles existing alleles, but genuinely <b>brand-new alleles</b> (such as white winter fur or blue human eyes) originate from <b>mutations</b>:</p>
+
+  <div class="grid2" style="align-items:center">
+    <figure class="pic" data-nomatch>
+      <svg viewBox="0 0 580 280" style="width:100%;height:auto;display:block" role="img" aria-label="Normal DNA base sequence coding for normal protein versus random base mutation creating a new allele" font-family="Barlow,Arial,sans-serif">
+        <rect x="16" y="14" width="548" height="98" rx="12" fill="#f0fdf4" stroke="#15803d" stroke-width="2.5"/>
+        <text x="32" y="40" font-size="16.5" font-weight="900" fill="#14532d">Original DNA (normal allele):</text>
+        <g font-size="18" font-weight="900" text-anchor="middle">
+          <rect x="34" y="54" width="38" height="40" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/><text x="53" y="80">A</text>
+          <rect x="78" y="54" width="38" height="40" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/><text x="97" y="80">T</text>
+          <rect x="122" y="54" width="38" height="40" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/><text x="141" y="80">G</text>
+          <rect x="166" y="54" width="38" height="40" rx="6" fill="#bbf7d0" stroke="#15803d" stroke-width="2.5"/><text x="185" y="80">C</text>
+          <rect x="210" y="54" width="38" height="40" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/><text x="229" y="80">A</text>
+          <rect x="254" y="54" width="38" height="40" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/><text x="273" y="80">T</text>
+        </g>
+        <text x="320" y="80" font-size="22" font-weight="900" fill="#15803d">→</text>
+        <rect x="352" y="50" width="194" height="46" rx="10" fill="#fff" stroke="#15803d" stroke-width="2.5"/>
+        <text x="449" y="79" text-anchor="middle" font-size="16" font-weight="800" fill="#14532d">Normal protein</text>
+
+        <rect x="16" y="132" width="548" height="132" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2.5"/>
+        <text x="32" y="158" font-size="16.5" font-weight="900" fill="#991b1b">Rare, random mutation (new allele!):</text>
+        <g font-size="18" font-weight="900" text-anchor="middle">
+          <rect x="34" y="172" width="38" height="40" rx="6" fill="#fff" stroke="#64748b" stroke-width="2"/><text x="53" y="198">A</text>
+          <rect x="78" y="172" width="38" height="40" rx="6" fill="#fff" stroke="#64748b" stroke-width="2"/><text x="97" y="198">T</text>
+          <rect x="122" y="172" width="38" height="40" rx="6" fill="#fff" stroke="#64748b" stroke-width="2"/><text x="141" y="198">G</text>
+          <rect x="166" y="168" width="38" height="48" rx="6" fill="#dc2626" stroke="#7f1d1d" stroke-width="3"/><text x="185" y="199" fill="#fff">A</text>
+          <rect x="210" y="172" width="38" height="40" rx="6" fill="#fff" stroke="#64748b" stroke-width="2"/><text x="229" y="198">A</text>
+          <rect x="254" y="172" width="38" height="40" rx="6" fill="#fff" stroke="#64748b" stroke-width="2"/><text x="273" y="198">T</text>
+        </g>
+        <text x="320" y="198" font-size="22" font-weight="900" fill="#dc2626">→</text>
+        <rect x="352" y="168" width="194" height="48" rx="10" fill="#fff" stroke="#dc2626" stroke-width="2.5"/>
+        <text x="449" y="190" text-anchor="middle" font-size="15" font-weight="800" fill="#991b1b">Altered protein</text>
+        <text x="449" y="208" text-anchor="middle" font-size="12.5" font-weight="700" fill="#475569">Neutral · Harmful · Rare advantage</text>
+        <text x="290" y="248" text-anchor="middle" font-size="14" font-weight="800" fill="#7f1d1d">Inherited ONLY if present in gametes</text>
+      </svg>
+      <figcaption><b>Mutation (3.34):</b> a rare, random change in DNA creates a new allele.</figcaption>
+    </figure>
+
+    <figure class="pic">
+      <img decoding="async" loading="lazy" src="img/pptx-arctic-fox.webp" alt="White-furred Arctic fox camouflaged for snow">
+      <figcaption><b>Advantageous mutation:</b> white winter fur gave early Arctic foxes snow camouflage.</figcaption>
+    </figure>
+  </div>
+
+  <div class="key-box">
+    <div class="callout-tag">Mutation definition &amp; outcomes (3.34)</div>
+    <p style="margin-bottom:0">A <b>mutation</b> is a <b>rare, random change in genetic material (DNA) that can be inherited</b> (when present in gametes). <b>Most</b> mutations are <b>neutral</b> (no effect on phenotype), <b>some</b> are <b>harmful</b>, and <b>very rarely</b> one gives a <b>survival advantage</b>.</p>
+  </div>
+
+  <details class="beyond-block">
+    <summary><span class="tag-pill beyond">Beyond IGCSE</span> Mutagens &amp; how mutations alter proteins</summary>
+    <p style="margin-top:8px;margin-bottom:0"><span class="tag-pill beyond">Beyond IGCSE</span> Altering DNA base triplets can change the <b>amino acid sequence</b> of a protein, altering its 3D folding (e.g. changing an enzyme’s <b>active site</b> shape so substrates cannot bind). Exposure to <b>ionising radiation</b> (gamma, X-rays, UV rays) and <b>chemical mutagens</b> (e.g. tar in tobacco smoke) increases the <b>rate (incidence)</b> of random mutations.</p>
+  </details>
+
+  <div class="worked">
+    <div class="callout-tag">Worked example — Inherited vs non-inherited mutations</div>
+    <p><b>Question:</b> Why is a mutation in an ovary cell inheritable whereas a mutation in a cheek cell is not? [2]</p>
+    <ol>
+      <li>Meiosis in the ovary forms <b>egg gametes</b>; if fertilised, the mutated allele enters the <b>zygote</b> and every cell of the child. [1]</li>
+      <li>A cheek cell is a body cell never used in fertilisation. [1]</li>
+    </ol>
+    <details class="your-turn">
+      <summary>Now you try: define the term mutation. [2]</summary>
+      <div class="yt-ans">A <b>rare, random change in genetic material (DNA)</b> [1] that <b>can be inherited</b> [1].</div>
+    </details>
+  </div>
+
+  <div class="mistake-box">
+    <div class="callout-tag">Examiner warning — Organisms NEVER mutate “on purpose”!</div>
+    <p style="margin-bottom:0">Always write <b>random</b>! Cold snow never <i>causes</i> white-fur mutations — mutations happen by chance, and the environment selects survivors.</p>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="2" data-why="A mutation is a rare, random change in genetic material (DNA) that can be inherited.">
+      <div class="mq-stem">1. Which phrase accurately defines a <b>mutation</b>?</div>
+      <div class="mq-opts">
+        <button>A deliberate change an animal makes when winter arrives</button>
+        <button>An environmental scar caused by injury</button>
+        <button>A rare, random change in genetic material (DNA) that can be inherited</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="0" data-why="Most mutations have zero effect on phenotype (neutral), some are harmful, and only rare mutations are advantageous.">
+      <div class="mq-stem">2. What effect do <b>most</b> DNA mutations have on phenotype?</div>
+      <div class="mq-opts">
+        <button>Most are neutral, some are harmful, and very few are advantageous</button>
+        <button>Every mutation gives a survival advantage</button>
+        <button>Every mutation is fatal</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== STEP 3: DARWIN'S THEORY OF EVOLUTION BY NATURAL SELECTION ==================== -->
+<section class="step" id="natural-selection" data-toc="Darwin's natural selection">
+  <h2>Darwin’s theory of evolution by natural selection <span class="spec">3.38</span></h2>
+  <p>Studying Galápagos finches and fossils led <b>Charles Darwin</b> to explain how environmental selection turns random variation into adapted species — <b>evolution by natural selection</b>:</p>
+
+  <div class="grid3" style="align-items:stretch">
+    <figure class="pic cover">
+      <img decoding="async" loading="lazy" src="img/pptx-darwin.webp" alt="Portrait of Charles Darwin">
+      <figcaption><b>Charles Darwin:</b> published <i>On the Origin of Species</i> (1859).</figcaption>
+    </figure>
+    <figure class="pic">
+      <img decoding="async" loading="lazy" src="img/pptx-galapagos-finches.webp" alt="Four Galápagos finch beak shapes adapted for crushing seeds or probing insects">
+      <figcaption><b>Galápagos finches:</b> beaks adapted to each island’s food source.</figcaption>
+    </figure>
+    <figure class="pic cover">
+      <img decoding="async" loading="lazy" src="img/pptx-fossil.webp" alt="Fossilised skeleton preserved in rock">
+      <figcaption><b>Fossils:</b> record gradual evolutionary change over millions of years.</figcaption>
+    </figure>
+  </div>
+
+  <div class="key-box">
+    <div class="callout-tag">4-step mark-scheme template — Natural selection (3.38)</div>
+    <ol class="pts" style="margin-bottom:0">
+      <li><b>1. Genetic variation / random mutation:</b> Individuals within a species show <b>genetic variation</b> (from <b>random mutation</b>).</li>
+      <li><b>2. Selection pressure &amp; competition:</b> Organisms face a <b>selection pressure</b> (predation, disease, food shortage) and <b>compete for survival</b>.</li>
+      <li><b>3. Better-adapted survive &amp; reproduce:</b> Individuals with the <b>advantageous phenotype</b> are more likely to <b>survive and reproduce</b>.</li>
+      <li><b>4. Pass alleles on over generations:</b> Survivors <b>pass the advantageous allele to their offspring</b>; <b>over many generations</b>, the allele becomes common.</li>
+    </ol>
+  </div>
+
+  <div class="grid2" style="align-items:center">
+    <figure class="pic cover">
+      <img decoding="async" loading="lazy" src="img/b3b2-moths.webp" alt="Pale speckled and black melanic peppered moths resting on lichen-covered birch bark">
+      <figcaption><b>Peppered moths:</b> pale moths blend into clean lichen bark; dark moths blend into soot-darkened bark.</figcaption>
+    </figure>
+    <figure class="pic cover">
+      <img decoding="async" loading="lazy" src="img/pptx-industrial-smoke.webp" alt="Industrial Revolution factory chimneys releasing black coal soot">
+      <figcaption><b>Selection pressure shift:</b> 19th-century coal soot darkened bark so birds ate conspicuous pale moths.</figcaption>
+    </figure>
+  </div>
+
+  <div class="worked">
+    <div class="callout-tag">Worked example — Industrial peppered moths (4 marks)</div>
+    <p><b>Question:</b> Explain how dark peppered moths became common in soot-polluted 19th-century woodlands. [4]</p>
+    <ol>
+      <li><b>Genetic variation</b> (from a <b>random mutation</b>) produced pale and dark moths. [1]</li>
+      <li>On soot-blackened bark, dark moths were better camouflaged against <b>bird predation</b> (selection pressure). [1]</li>
+      <li>Dark moths were <b>more likely to survive and reproduce</b>. [1]</li>
+      <li>They <b>passed the dark-wing allele to offspring over many generations</b>. [1]</li>
+    </ol>
+    <details class="your-turn">
+      <summary>Now you try: during an island drought only hard nuts remained. Explain how finches evolved deeper beaks. [4]</summary>
+      <div class="yt-ans">1. <b>Genetic variation / mutation</b> in beak depth [1]; 2. <b>competition for scarce food</b> [1]; 3. deep-beaked finches cracked hard nuts so <b>survived and reproduced</b> [1]; 4. <b>passing deep-beak alleles to offspring over many generations</b> [1].</div>
+    </details>
+  </div>
+
+  <div class="mistake-box">
+    <div class="callout-tag">Examiner warning — Always mention ALLELES (or genes) and MANY GENERATIONS!</div>
+    <p style="margin-bottom:0">Individual moths never change colour during life, and saying “passed the trait on” without naming <b>alleles / genes</b> drops the final mark.</p>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="1" data-why="Natural selection chain: genetic variation (mutation) → competition / selection pressure → better-adapted survive & reproduce → pass alleles on over generations.">
+      <div class="mq-stem">1. Which sequence accurately summarises Darwin’s <b>natural selection</b>?</div>
+      <div class="mq-opts">
+        <button>Environment changes → animal chooses to mutate → teaches offspring</button>
+        <button>Genetic variation (mutation) → selection pressure → better-adapted survive &amp; reproduce → pass alleles on</button>
+        <button>All individuals survive equally → zero competition</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="2" data-why="When Clean Air laws allowed pale lichens to regrow, pale moths were better camouflaged from birds, survived, reproduced and passed on pale alleles.">
+      <div class="mq-stem">2. Why did pale peppered moths become common again after 1960s Clean Air laws reduced soot?</div>
+      <div class="mq-opts">
+        <button>Dark moths deliberately painted their wings white</button>
+        <button>Clean air mutated every dark moth overnight</button>
+        <button>Pale moths were better camouflaged from birds on clean bark, survived and passed on pale alleles</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== STEP 4: ANTIBIOTIC RESISTANCE IN BACTERIA (DA) ==================== -->
+<section class="step da-only" id="antibiotic-resistance" data-toc="Antibiotic resistance">
+  <h2>Antibiotic resistance in bacteria (MRSA) <span class="spec">3.39</span></h2>
+  <p>Because bacteria divide every ~20 minutes, antibiotic overuse drives rapid natural selection of dangerous <b>antibiotic-resistant strains</b> like <b>MRSA</b>:</p>
+
+  <div class="grid3" style="align-items:stretch">
+    <figure class="pic">
+      <img decoding="async" loading="lazy" src="img/b3b-bacteria.webp" alt="Four Petri dishes showing one red resistant mutant surviving antibiotic treatment and multiplying to replace blue susceptible bacteria">
+      <figcaption><b>1→4 Selection:</b> antibiotic kills blue non-resistant bacteria; pre-existing red resistant mutant multiplies.</figcaption>
+    </figure>
+    <figure class="pic cover">
+      <img decoding="async" loading="lazy" src="img/b3b2-petri.webp" alt="Agar plate with four paper antibiotic discs: three show wide clear zones of inhibition and the right disc shows zero clear zone">
+      <figcaption><b>Disc test:</b> wide clear zones = killed; <b>no clear zone (right)</b> = <b>resistant</b>!</figcaption>
+    </figure>
+    <figure class="pic cover">
+      <img decoding="async" loading="lazy" src="img/pptx-mrsa-sem.webp" alt="Scanning electron micrograph of spherical purple MRSA bacteria">
+      <figcaption><b>MRSA (SEM):</b> resistant hospital infections become very difficult to control.</figcaption>
+    </figure>
+  </div>
+
+  <div class="key-box">
+    <div class="callout-tag">4-step evolution of antibiotic resistance &amp; how to slow it (3.39)</div>
+    <ol class="pts" style="margin-bottom:0">
+      <li><b>Random mutation:</b> A <b>rare, random DNA mutation</b> gives a bacterium an allele for antibiotic resistance.</li>
+      <li><b>Antibiotic selection pressure:</b> Applying the antibiotic <b>kills non-resistant bacteria</b> while <b>resistant bacteria survive</b>.</li>
+      <li><b>Rapid reproduction:</b> Without competition for nutrients, resistant survivors <b>reproduce rapidly</b>, passing the resistance allele to millions of offspring → infections become <b>difficult to control</b>.</li>
+      <li><b>Slowing resistance:</b> never prescribe antibiotics for <b>viruses</b> (colds/flu — antibiotics don’t kill viruses!); always <b>finish the full course</b>; restrict farm livestock overuse; strict hospital hygiene/isolation.</li>
+    </ol>
+  </div>
+
+  <div class="worked">
+    <div class="callout-tag">Worked example — Reading an agar disc plate &amp; stopping tablets early</div>
+    <p><b>Question:</b> On the four-disc agar plate above, identify which disc the bacterium is resistant to, and explain why stopping a 7-day antibiotic course on Day 3 promotes resistance. [3]</p>
+    <ol>
+      <li><b>Right-hand disc:</b> <b>no clear zone of inhibition</b> (bacteria grow right up to the disc). [1]</li>
+      <li>Stopping on Day 3 leaves pre-existing <b>resistant (or partially resistant) bacteria alive</b>. [1]</li>
+      <li>With non-resistant competitors dead, survivors <b>multiply rapidly and pass on resistance alleles</b>. [1]</li>
+    </ol>
+    <details class="your-turn">
+      <summary>Now you try: why does antibiotic resistance evolve in bacteria in weeks rather than thousands of years? [2]</summary>
+      <div class="yt-ans">Bacteria <b>divide very rapidly</b> (~every 20 minutes = many generations per day) [1] and reach <b>huge population sizes</b> so random resistance mutations appear and spread quickly [1].</div>
+    </details>
+  </div>
+
+  <div class="mistake-box">
+    <div class="callout-tag">Examiner warning — TWO instant 0-mark phrases to BANNED list!</div>
+    <ul class="pts" style="margin-bottom:0">
+      <li><b>NEVER write:</b> <i>“The antibiotic caused the mutation.”</i> → The random mutation <b>already existed</b>; the antibiotic is only the <b>selection pressure</b>!</li>
+      <li><b>NEVER write:</b> <i>“Bacteria became immune”</i> or <i>“the person became resistant/immune to the antibiotic.”</i> → Always write: <b>BACTERIA are RESISTANT</b>!</li>
+    </ul>
+  </div>
+
+  <div class="micro-check">
+    <div class="micro-head"><h3>Quick check</h3><span class="micro-badge">0 / 2 done</span></div>
+    <div class="mq" data-a="1" data-why="Antibiotics act as a selection pressure killing non-resistant bacteria so pre-existing randomly mutated resistant bacteria survive and multiply.">
+      <div class="mq-stem">1. What role does the <b>antibiotic</b> play when bacterial resistance increases?</div>
+      <div class="mq-opts">
+        <button>Causes bacteria to mutate a resistance gene deliberately</button>
+        <button>Acts as a selection pressure killing non-resistant bacteria so resistant mutants survive</button>
+        <button>Makes human white blood cells resistant to tablets</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+    <div class="mq" data-a="2" data-why="Antibiotics do not affect viruses, and unnecessary prescriptions expose bacteria to selection pressure.">
+      <div class="mq-stem">2. Why shouldn’t doctors prescribe antibiotics for a cold or flu?</div>
+      <div class="mq-opts">
+        <button>Fungi use antibiotics for respiration</button>
+        <button>Antibiotics make viruses divide by meiosis</button>
+        <button>Colds and flu are viral — antibiotics cannot kill viruses and overuse selects for resistant bacteria</button>
+      </div>
+      <div class="mq-fb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SUMMARY & END-OF-TOPIC TEST ==================== -->
 <section class="step" id="check" data-toc="Summary &amp; test">
   <h2>Summary &amp; end-of-topic test</h2>
   <div class="summary-box">
     <div class="callout-tag">Topic summary — the big picture</div>
     <ul class="pts">
-      <li><b>Variation:</b> caused by genetics, environment, or both; random mutations introduce new alleles.</li>
-      <li><b>Natural selection:</b> variation → competition → survival → reproduction → advantageous allele increases over generations.</li>
-      <li class="da-only"><b>Antibiotic resistance:</b> pre-existing mutated bacteria survive antibiotic treatment and multiply.</li>
+      <li><b>Variation (3.33):</b> <b>genetic</b> (alleles, e.g. ABO blood group), <b>environmental</b> (scars, accent — not inherited), or <b>both</b> (height, body mass, skin colour).</li>
+      <li class="da-only"><b>Mutation (3.34, DA):</b> a <b>rare, random change in genetic material (DNA) that can be inherited</b> (mostly neutral, some harmful, rarely advantageous).</li>
+      <li><b>Natural selection (3.38):</b> <b>genetic variation (random mutation) → selection pressure / competition → better-adapted survive &amp; reproduce → pass advantageous alleles to offspring over many generations</b>.</li>
+      <li class="da-only"><b>Antibiotic resistance (3.39, DA):</b> antibiotic kills non-resistant bacteria so pre-existing <b>resistant bacteria</b> survive and multiply without competition (e.g. <b>MRSA</b>), making infections hard to control.</li>
     </ul>
   </div>
 
@@ -80,14 +402,25 @@
   <p style="margin-bottom:12px">Test yourself one question at a time without looking back — answer each question to unlock the next, or tap <b>Show all</b>.</p>
   <div id="qs"></div>
 
+  <h3 style="margin-top:24px">Exam-style questions</h3>
+  <p class="cap">Write your answer to each part before opening the mark scheme, then tick every mark point you earned.</p>
+  <div data-comp="examq" data-topic="B3b" data-ids="B3b-06"></div>
+
+  <h3 style="margin-top:24px">Diagram questions</h3>
+  <p class="cap">Click an answer, then press <b>↻ Another example</b> to generate a fresh question.</p>
+  <div data-comp="dq" data-id="B3.38-d1" data-seed="202638"></div>
+  <div data-comp="dq" data-id="B3.38-d2" data-seed="202639"></div>
+
   <div class="next-hub">
     <h3>Keep practising Biology 3b2</h3>
-    <p style="font-size:15px">Lock variation, mutations &amp; natural selection into long-term memory with flashcards, practice questions and spaced review:</p>
+    <p style="font-size:15px">Lock variation, mutations, Darwin’s natural selection and antibiotic resistance into long-term memory:</p>
     <div class="next-links">
+      <a href="/lessons/biology/3b1/">← Previous: 3b1 DNA, cell division &amp; genetics</a>
+      <a href="/lessons/biology/4a/">Next: 4a The organism in the environment →</a>
       <a href="/Flashcards/?sub=B3b">🃏 Flashcards (3b) →</a>
       <a href="/quiz/practice.html?sub=B3b">📝 Practice Questions (3b) →</a>
       <a href="/breadventure/adventurer-mission.html?sub=B3b">⚔️ Breadventure Land (3b) →</a>
-      <a href="/lessons/biology/3b1/draft/">← Previous: 3b1 Genetics &amp; cell division</a>
+      <a href="/printables/worksheets/biology/ks4/3b2_variation_natural_selection.html">📄 Worksheet 3b2 (Variation &amp; Natural Selection)</a>
       <a href="deck.html">🎞 Open Class Slides</a>
       <a href="/lessons/#biology">📚 All Biology lessons</a>
     </div>
@@ -96,8 +429,12 @@
 </main>
 
 <div id="qsrc">
-<div class="q" data-type="mc" data-a="3" data-da="1" data-why="Correct answer: A rare, random change in DNA / genetic material that can be inherited."><p>What is a mutation?</p><ol><li>A deliberate change an organism makes to survive</li><li>A type of mitosis during tissue repair</li><li>An antibiotic killing bacteria</li><li>A rare, random change in DNA / genetic material that can be inherited</li></ol></div>
-<div class="q" data-type="mc" data-a="3" data-da="1" data-why="Correct answer: Randomly mutated resistant bacteria survive the antibiotic and reproduce, passing the allele on."><p>How does antibiotic resistance increase in a bacterial population?</p><ol><li>Antibiotics intentionally mutate bacteria to make them stronger</li><li>Bacteria learn to avoid antibiotics and teach their offspring</li><li>Resistant bacteria undergo meiosis to double their chromosomes</li><li>Randomly mutated resistant bacteria survive the antibiotic and reproduce, passing the allele on</li></ol></div>
+  <div class="q" data-type="mc" data-a="2" data-why="ABO blood group is purely genetic and a scar is purely environmental, whereas body mass and height are controlled by both inherited polygenic alleles and environmental factors (diet/health)."><p>Which row correctly classifies three examples of human variation?</p><ol><li>Genetic: scar · Environmental: ABO blood group · Both: natural eye colour</li><li>Genetic: accent · Environmental: height · Both: biological sex (XX/XY)</li><li>Genetic: ABO blood group · Environmental: scar · Both: height and body mass</li><li>Genetic: tattoos · Environmental: cystic fibrosis · Both: ABO blood group</li></ol></div>
+  <div class="q" data-type="mc" data-a="1" data-da="1" data-why="A mutation is a rare, random change in genetic material (DNA) that can be inherited if present in gametes."><p>Which statement accurately defines a <b>mutation</b>?</p><ol><li>A deliberate adaptation an organism chooses when predators arrive</li><li>A rare, random change in genetic material (DNA) that can be inherited</li><li>An environmental change to muscle size caused by exercise</li><li>The fusion of two identical diploid body cells</li></ol></div>
+  <div class="q" data-type="mc" data-a="0" data-why="Natural selection requires genetic variation (from random mutations), competition/selection pressure, differential survival and reproduction of better-adapted individuals, and passing advantageous alleles on over generations."><p>According to Darwin’s theory of <b>natural selection</b>, why did long-necked ancestors of giraffes increase in frequency over many generations?</p><ol><li>Genetic variation meant taller individuals reached more food during droughts, survived, reproduced, and passed on alleles for longer necks</li><li>Short giraffes stretched their necks during their lifetime and passed stretched muscles to calves</li><li>Drought heat forced giraffe neck bones to mutate longer every summer</li><li>Predators only hunted the tallest giraffes</li></ol></div>
+  <div class="q" data-type="mc" data-a="3" data-why="Only genetic variation (alleles in DNA inside gametes) can be inherited; purely environmental variation does not alter DNA so natural selection cannot act on it."><p>Why can <b>natural selection</b> only act on <b>genetic variation</b> and NOT on purely environmental variation?</p><ol><li>Environmental variation always kills the organism immediately</li><li>Genetic variation only exists in bacteria, not animals or plants</li><li>Environmental variation happens by meiosis inside gametes</li><li>Only genetic variation (alleles in DNA) can be passed on from surviving parents to their offspring</li></ol></div>
+  <div class="q" data-type="mc" data-a="2" data-da="1" data-why="Pre-existing resistant bacteria (from a random mutation) survive when the antibiotic kills non-resistant bacteria, then reproduce rapidly without competition and pass on the resistance allele."><p>How does a population of bacteria evolve <b>resistance to an antibiotic</b>?</p><ol><li>Adding the antibiotic causes bacteria to intentionally mutate a resistance gene</li><li>The human patient becomes immune to the antibiotic tablets</li><li>The antibiotic kills non-resistant bacteria, so pre-existing randomly mutated resistant bacteria survive and reproduce</li><li>Bacteria use white blood cells and antibodies to digest the antibiotic</li></ol></div>
+  <div class="q" data-type="mc" data-a="0" data-da="1" data-why="Finishing the full course kills even moderately tolerant bacteria so none survive to multiply, and avoiding antibiotics for viral illnesses reduces unnecessary selection pressure."><p>Which medical practice helps <b>slow down</b> the evolution and spread of antibiotic-resistant bacteria such as MRSA?</p><ol><li>Finishing the entire prescribed course of antibiotics and never prescribing antibiotics for viral infections</li><li>Stopping antibiotic tablets as soon as you start feeling better on Day 2</li><li>Taking leftover antibiotics whenever you catch a cold or flu virus</li><li>Adding low doses of human antibiotics to all healthy farm animal feed</li></ol></div>
 </div>
 
 <script src="/js/diagrams.js"></script>
