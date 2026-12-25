@@ -25,13 +25,24 @@
 
 ---
 
-## First-Time Clone Setup & Local Preview
+## First-Time Clone Setup & Local Preview (`http://localhost:8765`)
+
+On this laptop, `%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\CakebreadSciencePreview.vbs` automatically starts `node tools/serve_local.js 8765` silently in the background every time Windows logs in (serving this folder live with `Cache-Control: no-store` so saved edits show up immediately on browser refresh, with real Google Sign-In working on `http://localhost:8765`).
 
 ```powershell
 git config core.hooksPath tools/git-hooks
-node tools/serve_local.js 8765   # or double-click tools\preview.bat -> open http://localhost:8765
+tools\preview.bat   # opens http://localhost:8765/staging-review/ (starts serve_local.js 8765 only if not already running)
 ```
-*(On this Windows PC, always invoke Python via **`py`**, never `python` or `python3`.)*
+*(On this Windows PC, always invoke Python via **`py`**, never `python` or `python3`. If you ever move this repo folder on disk, update the folder path inside `%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\CakebreadSciencePreview.vbs`.)*
+
+**Local Teacher Review Hubs:**
+- `http://localhost:8765/staging-review/` — Master Staging Review Hub (`py tools/staging/build_review_hub.py`)
+- `http://localhost:8765/lessons/diff/` — Side-by-side PPTX / HTML Lesson Comparer (`py tools/lessons/build_diff.py`)
+- `http://localhost:8765/printables/worksheets/diff/` — Worksheet & Booklet Diff Viewer (`py tools/worksheets/build_diff.py`)
+- `http://localhost:8765/interactive/review/` — Interactives & Widgets Showcase (`interactive/catalog.json`)
+- `http://localhost:8765/lessons/assets/exam-bank/preview.html` — Synthetic Exam Bank & Printable Paper Builder
+- `http://localhost:8765/admin/showcase.html` — Breadventure Land Art & Prototype Showcase
+- `http://localhost:8765/admin/` & `http://localhost:8765/admin/review.html` — Live Admin Console & Question Review
 
 ---
 
