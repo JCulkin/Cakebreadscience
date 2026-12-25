@@ -69,7 +69,7 @@ const QE = (() => {
      backfilled from each question's last-correct date (a lower bound), taking the larger of the two */
   function dayCounts(p) {
     const o = {}, add = (d, k, v) => { o[d] = o[d] || {}; o[d][k] = Math.max(o[d][k] || 0, v); };
-    const bf = {}; for (const id in (p && p.q) || {}) { const l = p.q[id].l, k = id[0]; if (l && LAST7.includes(l) && 'BCP'.includes(k)) { bf[l] = bf[l] || {}; bf[l][k] = (bf[l][k] || 0) + 1; } }
+    const bf = {}; for (const id in (p && p.q) || {}) { const qv = p.q[id], l = qv && qv.l, k = id[0]; if (l && LAST7.includes(l) && 'BCP'.includes(k)) { bf[l] = bf[l] || {}; bf[l][k] = (bf[l][k] || 0) + 1; } }
     for (const src of [bf, (p && p.dc) || {}]) for (const d in src) for (const k in src[d]) add(d, k, src[d][k]);
     return o;
   }
@@ -144,9 +144,9 @@ const QE = (() => {
     /* coins: follow the newer copy so spending isn't undone across devices; only add anonymous pre-sign-in coins */
     o.coins = addAnon ? (a.coins || 0) + (b.coins || 0) : (newer.coins || 0);
     o.moveDay = (a.moveDay || '') >= (b.moveDay || '') ? (a.moveDay || null) : b.moveDay;
-    o.cd = {}; for (const src of [a.cd || {}, b.cd || {}]) for (const k in src) if (!o.cd[k] || (src[k].n || 0) > (o.cd[k].n || 0)) o.cd[k] = Object.assign({}, src[k]);
+    o.cd = {}; for (const src of [a.cd || {}, b.cd || {}]) for (const k in src) if (src[k] && typeof src[k] === 'object' && (!o.cd[k] || (src[k].n || 0) > (o.cd[k].n || 0))) o.cd[k] = Object.assign({}, src[k]);
     { const keepCd = new Set(Object.keys(o.cd).sort().slice(-14)); for (const k in o.cd) { if (!keepCd.has(k)) delete o.cd[k]; else if (k < TODAY && o.cd[k].seen) delete o.cd[k].seen; } }
-    o.best = {}; for (const src of [a.best || {}, b.best || {}]) for (const k in src) { const x = o.best[k] || { r: 0, w: 0 }; o.best[k] = { r: Math.max(x.r, src[k].r || 0), w: x.w || src[k].w ? 1 : 0 }; }   // best score and 'busted' per mission (17 Nov)
+    o.best = {}; for (const src of [a.best || {}, b.best || {}]) for (const k in src) if (src[k] && typeof src[k] === 'object') { const x = o.best[k] || { r: 0, w: 0 }; o.best[k] = { r: Math.max(x.r, src[k].r || 0), w: x.w || src[k].w ? 1 : 0 }; }   // best score and 'busted' per mission (17 Nov)
     o.tally = {}; for (const src of [a.tally || {}, b.tally || {}]) for (const k in src) o.tally[k] = Math.max(o.tally[k] || 0, src[k] || 0);   // stats counters (17 Nov)
     o.seen = {}; for (const src of [a.seen || {}, b.seen || {}]) for (const k in src) if (!o.seen[k] || src[k] < o.seen[k]) o.seen[k] = src[k];   // firsts: 'm:<den>', 'd:<dungeon>' … → first date
     /* activity log (22 Nov): both copies' entries, oldest first, the last LOG_MAX */
@@ -294,8 +294,9 @@ const QE = (() => {
     emit();
     return true;
   }
+  let loadingUid = null;
   async function saveRemote() {
-    if (!FB.ok || !FB.user) return;
+    if (!FB.ok || !FB.user || loadingUid) return;
     refreshClock();
     reconcileLocal();
     FB.status = 'saving'; emit();
@@ -320,7 +321,7 @@ const QE = (() => {
     };
     try {
       if (window.CBSNet) await CBSNet.fsSetMerge('users', FB.user.uid, body, { ms: 10000 });
-      else await within(FB.db.collection('users').doc(FB.user.uid).set(body, { merge: true }), 10000);
+      else await within(FB.db.collection('users').doc(FB.user.uid).set(body, { mergeFields: Object.keys(body) }), 10000);
       lastRemoteSync = Date.now();
       FB.status = 'saved';
       if (window.CBSNet && CBSNet.clearSaveFailure) CBSNet.clearSaveFailure('Quiz & Breadventure');
@@ -359,40 +360,59 @@ const QE = (() => {
   }
 
   async function onUser(u) {
+    refreshClock();
     FB.user = u; FB.known = true;
     const before = sig();
     if (!u) {
+      loadingUid = null;
       if (uid0) scrubSharedSession();
       ls.del(UID_KEY); uid0 = null; if (window.CBSCourse) CBSCourse.update(null, null);
       writeLookLocal(null);
       PROG = readProg(null); cardsV++; GAME = readGame(null); FB.status = 'local';
     } else {
+      const baseLocalP = readProg(u.uid), baseLocalG = readGame(u.uid);
+      if (uid0 !== u.uid) { PROG = Object.assign(blank(), baseLocalP); cardsV++; GAME = Object.assign(gblank(), baseLocalG); uid0 = u.uid; }
+      loadingUid = u.uid;
       FB.status = 'loading'; emit();
       try {
         const snap = window.CBSNet ? await CBSNet.fsGet('users', u.uid, 10000) : await within(FB.db.collection('users').doc(u.uid).get(), 10000);
+        if (FB.user !== u) return;
         const data = (snap.exists && snap.data()) || {};
         const remote = Object.assign(blank(), data.specQuiz || {}), remoteG = Object.assign(gblank(), data.questing || {});
         const anonG = readGame(null);
         const hasAnonGame = !!(anonG.coins || (anonG.bag && anonG.bag.length) || (anonG.pool && (anonG.pool.hp || anonG.pool.mana)));
-        PROG = mergeProg(mergeProg(remote, readProg(u.uid)), readProg(null)); cardsV++;
+        const coinDelta = Math.max(0, (GAME.coins || 0) - (baseLocalG.coins || 0));
+        const hpDelta = Math.max(0, ((GAME.pool || {}).hp || 0) - ((baseLocalG.pool || {}).hp || 0));
+        const manaDelta = Math.max(0, ((GAME.pool || {}).mana || 0) - ((baseLocalG.pool || {}).mana || 0));
+        const inFlightBag = (GAME.bag || []).filter(x => !(baseLocalG.bag || []).includes(x));
+        PROG = mergeProg(mergeProg(mergeProg(remote, baseLocalP), PROG), readProg(null)); cardsV++;
         if (data.specQuiz && 'hide' in data.specQuiz) PROG.hide = !!data.specQuiz.hide;   // respect admin unhiding
-        GAME = mergeGame(remoteG, readGame(u.uid), false);
+        GAME = mergeGame(remoteG, baseLocalG, false);
+        if (coinDelta || hpDelta || manaDelta || inFlightBag.length) {
+          GAME.coins = (GAME.coins || 0) + coinDelta;
+          GAME.pool = { hp: Math.min(200, ((GAME.pool || {}).hp || 0) + hpDelta), mana: Math.min(200, ((GAME.pool || {}).mana || 0) + manaDelta) };
+          if (inFlightBag.length) GAME.bag = [...new Set([...(GAME.bag || []), ...inFlightBag])];
+          GAME.updatedAt = Date.now();
+        }
         if (hasAnonGame) GAME = mergeGame(GAME, anonG, true);
         writeLookLocal(GAME);
         ls.del(progKey(null)); ls.del(gameKey(null));
         ls.set(UID_KEY, u.uid); uid0 = u.uid;
         lastRemoteSync = Date.now();
+        loadingUid = null;
         writeLocal();
         /* update course before saving summary so a Single Award student on a new browser doesn't write Double Award totals */
         if (window.CBSCourse) {
           const switching = (data.course === 'SA') !== CBSCourse.sa;
           CBSCourse.update(u.uid, data.course);
-          if (switching) return;
+          if (switching && (window.SPEC !== undefined || window.QUESTIONS !== undefined)) return;
         }
         await saveRemote();
       } catch (e) {
+        if (FB.user !== u) return;
+        loadingUid = null;
         console.error('Questing load failed', e);
-        PROG = mergeProg(readProg(u.uid), readProg(null)); cardsV++; GAME = mergeGame(readGame(u.uid), readGame(null), true);
+        PROG = mergeProg(mergeProg(baseLocalP, PROG), readProg(null)); cardsV++; GAME = mergeGame(mergeGame(baseLocalG, GAME, false), readGame(null), true);
         ls.set(UID_KEY, u.uid); uid0 = u.uid; writeLocal(); FB.status = 'error';
       }
     }

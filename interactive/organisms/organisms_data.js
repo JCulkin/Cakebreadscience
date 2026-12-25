@@ -133,7 +133,7 @@ const sectionOrganisms = {
     fungi: [
         { common: 'Yeast', scientific: 'Saccharomyces cerevisiae' },
         { common: 'Mucor', scientific: 'Mucor mucedo' },
-        { common: 'Rhizopus (Black bread mold)', scientific: 'Rhizopus stolonifer' },
+        { common: 'Rhizopus (Black bread mould)', scientific: 'Rhizopus stolonifer' },
         { common: 'Penicillium', scientific: 'Penicillium chrysogenum' },
         { common: 'Aspergillus', scientific: 'Aspergillus niger' },
         { common: 'Fly Agaric', scientific: 'Amanita muscaria' },

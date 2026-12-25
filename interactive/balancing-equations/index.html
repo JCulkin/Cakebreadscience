@@ -67,6 +67,7 @@ body.is-embed main { padding: 8px 12px 10px; }
   width: 28px; height: 28px; border-radius: 7px; border: 2px solid var(--ink); background: var(--bg); color: var(--ink);
   font: 900 18px/1 'Barlow', sans-serif; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
 }
+@media (max-width: 640px) { .cbtn { width: 34px; height: 34px; } }
 .cbtn:hover { background: #fff; }
 .cval { font: 900 28px/1 'Barlow Condensed', sans-serif; color: var(--chem); min-width: 24px; text-align: center; }
 .formula { font: 900 clamp(22px, 3vw, 30px)/1 'Barlow', sans-serif; color: var(--ink); }
@@ -152,15 +153,16 @@ body.is-embed .hub-back { display: none !important; }
     { name: 'Propane Complete Combustion',      L: [{ f:'C₃H₈', a:{C:3,H:8} }, { f:'O₂', a:{O:2} }],         R: [{ f:'CO₂', a:{C:1,O:2} }, { f:'H₂O', a:{H:2,O:1} }], ans: [1,5,3,4] },
     { name: 'Iron Oxide + Carbon Monoxide',     L: [{ f:'Fe₂O₃', a:{Fe:2,O:3} }, { f:'CO', a:{C:1,O:1} }],   R: [{ f:'Fe', a:{Fe:1} }, { f:'CO₂', a:{C:1,O:2} }], ans: [1,3,2,3] },
     { name: 'Copper Oxide + Carbon',            L: [{ f:'CuO', a:{Cu:1,O:1} }, { f:'C', a:{C:1} }],          R: [{ f:'Cu', a:{Cu:1} }, { f:'CO₂', a:{C:1,O:2} }], ans: [2,1,2,1] },
-    { name: 'Iron + Oxygen (Rust / Oxide)',     L: [{ f:'Fe', a:{Fe:1} }, { f:'O₂', a:{O:2} }],              R: [{ f:'Fe₂O₃', a:{Fe:2,O:3} }],            ans: [4,3,2] }
+    { name: 'Iron + Oxygen (Iron(III) Oxide)',  L: [{ f:'Fe', a:{Fe:1} }, { f:'O₂', a:{O:2} }],              R: [{ f:'Fe₂O₃', a:{Fe:2,O:3} }],            ans: [4,3,2] }
   ];
 
-  let idx = 0, coeffs = [], solved = new Set();
+  let idx = 0, coeffs = [], solved = new Set(), revealed = false;
 
   function loadRxn(i) {
     idx = (i + RXNS.length) % RXNS.length;
     const r = RXNS[idx];
     coeffs = new Array(r.L.length + r.R.length).fill(1);
+    revealed = false;
     render();
   }
 
@@ -262,10 +264,12 @@ body.is-embed .hub-back { display: none !important; }
     strip.classList.toggle('balanced', allEq);
     const vEl = $('verdict');
     if (allEq && gAll === 1) {
-      solved.add(idx);
+      if (!revealed) solved.add(idx);
       $('solved-pill').textContent = `${solved.size} / ${RXNS.length} balanced`;
       vEl.className = 'verdict ok';
-      vEl.textContent = '✓ BALANCED! Conservation of mass satisfied — atoms match on both sides.';
+      vEl.textContent = revealed
+        ? '✓ Answer shown — click Reset 1s and balance it yourself to earn credit!'
+        : '✓ BALANCED! Conservation of mass satisfied — atoms match on both sides.';
     } else if (allEq && gAll > 1) {
       vEl.className = 'verdict ok';
       vEl.textContent = `✓ Atoms match — tip: divide all coefficients by ${gAll} for the simplest whole-number ratio!`;
@@ -279,7 +283,7 @@ body.is-embed .hub-back { display: none !important; }
   $('btn-next').onclick = () => loadRxn(idx + 1);
   $('btn-rand').onclick = () => loadRxn(Math.floor(Math.random() * RXNS.length));
   $('btn-reset').onclick = () => loadRxn(idx);
-  $('btn-hint').onclick = () => { coeffs = RXNS[idx].ans.slice(); render(); };
+  $('btn-hint').onclick = () => { revealed = true; coeffs = RXNS[idx].ans.slice(); render(); };
 
   loadRxn(0);
 })();

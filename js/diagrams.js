@@ -1926,16 +1926,16 @@ const DG = (() => {
 
   /* ---------- Salt preparation sequence: CuO + H2SO4 -> CuSO4.5H2O (C2.39 / C2.42) ---------- */
   M.saltprep = r => {
-    const W = 450, H = 210;
+    const W = 468, H = 210;
     const stages = [
       ['Stage 1', 'Warm acid +', 'excess CuO'],
       ['Stage 2', 'Filter off', 'unreacted CuO'],
       ['Stage 3', 'Heat filtrate on', 'water bath & cool'],
       ['Stage 4', 'Filter crystals &', 'pat dry on paper']
     ];
-    let g = T(225, 20, 'Preparing pure, dry hydrated copper(II) sulfate crystals', { size: 13, w: 700 });
+    let g = T(W / 2, 20, 'Preparing pure, dry hydrated copper(II) sulfate crystals', { size: 13, w: 700 });
     stages.forEach(([st, l1, l2], i) => {
-      const x = 14 + i * 108, y = 38, w = 96, h = 144;
+      const x = 12 + i * 114, y = 38, w = 96, h = 144;
       g += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="#fafaf9" stroke="${INK}" stroke-width="1.6"/>`;
       g += T(x + w / 2, y + 18, st, { size: 12, w: 700 });
       const cx = x + w / 2;
@@ -1956,7 +1956,7 @@ const DG = (() => {
         [-10, 0, 10].forEach(dx => { g += `<polygon points="${cx + dx},88 ${cx + dx + 6},94 ${cx + dx},100 ${cx + dx - 6},94" fill="#2563eb" stroke="${INK}" stroke-width="1"/>`; });
       }
       g += T(cx, y + 114, l1, { size: 9.5, w: 600 }) + T(cx, y + 128, l2, { size: 9.5, w: 600 });
-      if (i < 3) g += arrow(x + w + 2, y + h / 2, x + w + 10, y + h / 2, INK, 1.8);
+      if (i < 3) g += arrow(x + w + 3, y + h / 2, x + w + 15, y + h / 2, INK, 1.8);
     });
     const svg = wrap(W, H, g);
     if (r.hard) return { title: 'Preparing soluble salt crystals', spec: 'C2.42', kind: 'diagram', svg,
@@ -2221,7 +2221,7 @@ const DG = (() => {
       g += `<line x1="183" y1="142" x2="247" y2="78" stroke="#555" stroke-dasharray="4 3"/>` + T(255, 76, 'normal', { size: 10.5, a: 'start' });
       // Reflected ray straight down
       g += rayLine([215, 110], [215, 202]);
-      g += T(194, 103, '45°', { size: 11, w: 700 }) + T(162, 178, 'Glass (c = 42°)', { size: 11, w: 600 });
+      g += T(194, 103, '45°', { size: 11, w: 700 }) + T(143, 178, 'Glass (c = 42°)', { size: 10.5, w: 600, a: 'start' });
       const svg = wrap(W, H, g);
       return { title: 'Total internal reflection in a prism', spec: 'P3.20', kind: 'diagram', svg,
         q: 'Why does the ray turn through 90° inside the glass prism without any light refracting out into the air at the slanted face?',
@@ -2235,7 +2235,7 @@ const DG = (() => {
     const pts = [[40, 122], [115, 80], [215, 136], [315, 80], [390, 122]];
     for (let k = 0; k < 4; k++) g += rayLine(pts[k], pts[k + 1]);
     [115, 215, 315].forEach((x, idx) => { const y = idx === 1 ? 136 : 80; g += `<line x1="${x}" y1="${y - 22}" x2="${x}" y2="${y + 22}" stroke="#555" stroke-dasharray="3 2"/>`; });
-    g += T(74, 74, 'Outer cladding (lower n)', { size: 10, a: 'start' }) + T(74, 112, 'Glass core (higher n)', { size: 10.5, w: 700, a: 'start' });
+    g += T(74, 74, 'Outer cladding (lower n)', { size: 10, a: 'start' }) + T(115, 124, 'Glass core (higher n)', { size: 10, w: 700 });
     g += T(215, 192, 'Dashed lines show normals at each reflection', { size: 10, fill: '#555' });
     const svg = wrap(W, H, g);
     return { title: 'Optical fibre transmission', spec: 'P3.20', kind: 'diagram', svg,

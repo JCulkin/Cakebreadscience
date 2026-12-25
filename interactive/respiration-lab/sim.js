@@ -24,12 +24,12 @@
       inMito: true
     },
     animal: {
-      eq: 'C₆H₁₂O₆ → 2 lactic acid',
+      eq: 'glucose → lactic acid',
       atp: 2,
       inMito: false
     },
     yeast: {
-      eq: 'C₆H₁₂O₆ → 2 ethanol + 2CO₂',
+      eq: 'glucose → ethanol + carbon dioxide',
       atp: 2,
       inMito: false
     }
@@ -550,20 +550,27 @@
       Array.prototype.forEach.call(document.querySelectorAll('[data-spd]'), function (x) { x.classList.toggle('on', x === b); });
     };
   });
+  var dirty = true;
+  window.addEventListener('resize', function () { dirty = true; });
+
   btnPause.onclick = function () {
     S.paused = !S.paused;
+    if (!S.paused && S.phase >= 1) S.phase = 0;
     btnPause.textContent = S.paused ? '▶ Play' : '❚❚ Pause';
+    dirty = true;
   };
   btnStep.onclick = function () {
     S.phase = 0;
     if (S.paused) { S.paused = false; btnPause.textContent = '❚❚ Pause'; }
+    dirty = true;
   };
   chkAuto.onchange = function () { S.autoLoop = chkAuto.checked; };
   chkAtoms.onchange = function () {
     S.showAtoms = chkAtoms.checked;
     atomKey.classList.toggle('hidden', !S.showAtoms);
+    dirty = true;
   };
-  chkLabels.onchange = function () { S.showLabels = chkLabels.checked; };
+  chkLabels.onchange = function () { S.showLabels = chkLabels.checked; dirty = true; };
 
   setMode('aerobic');
 
@@ -578,10 +585,14 @@
       S.phase += (dt / 7.8) * S.speed;
       if (S.phase >= 1) {
         if (S.autoLoop) S.phase = 0;
-        else S.phase = 1;
+        else { S.phase = 1; S.paused = true; btnPause.textContent = '▶ Play'; }
       }
+      dirty = true;
     }
-    render();
+    if (dirty) {
+      dirty = false;
+      render();
+    }
   }
   requestAnimationFrame(loop);
 })();

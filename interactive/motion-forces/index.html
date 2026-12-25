@@ -177,26 +177,40 @@ body.is-embed .hub-back { display: none !important; }
     drawSky();
   }
 
+  function skyDrag(W) {
+    const deploy = (SKY.chute && SKY.chuteT !== null) ? Math.min(1, Math.max(0.15, (SKY.t - SKY.chuteT) / 0.6)) : 0;
+    const k = SKY.chute ? (0.28 + (14.5 - 0.28) * deploy * deploy) : 0.28;
+    return Math.min(W * 2.6, k * SKY.v * SKY.v);
+  }
+
   function stepSky(dt) {
-    if (!SKY.running || SKY.t >= 26) { if (SKY.t >= 26) SKY.running = false; return; }
+    if (!SKY.running) return false;
+    if (SKY.t >= 26) {
+      SKY.running = false;
+      $('sky-play').textContent = '▶ Replay Jump';
+      return true;
+    }
     const m = skyMass(), W = m * 10;
-    const k = SKY.chute ? 14.5 : 0.28; // drag coeff -> terminal v ~52 m/s freefall, ~7.2 m/s chute
-    const D = k * SKY.v * SKY.v;
+    const D = skyDrag(W);
     const F = W - D;
     const a = F / m;
     SKY.v = Math.max(0, SKY.v + a * dt);
-    SKY.t += dt;
+    SKY.t = Math.min(26, SKY.t + dt);
     SKY.cloudY = (SKY.cloudY + SKY.v * dt * 4.5) % 460;
-    if (SKY.pts.length === 0 || SKY.t - SKY.pts[SKY.pts.length - 1].t >= 0.12) {
+    if (SKY.pts.length === 0 || SKY.t - SKY.pts[SKY.pts.length - 1].t >= 0.12 || SKY.t >= 26) {
       SKY.pts.push({ t: SKY.t, v: SKY.v });
     }
     if (SKY.t > 1 && !SKY.chute) $('sky-chute').disabled = false;
+    if (SKY.t >= 26) {
+      SKY.running = false;
+      $('sky-play').textContent = '▶ Replay Jump';
+    }
+    return true;
   }
 
   function drawSky() {
     const m = skyMass(), W = m * 10;
-    const k = SKY.chute ? 14.5 : 0.28;
-    const D = Math.min(W * 2.4, k * SKY.v * SKY.v);
+    const D = skyDrag(W);
     const F = W - D;
 
     $('sky-m-lbl').textContent = `${m} kg`;
@@ -274,7 +288,8 @@ body.is-embed .hub-back { display: none !important; }
       gr.g.strokeStyle = '#c8001e'; gr.g.lineWidth = 2; gr.g.setLineDash([5, 4]);
       gr.g.beginPath(); gr.g.moveTo(X(SKY.chuteT), padT); gr.g.lineTo(X(SKY.chuteT), padT + ph); gr.g.stroke();
       gr.g.setLineDash([]);
-      gr.g.fillStyle = '#c8001e'; gr.g.font = '800 11.5px Barlow, sans-serif'; gr.g.fillText('Chute opens', X(SKY.chuteT), padT + 12);
+      const lblX = Math.max(padL + 38, Math.min(gr.w - padR - 38, X(SKY.chuteT)));
+      gr.g.fillStyle = '#c8001e'; gr.g.font = '800 11.5px Barlow, sans-serif'; gr.g.fillText('Chute opens', lblX, padT + 12);
     }
 
     if (SKY.pts.length > 1) {
@@ -314,13 +329,15 @@ body.is-embed .hub-back { display: none !important; }
   }
 
   function stepCar(dt) {
-    if (!carRun) return;
-    if (carT >= 10) { carRun = false; $('car-play').textContent = '▶ Run'; return; }
+    if (!carRun) return false;
+    if (carT >= 10) { carRun = false; $('car-play').textContent = '▶ Run'; return true; }
     const v0 = PRESETS[carPreset].vFn(carT);
     carT = Math.min(10, carT + dt);
     const v1 = PRESETS[carPreset].vFn(carT);
     carD += ((v0 + v1) / 2) * dt;
     carPts.push({ t: carT, d: carD, v: v1 });
+    if (carT >= 10) { carRun = false; $('car-play').textContent = '▶ Run'; }
+    return true;
   }
 
   function drawCarAll() {
@@ -398,6 +415,7 @@ body.is-embed .hub-back { display: none !important; }
   $('sky-chute').onclick = () => {
     SKY.chute = true; SKY.chuteT = SKY.t;
     $('sky-chute').disabled = true; $('sky-chute').textContent = '🪂 Chute Open!';
+    drawSky();
   };
   $('sky-reset').onclick = skyReset;
   $('sky-mass').oninput = drawSky;
@@ -420,9 +438,13 @@ body.is-embed .hub-back { display: none !important; }
     requestAnimationFrame(loop);
     if (document.hidden) { last = now; return; }
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
-    if (!$('view-sky').classList.contains('hidden')) { stepSky(dt); drawSky(); }
-    if (!$('view-car').classList.contains('hidden')) { stepCar(dt); drawCarAll(); }
+    if (!$('view-sky').classList.contains('hidden')) { if (stepSky(dt)) drawSky(); }
+    if (!$('view-car').classList.contains('hidden')) { if (stepCar(dt)) drawCarAll(); }
   }
+  window.addEventListener('resize', () => {
+    if (!$('view-sky').classList.contains('hidden')) drawSky();
+    if (!$('view-car').classList.contains('hidden')) drawCarAll();
+  });
   skyReset();
   carReset();
   requestAnimationFrame(loop);

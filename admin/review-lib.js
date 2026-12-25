@@ -25,13 +25,14 @@
   }
   /* diagram questions (diagq.js) all share one tiny gen function, so their fingerprint uses the drawing's maker code (diagrams.js DG.M)
      and the question-type pattern instead — edit a drawing type and its questions come back for review */
+  const normFn = fn => String(fn).replace(/\r\n?/g, '\n');
   const dgOf = q => { const D = typeof DG !== 'undefined' ? DG : null, row = window.DQ && DQ.BY && DQ.BY[q.id];
-    return (D && D.M && D.M[q.dg] ? String(D.M[q.dg]) : 'maker:' + q.dg) + '|' + (row && row.rx ? String(row.rx) : ''); };
+    return (D && D.M && D.M[q.dg] ? normFn(D.M[q.dg]) : 'maker:' + q.dg) + '|' + (row && row.rx ? normFn(row.rx) : ''); };
   /* key words (22 Nov): one review item per spec point = its list of [word, meaning] in /js/key-words.js */
   const kHash = k => hash(JSON.stringify([k, (window.KEYWORDS || {})[k] || []]));
   /* flashcards (27 Nov): one review item per card = deck + spec + daOnly + front + back */
   const fcHash = c => hash(JSON.stringify([c.deck, c.spec || '', !!c.daOnly, c.front || '', c.back || '']));
-  const qHash = q => hash(JSON.stringify([q.s, q.q || '', q.o || null, q.tf === undefined ? null : q.tf, q.x || '', !!q.hard, q.dg ? dgOf(q) : q.gen ? String(q.gen) : null]));
+  const qHash = q => hash(JSON.stringify([q.s, q.q || '', q.o || null, q.tf === undefined ? null : q.tf, q.x || '', !!q.hard, q.dg ? dgOf(q) : q.gen ? normFn(q.gen) : null]));
   function textOf(html) {
     const d = new DOMParser().parseFromString(html || '', 'text/html');
     d.querySelectorAll('script,style,noscript,template').forEach(e => e.remove());
@@ -105,9 +106,10 @@
     for (let i = 0; i < list.length; i += 8) await Promise.all(list.slice(i, i + 8).map(one));
     return all;
   }
-  function counts(items, recs, idOf, hOf) {
+  function counts(items, recs, idOf, hOf, kind) {
+    const bucket = (APPROVED && APPROVED[kind || 'q']) || APPROVED.q || {};
     const c = { todo: 0, changed: 0, fix: 0, ok: 0, total: items.length };
-    items.forEach(it => c[full(recs[key(idOf(it))], hOf(it), (APPROVED.q[idOf(it)] || {}).h === hOf(it))]++);
+    items.forEach(it => c[full(recs[key(idOf(it))], hOf(it), (bucket[idOf(it)] || {}).h === hOf(it))]++);
     return c;
   }
   window.REVIEW = { key, hash, qHash, kHash, fcHash, textOf, rawText, rawHash, status, statusQ, statusW, statusWFast, statusK, statusFC, keptQ, keptW, keptK, keptFC, LABEL, questions, loadReview, save, clear, sheets, sheetsList, counts };

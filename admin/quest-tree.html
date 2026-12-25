@@ -92,7 +92,7 @@ async function loadLive() {
       const u = doc.data() || {};
       seenUids.add(doc.id);
       if (admins.includes(u.email) || isBlockedUid(doc.id)) return;
-      if (access[doc.id] && access[doc.id].status === 'pending' && !(window.CBSNet && CBSNet.hasExistingActivity && CBSNet.hasExistingActivity(doc))) return;
+      if (access[doc.id] && access[doc.id].status === 'pending') return;
       const pub = pubs[doc.id] || {};
       const game = u.questing || {};
       const realName = u.name || u.displayName || (u.email ? u.email.split('@')[0] : doc.id);

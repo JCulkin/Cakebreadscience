@@ -31,8 +31,16 @@ const MIME = {
 };
 
 function handler(req, res) {
+  const rawUrl = req.url || '/';
+  const qIdx = rawUrl.indexOf('?');
+  const rawPath = qIdx >= 0 ? rawUrl.slice(0, qIdx) : rawUrl;
+  const query = qIdx >= 0 ? rawUrl.slice(qIdx) : '';
   let reqPath = '/';
-  try { reqPath = decodeURIComponent((req.url || '/').split('?')[0]); } catch (e) {}
+  try { reqPath = decodeURIComponent(rawPath); }
+  catch (e) {
+    res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' });
+    return res.end('400 Bad Request');
+  }
   reqPath = '/' + reqPath.replace(/^\/+/, '');
   let full = path.resolve(ROOT, '.' + reqPath);
   if (full !== ROOT && !full.startsWith(ROOT + path.sep)) { res.writeHead(403); return res.end('Forbidden'); }
@@ -40,7 +48,7 @@ function handler(req, res) {
   fs.stat(full, (err, st) => {
     if (!err && st.isDirectory()) {
       if (!reqPath.endsWith('/')) {
-        res.writeHead(301, { Location: reqPath + '/' + ((req.url || '').includes('?') ? '?' + req.url.split('?')[1] : '') });
+        res.writeHead(301, { Location: reqPath + '/' + query });
         return res.end();
       }
       full = path.join(full, 'index.html');

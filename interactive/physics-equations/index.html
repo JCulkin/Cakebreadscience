@@ -316,7 +316,8 @@ function renderList(){
 }
 function rearrCard(e,activeKey){
   if(!e.rearr)return '';
-  const rows=e.targets.filter(k=>e.rearr[k]).map(k=>`<div class="rearr-row ${k===activeKey?'on':''}">${e.rearr[k]}</div>`).join('');
+  const keys=e.vars?e.vars.map(v=>v[0]):(e.targets||[]);
+  const rows=keys.filter(k=>e.rearr[k]).map(k=>`<div class="rearr-row ${k===activeKey?'on':''}">${e.rearr[k]}</div>`).join('');
   return rows?`<div class="rearr-box"><h4>Rearrangements</h4>${rows}</div>`:'';
 }
 function renderPanel(){

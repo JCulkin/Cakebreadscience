@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "note": "showcases = permanent mini-portal of always-available visual showcases (each puts items needing check/sign-off at the top, then everything else at a glance). items = 'Other' tab for one-off standalone pages to read/check (e.g. /research/, /how-to-use/).",
   "showcases": [
     {
@@ -36,7 +36,7 @@
       "summary": "All original Edexcel-style exam questions & mark schemes rendered in both Revision Notes and 16:9 Class Slides views, filterable by subject, topic and Double/Single Award.",
       "previewUrl": "/lessons/assets/exam-bank/preview.html",
       "needsSignOffCount": 60,
-      "needsSignOffNote": "All 60 Edexcel IGCSE topics (361 original exam questions)"
+      "needsSignOffNote": "All 60 Edexcel IGCSE topics (479 original exam questions, 2,848 marks)"
     },
     {
       "id": "diagram-maker-showcase",
@@ -44,8 +44,8 @@
       "color": "#a85d00",
       "summary": "Live procedural SVG diagram, graph and table maker (diagrams.js) with sample questions, harder-mode toggle and instant ↻ redraw for every generator.",
       "previewUrl": "/quiz/diagram-lab.html",
-      "needsSignOffCount": 10,
-      "needsSignOffNote": "90 procedural SVG makers (+10 new Dec 24 makers to check)"
+      "needsSignOffCount": 46,
+      "needsSignOffNote": "126 procedural SVG makers (+46 new Dec 24–25 makers to check)"
     }
   ],
   "items": [

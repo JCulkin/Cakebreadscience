@@ -1,19 +1,28 @@
 /* Cakebread Science — Admin Backup/Restore & Games/Account Approvals */
 /* ---------- Backup (Firestore + Realtime Database, v3) ---------- */
-const RTDB_NODES = ['school', 'bland', 'gameAccess', 'gameLog', 'gameScores', 'specQuizBoard', 'specQuizReports', 'musicBook'];
+const RTDB_NODES = [
+  'school', 'bland', 'gameAccess', 'gameLog', 'gameScores', 'specQuizBoard', 'specQuizReports', 'musicBook',
+  'solarSystemHighScores', 'desertTaxiHighScores', 'koiFishHighScores', 'pongHighScores',
+  'jumpyHighScores', 'snakeHighScores', 'azulDungeonHighScores', 'jumpTrianglesHighScores'
+];
+const GAME_SCORE_BOARDS = ['elements-game', 'cell-game', 'typing-game'];
 $('exp').onclick = async () => {
   $('exp').disabled = true; $('impBtn').disabled = true; $('bMsg').className = 'msg'; $('bMsg').textContent = 'Exporting Firestore and Realtime Database…';
   try {
-    const [snap, spRes, ...rtVals] = await Promise.all([
+    const [snap, spRes, f1Res, tmRes, ...rtVals] = await Promise.all([
       DB.collection('users').get(),
       DB.collection('specProgress').get().then(s => ({ ok: true, s })).catch(e => ({ ok: false, err: e.code || e.message })),
+      DB.collection('f1Scores').get().then(s => ({ ok: true, s })).catch(e => ({ ok: false, err: e.code || e.message })),
+      DB.collection('teams').get().then(s => ({ ok: true, s })).catch(e => ({ ok: false, err: e.code || e.message })),
       ...RTDB_NODES.map(k => RT.ref(k).once('value').then(s => ({ ok: true, v: s.val() })).catch(e => ({ ok: false, err: e.code || e.message })))
     ]);
-    const out = { exportedAt: new Date().toISOString(), version: 3, users: {}, specProgress: {}, rtdb: {} };
+    const out = { exportedAt: new Date().toISOString(), version: 3, users: {}, specProgress: {}, f1Scores: {}, teams: {}, rtdb: {} };
     snap.forEach(d => out.users[d.id] = d.data());
     const failed = [];
     if (spRes.ok && spRes.s) spRes.s.forEach(d => out.specProgress[d.id] = d.data());
     else failed.push('specProgress');
+    if (f1Res.ok && f1Res.s) f1Res.s.forEach(d => out.f1Scores[d.id] = d.data());
+    if (tmRes.ok && tmRes.s) tmRes.s.forEach(d => out.teams[d.id] = d.data());
     RTDB_NODES.forEach((k, i) => { if (rtVals[i].ok) { if (rtVals[i].v != null) out.rtdb[k] = rtVals[i].v; } else failed.push(k); });
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 1)], { type: 'application/json' }));
     a.download = `cakebread-backup-${TODAY}.json`; a.click();
@@ -37,8 +46,26 @@ $('imp').onchange = e => { const f = e.target.files[0]; if (!f) return; const rd
       $('exp').disabled = true; $('impBtn').disabled = true;
       $('bMsg').className = 'msg'; $('bMsg').textContent = 'Restoring…';
       const fsFail = [];
-      for (const [uid, d] of Object.entries(b.users || {})) { try { await DB.collection('users').doc(uid).set(d); } catch (err) { fsFail.push('users/' + uid + ': ' + (err.code || err.message)); } }
-      for (const [uid, d] of Object.entries(b.specProgress || {})) { try { await DB.collection('specProgress').doc(uid).set(d); } catch (err) { fsFail.push('specProgress/' + uid + ': ' + (err.code || err.message)); } }
+      async function writeBatchCol(colName, entries) {
+        const list = Object.entries(entries || {});
+        for (let i = 0; i < list.length; i += 400) {
+          const chunk = list.slice(i, i + 400);
+          try {
+            const batch = DB.batch();
+            chunk.forEach(([id, d]) => batch.set(DB.collection(colName).doc(id), d));
+            await batch.commit();
+          } catch (_) {
+            for (const [id, d] of chunk) {
+              try { await DB.collection(colName).doc(id).set(d); }
+              catch (err) { fsFail.push(colName + '/' + id + ': ' + (err.code || err.message)); }
+            }
+          }
+        }
+      }
+      await writeBatchCol('users', b.users);
+      await writeBatchCol('specProgress', b.specProgress);
+      if (b.f1Scores) await writeBatchCol('f1Scores', b.f1Scores);
+      if (b.teams) await writeBatchCol('teams', b.teams);
       const rtFail = [];
       for (const k of rtKeys) { try { await RT.ref(k).set(b.rtdb[k]); } catch (err) { rtFail.push(k + ': ' + (err.code || err.message)); } }
       const allFail = [...fsFail, ...rtFail];
@@ -85,10 +112,21 @@ function redrawAllAdmin() {
   if (typeof TCH !== 'undefined' && TCH.data) drawTeach();
   drawGames();
 }
+async function scrubBlockedLeaderboards(uid) {
+  const boards = new Set([...GAME_SCORE_BOARDS, ...Object.keys((D && D.games) || {})]);
+  await Promise.all([
+    RT.ref('specQuizBoard/' + uid).remove().catch(() => {}),
+    ...[...boards].map(b => RT.ref(`gameScores/${b}/${uid}`).remove().catch(() => {})),
+    DB.collection('f1Scores').doc(uid).delete().catch(() => {})
+  ]);
+  if (D && D.board) delete D.board[uid];
+  if (D && D.games) boards.forEach(b => { if (D.games[b]) delete D.games[b][uid]; });
+}
 async function setAccess(uid, status, extra) {
   const cur = GM.access[uid] || {};
   const v = Object.assign({ name: cur.name || '', email: cur.email || '', t: cur.t || Date.now() }, cur, extra || {}, { status, by: ME.email, at: Date.now() });
   await RT.ref('gameAccess/' + uid).set(v); GM.access[uid] = v;
+  if (status === 'blocked') await scrubBlockedLeaderboards(uid);
   redrawAllAdmin();
 }
 async function setGameAccess(uid, gamesStatus, extra) {

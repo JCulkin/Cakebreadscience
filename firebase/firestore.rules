@@ -46,6 +46,15 @@ service cloud.firestore {
 
       allow delete: if isAdmin();
 
+      // Legacy Pablo F1 reaction-time attempts log
+      match /attempts/{attemptId} {
+        allow read: if isOwner(uid) || isAdmin();
+        allow create: if isOwner(uid) &&
+          request.resource.data.keys().hasOnly(['rt', 'timestamp', 'date']) &&
+          (request.resource.data.rt == null || request.resource.data.rt is string || request.resource.data.rt is number);
+        allow update, delete: if isAdmin();
+      }
+
       match /{sub=**} {
         allow read, write: if isAdmin();
       }
@@ -53,12 +62,30 @@ service cloud.firestore {
 
     // Spec Tracker ticks & confidence ratings
     match /specProgress/{uid} {
-      allow read, write: if isOwner(uid) || isAdmin();
+      allow read: if isOwner(uid) || isAdmin();
+      allow create, update: if isAdmin() || (isOwner(uid) &&
+        request.resource.data.keys().size() <= 12 &&
+        (!('conf' in request.resource.data) || request.resource.data.conf is map));
+      allow delete: if isAdmin();
     }
 
-    // Legacy Pablo game teams
+    // Legacy Pablo F1 reaction-time leaderboard summaries (public pilot stats only — no emails)
+    match /f1Scores/{uid} {
+      allow read: if signedIn();
+      allow create, update: if isAdmin() || (isOwner(uid) &&
+        request.resource.data.keys().hasOnly(['uid', 'name', 'color', 'bestTime', 'avg10Time', 'avgTotalTime', 'lastAttempt', 'attemptsCount', 'teamId']));
+      allow delete: if isOwner(uid) || isAdmin();
+    }
+
+    // Legacy Pablo game teams (any signed-in pilot can read or create a new team; only admins can overwrite/delete)
     match /teams/{teamId} {
-      allow read, write: if signedIn();
+      allow read: if signedIn();
+      allow create: if signedIn() &&
+        request.resource.data.keys().hasOnly(['name', 'creator', 'createdAt']) &&
+        request.resource.data.name is string &&
+        request.resource.data.name.size() >= 1 &&
+        request.resource.data.name.size() <= 60;
+      allow update, delete: if isAdmin();
     }
   }
 }

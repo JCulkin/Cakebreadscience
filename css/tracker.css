@@ -16,7 +16,7 @@ header.site #cbs-account{margin-left:auto}
 .subnav a{font:900 16px 'Barlow Condensed',Arial;text-transform:uppercase;color:#eee;text-decoration:none;border:2px solid #444;padding:4px 12px}
 .subnav a:hover{border-color:#eee}
 .subnav a.on{background:var(--cream);color:#111;border-color:var(--cream)}
-.subnav a.b{border-color:var(--bio)}.subnav a.c{border-color:var(--chem)}.subnav a.p{border-color:var(--phys)}
+.subnav a.b{border-color:var(--bio)}.subnav a.c{border-color:var(--chem)}.subnav a.p{border-color:var(--phys)}.subnav a.m{border-color:#2563eb}
 main#tracker{max-width:1100px;margin:0 auto;padding:22px 16px 70px}
 .tr-head{margin-bottom:14px}
 .tr-kick{font:900 14px 'Barlow Condensed',Arial;letter-spacing:2px;text-transform:uppercase;color:var(--sc,#d08000)}

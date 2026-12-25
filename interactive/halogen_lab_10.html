@@ -150,9 +150,9 @@ button { font-family: inherit; color: inherit; }
 .home-btn img { width: 20px; height: 20px; display: block; border-radius: 4px; }
 body.embedded .home-btn,
 body.embedded .spec-pill { display: none !important; }
-body.embedded { height: 100vh; overflow: hidden; }
+body.embedded { min-height: 100vh; height: auto; overflow-y: auto; }
 body.embedded .topbar { padding: 7px 16px; }
-body.embedded .main { padding: 8px 16px 78px; flex: 1; min-height: 0; overflow: hidden; }
+body.embedded .main { padding: 8px 16px 18px; flex: 1; min-height: 0; }
 body.embedded .card { padding: 12px 14px; }
 body.embedded .vessel-stage { min-height: 0; flex: 1; }
 body.embedded .jar-box { min-height: 0; }
@@ -951,7 +951,7 @@ if (window.CBSCourse && window.CBSCourse.sa) {
         <div class="thermo-col">
           <div class="thermo-val" id="t-val">20 °C</div>
           <div class="thermo-track" id="t-track" aria-label="Temperature control, drag up or down">
-            <svg viewBox="0 0 96 320" id="t-svg" preserveAspectRatio="none"></svg>
+            <svg viewBox="0 0 96 320" id="t-svg" preserveAspectRatio="xMidYMid meet"></svg>
           </div>
           <div class="thermo-cue">↕ Drag</div>
         </div>
@@ -1358,8 +1358,15 @@ if (window.CBSCourse && window.CBSCourse.sa) {
     const tr = $('t-track');
     let drag = false;
     function setFromClientY(cy) {
-      const r = tr.getBoundingClientRect();
-      const svgY = ((cy - r.top) / r.height) * 320;
+      const svg = $('t-svg');
+      const ctm = svg && svg.getScreenCTM ? svg.getScreenCTM() : null;
+      let svgY;
+      if (ctm && ctm.d) {
+        svgY = (cy - ctm.f) / ctm.d;
+      } else {
+        const r = tr.getBoundingClientRect();
+        svgY = ((cy - r.top) / r.height) * 320;
+      }
       const frac = (TH_BOT - Math.max(TH_TOP, Math.min(TH_BOT, svgY))) / (TH_BOT - TH_TOP);
       idTemp = fracToT(frac);
       syncIdUI();
@@ -1880,6 +1887,11 @@ if (window.CBSCourse && window.CBSCourse.sa) {
       if (under && under.closest('#flask-stage')) {
         addReagent(touchDrag.kind, touchDrag.key);
       }
+      if (touchDrag.el) touchDrag.el.classList.remove('dragging');
+      touchDrag = null;
+    });
+    window.addEventListener('touchcancel', () => {
+      if (!touchDrag) return;
       if (touchDrag.el) touchDrag.el.classList.remove('dragging');
       touchDrag = null;
     });

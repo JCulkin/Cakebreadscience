@@ -182,10 +182,15 @@ let SUBS = [], SCI = 'B', OPEN = new Set(), PS = null, TAUGHT = null, ONLY_TAUGH
 async function loadTaughtForPractice() {
   const yr = window.CBSYear && CBSYear.year;
   if (!yr || (!window.CBSNet && (!window.firebase || !firebase.database))) { TAUGHT = null; ONLY_TAUGHT = false; drawPick(); return; }
+  let v = null;
   try {
-    const v = window.CBSNet ? await CBSNet.rtGet('school/taught/Y' + yr, 10000) : (await firebase.database().ref('school/taught/Y' + yr).once('value')).val();
-    TAUGHT = v && Object.keys(v).some(k => v[k]) ? v : null;
-  } catch (e) { TAUGHT = null; }
+    v = window.CBSNet ? await CBSNet.rtGet('school/taught/Y' + yr, 10000) : (await firebase.database().ref('school/taught/Y' + yr).once('value')).val();
+  } catch (e) {
+    const c = window.CBSSchool && CBSSchool.cached && CBSSchool.cached();
+    v = (c && c.taught && c.taught['Y' + yr]) || null;
+  }
+  if ((window.CBSYear && CBSYear.year) !== yr) return;
+  TAUGHT = v && QE.allSubs().some(s => s.nq >= 4 && v[s.key]) ? v : null;
   if (!TAUGHT) ONLY_TAUGHT = false;
   drawPick();
 }

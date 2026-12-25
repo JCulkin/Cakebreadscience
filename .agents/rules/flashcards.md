@@ -13,8 +13,8 @@ description: Flashcards (Flashcards/) and Examiner Key Words (js/key-words.js) �
 - **Keep self-grading fast and simple (1–4):** Again / Hard / Good / Easy with 1-tap / 1-key grading (no tickable checklists, no mandatory "type it first" box). Format multi-point backs as crisp bulleted idea units with bolded mark-scheme terms.
 
 ## Card data & permanent IDs
-- Data files: `Flashcards/data/{biology,chemistry,physics,physics-eqns}.json` + `index.json` + `Flashcards/media/`.
-- **Card IDs are permanent** (original Anki timestamps for existing cards; student SM-2 progress is stored in Firestore `users/{uid}.progress` keyed by `<deck>_<id>`). Never renumber, reuse, or delete an existing card ID.
+- Data files (`1,018` cards total across 4 decks, covering all `403` spec points): `Flashcards/data/{biology,chemistry,physics,physics-eqns}.json` + `index.json` + `Flashcards/media/`.
+- **Card IDs are permanent** (original Anki timestamps for existing cards; student SM-2 progress is stored in Firestore `users/{uid}.progress` keyed by `<deck>_<id>`). Never renumber, reuse, or delete an existing card ID. Keep user-requested edits on checked cards via `node tools/review/keep.js fc <deck>_<id> --why "user asked: …"`.
 - Single Award: cards that test Double-Award-only detail on one of the 15 narrowed Single Award points carry `daOnly: true` (filtered out automatically when `CBSCourse.sa` is true).
 - Deep links supported by `Flashcards/index.html`: `?spec=B2.11`, `?sub=C1a`, `?topic=P3`, and `?subs=C1a,C2.5,C2.7&t=<title>` (used by Study Guides and Lessons).
 - Offline / school filter: must draw and work in local browser storage if Firebase is blocked or slow, route cloud reads/writes through `CBSNet` (`fsGet`/`fsSetMerge` with `mergeMaps`, surfacing `CBSNet.reportSaveFailure` if saves fail), and anchor SM-2 `nextReview` to local 04:00 so evening study is due the next school morning.
@@ -26,12 +26,12 @@ description: Flashcards (Flashcards/) and Examiner Key Words (js/key-words.js) �
 - Cards rated Again or Hard flag their spec point in `PROG.weak` for suggested Practice/Questing missions the next day.
 
 ## Examiner Key Words (`/js/key-words.js`)
-- Single source of truth for mark-earning scientific & AO3 practical terms NOT already named in that sub-topic's spec wording.
+- Single source of truth (`402` spec points covered) for mark-earning scientific & AO3 practical terms NOT already named in that sub-topic's spec wording.
 - Format: `window.KEYWORDS = { 'B2.11': [['word', 'mark-scheme meaning'], ['da term', 'meaning', 'DA']] }`.
 - Used by **Study Guides** (`js/study-guide.js`), **Spec Trackers** (`js/tracker.js`), **Type Fast or Perish v2** (`interactive/typing-game/`), **Admin → Review → Key words**, and **Flashcards**.
 - Reviewed in `/admin/review.html#keywords` (`REVIEW.kHash`); any edit re-queues that spec point for teacher approval unless kept with `node tools/review/keep.js k <point> --why "user asked: …"`.
 - **Copyright rule:** Local past-paper mark schemes may inform which general scientific terms matter, but zero Pearson text, mark-scheme lines, or paper codes may ever enter `js/key-words.js` or the repo.
 
 ## Checks & rebuilds
-- After changing any card's `spec` tag or adding/removing cards: regenerate `quiz/cards.js` (`CARD_COUNTS`), update `Flashcards/data/index.json` counts, run `node tools/spec/build_index.js`, and rebuild the staging diff with `python tools/staging/build_review_hub.py` (which diffs against the pinned baseline in `staging-review/flashcards-baseline.txt` so releasing `staging` → `main` never wipes unreviewed flashcards).
-- Run `node tools/test/audit_static.js`, `python tools/test/links.py .`, and local Playwright `e2e_journeys.py` (which checks Family Quiz + 390 px phone layout) + `smoke.py`. (Raw `.apkg` exports were removed once backed up off-repo; `Flashcards/data/*.json` is the live source of truth.)
+- After changing any card's `spec` tag or adding/removing cards: regenerate `quiz/cards.js` (`CARD_COUNTS`), update `Flashcards/data/index.json` counts, run `node tools/spec/build_index.js` (committing `js/spec-index.js` and `js/question-manifest.js`), and rebuild the staging diff with `py tools/staging/build_review_hub.py` (which diffs against the pinned baseline in `staging-review/flashcards-baseline.txt` so releasing `staging` → `main` never wipes unreviewed flashcards).
+- Run `node tools/test/audit_static.js`, `py tools/test/links.py .`, and local Playwright `py tools/test/e2e_journeys.py http://127.0.0.1:8765` (which checks Family Quiz + 390 px phone layout) + `py tools/test/smoke.py http://127.0.0.1:8765` against `node tools/serve_local.js 8765`. (`Flashcards/index.html` loads the lightweight `/js/question-manifest.js`; `Flashcards/data/*.json` is the live source of truth.)

@@ -294,34 +294,28 @@
         </header>
 
         <div class="game-tabs">
-            <button class="game-tab active" onclick="switchGame('jumpTriangles')">
+            <button class="game-tab active" data-game="jumpTriangles" onclick="switchGame('jumpTriangles')">
                 <span class="game-icon">▲</span>Jump Triangles
             </button>
-            <button class="game-tab" onclick="switchGame('solarSystem')">
+            <button class="game-tab" data-game="solarSystem" onclick="switchGame('solarSystem')">
                 <span class="game-icon">🪐</span>Solar System
             </button>
-            <button class="game-tab" onclick="switchGame('baconPan')">
-                <span class="game-icon">🥓</span>Bacon Pan
-            </button>
-            <button class="game-tab" onclick="switchGame('desertTaxi')">
+            <button class="game-tab" data-game="desertTaxi" onclick="switchGame('desertTaxi')">
                 <span class="game-icon">🚕</span>Desert Taxi
             </button>
-            <button class="game-tab" onclick="switchGame('koiFish')">
+            <button class="game-tab" data-game="koiFish" onclick="switchGame('koiFish')">
                 <span class="game-icon">🐟</span>Koi Fish
             </button>
-            <button class="game-tab" onclick="switchGame('neonCar')">
-                <span class="game-icon">🚗</span>Neon Car
-            </button>
-            <button class="game-tab" onclick="switchGame('pong')">
+            <button class="game-tab" data-game="pong" onclick="switchGame('pong')">
                 <span class="game-icon">🏓</span>Pong
             </button>
-            <button class="game-tab" onclick="switchGame('jumpy')">
+            <button class="game-tab" data-game="jumpy" onclick="switchGame('jumpy')">
                 <span class="game-icon">🦅</span>Jumpy
             </button>
-            <button class="game-tab" onclick="switchGame('snake')">
+            <button class="game-tab" data-game="snake" onclick="switchGame('snake')">
                 <span class="game-icon">🐍</span>Snake
             </button>
-            <button class="game-tab" onclick="switchGame('azulDungeon')">
+            <button class="game-tab" data-game="azulDungeon" onclick="switchGame('azulDungeon')">
                 <span class="game-icon">🦇</span>Azul's Dungeon
             </button>
         </div>
@@ -381,13 +375,6 @@
                 icon: '🪐',
                 buttonText: '🚀 Play Solar System'
             },
-            baconPan: {
-                name: 'Bacon Pan with a View of the Moon',
-                dbKey: 'baconPanHighScores',
-                playUrl: 'Games/bacon-pan.html',
-                icon: '🥓',
-                buttonText: '🥓 Play Bacon Pan'
-            },
             desertTaxi: {
                 name: 'Desert Taxi Chase',
                 dbKey: 'desertTaxiHighScores',
@@ -401,13 +388,6 @@
                 playUrl: 'Games/koi-fish.html',
                 icon: '🐟',
                 buttonText: '🐟 Play Koi Fish'
-            },
-            neonCar: {
-                name: 'Neon Car Jump',
-                dbKey: 'neonCarHighScores',
-                playUrl: 'Games/neon-car.html',
-                icon: '🚗',
-                buttonText: '🚗 Play Neon Car'
             },
             pong: {
                 name: 'Pong',
@@ -443,11 +423,13 @@
         let currentListener = null;
 
         function switchGame(gameId) {
+            if (!GAMES[gameId]) return;
             currentGame = gameId;
             
             // Update active tab
-            document.querySelectorAll('.game-tab').forEach(tab => tab.classList.remove('active'));
-            event.target.closest('.game-tab').classList.add('active');
+            document.querySelectorAll('.game-tab').forEach(tab => {
+                tab.classList.toggle('active', tab.dataset.game === gameId);
+            });
             
             // Update subtitle
             const game = GAMES[gameId];
@@ -459,10 +441,8 @@
             playBtn.textContent = game.buttonText;
             
             // Remove old listener and load new scores
-            if (currentListener) {
-                database.ref(GAMES[Object.keys(GAMES).find(key => 
-                    GAMES[key].dbKey === currentListener
-                )].dbKey).off('value');
+            if (currentListener && database) {
+                database.ref(currentListener).off('value');
             }
             
             loadHighScores();
@@ -487,8 +467,12 @@
             });
         }
 
-        function displayHighScores(scores) {
+        function displayHighScores(rawScores) {
             const container = document.getElementById('highscores-content');
+            const scores = (Array.isArray(rawScores) ? rawScores : Object.values(rawScores || {}))
+                .filter(e => e && typeof e === 'object')
+                .sort((a, b) => (Number(b.score) || 0) - (Number(a.score) || 0))
+                .slice(0, 10);
 
             if (scores.length === 0) {
                 container.innerHTML = `
@@ -530,14 +514,15 @@
                 }
 
                 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-                const date = new Date(entry.date).toLocaleDateString();
+                const dObj = entry.date ? new Date(entry.date) : null;
+                const date = (dObj && !isNaN(dObj.getTime())) ? dObj.toLocaleDateString('en-GB') : '';
                 
                 tableHTML += `
                     <tr class="${rowClass}">
                         <td>${rankDisplay}</td>
                         <td>
-                            ${esc(entry.name)}
-                            <div class="date">${esc(date)}</div>
+                            ${esc(entry.name || 'Player')}
+                            ${date ? `<div class="date">${esc(date)}</div>` : ''}
                         </td>
                         <td>${esc(entry.score)}</td>
                     </tr>

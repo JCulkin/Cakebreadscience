@@ -192,7 +192,7 @@ function drawTeachPastPapers(msg, isErr) {
             <label class="small muted" style="display:flex;align-items:center;gap:6px;margin-top:6px">
               Due date:
               <input id="ppEdDue" type="date" value="${esc(p.due || '')}" style="font:inherit;padding:3px 6px;border:1.5px solid var(--ink);color:var(--ink)">
-              ${p.due ? '<button type="button" class="btn alt sm" id="ppEdClearDue" style="padding:2px 6px">Clear</button>' : ''}
+              <button type="button" class="btn alt sm" id="ppEdClearDue" style="padding:2px 6px">Clear</button>
             </label>
             <input id="ppEdNote" value="${esc(p.note || '')}" placeholder="Optional note" style="width:100%;margin-top:6px;font:inherit;padding:4px 7px;border:1.5px solid var(--ink)">
             <div style="display:flex;gap:6px;align-items:center;margin-top:7px">
@@ -394,6 +394,7 @@ function drawTeachPastPapers(msg, isErr) {
     try {
       await RT.ref(`school/pastPapers/${id}/archived`).set(!p.archived);
       p.archived = !p.archived;
+      if (PP_ADM.editId === id) PP_ADM.editId = null;
       renderOverviewPastPapers();
       drawTeachPastPapers(p.archived ? 'Archived ' + p.title + '.' : 'Restored ' + p.title + '.');
     } catch (e) { drawTeachPastPapers('Could not update: ' + (e.code || e.message), true); }
@@ -404,6 +405,16 @@ function drawTeachPastPapers(msg, isErr) {
     try {
       await RT.ref('school/pastPapers/' + id).remove();
       delete PP_ADM.papers[id];
+      const chkUpd = {};
+      Object.keys(PP_ADM.checks || {}).forEach(uid => {
+        if (PP_ADM.checks[uid] && PP_ADM.checks[uid][id]) {
+          chkUpd[`${uid}/${id}`] = null;
+          delete PP_ADM.checks[uid][id];
+        }
+      });
+      if (Object.keys(chkUpd).length) {
+        await RT.ref('school/pastPaperChecks').update(chkUpd).catch(() => {});
+      }
       if (PP_ADM.editId === id) PP_ADM.editId = null;
       renderOverviewPastPapers();
       drawTeachPastPapers('Deleted ' + p.title + '.');

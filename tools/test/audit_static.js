@@ -9,7 +9,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '../..');
-const SKIP_DIRS = new Set(['.git', 'node_modules', 'recipes', 'Elevenstudents', '.claude', '.gemini']);
+const SKIP_DIRS = new Set(['.git', 'node_modules', 'recipes', 'family', '.claude', '.gemini']);
 const errors = [];
 const warn = [];
 
@@ -33,12 +33,13 @@ function fail(cat, file, msg) {
 
 const allFiles = walk(ROOT);
 const jsFiles = allFiles.filter(f => f.endsWith('.js') && !rel(f).startsWith('tools/'));
+const toolJsFiles = allFiles.filter(f => f.endsWith('.js') && rel(f).startsWith('tools/'));
 const htmlFiles = allFiles.filter(f => f.endsWith('.html') && !rel(f).startsWith('tools/') && !rel(f).startsWith('admin/templates/'));
 const jsonFiles = allFiles.filter(f => f.endsWith('.json') && !rel(f).startsWith('tools/'));
 
-/* 1. JS syntax check across all site .js files */
-for (const f of jsFiles) {
-  const src = fs.readFileSync(f, 'utf8');
+/* 1. JS syntax check across all site & tool .js files */
+for (const f of [...jsFiles, ...toolJsFiles]) {
+  const src = fs.readFileSync(f, 'utf8').replace(/^#!.*\r?\n/, '');
   try {
     new Function(src);
   } catch (e) {
@@ -101,20 +102,29 @@ for (const f of jsonFiles) {
     if (topicMeta && typeof topicMeta.questions === 'number' && topicMeta.questions !== qs.length) {
       fail('EXAM-BANK', 'lessons/assets/exam-bank/manifest.json', `${name}: manifest lists ${topicMeta.questions} questions, file has ${qs.length}`);
     }
+    let fileMarks = 0;
     for (const q of qs) {
       if (Array.isArray(q.parts)) {
         const partSum = q.parts.reduce((s, pt) => s + (Number(pt.marks) || 0), 0);
+        fileMarks += partSum;
         if (typeof q.marks === 'number' && partSum !== q.marks) {
           fail('EXAM-BANK', `lessons/assets/exam-bank/${name}`, `${q.id}: total marks (${q.marks}) != sum of part marks (${partSum})`);
         }
         for (const pt of q.parts) {
-          if (Array.isArray(pt.mp) && typeof pt.marks === 'number' && pt.marks > 0 && pt.mp.length < pt.marks) {
-            fail('EXAM-BANK', `lessons/assets/exam-bank/${name}`, `${q.id}(${pt.l || ''}): marks=${pt.marks} but only ${pt.mp.length} marking point(s)`);
+          const pts = (pt.markScheme && Array.isArray(pt.markScheme.points)) ? pt.markScheme.points : (Array.isArray(pt.mp) ? pt.mp : null);
+          if (!pts) {
+            fail('EXAM-BANK', `lessons/assets/exam-bank/${name}`, `${q.id}(${pt.label || pt.l || ''}): missing markScheme.points array`);
+          } else if (typeof pt.marks === 'number' && pt.marks > 0 && pts.length < pt.marks) {
+            fail('EXAM-BANK', `lessons/assets/exam-bank/${name}`, `${q.id}(${pt.label || pt.l || ''}): marks=${pt.marks} but only ${pts.length} marking point(s)`);
           }
         }
       } else if (Array.isArray(q.mp) && typeof q.marks === 'number' && q.marks > 0 && q.mp.length < q.marks) {
+        fileMarks += q.marks;
         fail('EXAM-BANK', `lessons/assets/exam-bank/${name}`, `${q.id}: marks=${q.marks} but only ${q.mp.length} marking point(s)`);
       }
+    }
+    if (topicMeta && typeof topicMeta.marks === 'number' && topicMeta.marks !== fileMarks) {
+      fail('EXAM-BANK', 'lessons/assets/exam-bank/manifest.json', `${name}: manifest lists ${topicMeta.marks} marks, file sums to ${fileMarks}`);
     }
   }
 })();
@@ -195,7 +205,7 @@ for (const f of jsonFiles) {
 })();
 
 /* 7. Targeted regression & coding-hygiene guards across site code */
-const codeFiles = [...jsFiles, ...htmlFiles].filter(f => !rel(f).includes('/_assets/'));
+const codeFiles = [...jsFiles, ...htmlFiles].filter(f => !rel(f).includes('/_assets/') && !rel(f).startsWith('Elevenstudents/'));
 for (const f of codeFiles) {
   const r = rel(f);
   const src = fs.readFileSync(f, 'utf8');
@@ -283,4 +293,4 @@ if (errors.length) {
   process.exit(1);
 }
 
-console.log(`STATIC AUDIT OK: ${jsFiles.length} JS files, ${htmlFiles.length} HTML files, ${jsonFiles.length} JSON files, Exam Bank, lesson assets, CBSNet & staging guards clean.`);
+console.log(`STATIC AUDIT OK: ${jsFiles.length + toolJsFiles.length} JS files, ${htmlFiles.length} HTML files, ${jsonFiles.length} JSON files, Exam Bank, lesson assets, CBSNet & staging guards clean.`);

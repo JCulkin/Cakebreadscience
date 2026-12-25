@@ -314,7 +314,7 @@ details.cov-full:not([open]) .cf-top .chev::after{content:'▾'}
 <script src="/breadventure/adventurer-items.js?v=20261219"></script>
 <script src="/breadventure/adventurer-pixel.js?v=20261219"></script>
 <script src="/breadventure/bland.js?v=20261224"></script>
-<script src="/breadventure/adventurer-shell.js?v=20261219"></script>
+<script src="/breadventure/adventurer-shell.js?v=20261224b"></script>
 <script src="/js/admin-config.js"></script>
 <script src="/js/year.js"></script>
 <script src="/js/school.js"></script>
@@ -383,7 +383,7 @@ function slowNote() {
   $('main').insertAdjacentHTML('beforeend', `<p id="slowNote" class="small muted" style="margin-top:16px">⚠️ Couldn't reach ${[...SLOW].join(', ')}. If this keeps happening at school, the school network is probably blocking part of Firebase — tell your teacher.</p>`);
 }
 
-let drawnKey = null, lastUserDoc = null, lastUserUid = null, drawSeq = 0;
+let drawnKey = null, drawnYear = null, lastUserDoc = null, lastUserUid = null, drawSeq = 0;
 async function draw(opts) {
   if ((!QE.known || QE.status === 'loading') && !waited) return;
   const u = QE.user;
@@ -399,7 +399,7 @@ async function draw(opts) {
   const curKey = u.uid + ':' + (QE.status === 'loading' ? 'loading' : 'ready');
   if (drawn && drawnKey === curKey) return;
   if (lastUserUid && lastUserUid !== u.uid) { SLOW.clear(); PP_CACHE = { uid: null, papers: null, checks: null, promise: null }; PP_BUSY.clear(); }
-  drawn = true; drawnKey = curKey;
+  drawn = true; drawnKey = curKey; drawnYear = window.CBSYear && CBSYear.year;
   const mySeq = ++drawSeq;
   let doc = {}, spec = {};
   const fs = (window.firebase && firebase.firestore) ? firebase.firestore() : null;
@@ -415,7 +415,7 @@ async function draw(opts) {
   let conf = null;
   if (sR.status === 'fulfilled') { const s = sR.value; const sd = (s && s.exists && s.data()) || {}; spec = sd.subjects || doc.specSubjects || {}; conf = sd.conf || null; } else spec = doc.specSubjects || {};
   const now = Date.now(), prog = doc.progress || {};
-  const due = Object.values(prog).filter(p => p && p.repetitions > 0 && p.nextReview <= now).length;
+  const due = Object.values(prog).filter(p => p && typeof p.nextReview === 'number' && p.nextReview <= now).length;
   let land = null;
   if (lR.status === 'fulfilled') { const [w, st, pb] = lR.value; land = { w, st, pb }; }
 
@@ -556,6 +556,8 @@ async function draw(opts) {
         </a>
       </div>
       <div class="dock-foot">
+        <a href="/printables/booklets/biology-6-markers/">Biology 6-markers</a>
+        <a href="/printables/booklets/chemistry-6-markers/">Chemistry 6-markers</a>
         <a href="/interactive/physics-long-answer/">Physics 6-markers</a>
         <a href="/interactive/physics-equations/">Physics equations</a>
         <a href="/leaderboards/">Leaderboards</a>
@@ -985,7 +987,7 @@ function safeDraw(opts) {
   });
 }
 QE.onChange(() => { safeDraw(); drawSchool(); }); safeDraw(); drawSchool();
-if (window.CBSYear) CBSYear.onChange(() => drawSchool());
+if (window.CBSYear) CBSYear.onChange(() => { if (CBSYear.year !== drawnYear) { drawn = false; safeDraw({ reuseDoc: true }); } drawSchool(); });
 if (window.CBSMode) CBSMode.onChange(() => { drawn = false; safeDraw({ reuseDoc: true }); drawSchool(); });
 </script>
 </body>

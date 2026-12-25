@@ -267,23 +267,26 @@ body.is-embed .hub-back { display: none !important; }
     }
   }
 
+  let circDirty = true;
   function drawCircuit() {
     const { g, w, h } = prep($('cv-circ'));
     const d = circCalc();
-    const xL = 74, xR = w - 74, yT = 56, yB = h - 54;
+    const padX = w < 460 ? 32 : 74;
+    const xL = padX, xR = w - padX, span = xR - xL, yT = 56, yB = h - 54;
     const dotCol = conventional ? '#c8001e' : '#15803d';
 
     g.strokeStyle = '#1e293b'; g.lineWidth = 3.5; g.lineJoin = 'round';
     if (mode === 'series') {
       // Single loop
-      g.beginPath(); g.rect(xL, yT, xR - xL, yB - yT); g.stroke();
+      g.beginPath(); g.rect(xL, yT, span, yB - yT); g.stroke();
       drawDotsAlong(g, [[xL, yT], [xR, yT], [xR, yB], [xL, yB], [xL, yT]], d.Itot, 46, dotCol);
+      const lr = (w < 460 && nLamps >= 3) ? 16 : 21;
       for (let i = 0; i < nLamps; i++) {
-        const lx = xL + ((i + 1) / (nLamps + 1)) * (xR - xL);
-        drawLamp(g, lx, yB, 21, d.Plamp, d.Vlamp);
+        const lx = xL + ((i + 1) / (nLamps + 1)) * span;
+        drawLamp(g, lx, yB, lr, d.Plamp, d.Vlamp);
       }
-      drawMeter(g, xL + 85, yT, 'A', `${d.Itot.toFixed(2)} A`, '#c8001e');
-      drawMeter(g, xR - 85, yT, 'A', `${d.Itot.toFixed(2)} A`, '#c8001e');
+      drawMeter(g, xL + span * 0.2, yT, 'A', `${d.Itot.toFixed(2)} A`, '#c8001e');
+      drawMeter(g, xR - span * 0.2, yT, 'A', `${d.Itot.toFixed(2)} A`, '#c8001e');
     } else {
       // Parallel branches
       const topY = yT, botY = yB - 14;
@@ -300,15 +303,20 @@ body.is-embed .hub-back { display: none !important; }
       drawDotsAlong(g, [[xL, topY], [xR, topY]], d.Itot, 36, dotCol);
       drawDotsAlong(g, [[xR, topY], [xR, branchYs[0]]], d.Itot, 36, dotCol);
       drawDotsAlong(g, [[xL, branchYs[0]], [xL, topY]], d.Itot, 36, dotCol);
+      for (let k = 0; k < branchYs.length - 1; k++) {
+        const segI = (branchYs.length - 1 - k) * d.Ilamp;
+        drawDotsAlong(g, [[xR, branchYs[k]], [xR, branchYs[k + 1]]], segI, 36, dotCol);
+        drawDotsAlong(g, [[xL, branchYs[k + 1]], [xL, branchYs[k]]], segI, 36, dotCol);
+      }
 
       branchYs.forEach((by, i) => {
         g.strokeStyle = '#1e293b'; g.lineWidth = 3.5;
         g.beginPath(); g.moveTo(xL, by); g.lineTo(xR, by); g.stroke();
         drawDotsAlong(g, [[xR, by], [xL, by]], d.Ilamp, 48, dotCol);
-        drawLamp(g, (xL + xR) / 2, by, 18, d.Plamp, d.Vlamp);
-        drawMeter(g, xL + 95, by, 'A', `${d.Ilamp.toFixed(2)} A`, '#1d4ed8');
+        drawLamp(g, xL + span * 0.62, by, 18, d.Plamp, d.Vlamp);
+        drawMeter(g, xL + span * 0.24, by, 'A', `${d.Ilamp.toFixed(2)} A`, '#1d4ed8');
       });
-      drawMeter(g, xR - 90, topY, 'A', `${d.Itot.toFixed(2)} A`, '#c8001e');
+      drawMeter(g, xR - span * 0.2, topY, 'A', `${d.Itot.toFixed(2)} A`, '#c8001e');
     }
 
     // Battery on top center
@@ -423,7 +431,7 @@ body.is-embed .hub-back { display: none !important; }
   $('c-ser').onclick = () => { mode = 'series'; $('c-ser').classList.add('on'); $('c-par').classList.remove('on'); updateCircUI(); };
   $('c-par').onclick = () => { mode = 'parallel'; $('c-par').classList.add('on'); $('c-ser').classList.remove('on'); updateCircUI(); };
   $('c-sw').onclick = () => { swClosed = !swClosed; $('c-sw').textContent = swClosed ? 'Switch: CLOSED' : 'Switch: OPEN'; $('c-sw').classList.toggle('act', swClosed); updateCircUI(); };
-  $('c-flow').onclick = () => { conventional = !conventional; $('c-flow').textContent = conventional ? 'Conventional (+ → −)' : 'Electron Flow (− → +)'; };
+  $('c-flow').onclick = () => { conventional = !conventional; $('c-flow').textContent = conventional ? 'Conventional (+ → −)' : 'Electron Flow (− → +)'; circDirty = true; };
   document.querySelectorAll('#n-pills .pill').forEach(b => b.onclick = () => {
     nLamps = +b.dataset.n;
     document.querySelectorAll('#n-pills .pill').forEach(x => x.classList.toggle('on', x === b));
@@ -446,8 +454,13 @@ body.is-embed .hub-back { display: none !important; }
     requestAnimationFrame(tick);
     if (document.hidden) { last = now; return; }
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
-    phase += dt;
-    if (!$('view-circ').classList.contains('hidden')) drawCircuit();
+    if (!$('view-circ').classList.contains('hidden')) {
+      if (swClosed || circDirty) {
+        if (swClosed) phase += dt;
+        circDirty = false;
+        drawCircuit();
+      }
+    }
     if (ivSweeping && !$('view-iv').classList.contains('hidden')) {
       sweepAcc += dt;
       if (sweepAcc >= 0.045) {
@@ -458,6 +471,10 @@ body.is-embed .hub-back { display: none !important; }
       }
     }
   }
+  window.addEventListener('resize', () => {
+    if (!$('view-circ').classList.contains('hidden')) drawCircuit();
+    else updateIV(false);
+  });
 
   updateCircUI();
   requestAnimationFrame(tick);

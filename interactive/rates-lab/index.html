@@ -177,6 +177,9 @@ body.is-embed .hub-back { display: none !important; }
   }
 
   function seedParticles() {
+    const cv = $('cv-part');
+    const W = cv.clientWidth || 500, H = cv.clientHeight || 260;
+    const maxY = Math.max(60, H - 70);
     const C = +$('s-conc').value;
     const T = +$('s-temp').value;
     const n = Math.round(16 + C * 18);
@@ -185,7 +188,7 @@ body.is-embed .hub-back { display: none !important; }
     for (let i = 0; i < n; i++) {
       const a = Math.random() * 6.283;
       const v = spd * (0.65 + Math.random() * 0.7);
-      particles.push({ x: 30 + Math.random() * 420, y: 26 + Math.random() * 170, vx: Math.cos(a) * v, vy: Math.sin(a) * v });
+      particles.push({ x: 18 + Math.random() * Math.max(60, W - 36), y: 20 + Math.random() * (maxY - 24), vx: Math.cos(a) * v, vy: Math.sin(a) * v });
     }
   }
 
@@ -250,9 +253,10 @@ body.is-embed .hub-back { display: none !important; }
     bubbles = bubbles.filter(b => b.y > 6);
 
     if (running && tSim < 60) {
-      tSim = Math.min(60, tSim + dt * 3.2);
+      const dSim = Math.min(60 - tSim, dt * 3.2);
+      tSim += dSim;
       const k = rateConst();
-      vol = 60 * (1 - Math.exp(-k * tSim));
+      vol = Math.min(60, vol + (60 - vol) * (1 - Math.exp(-k * dSim)));
       if (curCurve && (tSim - curCurve.pts[curCurve.pts.length - 1].t >= 0.4 || tSim >= 60)) {
         curCurve.pts.push({ t: tSim, v: vol });
       }

@@ -20,7 +20,16 @@ const warmupExclude = () => {
   const code = t.replace(/^([a-z])[^/]*\/(\d+[a-z]?)\d*$/i, (_, c, n) => c.toUpperCase() + n);
   return '&exclude=' + encodeURIComponent(code);
 };
-L.initComps = function(root){ $$('[data-comp]', root).forEach(el => { if(el._inited) return; if(root === document && el.closest('#deck-src')) return; const f = L.comps[el.dataset.comp]; if(f){ el._inited = true; try{ f(el); }catch(e){ console.error(e); el.textContent = 'Component error: '+e.message; } } }); };
+L.initComps = function(root){
+  $$('[data-comp]', root).forEach(el => { if(el._inited) return; if(root === document && el.closest('#deck-src')) return; const f = L.comps[el.dataset.comp]; if(f){ el._inited = true; try{ f(el); }catch(e){ console.error(e); el.textContent = 'Component error: '+e.message; } } });
+  $$('[data-dg]', root).forEach(el => {
+    if(el._dgInited || (root === document && el.closest('#deck-src')) || el.querySelector('svg')) return;
+    const D = typeof DG !== 'undefined' ? DG : window.DG;
+    if(!D || typeof D.make !== 'function') return;
+    el._dgInited = true;
+    try{ const d = D.make(el.dataset.dg, el.dataset.hard === '1', el.dataset.seed ? +el.dataset.seed : undefined); if(d && d.svg) el.innerHTML = d.svg; }catch(e){ console.error(e); }
+  });
+};
 
 /* ---------- generic true/false & lightbox gallery (shared across B/C/P so Physics/Chemistry never need bio.js) ---------- */
 if (!L.comps.tf) L.comps.tf = el => {
@@ -49,6 +58,12 @@ if (!L.comps.gallery) L.comps.gallery = el => {
     box.onclick = () => box.remove(); document.body.appendChild(box);
   }));
 };
+addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    const lb = $('.lightbox');
+    if (lb) { e.preventDefault(); e.stopImmediatePropagation(); lb.remove(); }
+  }
+}, true);
 
 /* ---------- rolodex: a stack of examples per column; click the card, ▲▼ or scroll to flip (22 Nov) ---------- */
 L.comps.rolodex = el => {
@@ -333,9 +348,10 @@ function deck(){
     if(e.clientX < r.left + r.width/4) prev(); else next();
   });
   addEventListener('keydown', e => {
-    if(!isP() || e.target.closest('textarea,input')) return;
+    if(!isP() || e.ctrlKey || e.metaKey || e.altKey || e.target.closest('textarea,input,select,[contenteditable="true"]')) return;
     const v2 = body.dataset.deckUi !== 'v1';
     if(ovOpen()){ if(e.key==='Escape'||e.key==='g'||e.key==='G'){ e.preventDefault(); ovClose(); } return; }
+    if((e.key === ' ' || e.key === 'Enter') && e.target.closest('button,a,summary,.nonav')) return;
     if(v2 && e.shiftKey && e.key==='ArrowRight'){ e.preventDefault(); nextSlide(); }
     else if(v2 && e.shiftKey && e.key==='ArrowLeft'){ e.preventDefault(); prevSlide(false); }
     else if(v2 && (e.key==='g'||e.key==='G')){ e.preventDefault(); overview(); }

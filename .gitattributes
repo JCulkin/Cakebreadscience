@@ -1,0 +1,2 @@
+# Ensure POSIX shell git hooks always check out with LF line endings on Windows
+tools/git-hooks/* text eol=lf

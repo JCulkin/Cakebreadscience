@@ -369,7 +369,7 @@ function specPts(specStr) {
 }
 const SA_MODE = !!(window.CBSCourse && CBSCourse.sa && CBSCourse.SA);
 const ACTIVE_TOPICS = SA_MODE
-  ? TOPICS.map(t => ({ ...t, questions: t.questions.filter(q => { const pts = specPts(q.spec); return !pts.length || pts.some(p => CBSCourse.SA.has(p)); }) })).filter(t => t.questions.length)
+  ? TOPICS.map(t => ({ ...t, questions: t.questions.filter(q => { const pts = specPts(q.spec); return !pts.length || pts.every(p => CBSCourse.SA.has(p)); }) })).filter(t => t.questions.length)
   : TOPICS;
 if (SA_MODE) {
   const hp = document.querySelector("header p");

@@ -200,6 +200,7 @@ function show() {
   if (q.seed && raw.dg) W.seeds[raw.id] = q.seed;
   let opts = q.tf !== undefined ? [['True', q.tf === true], ['False', q.tf === false]] : QE.shuffle(q.o.map((o, j) => [o, j === 0])), keys = 'ABCD';
   if (q.svg && typeof DQ !== 'undefined') ({ opts, keys } = DQ.order(opts, o => o[0]));
+  RUN.keys = keys;
   $('main').innerHTML = `<div class="card"><div class="small muted">${esc(A.title || 'Test')} · question ${RUN.i + 1} of ${RUN.qids.length}</div>
     <div class="prog">${RUN.qids.map((id, j) => `<i class="${id in W.ans ? (W.ans[id] ? 'ok' : 'no') : j === RUN.i ? 'now' : ''}"></i>`).join('')}</div>
     ${typeof DQ !== 'undefined' ? DQ.fig(q) : ''}<div class="q">${nuc(q.tf !== undefined ? 'True or false? ' + q.q : q.q)}</div>
@@ -217,7 +218,20 @@ function show() {
     $('nx').onclick = () => { const nx = $('nx'); if (nx) nx.disabled = true; RUN.i = RUN.qids.findIndex(id => !(id in W.ans)); if (RUN.i < 0) finish(); else show(); };
   };
 }
-document.addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey) return; const o = $('opts'); if (!o) return; const k = e.key.toLowerCase(); let i = 'abcd'.indexOf(k); if (i < 0) i = '1234'.indexOf(k); const bs = [...o.children]; if (i >= 0 && bs[i] && !bs[i].disabled) bs[i].click(); });
+document.addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey || /TEXTAREA|INPUT|SELECT/.test(e.target && e.target.tagName)) return;
+  const o = $('opts'); if (!o) return;
+  const bs = [...o.children], k = e.key.toLowerCase();
+  let i = -1;
+  if (RUN && RUN.keys === '1234' && 'abcd'.includes(k)) {
+    i = bs.findIndex(el => { const sp = el.querySelector('span:last-child'); return sp && sp.textContent.trim().toLowerCase() === k; });
+  } else {
+    i = 'abcd'.indexOf(k);
+    if (i < 0 && bs.length === 2) i = 'tf'.indexOf(k);
+  }
+  if (i < 0) i = '1234'.indexOf(k);
+  if (i >= 0 && bs[i] && !bs[i].disabled) bs[i].click();
+});
 async function finish() {
   if (finishing) return;
   finishing = true;

@@ -161,10 +161,12 @@ body.is-embed .hub-back { display: none !important; }
     const rate = 90 * Math.min(lCap, cCap) * tFac;
     let lim = 'None (near max!)';
     if (T >= 44) lim = 'Enzymes Denatured!';
-    else if (tFac < 0.65 && tFac <= Math.min(lCap, cCap)) lim = 'Temperature';
+    else if (T > 34 && tFac < 0.88 && tFac <= Math.min(lCap, cCap)) lim = 'High temp (denaturing)';
+    else if (T <= 30 && tFac < 0.65 && tFac <= Math.min(lCap, cCap)) lim = 'Temperature';
     else if (lCap < cCap - 0.04) lim = 'Light intensity';
     else if (cCap < lCap - 0.04) lim = 'CO₂ concentration';
     else if (T < 25) lim = 'Temperature';
+    else if (T > 34) lim = 'High temp (denaturing)';
     return { rate, lim, lCap, cCap, tFac };
   }
 
@@ -182,9 +184,11 @@ body.is-embed .hub-back { display: none !important; }
     $('r-lim').textContent = lim;
 
     const note = $('lim-note');
-    note.classList.toggle('denat', T >= 44);
+    note.classList.toggle('denat', T > 34);
     if (T >= 44) {
       note.innerHTML = `<b>Enzymes denatured (${T} °C):</b> Above ~45 °C, photosynthetic enzymes lose their active site shape and oxygen production stops!`;
+    } else if (lim === 'High temp (denaturing)') {
+      note.innerHTML = `<b>Above optimum (${T} °C — partial denaturation):</b> Enzyme active sites are starting to change shape above ~30 °C — cooling towards 28–30 °C restores maximum rate.`;
     } else if (lim === 'Light intensity') {
       note.innerHTML = `<b>Light is the limiting factor:</b> Moving the lamp closer (e.g. halving distance quadruples light intensity via <b>1/d²</b>) will raise the rate until CO₂ or temperature limits it.`;
     } else if (lim === 'CO₂ concentration') {
@@ -208,7 +212,7 @@ body.is-embed .hub-back { display: none !important; }
       emitAcc += dt * (rate / 16);
       while (emitAcc >= 1) {
         emitAcc -= 1;
-        bubbles.push({ x: 96 + (Math.random() - 0.5) * 14, y: h - 108, r: 3 + Math.random() * 2.5 });
+        bubbles.push({ x: (w < 420 ? 58 : 96) + (Math.random() - 0.5) * 14, y: h - 108, r: 3 + Math.random() * 2.5 });
       }
     }
     bubbles.forEach(b => { b.y -= 78 * dt; b.x += Math.sin(b.y * 0.12) * 8 * dt; });
@@ -219,8 +223,9 @@ body.is-embed .hub-back { display: none !important; }
     g.strokeStyle = '#111'; g.lineWidth = 2;
     g.beginPath(); g.moveTo(0, h - 38); g.lineTo(w, h - 38); g.stroke();
 
-    const tubeX = 96;
-    const lampMinX = 165, lampMaxX = w - 65;
+    const narrow = w < 420;
+    const tubeX = narrow ? 58 : 96;
+    const lampMinX = narrow ? 104 : 165, lampMaxX = w - (narrow ? 38 : 65);
     const lampX = lampMinX + ((d - 10) / 40) * (lampMaxX - lampMinX);
 
     // Ruler ticks
@@ -231,7 +236,7 @@ body.is-embed .hub-back { display: none !important; }
     [10, 20, 30, 40, 50].forEach(cm => {
       const rx = lampMinX + ((cm - 10) / 40) * (lampMaxX - lampMinX);
       g.beginPath(); g.moveTo(rx, h - 30); g.lineTo(rx, h - 22); g.stroke();
-      g.fillText(`${cm} cm`, rx, h - 13);
+      if (!narrow || cm % 20 === 10) g.fillText(`${cm} cm`, rx, h - 13);
     });
 
     // Light cone from lamp -> pondweed (brightness scales with 1/d^2)

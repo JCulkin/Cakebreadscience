@@ -8,6 +8,7 @@
     --accent-light:   #e4ecff;
     --accent-lighter: #f5f8ff;
     --border-color:   #b0c0e8;
+    --accent-border:  #b0c0e8;
 }
 
 .header { border-bottom-color: var(--accent-color); }

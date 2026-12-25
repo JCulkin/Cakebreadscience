@@ -78,7 +78,7 @@ function authBar() {
     <button class="btn alt" id="toggle">${showDone ? 'Hide fixed' : 'Show fixed too'}</button>
     <button class="btn" id="copy">Copy open reports</button>
     <button class="btn alt" id="so">Sign out</button>`;
-  $('so').onclick = () => firebase.auth().signOut();
+  $('so').onclick = () => { if (window.CBSNet && CBSNet.clearSession) CBSNet.clearSession(); firebase.auth().signOut(); };
   $('toggle').onclick = () => { showDone = !showDone; authBar(); draw(); };
   $('copy').onclick = copyForClaude;
 }
@@ -149,8 +149,8 @@ try {
     if (!u) return draw();
     if (!ok) { $('out').innerHTML = '<p class="note">This page is for admins only.</p>'; return; }
     if (window.CBSNet && CBSNet.rtGet) {
-      CBSNet.rtGet('specQuizReports', 12000).then(v => { data = v || {}; draw(); })
-        .catch(e => { $('out').innerHTML = `<p class="note">Could not read reports (${esc(e.message)}).</p>`; });
+      CBSNet.rtGet('specQuizReports', 12000).then(v => { if (user !== u) return; data = v || {}; draw(); })
+        .catch(e => { if (user === u && !Object.keys(data).length) $('out').innerHTML = `<p class="note">Could not read reports (${esc(e.message)}).</p>`; });
     }
     if (firebase.database) {
       rtRef = firebase.database().ref('specQuizReports');

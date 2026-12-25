@@ -145,9 +145,18 @@ body.is-embed .hub-back { display: none !important; }
     g.restore();
   }
 
+  function rectBox(w, h) {
+    const bw = Math.min(w * 0.72, 420);
+    const bh = Math.min(h * 0.34, bw * 0.52, 150);
+    const hitX = w / 2 - Math.min(40, bw * 0.16);
+    const topY = h / 2 - bh / 2;
+    return { bw, bh, hitX, topY, botY: topY + bh };
+  }
+
   function draw() {
     const { g, w, h } = prep();
     const cx = w / 2, cy = h / 2;
+    const rb = rectBox(w, h);
     const iDeg = +$('s-i').value;
     const iRad = iDeg * Math.PI / 180;
     const cRad = Math.asin(1 / nVal);
@@ -159,8 +168,8 @@ body.is-embed .hub-back { display: none !important; }
     $('m-c').textContent = `${cDeg.toFixed(1)}°`;
 
     // Protractor ring centered on active incidence point
-    const protX = blockMode === 'semi' ? cx : cx - 40;
-    const protY = blockMode === 'semi' ? cy : cy - Math.min(h * 0.36, 150) / 2;
+    const protX = blockMode === 'semi' ? cx : rb.hitX;
+    const protY = blockMode === 'semi' ? cy : rb.topY;
     if (showProt) {
       const pr = blockMode === 'semi' ? Math.min(w, h) * 0.42 : Math.min(w, h) * 0.28;
       g.strokeStyle = 'rgba(255,255,255,0.16)'; g.lineWidth = 1.5;
@@ -233,8 +242,7 @@ body.is-embed .hub-back { display: none !important; }
       }
     } else {
       // Rectangular Glass Block centered vertically
-      const bw = Math.min(w * 0.72, 420), bh = Math.min(h * 0.36, 150);
-      const topY = cy - bh / 2, botY = cy + bh / 2;
+      const { bw, bh, hitX, topY, botY } = rb;
       g.fillStyle = 'rgba(56, 189, 248, 0.24)'; g.strokeStyle = '#7dd3fc'; g.lineWidth = 2.5;
       g.fillRect(cx - bw / 2, topY, bw, bh); g.strokeRect(cx - bw / 2, topY, bw, bh);
 
@@ -242,7 +250,7 @@ body.is-embed .hub-back { display: none !important; }
       const rRad = Math.asin(sinR);
       const rDeg = rRad * 180 / Math.PI;
 
-      const hitX = cx - 40, hitY = topY;
+      const hitY = topY;
       const Lin = Math.min(148, (topY - 26) / Math.max(0.25, Math.cos(iRad)));
       const Lout = Math.min(148, (h - botY - 14) / Math.max(0.25, Math.cos(iRad)));
       const sx = hitX - Math.sin(iRad) * Lin, sy = hitY - Math.cos(iRad) * Lin;
@@ -280,8 +288,9 @@ body.is-embed .hub-back { display: none !important; }
   function updateFromPointer(e) {
     const r = cv.getBoundingClientRect();
     const x = e.clientX - r.left, y = e.clientY - r.top;
-    const pivotX = blockMode === 'semi' ? r.width / 2 : r.width / 2 - 40;
-    const pivotY = blockMode === 'semi' ? r.height / 2 : r.height / 2 - Math.min(r.height * 0.36, 150) / 2;
+    const rb = rectBox(r.width, r.height);
+    const pivotX = blockMode === 'semi' ? r.width / 2 : rb.hitX;
+    const pivotY = blockMode === 'semi' ? r.height / 2 : rb.topY;
     const dx = pivotX - x, dy = pivotY - y;
     if (dy <= 5) return;
     const ang = Math.max(0, Math.min(80, Math.round(Math.atan2(Math.max(0, dx), dy) * 180 / Math.PI)));
@@ -291,6 +300,7 @@ body.is-embed .hub-back { display: none !important; }
   cv.addEventListener('pointerdown', e => { dragging = true; cv.setPointerCapture(e.pointerId); updateFromPointer(e); });
   cv.addEventListener('pointermove', e => { if (dragging) updateFromPointer(e); });
   cv.addEventListener('pointerup', () => { dragging = false; });
+  cv.addEventListener('pointercancel', () => { dragging = false; });
 
   $('s-i').oninput = draw;
   $('chk-prot').onchange = draw;

@@ -259,10 +259,10 @@
         if (row) { const isOpen = row.classList.toggle('open'); mb.setAttribute('aria-expanded', isOpen ? 'true' : 'false'); }
       });
     };
+    wireMore();
     if (opts && opts.inline) { el.innerHTML = todoRowsHtml(mine); return all; }
     const plain = !!(window.CBSMode && CBSMode.isPlain());
     el.innerHTML = `<div class="card"><div class="sg-todo-head"><h2>📅 Upcoming tests</h2><span class="small muted">📄 Guide · 📝 Practice${plain ? '' : ' · ⚔️ Quest'} · 🃏 Cards</span></div>${todoRowsHtml(mine)}</div>`;
-    wireMore();
     return all;
   }
   window.CBSGuide = { N, subs, subsFor, pointsFor, chosen, tokens, keyWords, render, style, forMe, loadAll, cachedGuides, todo, todoRowsHtml, progress, reviseUrl, flashcardsUrl, fmtDate, daysTo, ADVICE };

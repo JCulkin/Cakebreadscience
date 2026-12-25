@@ -61,10 +61,12 @@ async def make_context(browser, viewport, user=USER):
             localStorage.clear();
             localStorage.setItem('__fake_db', JSON.stringify({
                 fs: { users: { u1: { displayName: 'Tess Ten', email: 't@x.com', year: 10 } } },
-                rt: {}
+                rt: { gameAccess: { u1: { status: 'approved', games: 'approved' }, adm: { status: 'approved', games: 'approved' } } }
             }));
-            if (u) localStorage.setItem('__fake_user', JSON.stringify(u));
-            localStorage.setItem('cbs.games.ok', JSON.stringify({ uid: 'adm' }));
+            if (u) {
+                localStorage.setItem('__fake_user', JSON.stringify(u));
+                localStorage.setItem('cbs.games.ok2', JSON.stringify({ uid: u.uid, games: 'approved' }));
+            }
         }""",
         user,
     )

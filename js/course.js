@@ -54,7 +54,7 @@
   const get = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
   const cache = get(KEY);
   const teacherPage = /^\/(admin|guide)(\/|$)/.test(location.pathname) || window.QE_PASSIVE;
-  const sa = !teacherPage && !!cache && cache.c === 'SA' && cache.u && cache.u === get(UID);
+  let sa = !teacherPage && !!cache && cache.c === 'SA' && cache.u && cache.u === get(UID);
   const SA_DA_CARDS = { 'B2.3': 1, 'C2.19': 1, 'C2.28': 3, 'C2.48': 2, 'C4.2': 1, 'C4.45': 1, 'P2.9': 4 };
   const C = window.CBSCourse = {
     sa, SA, DA_ONLY, SA_TEXT, SA_DA_CARDS,
@@ -69,6 +69,18 @@
     prune, update
   };
   let done = { spec: false, qs: false, cards: false, sidx: false };
+  function syncProps() {
+    C.sa = sa;
+    C.label = sa ? 'Science (Single Award)' : 'Science (Double Award)';
+    C.exam = sa ? '3 papers (Biology, Chemistry, Physics), each 1 h 10 min and 60 marks' : '';
+    C.dqAvoid = sa ? /ribosom|protein synthesis|proteins are made/i : null;
+  }
+  function paintCourseText() {
+    document.querySelectorAll('[data-course-sa]').forEach(el => {
+      if (el.dataset.courseDa === undefined) el.dataset.courseDa = el.textContent;
+      el.textContent = sa ? el.getAttribute('data-course-sa') : el.dataset.courseDa;
+    });
+  }
   function prune() {
     if (!sa) return;
     if (!done.spec && typeof SPEC !== 'undefined') { done.spec = true;
@@ -93,21 +105,31 @@
         else if (SA_DA_CARDS[k] && sidx.pts[k].c) { const rem = sidx.pts[k].c - SA_DA_CARDS[k]; if (rem > 0) sidx.pts[k].c = rem; else delete sidx.pts[k].c; }
       }); }
   }
-  /* the engine tells us the signed-in account's course (null when signed out); redraw once if the page was built for the other course */
+  /* the engine tells us the signed-in account's course (null when signed out); redraw once if globals were pruned, or emit cbs:course live */
   function update(uid, course) {
     if (teacherPage) return;
     const c = uid && course === 'SA' ? 'SA' : null;
     try { if (c) localStorage.setItem(KEY, JSON.stringify({ u: uid, c })); else localStorage.removeItem(KEY); } catch (e) {}
     if (!!c === sa) { try { sessionStorage.removeItem(GUARD); } catch (e) {} return; }
+    if (!done.spec && !done.qs && !done.cards && !done.sidx && typeof SPEC === 'undefined' && typeof QUESTIONS === 'undefined') {
+      sa = !!c;
+      syncProps();
+      paintCourseText();
+      try { sessionStorage.removeItem(GUARD); } catch (e) {}
+      try { window.dispatchEvent(new CustomEvent('cbs:course', { detail: { sa, course: c || 'DA' } })); } catch (e) {}
+      return;
+    }
     try { const g = (uid || '-') + ':' + c; if (sessionStorage.getItem(GUARD) === g) return; sessionStorage.setItem(GUARD, g); } catch (e) { return; }
     location.reload();
   }
   prune();
-  if (sa) {
-    const paint = () => {
-      prune();
-      document.querySelectorAll('[data-course-sa]').forEach(el => { el.textContent = el.getAttribute('data-course-sa'); });
-    };
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', paint); else paint();
-  }
+  const initPaint = () => { prune(); paintCourseText(); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initPaint); else initPaint();
+  window.addEventListener('storage', e => {
+    if (e.key === KEY && !teacherPage) {
+      const next = get(KEY);
+      const nextSa = !!next && next.c === 'SA' && !!next.u;
+      if (nextSa !== sa) update(nextSa ? next.u : null, nextSa ? 'SA' : null);
+    }
+  });
 })();

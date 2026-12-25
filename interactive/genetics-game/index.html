@@ -1059,6 +1059,8 @@ body.board-mode .side { display: none; }
     return [c1, c2];
   }
 
+  function genTag(g) { return g === 0 ? 'P' : `F${g}`; }
+
   function renderSide() {
     const [c1, c2] = getSelectedPair();
     $('pop-stat').textContent = `${creatures.length} alive`;
@@ -1073,7 +1075,7 @@ body.board-mode .side { display: none; }
       el.className = 'p-slot filled';
       el.innerHTML = `
         <span class="pname">${c.name}</span>
-        <span class="psex ${c.sex === 'male' ? 'sex-m' : 'sex-f'}">${c.sex === 'male' ? '♂ Male' : '♀ Female'} · F${c.gen}</span>
+        <span class="psex ${c.sex === 'male' ? 'sex-m' : 'sex-f'}">${c.sex === 'male' ? '♂ Male' : '♀ Female'} · ${genTag(c.gen)}</span>
         <button type="button" class="pclr">clear</button>
       `;
       el.querySelector('.pclr').onclick = () => { if (slotNum === 1) sel1 = null; else sel2 = null; renderSide(); };
@@ -1093,7 +1095,7 @@ body.board-mode .side { display: none; }
     if (!focus) {
       $('insp-head').textContent = 'Tap any creature to inspect alleles';
     } else {
-      $('insp-head').textContent = `${focus.name} (${focus.sex === 'male' ? '♂' : '♀'} · F${focus.gen}) alleles:`;
+      $('insp-head').textContent = `${focus.name} (${focus.sex === 'male' ? '♂' : '♀'} · ${genTag(focus.gen)}) alleles:`;
       activeTraits().forEach(t => {
         const pair = focus.g[t.key];
         const rec = isRec(focus.g, t);
@@ -1103,6 +1105,16 @@ body.board-mode .side { display: none; }
         span.innerHTML = `<code>${pair[0]}${pair[1]}</code>${phenoName(focus.g, t, focus.sex)}`;
         box.appendChild(span);
       });
+      if (focus.sex === 'male') {
+        MALE_TRAITS.forEach(t => {
+          const a = focus.g[t.key] || t.dom;
+          const rec = a === t.rec;
+          const span = document.createElement('span');
+          span.className = 'tchip ' + (rec ? 'rec' : 'dom');
+          span.innerHTML = `<code>XY<sup>${a}</sup></code>${rec ? t.recName : t.domName}`;
+          box.appendChild(span);
+        });
+      }
     }
 
     // Roster
@@ -1116,7 +1128,7 @@ body.board-mode .side { display: none; }
         <span class="r-dot" style="background:${col}"></span>
         <span class="r-name">${c.name}</span>
         <span class="${c.sex === 'male' ? 'sex-m' : 'sex-f'}">${c.sex === 'male' ? '♂' : '♀'}</span>
-        <span class="r-gen">F${c.gen}</span>
+        <span class="r-gen">${genTag(c.gen)}</span>
       `;
       row.onclick = () => selectCreature(c.id);
       r.appendChild(row);
@@ -1178,10 +1190,12 @@ body.board-mode .side { display: none; }
 
     if (t.yLinked) {
       const da = pmDad.g[t.key] || t.dom;
+      const sonCls = da === t.dom ? 'dom' : 'rec';
+      const sonLbl = da === t.dom ? t.domName : t.recName;
       tbl.innerHTML = `
-        <tr><th class="corner">Y-LINK</th><th>X (♀)</th><th>X (♀)</th></tr>
-        <tr><th>X (♂)</th><td class="dom"><div class="pg">XX</div><div class="pp">Female</div></td><td class="dom"><div class="pg">XX</div><div class="pp">Female</div></td></tr>
-        <tr><th>Y<sup>${da}</sup> (♂)</th><td class="${da === t.dom ? 'dom' : 'rec'}"><div class="pg">XY<sup>${da}</sup></div><div class="pp">♂ ${da === t.dom ? t.domName : t.recName}</div></td><td class="${da === t.dom ? 'dom' : 'rec'}"><div class="pg">XY<sup>${da}</sup></div><div class="pp">♂ ${da === t.dom ? t.domName : t.recName}</div></td></tr>
+        <tr><th class="corner">♂ / ♀</th><th>X (♂)</th><th>Y<sup>${da}</sup> (♂)</th></tr>
+        <tr><th>X (♀)</th><td class="dom"><div class="pg">XX</div><div class="pp">♀ Female</div></td><td class="${sonCls}"><div class="pg">XY<sup>${da}</sup></div><div class="pp">♂ ${sonLbl}</div></td></tr>
+        <tr><th>X (♀)</th><td class="dom"><div class="pg">XX</div><div class="pp">♀ Female</div></td><td class="${sonCls}"><div class="pg">XY<sup>${da}</sup></div><div class="pp">♂ ${sonLbl}</div></td></tr>
       `;
       rc.innerHTML = `
         <div class="ratio-big">Y-Linked Inheritance</div>
@@ -1319,7 +1333,7 @@ body.board-mode .side { display: none; }
 
     let nodes = '';
     gens.forEach((g, rIdx) => {
-      nodes += `<text x="14" y="${60 + rIdx * 108}" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="18" fill="#525866">F${g}</text>`;
+      nodes += `<text x="14" y="${60 + rIdx * 108}" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="18" fill="#525866">${genTag(g)}</text>`;
     });
 
     all.forEach(c => {

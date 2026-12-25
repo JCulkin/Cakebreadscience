@@ -965,13 +965,14 @@
         if (zOverlay) {
           const dirUnit = { x: dir.x / length, y: dir.y / length };
           const zLength = 140;
+          const zSign = ((bottomIntersect.x - topIntersect.x) * dirUnit.x + (bottomIntersect.y - topIntersect.y) * dirUnit.y) >= 0 ? 1 : -1;
           const topStart = {
-            x: topIntersect.x - dirUnit.x * zLength,
-            y: topIntersect.y - dirUnit.y * zLength
+            x: topIntersect.x + zSign * dirUnit.x * zLength,
+            y: topIntersect.y + zSign * dirUnit.y * zLength
           };
           const bottomEnd = {
-            x: bottomIntersect.x + dirUnit.x * zLength,
-            y: bottomIntersect.y + dirUnit.y * zLength
+            x: bottomIntersect.x - zSign * dirUnit.x * zLength,
+            y: bottomIntersect.y - zSign * dirUnit.y * zLength
           };
           zOverlay.setAttribute(
             "d",
@@ -1338,9 +1339,10 @@
         arcs[1].setAttribute("d", describeArc(center.x, center.y, 48, arcLeft.start, arcLeft.end));
 
         const angleRight = angleBetween({ x: 1, y: 0 }, { x: Math.cos(angle), y: Math.sin(angle) });
-        const angleLeft = 180 - angleRight;
-        setLabelText(labels[0], formatAngle(angleRight), letters[0]);
-        setLabelText(labels[1], formatAngle(angleLeft), letters[1]);
+        const degRight = Math.round(angleRight);
+        const degLeft = 180 - degRight;
+        setLabelText(labels[0], `${degRight}°`, letters[0]);
+        setLabelText(labels[1], `${degLeft}°`, letters[1]);
         positionAngleLabel(labels[0], center, arcRight.start, arcRight.end, 48, 32);
         positionAngleLabel(labels[1], center, arcLeft.start, arcLeft.end, 48, 32);
       };
@@ -1427,6 +1429,7 @@
         });
 
         const sorted = [...points].sort((a, b) => a.angle - b.angle);
+        let roundSum = 0;
         for (let i = 0; i < sorted.length; i += 1) {
           const current = sorted[i];
           const next = sorted[(i + 1) % sorted.length];
@@ -1435,10 +1438,11 @@
           if (i === sorted.length - 1) {
             end += TAU;
           }
-          const mid = (start + end) / 2;
           arcs[i].setAttribute("d", describeArc(center.x, center.y, 54, start, end));
           const angleValue = ((end - start) * 180) / Math.PI;
-          setLabelText(labels[i], formatAngle(angleValue), letters[i]);
+          const degVal = i === sorted.length - 1 ? Math.max(0, 360 - roundSum) : Math.round(angleValue);
+          roundSum += degVal;
+          setLabelText(labels[i], `${degVal}°`, letters[i]);
           positionAngleLabel(labels[i], center, start, end, 54, 36);
         }
       };
@@ -1506,13 +1510,16 @@
         const angleValues = [];
         const angleArcs = [];
         const angleCenters = [];
+        let triSum = 0;
         angleData.forEach((data, index) => {
           const v1 = { x: data.p1.x - data.vertex.x, y: data.p1.y - data.vertex.y };
           const v2 = { x: data.p2.x - data.vertex.x, y: data.p2.y - data.vertex.y };
           const angleValue = angleBetween(v1, v2);
+          const degVal = index === 2 ? Math.max(0, 180 - triSum) : Math.round(angleValue);
+          triSum += degVal;
           const arc = shortestArc(angleDirection(v1), angleDirection(v2));
           arcs[index].setAttribute("d", describeArc(data.vertex.x, data.vertex.y, 38, arc.start, arc.end));
-          setLabelText(labels[index], formatAngle(angleValue), letters[index]);
+          setLabelText(labels[index], `${degVal}°`, letters[index]);
           positionAngleLabel(labels[index], data.vertex, arc.start, arc.end, 38, 40);
           angleValues.push(angleValue);
           angleArcs.push(arc);

@@ -39,21 +39,28 @@
   }
 
   /* ---------- confidence (self-rating) ---------- */
-  let CONF = {}, uid = null, saveT = null, pending = {};
+  let CONF = {}, uid = null, saveT = null, pending = {}, inFlight = {};
   const lsKey = () => 'cbs.tracker.conf.' + (uid || 'anon');
   const readLocal = k => { try { return JSON.parse(localStorage.getItem(k) || '{}') || {}; } catch (e) { return {}; } };
   const writeLocal = () => { try { localStorage.setItem(lsKey(), JSON.stringify(CONF)); } catch (e) {} };
   let legacyProm = null;
   function ensureLegacy() {
-    if (window.SPEC_LEGACY || typeof document === 'undefined') return Promise.resolve();
+    if (window.SPEC_LEGACY || typeof document === 'undefined') return Promise.resolve(true);
     if (legacyProm) return legacyProm;
     legacyProm = new Promise(resolve => {
       const s = document.createElement('script');
-      const done = () => { clearTimeout(t); resolve(); };
-      const t = setTimeout(done, 5000);
+      const done = ok => {
+        clearTimeout(t);
+        if (!ok || !window.SPEC_LEGACY) {
+          try { if (s.parentNode) s.parentNode.removeChild(s); } catch (e) {}
+          legacyProm = null;
+          resolve(false);
+        } else resolve(true);
+      };
+      const t = setTimeout(() => done(false), 5000);
       s.src = '/js/spec-legacy.js';
-      s.onload = done;
-      s.onerror = done;
+      s.onload = () => done(true);
+      s.onerror = () => done(false);
       (document.head || document.documentElement).appendChild(s);
     });
     return legacyProm;
@@ -71,7 +78,7 @@
      that haven't reached the account yet (offline / school filter); those are pushed on the next load. */
   const unKey = () => 'cbs.tracker.conf.unsynced.' + uid;
   async function loadConf(user) {
-    clearTimeout(saveT); pending = {};
+    clearTimeout(saveT); pending = {}; inFlight = {};
     uid = user ? user.uid : null;
     CONF = readLocal(lsKey()); drawAll();
     if (!user || (!window.CBSNet && (!window.firebase || !firebase.firestore))) return;
@@ -83,14 +90,20 @@
       const d = (snap && snap.exists && snap.data()) || {};
       let remote = d.conf || null, fresh = false;
       if (!remote) {
-        if (d.subjects && Object.keys(d.subjects).length) await ensureLegacy();
-        if (uid !== reqUid) return;
+        const hasLegacy = !!(d.subjects && Object.keys(d.subjects).length);
+        if (hasLegacy) {
+          const ok = await ensureLegacy();
+          if (uid !== reqUid) return;
+          if (!ok || !window.SPEC_LEGACY) { drawAll(); return; }
+        }
         remote = migrate(d.subjects);
         fresh = true;
       }
-      CONF = Object.assign({}, remote, uns, anon);          // unsaved ratings from this browser win, then the account
+      const liveUns = readLocal(unKey());
+      CONF = Object.assign({}, remote, uns, liveUns, anon, inFlight);          // unsaved & in-flight ratings from this browser win, then the account
       writeLocal();
-      const push = Object.assign({}, fresh ? CONF : {}, uns, anon);
+      const push = Object.assign({}, fresh ? CONF : {}, uns, liveUns, anon, inFlight);
+      inFlight = {};
       if (Object.keys(push).length) { pending = push; saveRemote(fresh); }
       try { localStorage.removeItem('cbs.tracker.conf.anon'); } catch (e) {}
     } catch (e) { console.warn('tracker: confidence not loaded', e); }
@@ -120,7 +133,7 @@
     }
   }
   function setConf(k, v) {
-    CONF[k] = CONF[k] === v ? 0 : v; pending[k] = CONF[k]; writeLocal();
+    CONF[k] = CONF[k] === v ? 0 : v; pending[k] = CONF[k]; inFlight[k] = CONF[k]; writeLocal();
     clearTimeout(saveT); saveT = setTimeout(saveRemote, 800);
     drawRow(k); drawSummary();
   }

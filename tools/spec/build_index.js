@@ -153,10 +153,17 @@ for (const subj of Object.keys(L)) {
   }
 }
 
-/* ---- physics long answers ---- */
-const lctx = vm.createContext({ console, Math, Date, JSON });
-vm.runInContext(rd('interactive/physics-long-answer/questions-data.js') + '\n;globalThis.T = TOPICS;', lctx);
-for (const t of lctx.T) for (const q of t.questions) if (q.spec) addRes('long', `6-marker: ${q.title}`, `/interactive/physics-long-answer/#${q.id}`, expand('P', q.spec));
+/* ---- 6-marker long answers (Biology, Chemistry & Physics) ---- */
+for (const [letter, file, urlBase] of [
+  ['B', 'printables/booklets/biology-6-markers/questions-data.js', '/printables/booklets/biology-6-markers/'],
+  ['C', 'printables/booklets/chemistry-6-markers/questions-data.js', '/printables/booklets/chemistry-6-markers/'],
+  ['P', 'interactive/physics-long-answer/questions-data.js', '/interactive/physics-long-answer/'],
+]) {
+  if (!fs.existsSync(path.join(ROOT, file))) continue;
+  const lctx = vm.createContext({ console, Math, Date, JSON });
+  vm.runInContext(rd(file) + '\n;globalThis.T = TOPICS;', lctx);
+  for (const t of lctx.T) for (const q of t.questions) if (q.spec) addRes('long', `6-marker: ${q.title}`, `${urlBase}#${q.id}`, expand(letter, q.spec));
+}
 
 /* ---- physics equations ---- */
 for (const m of rd('interactive/physics-equations/index.html').matchAll(/\{id:'([^']+)',topic:\d+,spec:'([\d.]+)'[^}]*?title:'([^']+)'/g))

@@ -24,6 +24,13 @@ L.initComps = function(root){
       try{ f(el); }catch(e){ console.error(e); el.textContent = 'Component error: ' + e.message; }
     }
   });
+  $$('[data-dg]', root).forEach(el => {
+    if(el._dgInited || el.querySelector('svg')) return;
+    const D = typeof DG !== 'undefined' ? DG : window.DG;
+    if(!D || typeof D.make !== 'function') return;
+    el._dgInited = true;
+    try{ const d = D.make(el.dataset.dg, el.dataset.hard === '1', el.dataset.seed ? +el.dataset.seed : undefined); if(d && d.svg) el.innerHTML = d.svg; }catch(e){ console.error(e); }
+  });
 };
 
 /* ---------- generic true/false & lightbox gallery (shared across B/C/P so Physics/Chemistry never need bio.js) ---------- */
@@ -49,6 +56,12 @@ if (!L.comps.gallery) L.comps.gallery = el => {
     box.onclick = () => box.remove(); document.body.appendChild(box);
   }));
 };
+addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    const lb = $('.lightbox');
+    if (lb) { e.preventDefault(); lb.remove(); }
+  }
+});
 
 /* ---------- diagram questions (diagq.js) ---------- */
 L.comps.dq = el => {

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "owner": "Interactives chat (/interactive/*)",
   "hub": "/interactive/",
   "course": "Pearson Edexcel International GCSE Science (Double Award / Single Award) + Maths",
@@ -38,7 +38,7 @@
       "title": "Food Webs — IGCSE Ecology",
       "subject": "biology",
       "url": "/interactive/food-webs/",
-      "spec": ["B4b", "B4.5", "B4.10"],
+      "spec": ["B4b", "B4.6", "B4.7", "B4.8", "B4.9"],
       "status": "live",
       "gate": "none",
       "leaderboard": false,
@@ -108,7 +108,7 @@
       "title": "The Mystery Solution (Chemical Tests)",
       "subject": "chemistry",
       "url": "/interactive/chemical-tests/",
-      "spec": ["C2g", "C2.44", "C2.45", "C2.46", "C2.47", "C2.48"],
+      "spec": ["C2g", "C2.45", "C2.46", "C2.47", "C2.48"],
       "status": "live",
       "gate": "none",
       "leaderboard": false,
@@ -395,7 +395,7 @@
       "mobileReady": true,
       "touchReady": true,
       "issues": [],
-      "summary": "16 core Edexcel IGCSE chemical reactions with interactive coefficient steppers, CPK ball-and-stick molecule models, and live tilting per-element atom-count balance scales (?embed=1 ready)."
+      "summary": "16 core Edexcel IGCSE chemical reactions with interactive coefficient steppers, visual atom-count tiles, and live tilting per-element atom-count balance scales (?embed=1 ready)."
     },
     {
       "id": "breathing-heart",
@@ -514,118 +514,6 @@
   ],
   "planned": [
     {
-      "id": "upgrade-conductivity",
-      "phase": 1,
-      "priority": "high",
-      "subject": "chemistry",
-      "title": "Animated Conductivity & Graphite Fix (chem.js)",
-      "spec": ["C1f", "C1g"],
-      "status": "live",
-      "inspiredBy": ["PhET Sugar & Salt Solutions", "JavaLab Ion Migration"],
-      "mechanic": "Fixed backwards graphite e- flow in conduct-test, aligned ion-conduction polarity (+ left, - right), recycled ions to prevent wall pile-up, added wire current flow and IntersectionObserver."
-    },
-    {
-      "id": "fix-site-hygiene",
-      "phase": 1,
-      "priority": "high",
-      "subject": "all",
-      "title": "Quick Interactive Hygiene Fixes",
-      "spec": ["P1-P8"],
-      "status": "live",
-      "inspiredBy": [],
-      "mechanic": "Add /js/home-link.js to physics-long-answer; retire interactive/organisms/ only if approved later."
-    },
-    {
-      "id": "upgrade-genetics",
-      "phase": 1,
-      "priority": "medium",
-      "subject": "biology",
-      "title": "Mobile Rescue / Rebuild: Punnett & Pedigree Lab",
-      "spec": ["B3b", "B3.22", "B3.23", "B3.24", "B3.25", "B3.26", "B3.27"],
-      "status": "live",
-      "inspiredBy": ["JavaLab Mendel Genetics", "Learn.Genetics"],
-      "mechanic": "Replace/rescue mouse-only 103KB genetics-game with responsive 390px-safe Edexcel B3b monohybrid Punnett, ratio probability & family pedigree interactive."
-    },
-    {
-      "id": "enzyme-lab",
-      "phase": 2,
-      "priority": "high",
-      "subject": "biology",
-      "title": "Enzyme Denaturation Widget (bio.js: enzyme-denat)",
-      "spec": ["B2c", "B2.10", "B2.11", "B2.13"],
-      "status": "live",
-      "comp": "enzyme-denat",
-      "inspiredBy": ["Concord Molecular Workbench", "Footprints-Science"],
-      "mechanic": "Embedded Bio 2c widget (not standalone): distinct shapes for Amylase/Pepsin/Lipase, Temp & pH sliders, irreversible heat denaturation test, and live Rate graphs."
-    },
-    {
-      "id": "osmosis-transport-lab",
-      "phase": 2,
-      "priority": "high",
-      "subject": "biology",
-      "title": "Membrane Transport Widget (bio.js: membrane-lab)",
-      "spec": ["B2d", "B2.15", "B2.16"],
-      "status": "live",
-      "comp": "membrane-lab",
-      "inspiredBy": ["PhET Membrane Transport", "JavaLab Osmosis"],
-      "mechanic": "Embedded Bio 2d widget (not standalone): animated semi-permeable membrane for Osmosis, Diffusion, and Active Transport (+ATP toggle) with Gradient & Temp sliders."
-    },
-    {
-      "id": "photosynthesis-lab",
-      "phase": 2,
-      "priority": "high",
-      "subject": "biology",
-      "title": "Photosynthesis Limiting-Factors Pondweed Lab",
-      "spec": ["B2e", "B2.18", "B2.19", "B2.20", "B2.23"],
-      "status": "live",
-      "inspiredBy": ["JavaLab Photosynthesis", "Footprints-Science"],
-      "mechanic": "Virtual Elodea bubble counter with lamp distance (inverse-square), CO2, and temperature sliders plotting live limiting-factor plateau curves."
-    },
-    {
-      "id": "rates-collision-lab",
-      "phase": 2,
-      "priority": "high",
-      "subject": "chemistry",
-      "title": "Rates of Reaction & Collision Theory Lab",
-      "spec": ["C3b", "C3.9", "C3.10", "C3.11", "C3.12", "C3.13", "C3.15"],
-      "status": "live",
-      "inspiredBy": ["PhET Reactions & Rates", "JavaLab Reaction Rates"],
-      "mechanic": "Live colliding acid + marble-chip particles synced to overlaid gas-syringe volume-time graphs with Temperature, Concentration, Surface Area (lumps vs powder), and Catalyst sliders."
-    },
-    {
-      "id": "dc-circuits-iv-lab",
-      "phase": 2,
-      "priority": "high",
-      "subject": "physics",
-      "title": "DC Circuits & I-V Characteristics Lab",
-      "spec": ["P2c", "P2.7", "P2.8", "P2.9", "P2.10", "P2.12", "P2.13", "P2.16", "P2.17", "P2.18", "P2.19"],
-      "status": "live",
-      "inspiredBy": ["PhET Circuit Construction Kit DC", "oPhysics DC Circuits"],
-      "mechanic": "Series vs parallel builder with live ammeter/voltmeter readings + 1-click I-V graph plotter for fixed resistor, filament lamp, and diode."
-    },
-    {
-      "id": "motion-forces-lab",
-      "phase": 2,
-      "priority": "high",
-      "subject": "physics",
-      "title": "Motion Graphs & Terminal Velocity Sandbox",
-      "spec": ["P1b", "P1c", "P1.3", "P1.6", "P1.7", "P1.8", "P1.9", "P1.15", "P1.17", "P1.18", "P1.21"],
-      "status": "live",
-      "inspiredBy": ["oPhysics Kinematics"],
-      "mechanic": "Car / skydiver with live Resultant Force arrows (weight vs drag) synced to live Distance-Time and Velocity-Time graphs showing gradient = acceleration and area = distance."
-    },
-    {
-      "id": "balancing-equations",
-      "phase": 2,
-      "priority": "medium",
-      "subject": "chemistry",
-      "title": "Balancing Equations Visualiser",
-      "spec": ["C1e", "C1.25"],
-      "status": "live",
-      "inspiredBy": ["PhET Balancing Chemical Equations"],
-      "mechanic": "Visual atom-count scales & molecule models across 16 core Edexcel reactions."
-    },
-    {
       "id": "acids-neutralisation-lab",
       "phase": 2,
       "priority": "medium",
@@ -637,28 +525,6 @@
       "mechanic": "Interactive pH scale & indicator colour switcher (litmus, phenolphthalein, methyl orange, universal) plus H+ + OH- -> H2O neutralisation and CuO -> CuSO4 soluble salt preparation walkthrough."
     },
     {
-      "id": "optics-ray-bench",
-      "phase": 2,
-      "priority": "medium",
-      "subject": "physics",
-      "title": "Ray Box: Reflection, Refraction & TIR",
-      "spec": ["P3d", "P3.14", "P3.15", "P3.16", "P3.17", "P3.18", "P3.19", "P3.21", "P3.22"],
-      "status": "live",
-      "inspiredBy": ["PhET Bending Light", "oPhysics Optics"],
-      "mechanic": "Draggable laser ray hitting glass/semicircular block with protractor, live n = sin(i)/sin(r), and sweep past critical angle into Total Internal Reflection."
-    },
-    {
-      "id": "half-life-decay-lab",
-      "phase": 2,
-      "priority": "medium",
-      "subject": "physics",
-      "title": "Radioactive Decay & Half-Life Lab",
-      "spec": ["P7b", "P7.4", "P7.5", "P7.6", "P7.9", "P7.11", "P7.12", "P7.13"],
-      "status": "live",
-      "inspiredBy": ["PhET Radioactive Dating", "JavaLab"],
-      "mechanic": "200 unstable nuclei decaying randomly into a live Activity-vs-Time half-life curve + alpha/beta/gamma penetration bench (paper, aluminium, lead)."
-    },
-    {
       "id": "reversible-reactions-lab",
       "phase": 2,
       "priority": "medium",
@@ -668,17 +534,6 @@
       "status": "planned",
       "inspiredBy": ["PhET Reactions & Rates", "JavaLab"],
       "mechanic": "Interactive heating/cooling visualiser for hydrated vs anhydrous copper(II) sulfate (blue <-> white + water) and thermal decomposition/recombination of ammonium chloride."
-    },
-    {
-      "id": "breathing-heart-model",
-      "phase": 2,
-      "priority": "medium",
-      "subject": "biology",
-      "title": "Breathing Mechanics & Double Circulation Model",
-      "spec": ["B2g", "B2h", "B2.46", "B2.47", "B2.65", "B2.66", "B2.69"],
-      "status": "live",
-      "inspiredBy": ["Footprints-Science"],
-      "mechanic": "Diaphragm/ribcage volume-pressure inhalation model + 4-chamber heart valves & exercise rate slider."
     }
   ],
   "referenceSites": [

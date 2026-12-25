@@ -213,19 +213,27 @@ window.LongAnswerStore = (() => {
     async signOut() {
       if (!auth) return;
       if (pending.size) await flush();
+      if (window.CBSNet && CBSNet.clearSession) CBSNet.clearSession();
       await auth.signOut();
     },
 
     // For the learning bank: another student's answers (admins only, subject to Firestore rules).
     async loadFor(uid) { return loadRemote(uid); },
     async listStudents() {
-      const snap = (window.CBSNet && CBSNet.fsList) ? await CBSNet.fsList("users", 12000) : await db.collection("users").get();
+      const [snap, access] = await Promise.all([
+        (window.CBSNet && CBSNet.fsList) ? CBSNet.fsList("users", 12000) : db.collection("users").get(),
+        (window.CBSNet && CBSNet.rtGet) ? CBSNet.rtGet("gameAccess", 8000).catch(() => null) : Promise.resolve(null)
+      ]);
+      const admins = new Set((window.ADMIN_EMAILS || ["culkincakebread@gmail.com", "stem@elevenschool.com"]).map(e => String(e).toLowerCase()));
       const out = [];
       snap.forEach(d => {
         const v = d.data();
-        if (v && v.longAnswers && v.longAnswers[SUBJECT]) {
-          out.push({ uid: d.id, name: v.displayName || v.email || d.id, email: v.email || "" });
-        }
+        if (!v || !v.longAnswers || !v.longAnswers[SUBJECT]) return;
+        const em = String(v.email || "").toLowerCase();
+        if (em && admins.has(em)) return;
+        const ga = access && access[d.id];
+        if (ga && (ga.status === "blocked" || ga.status === "pending")) return;
+        out.push({ uid: d.id, name: v.displayName || v.email || d.id, email: v.email || "" });
       });
       return out.sort((a, b) => a.name.localeCompare(b.name));
     },

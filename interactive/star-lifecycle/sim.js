@@ -121,6 +121,8 @@
     var frac = Math.max(0.02, (agePct - 26) / 40);
     var yrs = lifeYrs * Math.min(1.15, frac);
     if (yrs >= 1e9) return (yrs / 1e9).toFixed(1) + ' billion yrs';
+    if (yrs < 1e6) return '~' + (Math.round(yrs / 1e4) * 10) + ' 000 yrs';
+    if (yrs < 1e7) return (yrs / 1e6).toFixed(1) + ' million yrs';
     return Math.round(yrs / 1e6) + ' million yrs';
   }
 

@@ -165,6 +165,7 @@
 .eb-pq-s{font:700 26px/1.22 'Barlow',Arial,sans-serif;color:#fff}
 .eb-pq-s b{color:#fef08a}
 .eb-plbl{color:#facc15;font-weight:900;margin-right:2px}
+.eb-da-pill{display:inline-block;background:#fef3c7;color:#92400e;border:2px solid #d97706;border-radius:6px;padding:1px 8px;margin-right:6px;font:800 .72em/1.15 'Barlow',Arial,sans-serif;vertical-align:middle;letter-spacing:.03em;text-transform:uppercase}
 .eb-pmk-in{color:#facc15;font-weight:900;font-size:.88em;white-space:nowrap}
 .eb-slide-banner.multi{padding:11px 20px}
 .eb-slide-banner.multi .eb-stim-s{font-size:18.5px;line-height:1.22}
@@ -402,8 +403,8 @@
 
 @media print{
   .eb-nav,.eb-pager{display:none!important}
-  .eb-student .eb-card.eb-hidden:not(.da-only){display:flex!important}
-  body:not(.hide-da) .eb-student .eb-card.eb-hidden.da-only{display:flex!important}
+  .eb-student .eb-card.eb-hidden:not(.da-only){display:block!important}
+  body:not(.hide-da) .eb-student .eb-card.eb-hidden.da-only{display:block!important}
   .eb-ans{min-height:76px;background:#fff;border-color:#555}
   .eb-head,.eb-card.da-only .eb-head{background:#eeeae0;color:#111;border-bottom:2px solid #111}
   .eb-title{color:#111}

@@ -575,8 +575,7 @@ window.firebaseConfig = {
     };
     const sdkWrite = async (tMs) => {
       const ref = db.collection(col).doc(docId);
-      const hasNested = Object.keys(nestedMerges).length > 0;
-      const needsReplace = (mergeMaps.size > 0 || hasNested) && Object.keys(obj || {}).some(k => {
+      const needsReplace = Object.keys(obj || {}).some(k => {
         const v = obj[k];
         return v && typeof v === 'object' && !Array.isArray(v) && !mergeMaps.has(k) && !nestedMerges[k];
       });
@@ -970,11 +969,13 @@ window.firebaseConfig = {
       if (!firebase.apps.length) firebase.initializeApp(window.firebaseConfig);
       firebase.auth().onAuthStateChanged(u => {
         if (!u || !u.uid) {
+          const hadSynced = !!syncedUid;
           syncedUid = null;
           const prev = readLocal();
           try { localStorage.removeItem(KEY); } catch (e) {}
           applyClass(false);
           if (prev) emit(false);
+          if (window.CBSCourse && (hadSynced || !localStorage.getItem('cbs.questing.uid'))) CBSCourse.update(null, null);
           return;
         }
         if (u.uid === syncedUid) return;
@@ -983,7 +984,12 @@ window.firebaseConfig = {
         const p = window.CBSNet && CBSNet.fsGet
           ? CBSNet.fsGet('users', u.uid, 6000)
           : (firebase.firestore ? firebase.firestore().collection('users').doc(u.uid).get() : Promise.resolve(null));
-        p.then(d => { if (syncedUid === u.uid) syncFromDoc(d && d.exists ? (d.data() || {}) : {}); }).catch(() => {});
+        p.then(d => {
+          if (syncedUid !== u.uid) return;
+          const docData = d && d.exists ? (d.data() || {}) : {};
+          syncFromDoc(docData);
+          if (window.CBSCourse && d && d.exists) CBSCourse.update(u.uid, docData.course);
+        }).catch(() => {});
       });
     } catch (e) {}
   }

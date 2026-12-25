@@ -5,6 +5,14 @@ const $ = id => document.getElementById(id);
 const { esc, strip, ago } = window.CBSUI;
 const SCI = { B: 'Biology', C: 'Chemistry', P: 'Physics' };
 const DAY = 864e5, TODAY = QE.TODAY, WEEK = QE.WEEK;
+function estimateDocBytes(u) {
+  try {
+    const json = JSON.stringify(u || {});
+    const utf8 = typeof TextEncoder !== 'undefined' ? new TextEncoder().encode(json).length : json.length;
+    return utf8 + Object.keys(u || {}).length * 32 + 64;
+  } catch (e) { return 0; }
+}
+window.estimateDocBytes = estimateDocBytes;
 const dstr = t => { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 const lastDays = n => { const t = new Date(TODAY + 'T12:00:00').getTime(); return [...Array(n)].map((_, i) => dstr(t - (n - 1 - i) * DAY)); };
 const { xpFor, capForPts, levelOf } = QE;
@@ -101,7 +109,7 @@ async function load() {
       used: !!(prog && Object.keys(prog.q || {}).length) || fc > 0 || trk.some(x => x != null) || !!(u.longAnswers) || notesRead.length > 0 || hasPP || hasWork,
       weak: prog ? Object.keys(prog.weak || {}) : [], coins: Number(game.coins) || 0, bag: (game.bag || []).length,
       pending: game.nickPending && !QE.checkName(game.nickPending) ? game.nickPending : '', pendingAt: game.nickAt || 0,
-      docBytes: (() => { try { return JSON.stringify(u).length; } catch (e) { return 0; } })(),
+      docBytes: estimateDocBytes(u),
       hwAssigned: 0, hwOpen: [], hwCount: 0, hwOverdue: 0, hw: 0,
     });
   });
@@ -133,7 +141,7 @@ function refreshStudentLists() {
         hasDoc: !!stu,
         stu: stu || null
       });
-    } else if (v.status === 'pending' && (!stu || !stu.used)) {
+    } else if (v.status === 'pending') {
       pendingUnapprovedUids.add(uid);
     }
   });

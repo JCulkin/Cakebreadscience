@@ -933,6 +933,7 @@ body.embedded .obs-list { max-height: 250px; }
   ];
 
   function isSoluble(cat, an) {
+    if (an === 'I' && (cat === 'Cu2' || cat === 'Fe3')) return false;
     if (cat === 'Na' || cat === 'K' || cat === 'NH4') return true;
     if (an === 'CO3') return false;
     if (an === 'SO4' && cat === 'Ca') return false;

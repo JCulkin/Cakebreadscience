@@ -20,14 +20,15 @@ header h1{font:900 clamp(28px,6vw,44px)/1 'Barlow Condensed',sans-serif;text-tra
 header p{color:#bbb;margin-top:6px;max-width:760px}
 .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px 20px;background:#fff;border-bottom:2px solid var(--ink);position:sticky;top:0;z-index:5}
 .bar button,.card button.nw{font:700 15px Barlow,Arial;border:2px solid var(--ink);background:#facc15;padding:6px 12px;cursor:pointer}
+.bar select{max-width:100%}
 .bar .f{background:#fff}.bar .f.on{background:var(--ink);color:#fff}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(440px,100%),1fr));gap:14px;padding:16px 20px 60px;max-width:1400px;margin:0 auto}
-.card{background:#fff;border:2px solid var(--ink);padding:12px;display:flex;flex-direction:column;gap:8px}
-.card .hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.card{background:#fff;border:2px solid var(--ink);padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.card .hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
 .card h2{font:900 21px 'Barlow Condensed',sans-serif;text-transform:uppercase}
 .tag{font-size:12px;font-weight:700;border:1.5px solid var(--ink);padding:0 6px;white-space:nowrap}
 .tag.k-graph{background:#dcfce7}.tag.k-diagram{background:#dbeafe}.tag.k-table{background:#fef9c3}
-.pic{border:1px solid #ddd}
+.pic{border:1px solid #ddd;overflow:hidden}.pic svg{max-width:100%;height:auto;display:block}
 .q{font-weight:600}
 .opts{display:grid;gap:6px}
 .opts button{font:600 15px Barlow,Arial;text-align:left;padding:7px 10px;border:2px solid #bbb;background:#fafaf7;cursor:pointer}

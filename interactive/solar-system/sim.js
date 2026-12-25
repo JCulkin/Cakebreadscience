@@ -515,7 +515,7 @@
     var E = solveKepler(M, e);
     var cosE = Math.cos(E), sinE = Math.sin(E);
     var xp = a * (cosE - e);
-    var zp = a * Math.sqrt(Math.max(0, 1 - e * e)) * sinE;
+    var zp = -a * Math.sqrt(Math.max(0, 1 - e * e)) * sinE;
 
     // Apply argument of perihelion, inclination, longitude of ascending node
     var w = (b.argPeriDeg || 0) * DEG;
@@ -551,8 +551,8 @@
 
   function computeMeanAnomaly(b, simDays) {
     if (!b.periodDays) return 0;
-    var dir = b.realRetrograde ? -1 : 1;
-    // PeriodDays may already be negative for retrograde moons (e.g. Triton)
+    var dir = (b.realRetrograde ? -1 : 1) * (b.periodDays < 0 && (b.inclinationDeg || 0) > 90 ? -1 : 1);
+    // PeriodDays may already be negative for retrograde moons (e.g. Triton, whose inclinationDeg > 90 already flips the plane)
     return (b.meanAnomaly0 || 0) + dir * (2 * Math.PI * simDays) / b.periodDays;
   }
 

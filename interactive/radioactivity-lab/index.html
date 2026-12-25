@@ -166,33 +166,44 @@ body.is-embed .hub-back { display: none !important; }
   }
 
   function stepHL(dt) {
-    if (!hlRun || hlT >= 32) { if (hlT >= 32) { hlRun = false; $('hl-play').textContent = '▶ Start Decay'; } return; }
+    let anyFlash = false;
+    nuclei.forEach(n => {
+      if (n.flash > 0) { n.flash = Math.max(0, n.flash - dt * 2.5); anyFlash = true; }
+    });
+    if (!hlRun || hlT >= 32) {
+      if (hlT >= 32 && hlRun) { hlRun = false; $('hl-play').textContent = '▶ Start Decay'; }
+      return anyFlash;
+    }
     hlT = Math.min(32, hlT + dt);
     const lam = Math.LN2 / tHalf;
     const pDecay = 1 - Math.exp(-lam * dt);
     let alive = 0;
     nuclei.forEach(n => {
       n.ph += dt * 9;
-      if (n.flash > 0) n.flash = Math.max(0, n.flash - dt * 2.5);
       if (n.alive) {
         if (Math.random() < pDecay) { n.alive = false; n.flash = 1; }
         else alive++;
       }
     });
     if (hlT - hlPts[hlPts.length - 1].t >= 0.25 || hlT >= 32) hlPts.push({ t: hlT, n: alive });
+    if (hlT >= 32) { hlRun = false; $('hl-play').textContent = '▶ Start Decay'; }
+    return true;
   }
 
   function jumpHalfLife() {
-    const dt = tHalf;
-    hlT = Math.min(32, hlT + dt);
+    if (hlT >= 32) return;
+    const dt = Math.min(tHalf, 32 - hlT);
+    const p = 1 - Math.pow(0.5, dt / tHalf);
+    hlT += dt;
     let alive = 0;
     nuclei.forEach(n => {
       if (n.alive) {
-        if (Math.random() < 0.5) { n.alive = false; n.flash = 1; }
+        if (Math.random() < p) { n.alive = false; n.flash = 1; }
         else alive++;
       }
     });
     hlPts.push({ t: hlT, n: alive });
+    if (hlT >= 32) { hlRun = false; $('hl-play').textContent = '▶ Start Decay'; }
     drawHL();
   }
 
@@ -369,9 +380,10 @@ body.is-embed .hub-back { display: none !important; }
     requestAnimationFrame(loop);
     if (document.hidden) { last = now; return; }
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
-    if (!$('view-hl').classList.contains('hidden')) { stepHL(dt); drawHL(); }
+    if (!$('view-hl').classList.contains('hidden')) { if (stepHL(dt)) drawHL(); }
     if (!$('view-pen').classList.contains('hidden')) drawPen(dt);
   }
+  window.addEventListener('resize', () => { if (!$('view-hl').classList.contains('hidden')) drawHL(); });
   resetHL();
   updatePenUI();
   requestAnimationFrame(loop);

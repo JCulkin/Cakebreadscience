@@ -1386,6 +1386,7 @@ button { font-family: inherit; color: inherit; }
 
     $('live-view').classList.remove('hidden');
     showSlide(0);
+    ensureTimerLoop();
   }
 
   function exitPresentation() {
@@ -1403,6 +1404,7 @@ button { font-family: inherit; color: inherit; }
     $('btn-pause').textContent = paused ? '▶' : '❚❚';
     $('btn-pause').classList.toggle('paused', paused);
     renderTimer();
+    if (!paused) ensureTimerLoop();
   }
 
   function toggleFullscreen() {
@@ -1489,17 +1491,31 @@ button { font-family: inherit; color: inherit; }
     else if (e.key === 'f' || e.key === 'F') { e.preventDefault(); toggleFullscreen(); }
   });
 
+  let rafId = 0;
+  function ensureTimerLoop() {
+    if (!rafId && inLive && !paused && secPerSlide > 0 && slideIdx < deck.length) {
+      lastTick = null;
+      rafId = requestAnimationFrame(tick);
+    }
+  }
+
   function tick(now) {
-    requestAnimationFrame(tick);
-    if (document.hidden) { lastTick = null; return; }
-    const dtMs = lastTick === null ? 0 : Math.max(0, Math.min(now - lastTick, 200));
-    lastTick = now;
-    if (!inLive || paused || secPerSlide <= 0 || slideIdx >= deck.length) return;
-    slideLeftMs -= dtMs;
-    if (slideLeftMs <= 0) {
-      showSlide(slideIdx + 1);
+    rafId = 0;
+    if (!inLive || paused || secPerSlide <= 0 || slideIdx >= deck.length) { lastTick = null; return; }
+    if (!document.hidden) {
+      const dtMs = lastTick === null ? 0 : Math.max(0, Math.min(now - lastTick, 200));
+      lastTick = now;
+      slideLeftMs -= dtMs;
+      if (slideLeftMs <= 0) {
+        showSlide(slideIdx + 1);
+      } else {
+        renderTimer();
+      }
     } else {
-      renderTimer();
+      lastTick = null;
+    }
+    if (inLive && !paused && secPerSlide > 0 && slideIdx < deck.length) {
+      rafId = requestAnimationFrame(tick);
     }
   }
 
@@ -1517,7 +1533,6 @@ button { font-family: inherit; color: inherit; }
     .catch(err => {
       $('pool-info').textContent = 'Could not load photos.json (' + err.message + ')';
     });
-  requestAnimationFrame(tick);
 })();
 </script>
 </body>

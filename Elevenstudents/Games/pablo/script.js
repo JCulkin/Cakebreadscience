@@ -80,6 +80,15 @@ function logout() {
 // --- USER PROFILE & COLOR LOGIC ---
 
 
+async function syncF1Public(uid, fields) {
+    if (!uid || !fields) return;
+    try {
+        await db.collection('f1Scores').doc(uid).set(fields, { merge: true });
+    } catch (e) {
+        console.warn('Could not sync public F1 summary:', e);
+    }
+}
+
 async function loadUserProfile(uid) {
     const doc = await db.collection('users').doc(uid).get();
     if (doc.exists) {
@@ -90,6 +99,20 @@ async function loadUserProfile(uid) {
         }
         userTeamId = data.teamId || null;
         loadTeamStatus(userTeamId);
+        if (data.bestTime) {
+            const pub = {
+                uid: uid,
+                name: data.name || (currentUser && currentUser.displayName) || 'Anonymous',
+                bestTime: data.bestTime,
+                avg10Time: data.avg10Time || 999,
+                avgTotalTime: data.avgTotalTime || 999,
+                attemptsCount: data.attemptsCount || 0
+            };
+            if (data.color) pub.color = data.color;
+            if (data.lastAttempt) pub.lastAttempt = data.lastAttempt;
+            if (data.teamId) pub.teamId = data.teamId;
+            syncF1Public(uid, pub);
+        }
     }
 }
 
@@ -102,6 +125,11 @@ async function updateProfileColor(color) {
             name: currentUser.displayName,
             email: currentUser.email,
         }, { merge: true });
+        await syncF1Public(currentUser.uid, {
+            uid: currentUser.uid,
+            name: currentUser.displayName,
+            color: color
+        });
         applyColor(color);
     } catch (e) {
         console.error("Error updating color:", e);
@@ -221,7 +249,8 @@ async function createOrJoinTeam(action) {
         }
        
         // Update user's team ID in Firestore
-        await db.collection('users').doc(currentUser.uid).update({ teamId: teamId });
+        await db.collection('users').doc(currentUser.uid).set({ teamId: teamId }, { merge: true });
+        await syncF1Public(currentUser.uid, { uid: currentUser.uid, name: currentUser.displayName, teamId: teamId });
         userTeamId = teamId;
        
         // Clear input field
@@ -247,6 +276,7 @@ async function leaveTeam() {
 
     try {
         await db.collection('users').doc(currentUser.uid).update({ teamId: firebase.firestore.FieldValue.delete() });
+        await syncF1Public(currentUser.uid, { teamId: firebase.firestore.FieldValue.delete() });
         userTeamId = null;
         alert("You have left the team.");
         loadTeamStatus(null);
@@ -480,7 +510,7 @@ async function saveResult(reactionTime) {
             const averages = calculateAverages(allAttempts.sort((a, b) => a.timestamp - b.timestamp));
            
             // 3. Update user leaderboard summary
-            await userRef.set({
+            const summaryPayload = {
                 uid: currentUser.uid,
                 name: currentUser.displayName,
                 bestTime: averages.best || 999, // Use 999 to represent DNS/no time for sorting
@@ -489,7 +519,9 @@ async function saveResult(reactionTime) {
                 lastAttempt: new Date(),
                 attemptsCount: allAttempts.length, // Count ALL attempts (valid or null)
                 teamId: userTeamId || firebase.firestore.FieldValue.delete()
-            }, { merge: true });
+            };
+            await userRef.set(summaryPayload, { merge: true });
+            await syncF1Public(currentUser.uid, summaryPayload);
 
 
            
@@ -816,7 +848,10 @@ async function displayPilotLeaderboard(leaderboardTableDiv, criteria) {
             orderByField = 'bestTime'; orderLabel = 'Best Time';
     }
    
-    const snapshot = await db.collection('users').orderBy(orderByField, 'asc').limit(20).get();
+    let snapshot = await db.collection('f1Scores').orderBy(orderByField, 'asc').limit(20).get();
+    if (snapshot.empty) {
+        try { snapshot = await db.collection('users').orderBy(orderByField, 'asc').limit(20).get(); } catch (_) {}
+    }
 
 
     let html = `
@@ -866,7 +901,10 @@ async function displayPilotLeaderboard(leaderboardTableDiv, criteria) {
 async function displayTeamLeaderboard(leaderboardTableDiv, criteria) {
     leaderboardTableDiv.innerHTML = 'Calculating Team Averages...';
    
-    const usersSnapshot = await db.collection('users').where('teamId', '!=', null).get();
+    let usersSnapshot = await db.collection('f1Scores').where('teamId', '!=', null).get();
+    if (usersSnapshot.empty) {
+        try { usersSnapshot = await db.collection('users').where('teamId', '!=', null).get(); } catch (_) {}
+    }
     const teamsData = {};
 
 
@@ -933,15 +971,18 @@ async function displayTeamLeaderboard(leaderboardTableDiv, criteria) {
         .sort((a, b) => a[orderBy] - b[orderBy]);
 
 
-    // 4. Load real team names
-    if (sortedTeams.length > 0) {
-        const teamNamesSnapshot = await db.collection('teams').where(firebase.firestore.FieldPath.documentId(), 'in', sortedTeams.map(t => t.teamId)).get();
+    // 4. Load real team names (chunked in batches of 10 for Firestore 'in' query limit)
+    const topTeams = sortedTeams.slice(0, 20);
+    if (topTeams.length > 0) {
         const teamNames = {};
-        teamNamesSnapshot.forEach(doc => {
-            teamNames[doc.id] = doc.data().name;
-        });
-       
-        sortedTeams.forEach(team => {
+        for (let i = 0; i < topTeams.length; i += 10) {
+            const ids = topTeams.slice(i, i + 10).map(t => t.teamId);
+            const teamNamesSnapshot = await db.collection('teams').where(firebase.firestore.FieldPath.documentId(), 'in', ids).get();
+            teamNamesSnapshot.forEach(doc => {
+                teamNames[doc.id] = doc.data().name;
+            });
+        }
+        topTeams.forEach(team => {
             team.name = teamNames[team.teamId] || team.teamId;
         });
     }

@@ -115,7 +115,8 @@ async function deleteBlockedAccount(uid) {
       RT.ref('bland/exp/' + uid).remove().catch(() => {}),
       RT.ref('school/pastPaperChecks/' + uid).remove().catch(() => {}),
       DB.collection('specProgress').doc(uid).delete().catch(() => {}),
-      ...Object.keys(D.games || {}).filter(b => D.games[b] && D.games[b][uid]).map(b => RT.ref(`gameScores/${b}/${uid}`).remove().catch(() => {}))
+      DB.collection('f1Scores').doc(uid).delete().catch(() => {}),
+      ...[...new Set(['elements-game', 'cell-game', 'typing-game', ...Object.keys(D.games || {})])].map(b => RT.ref(`gameScores/${b}/${uid}`).remove().catch(() => {}))
     ];
     await Promise.all(rtDel);
     delete GM.access[uid];
@@ -172,6 +173,7 @@ async function deleteStudent(uid, msgEl) {
   const tryDel = (label, p) => p.catch(e => { if (e && e.code !== 'not-found') warns.push(label + ': ' + (e.code || e.message)); });
   const tasks = [
     tryDel('specProgress', DB.collection('specProgress').doc(uid).delete()),
+    tryDel('f1Scores', DB.collection('f1Scores').doc(uid).delete()),
     tryDel('gameAccess', RT.ref('gameAccess/' + uid).remove()),
     tryDel('specQuizBoard', RT.ref('specQuizBoard/' + uid).remove()),
     tryDel('bland/state', RT.ref('bland/state/' + uid).remove()),
@@ -179,8 +181,8 @@ async function deleteStudent(uid, msgEl) {
     tryDel('bland/exp', RT.ref('bland/exp/' + uid).remove()),
     tryDel('school/pastPaperChecks', RT.ref('school/pastPaperChecks/' + uid).remove()),
   ];
-  Object.entries(D.games || {}).forEach(([g, rows]) => {
-    if (rows && rows[uid]) tasks.push(tryDel('gameScores/' + g, RT.ref(`gameScores/${g}/${uid}`).remove()));
+  [...new Set(['elements-game', 'cell-game', 'typing-game', ...Object.keys(D.games || {})])].forEach(g => {
+    tasks.push(tryDel('gameScores/' + g, RT.ref(`gameScores/${g}/${uid}`).remove()));
   });
   Object.entries((TCH.data && TCH.data.assign) || {}).forEach(([id, a]) => {
     if (a && a.students && a.students[uid]) tasks.push(tryDel('school/assign/' + id, RT.ref(`school/assign/${id}/students/${uid}`).remove()));
@@ -320,7 +322,7 @@ function openStudent(uid) {
       ${s.weak.length ? `<div class="card"><h3 style="margin-top:0">Flashcards they found hard</h3><p>${s.weak.map(k => `<span class="tag">${esc(k)}</span>`).join(' ')}</p></div>` : ''}
       ${missed.length ? `<div class="card"><h3 style="margin-top:0">Questions they get wrong most</h3><table>${missed.map(([id, x]) => { const q = QBYID[id]; return `<tr><td class="small"><b>${esc(id)}</b> ${q ? esc(strip(q.q || '(calculation)')).slice(0, 140) : ''}</td><td class="n small">${Number(x.r) || 0}/${Number(x.n) || 0} right</td></tr>`; }).join('')}</table></div>` : ''}`
     : '<p class="muted" style="margin:12px 0">Hasn\'t played Breadventure Land yet.</p>'}
-    <div class="card"><h3 style="margin-top:0">Other tools</h3><p>Flashcards studied (all time): <b>${s.fc}</b><br>Revision notes read: ${(() => { const nr = s.notesRead || []; if (!nr.length) return '<span class="muted">none</span>'; const fmtK = k => { const m = String(k).match(/^(biology|chemistry|physics)[/_]([0-9]+[a-z]?)$/i); return m ? m[1][0].toUpperCase() + m[1].slice(1).toLowerCase() + ' ' + m[2] : k; }; return `<b>${nr.length}</b> (${nr.map(([k, ts]) => `<span title="Marked read ${new Date(ts).toLocaleDateString('en-GB')}">${esc(fmtK(k))}</span>`).join(', ')})`; })()}<br>Spec tracker, rated confident: Biology ${s.trk[0] ?? '–'}% · Chemistry ${s.trk[1] ?? '–'}% · Physics ${s.trk[2] ?? '–'}%<br>Physics long answers: ${(() => { const p = s.raw.longAnswersSummary && s.raw.longAnswersSummary.physics; const lnk = `<a href="/interactive/physics-long-answer/learned.html?uid=${encodeURIComponent(s.uid)}" target="_blank">Learning bank →</a>`; return p ? `<b>${Number(p.attempted) || 0}</b> attempted · <b>${Number(p.firstMarks) || 0}/${Number(p.possibleMarks) || 0}</b> first-answer marks · <b>${Number(p.learnedPoints) || 0}</b> points learned · ${lnk}` : `none · ${lnk}`; })()}</p></div>
+    <div class="card"><h3 style="margin-top:0">Other tools</h3><p>Flashcards studied (all time): <b>${s.fc}</b><br>Revision notes read: ${(() => { const nr = s.notesRead || []; if (!nr.length) return '<span class="muted">none</span>'; const fmtK = k => { const m = String(k).match(/^(biology|chemistry|physics)[/_]([0-9]+[a-z]?)$/i); return m ? m[1][0].toUpperCase() + m[1].slice(1).toLowerCase() + ' ' + m[2] : k; }; return `<b>${nr.length}</b> (${nr.map(([k, ts]) => `<span title="Marked read ${new Date(ts).toLocaleDateString('en-GB')}">${esc(fmtK(k))}</span>`).join(', ')})`; })()}<br>Spec tracker, rated confident: Biology ${s.trk[0] ?? '–'}% · Chemistry ${s.trk[1] ?? '–'}% · Physics ${s.trk[2] ?? '–'}%${[['Biology 6-markers', 'biology', '/printables/booklets/biology-6-markers/learned.html'], ['Chemistry 6-markers', 'chemistry', '/printables/booklets/chemistry-6-markers/learned.html'], ['Physics 6-markers', 'physics', '/interactive/physics-long-answer/learned.html']].map(([lbl, key, path]) => { const p = s.raw.longAnswersSummary && s.raw.longAnswersSummary[key]; const lnk = `<a href="${path}?uid=${encodeURIComponent(s.uid)}" target="_blank">Learning bank →</a>`; return `<br>${lbl}: ` + (p ? `<b>${Number(p.attempted) || 0}</b> attempted · <b>${Number(p.firstMarks) || 0}/${Number(p.possibleMarks) || 0}</b> first-answer marks · <b>${Number(p.learnedPoints) || 0}</b> points learned · ${lnk}` : `none · ${lnk}`); }).join('')}</p></div>
     ${dangerCard}`;
   $('dim').classList.add('on'); $('drawer').classList.add('on'); $('drawer').scrollTop = 0;
   if (typeof wireStudentPastPapers === 'function') wireStudentPastPapers(s);
@@ -337,10 +339,10 @@ function openStudent(uid) {
     } catch (e) { msg('Could not save: ' + (e.code || e.message) + '. The Firestore rules may not let admins edit students.'); }
   };
   $('dYear').onchange = async e => { const y = e.target.value ? +e.target.value : null;
-    try { await DB.collection('users').doc(s.uid).set({ year: y, yearAt: Date.now(), yearBy: 'admin' }, { merge: true }); s.year = y || 0; s.raw.year = y; s.raw.yearBy = 'admin'; computeHomework(); drawStudents(); drawMap(); if (typeof renderOverviewPastPapers === 'function') renderOverviewPastPapers(); if (TCH.data) drawTeach(); openStudent(s.uid); $('dYearMsg').textContent = 'Saved ✓'; }
+    try { await DB.collection('users').doc(s.uid).set({ year: y, yearAt: Date.now(), yearBy: 'admin' }, { merge: true }); s.year = y || 0; s.raw.year = y; s.raw.yearBy = 'admin'; if (window.estimateDocBytes) s.docBytes = window.estimateDocBytes(s.raw); computeHomework(); drawStudents(); drawMap(); if (typeof renderOverviewPastPapers === 'function') renderOverviewPastPapers(); if (TCH.data) drawTeach(); openStudent(s.uid); $('dYearMsg').textContent = 'Saved ✓'; }
     catch (err) { $('dYearMsg').textContent = 'Could not save: ' + (err.code || err.message); } };
   $('dCourse').onchange = async e => { const c = e.target.value === 'SA' ? 'SA' : null;
-    try { await DB.collection('users').doc(s.uid).set({ course: c, courseAt: Date.now() }, { merge: true }); s.course = c || ''; s.raw.course = c; s.level = s.prog ? levelOf(s.xp, s.pts, c) : 0; computeHomework(); drawStudents(); if (TCH.data) drawTeach(); openStudent(s.uid); $('dCourseMsg').textContent = 'Saved ✓ They switch next time they open a page.'; }
+    try { await DB.collection('users').doc(s.uid).set({ course: c, courseAt: Date.now() }, { merge: true }); s.course = c || ''; s.raw.course = c; if (window.estimateDocBytes) s.docBytes = window.estimateDocBytes(s.raw); s.level = s.prog ? levelOf(s.xp, s.pts, c) : 0; computeHomework(); drawStudents(); if (TCH.data) drawTeach(); openStudent(s.uid); $('dCourseMsg').textContent = 'Saved ✓ They switch next time they open a page.'; }
     catch (err) { $('dCourseMsg').textContent = 'Could not save: ' + (err.code || err.message); } };
   if ($('dAccOk')) $('dAccOk').onclick = async () => { try { await setAccess(s.uid, 'approved', { name: s.name, email: s.email }); openStudent(s.uid); } catch (err) { $('dAccMsg').textContent = 'Could not save: ' + (err.code || err.message); } };
   if ($('dAccBlk')) $('dAccBlk').onclick = async () => { if (!confirm(`Block ${s.name} from the entire website? They will be hidden everywhere and moved to Blocked accounts at the bottom of Students.`)) return; try { await setAccess(s.uid, 'blocked', { name: s.name, email: s.email }); closeD(); } catch (err) { $('dAccMsg').textContent = 'Could not save: ' + (err.code || err.message); } };

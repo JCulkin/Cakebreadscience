@@ -520,7 +520,7 @@ function resolve(w0, pubs, st0, today) {
     if (B[k] === 0) {
       /* only the players still standing on the square when it falls get the kill (knocked-out players were sent home) */
       const coins = P.coins || ((P.ch || 1) > 1 ? 50 : 40), there = team.map(([u]) => u).filter(u => !out[u]), missed = team.map(([u]) => u).filter(u => out[u]);
-      there.forEach(u => { S[u].beat[k] = tNum; S[u].bBeat = Object.assign({}, S[u].bBeat, { [k]: true }); give(u, coins, P.item); if (P.brew) { S[u].brews[P.brew] = (S[u].brews[P.brew] || 0) + 1; }
+      there.forEach(u => { S[u].beat[k] = tNum; S[u].bBeat = Object.assign({}, S[u].bBeat, { [k]: true }); give(u, coins, P.item); if (P.brew) { S[u].brews[P.brew] = Math.min(99, (S[u].brews[P.brew] || 0) + 1); }
         if (ST2.fall) say(u, `<p class="new">${ST2.fall}</p>`);
         say(u, `<p class="lt">★ ${P.name} is defeated! You were standing there when it fell, so it's yours: ${P.loot.join(', ')}.${P.respawn ? ` It will be back in your world in ${P.respawn} days.` : ' In your world it stays down for good.'}</p>`);
         if (CH1.includes(k)) say(u, `<p class="new">You now have <b>${keysFor(S[u], today)}/3</b> key pieces.</p>`); });
@@ -552,7 +552,7 @@ function resolve(w0, pubs, st0, today) {
     if (st.calm) lines[u].push(`<p class="lt">Your ${BREWS.calm.name} has worn off.</p>`);
     st.calm = false;
     st.shield = false; st.camp = null;
-    Object.keys(st.brews).forEach(n => { if (BREW_OLD[n]) { st.brews[BREW_OLD[n]] = (st.brews[BREW_OLD[n]] || 0) + st.brews[n]; delete st.brews[n]; } });
+    Object.keys(st.brews).forEach(n => { if (BREW_OLD[n]) { st.brews[BREW_OLD[n]] = Math.min(99, (st.brews[BREW_OLD[n]] || 0) + st.brews[n]); delete st.brews[n]; } else if (st.brews[n] > 99) { st.brews[n] = 99; } });
     /* new moves & passive overnight mana regen (+1 + floor(mag/10) a night). Someone who joined today keeps their 6 first-day moves. */
     const before = st.moves || 0, curM = st.mana || 0;
     const xm = Math.min(1, FX_(u).move || 0);   // gear: +1 move a night (and room to bank it)
@@ -677,10 +677,10 @@ async function publish(profile, plan) {
 const savePlan = steps => publish({}, steps);
 /* teamwork (16 Nov): give a brew to, or patch up, another player (their state is writable by any signed-in player) */
 async function aid(to, what, from) {
-  if (what.brew) await rtTx(`bland/state/${to}/brews/${what.brew}`, n => (n || 0) + 1, 10000).catch(e => { throw stepErr('Send brew (bland/state)', e); });
+  if (what.brew) await rtTx(`bland/state/${to}/brews/${what.brew}`, n => (n || 0) >= 99 ? undefined : (n || 0) + 1, 10000).catch(e => { throw stepErr('Send brew (bland/state)', e); });
   if (what.heal) await rtTx(`bland/state/${to}/health`, h => Math.max(h || 0, Math.min((pubs[to] || {}).hp || 15, (h || 0) + what.heal)), 10000).catch(e => { throw stepErr('Patch up player (bland/state)', e); });
   await rtTx(`bland/state/${to}/inbox`, a => (Array.isArray(a) ? a : []).concat(what.brew ? `${from} gave you ${BREWS[what.brew].name}.` : `${from} patched you up: +${what.heal} Health.`).slice(-5), 10000).catch(() => {});
-  if (states[to]) { if (what.brew) { states[to].brews = states[to].brews || {}; states[to].brews[what.brew] = (states[to].brews[what.brew] || 0) + 1; } }
+  if (states[to]) { if (what.brew) { states[to].brews = states[to].brews || {}; states[to].brews[what.brew] = Math.min(99, (states[to].brews[what.brew] || 0) + 1); } }
 }
 /* treasure: the first to step on a chest gets it. Returns the chest if you got it, null if someone else already had. */
 async function claimChest(k) {

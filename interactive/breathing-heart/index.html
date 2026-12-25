@@ -150,22 +150,26 @@ body.is-embed .hub-back { display: none !important; }
   }
 
   /* ── TAB 1: BREATHING MECHANICS ── */
-  let brRun = true, brRate = 1.0, brPhase = 0; // sin(brPhase): -1=exhaled, +1=inhaled
+  let brRun = true, brRate = 1.0, brPhase = 0, lastInhaling = null; // sin(brPhase): -1=exhaled, +1=inhaled
 
   function drawBreathing() {
     const { g, w, h } = prep($('cv-br'));
     const cx = w / 2;
     const u = (Math.sin(brPhase) + 1) / 2; // 0 = exhaled, 1 = inhaled
-    const inhaling = Math.cos(brPhase) >= 0;
+    const c = Math.cos(brPhase);
+    const inhaling = c >= 0;
 
     $('bar-vol').style.width = `${Math.round(25 + u * 70)}%`;
-    $('bar-pres').style.width = `${Math.round(92 - u * 68)}%`;
+    $('bar-pres').style.width = `${Math.round(54 - 34 * c)}%`;
     $('g-vol').textContent = inhaling ? 'INCREASING ↑' : 'DECREASING ↓';
     $('g-pres').textContent = inhaling ? 'LOWER than air ↓' : 'HIGHER than air ↑';
 
-    $('br-phase').innerHTML = inhaling
-      ? '<b>INHALATION:</b> Diaphragm flattens &amp; ribs move <b>up/out</b> → volume <b>↑</b> → pressure <b>↓</b> → air enters.'
-      : '<b>EXHALATION:</b> Diaphragm domes &amp; ribs move <b>down/in</b> → volume <b>↓</b> → pressure <b>↑</b> → air pushed out.';
+    if (inhaling !== lastInhaling) {
+      lastInhaling = inhaling;
+      $('br-phase').innerHTML = inhaling
+        ? '<b>INHALATION:</b> Diaphragm flattens &amp; ribs move <b>up/out</b> → volume <b>↑</b> → pressure <b>↓</b> → air enters.'
+        : '<b>EXHALATION:</b> Diaphragm domes &amp; ribs move <b>down/in</b> → volume <b>↓</b> → pressure <b>↑</b> → air pushed out.';
+    }
 
     // Trachea
     g.fillStyle = '#fde68a'; g.strokeStyle = '#111'; g.lineWidth = 2.5;
@@ -246,12 +250,12 @@ body.is-embed .hub-back { display: none !important; }
     const lungsY = 44, bodyY = h - 42;
     const leftX = Math.max(58, cx - 185), rightX = Math.min(w - 58, cx + 185);
 
-    // 1. Deoxygenated (Blue): Body -> Vena Cava -> Right Side of Heart (viewer's LEFT!) -> Pulmonary Artery -> Lungs
-    drawLoop([[cx, bodyY], [leftX, bodyY], [leftX, cy - 22], [cx - 56, cy - 22]], '#2563eb', 0);
-    drawLoop([[cx - 32, cy - 48], [cx - 32, lungsY], [cx, lungsY]], '#2563eb', 14);
-    // 2. Oxygenated (Red): Lungs -> Pulmonary Vein -> Left Side of Heart (viewer's RIGHT!) -> Aorta -> Body
-    drawLoop([[cx, lungsY], [rightX, lungsY], [rightX, cy - 22], [cx + 56, cy - 22]], '#dc2626', 0);
-    drawLoop([[cx + 32, cy + 50], [cx + 32, bodyY], [cx, bodyY]], '#dc2626', 14);
+    // 1. Deoxygenated (Blue): Body -> Vena Cava -> Right Atrium -> Right Ventricle -> Pulmonary Artery -> Lungs
+    drawLoop([[cx, bodyY], [leftX, bodyY], [leftX, cy - 26], [cx - 88, cy - 26]], '#2563eb', 0);
+    drawLoop([[cx - 32, cy + 16], [cx - 32, lungsY], [cx, lungsY]], '#2563eb', 14);
+    // 2. Oxygenated (Red): Lungs -> Pulmonary Vein -> Left Atrium -> Left Ventricle -> Aorta -> Body
+    drawLoop([[cx, lungsY], [rightX, lungsY], [rightX, cy - 26], [cx + 88, cy - 26]], '#dc2626', 0);
+    drawLoop([[cx + 32, cy + 16], [cx + 32, bodyY], [cx, bodyY]], '#dc2626', 14);
 
     // Lungs box (top) & Body capillary bed (bottom)
     g.fillStyle = '#fce7f3'; g.strokeStyle = '#111'; g.lineWidth = 2.5;
@@ -263,13 +267,19 @@ body.is-embed .hub-back { display: none !important; }
     g.beginPath(); g.roundRect(cx - 78, bodyY - 20, 156, 40, 12); g.fill(); g.stroke();
     g.fillStyle = '#111'; g.fillText('BODY CELLS (RESPIRATION)', cx, bodyY + 5);
 
-    // 4-Chamber Heart (beating!) - generous 96px wide per half so labels never cross borders
+    // 4-Chamber Heart (beating!) - thin atrial walls, thicker RV wall, thickest LV wall (B2.65)
     g.save(); g.translate(cx, cy); g.scale(beat, beat);
-    g.fillStyle = '#dbeafe'; g.strokeStyle = '#1d4ed8'; g.lineWidth = 3;
-    g.beginPath(); g.roundRect(-98, -56, 96, 112, [16, 0, 0, 24]); g.fill(); g.stroke();
+    // Right Atrium (top-left, thin 2.5px wall) & Right Ventricle (bottom-left, moderate 4.5px wall)
+    g.fillStyle = '#dbeafe'; g.strokeStyle = '#1d4ed8'; g.lineWidth = 2.5;
+    g.beginPath(); g.roundRect(-98, -56, 96, 52, [16, 0, 0, 0]); g.fill(); g.stroke();
+    g.lineWidth = 4.5;
+    g.beginPath(); g.roundRect(-98, -4, 96, 60, [0, 0, 0, 24]); g.fill(); g.stroke();
 
-    g.fillStyle = '#fee2e2'; g.strokeStyle = '#991b1b'; g.lineWidth = 7.5; // Thick LV wall!
-    g.beginPath(); g.roundRect(2, -56, 96, 112, [0, 16, 24, 0]); g.fill(); g.stroke();
+    // Left Atrium (top-right, thin 2.5px wall) & Left Ventricle (bottom-right, thickest 8.5px muscular wall!)
+    g.fillStyle = '#fee2e2'; g.strokeStyle = '#991b1b'; g.lineWidth = 2.5;
+    g.beginPath(); g.roundRect(2, -56, 96, 52, [0, 16, 0, 0]); g.fill(); g.stroke();
+    g.lineWidth = 8.5;
+    g.beginPath(); g.roundRect(2, -4, 96, 60, [0, 0, 24, 0]); g.fill(); g.stroke();
 
     // Septum + Atria/Ventricle divider with valves
     g.strokeStyle = '#111'; g.lineWidth = 3;
@@ -287,13 +297,13 @@ body.is-embed .hub-back { display: none !important; }
     g.font = '800 10.5px Barlow, sans-serif'; g.fillText('(thick wall)', 49, 37);
     g.restore();
 
-    // Vessel labels
+    // Vessel labels (positioned outside heart box so 390px mobile never overlaps RV)
     g.font = '800 12px Barlow, sans-serif'; g.fillStyle = '#1d4ed8'; g.textAlign = 'left';
-    g.fillText('Vena cava', leftX + 10, cy + 52);
-    g.textAlign = 'right'; g.fillText('Pulmonary artery', cx - 42, lungsY + 42);
+    g.fillText('Vena cava', leftX + 6, bodyY - 26);
+    g.textAlign = 'right'; g.fillText('Pulmonary artery', cx - 40, lungsY + 38);
     g.fillStyle = '#dc2626'; g.textAlign = 'right';
-    g.fillText('Pulmonary vein', rightX - 10, lungsY + 42);
-    g.textAlign = 'left'; g.fillText('Aorta', cx + 42, bodyY - 36);
+    g.fillText('Pulmonary vein', rightX - 6, lungsY + 38);
+    g.textAlign = 'left'; g.fillText('Aorta', cx + 40, bodyY - 26);
   }
 
   /* ── Events ── */
@@ -315,12 +325,12 @@ body.is-embed .hub-back { display: none !important; }
     requestAnimationFrame(loop);
     if (document.hidden) { last = now; return; }
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
-    if (!$('view-br').classList.contains('hidden')) {
-      if (brRun) brPhase += dt * 1.6 * brRate;
+    if (!$('view-br').classList.contains('hidden') && brRun) {
+      brPhase += dt * 1.6 * brRate;
       drawBreathing();
     }
-    if (!$('view-ht').classList.contains('hidden')) {
-      if (htRun) htPhase += dt * (bpm / 60);
+    if (!$('view-ht').classList.contains('hidden') && htRun) {
+      htPhase += dt * (bpm / 60);
       drawHeart();
     }
   }

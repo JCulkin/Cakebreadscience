@@ -438,16 +438,16 @@ requestAnimationFrame(frame);
 
 /* -------- Quiz -------- */
 const POOL=[
- {q:'Sound travelling through air is…',o:['Transverse','Longitudinal'],a:1,e:'Sound is longitudinal: air particles vibrate backwards and forwards, parallel to the direction the sound travels.'},
- {q:'Light is…',o:['Transverse','Longitudinal'],a:0,e:'All electromagnetic waves, including light, are transverse.'},
- {q:'Ripples on the surface of a pond are…',o:['Transverse','Longitudinal'],a:0,e:'The water surface moves up and down while the ripple travels outwards.'},
- {q:'Ultrasound used in a baby scan is…',o:['Transverse','Longitudinal'],a:1,e:'Ultrasound is just very high-frequency sound, so it is longitudinal.'},
- {q:'A slinky is pushed and pulled along its length. The wave is…',o:['Transverse','Longitudinal'],a:1,e:'The coils move parallel to the direction the energy travels, making compressions and rarefactions.'},
- {q:'Radio waves are…',o:['Transverse','Longitudinal'],a:0,e:'Radio waves are electromagnetic, so they are transverse.'},
- {q:'Seismic P-waves (primary waves) are…',o:['Transverse','Longitudinal'],a:1,e:'P-waves are longitudinal: they push and pull the rock.'},
- {q:'Seismic S-waves (secondary waves) are…',o:['Transverse','Longitudinal'],a:0,e:'S-waves are transverse: they shake the rock sideways.'},
- {q:'In a transverse wave, the particles oscillate…',o:['parallel to the direction of energy transfer','perpendicular to the direction of energy transfer','in circles','they do not move'],a:1,e:'Perpendicular means at 90°. Think of a rope shaken up and down.'},
- {q:'In a longitudinal wave, the particles oscillate…',o:['parallel to the direction of energy transfer','perpendicular to the direction of energy transfer','in the opposite direction to the wave only','they travel along with the wave'],a:0,e:'Parallel: the same line as the energy travels, backwards and forwards.'},
+ {q:'Sound travelling through air is…',o:['Transverse','Longitudinal'],a:1,da:true,e:'Sound is longitudinal: air particles vibrate backwards and forwards, parallel to the direction the sound travels.'},
+ {q:'Light is…',o:['Transverse','Longitudinal'],a:0,da:true,e:'All electromagnetic waves, including light, are transverse.'},
+ {q:'Ripples on the surface of a pond are…',o:['Transverse','Longitudinal'],a:0,da:true,e:'The water surface moves up and down while the ripple travels outwards.'},
+ {q:'Ultrasound used in a baby scan is…',o:['Transverse','Longitudinal'],a:1,da:true,e:'Ultrasound is just very high-frequency sound, so it is longitudinal.'},
+ {q:'A slinky is pushed and pulled along its length. The wave is…',o:['Transverse','Longitudinal'],a:1,da:true,e:'The coils move parallel to the direction the energy travels, making compressions and rarefactions.'},
+ {q:'Radio waves are…',o:['Transverse','Longitudinal'],a:0,da:true,e:'Radio waves are electromagnetic, so they are transverse.'},
+ {q:'Seismic P-waves (primary waves) are…',o:['Transverse','Longitudinal'],a:1,da:true,e:'P-waves are longitudinal: they push and pull the rock.'},
+ {q:'Seismic S-waves (secondary waves) are…',o:['Transverse','Longitudinal'],a:0,da:true,e:'S-waves are transverse: they shake the rock sideways.'},
+ {q:'In a transverse wave, the particles oscillate…',o:['parallel to the direction of energy transfer','perpendicular to the direction of energy transfer','in circles','they do not move'],a:1,da:true,e:'Perpendicular means at 90°. Think of a rope shaken up and down.'},
+ {q:'In a longitudinal wave, the particles oscillate…',o:['parallel to the direction of energy transfer','perpendicular to the direction of energy transfer','in the opposite direction to the wave only','they travel along with the wave'],a:0,da:true,e:'Parallel: the same line as the energy travels, backwards and forwards.'},
  {q:'What do waves transfer?',o:['Matter only','Energy and information, but not matter','Particles from the source to you','Energy and matter'],a:1,e:'The particles oscillate about a fixed point. Only the energy (and information) moves along.'},
  {q:'The distance from one compression to the next compression is the…',o:['amplitude','frequency','wavelength','period'],a:2,e:'Wavelength is the distance from one point to the same point on the next wave.'},
  {q:'The number of waves passing a point each second is the…',o:['frequency','period','wavelength','speed'],a:0,e:'Frequency is measured in hertz (Hz). 1 Hz = 1 wave per second.'},
@@ -460,7 +460,7 @@ const POOL=[
  {q:'Which statement about ALL waves is true?',o:['They can be reflected and refracted','They are all transverse','They all need a medium','They all travel at the speed of light'],a:0,e:'Spec 3.9: all waves can be reflected and refracted.'}
 ];
 const ACTIVE_POOL=SA_MODE?POOL.filter(it=>!it.da):POOL;
-const QN=10;let Q={};
+const QN=Math.min(10,ACTIVE_POOL.length);let Q={};
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function startQuiz(){Q={list:shuffle(ACTIVE_POOL).slice(0,QN),i:0,score:0};showQ();}
 function showQ(){
