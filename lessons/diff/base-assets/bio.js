@@ -446,7 +446,7 @@ C['enzyme-denat'] = el => {
         <path d="M48 24 V196 H468" fill="none" stroke="#111" stroke-width="2.5"/>
         ${[0,2,4,6,7,8,10,12,14].map(v=>`<text x="${X(v).toFixed(1)}" y="214" text-anchor="middle" font-size="12" font-weight="700" fill="#333">${v}</text>`).join('')}
         ${curves}
-        <circle cx="${X(ph).toFixed(1)}" cy="${Y(pCurve(ph,ec)*(1-hd)).toFixed(1)}" r="8" fill="${ec.subFill}" stroke="#111" stroke-width="2.5"/>
+        <circle cx="${X(ph).toFixed(1)}" cy="${Y(eff).toFixed(1)}" r="8" fill="${ec.subFill}" stroke="#111" stroke-width="2.5"/>
         <text x="256" y="233" text-anchor="middle" font-size="13" font-weight="700">pH</text>
         <text x="16" y="112" text-anchor="middle" font-size="13" font-weight="700" transform="rotate(-90 16 112)">Rate</text>
       </svg>`;
@@ -467,6 +467,7 @@ C['enzyme-denat'] = el => {
     else { msg=`<b>Active (${ec.name}):</b> ${ec.sub} fits the complementary active site → ${ec.prod.toLowerCase()}.`; }
     stBox.style.background = bg; stBox.style.borderLeftColor = bd; stBox.innerHTML = msg;
     renderGraph();
+    if (paused && typeof render === 'function') render(performance.now()/1000);
   };
 
   const drawEnzyme = (e, den, now, ec) => {
@@ -592,11 +593,13 @@ C['enzyme-denat'] = el => {
   reset();
 
   let vis = true, last = performance.now(), acc = 0;
-  new IntersectionObserver(es => { vis = es[0].isIntersecting; }).observe(el);
+  const io = window.IntersectionObserver ? new IntersectionObserver(es => { vis = es[0].isIntersecting; }) : null;
+  if (io) io.observe(el);
   (function loop(now){
+    if (!el.isConnected) { if (io) io.disconnect(); return; }
     requestAnimationFrame(loop);
     const dt = Math.min((now - last)/1000, 0.08); last = now;
-    if (!vis || document.hidden || el.offsetParent === null) return;
+    if (!vis || document.hidden || el.offsetParent === null || paused) return;
     step(dt); render(now/1000);
     acc += dt; if (acc >= 0.25) { acc = 0; updateUI(); }
   })(performance.now());
@@ -704,7 +707,7 @@ C['membrane-lab'] = el => {
       const h2oSw = `<svg viewBox="0 0 24 22" style="width:${deck?28:18}px;height:${deck?26:16}px;vertical-align:middle;flex:none"><circle cx="12" cy="13" r="6.5" fill="#2196f3" stroke="#111" stroke-width="1.8"/><circle cx="6.2" cy="6.2" r="3.8" fill="#fff" stroke="#111" stroke-width="1.6"/><circle cx="17.8" cy="6.2" r="3.8" fill="#fff" stroke="#111" stroke-width="1.6"/></svg>`;
       const sugSw = `<svg viewBox="0 0 24 24" style="width:${deck?28:18}px;height:${deck?28:18}px;vertical-align:middle;flex:none"><polygon points="12,2 21,7 21,17 12,22 3,17 3,7" fill="#ffb74d" stroke="#111" stroke-width="2"/></svg>`;
       leg.innerHTML = `<span style="display:inline-flex;align-items:center;gap:6px">${h2oSw}H₂O water (passes membrane)</span><span style="display:inline-flex;align-items:center;gap:6px">${sugSw}Sugar hexagon (too big)</span>`;
-      const rSug = Math.round(grad*1.2), rWat = Math.max(8, 28 - Math.round((rSug-2)*1.5));
+      const rSug = 2 + Math.round(grad), rWat = Math.max(8, 28 - Math.round(grad * 1.6));
       for (let i=0;i<2;i++) pts.push(mkP('sugar','L')); for (let i=0;i<rSug;i++) pts.push(mkP('sugar','R'));
       for (let i=0;i<28;i++) pts.push(mkP('water','L')); for (let i=0;i<rWat;i++) pts.push(mkP('water','R'));
     } else if (proc === 'diffusion') {
@@ -750,6 +753,7 @@ C['membrane-lab'] = el => {
         stBox.innerHTML = atpOn ? '<b>Active transport:</b> Carrier protein pumps ions <b>against</b> the gradient (low → high) using ATP from respiration.' : '<b>No ATP (respiration stopped):</b> Active transport halts immediately — unlike passive diffusion and osmosis.';
       }
     }
+    if (paused && typeof render === 'function') render();
   };
 
   const step = dt => {
@@ -785,13 +789,16 @@ C['membrane-lab'] = el => {
     const dpr = Math.min(window.devicePixelRatio||1, 2), rect = syncDims();
     if (!rect || !rect.width || !rect.height) return;
     if (cv.width !== Math.round(rect.width*dpr) || cv.height !== Math.round(rect.height*dpr)) { cv.width=Math.round(rect.width*dpr); cv.height=Math.round(rect.height*dpr); }
-    const sc = (rect.height * dpr) / CH;
+    const sc = Math.min((rect.width * dpr) / CW, (rect.height * dpr) / CH);
     ctx.save(); ctx.scale(sc, sc);
     ctx.fillStyle='#fbfaf6'; ctx.fillRect(0,0,CW,CH);
-    ctx.fillStyle='#1f6e8c'; ctx.font='800 12.5px Barlow,Arial'; ctx.textAlign='left';
-    ctx.fillText(proc==='osmosis'?'DILUTE · HIGH WATER CONC. · HIGH Ψ':proc==='active'?'SOIL (LOW CONC.)':'SIDE A', 14, 18);
-    ctx.fillStyle=proc==='osmosis'?'#c0611b':'#555'; ctx.textAlign='right';
-    ctx.fillText(proc==='osmosis'?'CONCENTRATED · LOW WATER CONC. · LOW Ψ':proc==='active'?'ROOT CELL (HIGH CONC.)':'SIDE B', CW-14, 18);
+    const narrow = CW < 680;
+    const osmL = grad === 0 ? 'EQUAL CONC.' : (narrow ? 'DILUTE (HIGH Ψ)' : 'DILUTE · HIGH WATER CONC. · HIGH Ψ');
+    const osmR = grad === 0 ? 'EQUAL CONC.' : (narrow ? 'CONC. (LOW Ψ)' : 'CONCENTRATED · LOW WATER CONC. · LOW Ψ');
+    ctx.fillStyle='#1f6e8c'; ctx.font=`800 ${narrow?11:12.5}px Barlow,Arial`; ctx.textAlign='left';
+    ctx.fillText(proc==='osmosis'?osmL:proc==='active'?'SOIL (LOW CONC.)':'SIDE A', 14, 18);
+    ctx.fillStyle=proc==='osmosis'?(grad===0?'#1f6e8c':'#c0611b'):'#555'; ctx.textAlign='right';
+    ctx.fillText(proc==='osmosis'?osmR:proc==='active'?'ROOT CELL (HIGH CONC.)':'SIDE B', CW-14, 18);
     if (proc === 'osmosis') {
       // Continuous, gap-free phospholipid bilayer (partially permeable living cell membrane)
       const my0 = 26, my1 = CH - 8;
@@ -910,11 +917,13 @@ C['membrane-lab'] = el => {
   reset();
 
   let vis = true, last = performance.now(), acc = 0;
-  new IntersectionObserver(es => { vis = es[0].isIntersecting; }).observe(el);
+  const io = window.IntersectionObserver ? new IntersectionObserver(es => { vis = es[0].isIntersecting; }) : null;
+  if (io) io.observe(el);
   (function loop(now){
+    if (!el.isConnected) { if (io) io.disconnect(); return; }
     requestAnimationFrame(loop);
     const dt = Math.min((now - last)/1000, 0.08); last = now;
-    if (!vis || document.hidden || el.offsetParent === null) return;
+    if (!vis || document.hidden || el.offsetParent === null || paused) return;
     step(dt); render();
     acc += dt; if (acc >= 0.3) { acc = 0; updateUI(); }
   })(performance.now());
@@ -1123,8 +1132,10 @@ C['diff-temp'] = el => {
     ctx.restore();
   }
 
+  let io = null;
   if (window.IntersectionObserver) {
-    new IntersectionObserver(es => { active = es[0].isIntersecting; if (active) draw(); }, { threshold: 0.05 }).observe(el);
+    io = new IntersectionObserver(es => { active = es[0].isIntersecting; if (active) draw(); }, { threshold: 0.05 });
+    io.observe(el);
   }
 
   syncBtn();
@@ -1132,9 +1143,10 @@ C['diff-temp'] = el => {
 
   let lastT = performance.now(), lastW = 0, lastH = 0;
   (function tick(now) {
+    if (!el.isConnected) { if (io) io.disconnect(); return; }
     requestAnimationFrame(tick);
     const dt = Math.min((now - lastT) / 1000, 0.05); lastT = now;
-    if (!el.isConnected || document.hidden) return;
+    if (document.hidden) return;
     const cw = cv.clientWidth, ch = cv.clientHeight;
     if (cw < 20 || ch < 20) return;
     if (cw !== lastW || ch !== lastH) { lastW = cw; lastH = ch; draw(); }
@@ -1396,8 +1408,10 @@ C['diff-distance'] = el => {
   playBtn.onclick = () => { running = !running; syncPlayBtn(); };
   rstBtn.onclick = () => { runSeed = (runSeed * 1664525 + 1013904223) >>> 0; initParticles(); drawAll(); };
 
+  let io = null;
   if (window.IntersectionObserver) {
-    new IntersectionObserver(es => { active = es[0].isIntersecting; if (active) drawAll(); }, { threshold: 0.05 }).observe(el);
+    io = new IntersectionObserver(es => { active = es[0].isIntersecting; if (active) drawAll(); }, { threshold: 0.05 });
+    io.observe(el);
   }
 
   initParticles();
@@ -1406,10 +1420,11 @@ C['diff-distance'] = el => {
 
   let lastT = null, lastW = 0, lastH = 0;
   function tick(now) {
+    if (!el.isConnected) { if (io) io.disconnect(); return; }
     requestAnimationFrame(tick);
     const dt = lastT === null ? 0 : Math.max(0, Math.min((now - lastT) / 1000, 0.05));
     lastT = now;
-    if (!el.isConnected || document.hidden) return;
+    if (document.hidden) return;
     const cw = cvS.clientWidth, ch = cvS.clientHeight;
     if (cw < 20 || ch < 20) return;
     if (cw !== lastW || ch !== lastH) { lastW = cw; lastH = ch; drawAll(); }
@@ -1650,8 +1665,10 @@ C['sav-lab'] = el => {
   $$('.sv-n', el).forEach(b => b.onclick = () => { N = +b.dataset.n; cut = false; cutT = 0; syncUI(); draw(); });
   cutBtn.onclick = () => { if (N <= 1) return; cut = !cut; syncUI(); };
 
+  let io = null;
   if (window.IntersectionObserver) {
-    new IntersectionObserver(es => { active = es[0].isIntersecting; if (active) draw(); }, { threshold: 0.05 }).observe(el);
+    io = new IntersectionObserver(es => { active = es[0].isIntersecting; if (active) draw(); }, { threshold: 0.05 });
+    io.observe(el);
   }
 
   syncUI();
@@ -1659,9 +1676,10 @@ C['sav-lab'] = el => {
 
   let lastT = performance.now(), lastW = 0, lastH = 0;
   (function tick(now) {
+    if (!el.isConnected) { if (io) io.disconnect(); return; }
     requestAnimationFrame(tick);
     const dt = Math.min((now - lastT) / 1000, 0.05); lastT = now;
-    if (!el.isConnected || document.hidden) return;
+    if (document.hidden) return;
     const cw = cv.clientWidth, ch = cv.clientHeight;
     if (cw < 20 || ch < 20) return;
     let dirty = false;
