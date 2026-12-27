@@ -13,8 +13,23 @@ if (!body.dataset.topic) {
   if (m) body.dataset.topic = m[1].toLowerCase() + '/' + m[2];
 }
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const fmtDate = d => { if(!d) return ''; const [y,m,dd]=d.split('-'); return `${+dd} ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m-1]} ${y}`; };
-L.initComps = function(root){ $$('[data-comp]', root).forEach(el => { if(el._inited) return; if(root === document && el.closest('#deck-src')) return; const f = L.comps[el.dataset.comp]; if(f){ el._inited = true; try{ f(el); }catch(e){ console.error(e); el.textContent = 'Component error: '+e.message; } } }); };
+const fmtDate = d => { if(!d) return ''; const [y,m,dd]=d.split('-'); return `${parseInt(dd,10)} ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m-1]} ${y}`; };
+const warmupExclude = () => {
+  const t = body.dataset.topic || '';
+  if (!t) return '';
+  const code = t.replace(/^([a-z])[^/]*\/(\d+[a-z]?)\d*$/i, (_, c, n) => c.toUpperCase() + n);
+  return '&exclude=' + encodeURIComponent(code);
+};
+L.initComps = function(root){
+  $$('[data-comp]', root).forEach(el => { if(el._inited) return; if(root === document && el.closest('#deck-src')) return; const f = L.comps[el.dataset.comp]; if(f){ el._inited = true; try{ f(el); }catch(e){ console.error(e); el.textContent = 'Component error: '+e.message; } } });
+  $$('[data-dg]', root).forEach(el => {
+    if(el._dgInited || (root === document && el.closest('#deck-src')) || el.querySelector('svg')) return;
+    const D = typeof DG !== 'undefined' ? DG : window.DG;
+    if(!D || typeof D.make !== 'function') return;
+    el._dgInited = true;
+    try{ const d = D.make(el.dataset.dg, el.dataset.hard === '1', el.dataset.seed ? +el.dataset.seed : undefined); if(d && d.svg) el.innerHTML = d.svg; }catch(e){ console.error(e); }
+  });
+};
 
 /* ---------- generic true/false & lightbox gallery (shared across B/C/P so Physics/Chemistry never need bio.js) ---------- */
 if (!L.comps.tf) L.comps.tf = el => {
@@ -43,6 +58,12 @@ if (!L.comps.gallery) L.comps.gallery = el => {
     box.onclick = () => box.remove(); document.body.appendChild(box);
   }));
 };
+addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    const lb = $('.lightbox');
+    if (lb) { e.preventDefault(); e.stopImmediatePropagation(); lb.remove(); }
+  }
+}, true);
 
 /* ---------- rolodex: a stack of examples per column; click the card, ▲▼ or scroll to flip (22 Nov) ---------- */
 L.comps.rolodex = el => {
@@ -74,6 +95,11 @@ L.comps.dq = el => {
     let opts = shuf(d.o, d.seed); const ord = DQ.order(opts, x => x[0]); opts = ord.opts;
     const keys = ord.letters ? '1234' : 'ABCD', pt = id.split('-')[0];
     if(onSlide){
+      const txtLen = ((d.q||'') + opts.map(x=>x[0]).join('') + (d.x||'')).length;
+      const vb = (d.svg.match(/viewBox="[^"]*?([\d.]+)\s+([\d.]+)"/) || []);
+      const aspect = (vb[1] && vb[2]) ? (+vb[1] / +vb[2]) : 1.3;
+      el.classList.toggle('dq-long', txtLen > 340);
+      el.classList.toggle('dq-stack', txtLen > 340 && aspect >= 1.6);
       el.innerHTML = `<div class="dqs-fig">${d.svg}</div><div class="dqs-side"><div class="dqs-q">${d.q}</div><div class="dqs-o">${opts.map(([t,i],k) =>
         `<div class="${i===0?'ok':''}"${i===0?' data-s="1"':''}>${ord.letters?'':`<b>${keys[k]}</b>`}${t}</div>`).join('')}</div><div class="dqs-x" data-s="1">${d.x||''}</div></div>`;
       return;
@@ -103,11 +129,13 @@ L.comps['lab-embed'] = el => {
     try {
       const doc = ifr.contentDocument; if (!doc || !doc.head) return;
       const st = doc.createElement('style');
+      const allowScroll = el.dataset.scroll === '1';
       st.textContent = `
-        header, .stripes, main > h1, main > .lede, main > .spec-row, .q-card, #cbs-home-link { display: none !important; }
-        html, body { background: transparent !important; margin: 0 !important; padding: 0 !important; overflow: hidden !important; height: 100% !important; }
+        header:not(.hud-top), .stripes, main > h1, main > .lede, main > .spec, main > .spec-row, .q-card, #cbs-home-link, .cbs-home-bar, .cbs-home-float { display: none !important; }
+        html, body { margin: 0 !important; padding: 0 !important; overflow-x: hidden !important; overflow-y: ${allowScroll ? 'auto' : 'hidden'} !important; height: 100% !important; ${allowScroll ? '' : 'justify-content: center !important;'} }
         ${zoom !== 1 ? `body { zoom: ${zoom}; }` : ''}
-        main.wrap { max-width: 100% !important; width: 100% !important; padding: 0 !important; margin: 0 !important; height: 100% !important; display: flex !important; flex-direction: column !important; }
+        main.wrap { max-width: 100% !important; width: 100% !important; padding: ${allowScroll ? '16px 28px 36px' : '0'} !important; margin: 0 !important; height: ${allowScroll ? 'auto' : '100%'} !important; ${allowScroll ? '' : 'display: flex !important; flex-direction: column !important;'} }
+        main:not(.wrap) { flex: 0 1 auto !important; margin: auto !important; }
       `;
       doc.head.appendChild(st);
       setTimeout(() => { try { ifr.contentWindow.dispatchEvent(new Event('resize')); } catch(e){} }, 60);
@@ -115,6 +143,14 @@ L.comps['lab-embed'] = el => {
   });
   el.innerHTML = '';
   el.appendChild(ifr);
+  if (el.closest('#stage')) {
+    const nav = document.createElement('div');
+    nav.className = 'lab-nav nonav';
+    nav.innerHTML = '<button type="button" class="lab-nav-btn lab-prev" title="Previous slide">‹ Prev</button><button type="button" class="lab-nav-btn lab-next" title="Next slide">Next slide →</button>';
+    nav.querySelector('.lab-prev').addEventListener('click', e => { e.stopPropagation(); window.focus(); if (L.deck) L.deck.prev(); });
+    nav.querySelector('.lab-next').addEventListener('click', e => { e.stopPropagation(); window.focus(); if (L.deck) L.deck.next(); });
+    el.appendChild(nav);
+  }
 };
 
 /* ---------- "practise these points" links, built from the spec chips on the page ---------- */
@@ -133,7 +169,7 @@ function header(){
   if(nav){
     if(!nav.querySelector('a[href="/"]')) nav.insertAdjacentHTML('afterbegin', `<a href="/" title="Cakebread Science home">🏠 Home</a>`);
     const badge = st === 'checked' ? '' : `<span class="status draft">Under review</span>`;
-    const ex = body.dataset.topic ? '&exclude=' + encodeURIComponent(body.dataset.topic.replace(/^[a-z]/i, c => c.toUpperCase()).replace('/', '')) : '';
+    const ex = warmupExclude();
     nav.insertAdjacentHTML('beforeend', badge + `<a class="pbtn2" style="background:#facc15;color:#111;text-decoration:none;border:2px solid #111" href="/quiz/quiz.html?warmup=1${ex}" target="_blank" title="5 quick easy recall questions from topics covered before">🔥 Warm-Up</a><button class="pbtn2" id="hdrPresent">▶ Present on projector</button>`);
   }
   const toc = $('.lhead .toc');
@@ -148,7 +184,7 @@ function header(){
 let qList = [];
 function questions(){
   const src = $('#qsrc'), out = $('#qs'); if(!src || !out) return;
-  qList = $$('.q', src).map(q => ({ type:q.dataset.type, a:+q.dataset.a, m:+q.dataset.m||1, deck:q.dataset.deck!=='0',
+  qList = $$('.q', src).map(q => ({ type:q.dataset.type, a:+q.dataset.a, m:+q.dataset.m||1, deck:q.dataset.deck!=='0', da:q.dataset.da==='1',
     q:$('p', q).innerHTML, o:$$('ol li', q).map(li=>li.innerHTML), ms:$$('ul li', q).map(li=>li.innerHTML), tip:($('.tip', q)||{}).innerHTML }));
   let got=0, tried=0;
   out.insertAdjacentHTML('beforeend', `<div class="score"><span>Multiple choice score</span><span class="sc">0 / 0</span></div>`);
@@ -191,9 +227,9 @@ function deck(){
   $$('section[data-auto]', src).forEach(sec => {
     const kind = sec.dataset.auto; let html = '';
     if(kind === 'quiz') qList.filter(q=>q.type==='mc' && q.deck).forEach((q,i) => {
-      html += `<section class="ps"><h2>Quiz ${i+1}</h2><div class="big" style="font-size:58px">${q.q}</div><div class="opts">${q.o.map((o,j)=>`<div class="opt${j===q.a?' correct':''}" ${j===q.a?'data-s="1"':''}><b>${L4[j]}</b><span>${o}</span></div>`).join('')}</div></section>`; });
+      html += `<section class="ps">${q.da?'<i class="stag da"></i>':''}<h2>Quiz ${i+1}</h2><div class="big" style="font-size:58px">${q.q}</div><div class="opts">${q.o.map((o,j)=>`<div class="opt${j===q.a?' correct':''}" ${j===q.a?'data-s="1"':''}><b>${L4[j]}</b><span>${o}</span></div>`).join('')}</div></section>`; });
     if(kind === 'exam') qList.filter(q=>q.type==='long' && q.deck).forEach(q => {
-      html += `<section class="ps"><h2>Exam question <span class="em">[${q.m}]</span></h2><div class="big" style="font-size:56px">${q.q}</div><ul class="ms" data-s="1" style="margin-top:40px">${q.ms.map(m=>'<li>'+m+'</li>').join('')}</ul></section>`; });
+      html += `<section class="ps">${q.da?'<i class="stag da"></i>':''}<h2>Exam question <span class="em">[${q.m}]</span></h2><div class="big" style="font-size:56px">${q.q}</div><ul class="ms" data-s="1" style="margin-top:40px">${q.ms.map(m=>'<li>'+m+'</li>').join('')}</ul></section>`; });
     sec.outerHTML = html;
   });
   const root = document.createElement('div'); root.id = 'deck';
@@ -252,7 +288,7 @@ function deck(){
   }
   (function watchAdmin(){
     const sp0 = new URLSearchParams(location.search);
-    const localPreview = (location.hostname === '127.0.0.1' || location.hostname === 'localhost') && sp0.get('admin') === '1';
+    const localPreview = !/^(www\.)?cakebreadscience\.com$/i.test(location.hostname) && sp0.get('admin') === '1';
     if(localPreview){ body.classList.add('is-admin'); return; }
     const bind = () => {
       if(window.CBSAuth && typeof CBSAuth.onStatus === 'function'){
@@ -301,8 +337,7 @@ function deck(){
   $('#dNext').onclick = next; $('#dPrev').onclick = prev;
   $('#dNextS').onclick = nextSlide; $('#dPrevS').onclick = () => prevSlide(false); $('#dAll').onclick = () => ovOpen() ? ovClose() : overview(); $('#ovClose').onclick = ovClose; $('#dExit').onclick = exit; $('#dFull').onclick = full;
   $('#dWarmup').onclick = () => {
-    const ex = body.dataset.topic ? '&exclude=' + encodeURIComponent(body.dataset.topic.replace(/^[a-z]/i, c => c.toUpperCase()).replace('/', '')) : '';
-    window.open('/quiz/quiz.html?warmup=1' + ex, '_blank');
+    window.open('/quiz/quiz.html?warmup=1' + warmupExclude(), '_blank');
   };
   const blk = $('#black'); $('#dBlack').onclick = () => blk.classList.toggle('on'); blk.onclick = () => blk.classList.remove('on');
   let tx = null, ty = null, lastTouchNav = 0;
@@ -313,21 +348,25 @@ function deck(){
     if(e.clientX < r.left + r.width/4) prev(); else next();
   });
   addEventListener('keydown', e => {
-    if(!isP() || e.target.closest('textarea,input')) return;
+    if(!isP() || e.ctrlKey || e.metaKey || e.altKey || e.target.closest('textarea,input,select,[contenteditable="true"]')) return;
     const v2 = body.dataset.deckUi !== 'v1';
     if(ovOpen()){ if(e.key==='Escape'||e.key==='g'||e.key==='G'){ e.preventDefault(); ovClose(); } return; }
+    if((e.key === ' ' || e.key === 'Enter') && e.target.closest('button,a,summary,.nonav')) return;
     if(v2 && e.shiftKey && e.key==='ArrowRight'){ e.preventDefault(); nextSlide(); }
     else if(v2 && e.shiftKey && e.key==='ArrowLeft'){ e.preventDefault(); prevSlide(false); }
     else if(v2 && (e.key==='g'||e.key==='G')){ e.preventDefault(); overview(); }
     else if(['ArrowRight','ArrowDown',' ','PageDown','Enter'].includes(e.key)){ e.preventDefault(); next(); }
     else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){ e.preventDefault(); prev(); }
-    else if(e.key==='Escape'){ if(noteBox.classList.contains('on')){ noteBox.classList.remove('on'); noteBtn.classList.remove('on'); } else exit(); }
+    else if(e.key==='Escape'){ if(noteBox.classList.contains('on')){ noteBox.classList.remove('on'); noteBtn.classList.remove('on'); noteCue.classList.remove('on'); } else exit(); }
     else if(e.key==='n'||e.key==='N') toggleNote();
     else if(e.key==='f'||e.key==='F') full();
     else if(e.key==='b'||e.key==='B'||e.key==='.') blk.classList.toggle('on');
     else if(e.key==='Home') show(0); else if(e.key==='End') show(ps.length-1);
   });
-  addEventListener('touchstart', e => { if(!isP()||ovOpen()||e.touches.length!==1){ tx=ty=null; return; } tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, {passive:true});
+  addEventListener('touchstart', e => {
+    if(!isP()||ovOpen()||e.touches.length!==1||(e.target && e.target.closest && e.target.closest('button,input,select,textarea,a,canvas,.nonav,.rcard'))){ tx=ty=null; return; }
+    tx = e.touches[0].clientX; ty = e.touches[0].clientY;
+  }, {passive:true});
   addEventListener('touchend', e => {
     if(!isP()||ovOpen()||tx===null||!e.changedTouches.length) return;
     const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;

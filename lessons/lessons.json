@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25",
+  "updated": "2026-12-27",
   "subjects": [
     {
       "id": "biology",
@@ -26,10 +26,10 @@
               "code": "1b",
               "title": "Variety of living organisms",
               "spec": "1.2–1.4",
-              "status": "draft",
+              "status": "checked",
               "draftUpdated": "2026-12-25",
               "versions": [
-                "2026-12-02b"
+                "2026-12-27"
               ],
               "split": true,
               "studentStatus": "draft"
