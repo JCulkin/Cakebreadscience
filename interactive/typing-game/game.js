@@ -76,7 +76,7 @@ function runStorm(){const st=$('stage');
   const sky=$('sky'),inp=$('tb_in');for(let i=0;i<60;i++){const s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';sky.appendChild(s);}
   inp.focus();G.sky=sky;G.inp=inp;
   const H=()=>sky.clientHeight;
-  const hud=()=>{$('hud').innerHTML=`<div class="stat score"><small>Score</small><b>${G.score}</b></div><div class="stat"><small>Level</small><b>${G.level}</b></div><div class="stat"><small>Words</small><b>${G.done}</b></div><div class="stat"><small>Combo</small><b>×${multOf(G.streak)}</b></div><div class="stat"><small>Lives</small><span class="lives">${'❤️'.repeat(G.lives)}${'🖤'.repeat(Math.max(0,3-G.lives))}</span></div>`;};
+  const hud=()=>{$('hud').innerHTML=`<div class="stat score"><small>Score</small><b>${G.score}</b></div><div class="stat"><small>Level</small><b>${G.level}</b></div><div class="stat"><small>Words</small><b>${G.done}</b></div><div class="stat"><small>Combo</small><b>×${multOf(G.streak)}</b></div><div class="stat"><small>Lives</small><span class="lives">${'❤️'.repeat(Math.max(0,G.lives))}${'🖤'.repeat(Math.max(0,3-Math.max(0,G.lives)))}</span></div>`;};
   const spawn=()=>{const used=new Set(G.words.map(x=>x.w[0].toLowerCase()));
     let w;const gold=G.level>=2&&!G.words.some(x=>x.gold)&&Math.random()<0.06&&!used.has('t');
     if(gold)w={w:'towel',t:'s',gold:true};else w=G.next(x=>used.has(x.w[0].toLowerCase())||x.w.length>(G.level<3?16:26));
@@ -106,11 +106,11 @@ function runStorm(){const st=$('stage');
     if(!G.paused){G.clock+=dt;const h=H(),spd=20+G.level*7,gap=Math.max(0.6,2.7-G.level*0.23);
       G.spawnIn-=dt;if(G.spawnIn<=0){spawn();G.spawnIn=gap*(0.7+Math.random()*0.6);}
       if(!G.ev&&G.level>=2&&G.clock>=G.evNext)startEvent();sky.classList.toggle('up',!!(G.ev&&G.ev.id==='rise')||G.words.some(o=>o.dir===-1));if(G.ev&&G.clock>=G.evEnd)endEvent();
-      G.words.slice().forEach(o=>{o.y+=o.dir*spd*dt*(o.gold?0.8:1);let x=o.x;if(G.ev&&G.ev.id==='wobble')x=o.x+Math.sin(G.clock*3+o.ph)*6;
+      G.words.slice().forEach(o=>{if(!G||G.over)return;o.y+=o.dir*spd*dt*(o.gold?0.8:1);let x=o.x;if(G.ev&&G.ev.id==='wobble')x=o.x+Math.sin(G.clock*3+o.ph)*6;
         o.el.style.top=o.y+'px';o.el.style.left=x+'%';
-        if(o.dir===1?o.y>h-30:o.y<-4){if(!o.gold){G.lives--;G.streak=0;if(o.t!=='s')G.missed[o.w]=o.t;
+        if(o.dir===1?o.y>h-30:o.y<-4){if(!o.gold){G.lives=Math.max(0,G.lives-1);G.streak=0;if(o.t!=='s')G.missed[o.w]=o.t;
             const sp=document.createElement('div');sp.className='splat';sp.textContent='SPLAT!';sp.style.left=x+'%';if(o.dir===-1){sp.style.bottom='auto';sp.style.top='8px';}sky.appendChild(sp);setTimeout(()=>sp.remove(),1000);}
-          remove(o,false);hud();if(G.lives<=0){G.over=true;setTimeout(endGame,700);}}});}
+          remove(o,false);hud();if(G.lives<=0){G.over=true;const cur=G;G.endT=setTimeout(()=>{if(G===cur)endGame();},700);}}});}
     G.raf=requestAnimationFrame(loop);};
   hud();G.raf=requestAnimationFrame(loop);
   st.onclick=()=>{if(G&&G.paused)pause(false);inp.focus();};}
@@ -155,7 +155,7 @@ function resultsBoard(board,score,wpm){const el=$('hsArea');if(!el||!window.LB)r
 function hiscores(){location.href='/leaderboards/#typing';}
 
 /* ===================== MENU ===================== */
-function stop(){if(G){clearInterval(G.timer);clearTimeout(G.cd);cancelAnimationFrame(G.raf);G.over=true;}G=null;}
+function stop(){if(G){clearInterval(G.timer);clearTimeout(G.cd);clearTimeout(G.endT);cancelAnimationFrame(G.raf);G.over=true;}G=null;}
 function menu(){stop();const b1=store.get('best:v2:sprint'),b2=store.get('best:v2:storm');$('bestSprint').textContent=b1?'Your v2 best: '+b1:'';$('bestStorm').textContent=b2?'Your v2 best: '+b2:'';show('menu');}
 $('sprintBtn').onclick=startSprint;$('stormBtn').onclick=startStorm;$('hsBtn').onclick=hiscores;
 $('quit').onclick=()=>{if(G&&G.mode==='storm')pause(true);if(confirm('Quit this game?'))menu();else if(G&&G.mode==='storm')pause(false);};

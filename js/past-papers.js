@@ -165,30 +165,55 @@
   }
 
   const pendingRetries = new Map();
+  const currentAuthUid = () => (window.firebase && firebase.auth && firebase.auth().currentUser && firebase.auth().currentUser.uid) || null;
+  function pruneRetriesFor(activeUid) {
+    for (const [k, it] of pendingRetries.entries()) {
+      if (!activeUid || it.uid !== activeUid) pendingRetries.delete(k);
+    }
+  }
   async function toggleClaim(fs, uid, paperId, on, onSuccess) {
     if (!uid || !paperId) return false;
+    const key = uid + ':' + paperId;
     const val = on ? Date.now() : null;
     try {
       if (window.CBSNet && CBSNet.fsSetMerge) {
         await CBSNet.fsSetMerge('users', uid, { pastPaperClaims: { [paperId]: val } }, { ms: 8000, mergeMaps: ['pastPaperClaims'] });
       } else if (fs) {
-        await fs.collection('users').doc(uid).set({ pastPaperClaims: { [paperId]: val } }, { merge: true });
+        await Promise.race([
+          fs.collection('users').doc(uid).set({ pastPaperClaims: { [paperId]: val } }, { merge: true }),
+          new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 8000))
+        ]);
+      } else {
+        throw new Error('Firestore unavailable');
       }
-      pendingRetries.delete(paperId);
+      pendingRetries.delete(key);
       if (typeof onSuccess === 'function') { try { onSuccess(val); } catch (e) {} }
+      const curUid = currentAuthUid();
+      pruneRetriesFor(curUid || uid);
       if (!pendingRetries.size && window.CBSNet && CBSNet.clearSaveFailure) CBSNet.clearSaveFailure('Past Papers');
       return true;
     } catch (e) {
-      pendingRetries.set(paperId, { fs, uid, paperId, on, onSuccess });
-      if (window.CBSNet && CBSNet.reportSaveFailure) {
-        CBSNet.reportSaveFailure({
-          area: 'Past Papers',
-          detail: (e && e.message) || e,
-          retry: async () => {
-            const list = [...pendingRetries.values()];
-            for (const it of list) await toggleClaim(it.fs, it.uid, it.paperId, it.on, it.onSuccess);
-          }
-        });
+      const curUid = currentAuthUid();
+      if (!curUid || curUid === uid) {
+        pruneRetriesFor(uid);
+        pendingRetries.set(key, { fs, uid, paperId, on, onSuccess });
+        if (window.CBSNet && CBSNet.reportSaveFailure) {
+          CBSNet.reportSaveFailure({
+            area: 'Past Papers',
+            detail: (e && e.message) || e,
+            retry: async () => {
+              const nowUid = currentAuthUid();
+              pruneRetriesFor(nowUid);
+              const list = [...pendingRetries.values()].filter(it => !nowUid || it.uid === nowUid);
+              let lastErr = null;
+              for (const it of list) {
+                try { await toggleClaim(it.fs, it.uid, it.paperId, it.on, it.onSuccess); }
+                catch (err) { lastErr = err; }
+              }
+              if (lastErr) throw lastErr;
+            }
+          });
+        }
       }
       throw e;
     }

@@ -8,7 +8,7 @@ window.SC_VIEWS.story = function() {
   addGroup('2B. Plot & Lore (Settled)');
   addPartBanner('', '2B · The Complete Linked Plot & World Lore Bible (Prologue → Chapters 1–11 & Finale)', 'The Pre-Spec Trio, Misconception Empathy, The Great Schism, Chapters 1–11 (no Acts!), Popup UI Sketches & all 14 Technician Note Comics');
 
-  const grab = f => { const m = f(); const bx = m.querySelector('.bx'); bx.querySelector('.go') && bx.querySelector('.go').remove(); const h = bx.innerHTML; m.remove(); return h; };
+  const grab = f => { const m = f(); const bx = m.querySelector('.bx'); bx.querySelector('.go') && bx.querySelector('.go').remove(); const h = bx.innerHTML; if (m._dismiss) m._dismiss(false); else m.remove(); return h; };
   const intro = grab(() => ADV.storyIntro()), rescue = grab(() => ADV.storyRescue()), ch3Intro = grab(() => ADV.storyChapter3());
   const chPrologue = `<div class="ch">Prologue · Year 0</div><h2>The Hubris Phase &amp; The Great Schism</h2>
     <div class="pics schism">${storyPic(ic('prof'), 'Archimedes Cake', 78)}${storyPic(studioSrc('npc', 'lord_rote'), 'Inspector Rote', 74)}${storyPic(studioSrc('npc', 'marv42'), 'M.A.R.V.-42', 78)}${storyPic(studioSrc('boss', 'crumbmaw_combined'), 'Crumbmaw', 88)}</div>

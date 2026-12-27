@@ -29,17 +29,17 @@
     today: {
       waitFor: '#upNextCard, #teacherCard, #quickGo .qgo',
       steps: [
-        { sel: '#quickGo .qgo', title: '⚡ One-click revision', body: 'Not sure what to do? Tap this button anytime — it automatically launches your homework first, or the best topic your class has covered.' },
+        { sel: '#quickGo .qgo', title: '⚡ One-click revision', body: 'Not sure what to do? Tap this button anytime — it automatically launches your homework first, or the best topic covered in class.' },
         { sel: '#teacherCard', title: '📌 To do', body: 'Your homework, upcoming tests and daily flashcards live together right at the top. Hover any row (or tap ⋯) for extra modes like Flashcards, Study Guides or Breadventure Land.' },
         { sel: '#upNextCard', title: '🎯 Suggested for you', body: 'Inside Your IGCSE progress: your top 3 closest IGCSE spec points to secure next.' },
-        { sel: '#progCard', title: '📊 IGCSE Progress & Covered in class', body: 'Your Biology, Chemistry and Physics progress across the IGCSE spec — expand "Covered in class" to see full topics your class has finished.' }
+        { sel: '#progCard', title: '📊 IGCSE Progress & Covered in class', body: 'Your Biology, Chemistry and Physics progress across the IGCSE spec — expand "Covered in class" to see full topics covered in class.' }
       ]
     },
     home: {
       waitFor: '.quest, #resources',
       steps: [
         { sel: '#cbs-account .day', title: '🏠 Your Student Home', body: 'Jump straight back to your personal dashboard (homework, tests and one-click revision) anytime from here.' },
-        { sel: '.quest', title: '⚔️ Breadventure Land', body: 'Answer IGCSE spec questions to power up your adventurer, explore the shared world map, and team up with your class to defeat bosses.' },
+        { sel: '.quest', title: '⚔️ Breadventure Land', body: 'Answer IGCSE spec questions to power up your adventurer, explore the shared world map, and team up with everyone to defeat bosses.' },
         { sel: '#resources .res', title: '📚 Everything in one account', body: 'Practice Questions, Flashcards, Revision Notes and Spec Trackers all share your progress — use whichever tool fits what you need.' }
       ]
     },
@@ -71,7 +71,7 @@
     flashcards: {
       waitFor: '#deckList, #totalDueToday',
       steps: [
-        { sel: '#taughtToggleWrap, #totalDueToday', title: '🃏 Covered in class by default', body: 'Only topics your class has covered show up by default. Tick "Study ahead" anytime if you want to revise future topics.' },
+        { sel: '#taughtToggleWrap, #totalDueToday', title: '🃏 Covered in class by default', body: 'Only topics covered in class show up by default. Tick "Study ahead" anytime if you want to revise future topics.' },
         { sel: '#quickActs, #deckList', title: '⚡ Study all due (mixed)', body: 'Mixing due cards across subjects feels slightly harder — and memory research shows that extra effort makes exam recall stick far longer.' },
         { sel: '#topicBrowser', title: '🎯 Rate yourself honestly', body: 'Use 1–4 after flipping. Cards rated Good or Easy on two different days count up to half of securing a spec point!' }
       ]

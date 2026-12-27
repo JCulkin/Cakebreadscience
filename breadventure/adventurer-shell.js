@@ -6,14 +6,19 @@
    Needs, first: questing-engine.js (and its scripts) and adventurer-pixel.js. */
 const ADV = (() => {
   const KEY = 'cbs.adventurer.state';
-  /* Totals of non-Units spec points per science (computed from QE.POINT_QS so Single Award students see their own totals). */
-  const TOTAL = (() => {
+  /* Totals of non-Units spec points per science (computed live from QE.POINT_QS + CBSCourse so Single Award students always see their own totals). */
+  function getTotals() {
     const o = { b: 0, c: 0, p: 0 };
     if (typeof QE !== 'undefined' && QE.POINT_QS) {
-      for (const k in QE.POINT_QS) { const l = k[0].toLowerCase(); if (l in o) o[l]++; }
+      for (const k in QE.POINT_QS) {
+        if (window.CBSCourse && !CBSCourse.has(k)) continue;
+        const l = k[0].toLowerCase();
+        if (l in o) o[l]++;
+      }
     }
     return o.b || o.c || o.p ? o : { b: 134, c: 130, p: 139 };
-  })();
+  }
+  const TOTAL = { get b() { return getTotals().b; }, get c() { return getTotals().c; }, get p() { return getTotals().p; } };
   const SCI = { b: 'Biology', c: 'Chemistry', p: 'Physics' };
   const STARTER = { head: 'paperhat', top: 'jumper', bottom: 'joggers', shoes: 'oddsocks', lhand: 'crisps', rhand: 'ruler' };
   const DEF = () => ({
@@ -115,16 +120,9 @@ const ADV = (() => {
      Level 6+ is capped by secured spec points on a gentle graduated curve:
        Double Award: Lv 6 → 3, Lv 7 → 7, Lv 8 → 12, then +5 per level
        Single Award: Lv 6 → 2, Lv 7 → 5, Lv 8 → 9,  then +4 per level */
-  const CAP_BASE = 5;
+  const CAP_BASE = QE.CAP_BASE || 5;
   const CAP_STEP = () => (typeof CBSCourse !== 'undefined' && CBSCourse.sa ? 4 : 5);
-  const capFor = l => {
-    if (l <= CAP_BASE) return 0;
-    const sa = typeof CBSCourse !== 'undefined' && CBSCourse.sa;
-    const early = sa ? [2, 5] : [3, 7];
-    const idx = l - CAP_BASE - 1;
-    if (idx < early.length) return early[idx];
-    return early[early.length - 1] + (idx - early.length + 1) * CAP_STEP();
-  };
+  const capFor = l => QE.capForPts ? QE.capForPts(l) : 0;
   const levelCap = () => {
     const tot = securedTotal();
     let cap = CAP_BASE;
@@ -132,7 +130,7 @@ const ADV = (() => {
     return cap;
   };
   const toNextCap = () => Math.max(0, capFor(levelCap() + 1) - securedTotal());
-  const xpFor = l => 100 * l * (l - 1) / 2;
+  const xpFor = l => QE.xpFor ? QE.xpFor(l) : 100 * l * (l - 1) / 2;
   const rawLevel = () => { let l = 1; while (xpFor(l + 1) <= S.xp) l++; return l; };
   const level = () => { const ov = +adminOpts().lv; return ov >= 1 ? Math.min(99, Math.round(ov)) : Math.min(rawLevel(), levelCap()); };
   /* ---------- unlocks (17 Nov, user: "the game should look simpler at first"): features open as you level up.
@@ -196,7 +194,7 @@ const ADV = (() => {
   /* Keep bland/pub/{uid} synced when a player levels up, finishes a mission, or changes gear/look outside the World Map
      so midnight boss fights never run with stale stats/fx. Uses rtUpdate to preserve any existing pub fields. */
   function syncPub() {
-    if (!QE.online || !QE.user || (!S.joinedMap && !S.dayNo)) return;
+    if (!QE.online || !QE.user || QE.status === 'loading' || !S.joinedMap) return;
     const s = stats();
     const fields = { name: QE.boardName(), look: look(), eq: eq(), lvl: s.l, str: s.str, hp: s.hp, mag: s.mag, fx: s.gear.fx, admin: isAdmin() || null, t: Date.now() };
     const path = 'bland/pub/' + QE.user.uid;
@@ -219,6 +217,7 @@ const ADV = (() => {
     try { if (sessionStorage.getItem('cbs.adv.legendChk') === sig) { legendChecked = true; return; } } catch (e) {}
     legendChecked = true;
     QE.board().then(rows => {
+      if (!Array.isArray(rows) || !rows.length) { legendChecked = false; return; }
       try { sessionStorage.setItem('cbs.adv.legendChk', sig); } catch (e) {}
       const holders = {};
       [['syringe', 'B'], ['pebble', 'C'], ['dodgeball', 'P']].forEach(([id, f]) => {
@@ -246,7 +245,7 @@ const ADV = (() => {
   /* level-up pop-up: once per level, on any Questing page with the nav bar (never mid-mission) */
   let navOn = false;
   function levelCheck() {
-    if (!navOn || !QE.known || QE.busy || document.querySelector('.advstory') || +adminOpts().lv >= 1) return;   // no level-up pop-ups while an admin is testing levels
+    if (!navOn || !QE.known || QE.status === 'loading' || QE.busy || document.querySelector('.advstory') || +adminOpts().lv >= 1) return;   // no level-up pop-ups while loading or testing levels
     const l = level();
     if (S.lvSeen == null || S.lvSeen > l) { S.lvSeen = l; save(); return; }   // first time on this account: no flood of pop-ups
     if (l === S.lvSeen) return;
@@ -299,7 +298,7 @@ img.ui-svg{display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.18em;
 .advnav .acct .sv{font-size:11px;color:#888;font-weight:600}
 .advnav .soon{background:#111;color:#4ade80;border-radius:10px;font-size:11px;font-weight:900;padding:0 6px;line-height:17px;text-transform:uppercase;letter-spacing:.5px}
 @media(max-width:640px){.advnav{flex-wrap:wrap;overflow-x:visible;gap:4px;padding:6px 8px}.advnav .brand,.advnav .acct .nm,.advnav .acct .sv,.advnav .gap{display:none}.advnav .tab{padding:5px 7px}.advnav .tab .lbl{display:none}.advnav .cta .lbl{display:inline}.advnav .cta{font-size:14px;padding:5px 9px}.advnav .acct{margin-left:auto;padding-left:4px;border-left:0}}`;
-    document.head.appendChild(css);
+    if (!css.parentNode) document.head.appendChild(css);
     const noMission = !QE.revisedToday();   // the "!" goes once the day's revision is done: a mission or today's flashcards
     const n = document.createElement('nav');
     n.className = 'advnav';
@@ -345,6 +344,12 @@ img.ui-svg{display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.18em;
       if (todo && window.firebase) { if (window.CBSWork) go(); else { const sc = document.createElement('script'); sc.src = '/js/openwork.js'; sc.onload = go; document.head.appendChild(sc); } } }
     const acct = n.querySelector('#advAcct');
     const draw = () => {
+      const misLink = n.querySelector('a.mission');
+      if (misLink) {
+        const dot = misLink.querySelector('.dot');
+        if (QE.revisedToday()) { if (dot) dot.remove(); }
+        else if (!dot) misLink.insertAdjacentHTML('beforeend', '<span class="dot">!</span>');
+      }
       const u = QE.user;
       if (!QE.online) { acct.innerHTML = '<span class="sv">Offline · saved in this browser</span>'; return; }
       if (!u && !QE.known) { acct.innerHTML = ''; return; }
@@ -371,8 +376,9 @@ img.ui-svg{display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.18em;
   /* ---------- story & dialogue pop-ups (Chapters 1–3, landmarks, NPC cameos & clues) ---------- */
   function storyModal(html, btn, onClose) {
     const css = document.getElementById('advStoryCss') || Object.assign(document.createElement('style'), { id: 'advStoryCss', textContent: `.advstory{position:fixed;inset:0;background:rgba(12,11,18,.78);backdrop-filter:blur(2px);z-index:200;display:flex;align-items:center;justify-content:center;padding:16px}
-.advstory .bx{background:#fffaf0;color:#111;border:4px solid #111;box-shadow:8px 8px 0 #0009;max-width:620px;width:100%;max-height:90vh;overflow:auto;padding:20px 22px;font-family:Barlow,Arial,sans-serif;animation:advPop .18s ease-out}
-@keyframes advPop{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+.advstory .bx{background:#fffaf0;color:#111;border:4px solid #111;box-shadow:8px 8px 0 #0009;max-width:620px;width:100%;max-height:90vh;overflow:auto;padding:20px 22px;font-family:Barlow,Arial,sans-serif;opacity:1;animation:advPop .18s ease-out}
+@keyframes advPop{from{transform:translateY(8px) scale(.98)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){.advstory .bx{animation:none}}
 .advstory .ch{font-weight:800;letter-spacing:2px;font-size:12px;text-transform:uppercase;color:#b45309}
 .advstory h2{font:900 30px 'Barlow Condensed',Arial;text-transform:uppercase;line-height:1;margin:3px 0 10px;color:#111}
 .advstory .pics{display:flex;align-items:flex-end;justify-content:center;gap:14px;background:linear-gradient(#cfe8f7 0 60%,#b9d77f 60%);border:2.5px solid #111;padding:12px;margin-bottom:12px;min-height:110px}
@@ -402,19 +408,23 @@ img.ui-svg{display:inline-block;width:1.1em;height:1.1em;vertical-align:-0.18em;
 .advstory .go{display:block;width:100%;margin-top:14px;background:#facc15;color:#111;border:2.5px solid #111;box-shadow:0 3px 0 #000;font:800 18px Barlow,Arial;padding:10px;cursor:pointer}
 .advstory .go:hover{background:#fde047}
 .advstory .mk{margin-top:10px;font-size:12px;color:#777;text-align:center}.advstory .mk button{font:inherit;background:none;border:1px solid #aaa;padding:2px 6px;cursor:pointer}` });
-    document.head.appendChild(css);
+    if (!css.parentNode) document.head.appendChild(css);
     const m = document.createElement('div');
     m.className = 'advstory'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true');
     m.innerHTML = `<div class="bx">${html}<button class="go">${btn}</button></div>`;
     document.body.appendChild(m);
     const dismiss = (runClose = true) => { document.removeEventListener('keydown', onEsc); m.remove(); if (runClose && onClose) onClose(); };
     const close = () => dismiss(true);
-    const onEsc = e => { if (e.key === 'Escape') close(); };
+    const onEsc = e => {
+      if (e.key !== 'Escape') return;
+      const all = document.querySelectorAll('.advstory');
+      if (all[all.length - 1] === m) close();
+    };
     document.addEventListener('keydown', onEsc);
     m._dismiss = dismiss;
     m.onclick = e => { if (e.target === m) close(); };
     m.querySelector('.go').onclick = close;
-    m.querySelector('.go').focus();
+    try { m.querySelector('.go').focus({ preventScroll: true }); } catch (e) { m.querySelector('.go').focus(); }
     return m;
   }
   function storyPopup({ kicker = '', title = '', theme = '', panel = '', panelAlt = '', pics = [], speaker = '', portrait = '', badge = '', body = '', choices = [], btn = 'Continue →', onAction, secondaryBtn = '', onSecondary, onClose } = {}) {

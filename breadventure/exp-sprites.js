@@ -35,9 +35,10 @@ window.BV_STUDIO = (() => {
         return api;
       },
       tri(cx, topY, h, halfBase, c) {
-        for (let dy = 0; dy < h; dy++) {
-          const hw = Math.round((dy / Math.max(1, h - 1)) * halfBase);
-          for (let dx = -hw; dx <= hw; dx++) fill.set(key(cx + dx, topY + dy), c);
+        const steps = Math.abs(h), dir = h < 0 ? -1 : 1;
+        for (let dy = 0; dy < steps; dy++) {
+          const hw = Math.round((dy / Math.max(1, steps - 1)) * halfBase);
+          for (let dx = -hw; dx <= hw; dx++) fill.set(key(cx + dx, topY + dy * dir), c);
         }
         return api;
       },
@@ -1831,6 +1832,7 @@ window.BV_STUDIO = (() => {
     if (p.shop === 'kiln') { const a = resolve('world', 'gh_chem_new'); if (a[0]) return { src: a[0].src, sz: 46 }; }
     if (p.shop === 'distilla') { const a = resolve('npc', 'distilla_chem'); if (a[0]) return { src: a[0].src, sz: 38 }; }
     if (p.shop === 'bookdrop') { const a = resolve('world', 'lm_bookdrop'); if (a[0]) return { src: a[0].src, sz: 32 }; }
+    if (p.shop === 'barge') { const a = resolve('world', 'hms_victoria_sponge'); if (a[0]) return { src: a[0].src, sz: 42 }; }
     if (p.landmark) { const a = resolve('world', p.landmark); if (a[0]) return { src: a[0].src, sz: 40 }; }
     if (p.npcSprite) { const a = resolve('npc', p.npcSprite); if (a[0]) return { src: a[0].src, sz: 38 }; }
     if (p.cakelab && typeof ADV !== 'undefined' && ADV.ICONS && ADV.ICONS.home && ADV.icon) return { src: ADV.icon('home'), sz: 40 };

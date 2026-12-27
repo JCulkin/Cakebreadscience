@@ -1,0 +1,338 @@
+{
+  "topic": "physics/4b2",
+  "source": "4b - Energy transfers (slides).pptx",
+  "total": 47,
+  "origTotal": 97,
+  "slideRange": "51-97",
+  "slides": [
+    {
+      "num": 1,
+      "origNum": 51,
+      "img": "/lessons/diff/pptx/physics-4b2/slide-01.webp",
+      "title": "Use your hands to touch the metal and wooden part of your chair at the same time.",
+      "text": "Use your hands to touch the metal and wooden part of your chair at the same time. Which feels colder? Why?"
+    },
+    {
+      "num": 2,
+      "origNum": 52,
+      "img": "/lessons/diff/pptx/physics-4b2/slide-02.webp",
+      "title": "4b.3 Energy transfer by conduction & convection",
+      "text": "4b.3 Energy transfer by conduction & convection What do you see?"
+    },
+    {
+      "num": 3,
+      "origNum": 53,
+      "img": "/lessons/diff/pptx/physics-4b2/slide-03.webp",
+      "title": "Click for heat simulation",
+      "text": "Click for heat simulation The hotter an object, the faster its particles move/vibrate Thermal energy (heat) is transferred from hotter objects to colder objects Heat"
+    },
+    {
+      "num": 4,
+      "origNum": 54,
+      "img": "/lessons/diff/pptx/physics-4b2/slide-04.webp",
+      "title": "Heat moves",
+      "text": "Heat moves Heat is transferred from hotter objects to colder objects – until they are the same temperature This is equilibrium"
+    },
+    {
+      "num": 5,
+      "origNum": 55,
+      "img": "/lessons/diff/pptx/physics-4b2/slide-05.webp",
+      "title": "PPTX Slide 55",
+      "text": ""
+    },
+    {
+      "num": 6,
+      "origNum": 56,
+      "img": "/lessons/diff/pptx/physics-4b2/slide-06.webp",
+      "title": "PPTX Slide 56",
+      "text": ""
+    },
+    {
+      "num": 7,
+      "origNum": 57,
+      "img": "/lessons/diff/pptx/physics-4b2/slide-07.webp",
+      "title": "Does it feel hot in space?",
+      "text": "Does it feel hot in space?"
+    },
+    {
+      "num": 8,
+      "origNum": 58,
+      "img": "/lessons/diff/pptx/physics-4b2/slide-08.webp",
+      "title": "Energy transfer - heating",
+      "text": "Energy transfer - heating Conduction Particles are fixed in position (solids) but vibrate. The vibrations pass on (transfer) thermal energy. E.g. metal rod in a fire. Convection Particles move around . Hot liquids/gases moves upwards, cold liquids/gases fall. E.g. air in oven or water boiling Radiation No particles needed . Radiation like visible light or infrared transmits energy. E.g. sunlight on Earth."
+    },
+    {
+      "num": 9,
+      "origNum": 59,
+      "img": "/lessons/diff/pptx/physics-4b2/slide-09.webp",
+      "title": "Thermal conductivity",
+      "text": "Thermal conductivity How fast a material transfers energy by conduction Conductors transfer energy fast – e.g. cooking Insulators transfer energy slowly e.g. buildings"
+    },
+    {
+      "num": 10,
+      "origNum": 60,
+      "img": "/lessons/diff/pptx/physics-4b2/slide-10.webp",
+      "title": "Link",
+      "text": "Link"
+    },
+    {
+      "num": 11,
+      "origNum": 61,
+      "img": "/lessons/diff/pptx/physics-4b2/slide-11.webp",
+      "title": "Simulation",
+      "text": "Simulation"
+    },
+    {
+      "num": 12,
+      "origNum": 62,
+      "img": "/lessons/diff/pptx/physics-4b2/slide-12.webp",
+      "title": "Convection",
+      "text": "Convection When a fluid (gas or liquid) is heated, it expands, becoming less dense . Less dense gas or liquid rises Dense cold fluid sinks This creates convection currents , with warm fluid rising and cool fluid sinking. NOTE : particles themselves do not get hot or expand. Particles have fixed sizes. They just move about faster or slower!"
+    },
+    {
+      "num": 13,
+      "origNum": 63,
+      "img": "/lessons/diff/pptx/physics-4b2/slide-13.webp",
+      "title": "Thermal conductivity",
+      "text": "Thermal conductivity Silver Iron Lead Glass Water Brick Foam Wood Air Most Least Air Brick Foam Iron Glass Lead Silver Water Wood"
+    },
+    {
+      "num": 14,
+      "origNum": 64,
+      "img": "/lessons/diff/pptx/physics-4b2/slide-14.webp",
+      "title": "Sound conductivity",
+      "text": "Sound conductivity Silver Iron Lead Glass Water Brick Foam Wood Air Most Least"
+    },
+    {
+      "num": 15,
+      "origNum": 65,
+      "img": "/lessons/diff/pptx/physics-4b2/slide-15.webp",
+      "title": "PPTX Slide 65",
+      "text": ""
+    },
+    {
+      "num": 16,
+      "origNum": 66,
+      "img": "/lessons/diff/pptx/physics-4b2/slide-16.webp",
+      "title": "PPTX Slide 66",
+      "text": ""
+    },
+    {
+      "num": 17,
+      "origNum": 67,
+      "img": "/lessons/diff/pptx/physics-4b2/slide-17.webp",
+      "title": "PPTX Slide 67",
+      "text": ""
+    },
+    {
+      "num": 18,
+      "origNum": 68,
+      "img": "/lessons/diff/pptx/physics-4b2/slide-18.webp",
+      "title": "PPTX Slide 68",
+      "text": ""
+    },
+    {
+      "num": 19,
+      "origNum": 69,
+      "img": "/lessons/diff/pptx/physics-4b2/slide-19.webp",
+      "title": "PPTX Slide 69",
+      "text": ""
+    },
+    {
+      "num": 20,
+      "origNum": 70,
+      "img": "/lessons/diff/pptx/physics-4b2/slide-20.webp",
+      "title": "Cooling beakers experiment",
+      "text": "Cooling beakers experiment The greater the thermal conductivity, the faster heat is gained or lost If heat is gained lost quickly, temperature should fall quickly"
+    },
+    {
+      "num": 21,
+      "origNum": 71,
+      "img": "/lessons/diff/pptx/physics-4b2/slide-21.webp",
+      "title": "PPTX Slide 71",
+      "text": ""
+    },
+    {
+      "num": 22,
+      "origNum": 72,
+      "img": "/lessons/diff/pptx/physics-4b2/slide-22.webp",
+      "title": "PPTX Slide 72",
+      "text": ""
+    },
+    {
+      "num": 23,
+      "origNum": 73,
+      "img": "/lessons/diff/pptx/physics-4b2/slide-23.webp",
+      "title": "PPTX Slide 73",
+      "text": ""
+    },
+    {
+      "num": 24,
+      "origNum": 74,
+      "img": "/lessons/diff/pptx/physics-4b2/slide-24.webp",
+      "title": "4b.4 – Energy transfer by radiation",
+      "text": "4b.4 – Energy transfer by radiation What do you notice in each image?"
+    },
+    {
+      "num": 25,
+      "origNum": 75,
+      "img": "/lessons/diff/pptx/physics-4b2/slide-25.webp",
+      "title": "PPTX Slide 75",
+      "text": ""
+    },
+    {
+      "num": 26,
+      "origNum": 76,
+      "img": "/lessons/diff/pptx/physics-4b2/slide-26.webp",
+      "title": "1. How was infrared radiation discovered? 2. What is infrared radiation?",
+      "text": "1. How was infrared radiation discovered? 2. What is infrared radiation? William Herschel video"
+    },
+    {
+      "num": 27,
+      "origNum": 77,
+      "img": "/lessons/diff/pptx/physics-4b2/slide-27.webp",
+      "title": "PPTX Slide 77",
+      "text": ""
+    },
+    {
+      "num": 28,
+      "origNum": 78,
+      "img": "/lessons/diff/pptx/physics-4b2/slide-28.webp",
+      "title": "Temperature dependence",
+      "text": "Temperature dependence Nearly all objects emit infra-red waves As temperature of object increases Higher energy, shorter wavelength EM waves are emitted The intensity of all emitted waves increases ( brighter ) PHET simulation"
+    },
+    {
+      "num": 29,
+      "origNum": 79,
+      "img": "/lessons/diff/pptx/physics-4b2/slide-29.webp",
+      "title": "PPTX Slide 79",
+      "text": ""
+    },
+    {
+      "num": 30,
+      "origNum": 80,
+      "img": "/lessons/diff/pptx/physics-4b2/slide-30.webp",
+      "title": "PPTX Slide 80",
+      "text": ""
+    },
+    {
+      "num": 31,
+      "origNum": 81,
+      "img": "/lessons/diff/pptx/physics-4b2/slide-31.webp",
+      "title": "Electromagnetic waves (EM waves)",
+      "text": "Electromagnetic waves (EM waves) Visible light and infrared are electromagnetic waves There are 7 types in all – the smaller the wave the higher the energy."
+    },
+    {
+      "num": 32,
+      "origNum": 82,
+      "img": "/lessons/diff/pptx/physics-4b2/slide-32.webp",
+      "title": "Temperature dependence",
+      "text": "Temperature dependence"
+    },
+    {
+      "num": 33,
+      "origNum": 83,
+      "img": "/lessons/diff/pptx/physics-4b2/slide-33.webp",
+      "title": "PPTX Slide 83",
+      "text": ""
+    },
+    {
+      "num": 34,
+      "origNum": 84,
+      "img": "/lessons/diff/pptx/physics-4b2/slide-34.webp",
+      "title": "Which feels hotter?",
+      "text": "Which feels hotter?"
+    },
+    {
+      "num": 35,
+      "origNum": 85,
+      "img": "/lessons/diff/pptx/physics-4b2/slide-35.webp",
+      "title": "Is he dressed sensibly?",
+      "text": "Is he dressed sensibly?"
+    },
+    {
+      "num": 36,
+      "origNum": 86,
+      "img": "/lessons/diff/pptx/physics-4b2/slide-36.webp",
+      "title": "Absorption and emission from surfaces",
+      "text": "Objects that emit radiation well also absorb radiation well “good emitters = good absorbers” White is bad at both. They reflect most light and emit little when hot. A theoretical object that emits and absorbs perfectly is a “ black body ” Absorption and emission from surfaces"
+    },
+    {
+      "num": 37,
+      "origNum": 87,
+      "img": "/lessons/diff/pptx/physics-4b2/slide-37.webp",
+      "title": "What colour should it be?",
+      "text": "What colour should it be?"
+    },
+    {
+      "num": 38,
+      "origNum": 88,
+      "img": "/lessons/diff/pptx/physics-4b2/slide-38.webp",
+      "title": "Infrared – depends on surface type",
+      "text": "Infrared – depends on surface type For objects at the same temperature Shiny surfaces emit the most, e.g. metal Dull matte surfaces emit little, e.g. chalkboard"
+    },
+    {
+      "num": 39,
+      "origNum": 89,
+      "img": "/lessons/diff/pptx/physics-4b2/slide-39.webp",
+      "title": "Infrared uses",
+      "text": "Infrared uses Used to communicate between electronics Used in toasters to heat bread (metal wires heat up, releasing infrared waves)"
+    },
+    {
+      "num": 40,
+      "origNum": 90,
+      "img": "/lessons/diff/pptx/physics-4b2/slide-40.webp",
+      "title": "Greenhouse gases",
+      "text": "Greenhouse gases In greenhouses, glass lets most sunlight in, but doesn’t let infra-red EM waves out, causing heat-up Similarly, ‘greenhouse’ gases in the atmosphere don’t let some EM waves out, causing heat-up"
+    },
+    {
+      "num": 41,
+      "origNum": 91,
+      "img": "/lessons/diff/pptx/physics-4b2/slide-41.webp",
+      "title": "Kahoot",
+      "text": "Kahoot Convection, Conduction, or Radiation OR Infrared, Visible, or Ultraviolet 29 questions"
+    },
+    {
+      "num": 42,
+      "origNum": 92,
+      "img": "/lessons/diff/pptx/physics-4b2/slide-42.webp",
+      "title": "6-mark energy question",
+      "text": "6-mark energy question A householder sticks a shiny silver coated sheet of plastic bubble wrap on the wall behind the radiator in order to save energy. Explain how this can reduce heat loss from the room by conduction, convection and radiation. [6 marks] The silver sheet reflects infrared radiation back into the radiator [1]… and reflects heat back into the room [1]. The bubble wrap has pockets of air which is a terrible conductor (or great insulator) [1]… reducing heat lost between the radiator and wall by conduction [1] Plastic is also an insulator [1]. The temperature of the air by the wall"
+    },
+    {
+      "num": 43,
+      "origNum": 93,
+      "img": "/lessons/diff/pptx/physics-4b2/slide-43.webp",
+      "title": "PPTX Slide 93",
+      "text": ""
+    },
+    {
+      "num": 44,
+      "origNum": 94,
+      "img": "/lessons/diff/pptx/physics-4b2/slide-44.webp",
+      "title": "PPTX Slide 94",
+      "text": ""
+    },
+    {
+      "num": 45,
+      "origNum": 95,
+      "img": "/lessons/diff/pptx/physics-4b2/slide-45.webp",
+      "title": "Radiation and temperature WD",
+      "text": "Radiation and temperature WD"
+    },
+    {
+      "num": 46,
+      "origNum": 96,
+      "img": "/lessons/diff/pptx/physics-4b2/slide-46.webp",
+      "title": "PPTX Slide 96",
+      "text": ""
+    },
+    {
+      "num": 47,
+      "origNum": 97,
+      "img": "/lessons/diff/pptx/physics-4b2/slide-47.webp",
+      "title": "Practical Energy appliances",
+      "text": "Practical Energy appliances For each appliance: Record its power Draw an energy store & transfer diagram (may include multiple pathways) Estimate how much energy it might use per day. Anything more interesting to note? E.g. effect of volume or heating setting E.g electric piano 14W ≈ 20mins per day E = P x t = 14 x (60 x 20) = 16.8kW Chemical Sound Heating"
+    }
+  ]
+}

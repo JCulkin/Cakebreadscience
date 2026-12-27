@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0c1c30"/>
+      <stop offset="55%" stop-color="#0a2540"/>
+      <stop offset="100%" stop-color="#05101e"/>
+    </linearGradient>
+    <radialGradient id="g1" cx="76%" cy="48%" r="40%">
+      <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#05101e" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <rect width="1600" height="900" fill="url(#g1)"/>
+  <!-- Depth pressure strata bands -->
+  <g fill="#38bdf8">
+    <rect x="640" y="130" width="960" height="2" opacity="0.22"/>
+    <rect x="640" y="270" width="960" height="3" opacity="0.28"/>
+    <rect x="640" y="420" width="960" height="4" opacity="0.35"/>
+    <rect x="640" y="580" width="960" height="5" opacity="0.42"/>
+    <rect x="640" y="750" width="960" height="6" opacity="0.5"/>
+  </g>
+  <!-- Hydrostatic pressure jets increasing with depth -->
+  <g fill="none" stroke="#fbbf24" stroke-linecap="round">
+    <path d="M980,220 Q1080,235 1140,305" stroke-width="6" opacity="0.7"/>
+    <path d="M980,420 Q1160,440 1270,545" stroke-width="8" opacity="0.82"/>
+    <path d="M980,620 Q1260,645 1440,775" stroke-width="11" opacity="0.95"/>
+  </g>
+  <!-- Vertical vessel wall -->
+  <rect x="945" y="140" width="35" height="620" rx="8" fill="#1e3a5f" stroke="#38bdf8" stroke-width="4"/>
+  <!-- Rising bubbles -->
+  <g fill="#7dd3fc" opacity="0.45">
+    <circle cx="840" cy="680" r="14"/><circle cx="880" cy="540" r="10"/><circle cx="820" cy="390" r="18"/><circle cx="890" cy="260" r="12"/>
+  </g>
+</svg>

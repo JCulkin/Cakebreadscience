@@ -78,14 +78,14 @@ function authBar() {
     <button class="btn alt" id="toggle">${showDone ? 'Hide fixed' : 'Show fixed too'}</button>
     <button class="btn" id="copy">Copy open reports</button>
     <button class="btn alt" id="so">Sign out</button>`;
-  $('so').onclick = () => firebase.auth().signOut();
+  $('so').onclick = () => { if (window.CBSNet && CBSNet.clearSession) CBSNet.clearSession(); firebase.auth().signOut(); };
   $('toggle').onclick = () => { showDone = !showDone; authBar(); draw(); };
   $('copy').onclick = copyForClaude;
 }
 
 function groups() {
   const g = {};
-  Object.entries(data).forEach(([key, r]) => { (g[r.qid] = g[r.qid] || []).push({ key, ...r }); });
+  Object.entries(data || {}).forEach(([key, r]) => { if (!r || !r.qid) return; (g[r.qid] = g[r.qid] || []).push({ key, ...r }); });
   return Object.entries(g).map(([qid, reps]) => ({ qid, reps: reps.sort((a, b) => b.t - a.t), open: reps.filter(r => !r.resolved).length }))
     .sort((a, b) => b.open - a.open || b.reps[0].t - a.reps[0].t);
 }
@@ -115,7 +115,7 @@ function draw() {
     </div></div>`).join('');
   out.querySelectorAll('[data-fix]').forEach(b => b.onclick = async () => {
     const qid = b.dataset.fix, upd = {};
-    Object.entries(data).forEach(([k, r]) => { if (r.qid === qid && !r.resolved) upd[k + '/resolved'] = true; });
+    Object.entries(data || {}).forEach(([k, r]) => { if (r && r.qid === qid && !r.resolved) upd[k + '/resolved'] = true; });
     try {
       if (window.CBSNet && CBSNet.rtUpdate) await CBSNet.rtUpdate('specQuizReports', upd, 10000);
       else await firebase.database().ref('specQuizReports').update(upd);
@@ -139,19 +139,23 @@ function copyForClaude() {
 }
 
 try {
-  firebase.initializeApp(window.firebaseConfig);
+  if (!firebase.apps.length) firebase.initializeApp(window.firebaseConfig);
+  let rtRef = null, rtCb = null;
   firebase.auth().onAuthStateChanged(u => {
+    if (rtRef && rtCb) { rtRef.off('value', rtCb); rtRef = null; rtCb = null; }
     user = u; authBar(); data = {};
     const ok = !!(u && (window.ADMIN_EMAILS || []).includes(u.email));
     if ($('adminNav')) $('adminNav').hidden = !ok;
     if (!u) return draw();
     if (!ok) { $('out').innerHTML = '<p class="note">This page is for admins only.</p>'; return; }
     if (window.CBSNet && CBSNet.rtGet) {
-      CBSNet.rtGet('specQuizReports', 12000).then(v => { data = v || {}; draw(); })
-        .catch(e => { $('out').innerHTML = `<p class="note">Could not read reports (${esc(e.message)}).</p>`; });
+      CBSNet.rtGet('specQuizReports', 12000).then(v => { if (user !== u) return; data = v || {}; draw(); })
+        .catch(e => { if (user === u && !Object.keys(data).length) $('out').innerHTML = `<p class="note">Could not read reports (${esc(e.message)}).</p>`; });
     }
     if (firebase.database) {
-      firebase.database().ref('specQuizReports').on('value', s => { data = s.val() || {}; draw(); },
+      rtRef = firebase.database().ref('specQuizReports');
+      rtCb = s => { data = s.val() || {}; draw(); };
+      rtRef.on('value', rtCb,
         e => { if (!Object.keys(data).length) $('out').innerHTML = `<p class="note">Could not read reports (${esc(e.message)}). The Realtime Database rules need to allow admins to read <code>specQuizReports</code>.</p>`; });
     }
   });

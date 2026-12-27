@@ -241,11 +241,13 @@
       (q.table.rows.length >= 4 && q.table.rows.some(r => r.some(c => String(c).length > 42)))
     ));
     const hasVis = !!(svg || (tbl && !stackTbl) || useImg);
+    const isMixedQ = questionCourse(q, parts) === 'MIXED';
     const qLines = parts.map(p => {
       const lbl = multi ? `<span class="ebq-lbl">(${p.label})</span> ` : '';
+      const daPill = (isMixedQ && partCourse(p) === 'DA') ? '<span class="eb-da-pill" title="Double Award only">DA</span>' : '';
       const mk = ` <span class="ebq-mk">[${p.marks}]</span>`;
       const pTbl = p.table ? `<div class="ebq-ptbl">${renderTable(p.table, 'eb-slide-tbl')}</div>` : '';
-      return `<div class="ebq-part">${lbl}${p.text}${mk}${pTbl}</div>`;
+      return `<div class="ebq-part">${lbl}${daPill}${p.text}${mk}${pTbl}</div>`;
     }).join('');
     const listCls = multi ? (parts.length >= 3 ? ' ebq-3' : ' ebq-2') : ' ebq-1';
     const visCol = useImg
@@ -387,11 +389,13 @@
     const totalPts = parts.reduce((n, p) => n + p.markScheme.points.length, 0);
     const dense = (parts.length >= 3 || totalPts >= 5) ? ' dense' : '';
 
+    const isMixedAns = questionCourse(q, parts) === 'MIXED';
     const blocks = parts.map((p, pi) => {
       const st = pi + 1;
       const ms = p.markScheme;
       const isChain = ms.style === 'chain';
-      const qLine = `<div class="eba-mp-q"><span class="eba-qlbl">(${p.label})</span> <span>${p.text}</span> <span class="eba-qmk-sm">[${p.marks}]</span></div>`;
+      const daPill = (isMixedAns && partCourse(p) === 'DA') ? '<span class="eb-da-pill" title="Double Award only">DA</span>' : '';
+      const qLine = `<div class="eba-mp-q"><span class="eba-qlbl">(${p.label})</span> ${daPill}<span>${p.text}</span> <span class="eba-qmk-sm">[${p.marks}]</span></div>`;
       let aBody = '';
       if (ms.points.length === 1) {
         aBody = `<div class="eba-mp-one"><span class="eba-tick">✓</span><span class="eba-txt">${ms.points[0].text}</span></div>`;
@@ -461,8 +465,9 @@
     const multi = parts.length > 1;
     const qLines = parts.map(p => {
       const lbl = multi ? `<span class="eb-plbl">(${p.label})</span> ` : '';
+      const daPill = (qCourse === 'MIXED' && partCourse(p) === 'DA') ? '<span class="eb-da-pill" title="Double Award only">DA</span>' : '';
       const mk = multi ? ` <span class="eb-pmk-in">[${p.marks}]</span>` : '';
-      return `<div class="eb-pq-s">${lbl}${p.text}${mk}</div>`;
+      return `<div class="eb-pq-s">${lbl}${daPill}${p.text}${mk}</div>`;
     }).join('');
     const bannerCls = multi ? (parts.length >= 3 ? ' dense' : ' multi') : '';
     const banner = `<div class="eb-slide-banner${bannerCls}">
@@ -679,7 +684,7 @@
           const isDa = c.classList.contains('da-only');
           const done = c.classList.contains('eb-attempted');
           const active = !showAll && idx === cur;
-          return `<button type="button" class="eb-tab${active ? ' on' : ''}${done ? ' done' : ''}" data-idx="${idx}" aria-pressed="${active ? 'true' : 'false'}">Q${idx + 1}${isDa ? '<span class="eb-tab-da">DA</span>' : ''}${done ? '<span class="eb-tab-ok" aria-label="checked">✓</span>' : ''}</button>`;
+          return `<button type="button" role="tab" class="eb-tab${active ? ' on' : ''}${done ? ' done' : ''}" data-idx="${idx}" aria-selected="${active ? 'true' : 'false'}">Q${idx + 1}${isDa ? '<span class="eb-tab-da">DA</span>' : ''}${done ? '<span class="eb-tab-ok" aria-label="checked">✓</span>' : ''}</button>`;
         }).join('');
         tabsEl.querySelectorAll('.eb-tab').forEach(btn => {
           btn.addEventListener('click', () => {

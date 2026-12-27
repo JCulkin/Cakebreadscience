@@ -575,7 +575,7 @@ window.firebaseConfig = {
     };
     const sdkWrite = async (tMs) => {
       const ref = db.collection(col).doc(docId);
-      const needsReplace = mergeMaps.size > 0 && Object.keys(obj || {}).some(k => {
+      const needsReplace = Object.keys(obj || {}).some(k => {
         const v = obj[k];
         return v && typeof v === 'object' && !Array.isArray(v) && !mergeMaps.has(k) && !nestedMerges[k];
       });
@@ -583,7 +583,14 @@ window.firebaseConfig = {
         const args = [];
         Object.keys(obj || {}).forEach(k => {
           const v = obj[k]; if (v === undefined) return;
-          if (mergeMaps.has(k) && v && typeof v === 'object' && !Array.isArray(v)) {
+          if (nestedMerges[k] && v && typeof v === 'object' && !Array.isArray(v)) {
+            Object.keys(v).forEach(sub => {
+              const sv = v[sub]; if (sv === undefined) return;
+              if (nestedMerges[k].has(sub) && sv && typeof sv === 'object' && !Array.isArray(sv)) {
+                Object.keys(sv).forEach(leaf => { if (sv[leaf] !== undefined) args.push(new firebase.firestore.FieldPath(k, sub, leaf), sv[leaf]); });
+              } else args.push(new firebase.firestore.FieldPath(k, sub), sv);
+            });
+          } else if (mergeMaps.has(k) && v && typeof v === 'object' && !Array.isArray(v)) {
             Object.keys(v).forEach(sub => { if (v[sub] !== undefined) args.push(new firebase.firestore.FieldPath(k, sub), v[sub]); });
           } else args.push(new firebase.firestore.FieldPath(k), v);
         });
@@ -788,11 +795,31 @@ window.firebaseConfig = {
     renderSaveFailUI();
   }
 
-  const USER_LS_KEYS = ['cbs.adventurer.nick', 'cbs.adventurer.base', 'cbs.adventurer.eq', 'cbs.plain', 'cbs.course', 'cbs.year.cache', 'cbs.questing.uid', 'cbs.tour.v1', 'cbs.games.ok'];
-  const USER_SS_KEYS = ['cbs.dir', 'cbs.auth.ok', 'cbs.course.reloaded'];
+  const USER_LS_KEYS = [
+    'cbs.adventurer.nick', 'cbs.adventurer.base', 'cbs.adventurer.eq', 'cbs.adventurer.state', 'cbs.adventurer.admin',
+    'cbs.bland.activeTab', 'cbs.questbar.min', 'cbs.free.missions',
+    'cbs.plain', 'cbs.course', 'cbs.year.cache', 'cbs.questing.uid', 'cbs.tour.v1',
+    'cbs.games.ok', 'cbs.games.ok2',
+    'specquiz.sel', 'specquiz.open', 'specquiz.solocfg', 'specquiz.teamcfg', 'specquiz.reportQueue'
+  ];
+  const USER_LS_PREFIXES = ['cbs.bv.exp.'];
+  const USER_SS_KEYS = ['cbs.dir', 'cbs.auth.ok', 'cbs.course.reloaded', 'cbs.questing.toast', 'cbs.adv.legendChk', 'cbs.questing.reloaded', 'cbs:pendingScore'];
+  const USER_SS_PREFIXES = ['cbs.work.', 'cbs.guide.seen.'];
   function clearSession() {
-    try { USER_LS_KEYS.forEach(k => localStorage.removeItem(k)); } catch (e) {}
-    try { USER_SS_KEYS.forEach(k => sessionStorage.removeItem(k)); } catch (e) {}
+    try {
+      USER_LS_KEYS.forEach(k => localStorage.removeItem(k));
+      for (let i = localStorage.length - 1; i >= 0; i--) {
+        const k = localStorage.key(i);
+        if (k && USER_LS_PREFIXES.some(p => k.startsWith(p))) localStorage.removeItem(k);
+      }
+    } catch (e) {}
+    try {
+      USER_SS_KEYS.forEach(k => sessionStorage.removeItem(k));
+      for (let i = sessionStorage.length - 1; i >= 0; i--) {
+        const k = sessionStorage.key(i);
+        if (k && USER_SS_PREFIXES.some(p => k.startsWith(p))) sessionStorage.removeItem(k);
+      }
+    } catch (e) {}
     clearSaveFailure();
   }
   function hasExistingActivity(doc) {
@@ -815,7 +842,7 @@ window.firebaseConfig = {
     try {
       if (!(window.firebase && firebase.apps && firebase.apps.length && firebase.auth)) return false;
       firebase.auth().onAuthStateChanged(u => {
-        if (!u && lastAuthUid) clearSaveFailure();
+        if (!u && lastAuthUid) clearSession();
         lastAuthUid = u ? u.uid : null;
       });
       return true;
@@ -876,25 +903,36 @@ window.firebaseConfig = {
 
   function isPlain() { return readLocal(); }
 
+  let localSetAt = 0, modeWriteInFlight = 0;
+
   function set(val, opts) {
     const on = !!val;
     const prev = readLocal();
+    localSetAt = Date.now();
     try { on ? localStorage.setItem(KEY, '1') : localStorage.removeItem(KEY); } catch (e) {}
     applyClass(on);
     if (!opts || !opts.localOnly) {
       const u = window.firebase && firebase.auth && firebase.auth().currentUser;
       if (u && u.uid) {
+        const targetUid = u.uid;
         const body = { settings: { plainMode: on } };
         const saveMode = () => {
+          const cur = window.firebase && firebase.auth && firebase.auth().currentUser;
+          if (!cur || cur.uid !== targetUid) return Promise.resolve();
+          modeWriteInFlight++;
           const p = (window.CBSNet && CBSNet.fsSetMerge)
-            ? CBSNet.fsSetMerge('users', u.uid, body, { ms: 6000, mergeMaps: ['settings'] })
+            ? CBSNet.fsSetMerge('users', targetUid, body, { ms: 6000, mergeMaps: ['settings'] })
             : (window.firebase && firebase.firestore)
-              ? Promise.race([firebase.firestore().collection('users').doc(u.uid).set(body, { merge: true }), new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 6000))])
+              ? Promise.race([firebase.firestore().collection('users').doc(targetUid).set(body, { merge: true }), new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 6000))])
               : Promise.resolve();
           return p.then(() => {
-            if (window.CBSNet && CBSNet.clearSaveFailure) CBSNet.clearSaveFailure('Mode preference');
+            modeWriteInFlight = Math.max(0, modeWriteInFlight - 1);
+            const c2 = window.firebase && firebase.auth && firebase.auth().currentUser;
+            if (c2 && c2.uid === targetUid && window.CBSNet && CBSNet.clearSaveFailure) CBSNet.clearSaveFailure('Mode preference');
           }).catch(e => {
-            if (window.CBSNet && CBSNet.reportSaveFailure) CBSNet.reportSaveFailure({ area: 'Mode preference', detail: (e && e.message) || e, retry: saveMode });
+            modeWriteInFlight = Math.max(0, modeWriteInFlight - 1);
+            const c2 = window.firebase && firebase.auth && firebase.auth().currentUser;
+            if (c2 && c2.uid === targetUid && window.CBSNet && CBSNet.reportSaveFailure) CBSNet.reportSaveFailure({ area: 'Mode preference', detail: (e && e.message) || e, retry: saveMode });
           });
         };
         saveMode();
@@ -906,6 +944,7 @@ window.firebaseConfig = {
 
   function syncFromDoc(doc) {
     if (!doc) return false;
+    if (modeWriteInFlight > 0 || (Date.now() - localSetAt) < 3500) return false;
     const on = !!(doc.settings && doc.settings.plainMode === true);
     const prev = readLocal();
     try { on ? localStorage.setItem(KEY, '1') : localStorage.removeItem(KEY); } catch (e) {}
@@ -930,11 +969,13 @@ window.firebaseConfig = {
       if (!firebase.apps.length) firebase.initializeApp(window.firebaseConfig);
       firebase.auth().onAuthStateChanged(u => {
         if (!u || !u.uid) {
+          const hadSynced = !!syncedUid;
           syncedUid = null;
           const prev = readLocal();
           try { localStorage.removeItem(KEY); } catch (e) {}
           applyClass(false);
           if (prev) emit(false);
+          if (window.CBSCourse && (hadSynced || !localStorage.getItem('cbs.questing.uid'))) CBSCourse.update(null, null);
           return;
         }
         if (u.uid === syncedUid) return;
@@ -943,7 +984,12 @@ window.firebaseConfig = {
         const p = window.CBSNet && CBSNet.fsGet
           ? CBSNet.fsGet('users', u.uid, 6000)
           : (firebase.firestore ? firebase.firestore().collection('users').doc(u.uid).get() : Promise.resolve(null));
-        p.then(d => { if (syncedUid === u.uid) syncFromDoc(d && d.exists ? (d.data() || {}) : {}); }).catch(() => {});
+        p.then(d => {
+          if (syncedUid !== u.uid) return;
+          const docData = d && d.exists ? (d.data() || {}) : {};
+          syncFromDoc(docData);
+          if (window.CBSCourse && d && d.exists) CBSCourse.update(u.uid, docData.course);
+        }).catch(() => {});
       });
     } catch (e) {}
   }

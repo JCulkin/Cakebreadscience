@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" width="800" height="300" role="img" aria-label="Biology 6-marker motif: plant cell, dicot leaf and 2x2 Punnett square">
+  <g fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round" opacity="0.35">
+    <!-- Plant cell (B2.2) -->
+    <g transform="translate(474,78)">
+      <rect x="0" y="0" width="112" height="142" rx="20" stroke-width="4.6"/>
+      <rect x="11" y="11" width="90" height="120" rx="14" stroke-width="2.6"/>
+      <rect x="26" y="42" width="60" height="68" rx="18" stroke-width="3.2"/>
+      <circle cx="76" cy="27" r="10" stroke-width="3.2"/>
+      <ellipse cx="32" cy="26" rx="8" ry="4.5" stroke-width="2.6"/>
+      <ellipse cx="82" cy="118" rx="8" ry="4.5" stroke-width="2.6"/>
+    </g>
+    <!-- 2x2 Punnett square + leaf vein (B3.22, B2.21) -->
+    <g transform="translate(626,64)">
+      <rect x="0" y="0" width="106" height="106" rx="8" stroke-width="4.2"/>
+      <line x1="53" y1="0" x2="53" y2="106" stroke-width="3.4"/>
+      <line x1="0" y1="53" x2="106" y2="53" stroke-width="3.4"/>
+      <circle cx="26" cy="26" r="10" stroke-width="3.2"/>
+      <circle cx="80" cy="26" r="10" stroke-width="3.2" stroke-dasharray="4 4"/>
+      <circle cx="26" cy="80" r="10" stroke-width="3.2" stroke-dasharray="4 4"/>
+      <circle cx="80" cy="80" r="10" fill="#ffffff" stroke="none"/>
+      <path d="M 8 158 Q 56 122 108 158 Q 56 194 8 158 Z" stroke-width="3.8"/>
+      <line x1="12" y1="158" x2="104" y2="158" stroke-width="2.8"/>
+    </g>
+  </g>
+</svg>

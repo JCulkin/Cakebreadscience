@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=820">
+<meta name="robots" content="noindex, nofollow">
+<meta name="author" content="Cakebread Science">
+<link rel="icon" type="image/png" href="/favicon.png">
+<title>2c2 · Series and Parallel Circuits</title>
+<link rel="stylesheet" href="../../../../css/physics.css">
+<link rel="stylesheet" href="../../../../css/print-sheet.css">
+<style>
+  .ps .grid td.ka { color: var(--ps-answer); font-weight: bold; background: var(--ps-answer-bg); }
+  .ps .grid td.ex, .ps .ex { color: var(--ps-example); font-style: italic; }
+  .ps .grid td.l, .ps .grid th.l { text-align: left; }
+  .ps .rule { font-size: 9.4pt; line-height: 1.32; }
+  .ps .rule b { color: var(--primary-color); }
+  .ps .bank { display: inline-block; border: 1px solid var(--accent-border); background: var(--accent-lighter); padding: .35mm 2mm; margin: .4mm .5mm; font-weight: bold; font-size: 8.9pt; }
+  .ps .gap { display: inline-block; border-bottom: 1px solid #111; width: 24mm; }
+  .ps .gap.s { width: 14mm; } .ps .gap.l { width: 38mm; }
+  .ps .fill { line-height: 2.0; font-size: 9.8pt; }
+  .ps .fig { text-align: center; margin: 1mm 0; }
+  .ps .q2 { margin-top: 1.5mm; font-size: 9.7pt; }
+  .ps .qn { font-weight: bold; color: var(--primary-color); }
+  .ps .example { border: 1.5px solid var(--ps-example); border-radius: 1.8mm; padding: 1.3mm 2.8mm; color: #111; font-size: 9.2pt; margin: 1.2mm 0; }
+  .ps .example .t { font-weight: bold; font-size: 8.6pt; text-transform: uppercase; letter-spacing: .5px; color: var(--ps-example); }
+  .ps .mk { float: right; font-size: 8.5pt; color: #333; font-weight: bold; }
+  .ps .grid.h7 td { height: 7mm; } .ps .grid.h8 td { height: 8mm; } .ps .grid.h9 td { height: 9mm; } .ps .grid.h10 td { height: 10mm; } .ps .grid.h12 td { height: 12mm; }
+  .ps .lines-b i { display: block; height: 6.6mm; border-bottom: 1px dotted #555; }
+  .ps .lines-b.grow { flex: 1 1 0; min-height: 13mm; overflow: hidden; }
+  .ps .mistake.grow { flex: 1 1 auto; display: flex; flex-direction: column; }
+  .ps .mistake.grow .lines-b { flex: 1 1 0; min-height: 13mm; overflow: hidden; }
+  .ps .work.grow { flex: 1 1 auto; min-height: 22mm; }
+  .ps .pill-choice { border: 1px solid #777; padding: 0 2mm; border-radius: 3mm; display: inline-block; margin: 0 .5mm; }
+</style>
+</head>
+<body class="ps">
+<div class="screen-links"><a href="../../ks4.html">← KS4 worksheets</a><a href="2c2_series_parallel_circuits_sa_ms.html">Mark scheme →</a><span class="review-chip"></span></div>
+
+<!-- ================= SIDE 1 ================= -->
+<div class="page">
+  <div class="header">
+    <div class="titles">
+      <h1>2c2 · Series and Parallel Circuits</h1>
+      <div class="ps-sub">IGCSE Edexcel Physics · KS4 · <span class="ctag">Single Award</span></div>
+      <div class="ps-spec">2.8, 2.19 · series and parallel rules, ammeter readings and household lighting</div>
+    </div>
+    <div class="name">Name: <span></span></div>
+  </div>
+
+  <div class="reminder">
+    <div class="title">Key circuit rules</div>
+    <div class="rule"><b>Series (one loop):</b> current is the <b>same</b> everywhere · <b>Parallel (branches):</b> total current = sum of branch currents</div>
+  </div>
+  <h2>A &nbsp;Reading circuit diagrams</h2>
+  <div class="fig"><svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" style="width:88mm;height:auto;max-height:44mm;display:block;margin:0 auto"><polyline points="60,70 340,70 340,190 60,190 60,70" fill="none" stroke="#111" stroke-width="2"/><circle cx="130" cy="70" r="12" fill="#fff" stroke="#111" stroke-width="2"/><path d="M121.5 61.5l17 17M138.5 61.5l-17 17" stroke="#111" stroke-width="2"/><text x="130" y="102" font-size="12" text-anchor="middle" font-weight="700" style="font-family:Barlow,Arial,sans-serif">P</text><rect x="180" y="62" width="40" height="16" fill="#fff" stroke="#111" stroke-width="2"/><text x="200" y="102" font-size="12" text-anchor="middle" font-weight="700" style="font-family:Barlow,Arial,sans-serif">Q</text><rect x="250" y="63" width="40" height="14" fill="#fff" stroke="#111" stroke-width="2"/><path d="M250 70h40" stroke="#111" stroke-width="2"/><text x="270" y="102" font-size="12" text-anchor="middle" font-weight="700" style="font-family:Barlow,Arial,sans-serif">R</text><circle cx="340" cy="130" r="13" fill="#fff" stroke="#111" stroke-width="2"/><text x="340" y="135" font-size="13" text-anchor="middle" font-weight="700" style="font-family:Barlow,Arial,sans-serif">A</text><rect x="192" y="174" width="16" height="32" fill="#fff"/><path d="M195 175v30" stroke="#111" stroke-width="2"/><path d="M205 182v16" stroke="#111" stroke-width="4"/></svg></div>
+  <h2>B &nbsp;Fill in the missing ammeter readings <small>worked first row</small></h2>
+  <table class="grid h8">
+    <tr><th class="l">Circuit</th><th class="l">Given readings</th><th class="l">Missing reading</th></tr>
+    <tr><td class="l ex">Series loop</td><td class="l ex">Ammeter 1 = 0.4 A</td><td class="l ex">Ammeter 2 = 0.4 A (same everywhere)</td></tr>
+    <tr><td class="l">Series loop</td><td class="l">Ammeter before lamp = 1.2 A</td><td class="l">Ammeter after lamp = <span class="gap s"></span> A</td></tr>
+    <tr><td class="l">Parallel (2 branches)</td><td class="l">Branch 1 = 0.5 A, Branch 2 = 0.3 A</td><td class="l">Main battery current = <span class="gap s"></span> A</td></tr>
+    <tr><td class="l">Parallel (2 branches)</td><td class="l">Main current = 1.8 A, Branch 1 = 0.7 A</td><td class="l">Branch 2 = <span class="gap s"></span> A</td></tr>
+  </table>
+  <div class="foot">Side 1 of 2 · Turn over →</div>
+</div>
+
+<!-- ================= SIDE 2 ================= -->
+<div class="page">
+
+  <h2>C &nbsp;Series or parallel? Tick the right column</h2>
+  <table class="grid h8">
+    <tr><th class="l">Statement</th><th>Series</th><th>Parallel</th></tr>
+    <tr><td class="l">All components share a single loop</td><td></td><td></td></tr>
+    <tr><td class="l">If one lamp breaks, the other lamps stay on</td><td></td><td></td></tr>
+    <tr><td class="l">Used for classroom ceiling lights</td><td></td><td></td></tr>
+    <tr><td class="l">Current is identical at every point</td><td></td><td></td></tr>
+    <tr><td class="l">Each lamp can have its own switch</td><td></td><td></td></tr>
+  </table>
+
+  <h2>D &nbsp;Complete the sentences <small>word bank</small></h2>
+  <div style="margin:1mm 0"><span class="bank">series</span><span class="bank">parallel</span><span class="bank">decreases</span><span class="bank">stays the same</span></div>
+  <div class="fill">
+    1. An ammeter is always connected in <span class="gap s"></span> with a component.<br>
+    2. A voltmeter is always connected in <span class="gap s"></span> across a component.<br>
+    3. Adding a second identical lamp in series makes the current <span class="gap s"></span>.<br>
+    4. In a series loop, the current after a lamp <span class="gap s"></span> compared with before the lamp.
+  </div>
+
+  <h2>E &nbsp;Fix the misconception</h2>
+  <div class="mistake">A student says: <i>“The first lamp in a series circuit is brighter because it uses up most of the current.”</i><br>
+    Circle the right fix: In a series circuit, the current is <span class="pill-choice">the same everywhere</span> / <span class="pill-choice">used up by the first lamp</span>, so identical lamps have the <span class="pill-choice">same</span> / <span class="pill-choice">different</span> brightness.
+  </div>
+  <div class="foot">Side 2 of 2</div>
+</div>
+<script src="/js/home-link.js" data-back="/printables/worksheets/science.html#ks4" data-back-label="Science worksheets"></script>
+<script src="/printables/worksheets/sheet-links.js" defer></script>
+</body>
+</html>

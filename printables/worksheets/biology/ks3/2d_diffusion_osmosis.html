@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=820">
+<meta name="robots" content="noindex, nofollow">
+<meta name="author" content="Cakebread Science">
+<link rel="icon" type="image/png" href="/favicon.png">
+<title>2d · Diffusion &amp; Osmosis</title>
+<link rel="stylesheet" href="../../../../css/biology.css">
+<link rel="stylesheet" href="../../../../css/print-sheet.css">
+<style>
+  .ps .grid td.ka { color: var(--ps-answer); font-weight: bold; background: var(--ps-answer-bg); }
+  .ps .grid td.ex, .ps .ex { color: var(--ps-example); font-style: italic; }
+  .ps .grid td.l, .ps .grid th.l { text-align: left; }
+  .ps .rule { font-size: 9.4pt; line-height: 1.32; }
+  .ps .rule b { color: var(--primary-color); }
+  .ps .bank { display: inline-block; border: 1px solid var(--accent-border); background: var(--accent-lighter); padding: .35mm 2mm; margin: .4mm .5mm; font-weight: bold; font-size: 8.9pt; }
+  .ps .gap { display: inline-block; border-bottom: 1px solid #111; width: 24mm; }
+  .ps .gap.s { width: 14mm; } .ps .gap.l { width: 38mm; }
+  .ps .fill { line-height: 2.0; font-size: 9.8pt; }
+  .ps .fig { text-align: center; margin: 1mm 0; }
+  .ps .q2 { margin-top: 1.5mm; font-size: 9.7pt; }
+  .ps .qn { font-weight: bold; color: var(--primary-color); }
+  .ps .example { border: 1.5px solid var(--ps-example); border-radius: 1.8mm; padding: 1.3mm 2.8mm; color: #111; font-size: 9.2pt; margin: 1.2mm 0; }
+  .ps .example .t { font-weight: bold; font-size: 8.6pt; text-transform: uppercase; letter-spacing: .5px; color: var(--ps-example); }
+  .ps .mk { float: right; font-size: 8.5pt; color: #333; font-weight: bold; }
+  .ps .grid.h7 td { height: 7mm; } .ps .grid.h8 td { height: 8mm; } .ps .grid.h9 td { height: 9mm; } .ps .grid.h10 td { height: 10mm; } .ps .grid.h12 td { height: 12mm; }
+  .ps .lines-b i { display: block; height: 6.6mm; border-bottom: 1px dotted #555; }
+  .ps .lines-b.grow { flex: 1 1 0; min-height: 13mm; overflow: hidden; }
+  .ps .mistake.grow { flex: 1 1 auto; display: flex; flex-direction: column; }
+  .ps .mistake.grow .lines-b { flex: 1 1 0; min-height: 13mm; overflow: hidden; }
+  .ps .work.grow { flex: 1 1 auto; min-height: 22mm; }
+  .ps .pill-choice { border: 1px solid #777; padding: 0 2mm; border-radius: 3mm; display: inline-block; margin: 0 .5mm; }
+</style>
+</head>
+<body class="ps bio">
+<div class="screen-links"><a href="../../ks3.html">← KS3 worksheets</a><a href="2d_diffusion_osmosis_ms.html">Mark scheme →</a><span class="review-chip"></span></div>
+
+<!-- ================= SIDE 1 ================= -->
+<div class="page">
+  <div class="header">
+    <div class="titles">
+      <h1>2d · Diffusion &amp; Osmosis</h1>
+      <div class="ps-sub">IGCSE Edexcel Biology · KS3</div>
+      <div class="ps-spec">2.15–2.16 · how particles move into and out of cells by diffusion and osmosis, and factors that speed movement up</div>
+    </div>
+    <div class="name">Name: <span></span></div>
+  </div>
+
+  <div class="reminder"><div class="rule"><b>Diffusion:</b> net movement of particles from <b>higher concentration</b> to <b>lower concentration</b>.<br>
+  <b>Osmosis:</b> net movement of <b>water molecules</b> from a <b>dilute</b> solution to a more <b>concentrated</b> solution across a <b>partially permeable membrane</b>.</div></div>
+  <h2>A &nbsp;Diffusion &amp; osmosis diagrams</h2>
+  <div class="two" style="grid-template-columns:86mm 1fr;align-items:center">
+    <div class="fig"><svg viewBox="0 0 260 140" xmlns="http://www.w3.org/2000/svg" style="width:82mm;height:auto"><rect x="4" y="8" width="252" height="106" fill="#fff" stroke="#111" stroke-width="1.5"/><line x1="130" y1="8" x2="130" y2="114" stroke="#333" stroke-width="2.5" stroke-dasharray="7,5"/><circle cx="28" cy="28" r="4.5" fill="#fff" stroke="#111" stroke-width="1.4"/><circle cx="56" cy="24" r="4.5" fill="#fff" stroke="#111" stroke-width="1.4"/><circle cx="92" cy="30" r="4.5" fill="#fff" stroke="#111" stroke-width="1.4"/><circle cx="34" cy="58" r="4.5" fill="#fff" stroke="#111" stroke-width="1.4"/><circle cx="74" cy="54" r="4.5" fill="#fff" stroke="#111" stroke-width="1.4"/><circle cx="106" cy="64" r="4.5" fill="#fff" stroke="#111" stroke-width="1.4"/><circle cx="26" cy="92" r="4.5" fill="#fff" stroke="#111" stroke-width="1.4"/><circle cx="66" cy="90" r="4.5" fill="#fff" stroke="#111" stroke-width="1.4"/><circle cx="102" cy="96" r="4.5" fill="#fff" stroke="#111" stroke-width="1.4"/><circle cx="52" cy="74" r="10" fill="#bbb" stroke="#111" stroke-width="1.4"/><circle cx="154" cy="36" r="4.5" fill="#fff" stroke="#111" stroke-width="1.4"/><circle cx="218" cy="84" r="4.5" fill="#fff" stroke="#111" stroke-width="1.4"/><circle cx="182" cy="96" r="4.5" fill="#fff" stroke="#111" stroke-width="1.4"/><circle cx="162" cy="72" r="10" fill="#bbb" stroke="#111" stroke-width="1.4"/><circle cx="198" cy="34" r="10" fill="#bbb" stroke="#111" stroke-width="1.4"/><circle cx="232" cy="48" r="10" fill="#bbb" stroke="#111" stroke-width="1.4"/><circle cx="204" cy="68" r="10" fill="#bbb" stroke="#111" stroke-width="1.4"/><circle cx="236" cy="92" r="10" fill="#bbb" stroke="#111" stroke-width="1.4"/><text x="65" y="130" font-size="11" font-weight="bold" text-anchor="middle" font-family="Arial">Side P (dilute)</text><text x="195" y="130" font-size="11" font-weight="bold" text-anchor="middle" font-family="Arial">Side Q (concentrated)</text></svg></div>
+    <div>
+      <div class="q2"><span class="qn">A1.</span> Small white circles = <b>water</b>; large grey circles = <b>sugar</b>; dashed line = <b>partially permeable membrane</b>.<br>
+        Which side has more water molecules per cm³? <span class="pill-choice">Side P / Side Q</span></div>
+      <div class="q2"><span class="qn">A2.</span> Draw a bold arrow across the membrane to show the net direction water moves by <b>osmosis</b>.</div>
+      <div class="q2"><span class="qn">A3.</span> Why can’t the large grey sugar molecules cross the dashed membrane?</div>
+      <div class="lines-b"><i></i><i></i></div>
+    </div>
+  </div>
+  <h2>B &nbsp;Diffusion or osmosis? <small>first row done</small></h2>
+  <table class="grid h9">
+    <tr><th class="l">Example in living things</th><th style="width:45mm">Diffusion or osmosis?</th></tr>
+    <tr><td class="l ex">Smell of perfume spreading across a classroom</td><td class="ex">diffusion</td></tr>
+    <tr><td class="l">1. Oxygen moving from air in the lungs into red blood cells</td><td></td></tr>
+    <tr><td class="l">2. Water entering a plant root hair cell from wet soil</td><td></td></tr>
+    <tr><td class="l">3. Carbon dioxide moving from air into a leaf through stomata</td><td></td></tr>
+    <tr><td class="l">4. Potato chip swelling up in pure water</td><td></td></tr>
+  </table>
+  <div class="foot">Side 1 of 2 · Turn over →</div>
+</div>
+
+<!-- ================= SIDE 2 ================= -->
+<div class="page">
+
+  <h2 style="margin-top:0">C &nbsp;What speeds up diffusion?</h2>
+  <div class="q2"><span class="qn">C1.</span> Circle the choice in each row that makes diffusion <b>faster</b>:
+    <br>1. Temperature: &nbsp; <span class="pill-choice">colder (10 °C)</span> &nbsp; <span class="pill-choice">warmer (40 °C)</span>
+    <br>2. Surface area of cell membrane: &nbsp; <span class="pill-choice">folded with lots of microvilli (large area)</span> &nbsp; <span class="pill-choice">flat (small area)</span>
+    <br>3. Distance across wall: &nbsp; <span class="pill-choice">thick wall (long distance)</span> &nbsp; <span class="pill-choice">one-cell-thick wall (short distance)</span>
+    <br>4. Concentration difference: &nbsp; <span class="pill-choice">steep difference</span> &nbsp; <span class="pill-choice">almost equal concentrations</span></div>
+  <div class="q2"><span class="qn">C2.</span> Explain why tea diffuses out of a teabag much faster in hot water than in cold water.</div>
+  <div class="lines-b"><i></i><i></i></div>
+  <h2>D &nbsp;Active transport (extension link) &amp; Spot the mistake</h2>
+  <div class="q2"><span class="qn">D1.</span> Fill in the gaps using <span class="bank">energy</span> <span class="bank">low</span> <span class="bank">respiration</span> <span class="bank">high</span>:<br>
+    <div class="fill">Sometimes root cells pump mineral ions from a <span class="gap s"></span> concentration in soil to a <span class="gap s"></span> concentration inside the cell. This is called <b>active transport</b> and uses <span class="gap"></span> from <span class="gap"></span>.</div>
+  </div>
+  <div class="mistake grow" style="margin-top:2mm">
+    <b>D2. Spot the mistake:</b> Leo says: <span class="student">“Oxygen enters cells by osmosis.”</span> Explain why the word <b>osmosis</b> is wrong here.
+    <div class="lines-b grow"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="foot">Side 2 of 2</div>
+</div>
+<script src="/js/home-link.js" data-back="/printables/worksheets/science.html#ks3" data-back-label="Science worksheets"></script>
+<script src="/printables/worksheets/sheet-links.js" defer></script>
+</body>
+</html>

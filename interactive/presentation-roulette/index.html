@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Presentation Roulette — Cakebread Science</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f4f1ea;
+  --surface: #ffffff;
+  --soft: #ebe6da;
+  --ink: #111111;
+  --muted: #525866;
+  --line: #d4cec0;
+  --acc: #c8001e;
+  --acc-dark: #9e0018;
+  --good: #15803d;
+  --warn: #d97706;
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Barlow', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+body {
+  display: flex;
+  flex-direction: column;
+}
+button { font-family: inherit; color: inherit; }
+.hidden { display: none !important; }
+
+/* ── Minimal Top Corner Bar ── */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px 0;
+}
+.home-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  text-decoration: none;
+  transition: transform 0.1s, background 0.12s;
+}
+.home-btn:hover { background: var(--soft); transform: translateY(-1px); }
+.home-btn img { width: 22px; height: 22px; display: block; border-radius: 4px; }
+
+.top-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.subtle-link {
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--muted);
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  transition: border-color 0.14s, color 0.14s;
+}
+.subtle-link:hover { border-color: var(--ink); color: var(--ink); }
+
+/* ── Ultra-Simple Projector Front Page ── */
+.setup-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 20px 36px;
+}
+.front {
+  width: 100%;
+  max-width: 780px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  text-align: center;
+}
+.hero-title {
+  margin: 0;
+  font: 900 clamp(44px, 7.5vw, 76px)/0.95 'Barlow Condensed', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--ink);
+}
+
+/* Clean Topic Box */
+.topic-card {
+  width: 100%;
+  background: var(--surface);
+  border: 3px solid var(--ink);
+  border-radius: 18px;
+  padding: 22px 24px;
+  box-shadow: 6px 6px 0 var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.topic-text {
+  font: 900 clamp(28px, 4.6vw, 44px)/1.1 'Barlow Condensed', sans-serif;
+  color: var(--ink);
+  letter-spacing: 0.3px;
+  cursor: text;
+  padding: 4px 12px;
+  border-radius: 10px;
+  border: 2px solid transparent;
+  transition: background 0.12s, border-color 0.12s;
+}
+.topic-text:not(.muted):hover {
+  background: var(--bg);
+  border-color: var(--line);
+}
+.topic-text.muted {
+  font-family: 'Barlow', sans-serif;
+  font-size: clamp(18px, 2.5vw, 22px);
+  font-weight: 700;
+  color: var(--muted);
+  cursor: default;
+}
+.topic-input {
+  width: 100%;
+  font: 900 clamp(28px, 4.6vw, 44px)/1.1 'Barlow Condensed', sans-serif;
+  color: var(--ink);
+  letter-spacing: 0.3px;
+  text-align: center;
+  background: #fff;
+  border: 2.5px solid var(--acc);
+  border-radius: 10px;
+  padding: 4px 12px;
+  outline: none;
+}
+.topic-btns {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.btn-soft {
+  border: 2px solid var(--ink);
+  background: var(--bg);
+  color: var(--ink);
+  padding: 8px 18px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.12s, transform 0.1s;
+}
+.btn-soft:hover { background: var(--soft); }
+.btn-soft:active { transform: translateY(1px); }
+.btn-soft.quiet {
+  border-color: var(--line);
+  background: var(--surface);
+  color: var(--muted);
+}
+.btn-soft.quiet:hover { border-color: var(--ink); color: var(--ink); }
+
+/* Giant Start Button */
+.start-btn {
+  width: 100%;
+  max-width: 440px;
+  border: 3px solid var(--ink);
+  background: var(--acc);
+  color: #fff;
+  padding: 18px 28px;
+  border-radius: 16px;
+  font: 900 clamp(28px, 4vw, 36px)/1 'Barlow Condensed', sans-serif;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 6px 6px 0 var(--ink);
+  transition: transform 0.1s, background 0.14s;
+}
+.start-btn:hover { background: var(--acc-dark); }
+.start-btn:active { transform: translate(2px, 2px); box-shadow: 4px 4px 0 var(--ink); }
+.start-btn:disabled { opacity: 0.45; cursor: wait; }
+
+/* Collapsible Options Drawer (keeps front page spotless!) */
+.opts-toggle {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 6px 12px;
+  border-radius: 999px;
+  transition: color 0.12s, background 0.12s;
+}
+.opts-toggle:hover { color: var(--ink); background: var(--soft); }
+
+.opts-drawer {
+  width: 100%;
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+  padding: 18px 20px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.opts-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.opt-lbl {
+  display: block;
+  font: 800 12px/1 'Barlow Condensed', sans-serif;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 7px;
+}
+.pill-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.opt-pill {
+  flex: 1 1 auto;
+  border: 2px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  border-radius: 9px;
+  padding: 7px 10px;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  text-align: center;
+}
+.opt-pill:hover { border-color: var(--ink); }
+.opt-pill.on {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+.toggles-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 8px;
+  border-top: 1.5px solid var(--soft);
+}
+.chk {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+}
+.chk input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--acc);
+}
+.pool-info {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.tiny-link {
+  border: none;
+  background: transparent;
+  color: var(--acc);
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  text-decoration: underline;
+  margin-left: 4px;
+}
+
+/* ══════════════════════════════════════════════
+   LIVE PRESENTATION STAGE (Bright, Projection-Friendly)
+   ══════════════════════════════════════════════ */
+.stage-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  user-select: none;
+}
+
+.slide-canvas {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 24px 28px;
+}
+
+/* Soft light-tinted ambient fill behind uncropped photo */
+.bg-blur {
+  position: absolute;
+  inset: -40px;
+  background-size: cover;
+  background-position: center;
+  filter: blur(36px) opacity(0.22) saturate(1.1);
+  transform: scale(1.08);
+  pointer-events: none;
+}
+.slide-photo {
+  position: relative;
+  z-index: 2;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 14px;
+  border: 3px solid var(--ink);
+  background: #fff;
+  box-shadow: 0 18px 46px rgba(17, 17, 17, 0.18);
+  animation: slideIn 0.24s ease-out;
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: scale(0.98); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* Wildcard absurd chart slide — crisp white projector slide! */
+.wildcard-wrap {
+  position: relative;
+  z-index: 2;
+  width: min(94vw, 1140px);
+  height: min(80vh, 660px);
+  background: #ffffff;
+  border: 4px solid var(--ink);
+  border-radius: 20px;
+  padding: 24px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 10px 10px 0 var(--ink);
+  animation: slideIn 0.24s ease-out;
+}
+.wildcard-wrap svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Clean High-Contrast Floating Top HUD */
+.live-hud {
+  position: absolute;
+  top: 12px;
+  left: 16px;
+  right: 16px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  pointer-events: none;
+}
+.live-topic {
+  pointer-events: auto;
+  max-width: 58%;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 2.5px solid var(--ink);
+  font: 900 clamp(16px, 2.1vw, 24px)/1.1 'Barlow Condensed', sans-serif;
+  letter-spacing: 0.3px;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.live-controls {
+  pointer-events: auto;
+  margin-left: auto;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 2.5px solid var(--ink);
+}
+.live-counter {
+  font: 900 16px/1 'Barlow', sans-serif;
+  font-variant-numeric: tabular-nums;
+  padding: 0 8px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.hud-ico {
+  border: 1.5px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.12s, border-color 0.12s;
+}
+.hud-ico:hover { background: var(--soft); border-color: var(--ink); }
+.hud-ico.paused { background: var(--acc); border-color: var(--acc); color: #fff; }
+
+/* Bottom countdown bar */
+.timer-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 10px;
+  background: var(--soft);
+  border-top: 1.5px solid var(--line);
+  z-index: 12;
+}
+.timer-fill {
+  height: 100%;
+  width: 100%;
+  background: var(--acc);
+  transform-origin: left center;
+  will-change: transform;
+}
+.timer-fill.warn { background: var(--warn); }
+.timer-secs {
+  position: absolute;
+  right: 16px;
+  bottom: 18px;
+  z-index: 12;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font: 900 20px/1 'Barlow Condensed', sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+/* TED-style Title Slide Opener */
+.title-slide {
+  position: relative;
+  z-index: 4;
+  text-align: center;
+  background: #fff;
+  border: 4px solid var(--ink);
+  border-radius: 26px;
+  padding: clamp(32px, 5vh, 62px) clamp(24px, 5vw, 60px);
+  max-width: 980px;
+  width: 100%;
+  box-shadow: 10px 10px 0 var(--ink);
+  animation: slideIn 0.28s ease-out;
+  cursor: pointer;
+}
+.title-kicker {
+  display: inline-block;
+  padding: 6px 18px;
+  border-radius: 999px;
+  background: var(--acc);
+  color: #fff;
+  font: 900 18px/1 'Barlow Condensed', sans-serif;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.title-big {
+  margin: 0 0 22px;
+  font: 900 clamp(46px, 7.6vw, 96px)/1.02 'Barlow Condensed', sans-serif;
+  color: var(--ink);
+  letter-spacing: 0.4px;
+  word-wrap: break-word;
+}
+.title-cue {
+  font: 700 clamp(14px, 1.8vw, 18px)/1.3 'Barlow', sans-serif;
+  color: var(--muted);
+}
+
+/* Wrap-up Finale */
+.wrapup-screen {
+  position: relative;
+  z-index: 4;
+  text-align: center;
+  background: #fff;
+  border: 4px solid var(--ink);
+  border-radius: 24px;
+  padding: 38px 42px;
+  max-width: 680px;
+  width: 100%;
+  box-shadow: 10px 10px 0 var(--ink);
+  animation: slideIn 0.28s ease-out;
+}
+.wrapup-title {
+  margin: 0 0 10px;
+  font: 900 clamp(62px, 11vw, 112px)/0.95 'Barlow Condensed', sans-serif;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--acc);
+}
+.wrapup-topic {
+  font: 800 24px/1.2 'Barlow', sans-serif;
+  color: var(--ink);
+  margin-bottom: 14px;
+}
+.wrapup-fb {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 26px;
+}
+.wrapup-btns {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.wrapup-btns .start-btn {
+  width: auto;
+  padding: 14px 30px;
+  font-size: 26px;
+}
+.ghost-lg {
+  border: 2.5px solid var(--ink);
+  background: var(--bg);
+  color: var(--ink);
+  padding: 14px 22px;
+  border-radius: 14px;
+  font: 800 18px/1 'Barlow', sans-serif;
+  cursor: pointer;
+}
+.ghost-lg:hover { background: var(--soft); }
+
+@media (max-width: 640px) {
+  .topbar { padding: 10px 12px 0; }
+  .setup-wrap { padding: 16px 12px 28px; }
+  .topic-card { padding: 18px 14px; }
+  .opts-grid { grid-template-columns: 1fr; gap: 10px; }
+  .slide-canvas { padding: 60px 10px 24px; }
+  .live-topic { max-width: 40%; font-size: 14px; padding: 5px 10px; }
+  .live-counter { font-size: 13.5px; padding: 0 4px; }
+  .hud-ico { width: 28px; height: 28px; font-size: 13px; }
+  .wildcard-wrap { padding: 12px; height: min(72vh, 440px); }
+  .wrapup-screen { padding: 26px 18px; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="home-btn" href="/" title="Cakebread Science Home" aria-label="Cakebread Science Home"><img src="/favicon.png" alt="Home"></a>
+  <div class="top-right">
+    <a class="subtle-link" id="btn-photo-gallery" href="gallery.html">Photos ↗</a>
+    <a class="subtle-link" href="/interactive/">← Interactives</a>
+    <script>if(/^(www\.)?cakebreadscience\.com$/i.test(location.hostname)){var g=document.getElementById('btn-photo-gallery');if(g)g.remove();}</script>
+  </div>
+</header>
+
+<main class="setup-wrap" id="setup-view">
+  <div class="front">
+    <h1 class="hero-title">Presentation Roulette</h1>
+
+    <div class="topic-card">
+      <div class="topic-text" id="topic-text" title="Click to type your own topic">Loading…</div>
+      <input type="text" class="topic-input hidden" id="topic-input" maxlength="100" aria-label="Custom topic">
+      <div class="topic-btns">
+        <button type="button" class="btn-soft" id="btn-spin">↻ Spin topic</button>
+        <button type="button" class="btn-soft quiet" id="btn-hide-topic">Hide topic</button>
+      </div>
+    </div>
+
+    <button type="button" class="start-btn" id="btn-start" disabled>▶ Start</button>
+
+    <button type="button" class="opts-toggle" id="btn-opts" aria-expanded="false">
+      ⚙ <span id="opts-summary">12 slides · 15 s</span> · Options ▾
+    </button>
+
+    <div class="opts-drawer hidden" id="opts-drawer">
+      <div class="opts-grid">
+        <div>
+          <span class="opt-lbl">Slides</span>
+          <div class="pill-row" id="slide-pills">
+            <button type="button" class="opt-pill" data-n="6">6</button>
+            <button type="button" class="opt-pill" data-n="8">8</button>
+            <button type="button" class="opt-pill on" data-n="12">12</button>
+            <button type="button" class="opt-pill" data-n="15">15</button>
+          </div>
+        </div>
+        <div>
+          <span class="opt-lbl">Time per slide</span>
+          <div class="pill-row" id="time-pills">
+            <button type="button" class="opt-pill" data-sec="10">10 s</button>
+            <button type="button" class="opt-pill on" data-sec="15">15 s</button>
+            <button type="button" class="opt-pill" data-sec="20">20 s</button>
+            <button type="button" class="opt-pill" data-sec="0">Manual</button>
+          </div>
+        </div>
+      </div>
+      <div class="toggles-row">
+        <label class="chk"><input type="checkbox" id="chk-title" checked> Title slide</label>
+        <label class="chk"><input type="checkbox" id="chk-sci"> Science topics</label>
+        <label class="chk"><input type="checkbox" id="chk-wild" checked> Graph wildcards</label>
+        <label class="chk"><input type="checkbox" id="chk-norepeat" checked> No repeats</label>
+        <span class="pool-info" id="pool-info">Loading…</span>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ═══════════════ LIVE FULL-BLEED PROJECTOR STAGE ═══════════════ -->
+<div class="stage-screen hidden" id="live-view" aria-live="polite">
+  <div class="live-hud">
+    <div class="live-topic" id="live-topic"></div>
+    <div class="live-controls">
+      <span class="live-counter" id="live-counter">1 / 12</span>
+      <button type="button" class="hud-ico" id="btn-prev" title="Previous (← / PageUp)">‹</button>
+      <button type="button" class="hud-ico" id="btn-pause" title="Pause / Resume (Space)">❚❚</button>
+      <button type="button" class="hud-ico" id="btn-next" title="Next (→ / PageDown / Enter)">›</button>
+      <button type="button" class="hud-ico" id="btn-fs" title="Fullscreen (F)">⛶</button>
+      <button type="button" class="hud-ico" id="btn-exit" title="End round (Esc)">✕</button>
+    </div>
+  </div>
+
+  <div class="slide-canvas" id="slide-canvas">
+    <div class="bg-blur" id="bg-blur"></div>
+    <div class="title-slide hidden" id="title-slide">
+      <div class="title-kicker">Today’s Talk</div>
+      <h2 class="title-big" id="title-slide-text"></h2>
+      <div class="title-cue" id="title-slide-cue">Click or press → / PageDown to begin</div>
+    </div>
+    <img class="slide-photo hidden" id="slide-img" alt="Presentation Roulette slide">
+    <div class="wildcard-wrap hidden" id="slide-wild"></div>
+    <div class="wrapup-screen hidden" id="wrapup-box">
+      <div class="wrapup-title">WRAP UP!</div>
+      <div class="wrapup-topic" id="wrapup-topic"></div>
+      <div class="wrapup-fb">Quick feedback: 1 thing they nailed · 1 thing to try next time.</div>
+      <div class="wrapup-btns">
+        <button type="button" class="start-btn" id="btn-next-speaker">▶ Next speaker</button>
+        <button type="button" class="ghost-lg" id="btn-back-setup">← Back</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="timer-secs hidden" id="timer-secs">15 s</div>
+  <div class="timer-track hidden" id="timer-track"><div class="timer-fill" id="timer-fill"></div></div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  const $ = id => document.getElementById(id);
+
+  const TOPICS_GENERAL = [
+    'Cooking', 'The best sandwich in history', 'School lunches', 'Why pigeons secretly run the city',
+    'How to survive a zombie apocalypse', 'My morning routine', 'Why cats are plotting against us',
+    'The perfect holiday', 'Why homework should be banned', 'How to become a millionaire by Friday',
+    'Life without the internet', 'Dogs vs cats: the final verdict', 'The art of procrastination',
+    'My secret life as a spy', 'How to win an argument', 'Why socks disappear in the wash',
+    'What aliens think of Earth', 'The future of transport', 'Why Mondays exist',
+    'How to survive a desert island', 'The greatest sport ever invented', 'Why sleep is overrated',
+    'Fashion mistakes of the century', 'Inside the mind of a seagull', 'How to train a dragon',
+    'The mystery of the lost TV remote', 'Why tea fixes everything', 'How to look busy',
+    'The ultimate theme park ride', 'Why dinosaurs would make terrible pets', 'Space tourism',
+    'How to be a superhero on a budget', 'The secret world of supermarkets', 'Why weather forecasts lie',
+    'The history of the potato', 'How to survive a family road trip', 'Why penguins wear tuxedos',
+    'The best invention of all time', 'How to impress a robot', 'Why queues make us angry',
+    'A day in the life of a goldfish', 'How to pack a suitcase badly', 'The rise of the rubber duck',
+    'Why alarm clocks are evil', 'How to build a treehouse', 'Why pizza should be a food group',
+    'How to talk to squirrels', 'The Olympics of everyday chores', 'Why umbrellas always turn inside out',
+    'My plan to colonise Mars', 'The secret life of school chairs', 'How to make the world’s worst cake',
+    'Why rollercoasters are good for you', 'Time travel rules'
+  ];
+
+  const TOPICS_SCIENCE = [
+    'Why gravity is overrated', 'A day in the life of a mitochondrion', 'Why friction ruins everything',
+    'How to survive inside a black hole', 'Why noble gases refuse to socialise', 'The secret life of bacteria',
+    'Why the Periodic Table needs a reshuffle', 'How plants plot world domination', 'Inside a volcano',
+    'Why osmosis sounds like a superhero', 'How to explain electricity to a medieval knight',
+    'Why carbon is the main character', 'Life as a red blood cell', 'The dramatic life of a star',
+    'Why enzymes are so picky', 'How magnets actually work (maybe)', 'Why sound hates outer space',
+    'Surviving absolute zero', 'The true hero of the food web', 'Why atoms are mostly empty space',
+    'If humans could photosynthesise', 'Why Group 1 metals have anger issues', 'Life on Europa',
+    'How to beat entropy', 'Why inertia wins every time'
+  ];
+
+  /* High-contrast light projector Graph Wildcards */
+  const WILDCARDS = [
+    {
+      name: 'Hockey-stick spike',
+      svg: `<svg viewBox="0 0 900 520" font-family="Barlow,sans-serif">
+        <text x="450" y="54" text-anchor="middle" fill="#111" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="46" letter-spacing="1">KEY DATA</text>
+        <g stroke="#e2dfd6" stroke-width="2.5">
+          <line x1="120" y1="120" x2="820" y2="120"/><line x1="120" y1="220" x2="820" y2="220"/>
+          <line x1="120" y1="320" x2="820" y2="320"/><line x1="120" y1="420" x2="820" y2="420"/>
+        </g>
+        <path d="M120 100 V440 H830" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round"/>
+        <path d="M135 415 L260 408 L390 412 L515 400 L610 385 L680 310 L755 110" fill="none" stroke="#c8001e" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="755" cy="110" r="18" fill="none" stroke="#d97706" stroke-width="6"/>
+        <text x="755" y="76" text-anchor="middle" fill="#c8001e" font-weight="900" font-size="30">↑ +940%</text>
+        <text x="475" y="490" text-anchor="middle" fill="#525866" font-weight="800" font-size="26">TIME →</text>
+      </svg>`
+    },
+    {
+      name: 'Absurd pie chart',
+      svg: `<svg viewBox="0 0 900 520" font-family="Barlow,sans-serif">
+        <text x="450" y="54" text-anchor="middle" fill="#111" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="46" letter-spacing="1">THE BREAKDOWN</text>
+        <circle cx="370" cy="290" r="175" fill="#1d4ed8" stroke="#111" stroke-width="5"/>
+        <path d="M370 290 L370 115 A175 175 0 0 1 432 126 Z" fill="#facc15" stroke="#111" stroke-width="4.5"/>
+        <path d="M370 290 L432 126 A175 175 0 0 1 458 139 Z" fill="#c8001e" stroke="#111" stroke-width="4.5"/>
+        <g font-size="32" font-weight="900">
+          <rect x="610" y="192" width="34" height="34" rx="6" fill="#1d4ed8" stroke="#111" stroke-width="3"/><text x="660" y="220" fill="#111">92%</text>
+          <rect x="610" y="258" width="34" height="34" rx="6" fill="#facc15" stroke="#111" stroke-width="3"/><text x="660" y="286" fill="#111">6%</text>
+          <rect x="610" y="324" width="34" height="34" rx="6" fill="#c8001e" stroke="#111" stroke-width="3"/><text x="660" y="352" fill="#c8001e">2%</text>
+        </g>
+      </svg>`
+    },
+    {
+      name: 'Mystery Venn diagram',
+      svg: `<svg viewBox="0 0 900 520" font-family="Barlow,sans-serif">
+        <text x="450" y="52" text-anchor="middle" fill="#111" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="46" letter-spacing="1">WHERE IT ALL MEETS</text>
+        <circle cx="370" cy="240" r="135" fill="#0284c7" fill-opacity="0.22" stroke="#0284c7" stroke-width="5"/>
+        <circle cx="530" cy="240" r="135" fill="#eab308" fill-opacity="0.28" stroke="#ca8a04" stroke-width="5"/>
+        <circle cx="450" cy="360" r="135" fill="#c8001e" fill-opacity="0.20" stroke="#c8001e" stroke-width="5"/>
+        <text x="450" y="296" text-anchor="middle" fill="#111" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="60">★</text>
+      </svg>`
+    },
+    {
+      name: 'Catastrophic crash graph',
+      svg: `<svg viewBox="0 0 900 520" font-family="Barlow,sans-serif">
+        <text x="450" y="54" text-anchor="middle" fill="#c8001e" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="46" letter-spacing="1">WHAT HAPPENED ON TUESDAY</text>
+        <path d="M110 100 V440 H830" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round"/>
+        <path d="M130 340 L250 260 L370 165 L470 120 L535 422 L660 406 L790 365" fill="none" stroke="#0284c7" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="535" cy="422" r="14" fill="#c8001e"/>
+        <line x1="535" y1="112" x2="535" y2="440" stroke="#c8001e" stroke-width="3.5" stroke-dasharray="10 8"/>
+        <text x="535" y="98" text-anchor="middle" fill="#c8001e" font-weight="900" font-size="26">THE INCIDENT</text>
+      </svg>`
+    },
+    {
+      name: 'Towering bar chart',
+      svg: `<svg viewBox="0 0 900 520" font-family="Barlow,sans-serif">
+        <text x="450" y="54" text-anchor="middle" fill="#111" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="46" letter-spacing="1">BY THE NUMBERS</text>
+        <path d="M130 430 H790" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round"/>
+        <rect x="200" y="388" width="110" height="42" rx="8" fill="#94a3b8" stroke="#111" stroke-width="4"/>
+        <rect x="395" y="310" width="110" height="120" rx="8" fill="#0284c7" stroke="#111" stroke-width="4"/>
+        <rect x="590" y="102" width="110" height="328" rx="8" fill="#c8001e" stroke="#111" stroke-width="4"/>
+        <text x="255" y="476" text-anchor="middle" fill="#525866" font-weight="900" font-size="30">A</text>
+        <text x="450" y="476" text-anchor="middle" fill="#0284c7" font-weight="900" font-size="30">B</text>
+        <text x="645" y="476" text-anchor="middle" fill="#c8001e" font-weight="900" font-size="32">C !!</text>
+      </svg>`
+    },
+    {
+      name: 'Three-step flowchart',
+      svg: `<svg viewBox="0 0 900 520" font-family="Barlow,sans-serif">
+        <text x="450" y="64" text-anchor="middle" fill="#111" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="46" letter-spacing="1">THE 3-STEP PLAN</text>
+        <rect x="60" y="205" width="210" height="130" rx="18" fill="#e0f2fe" stroke="#111" stroke-width="5"/>
+        <text x="165" y="282" text-anchor="middle" fill="#111" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="42">STEP 1</text>
+        <path d="M284 270 H332" stroke="#111" stroke-width="6" stroke-linecap="round"/>
+        <polygon points="348,270 326,257 326,283" fill="#111"/>
+        <rect x="354" y="205" width="192" height="130" rx="18" fill="#fef3c7" stroke="#111" stroke-width="5" stroke-dasharray="12 8"/>
+        <text x="450" y="288" text-anchor="middle" fill="#b45309" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="58">???</text>
+        <path d="M560 270 H608" stroke="#111" stroke-width="6" stroke-linecap="round"/>
+        <polygon points="624,270 602,257 602,283" fill="#111"/>
+        <rect x="630" y="205" width="210" height="130" rx="18" fill="#dcfce7" stroke="#15803d" stroke-width="5"/>
+        <text x="735" y="282" text-anchor="middle" fill="#14532d" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="42">SUCCESS!</text>
+      </svg>`
+    },
+    {
+      name: '2x2 alignment matrix',
+      svg: `<svg viewBox="0 0 900 520" font-family="Barlow,sans-serif">
+        <text x="450" y="50" text-anchor="middle" fill="#111" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="46" letter-spacing="1">THE OFFICIAL MATRIX</text>
+        <rect x="210" y="96" width="480" height="360" rx="12" fill="#f8fafc" stroke="#111" stroke-width="4"/>
+        <line x1="450" y1="96" x2="450" y2="456" stroke="#111" stroke-width="5"/>
+        <line x1="210" y1="276" x2="690" y2="276" stroke="#111" stroke-width="5"/>
+        <text x="450" y="84" text-anchor="middle" fill="#15803d" font-weight="900" font-size="24">GOOD</text>
+        <text x="450" y="492" text-anchor="middle" fill="#c8001e" font-weight="900" font-size="24">BAD</text>
+        <text x="148" y="284" text-anchor="middle" fill="#525866" font-weight="900" font-size="24">BORING</text>
+        <text x="758" y="284" text-anchor="middle" fill="#d97706" font-weight="900" font-size="24">CHAOTIC</text>
+        <circle cx="610" cy="158" r="24" fill="#c8001e" stroke="#111" stroke-width="4"/>
+        <text x="610" y="167" text-anchor="middle" fill="#fff" font-weight="900" font-size="26">★</text>
+        <text x="610" y="210" text-anchor="middle" fill="#c8001e" font-weight="900" font-size="22">WE ARE HERE</text>
+      </svg>`
+    },
+    {
+      name: 'Alert level gauge',
+      svg: `<svg viewBox="0 0 900 520" font-family="Barlow,sans-serif">
+        <text x="450" y="56" text-anchor="middle" fill="#111" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="46" letter-spacing="1">CURRENT DANGER LEVEL</text>
+        <g stroke="#111" stroke-width="4">
+          <rect x="90" y="200" width="132" height="160" rx="12" fill="#22c55e" fill-opacity="0.28"/>
+          <rect x="238" y="200" width="132" height="160" rx="12" fill="#84cc16" fill-opacity="0.32"/>
+          <rect x="386" y="200" width="132" height="160" rx="12" fill="#facc15" fill-opacity="0.45"/>
+          <rect x="534" y="200" width="132" height="160" rx="12" fill="#f97316" fill-opacity="0.45"/>
+          <rect x="682" y="164" width="136" height="196" rx="12" fill="#c8001e"/>
+        </g>
+        <text x="156" y="294" text-anchor="middle" fill="#111" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="44">1</text>
+        <text x="304" y="294" text-anchor="middle" fill="#111" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="44">2</text>
+        <text x="452" y="294" text-anchor="middle" fill="#111" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="44">3</text>
+        <text x="600" y="294" text-anchor="middle" fill="#111" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="44">4</text>
+        <text x="750" y="276" text-anchor="middle" fill="#fff" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="56">5!</text>
+        <text x="750" y="138" text-anchor="middle" fill="#c8001e" font-weight="900" font-size="28">▼ RIGHT NOW</text>
+        <text x="450" y="420" text-anchor="middle" fill="#525866" font-weight="800" font-size="26">LOW ──────────────────────────▶ EXTREME</text>
+      </svg>`
+    },
+    {
+      name: 'Wild scatter outlier',
+      svg: `<svg viewBox="0 0 900 520" font-family="Barlow,sans-serif">
+        <text x="450" y="52" text-anchor="middle" fill="#111" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="46" letter-spacing="1">EXPERIMENTAL RESULTS</text>
+        <path d="M120 96 V438 H820" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round"/>
+        <g fill="#0284c7" stroke="#111" stroke-width="3">
+          <circle cx="190" cy="390" r="11"/><circle cx="220" cy="365" r="11"/><circle cx="255" cy="378" r="11"/>
+          <circle cx="285" cy="340" r="11"/><circle cx="315" cy="355" r="11"/><circle cx="350" cy="322" r="11"/>
+          <circle cx="385" cy="308" r="11"/><circle cx="420" cy="292" r="11"/><circle cx="465" cy="276" r="11"/>
+          <circle cx="510" cy="258" r="11"/><circle cx="555" cy="245" r="11"/>
+        </g>
+        <line x1="165" y1="400" x2="600" y2="230" stroke="#94a3b8" stroke-width="4" stroke-dasharray="10 8"/>
+        <circle cx="745" cy="128" r="18" fill="#c8001e" stroke="#111" stroke-width="4"/>
+        <circle cx="745" cy="128" r="34" fill="none" stroke="#c8001e" stroke-width="4" stroke-dasharray="8 6"/>
+        <text x="710" y="198" text-anchor="middle" fill="#c8001e" font-weight="900" font-size="26">EXPLAIN THIS ONE</text>
+      </svg>`
+    },
+    {
+      name: 'Absurd timeline',
+      svg: `<svg viewBox="0 0 900 520" font-family="Barlow,sans-serif">
+        <text x="450" y="56" text-anchor="middle" fill="#111" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="46" letter-spacing="1">A BRIEF HISTORY</text>
+        <line x1="90" y1="270" x2="810" y2="270" stroke="#111" stroke-width="8" stroke-linecap="round"/>
+        <circle cx="150" cy="270" r="20" fill="#0284c7" stroke="#111" stroke-width="5"/>
+        <text x="150" y="220" text-anchor="middle" fill="#111" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="38">1894</text>
+        <text x="150" y="330" text-anchor="middle" fill="#525866" font-weight="800" font-size="22">THE BEGINNING</text>
+        <circle cx="360" cy="270" r="20" fill="#eab308" stroke="#111" stroke-width="5"/>
+        <text x="360" y="220" text-anchor="middle" fill="#111" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="38">1999</text>
+        <text x="360" y="330" text-anchor="middle" fill="#525866" font-weight="800" font-size="22">BAD IDEA</text>
+        <circle cx="565" cy="270" r="22" fill="#15803d" stroke="#111" stroke-width="5"/>
+        <text x="565" y="220" text-anchor="middle" fill="#15803d" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="38">TODAY</text>
+        <text x="565" y="330" text-anchor="middle" fill="#15803d" font-weight="800" font-size="22">PEAK GLORY</text>
+        <circle cx="760" cy="270" r="26" fill="#c8001e" stroke="#111" stroke-width="5"/>
+        <text x="760" y="216" text-anchor="middle" fill="#c8001e" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="42">2099</text>
+        <text x="760" y="336" text-anchor="middle" fill="#c8001e" font-weight="900" font-size="24">DON’T ASK</text>
+      </svg>`
+    },
+    {
+      name: 'Hierarchy pyramid',
+      svg: `<svg viewBox="0 0 900 520" font-family="Barlow,sans-serif">
+        <text x="450" y="50" text-anchor="middle" fill="#111" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="46" letter-spacing="1">THE PYRAMID OF TRUTH</text>
+        <polygon points="450,88 360,210 540,210" fill="#c8001e" stroke="#111" stroke-width="5"/>
+        <polygon points="360,210 285,310 615,310 540,210" fill="#facc15" stroke="#111" stroke-width="5"/>
+        <polygon points="285,310 215,405 685,405 615,310" fill="#38bdf8" stroke="#111" stroke-width="5"/>
+        <polygon points="215,405 155,485 745,485 685,405" fill="#e2e8f0" stroke="#111" stroke-width="5"/>
+        <text x="450" y="182" text-anchor="middle" fill="#fff" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="34">★ TOP</text>
+        <text x="450" y="274" text-anchor="middle" fill="#111" font-weight="900" font-size="28">PROBABLY IMPORTANT</text>
+        <text x="450" y="370" text-anchor="middle" fill="#111" font-weight="900" font-size="28">NICE TO HAVE</text>
+        <text x="450" y="458" text-anchor="middle" fill="#525866" font-weight="900" font-size="26">EVERYTHING ELSE</text>
+      </svg>`
+    },
+    {
+      name: 'Radar stats chart',
+      svg: `<svg viewBox="0 0 900 520" font-family="Barlow,sans-serif">
+        <text x="450" y="48" text-anchor="middle" fill="#111" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="46" letter-spacing="1">PERFORMANCE STATS</text>
+        <g fill="none" stroke="#cbd5e1" stroke-width="3">
+          <polygon points="450,115 612,233 550,423 350,423 288,233"/>
+          <polygon points="450,175 555,251 515,375 385,375 345,251"/>
+          <polygon points="450,235 498,270 480,326 420,326 402,270"/>
+          <line x1="450" y1="285" x2="450" y2="115"/><line x1="450" y1="285" x2="612" y2="233"/>
+          <line x1="450" y1="285" x2="550" y2="423"/><line x1="450" y1="285" x2="350" y2="423"/>
+          <line x1="450" y1="285" x2="288" y2="233"/>
+        </g>
+        <polygon points="450,248 610,234 468,312 396,356 428,278" fill="#c8001e" fill-opacity="0.28" stroke="#c8001e" stroke-width="6"/>
+        <circle cx="610" cy="234" r="12" fill="#c8001e" stroke="#111" stroke-width="3"/>
+        <text x="450" y="98" text-anchor="middle" fill="#111" font-weight="900" font-size="24">SPEED</text>
+        <text x="695" y="238" text-anchor="middle" fill="#c8001e" font-weight="900" font-size="28">CHAOS 100%</text>
+        <text x="585" y="454" text-anchor="middle" fill="#111" font-weight="900" font-size="24">SAFETY</text>
+        <text x="315" y="454" text-anchor="middle" fill="#111" font-weight="900" font-size="24">STYLE</text>
+        <text x="215" y="238" text-anchor="middle" fill="#111" font-weight="900" font-size="24">LOGIC</text>
+      </svg>`
+    },
+    {
+      name: 'Giant fake statistic',
+      svg: `<svg viewBox="0 0 900 520" font-family="Barlow,sans-serif">
+        <rect x="60" y="48" width="780" height="424" rx="22" fill="#fef2f2" stroke="#111" stroke-width="5"/>
+        <text x="450" y="268" text-anchor="middle" fill="#c8001e" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="210" letter-spacing="-4">99.4%</text>
+        <text x="450" y="352" text-anchor="middle" fill="#111" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="48" letter-spacing="1">OF EXPERTS AGREE*</text>
+        <text x="450" y="426" text-anchor="middle" fill="#64748b" font-weight="700" font-size="24">*sample size: 2 people in a car park</text>
+      </svg>`
+    },
+    {
+      name: 'World map mystery spot',
+      svg: `<svg viewBox="0 0 900 520" font-family="Barlow,sans-serif">
+        <text x="450" y="52" text-anchor="middle" fill="#111" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="46" letter-spacing="1">WHERE IT ALL STARTED</text>
+        <rect x="70" y="78" width="760" height="390" rx="18" fill="#e0f2fe" stroke="#111" stroke-width="5"/>
+        <g fill="#bbf7d0" stroke="#15803d" stroke-width="3">
+          <path d="M125 145 L245 120 L290 175 L255 245 L180 250 L135 205 Z"/>
+          <path d="M235 270 L300 280 L325 360 L275 430 L240 390 L225 320 Z"/>
+          <path d="M405 130 L520 120 L545 190 L460 215 L400 185 Z"/>
+          <path d="M415 225 L515 225 L540 310 L485 415 L430 375 L395 290 Z"/>
+          <path d="M535 125 L750 135 L775 235 L665 275 L560 240 Z"/>
+          <path d="M675 330 L770 335 L785 405 L695 415 L665 375 Z"/>
+        </g>
+        <circle cx="468" cy="176" r="14" fill="#c8001e" stroke="#111" stroke-width="3.5"/>
+        <circle cx="468" cy="176" r="30" fill="none" stroke="#c8001e" stroke-width="4" stroke-dasharray="8 6"/>
+        <path d="M585 110 L495 162" stroke="#c8001e" stroke-width="6" stroke-linecap="round"/>
+        <polygon points="486,167 510,164 500,147" fill="#c8001e"/>
+        <rect x="575" y="92" width="215" height="44" rx="10" fill="#fff" stroke="#c8001e" stroke-width="3.5"/>
+        <text x="682" y="122" text-anchor="middle" fill="#c8001e" font-weight="900" font-size="24">GROUND ZERO</text>
+      </svg>`
+    },
+    {
+      name: 'Dramatic fake quote',
+      svg: `<svg viewBox="0 0 900 520" font-family="Barlow,sans-serif">
+        <rect x="65" y="56" width="770" height="408" rx="22" fill="#f8fafc" stroke="#111" stroke-width="5"/>
+        <text x="120" y="170" fill="#c8001e" font-family="Georgia,serif" font-weight="900" font-size="140">“</text>
+        <text x="450" y="255" text-anchor="middle" fill="#111" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="78" letter-spacing="1">NEVER AGAIN.</text>
+        <text x="450" y="330" text-anchor="middle" fill="#525866" font-weight="800" font-size="30">— SOMEONE VERY IMPORTANT, 1842</text>
+        <line x1="310" y1="368" x2="590" y2="368" stroke="#c8001e" stroke-width="6" stroke-linecap="round"/>
+      </svg>`
+    },
+    {
+      name: 'Expectation vs reality',
+      svg: `<svg viewBox="0 0 900 520" font-family="Barlow,sans-serif">
+        <text x="450" y="52" text-anchor="middle" fill="#111" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="46" letter-spacing="1">EXPECTATION vs REALITY</text>
+        <rect x="55" y="88" width="370" height="378" rx="18" fill="#f0fdf4" stroke="#15803d" stroke-width="5"/>
+        <text x="240" y="138" text-anchor="middle" fill="#15803d" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="36">THE PLAN</text>
+        <path d="M105 405 L375 185" fill="none" stroke="#15803d" stroke-width="10" stroke-linecap="round"/>
+        <polygon points="388,174 358,180 374,200" fill="#15803d"/>
+        <rect x="475" y="88" width="370" height="378" rx="18" fill="#fef2f2" stroke="#c8001e" stroke-width="5"/>
+        <text x="660" y="138" text-anchor="middle" fill="#c8001e" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="36">WHAT HAPPENED</text>
+        <path d="M510 380 C550 180 570 430 620 260 C650 140 695 445 720 310 C745 210 770 430 815 415" fill="none" stroke="#c8001e" stroke-width="10" stroke-linecap="round"/>
+      </svg>`
+    },
+    {
+      name: 'Big red button',
+      svg: `<svg viewBox="0 0 900 520" font-family="Barlow,sans-serif">
+        <text x="450" y="64" text-anchor="middle" fill="#111" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="48" letter-spacing="1">EMERGENCY PROTOCOL</text>
+        <ellipse cx="450" cy="306" rx="185" ry="118" fill="#cbd5e1" stroke="#111" stroke-width="6"/>
+        <ellipse cx="450" cy="276" rx="146" ry="92" fill="#991b1b" stroke="#111" stroke-width="5"/>
+        <ellipse cx="450" cy="252" rx="146" ry="88" fill="#e11d48" stroke="#111" stroke-width="5"/>
+        <ellipse cx="410" cy="218" rx="48" ry="18" fill="#fff" fill-opacity="0.32" transform="rotate(-14 410 218)"/>
+        <text x="450" y="268" text-anchor="middle" fill="#fff" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="48" letter-spacing="1">DO NOT PRESS</text>
+        <text x="450" y="472" text-anchor="middle" fill="#c8001e" font-weight="900" font-size="26">(SOMEBODY PRESSED IT)</text>
+      </svg>`
+    },
+    {
+      name: 'Tipped pros and cons scale',
+      svg: `<svg viewBox="0 0 900 520" font-family="Barlow,sans-serif">
+        <text x="450" y="54" text-anchor="middle" fill="#111" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="46" letter-spacing="1">WEIGHING THE EVIDENCE</text>
+        <polygon points="450,310 390,455 510,455" fill="#111"/>
+        <g transform="rotate(14 450 310)">
+          <line x1="150" y1="310" x2="750" y2="310" stroke="#111" stroke-width="14" stroke-linecap="round"/>
+          <rect x="165" y="246" width="110" height="58" rx="10" fill="#22c55e" stroke="#111" stroke-width="4"/>
+          <text x="220" y="286" text-anchor="middle" fill="#fff" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="32">PROS</text>
+          <rect x="550" y="135" width="195" height="169" rx="14" fill="#c8001e" stroke="#111" stroke-width="5"/>
+          <text x="647" y="236" text-anchor="middle" fill="#fff" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="56">CONS</text>
+        </g>
+        <circle cx="450" cy="310" r="16" fill="#facc15" stroke="#111" stroke-width="4"/>
+      </svg>`
+    },
+    {
+      name: 'Secret org chart',
+      svg: `<svg viewBox="0 0 900 520" font-family="Barlow,sans-serif">
+        <text x="450" y="48" text-anchor="middle" fill="#111" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="46" letter-spacing="1">WHO IS ACTUALLY IN CHARGE?</text>
+        <g stroke="#111" stroke-width="5" fill="none">
+          <line x1="450" y1="152" x2="450" y2="210"/><line x1="220" y1="210" x2="680" y2="210"/>
+          <line x1="220" y1="210" x2="220" y2="255"/><line x1="450" y1="210" x2="450" y2="255"/>
+          <line x1="680" y1="210" x2="680" y2="255"/><line x1="680" y1="345" x2="680" y2="395"/>
+        </g>
+        <rect x="315" y="76" width="270" height="76" rx="14" fill="#111"/>
+        <text x="450" y="126" text-anchor="middle" fill="#fff" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="38">THE MASTERMIND</text>
+        <rect x="130" y="255" width="180" height="86" rx="14" fill="#e0f2fe" stroke="#111" stroke-width="4"/>
+        <text x="220" y="310" text-anchor="middle" fill="#111" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="40">???</text>
+        <rect x="360" y="255" width="180" height="86" rx="14" fill="#fef3c7" stroke="#111" stroke-width="4"/>
+        <text x="450" y="310" text-anchor="middle" fill="#111" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="40">LEGAL</text>
+        <rect x="590" y="255" width="180" height="86" rx="14" fill="#f1f5f9" stroke="#111" stroke-width="4"/>
+        <text x="680" y="310" text-anchor="middle" fill="#111" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="36">INTERNS</text>
+        <rect x="590" y="395" width="180" height="82" rx="14" fill="#c8001e" stroke="#111" stroke-width="4"/>
+        <text x="680" y="449" text-anchor="middle" fill="#fff" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="40">YOU</text>
+      </svg>`
+    },
+    {
+      name: 'Classified phase 2',
+      svg: `<svg viewBox="0 0 900 520" font-family="Barlow,sans-serif">
+        <rect x="65" y="54" width="770" height="412" rx="20" fill="#fffbeb" stroke="#111" stroke-width="5"/>
+        <text x="450" y="168" text-anchor="middle" fill="#111" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="68" letter-spacing="2">PHASE 2 BEGINS</text>
+        <text x="450" y="246" text-anchor="middle" fill="#111" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="68" letter-spacing="2">TOMORROW AT DAWN</text>
+        <g transform="rotate(-8 450 362)">
+          <rect x="270" y="312" width="360" height="96" rx="12" fill="none" stroke="#c8001e" stroke-width="8"/>
+          <text x="450" y="380" text-anchor="middle" fill="#c8001e" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="62" letter-spacing="6">TOP SECRET</text>
+        </g>
+      </svg>`
+    }
+  ];
+
+  const HISTORY_KEY = 'cbs.pr.history.v2';
+  let allPhotos = [];
+  let hist = {
+    seenPhotos: [],
+    lastDeck: [],
+    seenTopicsGen: [],
+    seenTopicsSci: [],
+    seenWilds: []
+  };
+  let hideTopic = false;
+  let curTopic = '';
+  let slideCount = 12;
+  let secPerSlide = 15;
+
+  let deck = [];
+  let slideIdx = 0;
+  let inLive = false;
+  let paused = false;
+  let slideLeftMs = 0;
+  let slideTotalMs = 15000;
+  let lastTick = null;
+
+  function loadHistory() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(HISTORY_KEY) || 'null');
+      if (raw && typeof raw === 'object') {
+        if (Array.isArray(raw.seenPhotos)) hist.seenPhotos = raw.seenPhotos;
+        if (Array.isArray(raw.lastDeck)) hist.lastDeck = raw.lastDeck;
+        if (Array.isArray(raw.seenTopicsGen)) hist.seenTopicsGen = raw.seenTopicsGen;
+        if (Array.isArray(raw.seenTopicsSci)) hist.seenTopicsSci = raw.seenTopicsSci;
+        if (Array.isArray(raw.seenWilds)) hist.seenWilds = raw.seenWilds;
+      }
+    } catch (_) {}
+  }
+
+  function saveHistory() {
+    try { localStorage.setItem(HISTORY_KEY, JSON.stringify(hist)); } catch (_) {}
+  }
+
+  function resetHistory() {
+    hist = { seenPhotos: [], lastDeck: [], seenTopicsGen: [], seenTopicsSci: [], seenWilds: [] };
+    saveHistory();
+    updatePoolInfo();
+  }
+
+  function pruneHistory() {
+    const valid = new Set(allPhotos.map(p => p.id));
+    hist.seenPhotos = hist.seenPhotos.filter(id => valid.has(id));
+    hist.lastDeck = hist.lastDeck.filter(id => valid.has(id));
+    saveHistory();
+  }
+
+  function pickTopicNoRepeat(isSci) {
+    const pool = isSci ? TOPICS_SCIENCE : TOPICS_GENERAL;
+    const key = isSci ? 'seenTopicsSci' : 'seenTopicsGen';
+    let seen = hist[key] || [];
+    let avail = pool.filter(t => !seen.includes(t) && t !== curTopic);
+    if (!avail.length) {
+      const recent = new Set(seen.slice(-5).concat(curTopic ? [curTopic] : []));
+      seen = [];
+      avail = pool.filter(t => !recent.has(t));
+      if (!avail.length) avail = pool.filter(t => t !== curTopic);
+    }
+    const pick = avail[Math.floor(Math.random() * avail.length)] || pool[0];
+    seen.push(pick);
+    hist[key] = seen;
+    saveHistory();
+    return pick;
+  }
+
+  function finishTopicEdit(commit) {
+    const inp = $('topic-input');
+    if (inp.classList.contains('hidden')) return;
+    if (commit) {
+      const val = inp.value.trim();
+      if (val) curTopic = val;
+    }
+    inp.classList.add('hidden');
+    $('topic-text').textContent = curTopic;
+    $('topic-text').classList.remove('hidden');
+  }
+
+  function startTopicEdit() {
+    if (hideTopic) return;
+    const inp = $('topic-input');
+    inp.value = curTopic;
+    $('topic-text').classList.add('hidden');
+    inp.classList.remove('hidden');
+    inp.focus();
+    inp.select();
+  }
+
+  function spinTopic() {
+    finishTopicEdit(false);
+    if (hideTopic) {
+      curTopic = '';
+      $('topic-text').textContent = 'No topic on screen (decide in person)';
+      $('topic-text').classList.add('muted');
+      $('topic-text').removeAttribute('title');
+      $('btn-spin').classList.add('hidden');
+      $('btn-hide-topic').textContent = 'Show random topic';
+      return;
+    }
+    curTopic = pickTopicNoRepeat($('chk-sci').checked);
+    $('topic-text').textContent = curTopic;
+    $('topic-text').classList.remove('muted');
+    $('topic-text').title = 'Click to type your own topic';
+    $('btn-spin').classList.remove('hidden');
+    $('btn-hide-topic').textContent = 'Hide topic';
+  }
+
+  function updateSummary() {
+    $('opts-summary').textContent = `${slideCount} slides · ${secPerSlide ? secPerSlide + ' s' : 'Manual'}`;
+  }
+
+  function updatePoolInfo() {
+    if (!allPhotos.length) {
+      $('pool-info').textContent = 'No photos loaded';
+      return;
+    }
+    const seenCount = new Set(hist.seenPhotos).size;
+    const left = Math.max(0, allPhotos.length - seenCount);
+    const hasHist = seenCount > 0 || hist.seenTopicsGen.length > 1 || hist.seenTopicsSci.length > 1 || hist.seenWilds.length > 0;
+    $('pool-info').innerHTML =
+      `${left}/${allPhotos.length} unseen` +
+      (hasHist ? ` <button type="button" class="tiny-link" id="btn-reset-pool">Reset</button>` : '');
+    const r = $('btn-reset-pool');
+    if (r) r.onclick = resetHistory;
+  }
+
+  function shuffle(a) {
+    const b = a.slice();
+    for (let i = b.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [b[i], b[j]] = [b[j], b[i]];
+    }
+    return b;
+  }
+
+  /* Pick `need` photos spread evenly across distinct categories so every slide feels fresh */
+  function pickCategorySpread(candidates, need) {
+    if (candidates.length <= need) return shuffle(candidates);
+    const byCat = new Map();
+    candidates.forEach(p => {
+      const c = p.cat || 'other';
+      if (!byCat.has(c)) byCat.set(c, []);
+      byCat.get(c).push(p);
+    });
+    const buckets = shuffle([...byCat.values()].map(arr => shuffle(arr)));
+    const out = [];
+    while (out.length < need) {
+      let progressed = false;
+      for (let i = 0; i < buckets.length && out.length < need; i++) {
+        if (buckets[i].length) {
+          out.push(buckets[i].pop());
+          progressed = true;
+        }
+      }
+      if (!progressed) break;
+    }
+    return out;
+  }
+
+  /* Arrange slides so two photos from the same category never appear back-to-back */
+  function orderNoAdjacentCat(photos) {
+    const pool = shuffle(photos);
+    const out = [];
+    while (pool.length) {
+      const prevCat = out.length ? out[out.length - 1].cat : null;
+      let idx = pool.findIndex(p => p.cat !== prevCat);
+      if (idx === -1) idx = 0;
+      out.push(pool.splice(idx, 1)[0]);
+    }
+    return out;
+  }
+
+  function pickWildcards(count) {
+    if (count <= 0) return [];
+    let seen = (hist.seenWilds || []).slice();
+    const out = [];
+    for (let k = 0; k < count; k++) {
+      let availIdx = WILDCARDS.map((_, i) => i).filter(i => !seen.includes(i) && !out.includes(i));
+      if (!availIdx.length) {
+        const recent = new Set(seen.slice(-2).concat(out));
+        seen = [];
+        availIdx = WILDCARDS.map((_, i) => i).filter(i => !recent.has(i));
+        if (!availIdx.length) availIdx = WILDCARDS.map((_, i) => i).filter(i => !out.includes(i));
+      }
+      const pick = availIdx[Math.floor(Math.random() * availIdx.length)];
+      out.push(pick);
+      seen.push(pick);
+    }
+    hist.seenWilds = seen;
+    saveHistory();
+    return out.map(i => WILDCARDS[i]);
+  }
+
+  function buildDeck() {
+    const noRepeat = $('chk-norepeat').checked;
+    const useWild = $('chk-wild').checked;
+    const wildCount = useWild ? (slideCount >= 10 ? 2 : 1) : 0;
+    const photoNeed = Math.max(1, slideCount - wildCount);
+
+    let pickedPhotos = [];
+    if (!noRepeat) {
+      const excludeLast = new Set(hist.lastDeck);
+      const pool = allPhotos.filter(p => !excludeLast.has(p.id));
+      pickedPhotos = pickCategorySpread(pool.length >= photoNeed ? pool : allPhotos, photoNeed);
+    } else {
+      const seenSet = new Set(hist.seenPhotos);
+      const unseen = allPhotos.filter(p => !seenSet.has(p.id));
+
+      if (unseen.length >= photoNeed) {
+        pickedPhotos = pickCategorySpread(unseen, photoNeed);
+        pickedPhotos.forEach(p => hist.seenPhotos.push(p.id));
+      } else {
+        // Exhaust EVERY remaining unseen photo first, then pull oldest-seen (strictly excluding lastDeck!)
+        pickedPhotos = unseen.slice();
+        const pickedSet = new Set(pickedPhotos.map(p => p.id));
+        const lastSet = new Set(hist.lastDeck);
+        const rem = photoNeed - pickedPhotos.length;
+
+        const byId = new Map(allPhotos.map(p => [p.id, p]));
+        // Oldest-seen first so freshly viewed photos never pop back up on cycle wrap
+        const oldestEligible = hist.seenPhotos
+          .filter(id => !pickedSet.has(id) && !lastSet.has(id) && byId.has(id))
+          .map(id => byId.get(id));
+        const fallback = allPhotos.filter(p => !pickedSet.has(p.id) && !lastSet.has(p.id));
+        const refillSource = oldestEligible.length >= rem
+          ? oldestEligible.slice(0, Math.max(rem * 3, Math.ceil(oldestEligible.length * 0.6)))
+          : (fallback.length >= rem ? fallback : allPhotos.filter(p => !pickedSet.has(p.id)));
+
+        const extra = pickCategorySpread(refillSource, rem);
+        pickedPhotos = pickedPhotos.concat(extra);
+        // Start clean cycle with this round's photos at the front of seenPhotos
+        hist.seenPhotos = pickedPhotos.map(p => p.id);
+      }
+    }
+
+    hist.lastDeck = pickedPhotos.map(p => p.id);
+    saveHistory();
+    updatePoolInfo();
+
+    const ordered = orderNoAdjacentCat(pickedPhotos);
+    const items = ordered.map(p => ({ kind: 'photo', photo: p }));
+    if (wildCount > 0) {
+      const wPicks = pickWildcards(wildCount);
+      if (wPicks.length === 1) {
+        const pos = Math.max(1, Math.min(items.length - 1, Math.floor(items.length * (0.35 + Math.random() * 0.35))));
+        items.splice(pos, 0, { kind: 'wild', wild: wPicks[0] });
+      } else {
+        // Space 2 wildcards nicely in first half & second half, never adjacent
+        const p1 = Math.max(1, Math.floor(items.length * (0.25 + Math.random() * 0.18)));
+        items.splice(p1, 0, { kind: 'wild', wild: wPicks[0] });
+        const p2 = Math.max(p1 + 3, Math.min(items.length - 1, Math.floor(items.length * (0.65 + Math.random() * 0.18))));
+        items.splice(p2, 0, { kind: 'wild', wild: wPicks[1] });
+      }
+    }
+    if ($('chk-title').checked && curTopic) {
+      items.unshift({ kind: 'title', topic: curTopic });
+    }
+    return items;
+  }
+
+  function preloadAhead(idx) {
+    for (let k = idx; k <= Math.min(deck.length - 1, idx + 2); k++) {
+      if (deck[k] && deck[k].kind === 'photo') {
+        const im = new Image();
+        im.src = deck[k].photo.file;
+      }
+    }
+  }
+
+  function showSlide(idx) {
+    slideIdx = idx;
+    const isWrap = idx >= deck.length;
+    $('wrapup-box').classList.toggle('hidden', !isWrap);
+    $('title-slide').classList.toggle('hidden', true);
+    $('slide-img').classList.toggle('hidden', true);
+    $('slide-wild').classList.toggle('hidden', true);
+
+    const lt = $('live-topic');
+
+    if (isWrap) {
+      $('bg-blur').style.backgroundImage = 'none';
+      $('live-counter').textContent = 'Done';
+      lt.classList.toggle('hidden', !curTopic);
+      $('timer-track').classList.add('hidden');
+      $('timer-secs').classList.add('hidden');
+      $('wrapup-topic').textContent = curTopic ? `Topic: “${curTopic}”` : '';
+      return;
+    }
+
+    const item = deck[idx];
+    const hasTitle = deck.length > 0 && deck[0].kind === 'title';
+    const contentTotal = hasTitle ? deck.length - 1 : deck.length;
+
+    if (item.kind === 'title') {
+      $('bg-blur').style.backgroundImage = 'none';
+      $('live-counter').textContent = 'Intro';
+      lt.classList.add('hidden');
+      $('title-slide-text').textContent = item.topic;
+      $('title-slide-cue').textContent = secPerSlide > 0
+        ? 'Starting in 5 s — click or press → / PageDown to jump straight in'
+        : 'Click or press → / PageDown when ready';
+      $('title-slide').classList.remove('hidden');
+    } else {
+      const num = hasTitle ? idx : idx + 1;
+      $('live-counter').textContent = `${num} / ${contentTotal}`;
+      lt.classList.toggle('hidden', !curTopic);
+      if (item.kind === 'photo') {
+        const img = $('slide-img');
+        img.src = item.photo.file;
+        img.alt = item.photo.title || 'Presentation Roulette slide';
+        img.classList.remove('hidden');
+        $('bg-blur').style.backgroundImage = `url("${item.photo.file}")`;
+      } else {
+        $('bg-blur').style.backgroundImage = 'none';
+        const w = $('slide-wild');
+        w.innerHTML = item.wild.svg;
+        w.classList.remove('hidden');
+      }
+    }
+
+    preloadAhead(idx + 1);
+
+    const timed = secPerSlide > 0;
+    $('timer-track').classList.toggle('hidden', !timed);
+    $('timer-secs').classList.toggle('hidden', !timed);
+    if (timed) {
+      slideTotalMs = (item.kind === 'title' ? 5 : secPerSlide) * 1000;
+      slideLeftMs = slideTotalMs;
+      renderTimer();
+    }
+  }
+
+  function renderTimer() {
+    if (secPerSlide <= 0) return;
+    const frac = Math.max(0, Math.min(1, slideLeftMs / slideTotalMs));
+    const fill = $('timer-fill');
+    fill.style.transform = `scaleX(${frac.toFixed(4)})`;
+    fill.classList.toggle('warn', slideLeftMs <= 3500);
+    const secs = Math.ceil(slideLeftMs / 1000);
+    $('timer-secs').textContent = paused ? `${secs} s · PAUSED` : `${secs} s`;
+  }
+
+  function startPresentation() {
+    finishTopicEdit(true);
+    if (!allPhotos.length) return;
+    if (document.activeElement && typeof document.activeElement.blur === 'function') {
+      document.activeElement.blur();
+    }
+    deck = buildDeck();
+    inLive = true;
+    paused = false;
+    $('btn-pause').textContent = '❚❚';
+    $('btn-pause').classList.remove('paused');
+
+    const lt = $('live-topic');
+    if (curTopic) {
+      lt.textContent = curTopic;
+      lt.classList.remove('hidden');
+    } else {
+      lt.classList.add('hidden');
+    }
+
+    $('live-view').classList.remove('hidden');
+    showSlide(0);
+    ensureTimerLoop();
+  }
+
+  function exitPresentation() {
+    inLive = false;
+    paused = false;
+    $('live-view').classList.add('hidden');
+    if (document.fullscreenElement) {
+      document.exitFullscreen().catch(() => {});
+    }
+  }
+
+  function togglePause() {
+    if (!inLive || slideIdx >= deck.length) return;
+    paused = !paused;
+    $('btn-pause').textContent = paused ? '▶' : '❚❚';
+    $('btn-pause').classList.toggle('paused', paused);
+    renderTimer();
+    if (!paused) ensureTimerLoop();
+  }
+
+  function toggleFullscreen() {
+    const el = $('live-view');
+    if (!document.fullscreenElement) {
+      if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
+    } else {
+      document.exitFullscreen().catch(() => {});
+    }
+  }
+
+  /* Events */
+  $('topic-text').onclick = startTopicEdit;
+  $('topic-input').addEventListener('keydown', e => {
+    if (e.key === 'Enter') { e.preventDefault(); finishTopicEdit(true); }
+    else if (e.key === 'Escape') { e.preventDefault(); finishTopicEdit(false); }
+  });
+  $('topic-input').addEventListener('blur', () => finishTopicEdit(true));
+
+  $('btn-spin').onclick = spinTopic;
+  $('btn-hide-topic').onclick = () => { hideTopic = !hideTopic; spinTopic(); };
+  $('chk-sci').onchange = () => { if (!hideTopic) spinTopic(); };
+
+  $('btn-opts').onclick = () => {
+    const dr = $('opts-drawer');
+    const open = dr.classList.toggle('hidden') === false;
+    $('btn-opts').setAttribute('aria-expanded', String(open));
+  };
+
+  document.querySelectorAll('#slide-pills .opt-pill').forEach(b => {
+    b.onclick = () => {
+      slideCount = +b.dataset.n;
+      document.querySelectorAll('#slide-pills .opt-pill').forEach(x => x.classList.toggle('on', x === b));
+      updateSummary();
+    };
+  });
+  document.querySelectorAll('#time-pills .opt-pill').forEach(b => {
+    b.onclick = () => {
+      secPerSlide = +b.dataset.sec;
+      document.querySelectorAll('#time-pills .opt-pill').forEach(x => x.classList.toggle('on', x === b));
+      updateSummary();
+    };
+  });
+
+  $('btn-start').onclick = () => { if (!inLive) startPresentation(); };
+  $('btn-exit').onclick = exitPresentation;
+  $('btn-back-setup').onclick = exitPresentation;
+  $('btn-pause').onclick = togglePause;
+  $('btn-fs').onclick = toggleFullscreen;
+  $('btn-prev').onclick = () => { if (inLive && slideIdx > 0) showSlide(slideIdx - 1); };
+  $('btn-next').onclick = () => { if (inLive && slideIdx < deck.length) showSlide(slideIdx + 1); };
+  $('btn-next-speaker').onclick = () => {
+    if (!hideTopic) spinTopic();
+    startPresentation();
+  };
+
+  $('slide-canvas').addEventListener('click', e => {
+    if (!inLive || slideIdx >= deck.length) return;
+    if (e.target.closest('button')) return;
+    const isTitle = deck[slideIdx] && deck[slideIdx].kind === 'title';
+    if (secPerSlide === 0 || isTitle) showSlide(slideIdx + 1);
+  });
+
+  document.addEventListener('keydown', e => {
+    if (!inLive) return;
+    if (e.key === 'Escape') { e.preventDefault(); exitPresentation(); }
+    else if (e.key === ' ' || e.code === 'Space' || e.key === 'p' || e.key === 'P') {
+      if (slideIdx < deck.length) { e.preventDefault(); togglePause(); }
+    }
+    else if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+      e.preventDefault();
+      if (slideIdx < deck.length) showSlide(slideIdx + 1);
+    }
+    else if (e.key === 'Enter') {
+      if (slideIdx < deck.length && !document.activeElement?.closest('#wrapup-box')) {
+        e.preventDefault();
+        showSlide(slideIdx + 1);
+      }
+    }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault();
+      if (slideIdx > 0) showSlide(slideIdx - 1);
+    }
+    else if (e.key === 'f' || e.key === 'F') { e.preventDefault(); toggleFullscreen(); }
+  });
+
+  let rafId = 0;
+  function ensureTimerLoop() {
+    if (!rafId && inLive && !paused && secPerSlide > 0 && slideIdx < deck.length) {
+      lastTick = null;
+      rafId = requestAnimationFrame(tick);
+    }
+  }
+
+  function tick(now) {
+    rafId = 0;
+    if (!inLive || paused || secPerSlide <= 0 || slideIdx >= deck.length) { lastTick = null; return; }
+    if (!document.hidden) {
+      const dtMs = lastTick === null ? 0 : Math.max(0, Math.min(now - lastTick, 200));
+      lastTick = now;
+      slideLeftMs -= dtMs;
+      if (slideLeftMs <= 0) {
+        showSlide(slideIdx + 1);
+      } else {
+        renderTimer();
+      }
+    } else {
+      lastTick = null;
+    }
+    if (inLive && !paused && secPerSlide > 0 && slideIdx < deck.length) {
+      rafId = requestAnimationFrame(tick);
+    }
+  }
+
+  loadHistory();
+  spinTopic();
+  updateSummary();
+  fetch('photos.json')
+    .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(data => {
+      allPhotos = data.photos || [];
+      pruneHistory();
+      updatePoolInfo();
+      $('btn-start').disabled = allPhotos.length === 0;
+    })
+    .catch(err => {
+      $('pool-info').textContent = 'Could not load photos.json (' + err.message + ')';
+    });
+})();
+</script>
+</body>
+</html>

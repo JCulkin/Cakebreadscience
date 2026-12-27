@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Biology 4a · The organism in the environment · Class Slides · Cakebread Science</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/lessons/assets/lesson.css">
+<link rel="stylesheet" href="/lessons/tags.css">
+<link rel="stylesheet" href="/lessons/assets/exam-bank.css">
+<style>
+.photo-bare{width:100%;object-fit:cover;border-radius:16px;box-shadow:0 8px 22px rgba(0,0,0,.15);display:block}
+.ps .cap-txt{font:700 28px/1.2 'Barlow',sans-serif;color:#475569;text-align:center}
+.ps .ep-ex{background:#f0f9ff;border:3px solid #0284c7;border-radius:16px;padding:22px 26px;display:flex;flex-direction:column;gap:12px}
+.ps .ep-ex .ep-h{font:900 32px/1.1 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;color:#0369a1}
+.ps .ep-ex .ep-step{font:700 32px/1.25 'Barlow',sans-serif;color:#0f172a}
+.ps .ep-ex .ep-ans{font:900 36px/1.15 'Barlow',sans-serif;color:#15803d;padding-top:8px;border-top:2px solid #bae6fd}
+.ps .int-row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.ps .int-b{padding:14px 24px;border-radius:14px;border:3px solid #cbd5e1;background:#fff;font:800 28px/1.1 'Barlow',sans-serif;cursor:pointer;color:#0f172a}
+.ps .int-b.on{background:#111;color:#fff;border-color:#111}
+.ps .int-panel{width:100%;max-width:1180px;background:#fff;border:3px solid #15803d;border-radius:18px;padding:28px 34px;text-align:center;display:flex;flex-direction:column;gap:14px}
+.ps .ebq-wrap{align-items:flex-start!important;gap:24px!important}
+.ps .ebq-vis{flex:0.88!important}
+.ps .ebq-text{justify-content:flex-start!important;gap:6px!important}
+.ps .ebq-text.ebq-3 .ebq-qs,.ps .ebq-text.ebq-2 .ebq-qs{gap:5px!important}
+.ps .ebq-text.ebq-3 .ebq-stim,.ps .ebq-text.ebq-3 .ebq-part,.ps .ebq-text.ebq-2 .ebq-stim,.ps .ebq-text.ebq-2 .ebq-part{font-size:32px!important;line-height:1.12!important}
+.ps .ebq-ptbl .eb-slide-tbl td,.ps .ebq-ptbl .eb-slide-tbl th{padding:4px 10px!important;line-height:1.12!important}
+.ps .eba-spine{justify-content:flex-start!important;gap:4px!important}
+.ps .eba-txt{font-size:32px!important;line-height:1.15!important}
+</style>
+</head>
+<body class="subj-biology" data-status="draft" data-updated="2026-12-24" data-topic="biology/4a" data-deck-ui="v2">
+<div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
+<header class="lhead">
+  <div class="kick">IGCSE Biology · 4 Ecology &amp; the environment · Class Slides</div>
+  <h1>4a <span>The organism in the environment</span></h1>
+  <div class="navrow"><a href="/lessons/">← All lessons</a><a href="index.html">📖 Revision Notes</a></div>
+</header>
+<div class="stripes"><i style="height:3px;background:var(--acc)"></i><i style="height:8px;background:var(--paper)"></i><i style="height:2px;background:#111"></i></div>
+
+<main class="launcher-wrap">
+  <div class="launcher">
+    <h2>Distribution: <span class="em">transects</span></h2><div data-comp="examq" data-id="B4a-02" data-part="c" data-view="answer" data-nohd="1"></div></section>
+</div>
+
+<script src="/js/diagrams.js"></script>
+<script src="/js/diagq.js"></script>
+<script src="/lessons/assets/exam-bank.js"></script>
+<script src="/lessons/assets/lesson.js"></script>
+<script>
+(function(){
+  var data={
+    pop:{h:'POPULATION — ONE SPECIES ONLY',c:'#15803d',m:'All the individuals of ONE species living in the same habitat at the same time (e.g. all daisies on a lawn)!'},
+    com:{h:'COMMUNITY — ALL LIVING SPECIES',c:'#d97706',m:'All the populations of different species living and interacting together in the same habitat!'},
+    quad:{h:'RANDOM QUADRAT — ESTIMATING POPULATION SIZE',c:'#0284c7',m:'Use random coordinates on a measured grid, sample ≥10 quadrats, calculate mean/m² × total field area!'},
+    hab:{h:'HABITAT = PLACE · ECOSYSTEM = COMMUNITY + ENVIRONMENT',c:'#7c3aed',m:'A habitat is the place where an organism lives; an ecosystem is the whole community interacting with its abiotic environment!'}
+  };
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('#e4aBtns .int-b'); if(!b) return;
+    var r=b.closest('section');
+    r.querySelectorAll('#e4aBtns .int-b').forEach(function(x){x.classList.toggle('on',x===b);});
+    var d=data[b.dataset.k]; if(!d) return;
+    var h=r.querySelector('#e4aHead'), m=r.querySelector('#e4aMsg');
+    if(h){h.textContent=d.h;h.style.color=d.c;}
+    if(m) m.textContent=d.m;
+  });
+})();
+</script>
+</body>
+</html>

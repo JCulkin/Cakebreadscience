@@ -43,6 +43,7 @@
   const preview = t => { const w = String(t).split(/\s+/); return w.slice(0, 12).join(' ') + (w.length > 12 ? '…' : ''); };
   function detailHtml(p) {
     const secs = sections(p.detail);
+    if (!secs.length) return '';
     const multi = secs.length > 1;
     const body = secs.map(([label, text], i) => `<div class="spx-sec spx-body"${multi && i ? ' hidden' : ''}>${label ? `<b>${esc(label)}:</b> ` : ''}${esc(text)}</div>`).join('');
     const pv = multi ? `Full spec wording for ${secs.map(s => s[0]).join(', ').replace(/, ([^,]*)$/, ' and $1')}` : preview(secs[0][0] ? secs[0][0] + ': ' + secs[0][1] : secs[0][1]);

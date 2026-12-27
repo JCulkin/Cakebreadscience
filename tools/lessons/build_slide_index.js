@@ -94,7 +94,8 @@ function parseSlides(html) {
     const title = hm ? stripTags(hm[1]).slice(0, 80) : '';
     const text = stripTags(cleanInner);
     const isTitle = /\btslide\b/i.test(attrs) || idx === 1;
-    slides.push({ n: idx, title, text, isTitle, tokens: new Set(tok(title + ' ' + title + ' ' + text)) });
+    const isQuiz = /data-comp=["'](?:tf|examq|dq)["']/i.test(cleanInner) || /^(?:true or false|exam questions?|quick check|plenary|warm-?up|starter)\b/i.test(title);
+    slides.push({ n: idx, title, text, isTitle, isQuiz, tokens: new Set(tok(title + ' ' + title + ' ' + text)) });
   }
   return slides;
 }
@@ -108,7 +109,7 @@ const byPt = {};  // 'C1.40' -> { url, n, title, lesson }
   (subj.sections || []).forEach(sec => (sec.topics || []).forEach(t => {
     if (!t.status) return;
     const vers = (t.versions || []).slice().sort();
-    const useChecked = t.status === 'checked' && vers.length;
+    const useChecked = vers.length > 0;
     const relDeck = useChecked
       ? `lessons/${subj.id}/${t.code}/v${vers[vers.length - 1]}/${t.split ? 'deck.html' : 'index.html'}`
       : `lessons/${subj.id}/${t.code}/draft/${t.split ? 'deck.html' : 'index.html'}`;
@@ -139,8 +140,9 @@ const byPt = {};  // 'C1.40' -> { url, n, title, lesson }
           if (sl.tokens.has(w)) score += 1;
           if (titleLower.includes(w)) score += 3;
         });
-        // Bonus if slide explicitly mentions the spec number
+        // Bonus if slide explicitly mentions the spec number; deprioritise quiz/exam/T-F slides so Radar links to teaching slides
         if (sl.text.includes(pk.slice(1))) score += 6;
+        if (sl.isQuiz) score -= 5;
         if (score > bestScore) { bestScore = score; best = sl; }
       });
       if (!best) best = slides.find(sl => !sl.isTitle) || slides[0];

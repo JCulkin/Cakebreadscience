@@ -157,11 +157,11 @@ main{max-width:1000px;margin:0 auto;padding:18px 18px 60px}
 /* Page state is RV (not T/M/G/R — those are question-bank globals). */
 const $ = id => document.getElementById(id);
 const { esc, strip } = CBSUI;
-const RV = { recs: { q: {}, w: {}, k: {}, l: {}, fc: {} }, lessons: null, lfilter: 'todo', reps: {}, qs: [], filter: 'todo', subj: '', sub: '', list: [], i: 0, cur: null, hist: [], fwd: [], sheets: null, wfilter: 'todo', user: null,
+const RV = { recs: { q: {}, w: {}, k: {}, l: {}, fc: {} }, lessons: null, lfilter: 'todo', reps: {}, qs: [], filter: 'todo', subj: '', sub: '', list: [], i: 0, cur: null, hist: [], fwd: [], sheets: null, wfilter: 'todo', user: null, saving: false,
   kf: 'todo', ksubj: '', klist: [], ki: 0, kcur: null, khist: [], kfwd: [],   // k… = key words tab
   fcs: null, fcf: 'todo', fcdeck: '', fcsub: '', fctag: '', fcq: '', fclist: [], fci: 0, fccur: null, fchist: [], fcfwd: [] };   // fc… = flashcards tab
-firebase.initializeApp(window.firebaseConfig);
-const auth = firebase.auth(), RT = firebase.database();
+if (!firebase.apps.length) firebase.initializeApp(window.firebaseConfig);
+const auth = firebase.auth(), RT = window.CBSNet ? CBSNet.rtDb() : firebase.database();
 const SUBJ = { B: 'Biology', C: 'Chemistry', P: 'Physics' };
 const POINTS = {}; SPEC.forEach(s => s.topics.forEach(t => t.subs.forEach(sb => sb.points.forEach(p => { POINTS[s.name[0] + p.id] = { p, sub: s.name[0] + t.n + sb.l, subName: sb.name, topic: t.name }; }))));
 const SUBS = []; SPEC.forEach(s => s.topics.forEach(t => t.subs.forEach(sb => { if (sb.name !== 'Units') SUBS.push([s.name[0] + t.n + sb.l, `${s.name[0]} ${t.n}${sb.l} ${sb.name}`]); })));
@@ -178,7 +178,8 @@ auth.onAuthStateChanged(async u => {
   if (!ok) { $('gateMsg').textContent = 'This page is for the site admin only.'; $('gateBtn').innerHTML = ''; return; }
   RV.qs = REVIEW.questions().map(q => ({ q, h: REVIEW.qHash(q) }));
   $('p-q').innerHTML = '<p class="muted">Loading your review marks…</p>'; $('p-q').classList.add('on');
-  const [recs, reps] = await Promise.all([REVIEW.loadReview(RT), RT.ref('specQuizReports').once('value').then(x => x.val() || {}).catch(() => ({}))]);
+  const getReps = window.CBSNet && CBSNet.rtGet ? CBSNet.rtGet('specQuizReports', 12000).then(v => v || {}).catch(() => ({})) : CBSUI.within(RT.ref('specQuizReports').once('value'), 12000, 'reports timeout').then(x => x.val() || {}).catch(() => ({}));
+  const [recs, reps] = await Promise.all([REVIEW.loadReview(RT), getReps]);
   RV.recs = recs; RV.reps = {};
   Object.entries(reps).forEach(([k, r]) => { if (r && !r.resolved && r.qid) (RV.reps[r.qid] = RV.reps[r.qid] || []).push(r); });
   tab(({ '#worksheets': 'w', '#keywords': 'k', '#lessons': 'l', '#flashcards': 'fc' })[location.hash] || 'q');
@@ -215,7 +216,7 @@ function drawQ(msg) {
       <select id="fSub"><option value="">All sub-topics</option>${SUBS.filter(([k]) => !RV.subj || k[0] === RV.subj).map(([k, v]) => `<option value="${k}" ${RV.sub === k ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select>
       <input id="fGo" placeholder="Go to id, e.g. P3.3-07" size="18"></div>
     ${x ? card(x) : `<div class="done">🎉 Nothing ${RV.filter === 'all' ? 'here' : 'left in this list'}.${RV.filter === 'todo' && (RV.subj || RV.sub) ? ' Try another subject or sub-topic.' : ''}${RV.hist.length ? '<div style="margin-top:14px"><button class="btn ghost" id="back">← Back to previous question</button></div>' : ''}</div>`}
-    ${msg ? `<p class="saved" style="margin-top:8px">${msg}</p>` : ''}`;
+    ${msg ? `<p class="saved" style="margin-top:8px">${esc(msg)}</p>` : ''}`;
   document.querySelectorAll('#p-q [data-f]').forEach(b => b.onclick = () => { RV.filter = b.dataset.f; buildList(); drawQ(); });
   $('fSubj').onchange = e => { RV.subj = e.target.value; RV.sub = ''; buildList(); drawQ(); };
   $('fSub').onchange = e => { RV.sub = e.target.value; buildList(); drawQ(); };
@@ -268,9 +269,14 @@ function card(x) {
   </div>`;
 }
 async function mark(st, note) {
-  const x = RV.cur; if (!x) return;
+  const x = RV.cur; if (!x || RV.saving) return;
+  RV.saving = true;
+  if ($('good')) $('good').disabled = true;
+  if ($('fixSave')) $('fixSave').disabled = true;
   const rec = { h: x.h, at: Date.now(), st, by: (RV.user && RV.user.email) || '' }; if (note) rec.note = note.slice(0, 500);
-  try { await REVIEW.save(RT, 'q', x.q.id, rec); } catch (e) { alert('Not saved — check your connection. (' + e.message + ')'); return; }
+  try { await REVIEW.save(RT, 'q', x.q.id, rec); }
+  catch (e) { RV.saving = false; if ($('good')) $('good').disabled = false; if ($('fixSave')) $('fixSave').disabled = false; alert('Not saved — check your connection. (' + e.message + ')'); return; }
+  RV.saving = false;
   RV.recs.q[REVIEW.key(x.q.id)] = rec;
   RV.hist.push(x); if (RV.hist.length > 200) RV.hist.shift();
   /* in the To review list the item drops out, so the next one slides into place; elsewhere move on */
@@ -350,7 +356,7 @@ function drawK(msg) {
       <select id="kSubj"><option value="">All subjects</option>${Object.entries(SUBJ).map(([s, v]) => `<option value="${s}" ${RV.ksubj === s ? 'selected' : ''}>${v}</option>`).join('')}</select>
       <button class="lcopy" id="kCopy" ${c.fix ? '' : 'disabled'}>📋 Copy flagged for chat (${c.fix})</button></div>
     ${k ? kcard(k) : `<div class="done">🎉 Nothing ${RV.kf === 'all' ? 'here' : 'left in this list'}.${RV.khist.length ? '<div style="margin-top:14px"><button class="btn ghost" id="kback">← Back to previous point</button></div>' : ''}</div>`}
-    ${msg ? `<p class="saved" style="margin-top:8px">${msg}</p>` : ''}`;
+    ${msg ? `<p class="saved" style="margin-top:8px">${esc(msg)}</p>` : ''}`;
   document.querySelectorAll('#p-k [data-kf]').forEach(b => b.onclick = () => { RV.kf = b.dataset.kf; buildK(); drawK(); });
   $('kSubj').onchange = e => { RV.ksubj = e.target.value; buildK(); drawK(); };
   $('kCopy').onclick = async () => {
@@ -392,9 +398,14 @@ function kcard(k) {
   </div>`;
 }
 async function markK(st, note) {
-  const k = RV.kcur; if (!k) return;
+  const k = RV.kcur; if (!k || RV.saving) return;
+  RV.saving = true;
+  if ($('kgood')) $('kgood').disabled = true;
+  if ($('kfixSave')) $('kfixSave').disabled = true;
   const rec = { h: REVIEW.kHash(k), at: Date.now(), st, by: (RV.user && RV.user.email) || '' }; if (note) rec.note = note.slice(0, 500);
-  try { await REVIEW.save(RT, 'k', k, rec); } catch (e) { alert('Not saved — check your connection. (' + e.message + ')'); return; }
+  try { await REVIEW.save(RT, 'k', k, rec); }
+  catch (e) { RV.saving = false; if ($('kgood')) $('kgood').disabled = false; if ($('kfixSave')) $('kfixSave').disabled = false; alert('Not saved — check your connection. (' + e.message + ')'); return; }
+  RV.saving = false;
   RV.recs.k[REVIEW.key(k)] = rec;
   RV.khist.push(k); if (RV.khist.length > 200) RV.khist.shift();
   const stays = RV.kf === 'all' || RV.kf === st;
@@ -540,7 +551,7 @@ async function drawL(msg) {
     <div class="filters">${F.map(([k, t]) => `<button data-lf="${k}" class="${RV.lfilter === k ? 'on' : ''}">${t}</button>`).join('')}
       <button class="lcopy" id="lCopy" ${toSend.length ? '' : 'disabled'}>📋 Copy for the lessons chat (${toSend.length})</button></div>
     <p class="small muted" style="margin-bottom:6px">Class Slides and Revision Notes are tracked separately. Open either draft, mark ✓ Good or ✏️ Needs a fix, then paste the copied list into the lessons chat. Any edit sends only the edited half back to "Changed".</p>
-    ${msg ? `<p class="saved">${msg}</p>` : ''}${rows}`;
+    ${msg ? `<p class="saved">${esc(msg)}</p>` : ''}${rows}`;
   box.querySelectorAll('[data-lk]').forEach(b => b.onclick = () => { RV.lkind = b.dataset.lk; drawL(); });
   box.querySelectorAll('[data-lf]').forEach(b => b.onclick = () => { RV.lfilter = b.dataset.lf; drawL(); });
   $('lCopy').onclick = async () => {
@@ -680,7 +691,7 @@ async function drawFC(msg) {
       <input id="fcSearch" value="${esc(RV.fcq)}" placeholder="Search text, spec or id…" size="20">
       <button class="lcopy" id="fcCopy" ${c.fix ? '' : 'disabled'}>📋 Copy flagged for chat (${c.fix})</button></div>
     ${x ? fcCard(x) : `<div class="done">🎉 Nothing ${RV.fcf === 'all' ? 'here' : 'left in this list'}.${RV.fchist.length ? '<div style="margin-top:14px"><button class="btn ghost" id="fcback">← Back to previous card</button></div>' : ''}</div>`}
-    ${msg ? `<p class="saved" style="margin-top:8px">${msg}</p>` : ''}`;
+    ${msg ? `<p class="saved" style="margin-top:8px">${esc(msg)}</p>` : ''}`;
   box.querySelectorAll('[data-fcf]').forEach(b => b.onclick = () => { RV.fcf = b.dataset.fcf; buildFC(); drawFC(); });
   $('fcDeck').onchange = e => { RV.fcdeck = e.target.value; RV.fcsub = ''; buildFC(); drawFC(); };
   $('fcSub').onchange = e => { RV.fcsub = e.target.value; buildFC(); drawFC(); };
@@ -730,9 +741,14 @@ function fcCard(x) {
   </div>`;
 }
 async function markFC(st, note) {
-  const x = RV.fccur; if (!x) return;
+  const x = RV.fccur; if (!x || RV.saving) return;
+  RV.saving = true;
+  if ($('fcgood')) $('fcgood').disabled = true;
+  if ($('fcfixSave')) $('fcfixSave').disabled = true;
   const rec = { h: x.h, at: Date.now(), st, by: (RV.user && RV.user.email) || '' }; if (note) rec.note = note.slice(0, 500);
-  try { await REVIEW.save(RT, 'fc', x.cid, rec); } catch (e) { alert('Not saved — check your connection. (' + e.message + ')'); return; }
+  try { await REVIEW.save(RT, 'fc', x.cid, rec); }
+  catch (e) { RV.saving = false; if ($('fcgood')) $('fcgood').disabled = false; if ($('fcfixSave')) $('fcfixSave').disabled = false; alert('Not saved — check your connection. (' + e.message + ')'); return; }
+  RV.saving = false;
   RV.recs.fc[REVIEW.key(x.cid)] = rec;
   RV.fchist.push(x); if (RV.fchist.length > 200) RV.fchist.shift();
   const stays = RV.fcf === 'all' || RV.fcf === st;

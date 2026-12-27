@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16",
+  "updated": "2026-12-27",
   "subjects": [
     {
       "id": "biology",
@@ -27,12 +27,13 @@
               "title": "Variety of living organisms",
               "spec": "1.2–1.4",
               "status": "checked",
-              "draftUpdated": "2026-12-02",
+              "draftUpdated": "2026-12-25",
               "versions": [
-                "2026-12-02b"
+                "2026-12-27"
               ],
               "split": true,
-              "studentStatus": "checked"
+              "studentStatus": "draft",
+              "notesLive": true
             }
           ]
         },
@@ -45,45 +46,48 @@
               "title": "Level of organisation",
               "spec": "2.1",
               "status": "checked",
-              "draftUpdated": "2026-12-02",
+              "draftUpdated": "2026-12-25",
               "versions": [
                 "2026-12-03"
               ],
               "split": true,
-              "studentStatus": "checked"
+              "studentStatus": "draft",
+              "notesLive": true
             },
             {
               "code": "2b",
               "title": "Cell structure",
               "spec": "2.2–2.4",
-              "status": "checked",
-              "draftUpdated": "2026-12-02",
+              "status": "draft",
+              "draftUpdated": "2026-12-25",
               "versions": [
-                "2026-12-03b"
+                "2026-12-20"
               ],
               "split": true,
-              "studentStatus": "checked"
+              "studentStatus": "draft",
+              "notesLive": true
             },
             {
               "code": "2c",
               "title": "Biological molecules",
               "spec": "2.7–2.13",
-              "status": "checked",
+              "status": "draft",
               "split": true,
-              "draftUpdated": "2026-12-02",
+              "draftUpdated": "2026-12-25",
               "versions": [
                 "2026-12-03"
               ],
-              "studentStatus": "checked"
+              "studentStatus": "draft",
+              "notesLive": true
             },
             {
               "code": "2d",
               "title": "Movement of substances into and out of cells",
               "spec": "2.15–2.17",
-              "status": "checked",
-              "draftUpdated": "2026-12-16",
+              "status": "draft",
+              "draftUpdated": "2026-12-25",
               "versions": [
-                "2026-12-16"
+                "2026-12-20"
               ],
               "split": true,
               "studentStatus": "draft"
@@ -92,10 +96,10 @@
               "code": "2e1",
               "title": "Nutrition in plants",
               "spec": "2.18–2.23",
-              "status": "checked",
+              "status": "draft",
               "studentStatus": "draft",
               "split": true,
-              "draftUpdated": "2026-12-08",
+              "draftUpdated": "2026-12-25",
               "versions": [
                 "2026-12-15"
               ]
@@ -104,10 +108,10 @@
               "code": "2e2",
               "title": "Nutrition in humans",
               "spec": "2.24–2.32",
-              "status": "checked",
+              "status": "draft",
               "studentStatus": "draft",
               "split": true,
-              "draftUpdated": "2026-12-08",
+              "draftUpdated": "2026-12-24",
               "versions": [
                 "2026-12-15"
               ]
@@ -116,33 +120,83 @@
               "code": "2f",
               "title": "Respiration",
               "spec": "2.34–2.39",
-              "status": "checked",
-              "draftUpdated": "2026-12-02",
+              "status": "draft",
+              "draftUpdated": "2026-12-25",
               "versions": [
-                "2026-12-03b"
+                "2026-12-20"
               ],
               "split": true,
-              "studentStatus": "checked"
+              "studentStatus": "draft",
+              "notesLive": true
             },
             {
               "code": "2g",
               "title": "Gas exchange",
-              "spec": "2.46–2.50"
+              "spec": "2.46–2.50",
+              "reviewRound": 1,
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-25",
+              "versions": []
             },
             {
-              "code": "2h",
-              "title": "Transport",
-              "spec": "2.51–2.69"
+              "code": "2h1",
+              "title": "Transport in plants",
+              "spec": "2.51–2.54",
+              "reviewRound": 1,
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-25",
+              "versions": []
+            },
+            {
+              "code": "2h2",
+              "title": "Transport in humans",
+              "spec": "2.59–2.69",
+              "reviewRound": 1,
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-25",
+              "versions": []
             },
             {
               "code": "2i",
               "title": "Excretion",
-              "spec": "2.70–2.71"
+              "spec": "2.70–2.71",
+              "daOnly": true,
+              "reviewRound": 1,
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-25",
+              "versions": []
             },
             {
-              "code": "2j",
-              "title": "Co-ordination and response",
-              "spec": "2.80–2.94"
+              "code": "2j1",
+              "title": "Co-ordination and response in plants",
+              "spec": "2.83–2.85",
+              "daOnly": true,
+              "reviewRound": 1,
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-25",
+              "versions": []
+            },
+            {
+              "code": "2j2",
+              "title": "Co-ordination and response in humans",
+              "spec": "2.80–2.82, 2.86–2.94",
+              "daOnly": true,
+              "reviewRound": 1,
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-25",
+              "versions": []
             }
           ]
         },
@@ -151,14 +205,48 @@
           "name": "Reproduction and inheritance",
           "topics": [
             {
-              "code": "3a",
-              "title": "Reproduction",
-              "spec": "3.1–3.13"
+              "code": "3a1",
+              "title": "Reproduction in plants",
+              "spec": "3.1–3.7",
+              "reviewRound": 1,
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-25",
+              "versions": []
             },
             {
-              "code": "3b",
-              "title": "Inheritance",
-              "spec": "3.14–3.39"
+              "code": "3a2",
+              "title": "Reproduction in humans",
+              "spec": "3.8–3.13",
+              "reviewRound": 1,
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-25",
+              "versions": []
+            },
+            {
+              "code": "3b1",
+              "title": "DNA, cell division & genetic crosses",
+              "spec": "3.14–3.32",
+              "reviewRound": 1,
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-25",
+              "versions": []
+            },
+            {
+              "code": "3b2",
+              "title": "Variation, mutations & natural selection",
+              "spec": "3.33–3.39",
+              "reviewRound": 1,
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-25",
+              "versions": []
             }
           ]
         },
@@ -169,22 +257,36 @@
             {
               "code": "4a",
               "title": "The organism in the environment",
-              "spec": "4.1–4.5"
+              "spec": "4.1–4.5",
+              "reviewRound": 1,
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-25",
+              "versions": []
             },
             {
               "code": "4b",
-              "title": "Feeding relationships",
-              "spec": "4.6–4.9"
-            },
-            {
-              "code": "4c",
-              "title": "Cycles within ecosystems",
-              "spec": "4.10"
+              "title": "Feeding relationships & the carbon cycle",
+              "spec": "4.6–4.10",
+              "reviewRound": 1,
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-25",
+              "versions": []
             },
             {
               "code": "4d",
               "title": "Human influences on the environment",
-              "spec": "4.12–4.17"
+              "spec": "4.12–4.17",
+              "daOnly": true,
+              "reviewRound": 1,
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-25",
+              "versions": []
             }
           ]
         },
@@ -195,17 +297,24 @@
             {
               "code": "5a",
               "title": "Food production",
-              "spec": "5.1–5.8"
+              "spec": "5.1–5.8",
+              "reviewRound": 1,
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-25",
+              "versions": []
             },
             {
               "code": "5b",
-              "title": "Selective breeding",
-              "spec": "5.10–5.11"
-            },
-            {
-              "code": "5c",
-              "title": "Genetic modification",
-              "spec": "5.12–5.16"
+              "title": "Selective breeding & genetic modification",
+              "spec": "5.10–5.16",
+              "reviewRound": 1,
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-25",
+              "versions": []
             }
           ]
         }
@@ -224,11 +333,11 @@
               "code": "1a",
               "title": "States of matter",
               "spec": "1.1–1.4",
-              "status": "checked",
+              "status": "draft",
               "split": true,
-              "draftUpdated": "2026-12-16",
+              "draftUpdated": "2026-12-25",
               "versions": [
-                "2026-12-16"
+                "2026-12-20"
               ],
               "studentStatus": "draft"
             },
@@ -236,34 +345,34 @@
               "code": "1b",
               "title": "Elements, compounds and mixtures",
               "spec": "1.8–1.13",
-              "status": "checked",
+              "status": "draft",
               "studentStatus": "draft",
               "split": true,
-              "draftUpdated": "2026-12-07",
+              "draftUpdated": "2026-12-25",
               "versions": [
-                "2026-12-09"
+                "2026-12-20"
               ]
             },
             {
               "code": "1c",
               "title": "Atomic structure",
               "spec": "1.14–1.17",
-              "status": "checked",
+              "status": "draft",
               "studentStatus": "draft",
               "split": true,
-              "draftUpdated": "2026-12-06",
+              "draftUpdated": "2026-12-25",
               "versions": [
-                "2026-12-07"
+                "2026-12-20"
               ]
             },
             {
               "code": "1d",
               "title": "The Periodic Table",
               "spec": "1.18–1.24",
-              "status": "checked",
+              "status": "draft",
               "studentStatus": "draft",
               "split": true,
-              "draftUpdated": "2026-12-07",
+              "draftUpdated": "2026-12-24",
               "versions": [
                 "2026-12-08"
               ]
@@ -271,7 +380,13 @@
             {
               "code": "1e",
               "title": "Chemical formulae, equations and calculations",
-              "spec": "1.25–1.36"
+              "spec": "1.25–1.36",
+              "reviewRound": 1,
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-25",
+              "versions": []
             },
             {
               "code": "1f",
@@ -289,13 +404,14 @@
               "code": "1g",
               "title": "Covalent bonding",
               "spec": "1.44–1.51",
-              "status": "checked",
+              "status": "draft",
               "split": true,
-              "draftUpdated": "2026-12-02",
+              "draftUpdated": "2026-12-25",
               "versions": [
                 "2026-12-03"
               ],
-              "studentStatus": "checked"
+              "studentStatus": "draft",
+              "notesLive": true
             }
           ]
         },
@@ -306,28 +422,47 @@
             {
               "code": "2a",
               "title": "Group 1 (alkali metals)",
-              "spec": "2.1–2.3"
+              "spec": "2.1–2.3",
+              "reviewRound": 1,
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-25",
+              "versions": []
             },
             {
               "code": "2b",
               "title": "Group 7 (halogens)",
-              "spec": "2.5–2.7"
+              "spec": "2.5–2.7",
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-24",
+              "versions": [
+                "2026-12-20"
+              ]
             },
             {
               "code": "2c",
               "title": "Gases in the atmosphere",
-              "spec": "2.9–2.14"
+              "spec": "2.9–2.14",
+              "reviewRound": 1,
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-25",
+              "versions": []
             },
             {
               "code": "2d",
               "title": "Reactivity series",
               "spec": "2.15–2.21",
-              "status": "checked",
+              "status": "draft",
               "studentStatus": "draft",
               "split": true,
-              "draftUpdated": "2026-12-07",
+              "draftUpdated": "2026-12-25",
               "versions": [
-                "2026-12-11b"
+                "2026-12-20"
               ]
             },
             {
@@ -337,23 +472,30 @@
               "status": "draft",
               "studentStatus": "draft",
               "split": true,
-              "draftUpdated": "2026-12-07",
+              "draftUpdated": "2026-12-25",
               "reviewRound": 1
             },
             {
               "code": "2f",
               "title": "Acids, bases and salt preparations",
               "spec": "2.34–2.42",
+              "daOnly": true,
               "status": "draft",
               "studentStatus": "draft",
               "split": true,
-              "draftUpdated": "2026-12-07",
+              "draftUpdated": "2026-12-25",
               "reviewRound": 1
             },
             {
               "code": "2g",
               "title": "Chemical tests",
-              "spec": "2.44–2.50"
+              "spec": "2.44–2.50",
+              "reviewRound": 1,
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-25",
+              "versions": []
             }
           ]
         },
@@ -364,17 +506,36 @@
             {
               "code": "3a",
               "title": "Energetics",
-              "spec": "3.1–3.8"
+              "spec": "3.1–3.8",
+              "reviewRound": 1,
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-25",
+              "versions": []
             },
             {
               "code": "3b",
               "title": "Rates of reaction",
-              "spec": "3.9–3.16"
+              "spec": "3.9–3.16",
+              "reviewRound": 1,
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-25",
+              "versions": []
             },
             {
               "code": "3c",
               "title": "Reversible reactions and equilibria",
-              "spec": "3.17–3.18"
+              "spec": "3.17–3.18",
+              "daOnly": true,
+              "reviewRound": 1,
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-25",
+              "versions": []
             }
           ]
         },
@@ -385,27 +546,46 @@
             {
               "code": "4a",
               "title": "Introduction",
-              "spec": "4.1–4.6"
+              "spec": "4.1–4.6",
+              "reviewRound": 1,
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-25",
+              "versions": []
             },
             {
               "code": "4b",
               "title": "Crude oil",
-              "spec": "4.7–4.18"
+              "spec": "4.7–4.18",
+              "reviewRound": 1,
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-25",
+              "versions": []
             },
             {
               "code": "4c",
-              "title": "Alkanes",
-              "spec": "4.19–4.22"
-            },
-            {
-              "code": "4d",
-              "title": "Alkenes",
-              "spec": "4.23–4.28"
+              "title": "Alkanes & alkenes",
+              "spec": "4.19–4.28",
+              "reviewRound": 1,
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-25",
+              "versions": []
             },
             {
               "code": "4e",
               "title": "Synthetic polymers",
-              "spec": "4.44–4.47"
+              "spec": "4.44–4.47",
+              "reviewRound": 1,
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-25",
+              "versions": []
             }
           ]
         }
@@ -427,18 +607,30 @@
               "status": "draft",
               "studentStatus": "draft",
               "split": true,
-              "draftUpdated": "2026-12-07",
+              "draftUpdated": "2026-12-25",
               "reviewRound": 1
             },
             {
-              "code": "1c",
-              "title": "Forces, movement, shape and momentum",
-              "spec": "1.11–1.24",
+              "code": "1c1",
+              "title": "Forces, Newton's laws & weight",
+              "spec": "1.11–1.18",
+              "reviewRound": 1,
               "status": "draft",
               "studentStatus": "draft",
               "split": true,
-              "draftUpdated": "2026-12-07",
-              "reviewRound": 1
+              "draftUpdated": "2026-12-25",
+              "versions": []
+            },
+            {
+              "code": "1c2",
+              "title": "Terminal velocity, stopping distance & springs",
+              "spec": "1.19–1.24",
+              "reviewRound": 1,
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-25",
+              "versions": []
             }
           ]
         },
@@ -449,12 +641,35 @@
             {
               "code": "2b",
               "title": "Mains electricity",
-              "spec": "2.2–2.6"
+              "spec": "2.1, 2.2–2.6",
+              "reviewRound": 1,
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-25",
+              "versions": []
             },
             {
-              "code": "2c",
-              "title": "Energy and voltage in circuits",
-              "spec": "2.7–2.21"
+              "code": "2c1",
+              "title": "Current, voltage & resistance",
+              "spec": "2.9–2.16, 2.21",
+              "reviewRound": 1,
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-25",
+              "versions": []
+            },
+            {
+              "code": "2c2",
+              "title": "Series & parallel circuits",
+              "spec": "2.7–2.8, 2.17–2.20",
+              "reviewRound": 1,
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-25",
+              "versions": []
             }
           ]
         },
@@ -465,11 +680,11 @@
             {
               "code": "3b",
               "title": "Properties of waves",
-              "spec": "3.2–3.9",
+              "spec": "3.1, 3.2–3.9",
               "status": "draft",
               "studentStatus": "draft",
               "split": true,
-              "draftUpdated": "2026-12-07",
+              "draftUpdated": "2026-12-25",
               "reviewRound": 1
             },
             {
@@ -479,7 +694,7 @@
               "status": "draft",
               "studentStatus": "draft",
               "split": true,
-              "draftUpdated": "2026-12-03",
+              "draftUpdated": "2026-12-19",
               "reviewRound": 1
             },
             {
@@ -489,7 +704,7 @@
               "status": "draft",
               "studentStatus": "draft",
               "split": true,
-              "draftUpdated": "2026-12-03",
+              "draftUpdated": "2026-12-25",
               "reviewRound": 1
             }
           ]
@@ -499,14 +714,38 @@
           "name": "Energy resources and energy transfers",
           "topics": [
             {
-              "code": "4b",
-              "title": "Energy transfers",
-              "spec": "4.2–4.10"
+              "code": "4b1",
+              "title": "Energy stores & efficiency",
+              "spec": "4.1, 4.2–4.5",
+              "reviewRound": 1,
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-25",
+              "versions": []
+            },
+            {
+              "code": "4b2",
+              "title": "Thermal transfer & insulation",
+              "spec": "4.6–4.10",
+              "daOnly": true,
+              "reviewRound": 1,
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-25",
+              "versions": []
             },
             {
               "code": "4c",
               "title": "Work and power",
-              "spec": "4.11–4.17"
+              "spec": "4.11–4.17",
+              "reviewRound": 1,
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-25",
+              "versions": []
             }
           ]
         },
@@ -517,12 +756,24 @@
             {
               "code": "5b",
               "title": "Density and pressure",
-              "spec": "5.3–5.7"
+              "spec": "5.1, 5.3–5.7",
+              "reviewRound": 1,
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-25",
+              "versions": []
             },
             {
               "code": "5c",
               "title": "Ideal gas molecules",
-              "spec": "5.15–5.22"
+              "spec": "5.15–5.22",
+              "reviewRound": 1,
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-25",
+              "versions": []
             }
           ]
         },
@@ -533,11 +784,11 @@
             {
               "code": "6b",
               "title": "Magnetism",
-              "spec": "6.2–6.7",
+              "spec": "6.1, 6.2–6.7",
               "status": "draft",
               "studentStatus": "draft",
               "split": true,
-              "draftUpdated": "2026-12-07",
+              "draftUpdated": "2026-12-25",
               "reviewRound": 1
             },
             {
@@ -547,17 +798,18 @@
               "status": "draft",
               "studentStatus": "draft",
               "split": true,
-              "draftUpdated": "2026-12-07",
+              "draftUpdated": "2026-12-25",
               "reviewRound": 1
             },
             {
               "code": "6d",
               "title": "Electromagnetic induction",
               "spec": "6.15–6.16",
+              "daOnly": true,
               "status": "draft",
               "studentStatus": "draft",
               "split": true,
-              "draftUpdated": "2026-12-03",
+              "draftUpdated": "2026-12-24",
               "reviewRound": 1
             }
           ]
@@ -567,14 +819,37 @@
           "name": "Radioactivity and particles",
           "topics": [
             {
-              "code": "7b",
-              "title": "Radioactivity",
-              "spec": "7.2–7.16"
+              "code": "7b1",
+              "title": "Atoms, radiation & nuclear decay",
+              "spec": "7.2–7.10",
+              "reviewRound": 1,
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-25",
+              "versions": []
+            },
+            {
+              "code": "7b2",
+              "title": "Half-life, uses & hazards",
+              "spec": "7.11–7.16",
+              "reviewRound": 1,
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-25",
+              "versions": []
             },
             {
               "code": "7c",
               "title": "Fission and fusion",
-              "spec": "7.17–7.26"
+              "spec": "7.17–7.26",
+              "reviewRound": 1,
+              "status": "draft",
+              "studentStatus": "draft",
+              "split": true,
+              "draftUpdated": "2026-12-25",
+              "versions": []
             }
           ]
         },
@@ -599,7 +874,7 @@
               "title": "Stellar evolution",
               "spec": "8.7–8.10",
               "status": "checked",
-              "draftUpdated": "2026-12-02",
+              "draftUpdated": "2026-12-03",
               "versions": [
                 "2026-12-03b"
               ],

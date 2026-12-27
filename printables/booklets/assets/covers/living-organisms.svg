@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" width="800" height="300" role="img" aria-label="Biology living organisms motif: light microscope, rod bacterium and plant cell">
+  <g fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round" opacity="0.35">
+    <!-- Light microscope (B1.2) -->
+    <g transform="translate(500,56)">
+      <path d="M 38 14 L 58 14 L 58 76 L 38 76 Z" stroke-width="4.2"/>
+      <path d="M 58 34 C 98 34, 108 86, 86 138" stroke-width="4.6"/>
+      <line x1="16" y1="112" x2="78" y2="112" stroke-width="4.2"/>
+      <path d="M 10 170 L 104 170 M 22 170 C 32 146, 84 146, 94 170" stroke-width="4.4"/>
+      <circle cx="48" cy="142" r="12" stroke-width="3.2"/>
+    </g>
+    <!-- Rod bacterium with plasmid & flagellum (B1.2) -->
+    <g transform="translate(646,96)">
+      <rect x="0" y="18" width="96" height="48" rx="24" stroke-width="4.2"/>
+      <circle cx="30" cy="42" r="10" stroke-width="2.8" stroke-dasharray="4 3"/>
+      <path d="M 54 32 Q 66 26 72 42 Q 60 54 78 52" stroke-width="2.8"/>
+      <path d="M 96 42 Q 112 22 126 42 Q 138 62 150 42" stroke-width="3.4"/>
+      <!-- Yeast budding cell below -->
+      <circle cx="46" cy="116" r="24" stroke-width="3.8"/>
+      <circle cx="72" cy="100" r="11" stroke-width="3.2"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=820">
+<meta name="robots" content="noindex, nofollow">
+<meta name="author" content="Cakebread Science">
+<link rel="icon" type="image/png" href="/favicon.png">
+<title>2c2 · Series and Parallel Circuits</title>
+<link rel="stylesheet" href="../../../../css/physics.css">
+<link rel="stylesheet" href="../../../../css/print-sheet.css">
+<style>
+  .ps .grid td.ka { color: var(--ps-answer); font-weight: bold; background: var(--ps-answer-bg); }
+  .ps .grid td.ex, .ps .ex { color: var(--ps-example); font-style: italic; }
+  .ps .grid td.l, .ps .grid th.l { text-align: left; }
+  .ps .rule { font-size: 9.4pt; line-height: 1.32; }
+  .ps .rule b { color: var(--primary-color); }
+  .ps .bank { display: inline-block; border: 1px solid var(--accent-border); background: var(--accent-lighter); padding: .35mm 2mm; margin: .4mm .5mm; font-weight: bold; font-size: 8.9pt; }
+  .ps .gap { display: inline-block; border-bottom: 1px solid #111; width: 24mm; }
+  .ps .gap.s { width: 14mm; } .ps .gap.l { width: 38mm; }
+  .ps .fill { line-height: 2.0; font-size: 9.8pt; }
+  .ps .fig { text-align: center; margin: 1mm 0; }
+  .ps .q2 { margin-top: 1.5mm; font-size: 9.7pt; }
+  .ps .qn { font-weight: bold; color: var(--primary-color); }
+  .ps .example { border: 1.5px solid var(--ps-example); border-radius: 1.8mm; padding: 1.3mm 2.8mm; color: #111; font-size: 9.2pt; margin: 1.2mm 0; }
+  .ps .example .t { font-weight: bold; font-size: 8.6pt; text-transform: uppercase; letter-spacing: .5px; color: var(--ps-example); }
+  .ps .mk { float: right; font-size: 8.5pt; color: #333; font-weight: bold; }
+  .ps .grid.h7 td { height: 7mm; } .ps .grid.h8 td { height: 8mm; } .ps .grid.h9 td { height: 9mm; } .ps .grid.h10 td { height: 10mm; } .ps .grid.h12 td { height: 12mm; }
+  .ps .lines-b i { display: block; height: 6.6mm; border-bottom: 1px dotted #555; }
+  .ps .lines-b.grow { flex: 1 1 0; min-height: 13mm; overflow: hidden; }
+  .ps .mistake.grow { flex: 1 1 auto; display: flex; flex-direction: column; }
+  .ps .mistake.grow .lines-b { flex: 1 1 0; min-height: 13mm; overflow: hidden; }
+  .ps .work.grow { flex: 1 1 auto; min-height: 22mm; }
+  .ps .pill-choice { border: 1px solid #777; padding: 0 2mm; border-radius: 3mm; display: inline-block; margin: 0 .5mm; }
+</style>
+</head>
+<body class="ps">
+<div class="screen-links"><a href="../../ks4.html">← KS4 worksheets</a><a href="2c2_series_parallel_circuits_ms.html">Mark scheme →</a><a href="2c2_series_parallel_circuits_sa.html">Single Award version →</a><span class="review-chip"></span></div>
+
+<!-- ================= SIDE 1 ================= -->
+<div class="page">
+  <div class="header">
+    <div class="titles">
+      <h1>2c2 · Series and Parallel Circuits</h1>
+      <div class="ps-sub">IGCSE Edexcel Physics · KS4 · <span class="ctag">Double Award</span></div>
+      <div class="ps-spec">2.7–2.8, 2.17–2.20 · series & parallel rules, ammeters/voltmeters, energy per unit charge and circuit design</div>
+    </div>
+    <div class="name">Name: <span></span></div>
+  </div>
+
+  <div class="reminder">
+    <div class="title">Series vs parallel rules</div>
+    <div class="rule"><b>Series:</b> I same everywhere · V<sub>total</sub> = V₁ + V₂ · R<sub>total</sub> = R₁ + R₂ &nbsp;|&nbsp; <b>Parallel:</b> I<sub>total</sub> = I₁ + I₂ · V same across every branch</div>
+  </div>
+  <h2>A &nbsp;Comparing series and parallel circuits <small>worked first row</small></h2>
+  <table class="grid h8">
+    <tr><th class="l">Property</th><th class="l">Series circuit</th><th class="l">Parallel circuit</th></tr>
+    <tr><td class="l ex">Current</td><td class="l ex">Same at every point (I₁ = I₂)</td><td class="l ex">Splits at junctions (I<sub>tot</sub> = I₁ + I₂)</td></tr>
+    <tr><td class="l">Voltage (p.d.)</td><td></td><td></td></tr>
+    <tr><td class="l">If one lamp breaks</td><td></td><td></td></tr>
+    <tr><td class="l">Adding another resistor</td><td></td><td></td></tr>
+  </table>
+
+  <h2>B &nbsp;Circuit analysis</h2>
+  <div class="fig"><svg viewBox="0 0 400 277" xmlns="http://www.w3.org/2000/svg" style="width:90mm;height:auto;max-height:44mm;display:block;margin:0 auto"><polyline points="50,90 130,90" fill="none" stroke="#111" stroke-width="2"/><polyline points="230,90 350,90 350,235 50,235 50,90" fill="none" stroke="#111" stroke-width="2"/><polyline points="130,90 130,50 230,50 230,90" fill="none" stroke="#111" stroke-width="2"/><polyline points="130,90 130,130 230,130 230,90" fill="none" stroke="#111" stroke-width="2"/><circle cx="130" cy="90" r="3.5" fill="#111"/><circle cx="230" cy="90" r="3.5" fill="#111"/><rect x="70" y="82" width="40" height="16" fill="#fff" stroke="#111" stroke-width="2"/><text x="90" y="115" font-size="12" text-anchor="middle" font-weight="700" style="font-family:Barlow,Arial,sans-serif">R</text><circle cx="180" cy="50" r="12" fill="#fff" stroke="#111" stroke-width="2"/><path d="M171.5 41.5l17 17M188.5 41.5l-17 17" stroke="#111" stroke-width="2"/><text x="180" y="32" font-size="12" text-anchor="middle" font-weight="700" style="font-family:Barlow,Arial,sans-serif">L1</text><circle cx="180" cy="130" r="12" fill="#fff" stroke="#111" stroke-width="2"/><path d="M171.5 121.5l17 17M188.5 121.5l-17 17" stroke="#111" stroke-width="2"/><text x="180" y="155" font-size="12" text-anchor="middle" font-weight="700" style="font-family:Barlow,Arial,sans-serif">L2</text><polyline points="70,90 70,190 110,190 110,90" fill="none" stroke="#111" stroke-width="2"/><circle cx="70" cy="90" r="3.5" fill="#111"/><circle cx="110" cy="90" r="3.5" fill="#111"/><circle cx="90" cy="190" r="13" fill="#fff" stroke="#111" stroke-width="2"/><text x="90" y="195" font-size="13" text-anchor="middle" font-weight="700" style="font-family:Barlow,Arial,sans-serif">V</text><text x="107" y="178" font-size="11" text-anchor="start" font-weight="700" style="font-family:Barlow,Arial,sans-serif">V1</text><polyline points="130,130 130,190 230,190 230,130" fill="none" stroke="#111" stroke-width="2"/><circle cx="130" cy="130" r="3.5" fill="#111"/><circle cx="230" cy="130" r="3.5" fill="#111"/><circle cx="180" cy="190" r="13" fill="#fff" stroke="#111" stroke-width="2"/><text x="180" y="195" font-size="13" text-anchor="middle" font-weight="700" style="font-family:Barlow,Arial,sans-serif">V</text><text x="197" y="178" font-size="11" text-anchor="start" font-weight="700" style="font-family:Barlow,Arial,sans-serif">V2</text><circle cx="350" cy="160" r="13" fill="#fff" stroke="#111" stroke-width="2"/><text x="350" y="165" font-size="13" text-anchor="middle" font-weight="700" style="font-family:Barlow,Arial,sans-serif">A</text><rect x="182" y="219" width="36" height="32" fill="#fff"/><path d="M185 220v30M203 220v30" stroke="#111" stroke-width="2"/><path d="M195 227v16M213 227v16" stroke="#111" stroke-width="4"/><path d="M195 235h8" stroke="#111" stroke-width="1" stroke-dasharray="2 2"/><text x="200" y="267" font-size="12" text-anchor="middle" font-weight="700" style="font-family:Barlow,Arial,sans-serif">6 V</text></svg></div>
+  <div class="two">
+    <div><span class="qn">1.</span> Two resistors of 6 Ω and 12 Ω are connected in <b>series</b> to a 9.0 V battery. Calculate (a) total resistance, (b) current, (c) p.d. across the 12 Ω resistor.<div class="work" style="height:18mm"></div><div class="final">R=<span style="width:12mm"></span>Ω · I=<span style="width:12mm"></span>A · V=<span style="width:12mm"></span>V</div></div>
+    <div><span class="qn">2.</span> Two identical 12 Ω lamps are connected in <b>parallel</b> to a 6.0 V battery. Calculate (a) voltage across each lamp, (b) current in each branch, (c) total battery current.<div class="work" style="height:18mm"></div><div class="final">V=<span style="width:12mm"></span>V · I<sub>b</sub>=<span style="width:12mm"></span>A · I<sub>tot</sub>=<span style="width:12mm"></span>A</div></div>
+  </div>
+  <div class="foot">Side 1 of 2 · Turn over →</div>
+</div>
+
+<!-- ================= SIDE 2 ================= -->
+<div class="page">
+
+  <h2>C &nbsp;Domestic lighting &amp; potential difference <small>2.7, 2.20</small></h2>
+  <div class="q2"><span class="qn">1.</span> Explain two advantages of wiring car headlights or house ceiling lamps in <b>parallel</b> rather than in series. <span class="mk">[3]</span></div>
+  <div class="lines-b"><i></i><i></i><i></i></div>
+  <div class="q2"><span class="qn">2.</span> Define <b>voltage (potential difference)</b> in terms of energy and charge, and state how an ammeter and a voltmeter must each be connected in a circuit. <span class="mk">[3]</span></div>
+  <div class="lines-b"><i></i><i></i><i></i></div>
+
+  <h2>D &nbsp;Spot the mistake <small>current conservation &amp; adding parallel branches</small></h2>
+  <div class="mistake">A student wrote: <i>“Current gets used up as it passes through a lamp in series, so an ammeter after the lamp reads less than an ammeter before it. Also, adding another lamp in parallel increases the total resistance of the circuit.”</i>
+    <div style="margin-top:1mm">Explain why <b>both</b> statements are wrong.</div>
+    <div class="lines-b"><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="foot">Side 2 of 2</div>
+</div>
+<script src="/js/home-link.js" data-back="/printables/worksheets/science.html#ks4" data-back-label="Science worksheets"></script>
+<script src="/printables/worksheets/sheet-links.js" defer></script>
+</body>
+</html>

@@ -47,7 +47,7 @@
     '/breadventure/', '/breadventure/adventurer-home.html'
   ]);
   var OPEN_PREFIX = [
-    '/admin/', '/play/', '/leaderboards/', '/mascot/',
+    '/admin/', '/play/', '/leaderboards/', '/mascot/', '/interactive/',
     '/staging-review/', '/printables/worksheets/diff/', '/lessons/diff/'
   ];
   var FREE_LESSON_RE = /^\/lessons\/(biology\/1a|biology\/1|chemistry\/1a|physics\/8b|physics\/8)(\/|$)/i;
@@ -483,9 +483,18 @@
             clearCache();
             state.status = 'pending'; state.reason = 'pending'; emit();
             if (shouldEnforceNow()) renderPending(u);
-            var req = { status: 'pending', name: u.displayName || '', email: u.email || '', t: Date.now() };
-            if (window.CBSNet) CBSNet.rtSet('gameAccess/' + u.uid, req, 8000).catch(function (e) { console.warn('[auth-gate] gameAccess request failed', e); });
-            else if (ref) ref.set(req).catch(function (e) { console.warn('[auth-gate] gameAccess request failed', e); });
+            if (v && typeof v === 'object') {
+              var upd = { status: 'pending' };
+              if (!v.t) upd.t = Date.now();
+              if (!v.name && u.displayName) upd.name = String(u.displayName).slice(0, 80);
+              if (!v.email && u.email) upd.email = String(u.email).slice(0, 120);
+              if (window.CBSNet) CBSNet.rtUpdate('gameAccess/' + u.uid, upd, 8000).catch(function (e) { console.warn('[auth-gate] gameAccess update failed', e); });
+              else if (ref) ref.update(upd).catch(function (e) { console.warn('[auth-gate] gameAccess update failed', e); });
+            } else {
+              var req = { status: 'pending', name: String(u.displayName || '').slice(0, 80), email: String(u.email || '').slice(0, 120), t: Date.now() };
+              if (window.CBSNet) CBSNet.rtSet('gameAccess/' + u.uid, req, 8000).catch(function (e) { console.warn('[auth-gate] gameAccess request failed', e); });
+              else if (ref) ref.set(req).catch(function (e) { console.warn('[auth-gate] gameAccess request failed', e); });
+            }
             if (!pollId && window.CBSNet) {
               pollId = setInterval(function () {
                 if (state.status !== 'pending' || state.user !== u) { stopPoll(); return; }

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=820">
+<meta name="robots" content="noindex, nofollow">
+<meta name="author" content="Cakebread Science">
+<link rel="icon" type="image/png" href="/favicon.png">
+<title>2c1 · Current, Voltage and Resistance</title>
+<link rel="stylesheet" href="../../../../css/physics.css">
+<link rel="stylesheet" href="../../../../css/print-sheet.css">
+<style>
+  .ps .grid td.ka { color: var(--ps-answer); font-weight: bold; background: var(--ps-answer-bg); }
+  .ps .grid td.ex, .ps .ex { color: var(--ps-example); font-style: italic; }
+  .ps .grid td.l, .ps .grid th.l { text-align: left; }
+  .ps .rule { font-size: 9.4pt; line-height: 1.32; }
+  .ps .rule b { color: var(--primary-color); }
+  .ps .bank { display: inline-block; border: 1px solid var(--accent-border); background: var(--accent-lighter); padding: .35mm 2mm; margin: .4mm .5mm; font-weight: bold; font-size: 8.9pt; }
+  .ps .gap { display: inline-block; border-bottom: 1px solid #111; width: 24mm; }
+  .ps .gap.s { width: 14mm; } .ps .gap.l { width: 38mm; }
+  .ps .fill { line-height: 2.0; font-size: 9.8pt; }
+  .ps .fig { text-align: center; margin: 1mm 0; }
+  .ps .q2 { margin-top: 1.5mm; font-size: 9.7pt; }
+  .ps .qn { font-weight: bold; color: var(--primary-color); }
+  .ps .example { border: 1.5px solid var(--ps-example); border-radius: 1.8mm; padding: 1.3mm 2.8mm; color: #111; font-size: 9.2pt; margin: 1.2mm 0; }
+  .ps .example .t { font-weight: bold; font-size: 8.6pt; text-transform: uppercase; letter-spacing: .5px; color: var(--ps-example); }
+  .ps .mk { float: right; font-size: 8.5pt; color: #333; font-weight: bold; }
+  .ps .grid.h7 td { height: 7mm; } .ps .grid.h8 td { height: 8mm; } .ps .grid.h9 td { height: 9mm; } .ps .grid.h10 td { height: 10mm; } .ps .grid.h12 td { height: 12mm; }
+  .ps .lines-b i { display: block; height: 6.6mm; border-bottom: 1px dotted #555; }
+  .ps .lines-b.grow { flex: 1 1 0; min-height: 13mm; overflow: hidden; }
+  .ps .mistake.grow { flex: 1 1 auto; display: flex; flex-direction: column; }
+  .ps .mistake.grow .lines-b { flex: 1 1 0; min-height: 13mm; overflow: hidden; }
+  .ps .work.grow { flex: 1 1 auto; min-height: 22mm; }
+  .ps .pill-choice { border: 1px solid #777; padding: 0 2mm; border-radius: 3mm; display: inline-block; margin: 0 .5mm; }
+</style>
+</head>
+<body class="ps">
+<div class="screen-links"><a href="../../ks4.html">← KS4 worksheets</a><a href="2c1_current_voltage_resistance_sa_ms.html">Mark scheme →</a><span class="review-chip"></span></div>
+
+<!-- ================= SIDE 1 ================= -->
+<div class="page">
+  <div class="header">
+    <div class="titles">
+      <h1>2c1 · Current, Voltage and Resistance</h1>
+      <div class="ps-sub">IGCSE Edexcel Physics · KS4 · <span class="ctag">Single Award</span></div>
+      <div class="ps-spec">2.9, 2.10, 2.12–2.14, 2.16 · V = I × R, Q = I × t, I–V graphs, thermistors and LDRs</div>
+    </div>
+    <div class="name">Name: <span></span></div>
+  </div>
+
+  <div class="reminder">
+    <div class="title">Equations to learn</div>
+    <div class="rule"><b>V = I × R</b> &nbsp; (I = V ÷ R &nbsp;·&nbsp; R = V ÷ I) &nbsp;&nbsp;|&nbsp;&nbsp; <b>Q = I × t</b> &nbsp; (Q in coulombs C, I in A, t in s)</div>
+  </div>
+  <h2>A &nbsp;Fill in the table <small>use V = I × R (worked first row)</small></h2>
+  <table class="grid h8">
+    <tr><th></th><th>Voltage V (V)</th><th>Current I (A)</th><th>Resistance R (Ω)</th></tr>
+    <tr><td class="ex">e.g.</td><td class="ex">12</td><td class="ex">2.0</td><td class="ex">12 ÷ 2.0 = 6.0</td></tr>
+    <tr><td>1</td><td></td><td>3.0</td><td>5.0</td></tr>
+    <tr><td>2</td><td>9.0</td><td>1.5</td><td></td></tr>
+    <tr><td>3</td><td>24</td><td></td><td>8.0</td></tr>
+    <tr><td>4</td><td>6.0</td><td>0.20</td><td></td></tr>
+  </table>
+
+  <h2>B &nbsp;Charge and current <small>use Q = I × t</small></h2>
+  <div class="two">
+    <div><span class="qn">1.</span> A current of 2.0 A flows for 30 s. Calculate the charge Q.<div class="work" style="height:13mm"></div><div class="final">Q = <span></span> C</div></div>
+    <div><span class="qn">2.</span> 120 C of charge passes a point in 40 s. Calculate the current I.<div class="work" style="height:13mm"></div><div class="final">I = <span></span> A</div></div>
+  </div>
+
+  <h2>C &nbsp;Match the I–V graph <small>word bank below</small></h2>
+  <div style="margin:1mm 0"><span class="bank">Fixed resistor (constant temp)</span><span class="bank">Filament lamp</span><span class="bank">Diode</span></div>
+  <table class="grid h8">
+    <tr><th class="l">Graph shape</th><th class="l">Component</th></tr>
+    <tr><td class="l">Straight line through the origin (0, 0)</td><td></td></tr>
+    <tr><td class="l">S-shaped curve that flattens at higher voltages</td><td></td></tr>
+    <tr><td class="l">Zero current in reverse, rises steeply in one direction</td><td></td></tr>
+  </table>
+  <div class="foot">Side 1 of 2 · Turn over →</div>
+</div>
+
+<!-- ================= SIDE 2 ================= -->
+<div class="page">
+
+  <h2>D &nbsp;Sensors: circle the correct word</h2>
+  <div class="fill">
+    1. When light shines brighter on an <b>LDR</b>, its resistance <span class="pill-choice">increases</span> / <span class="pill-choice">decreases</span>.<br>
+    2. When a <b>thermistor</b> gets hotter, its resistance <span class="pill-choice">increases</span> / <span class="pill-choice">decreases</span>.<br>
+    3. An <b>LED</b> lights up to show that <span class="pill-choice">current</span> / <span class="pill-choice">resistance</span> is flowing in the circuit.<br>
+    4. Changing the length of wire in a <b>variable resistor</b> changes the <span class="pill-choice">voltage of the cell</span> / <span class="pill-choice">current in the circuit</span>.
+  </div>
+
+  <h2>E &nbsp;Reading an I–V graph</h2>
+  <div class="fig"><svg viewBox="0 0 320 260" xmlns="http://www.w3.org/2000/svg" style="width:86mm;height:auto;max-height:46mm;display:block;margin:0 auto"><line x1="20" y1="130" x2="300" y2="130" stroke="#111" stroke-width="1.6"/><line x1="160" y1="20" x2="160" y2="240" stroke="#111" stroke-width="1.6"/><text x="298" y="122" font-size="13" text-anchor="end" font-weight="700" style="font-family:Barlow,Arial,sans-serif">V</text><text x="168" y="30" font-size="13" text-anchor="start" font-weight="700" style="font-family:Barlow,Arial,sans-serif">I</text><line x1="60" y1="127" x2="60" y2="133" stroke="#111"/><line x1="157" y1="230" x2="163" y2="230" stroke="#111"/><line x1="85" y1="127" x2="85" y2="133" stroke="#111"/><line x1="157" y1="205" x2="163" y2="205" stroke="#111"/><line x1="110" y1="127" x2="110" y2="133" stroke="#111"/><line x1="157" y1="180" x2="163" y2="180" stroke="#111"/><line x1="135" y1="127" x2="135" y2="133" stroke="#111"/><line x1="157" y1="155" x2="163" y2="155" stroke="#111"/><line x1="185" y1="127" x2="185" y2="133" stroke="#111"/><line x1="157" y1="105" x2="163" y2="105" stroke="#111"/><line x1="210" y1="127" x2="210" y2="133" stroke="#111"/><line x1="157" y1="80" x2="163" y2="80" stroke="#111"/><line x1="235" y1="127" x2="235" y2="133" stroke="#111"/><line x1="157" y1="55" x2="163" y2="55" stroke="#111"/><line x1="260" y1="127" x2="260" y2="133" stroke="#111"/><line x1="157" y1="30" x2="163" y2="30" stroke="#111"/><polyline points="40.0,130.0 41.0,130.0 42.0,130.0 43.0,130.0 44.0,130.0 45.0,130.0 46.0,130.0 47.0,130.0 48.0,130.0 49.0,130.0 50.0,130.0 51.0,130.0 52.0,130.0 53.0,130.0 54.0,130.0 55.0,130.0 56.0,130.0 57.0,130.0 58.0,130.0 59.0,130.0 60.0,130.0 61.0,130.0 62.0,130.0 63.0,130.0 64.0,130.0 65.0,130.0 66.0,130.0 67.0,130.0 68.0,130.0 69.0,130.0 70.0,130.0 71.0,130.0 72.0,130.0 73.0,130.0 74.0,130.0 75.0,130.0 76.0,130.0 77.0,130.0 78.0,130.0 79.0,130.0 80.0,130.0 81.0,130.0 82.0,130.0 83.0,130.0 84.0,130.0 85.0,130.0 86.0,130.0 87.0,130.0 88.0,130.0 89.0,130.0 90.0,130.0 91.0,130.0 92.0,130.0 93.0,130.0 94.0,130.0 95.0,130.0 96.0,130.0 97.0,130.0 98.0,130.0 99.0,130.0 100.0,130.0 101.0,130.0 102.0,130.0 103.0,130.0 104.0,130.0 105.0,130.0 106.0,130.0 107.0,130.0 108.0,130.0 109.0,130.0 110.0,130.0 111.0,130.0 112.0,130.0 113.0,130.0 114.0,130.0 115.0,130.0 116.0,130.0 117.0,130.0 118.0,130.0 119.0,130.0 120.0,130.0 121.0,130.0 122.0,130.0 123.0,130.0 124.0,130.0 125.0,130.0 126.0,130.0 127.0,130.0 128.0,130.0 129.0,130.0 130.0,130.0 131.0,130.0 132.0,130.0 133.0,130.0 134.0,130.0 135.0,130.0 136.0,130.0 137.0,130.0 138.0,130.0 139.0,130.0 140.0,130.0 141.0,130.0 142.0,130.0 143.0,130.0 144.0,130.0 145.0,130.0 146.0,130.0 147.0,130.0 148.0,130.0 149.0,130.0 150.0,130.0 151.0,130.0 152.0,130.0 153.0,130.0 154.0,130.0 155.0,130.0 156.0,130.0 157.0,130.0 158.0,130.0 159.0,130.0 160.0,130.0 161.0,130.0 162.0,130.0 163.0,130.0 164.0,130.0 165.0,130.0 166.0,130.0 167.0,130.0 168.0,130.0 169.0,130.0 170.0,130.0 171.0,130.0 172.0,130.0 173.0,130.0 174.0,130.0 175.0,130.0 176.0,130.0 177.0,130.0 178.0,130.0 179.0,130.0 180.0,130.0 181.0,130.0 182.0,130.0 183.0,130.0 184.0,130.0 185.0,130.0 186.0,130.0 187.0,130.0 188.0,130.0 189.0,130.0 190.0,130.0 191.0,130.0 192.0,130.0 193.0,130.0 194.0,130.0 195.0,130.0 196.0,130.0 197.0,130.0 198.0,130.0 199.0,130.0 200.0,130.0 201.0,130.0 202.0,130.0 203.0,130.0 204.0,130.0 205.0,130.0 206.0,130.0 207.0,130.0 208.0,130.0 209.0,130.0 210.0,130.0 211.0,130.0 212.0,130.0 213.0,130.0 214.0,130.0 215.0,130.0 216.0,126.0 217.0,122.0 218.0,118.0 219.0,114.0 220.0,110.0 221.0,106.0 222.0,102.0 223.0,98.0 224.0,94.0 225.0,90.0 226.0,86.0 227.0,82.0 228.0,78.0 229.0,74.0 230.0,70.0 231.0,66.0 232.0,62.0 233.0,58.0 234.0,54.0 235.0,50.0 236.0,46.0 237.0,42.0 238.0,38.0 239.0,34.0 240.0,30.0 241.0,26.0" fill="none" stroke="#dc2626" stroke-width="2.4"/></svg></div>
+  <div class="fill">
+    1. As voltage increases across a filament lamp, the lamp gets <span class="gap s"></span>.<br>
+    2. This makes the lamp’s resistance <span class="pill-choice">increase</span> / <span class="pill-choice">decrease</span> / <span class="pill-choice">stay the same</span>.
+  </div>
+
+  <h2>F &nbsp;True or false? Fix the false ones</h2>
+  <div class="mistake">
+    <div>1. A diode lets current flow equally well in both directions. &nbsp; <b>T / F</b> &nbsp; Fix: <span class="gap l"></span></div>
+    <div style="margin-top:2mm">2. In a metal wire, electric current is a flow of electrons. &nbsp; <b>T / F</b> &nbsp; Fix: <span class="gap l"></span></div>
+    <div style="margin-top:2mm">3. Increasing the resistance of a circuit (same battery) increases the current. &nbsp; <b>T / F</b> &nbsp; Fix: <span class="gap l"></span></div>
+  </div>
+  <div class="foot">Side 2 of 2</div>
+</div>
+<script src="/js/home-link.js" data-back="/printables/worksheets/science.html#ks4" data-back-label="Science worksheets"></script>
+<script src="/printables/worksheets/sheet-links.js" defer></script>
+</body>
+</html>

@@ -176,9 +176,9 @@ window.BL_LIVE = (() => {
     },
     {
       scene: '⚡ Electrical Circuit Overheating',
-      q: 'A filament lamp circuit starts getting unusually warm while you pause to write down a result. What is the best practical habit?',
+      q: 'A fixed-resistor circuit starts getting unusually warm while you pause to write down a result. What is the best practical habit?',
       opts: [
-        { t: 'Switch off the power supply between readings so resistance doesn\'t drift with heating', ok: true },
+        { t: 'Switch off the power supply between readings so temperature stays constant', ok: true },
         { t: 'Turn the voltage up to maximum so it reaches steady temperature faster', ok: false },
         { t: 'Pour cold water over the variable resistor to cool it down', ok: false }
       ],
@@ -187,17 +187,21 @@ window.BL_LIVE = (() => {
   ];
 
   async function grantRoamerPrize(win, rm, ctx, summaryHtml) {
+    if (ctx._roamerPrized) return;
+    ctx._roamerPrized = true;
     const { S, ADV, BL, QE, ADV_ITEMS, coinsX, ui, persist, LOG, renderAll } = ctx;
+    const isSh = () => (ctx.isShared ? ctx.isShared() : ctx.shared);
+    if (!isSh() || !ctx.isActiveTab()) { ctx._roamerPrized = false; return; }
     const lvl = ADV.stats().l;
     let got = [];
     if (win) {
       const coins = coinsX(Math.min(60, 15 + lvl * 2));
       S.coins = S.coins + coins;
       got.push(`${ui('coin', 15)} ${coins} coins`);
-      const bk = Object.keys(BL.BREWS), nb = Math.random() < .35 ? 2 : 1;
+      const nb = Math.random() < .35 ? 2 : 1;
       for (let n = 0; n < nb; n++) {
-        const b = bk[Math.floor(Math.random() * bk.length)];
-        S.brews[b] = (S.brews[b] || 0) + 1;
+        const b = BL.pickBrew ? BL.pickBrew(0.08) : 'slushie';
+        S.brews[b] = Math.min(99, (S.brews[b] || 0) + 1);
         got.push(`${ui(BL.BREWS[b].px, 15)} ${BL.BREWS[b].name}`);
       }
       if (Math.random() < .12) {
@@ -209,12 +213,12 @@ window.BL_LIVE = (() => {
           got.push(`${ui('chest', 15)} ${esc(it.name)}`);
         }
       }
-      QE.tally('wrestle_win');
+      QE.tally(rm && rm.id === 'flex' ? 'wrestle_win' : 'roam_win');
       if (QE.mark && rm && rm.id) QE.mark('roam:' + rm.id);
       LOG('•', `Passed ${rm.name}'s challenge: ${got.map(g => g.replace(/<[^>]+>/g, '').trim()).join(', ')}`);
     } else {
       S.coins = S.coins + 3;
-      QE.tally('wrestle_loss');
+      QE.tally(rm && rm.id === 'flex' ? 'wrestle_loss' : 'roam_loss');
       LOG('•', `Tried ${rm.name}'s challenge (+3 coins)`);
     }
     QE.gameChanged();
@@ -237,10 +241,13 @@ window.BL_LIVE = (() => {
   async function runRoamer(ctx) {
     const rm = (ctx.roamerOverride && ROAMERS.find(r => r.id === ctx.roamerOverride)) || todayRoamer(ctx.QE.TODAY);
     if (rm.id === 'flex') return ctx.wrestle();
-    const { S, QE, shared, isActiveTab, roamK, toast, persist, renderAll } = ctx;
-    if (!shared || !isActiveTab() || roamerBusy || S.wrestleDay === QE.TODAY) return;
+    const { S, QE, isActiveTab, roamK, toast, persist, renderAll } = ctx;
+    const isSh = () => (ctx.isShared ? ctx.isShared() : ctx.shared);
+    if (!isSh() || !isActiveTab() || roamerBusy || S.wrestleDay === QE.TODAY) return;
     if (S.at !== roamK()) { toast(`<b>${esc(rm.name)}</b> just wandered onto a nearby square — catch up!`); renderAll(); return; }
     roamerBusy = true;
+    const prevWrestleDay = S.wrestleDay;
+    ctx._roamerPrized = false;
     let lockedOk = false;
     try {
       S.wrestleDay = QE.TODAY;
@@ -248,7 +255,7 @@ window.BL_LIVE = (() => {
     } finally {
       roamerBusy = false;
     }
-    if (!lockedOk) { S.wrestleDay = null; renderAll(); return; }
+    if (!lockedOk) { S.wrestleDay = prevWrestleDay; renderAll(); return; }
 
     QE.busy = true;
     const body = document.getElementById('dunBody'), m = document.getElementById('dunModal');
@@ -272,6 +279,7 @@ window.BL_LIVE = (() => {
           </div>
           <div id="wrFb"></div>`;
         body.querySelectorAll('[data-dv]').forEach(b => b.onclick = () => {
+          if (!isSh() || !isActiveTab()) return;
           const pickedValid = b.dataset.dv === '1', ok = pickedValid === cur.valid;
           body.querySelectorAll('[data-dv]').forEach(x => { x.disabled = true; if ((x.dataset.dv === '1') === cur.valid) x.classList.add('right'); });
           if (!ok) b.classList.add('wrong');
@@ -280,9 +288,10 @@ window.BL_LIVE = (() => {
           const done = idx >= picks.length;
           document.getElementById('wrFb').innerHTML = `<div class="dx"><b class="${ok ? 'good' : 'bad'}">${ok ? 'Sharp eye!' : 'Dave nearly had you!'}</b> ${esc(cur.why)}</div>
             <button class="btn gold" id="wrNext">${done ? 'See verdict →' : 'Next bottle →'}</button>`;
-          document.getElementById('wrNext').onclick = () => done
-            ? grantRoamerPrize(score >= 2, rm, ctx, `<p>${score >= 2 ? `You spotted <b>${score}/3</b> of Dave's claims! He grumbles, tips his purple hat, and hands over the genuinely good brews from his inside pocket.` : `You only spotted <b>${score}/3</b> — Dave snaps his trench coat shut with a wink and vanishes behind a hedge.`}</p>`)
-            : draw();
+          document.getElementById('wrNext').onclick = ev => {
+            if (done) { ev.currentTarget.disabled = true; grantRoamerPrize(score >= 2, rm, ctx, `<p>${score >= 2 ? `You spotted <b>${score}/3</b> of Dave's claims! He grumbles, tips his purple hat, and hands over the genuinely good brews from his inside pocket.` : `You only spotted <b>${score}/3</b> — Dave snaps his trench coat shut with a wink and vanishes behind a hedge.`}</p>`); }
+            else draw();
+          };
           document.getElementById('wrNext').focus();
         });
       };
@@ -325,6 +334,7 @@ window.BL_LIVE = (() => {
         if (vc) vc.onclick = () => { picked.clear(); capHint = ''; draw(); };
         const vb = document.getElementById('vVerify');
         if (vb) vb.onclick = () => {
+          if (!isSh() || !isActiveTab() || submitted) return;
           submitted = true;
           let exact = true, rightHits = 0;
           tiles.forEach((t, i) => {
@@ -335,7 +345,7 @@ window.BL_LIVE = (() => {
           draw();
           document.getElementById('wrFb').innerHTML = `<div class="dx"><b class="${win ? 'good' : 'bad'}">${exact ? 'BEEP-BOOP! 100% HUMAN SCIENTIST VERIFIED!' : win ? 'CLOSE ENOUGH — VERIFICATION ACCEPTED (3/4)!' : 'ACCESS DENIED! CAPTCHA FAILED.'}</b> ${esc(pz.why)}</div>
             <button class="btn gold" id="wrNext">Collect machine output →</button>`;
-          document.getElementById('wrNext').onclick = () => grantRoamerPrize(win, rm, ctx, `<p>${win ? 'V.E.N.D.-0\'s brass flap clunks open with a proud chime, dispensing coins and vintage brews!' : 'V.E.N.D.-0 prints a tiny paper receipt reading "REVISE & RETRY TOMORROW" and clanks away across the grass.'}</p>`);
+          document.getElementById('wrNext').onclick = ev => { ev.currentTarget.disabled = true; grantRoamerPrize(win, rm, ctx, `<p>${win ? 'V.E.N.D.-0\'s brass flap clunks open with a proud chime, dispensing coins and vintage brews!' : 'V.E.N.D.-0 prints a tiny paper receipt reading "REVISE & RETRY TOMORROW" and clanks away across the grass.'}</p>`); };
           document.getElementById('wrNext').focus();
         };
       };
@@ -358,6 +368,7 @@ window.BL_LIVE = (() => {
           <div class="dopts">${opts.map((o, j) => `<button class="dopt" data-sf="${j}">${esc(o.t)}</button>`).join('')}</div>
           <div id="wrFb"></div>`;
         body.querySelectorAll('[data-sf]').forEach(b => b.onclick = () => {
+          if (!isSh() || !isActiveTab()) return;
           const j = +b.dataset.sf, ok = !!(opts[j] && opts[j].ok);
           body.querySelectorAll('[data-sf]').forEach((x, xi) => { x.disabled = true; if (opts[xi] && opts[xi].ok) x.classList.add('right'); });
           if (!ok) b.classList.add('wrong');
@@ -366,9 +377,10 @@ window.BL_LIVE = (() => {
           const done = idx >= picks.length;
           document.getElementById('wrFb').innerHTML = `<div class="dx"><b class="${ok ? 'good' : 'bad'}">${ok ? '✓ Regulation Approved!' : '✗ FWEET! Safety Violation!'}</b> ${esc(cur.why)}</div>
             <button class="btn gold" id="wrNext">${done ? 'Inspection report →' : 'Next bench →'}</button>`;
-          document.getElementById('wrNext').onclick = () => done
-            ? grantRoamerPrize(score >= 2, rm, ctx, `<p>${score >= 2 ? `<b>${score}/3 PASSED!</b> Sergeant Safety stamps your clipboard in emerald green and salutes crisply.` : `Only <b>${score}/3</b> passed — Sergeant Safety hands you a bright yellow safety leaflet and marches off.`}</p>`)
-            : draw();
+          document.getElementById('wrNext').onclick = ev => {
+            if (done) { ev.currentTarget.disabled = true; grantRoamerPrize(score >= 2, rm, ctx, `<p>${score >= 2 ? `<b>${score}/3 PASSED!</b> Sergeant Safety stamps your clipboard in emerald green and salutes crisply.` : `Only <b>${score}/3</b> passed — Sergeant Safety hands you a bright yellow safety leaflet and marches off.`}</p>`); }
+            else draw();
+          };
           document.getElementById('wrNext').focus();
         });
       };
@@ -382,7 +394,7 @@ window.BL_LIVE = (() => {
     if (k === MINE && S.under) return; // Mine bottom treasure only pays out once
     if (k === MINE) { S.under = true; D.broke = true; }
     const b = Math.random() < .5 ? 'fizz' : 'aura';
-    S.brews[b] = (S.brews[b] || 0) + 1;
+    S.brews[b] = Math.min(99, (S.brews[b] || 0) + 1);
     D.got.push(`${ui(BL.BREWS[b].px, 15)} ${BL.BREWS[b].name}`);
     const pool = ADV_ITEMS.filter(i => ['common', 'uncommon'].includes(i.r) && i.from !== 'Starter outfit' && !i.dark && !i.exp && !(QE.game.bag || []).includes(i.id));
     if (pool.length) {
@@ -396,6 +408,8 @@ window.BL_LIVE = (() => {
   }
 
   async function finishInteractive(D, won, reasonHtml, ctx) {
+    if (D.finished) return;
+    D.finished = true;
     const { S, QE, ADV, P, k, MINE, persist, renderAll, LOG, BL } = ctx;
     if (D.coins > 0) S.coins += D.coins;
     QE.gameChanged();
@@ -424,7 +438,8 @@ window.BL_LIVE = (() => {
 
   /* Helper: ask a single real IGCSE question from ctx.nextQ() inside #dunBody */
   function askRealQ(q, headerHtml, ctx, onDone) {
-    const { QE, S, DQ, lvLabel, shared, isActiveTab, persist } = ctx;
+    const { QE, S, DQ, lvLabel, isActiveTab, persist } = ctx;
+    const isSh = () => (ctx.isShared ? ctx.isShared() : ctx.shared);
     const body = document.getElementById('dunBody');
     let opts = q.tf !== undefined ? [['True', q.tf === true], ['False', q.tf === false]] : sh(q.o.map((o, j) => [o, j === 0]));
     if (q.svg && typeof DQ !== 'undefined') opts = DQ.order(opts, o => o[0]).opts;
@@ -435,7 +450,7 @@ window.BL_LIVE = (() => {
       <div class="dopts">${opts.map(([t], j) => `<button class="dopt" data-idx="${j}">${nuc(t)}</button>`).join('')}</div>
       <div id="dunFb"></div>`;
     body.querySelectorAll('.dopt').forEach(b => b.onclick = () => {
-      if (!shared || !isActiveTab()) return;
+      if (!isSh() || !isActiveTab()) return;
       const idx = +b.dataset.idx, ok = !!(opts[idx] && opts[idx][1]);
       body.querySelectorAll('.dopt').forEach((o, j) => { o.disabled = true; if (opts[j] && opts[j][1]) o.classList.add('right'); });
       if (!ok) b.classList.add('wrong');
@@ -474,7 +489,7 @@ window.BL_LIVE = (() => {
     const shaftVisual = () => `<div style="background:${cfg.bg};border:2px solid ${cfg.border};padding:8px;margin-bottom:8px;border-radius:4px">
       <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;margin-bottom:6px;flex-wrap:wrap;gap:6px">
         <span><b>${cfg.icon} ${cfg.stageWord} ${D.floor + 1}/${NF}:</b> ${esc(P.rooms[D.floor])}</span>
-        <span><b>${cfg.lifeWord}:</b> ${'❤️'.repeat(D.rope)}${'🖤'.repeat(2 - D.rope)}${D.shield > 0 ? ` · <b style="color:#fde047">🛡️${D.shield}</b>` : ''} · <b>Unbanked Bag:</b> <span style="color:#fde047">🪙 ${D.bag}c</span> (${MULT[D.floor]}×)</span>
+        <span><b>${cfg.lifeWord}:</b> ${'❤️'.repeat(Math.max(0, Math.min(2, D.rope)))}${'🖤'.repeat(Math.max(0, 2 - Math.max(0, Math.min(2, D.rope))))}${D.shield > 0 ? ` · <b style="color:#fde047">🛡️${D.shield}</b>` : ''} · <b>Unbanked Bag:</b> <span style="color:#fde047">🪙 ${D.bag}c</span> (${MULT[D.floor]}×)</span>
       </div>
       <div style="display:grid;grid-template-columns:repeat(${NF},minmax(0,1fr));gap:4px">
         ${P.rooms.map((rm, i) => {
@@ -496,9 +511,19 @@ window.BL_LIVE = (() => {
           <button type="button" class="btn gold" id="digBtn">${cfg.goIcon} ${cfg.goVerb} ${cfg.stageWord} ${D.floor + 1} (${D.floor === NF - 1 ? `3 Qs · ${cfg.finalLabel}` : `2 Qs · ${MULT[D.floor]}×`}${digBonus})</button>
           ${seamEv && seamEv.type === 'pocket' && !seamUsed ? `<button type="button" class="btn alt" id="pocketBtn" style="background:#9333ea;color:#fff">🎲 Pry Glowing Side-Pocket?</button>` : ''}
           ${seamEv && seamEv.type === 'kit' && !seamUsed ? `<button type="button" class="btn alt" id="kitBtn" style="background:#2563eb;color:#fff">🧰 Grab Kit (+1 ❤️/🛡️)</button>` : ''}
-          ${D.bag > 0 ? `<button type="button" class="btn alt" id="bankBtn" style="background:#16a34a;color:#fff">${cfg.bankLbl} (Bank ${D.bag}c Safely)</button>` : ''}
+          ${D.bag > 0
+            ? `<button type="button" class="btn alt" id="bankBtn" style="background:#16a34a;color:#fff">${cfg.bankLbl} (Bank ${D.bag}c Safely)</button>`
+            : `<button type="button" class="btn alt" id="leaveBtn">🚪 Leave</button>`}
         </div>`;
       document.getElementById('digBtn').onclick = () => { seamBanner = ''; D.stepInDepth = 0; digNextQ(); };
+      if (document.getElementById('leaveBtn')) document.getElementById('leaveBtn').onclick = () => {
+        if (typeof ctx.close === 'function') ctx.close();
+        else {
+          m.classList.remove('on');
+          QE.busy = false;
+          if (typeof ctx.renderAll === 'function') ctx.renderAll();
+        }
+      };
       if (document.getElementById('pocketBtn')) document.getElementById('pocketBtn').onclick = () => {
         seamUsed = true;
         if (Math.random() < 0.60) {
@@ -686,7 +711,8 @@ window.BL_LIVE = (() => {
         }
       };
       document.getElementById('rlSafe').onclick = () => {
-        D.bag += coinsX(4); room.tone = 'info'; room.msg = `Played it safe & pocketed +4c. (Bag: ${D.bag}c)`;
+        const gained = coinsX(4);
+        D.bag += gained; room.tone = 'info'; room.msg = `Played it safe & pocketed +${gained}c. (Bag: ${D.bag}c)`;
         drawRoom();
       };
     };
@@ -827,7 +853,7 @@ window.BL_LIVE = (() => {
       const msgBd = room.tone === 'good' ? '#4ade80' : room.tone === 'danger' ? '#f87171' : '#facc15';
       body.innerHTML = `<h2 style="margin:0">${cfg.guardIcon} ${esc(P.name)} · Floor ${D.floor + 1}/${NF} (${esc(P.rooms[D.floor])})</h2>
         <div class="small" style="color:#d4d4d8;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin:4px 0 8px">
-          <span><b>Hearts:</b> ${'❤️'.repeat(D.hp)}${'🖤'.repeat(2 - D.hp)}${D.shield > 0 ? ` · <b style="color:#fde047">🛡️${D.shield}</b>` : ''} · <b>Bag:</b> <span style="color:#fde047">🪙 ${D.bag}c</span>${isHybrid ? ` (${MULT[D.floor]}×)` : ''}</span>
+          <span><b>Hearts:</b> ${'❤️'.repeat(Math.max(0, Math.min(2, D.hp)))}${'🖤'.repeat(Math.max(0, 2 - Math.max(0, Math.min(2, D.hp))))}${D.shield > 0 ? ` · <b style="color:#fde047">🛡️${D.shield}</b>` : ''} · <b>Bag:</b> <span style="color:#fde047">🪙 ${D.bag}c</span>${isHybrid ? ` (${MULT[D.floor]}×)` : ''}</span>
           <span>${room.myst ? `${room.myst.size} ❓ · ` : ''}${room.key ? (room.key.got ? `🗝️ ${cfg.keyName} Held` : `🗝️ Find ${cfg.keyName}`) : `${cfg.ropeIcon} ${cfg.ropeName} = Bank · 🪜 Deeper`}</span>
         </div>
         <div style="display:grid;grid-template-columns:repeat(5,minmax(44px,56px));max-width:310px;width:100%;gap:5px;justify-content:center;background:#09090b;padding:8px;border:2px solid ${cfg.frameBd};border-radius:6px;margin:6px auto;box-sizing:border-box">${cells.join('')}</div>
@@ -860,7 +886,8 @@ window.BL_LIVE = (() => {
       });
       if (document.getElementById('rmBank')) document.getElementById('rmBank').onclick = () => {
         D.coins = D.bag;
-        endRun(null, `<p>You exited via <b>${cfg.ropeIcon} ${cfg.ropeName}</b> out of ${esc(P.name)} with <b>${D.bag} coins</b> safely banked!</p>`);
+        const exitTxt = cfg.ropeName ? `<b>${cfg.ropeIcon || '🏃'} ${cfg.ropeName}</b>` : 'the entrance';
+        endRun(null, `<p>You exited via ${exitTxt} out of ${esc(P.name)} with <b>${D.bag} coins</b> safely banked!</p>`);
       };
       window._blRoomKey = e => {
         if (!m.classList.contains('on')) return cleanupKey();

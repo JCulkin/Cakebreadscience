@@ -479,6 +479,13 @@
                 "code": "MP2",
                 "text": "Cooling reduces kinetic energy so <b>intermolecular forces pull molecules together</b>"
               }
+            ],
+            "accept": [
+              "particles lose kinetic energy and come closer together"
+            ],
+            "reject": [
+              "solid or gas at −88 °C",
+              "new covalent bonds form between SiF₄ molecules"
             ]
           },
           "course": "SA+DA"
@@ -747,6 +754,273 @@
       "sa": false,
       "course": "DA",
       "marks": 7
+    },
+    {
+      "id": "C1g-07",
+      "title": "Structure, bonding and conductivity practical comparison of Substances X, Y and Z",
+      "spec": [
+        "C1.42",
+        "C1.48",
+        "C1.50",
+        "C1.51"
+      ],
+      "level": "stretch",
+      "stimulus": "The diagram compares the particle structures and physical properties of two unknown substances, <b>Substance X</b> and <b>Substance Y</b>. A student also investigates a dark grey solid rod, <b>Substance Z</b> (an allotrope of carbon), which melts above 3600 °C and conducts electricity when solid.",
+      "diagram": {
+        "source": "dg",
+        "maker": "bondtype",
+        "hard": true,
+        "seed": 1
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": [
+            "C1.42"
+          ],
+          "sa": true,
+          "ao": "AO2",
+          "kind": "chain",
+          "marks": 2,
+          "text": "Using the diagram, identify the structure of <b>Substance Y</b> and explain why it has a very high melting point of <b>801 °C</b>.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>Giant ionic lattice</b> held together by <b>strong electrostatic forces of attraction</b> between oppositely charged ions (+ and −)",
+                "link": "so…"
+              },
+              {
+                "code": "MP2",
+                "text": "A <b>large amount of thermal energy</b> is required to overcome these strong attractions on melting"
+              }
+            ],
+            "reject": [
+              "strong intermolecular forces",
+              "strong covalent bonds"
+            ]
+          },
+          "course": "SA+DA"
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": [
+            "C1.48",
+            "C1.51"
+          ],
+          "sa": false,
+          "ao": "AO2",
+          "kind": "chain",
+          "marks": 3,
+          "text": "Explain why <b>Substance X</b> has a very low boiling point (−34 °C) and does not conduct electricity, and predict how the boiling point of a similar simple molecular substance with a much <b>higher relative molecular mass (Mᵣ)</b> would compare.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Substance X is <b>simple molecular</b> with <b>weak intermolecular forces</b> (dashed lines) between molecules requiring little energy to overcome (strong covalent bonds inside molecules do not break)"
+              },
+              {
+                "code": "MP2",
+                "text": "Its neutral molecules contain <b>no free-moving ions or delocalised electrons</b> to carry electrical charge"
+              },
+              {
+                "code": "MP3",
+                "text": "A higher Mᵣ creates <b>stronger intermolecular forces</b>, requiring more thermal energy to overcome and giving a <b>higher boiling point</b>"
+              }
+            ],
+            "reject": [
+              "covalent bonds get weaker / break on boiling"
+            ]
+          },
+          "course": "DA"
+        },
+        {
+          "label": "c",
+          "command": "Evaluate",
+          "spec": [
+            "C1.50",
+            "C1.51"
+          ],
+          "sa": false,
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 2,
+          "text": "A student tests solid samples of <b>Substance Y</b> and <b>Substance Z (graphite)</b> in a simple circuit with a cell and bulb. Explain how this room-temperature conductivity test distinguishes <b>Substance Z</b> from <b>Substance Y</b>, and explain why repeating the test on <b>molten</b> samples confirms Substance Y is ionic rather than diamond.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>Room temperature (solid):</b> Substance Z (<b>graphite</b>) lights the bulb because each C forms 3 bonds leaving <b>delocalised electrons</b> free to move, whereas solid Substance Y does not conduct (ions are fixed in place)"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Molten:</b> Substance Y conducts (lights the bulb) because its <b>ions are now free to move</b> and carry charge, whereas diamond has no delocalised electrons or ions and never conducts"
+              }
+            ],
+            "reject": [
+              "free electrons carry charge in molten Substance Y",
+              "free ions carry charge in graphite"
+            ]
+          },
+          "course": "DA"
+        }
+      ],
+      "sa": true,
+      "course": "MIXED",
+      "marks": 7
+    },
+    {
+      "id": "C1g-08",
+      "title": "Evaluating structure, bonding and physical properties across four covalent substances",
+      "spec": [
+        "C1.45",
+        "C1.46",
+        "C1.48",
+        "C1.50",
+        "C1.51"
+      ],
+      "level": "stretch",
+      "stimulus": "Four covalent substances (<b>P, Q, R and S</b>) are tested in a materials laboratory. Three are allotropes of pure carbon and one is carbon dioxide.",
+      "table": {
+        "headers": [
+          "Substance",
+          "Sublimation / melting point (°C)",
+          "Hardness / texture",
+          "Electrical conductivity of solid"
+        ],
+        "rows": [
+          [
+            "P",
+            "−78 (sublimes)",
+            "Gas at room temperature",
+            "Does not conduct"
+          ],
+          [
+            "Q",
+            "600 (sublimes)",
+            "Soft slippery powder",
+            "Very poor conductor"
+          ],
+          [
+            "R",
+            "3650",
+            "Soft, slippery layered solid",
+            "Good conductor"
+          ],
+          [
+            "S",
+            "3800",
+            "Extremely hard transparent crystal",
+            "Does not conduct"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": [
+            "C1.45",
+            "C1.46"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Define a <b>covalent bond</b> in terms of electrostatic attraction, and state how many pairs of electrons are shared in one molecule of <b>carbon dioxide (CO₂)</b>.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Strong <b>electrostatic attraction between a shared pair of electrons and the nuclei</b> of the two bonded atoms"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>4 shared pairs</b> of electrons in total (two C=O double bonds, 2 pairs per double bond)"
+              }
+            ],
+            "accept": [
+              "8 shared electrons in total"
+            ],
+            "reject": [
+              "attraction between positive and negative ions",
+              "2 shared pairs in total"
+            ],
+            "ignore": [
+              "lone pairs on oxygen"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Evaluate",
+          "spec": [
+            "C1.48",
+            "C1.50",
+            "C1.51"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 6,
+          "text": "Identify <b>P, Q, R and S</b> (choosing from <b>diamond, graphite, C₆₀ fullerene and carbon dioxide</b>), and use structure and bonding to explain the differences in <b>melting/sublimation point, hardness and electrical conductivity</b> across all four substances.",
+          "markScheme": {
+            "rule": "6 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Identifications: <b>P = carbon dioxide, Q = C₆₀ fullerene, R = graphite, S = diamond</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>P (CO₂) and Q (C₆₀) are simple molecular:</b> only <b>weak intermolecular forces</b> between molecules need overcoming (not covalent bonds), though larger C₆₀ molecules have stronger intermolecular forces than tiny CO₂ (600 °C vs −78 °C)"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>R (graphite) and S (diamond) are giant covalent lattices:</b> melting requires breaking <b>many strong covalent C–C bonds</b> throughout the lattice (3650–3800 °C)"
+              },
+              {
+                "code": "MP4",
+                "text": "<b>S (diamond) hardness & non-conduction:</b> each carbon forms <b>4 strong covalent bonds</b> in a rigid 3D lattice with <b>no delocalised electrons</b>"
+              },
+              {
+                "code": "MP5",
+                "text": "<b>R (graphite) softness:</b> each carbon forms <b>3 covalent bonds</b> in flat hexagonal layers with <b>weak forces between layers</b> so layers slide easily"
+              },
+              {
+                "code": "MP6",
+                "text": "<b>R (graphite) conductivity vs Q (C₆₀):</b> in graphite the 4th outer electron per carbon is <b>delocalised and free to move along the layers</b>, whereas in C₆₀ electrons cannot move freely between separate cage molecules"
+              }
+            ],
+            "accept": [
+              "weak van der Waals forces between layers/molecules"
+            ],
+            "reject": [
+              "covalent bonds break when CO₂ or C₆₀ sublimes",
+              "free ions conduct electricity in graphite"
+            ],
+            "ignore": [
+              "uses such as drill bits/lubricant unless linked to structure"
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 8
     }
   ]
 }

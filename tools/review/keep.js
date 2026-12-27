@@ -15,7 +15,7 @@ const args = process.argv.slice(2);
 const kind = args.shift();
 let why = '', remove = false; const ids = [];
 for (let i = 0; i < args.length; i++) { if (args[i] === '--why') why = args[++i] || ''; else if (args[i] === '--remove') remove = true; else ids.push(args[i]); }
-if (!['q', 'w', 'k'].includes(kind) || !ids.length) { console.error('usage: node tools/review/keep.js q|w|k <id…> [--why "…"] [--remove]'); process.exit(1); }
+if (!['q', 'w', 'k', 'fc'].includes(kind) || !ids.length) { console.error('usage: node tools/review/keep.js q|w|k|fc <id…> [--why "…"] [--remove]'); process.exit(1); }
 
 /* the same fingerprints as admin/review-lib.js */
 globalThis.window = globalThis;
@@ -27,14 +27,29 @@ vm.runInThisContext(fs.readFileSync(path.join(ROOT, 'js', 'key-words.js'), 'utf8
 vm.runInThisContext(fs.readFileSync(path.join(ROOT, 'admin', 'review-lib.js'), 'utf8'), { filename: 'review-lib.js' });
 const REVIEW = globalThis.REVIEW, QUESTIONS = vm.runInThisContext('QUESTIONS');
 
+const FC_BY_CID = {};
+if (kind === 'fc' && !remove) {
+  for (const deck of ['biology', 'chemistry', 'physics', 'physics-eqns']) {
+    const fp = path.join(ROOT, 'Flashcards', 'data', deck + '.json');
+    if (!fs.existsSync(fp)) continue;
+    for (const c of JSON.parse(fs.readFileSync(fp, 'utf8'))) {
+      FC_BY_CID[`${deck}_${c.id}`] = Object.assign({}, c, { deck });
+    }
+  }
+}
+
 const data = fs.existsSync(FILE) ? JSON.parse(fs.readFileSync(FILE, 'utf8')) : { q: {}, w: {} };
-data.q = data.q || {}; data.w = data.w || {}; data.k = data.k || {};
+data.q = data.q || {}; data.w = data.w || {}; data.k = data.k || {}; data.fc = data.fc || {};
 const today = new Date().toISOString().slice(0, 10);
 for (const id of ids) {
   if (remove) { delete data[kind][id]; console.log('removed', kind, id); continue; }
   if (kind === 'k') {
     if (!(globalThis.KEYWORDS || {})[id]) { console.error('no key words for', id); process.exitCode = 1; continue; }
     data.k[id] = { h: REVIEW.kHash(id), at: today, ...(why ? { why } : {}) };
+  } else if (kind === 'fc') {
+    const card = FC_BY_CID[id];
+    if (!card) { console.error('no flashcard with cid', id); process.exitCode = 1; continue; }
+    data.fc[id] = { h: REVIEW.fcHash(card), at: today, ...(why ? { why } : {}) };
   } else if (kind === 'q') {
     const q = QUESTIONS.find(x => x.id === id);
     if (!q) { console.error('no question with id', id); process.exitCode = 1; continue; }

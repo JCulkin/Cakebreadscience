@@ -78,7 +78,8 @@ async function getAccessToken(sa, fetchFn = fetch) {
     body: new URLSearchParams({
       grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer',
       assertion
-    })
+    }),
+    signal: AbortSignal.timeout(15000)
   });
   if (!res.ok) {
     const txt = await res.text().catch(() => '');
@@ -91,7 +92,7 @@ async function getAccessToken(sa, fetchFn = fetch) {
 
 async function rtdbGet(path, accessToken, fetchFn = fetch) {
   const url = `${RTDB_URL}/${path}.json?access_token=${encodeURIComponent(accessToken)}`;
-  const res = await fetchFn(url, { headers: { Accept: 'application/json' } });
+  const res = await fetchFn(url, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(15000) });
   if (!res.ok) {
     throw new Error(`RTDB read ${path} failed (HTTP ${res.status})`);
   }
@@ -111,21 +112,25 @@ function collectItems(assignMap, papersMap, todayYmd) {
   const upcoming = [];
 
   for (const [id, a] of Object.entries(assignMap || {})) {
-    if (!a || typeof a !== 'object' || a.archived || !a.due) continue;
-    const due = String(a.due).trim();
-    const kind = a.type === 'test' ? 'test' : a.type === 'spaced' ? 'spaced' : 'practise';
-    const line = `[${formatAudience(a)}] ${a.title || 'Untitled work'} (${kind})${a.note ? ' — ' + String(a.note).trim() : ''}`;
-    if (due === todayYmd) dueToday.push({ id, due, kind: 'work', line });
-    else if (due > todayYmd) upcoming.push({ id, due, kind: 'work', line });
+    try {
+      if (!a || typeof a !== 'object' || a.archived || !a.due) continue;
+      const due = String(a.due).trim();
+      const kind = a.type === 'test' ? 'test' : a.type === 'spaced' ? 'spaced' : 'practise';
+      const line = `[${formatAudience(a)}] ${a.title || 'Untitled work'} (${kind})${a.note ? ' — ' + String(a.note).trim() : ''}`;
+      if (due === todayYmd) dueToday.push({ id, due, kind: 'work', line });
+      else if (due > todayYmd) upcoming.push({ id, due, kind: 'work', line });
+    } catch (_) {}
   }
 
   for (const [id, p] of Object.entries(papersMap || {})) {
-    if (!p || typeof p !== 'object' || p.archived || !p.due || !p.title) continue;
-    const due = String(p.due).trim();
-    const subj = SUBJ_NAME[p.subj] || p.subj || 'Science';
-    const line = `[Y11 ${subj} Past Paper] ${p.title}${p.note ? ' — ' + String(p.note).trim() : ''}`;
-    if (due === todayYmd) dueToday.push({ id, due, kind: 'pastPaper', line });
-    else if (due > todayYmd) upcoming.push({ id, due, kind: 'pastPaper', line });
+    try {
+      if (!p || typeof p !== 'object' || p.archived || !p.due || !p.title) continue;
+      const due = String(p.due).trim();
+      const subj = SUBJ_NAME[p.subj] || p.subj || 'Science';
+      const line = `[Y11 ${subj} Past Paper] ${p.title}${p.note ? ' — ' + String(p.note).trim() : ''}`;
+      if (due === todayYmd) dueToday.push({ id, due, kind: 'pastPaper', line });
+      else if (due > todayYmd) upcoming.push({ id, due, kind: 'pastPaper', line });
+    } catch (_) {}
   }
 
   upcoming.sort((a, b) => a.due.localeCompare(b.due));
@@ -159,16 +164,23 @@ async function sendNtfy({ server, topic, token, title, body, tags, priority }, f
   const base = String(server || 'https://ntfy.sh').replace(/\/+$/, '');
   const cleanTopic = String(topic || '').trim().replace(/^\/+/, '');
   if (!cleanTopic) throw new Error('NTFY_TOPIC is empty');
-  const url = `${base}/${encodeURIComponent(cleanTopic)}`;
-  const headers = {
-    'Title': title,
-    'Tags': tags || 'books',
-    'Priority': priority || 'default',
-    'Click': ADMIN_URL,
-    'Content-Type': 'text/plain; charset=utf-8'
-  };
+  const prioMap = { min: 1, low: 2, default: 3, high: 4, urgent: 5, max: 5 };
+  const headers = { 'Content-Type': 'application/json; charset=utf-8' };
   if (token) headers['Authorization'] = `Bearer ${String(token).trim()}`;
-  const res = await fetchFn(url, { method: 'POST', headers, body });
+  const payload = JSON.stringify({
+    topic: cleanTopic,
+    title: String(title || 'Homework due today'),
+    message: String(body || ''),
+    tags: String(tags || 'books').split(',').map(s => s.trim()).filter(Boolean),
+    priority: prioMap[String(priority || 'default').toLowerCase()] || 3,
+    click: ADMIN_URL
+  });
+  const res = await fetchFn(base, {
+    method: 'POST',
+    headers,
+    body: payload,
+    signal: AbortSignal.timeout(15000)
+  });
   if (!res.ok) {
     const txt = await res.text().catch(() => '');
     throw new Error(`ntfy delivery failed (HTTP ${res.status}): ${txt.slice(0, 120)}`);

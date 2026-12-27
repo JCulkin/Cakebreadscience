@@ -7,15 +7,27 @@
     {
       "id": "P7c-01",
       "title": "Induced nuclear fission of uranium-235",
-      "spec": ["P7.17", "P7.18", "P7.19"],
+      "spec": [
+        "P7.17",
+        "P7.18",
+        "P7.19"
+      ],
       "level": "foundation",
       "stimulus": "The diagram shows what happens when a uranium-235 nucleus absorbs a slow-moving neutron inside a nuclear power station.",
-      "diagram": { "source": "dg", "maker": "fission", "hard": false, "seed": 1 },
+      "diagram": {
+        "source": "dg",
+        "maker": "fission",
+        "hard": false,
+        "seed": 1
+      },
       "parts": [
         {
           "label": "a",
           "command": "Describe",
-          "spec": ["P7.18", "P7.19"],
+          "spec": [
+            "P7.18",
+            "P7.19"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -26,16 +38,35 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "A U-235 nucleus absorbs a <b>slow-moving neutron</b>, making the nucleus unstable so it <b>splits</b>" },
-              { "code": "MP2", "text": "Produces <b>two smaller radioactive daughter nuclei</b> AND <b>2 or 3 neutrons</b>" },
-              { "code": "MP3", "text": "Releases a large amount of energy transferred into the <b>kinetic energy store</b> of the fission products" }
+              {
+                "code": "MP1",
+                "text": "A U-235 nucleus absorbs a <b>slow-moving neutron</b>, making the nucleus unstable so it <b>splits</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Produces <b>two smaller radioactive daughter nuclei</b> AND <b>2 or 3 neutrons</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "Releases a large amount of energy transferred into the <b>kinetic energy store</b> of the fission products"
+              }
+            ],
+            "accept": [
+              "splitting into two daughter nuclei, 2–3 neutrons and kinetic energy"
+            ],
+            "reject": [
+              "fission joins two small nuclei together (that is fusion)",
+              "atoms split instead of nuclei splitting"
             ]
           }
         },
         {
           "label": "b",
           "command": "State",
-          "spec": ["P7.17", "P7.19"],
+          "spec": [
+            "P7.17",
+            "P7.19"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -46,7 +77,17 @@
           "markScheme": {
             "rule": "1 mark",
             "points": [
-              { "code": "MP1", "text": "The <b>daughter nuclei</b> formed by fission are <b>strongly radioactive</b> (emitting ionising radiation and heat)" }
+              {
+                "code": "MP1",
+                "text": "The <b>daughter nuclei</b> formed by fission are <b>strongly radioactive</b> (emitting ionising radiation and heat)"
+              }
+            ],
+            "accept": [
+              "daughter products are highly radioactive and emit intense ionising radiation / heat"
+            ],
+            "reject": [
+              "water stops all neutrons chemically",
+              "spent rods are only hot, not radioactive"
             ]
           }
         }
@@ -59,15 +100,27 @@
     {
       "id": "P7c-02",
       "title": "Nuclear chain reactions, moderators, control rods and shielding",
-      "spec": ["P7.20", "P7.21", "P7.22"],
+      "spec": [
+        "P7.20",
+        "P7.21",
+        "P7.22"
+      ],
       "level": "core",
       "stimulus": "The diagram shows the main components inside the core of a nuclear fission reactor.",
-      "diagram": { "source": "dg", "maker": "fission", "hard": true, "seed": 1 },
+      "diagram": {
+        "source": "dg",
+        "maker": "fission",
+        "hard": true,
+        "seed": 1
+      },
       "parts": [
         {
           "label": "a",
           "command": "Explain",
-          "spec": ["P7.20", "P7.21"],
+          "spec": [
+            "P7.20",
+            "P7.21"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -78,17 +131,37 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "Neutrons released by one fission go on to <b>strike and split further U-235 nuclei</b>" },
-              { "code": "MP2", "text": "<b>Moderator (graphite/water)</b>: <b>slows down</b> fast neutrons (kinetic energy reduced by collisions) so U-235 nuclei can absorb them" },
-              { "code": "MP3", "text": "<b>Control rods (boron)</b>: raised or lowered to <b>absorb excess neutrons</b> so on average exactly 1 neutron per fission causes another fission" }
+              {
+                "code": "MP1",
+                "text": "Neutrons released by one fission go on to <b>strike and split further U-235 nuclei</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Moderator (graphite/water)</b>: <b>slows down</b> fast neutrons (kinetic energy reduced by collisions) so U-235 nuclei can absorb them"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Control rods (boron)</b>: raised or lowered to <b>absorb excess neutrons</b> so on average exactly 1 neutron per fission causes another fission"
+              }
             ],
-            "reject": ["control rods slow down neutrons", "moderator absorbs neutrons"]
+            "reject": [
+              "control rods slow down neutrons",
+              "moderator absorbs neutrons"
+            ],
+            "accept": [
+              "released neutrons trigger further fissions; moderator slows, control rods absorb"
+            ],
+            "ignore": [
+              "naming heavy water alongside graphite/water as moderator"
+            ]
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["P7.22"],
+          "spec": [
+            "P7.22"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -99,8 +172,21 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "To <b>absorb penetrating gamma rays and escaping neutrons</b> from the reactor core" },
-              { "code": "MP2", "text": "Protecting power-station workers and the surrounding environment from ionising radiation" }
+              {
+                "code": "MP1",
+                "text": "To <b>absorb penetrating gamma rays and escaping neutrons</b> from the reactor core"
+              },
+              {
+                "code": "MP2",
+                "text": "Protecting power-station workers and the surrounding environment from ionising radiation"
+              }
+            ],
+            "accept": [
+              "thick concrete/steel absorbs escaping gamma rays and neutrons to protect people"
+            ],
+            "reject": [
+              "concrete stops alpha particles only",
+              "shielding keeps heat inside to generate electricity"
             ]
           }
         }
@@ -113,14 +199,21 @@
     {
       "id": "P7c-03",
       "title": "Nuclear fusion in the core of stars",
-      "spec": ["P7.24", "P7.25", "P7.26"],
+      "spec": [
+        "P7.24",
+        "P7.25",
+        "P7.26"
+      ],
       "level": "core",
       "stimulus": "Inside the core of the Sun, hydrogen nuclei combine continuously to form helium nuclei.",
       "parts": [
         {
           "label": "a",
           "command": "State",
-          "spec": ["P7.17", "P7.25"],
+          "spec": [
+            "P7.17",
+            "P7.25"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -131,15 +224,30 @@
           "markScheme": {
             "rule": "1 mark",
             "points": [
-              { "code": "MP1", "text": "<b>Nuclear fusion</b>" }
+              {
+                "code": "MP1",
+                "text": "<b>Nuclear fusion</b>"
+              }
             ],
-            "reject": ["nuclear fission", "burning hydrogen"]
+            "reject": [
+              "nuclear fission",
+              "burning hydrogen"
+            ],
+            "accept": [
+              "fusion of hydrogen nuclei into helium"
+            ],
+            "ignore": [
+              "mentioning high temperature and pressure (not asked here)"
+            ]
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["P7.24", "P7.26"],
+          "spec": [
+            "P7.24",
+            "P7.26"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -151,10 +259,31 @@
             "style": "chain",
             "rule": "4 marks",
             "points": [
-              { "code": "MP1", "text": "Two light nuclei join to create a larger nucleus whose mass is <b>slightly less</b> than the sum of the starting nuclei (small loss of mass converted into energy)" },
-              { "code": "MP2", "text": "All atomic nuclei contain protons and are <b>positively charged</b>, so they experience strong <b>electrostatic repulsion</b>", "link": "therefore" },
-              { "code": "MP3", "text": "Extremely <b>high temperature</b> gives nuclei enough kinetic energy (speed) to overcome repulsion and get close enough to fuse", "link": "and" },
-              { "code": "MP4", "text": "Extremely <b>high pressure (density)</b> packs nuclei closely together so frequent collisions occur" }
+              {
+                "code": "MP1",
+                "text": "Two light nuclei join to create a larger nucleus whose mass is <b>slightly less</b> than the sum of the starting nuclei (small loss of mass converted into energy)"
+              },
+              {
+                "code": "MP2",
+                "text": "All atomic nuclei contain protons and are <b>positively charged</b>, so they experience strong <b>electrostatic repulsion</b>",
+                "link": "therefore"
+              },
+              {
+                "code": "MP3",
+                "text": "Extremely <b>high temperature</b> gives nuclei enough kinetic energy (speed) to overcome repulsion and get close enough to fuse",
+                "link": "and"
+              },
+              {
+                "code": "MP4",
+                "text": "Extremely <b>high pressure (density)</b> packs nuclei closely together so frequent collisions occur"
+              }
+            ],
+            "accept": [
+              "mass defect converts to energy; high T and P overcome repulsion"
+            ],
+            "reject": [
+              "nuclei attract electrostatically",
+              "electrons repel to stop fusion"
             ]
           }
         }
@@ -167,53 +296,112 @@
     {
       "id": "P7c-04",
       "title": "Comparing nuclear fission and nuclear fusion",
-      "spec": ["P7.17", "P7.23", "P7.24"],
+      "spec": [
+        "P7.17",
+        "P7.23",
+        "P7.24",
+        "P7.26"
+      ],
       "level": "foundation",
-      "stimulus": "Both nuclear fission and nuclear fusion release millions of times more energy per kilogram of fuel than burning fossil fuels.",
+      "stimulus": "Both nuclear fission and nuclear fusion release millions of times more energy per kilogram of fuel than burning fossil fuels. The diagram shows a deuterium–tritium (²H + ³H) nuclear fusion reaction forming helium-4 (⁴He) inside a star's core.",
+      "diagram": {
+        "source": "dg",
+        "maker": "fusion",
+        "hard": true,
+        "seed": 1,
+        "daOnly": true
+      },
       "table": {
-        "headers": ["Feature", "Nuclear fission", "Nuclear fusion"],
+        "headers": [
+          "Feature",
+          "Nuclear fission",
+          "Nuclear fusion"
+        ],
         "rows": [
-          ["Starting nuclei", "Heavy unstable nucleus (e.g. U-235)", "Light nuclei (e.g. hydrogen isotopes)"],
-          ["What happens to nuclei", "?", "?"],
-          ["Commercial electricity generation today", "Used in nuclear power stations", "Experimental only on Earth"]
+          [
+            "Starting nuclei",
+            "Heavy unstable nucleus (e.g. U-235)",
+            "Light nuclei (e.g. ²H and ³H)"
+          ],
+          [
+            "What happens to nuclei",
+            "?",
+            "?"
+          ],
+          [
+            "Commercial electricity generation today",
+            "Used in nuclear power stations",
+            "Experimental only on Earth"
+          ]
         ]
       },
       "parts": [
         {
           "label": "a",
           "command": "Compare",
-          "spec": ["P7.23"],
+          "spec": [
+            "P7.23",
+            "P7.24"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
           "ao": "AO1",
           "kind": "standard",
           "marks": 2,
-          "text": "Complete the comparison by explaining the fundamental difference between <b>nuclear fission</b> and <b>nuclear fusion</b>.",
+          "text": "Using the table and diagram, complete the comparison by explaining the fundamental difference between <b>nuclear fission</b> and <b>nuclear fusion</b>.",
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "<b>Fission</b> is the <b>splitting</b> of a large, heavy unstable nucleus into two smaller nuclei" },
-              { "code": "MP2", "text": "<b>Fusion</b> is the <b>joining (fusing)</b> of two small, light nuclei to form a larger heavier nucleus" }
+              {
+                "code": "MP1",
+                "text": "<b>Fission</b> is the <b>splitting</b> of a large, heavy unstable nucleus into two smaller nuclei"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Fusion</b> is the <b>joining (fusing)</b> of two small, light nuclei (e.g. ²H and ³H) to form a larger heavier nucleus (⁴He), with a small loss of mass converted into energy"
+              }
+            ],
+            "accept": [
+              "fission splits a heavy nucleus; fusion joins two light nuclei"
+            ],
+            "reject": [
+              "swapping fission and fusion definitions",
+              "talking about splitting/joining atoms or molecules instead of nuclei"
             ]
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["P7.26"],
+          "spec": [
+            "P7.26"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
           "ao": "AO2",
           "kind": "evaluate",
           "marks": 2,
-          "text": "Suggest <b>two</b> practical engineering reasons why commercial fusion power stations are much harder to build on Earth than fission reactors.",
+          "text": "Referring to the star-core conditions shown in the diagram, suggest <b>two</b> practical engineering reasons why commercial fusion power stations are much harder to build on Earth than fission reactors.",
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Requires sustaining temperatures of ~100 million K and huge pressures to overcome proton repulsion" },
-              { "code": "MP2", "text": "Any solid container wall would vaporise on contact, so hot plasma must be confined using <b>powerful magnetic fields</b> (requiring huge input energy)" }
+              {
+                "code": "MP1",
+                "text": "Requires sustaining temperatures of ~100 million K and huge pressures to overcome proton repulsion"
+              },
+              {
+                "code": "MP2",
+                "text": "Any solid container wall would vaporise on contact, so hot plasma must be confined using <b>powerful magnetic fields</b> (requiring huge input energy)"
+              }
+            ],
+            "accept": [
+              "magnetic containment needed because solid walls melt at ~10⁸ K"
+            ],
+            "reject": [
+              "lack of hydrogen fuel on Earth",
+              "fusion produces more long-lived radioactive waste than fission"
             ]
           }
         }
@@ -226,14 +414,21 @@
     {
       "id": "P7c-05",
       "title": "Uncontrolled vs steady chain reactions and emergency shutdown",
-      "spec": ["P7.18", "P7.20", "P7.21"],
+      "spec": [
+        "P7.18",
+        "P7.20",
+        "P7.21"
+      ],
       "level": "higher",
       "stimulus": "In an uncontrolled chain reaction, every fission of U-235 releases 3 neutrons that all go on to cause further fissions (1 → 3 → 9 → 27…).",
       "parts": [
         {
           "label": "a",
           "command": "Explain",
-          "spec": ["P7.20", "P7.21"],
+          "spec": [
+            "P7.20",
+            "P7.21"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -244,16 +439,34 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "The number of fissions (and kinetic/thermal energy released) grows <b>exponentially</b> in fractions of a second" },
-              { "code": "MP2", "text": "During emergency shutdown, boron <b>control rods are dropped fully</b> into the reactor core" },
-              { "code": "MP3", "text": "They <b>absorb almost all free neutrons</b>, stopping the chain reaction immediately" }
+              {
+                "code": "MP1",
+                "text": "The number of fissions (and kinetic/thermal energy released) grows <b>exponentially</b> in fractions of a second"
+              },
+              {
+                "code": "MP2",
+                "text": "During emergency shutdown, boron <b>control rods are dropped fully</b> into the reactor core"
+              },
+              {
+                "code": "MP3",
+                "text": "They <b>absorb almost all free neutrons</b>, stopping the chain reaction immediately"
+              }
+            ],
+            "accept": [
+              "rapid exponential fission rise; boron control rods lowered fully to absorb neutrons"
+            ],
+            "reject": [
+              "control rods slow neutrons down during shutdown",
+              "removing control rods stops the reaction"
             ]
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["P7.18"],
+          "spec": [
+            "P7.18"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -264,8 +477,20 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "<b>Nuclear store</b> of fuel transfers to <b>kinetic store</b> of fission fragments/neutrons, heating the core and coolant (<b>thermal store</b>)" },
-              { "code": "MP2", "text": "Hot coolant boils water in a heat exchanger into high-pressure steam that transfers energy mechanically to the <b>kinetic store</b> of the turbine" }
+              {
+                "code": "MP1",
+                "text": "<b>Nuclear store</b> of fuel transfers to <b>kinetic store</b> of fission fragments/neutrons, heating the core and coolant (<b>thermal store</b>)"
+              },
+              {
+                "code": "MP2",
+                "text": "Hot coolant boils water in a heat exchanger into high-pressure steam that transfers energy mechanically to the <b>kinetic store</b> of the turbine"
+              }
+            ],
+            "accept": [
+              "nuclear → kinetic (fragments) → thermal (coolant/steam) → kinetic (turbine)"
+            ],
+            "reject": [
+              "uranium is burned chemically to boil water"
             ]
           }
         }
@@ -278,14 +503,23 @@
     {
       "id": "P7c-06",
       "title": "Evaluating nuclear fission vs fusion for future energy",
-      "spec": ["P7.17", "P7.19", "P7.22", "P7.25"],
+      "spec": [
+        "P7.17",
+        "P7.19",
+        "P7.22",
+        "P7.25"
+      ],
       "level": "higher",
       "stimulus": "A government panel compares building new uranium-235 fission power stations now against funding long-term deuterium–tritium fusion research.",
       "parts": [
         {
           "label": "a",
           "command": "Evaluate",
-          "spec": ["P7.17", "P7.19", "P7.22"],
+          "spec": [
+            "P7.17",
+            "P7.19",
+            "P7.22"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -296,10 +530,29 @@
           "markScheme": {
             "rule": "4 marks",
             "points": [
-              { "code": "MP1", "text": "Advantage 1: Produces <b>no carbon dioxide or sulfur dioxide</b> during operation (does not add to global warming / acid rain)" },
-              { "code": "MP2", "text": "Advantage 2: Reliable, continuous <b>base-load</b> output with huge energy released per kg of uranium fuel" },
-              { "code": "MP3", "text": "Disadvantage 1: Produces long-lived <b>radioactive daughter waste</b> that is difficult and expensive to store safely" },
-              { "code": "MP4", "text": "Disadvantage 2: High decommissioning / concrete shielding cost and risk of severe radiation release in an accident" }
+              {
+                "code": "MP1",
+                "text": "Advantage 1: Produces <b>no carbon dioxide or sulfur dioxide</b> during operation (does not add to global warming / acid rain)"
+              },
+              {
+                "code": "MP2",
+                "text": "Advantage 2: Reliable, continuous <b>base-load</b> output with huge energy released per kg of uranium fuel"
+              },
+              {
+                "code": "MP3",
+                "text": "Disadvantage 1: Produces long-lived <b>radioactive daughter waste</b> that is difficult and expensive to store safely"
+              },
+              {
+                "code": "MP4",
+                "text": "Disadvantage 2: High decommissioning / concrete shielding cost and risk of severe radiation release in an accident"
+              }
+            ],
+            "accept": [
+              "zero CO₂ in operation, reliable output; radioactive waste, high decommissioning cost"
+            ],
+            "reject": [
+              "nuclear fission releases greenhouse gases like CO₂ during operation",
+              "uranium is a renewable resource"
             ]
           }
         }
@@ -308,6 +561,414 @@
       "da": false,
       "course": "SA+DA",
       "marks": 4
+    },
+    {
+      "id": "P7c-07",
+      "title": "Fission nuclear equation, reactor power control and stellar fusion conditions",
+      "spec": [
+        "P7.18",
+        "P7.19",
+        "P7.20",
+        "P7.21",
+        "P7.24",
+        "P7.26"
+      ],
+      "level": "stretch",
+      "stimulus": "Inside a nuclear fission reactor, a uranium-235 nucleus absorbs a slow neutron and splits according to the equation:<br><b>¹₀n + ²³⁵₉₂U → ¹⁴¹₅₆Ba + ⁹²₃₆Kr + <i>X</i> ¹₀n + energy</b>",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": [
+            "P7.18",
+            "P7.19"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 2,
+          "text": "Use conservation of mass number to calculate the integer value of <b><i>X</i></b>, and state the main energy store carried away by the daughter nuclei and neutrons immediately after fission.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Mass numbers: 1 + 235 = 236; 141 + 92 + <i>X</i> = 233 + <i>X</i> → <b><i>X</i> = 3</b> (3 neutrons)"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Kinetic energy</b> of the daughter nuclei and emitted neutrons"
+              }
+            ],
+            "accept": [
+              "X = 3 neutrons and kinetic energy store"
+            ],
+            "reject": [
+              "X = 2 (forgetting the absorbed neutron on the left)",
+              "chemical energy store"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Evaluate",
+          "spec": [
+            "P7.20",
+            "P7.21"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 3,
+          "text": "During steady operation, an average of exactly <b>1</b> of the 3 neutrons from each fission causes another U-235 fission. A control-room monitor shows reactor thermal power rising steadily above target. Explain what will happen if left uncorrected, and distinguish the roles of the <b>control rods</b> and the <b>moderator</b> (stating how the operator restores steady power).",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "If > 1 neutron per fission causes further fissions, the rate of fission increases exponentially — creating an <b>uncontrolled chain reaction</b> and severe overheating"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Control rods (boron)</b> absorb neutrons — the operator <b>lowers control rods further into the core</b> to absorb more excess neutrons and bring the fission rate back to steady state"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Moderator (graphite / water)</b> slows fast fission neutrons down to thermal speeds so U-235 nuclei can absorb them (stays fixed rather than absorbing neutrons like control rods)"
+              }
+            ],
+            "reject": [
+              "control rods slow down neutrons",
+              "moderator absorbs neutrons"
+            ],
+            "accept": [
+              "lower control rods to absorb surplus neutrons; moderator slows fast neutrons"
+            ],
+            "ignore": [
+              "references to SCRAM if clearly describing lowering control rods"
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Explain",
+          "spec": [
+            "P7.24",
+            "P7.26"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "chain",
+          "marks": 2,
+          "text": "Explain why nuclear fusion of light hydrogen nuclei releases large amounts of energy yet cannot occur at low temperatures and pressures.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Positively charged hydrogen nuclei experience strong <b>electrostatic repulsion</b>, so extremely high temperatures (high kinetic energy) and high pressures (high density / frequent collisions) are required to bring them close enough to fuse",
+                "link": "and when they fuse…"
+              },
+              {
+                "code": "MP2",
+                "text": "Creating a heavier nucleus results in a small <b>loss of mass</b> which is converted into a huge release of energy"
+              }
+            ],
+            "accept": [
+              "high T & P overcome proton repulsion; mass loss releases energy"
+            ],
+            "reject": [
+              "nuclei are negatively charged",
+              "fusion splits heavy hydrogen nuclei"
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "MIXED",
+      "marks": 7
+    },
+    {
+      "id": "P7c-08",
+      "title": "Nuclear power station fission output, chain-reaction control and shielding",
+      "spec": [
+        "P7.17",
+        "P7.18",
+        "P7.19",
+        "P7.20",
+        "P7.21",
+        "P7.22",
+        "P4.4"
+      ],
+      "level": "stretch",
+      "stimulus": "A nuclear fission power station releases <b>3000 MW</b> of thermal power from the fission of uranium-235 nuclei in its reactor core. The power station operates at an overall efficiency of <b>35%</b>.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Show that",
+          "spec": [
+            "P7.17",
+            "P4.4"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "show-that",
+          "marks": 3,
+          "text": "Show that the useful electrical power output of the power station is <b>1050 MW</b>, and calculate the thermal power wasted to cooling water.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "3 marks (M1, M2, A1)",
+            "points": [
+              {
+                "code": "M1",
+                "text": "State relationship: efficiency = <span class=\"eb-frac\"><span>useful power output</span><span>total power input</span></span>"
+              },
+              {
+                "code": "M2",
+                "text": "Substitute and rearrange algebraically: 0.35 = <span class=\"eb-frac\"><span><i>P</i><sub>useful</sub></span><span>3000 MW</span></span> → <i>P</i><sub>useful</sub> = 0.35 × 3000 = <b>1050 MW</b>"
+              },
+              {
+                "code": "A1",
+                "text": "Wasted thermal power = 3000 − 1050 = <b>1950 MW</b>"
+              }
+            ],
+            "ecf": "Allow A1 ECF for 3000 − student's useful power",
+            "accept": [
+              "1.05 GW useful and 1.95 GW wasted"
+            ],
+            "reject": [
+              "3000 ÷ 0.35 = 8571 MW (dividing instead of multiplying)"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": [
+            "P7.18",
+            "P7.19",
+            "P7.20",
+            "P7.21"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO1",
+          "kind": "chain",
+          "marks": 2,
+          "text": "Each uranium-235 fission releases 2 or 3 fast neutrons. Explain how the <b>moderator</b> and <b>control rods</b> work together to maintain a steady, controlled chain reaction.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "The <b>moderator</b> (graphite or water) <b>slows down fast neutrons</b> so they are more likely to be absorbed by other U-235 nuclei and cause further fission",
+                "link": "while…"
+              },
+              {
+                "code": "MP2",
+                "text": "Boron <b>control rods absorb excess neutrons</b> so that, on average, exactly <b>one neutron per fission</b> triggers the next fission"
+              }
+            ],
+            "reject": [
+              "moderator absorbs neutrons (that is the control rods)",
+              "control rods slow down neutrons"
+            ],
+            "accept": [
+              "moderator slows fast neutrons for absorption; control rods absorb surplus neutrons"
+            ],
+            "ignore": [
+              "naming boron or graphite/water as extra detail"
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Explain",
+          "spec": [
+            "P7.22"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "State the main material used for the thick outer <b>shielding</b> around a nuclear reactor core, and explain its role.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Thick <b>reinforced concrete</b> (with steel/lead inner lining)"
+              },
+              {
+                "code": "MP2",
+                "text": "Absorbs penetrating <b>gamma radiation and stray neutrons</b> escaping the core to protect workers and the public from ionising radiation"
+              }
+            ],
+            "accept": [
+              "thick concrete (with steel/lead lining) absorbs escaping gamma rays and neutrons"
+            ],
+            "reject": [
+              "paper or thin aluminium shielding",
+              "shielding only blocks alpha radiation"
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "MIXED",
+      "marks": 7
+    },
+    {
+      "id": "P7c-09",
+      "title": "Nuclear reactor components and evaluating fission versus nuclear fusion for power generation",
+      "spec": [
+        "P7.17",
+        "P7.18",
+        "P7.19",
+        "P7.22",
+        "P7.23",
+        "P7.25"
+      ],
+      "level": "stretch",
+      "stimulus": "The table compares a commercial uranium-235 nuclear fission power station with an experimental hydrogen nuclear fusion reactor.",
+      "table": {
+        "headers": [
+          "Feature",
+          "Uranium-235 Fission Reactor",
+          "Hydrogen Isotopes Fusion Reactor"
+        ],
+        "rows": [
+          [
+            "Nuclear process",
+            "Heavy U-235 nucleus splits after absorbing a slow neutron",
+            "Two light hydrogen nuclei join to form helium"
+          ],
+          [
+            "Required core temperature",
+            "~600 K",
+            "> 100 000 000 K (plus extreme pressure)"
+          ],
+          [
+            "Radioactive waste products",
+            "Long-lived fission fragments (thousands of years)",
+            "Helium gas (non-radioactive; minimal short-lived casing activation)"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": [
+            "P7.17",
+            "P7.18",
+            "P7.19"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Explain how a <b>chain reaction</b> is sustained in uranium-235 fission, and state why thick <b>concrete / lead shielding</b> surrounds the fission reactor vessel.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "A slow neutron absorbed by a <b>U-235 nucleus</b> causes it to split into two smaller daughter nuclei, releasing thermal/kinetic energy and <b>2 or 3 more neutrons</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "At least <b>one released neutron goes on to be absorbed by another U-235 nucleus</b>, repeating the fission process continuously"
+              },
+              {
+                "code": "MP3",
+                "text": "Thick concrete/lead shielding <b>absorbs penetrating neutrons and gamma radiation</b> so workers outside are protected from ionising radiation"
+              }
+            ],
+            "accept": [
+              "controlled steady chain reaction = exactly 1 neutron per fission triggers the next"
+            ],
+            "reject": [
+              "protons or electrons trigger U-235 fission"
+            ],
+            "ignore": [
+              "moderator/control rods here unless accurate"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Evaluate",
+          "spec": [
+            "P7.22",
+            "P7.23",
+            "P7.25"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 5,
+          "text": "Explain in terms of forces and particles why nuclear fusion requires temperatures above <b>100 000 000 K</b> and very high pressure whereas neutron-induced fission occurs at 600 K, and evaluate the advantages and practical difficulties of generating electricity by <b>fusion rather than fission</b>.",
+          "markScheme": {
+            "rule": "5 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Hydrogen nuclei are both <b>positively charged</b>, so strong <b>electrostatic repulsion</b> pushes them apart (whereas an uncharged neutron experiences no electrostatic repulsion entering U-235)"
+              },
+              {
+                "code": "MP2",
+                "text": "Extreme temperature gives nuclei <b>huge kinetic energy / speed</b> to overcome electrostatic repulsion and get close enough to fuse, while high pressure increases <b>collision frequency</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Fusion advantage 1:</b> produces <b>no long-lived high-level radioactive waste</b> (product is harmless helium, unlike fission waste needing deep storage for millennia)"
+              },
+              {
+                "code": "MP4",
+                "text": "<b>Fusion advantage 2:</b> abundant hydrogen fuel (from water) and <b>no risk of a runaway meltdown chain reaction</b>"
+              },
+              {
+                "code": "MP5",
+                "text": "<b>Fusion difficulty:</b> containing 10⁸ K plasma (magnetic confinement) currently requires huge energy input so sustaining net continuous commercial power output remains extremely difficult/expensive"
+              }
+            ],
+            "accept": [
+              "fusion releases more energy per kilogram of fuel than fission"
+            ],
+            "reject": [
+              "fusion happens at room temperature (\"cold fusion\")",
+              "atoms overcome gravitational repulsion"
+            ],
+            "ignore": [
+              "CO₂ emissions if accurate for both (neither burns fossil fuel)"
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "MIXED",
+      "marks": 8
     }
   ]
 }

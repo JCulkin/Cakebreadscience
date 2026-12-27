@@ -7,15 +7,26 @@
     {
       "id": "P7b-01",
       "title": "Atomic structure, isotopes and nuclide notation",
-      "spec": ["P7.2", "P7.3"],
+      "spec": [
+        "P7.2",
+        "P7.3"
+      ],
       "level": "foundation",
       "stimulus": "The diagram shows the subatomic particles inside an atom. Carbon-12 (<b>¹²₆C</b>) and carbon-14 (<b>¹⁴₆C</b>) are two isotopes of carbon found in living plants.",
-      "diagram": { "source": "dg", "maker": "nucleus", "hard": false, "seed": 2 },
+      "diagram": {
+        "source": "dg",
+        "maker": "nucleus",
+        "hard": false,
+        "seed": 2
+      },
       "parts": [
         {
           "label": "a",
           "command": "State",
-          "spec": ["P7.2", "P7.3"],
+          "spec": [
+            "P7.2",
+            "P7.3"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -26,16 +37,30 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "<b>6 protons</b> (atomic / proton number = 6)" },
-              { "code": "MP2", "text": "14 − 6 = <b>8 neutrons</b>" }
+              {
+                "code": "MP1",
+                "text": "<b>6 protons</b> (atomic / proton number = 6)"
+              },
+              {
+                "code": "MP2",
+                "text": "14 − 6 = <b>8 neutrons</b>"
+              }
             ],
-            "reject": ["14 neutrons"]
+            "reject": [
+              "14 neutrons",
+              "8 protons and 6 neutrons (swapped)"
+            ],
+            "accept": [
+              "protons = 6, neutrons = 8"
+            ]
           }
         },
         {
           "label": "b",
           "command": "Define",
-          "spec": ["P7.3"],
+          "spec": [
+            "P7.3"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -46,8 +71,21 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Atoms (or nuclei) of the same element with the <b>same number of protons</b> (same atomic number)" },
-              { "code": "MP2", "text": "But <b>different numbers of neutrons</b> (different mass / nucleon numbers)" }
+              {
+                "code": "MP1",
+                "text": "Atoms (or nuclei) of the same element with the <b>same number of protons</b> (same atomic number)"
+              },
+              {
+                "code": "MP2",
+                "text": "But <b>different numbers of neutrons</b> (different mass / nucleon numbers)"
+              }
+            ],
+            "accept": [
+              "same proton/atomic number, different neutron/mass number"
+            ],
+            "reject": [
+              "different number of protons",
+              "same mass number and different atomic number"
             ]
           }
         }
@@ -60,15 +98,28 @@
     {
       "id": "P7b-02",
       "title": "Penetrating power and ionising ability of α, β⁻ and γ",
-      "spec": ["P7.4", "P7.5", "P7.6", "P7.9"],
+      "spec": [
+        "P7.4",
+        "P7.5",
+        "P7.6",
+        "P7.9"
+      ],
       "level": "foundation",
       "stimulus": "The diagram shows an experiment investigating which absorbers stop alpha (α), beta (β⁻) and gamma (γ) radiation.",
-      "diagram": { "source": "dg", "maker": "penetration", "hard": false, "seed": 1 },
+      "diagram": {
+        "source": "dg",
+        "maker": "penetration",
+        "hard": false,
+        "seed": 1
+      },
       "parts": [
         {
           "label": "a",
           "command": "Compare",
-          "spec": ["P7.4", "P7.5"],
+          "spec": [
+            "P7.4",
+            "P7.5"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -79,17 +130,35 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "Alpha = <b>helium nucleus</b> (2 protons + 2 neutrons); Beta = <b>fast-moving electron</b>" },
-              { "code": "MP2", "text": "Gamma = high-frequency <b>electromagnetic wave</b>" },
-              { "code": "MP3", "text": "Ionising power (most → least): <b>alpha (α) &gt; beta (β⁻) &gt; gamma (γ)</b>" }
+              {
+                "code": "MP1",
+                "text": "Alpha = <b>helium nucleus</b> (2 protons + 2 neutrons); Beta = <b>fast-moving electron</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Gamma = high-frequency <b>electromagnetic wave</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "Ionising power (most → least): <b>alpha (α) &gt; beta (β⁻) &gt; gamma (γ)</b>"
+              }
             ],
-            "reject": ["alpha is a helium atom (must not include electrons)"]
+            "reject": [
+              "alpha is a helium atom (must not include electrons)",
+              "gamma is the most ionising radiation"
+            ],
+            "accept": [
+              "α = ⁴₂He nucleus; β⁻ = high-speed electron; γ = EM wave"
+            ]
           }
         },
         {
           "label": "b",
           "command": "Describe",
-          "spec": ["P7.6", "P7.9"],
+          "spec": [
+            "P7.6",
+            "P7.9"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -100,9 +169,25 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "<b>Geiger-Müller (GM) tube</b>" },
-              { "code": "MP2", "text": "Measure the <b>background count rate</b> first (with no source present) and subtract it from every reading" },
-              { "code": "MP3", "text": "Keep the <b>distance between source and GM tube constant</b> (and count for a long fixed time, e.g. 60 s)" }
+              {
+                "code": "MP1",
+                "text": "<b>Geiger-Müller (GM) tube</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Measure the <b>background count rate</b> first (with no source present) and subtract it from every reading"
+              },
+              {
+                "code": "MP3",
+                "text": "Keep the <b>distance between source and GM tube constant</b> (and count for a long fixed time, e.g. 60 s)"
+              }
+            ],
+            "accept": [
+              "GM tube + counter; subtract background; fixed source distance and count time"
+            ],
+            "reject": [
+              "testing without subtracting background count rate",
+              "changing source distance between absorbers"
             ]
           }
         }
@@ -115,14 +200,20 @@
     {
       "id": "P7b-03",
       "title": "Nuclear decay equations for alpha and beta emission",
-      "spec": ["P7.7", "P7.8"],
+      "spec": [
+        "P7.7",
+        "P7.8"
+      ],
       "level": "core",
       "stimulus": "Americium-241 (<b>²⁴¹₉₅Am</b>) decays by emitting an <b>alpha particle</b> to form neptunium (Np). Carbon-14 (<b>¹⁴₆C</b>) decays by emitting a <b>beta-minus (β⁻) particle</b> to form nitrogen (N).",
       "parts": [
         {
           "label": "a",
           "command": "Complete",
-          "spec": ["P7.7", "P7.8"],
+          "spec": [
+            "P7.7",
+            "P7.8"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -133,15 +224,31 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Mass number = 241 − 4 = <b>237</b>" },
-              { "code": "MP2", "text": "Atomic number = 95 − 2 = <b>93</b> (i.e. <b>²³⁷₉₃Np</b>)" }
+              {
+                "code": "MP1",
+                "text": "Mass number = 241 − 4 = <b>237</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Atomic number = 95 − 2 = <b>93</b> (i.e. <b>²³⁷₉₃Np</b>)"
+              }
+            ],
+            "accept": [
+              "²³⁷₉₃Np"
+            ],
+            "reject": [
+              "adding 4 and 2 instead of subtracting (²⁴⁵₉₇Np)",
+              "changing atomic number by 4 and mass by 2"
             ]
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["P7.7", "P7.8"],
+          "spec": [
+            "P7.7",
+            "P7.8"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -152,9 +259,25 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "Nitrogen product is <b>¹⁴₇N</b> (mass number = 14, atomic number = 7)" },
-              { "code": "MP2", "text": "Inside the nucleus, a <b>neutron changes into a proton and an electron</b> (which is ejected as β⁻)" },
-              { "code": "MP3", "text": "One extra proton raises atomic number by +1, while total nucleons (protons + neutrons) stays 14" }
+              {
+                "code": "MP1",
+                "text": "Nitrogen product is <b>¹⁴₇N</b> (mass number = 14, atomic number = 7)"
+              },
+              {
+                "code": "MP2",
+                "text": "Inside the nucleus, a <b>neutron changes into a proton and an electron</b> (which is ejected as β⁻)"
+              },
+              {
+                "code": "MP3",
+                "text": "One extra proton raises atomic number by +1, while total nucleons (protons + neutrons) stays 14"
+              }
+            ],
+            "accept": [
+              "neutron decays to proton + electron, increasing atomic number to 7"
+            ],
+            "reject": [
+              "atomic number decreases to 5 (¹⁴₅B)",
+              "mass number decreases to 13"
             ]
           }
         }
@@ -167,15 +290,28 @@
     {
       "id": "P7b-04",
       "title": "Half-life definition, background radiation and activity calculation",
-      "spec": ["P7.10", "P7.11", "P7.12", "P7.13"],
+      "spec": [
+        "P7.10",
+        "P7.11",
+        "P7.12",
+        "P7.13"
+      ],
       "level": "core",
       "stimulus": "The decay curve shows how the activity of a radioactive sample changes with time.",
-      "diagram": { "source": "dg", "maker": "half", "hard": false, "seed": 2 },
+      "diagram": {
+        "source": "dg",
+        "maker": "half",
+        "hard": false,
+        "seed": 2
+      },
       "parts": [
         {
           "label": "a",
           "command": "Define",
-          "spec": ["P7.10", "P7.12"],
+          "spec": [
+            "P7.10",
+            "P7.12"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -186,16 +322,32 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "The average time taken for the number of undecayed nuclei (or activity / corrected count rate) to <b>halve</b>" },
-              { "code": "MP2", "text": "<b>Radon gas</b> from rocks/soil (or cosmic rays from space / radioactive isotopes in food and granite)" }
+              {
+                "code": "MP1",
+                "text": "The average time taken for the number of undecayed nuclei (or activity / corrected count rate) to <b>halve</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Radon gas</b> from rocks/soil (or cosmic rays from space / radioactive isotopes in food and granite)"
+              }
             ],
-            "reject": ["half the time taken for the sample to decay completely"]
+            "reject": [
+              "half the time taken for the sample to decay completely",
+              "medical X-rays or nuclear fallout (man-made, not natural)"
+            ],
+            "accept": [
+              "time for activity / undecayed nuclei to halve",
+              "radon, cosmic rays, rocks/soil, food"
+            ]
           }
         },
         {
           "label": "b",
           "command": "Calculate",
-          "spec": ["P7.11", "P7.13"],
+          "spec": [
+            "P7.11",
+            "P7.13"
+          ],
           "sa": false,
           "da": true,
           "course": "DA",
@@ -207,11 +359,27 @@
             "style": "calc",
             "rule": "3 marks",
             "points": [
-              { "code": "M1", "text": "Subtract background: initial corrected count = 670 − 30 = <b>640 cpm</b>; final corrected count = 110 − 30 = <b>80 cpm</b>" },
-              { "code": "M2", "text": "Halving steps: 640 → 320 (1) → 160 (2) → 80 (<b>3 half-lives</b>)" },
-              { "code": "M3", "text": "Half-life = 18 ÷ 3 = <b>6 hours</b>" }
+              {
+                "code": "M1",
+                "text": "Subtract background: initial corrected count = 670 − 30 = <b>640 cpm</b>; final corrected count = 110 − 30 = <b>80 cpm</b>"
+              },
+              {
+                "code": "M2",
+                "text": "Halving steps: 640 → 320 (1) → 160 (2) → 80 (<b>3 half-lives</b>)"
+              },
+              {
+                "code": "M3",
+                "text": "Half-life = 18 ÷ 3 = <b>6 hours</b>"
+              }
             ],
-            "reject": ["forgetting to subtract 30 cpm background before halving"]
+            "reject": [
+              "forgetting to subtract 30 cpm background before halving",
+              "640 ÷ 80 = 8 half-lives (dividing instead of counting halvings)"
+            ],
+            "ecf": "Allow M2–M3 ECF for finding half-lives from student's corrected counts",
+            "accept": [
+              "6.0 hours"
+            ]
           }
         }
       ],
@@ -223,23 +391,51 @@
     {
       "id": "P7b-05",
       "title": "Selecting isotopes for medical tracers and foil thickness gauges",
-      "spec": ["P7.5", "P7.12", "P7.14"],
+      "spec": [
+        "P7.5",
+        "P7.12",
+        "P7.14"
+      ],
       "level": "core",
       "stimulus": "A hospital doctor needs a radioactive tracer to inject into a patient's bloodstream to image kidney function with an external camera. Four isotopes are available.",
       "table": {
-        "headers": ["Isotope", "Radiation emitted", "Half-life"],
+        "headers": [
+          "Isotope",
+          "Radiation emitted",
+          "Half-life"
+        ],
         "rows": [
-          ["Isotope P", "Alpha (α)", "6 hours"],
-          ["Isotope Q", "Gamma (γ)", "6 hours"],
-          ["Isotope R", "Gamma (γ)", "12 years"],
-          ["Isotope S", "Beta (β⁻)", "28 years"]
+          [
+            "Isotope P",
+            "Alpha (α)",
+            "6 hours"
+          ],
+          [
+            "Isotope Q",
+            "Gamma (γ)",
+            "6 hours"
+          ],
+          [
+            "Isotope R",
+            "Gamma (γ)",
+            "12 years"
+          ],
+          [
+            "Isotope S",
+            "Beta (β⁻)",
+            "28 years"
+          ]
         ]
       },
       "parts": [
         {
           "label": "a",
           "command": "Evaluate",
-          "spec": ["P7.5", "P7.12", "P7.14"],
+          "spec": [
+            "P7.5",
+            "P7.12",
+            "P7.14"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -250,16 +446,35 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "<b>Gamma (Q)</b> passes easily out through body tissue to reach the external camera and is weakly ionising" },
-              { "code": "MP2", "text": "<b>Alpha (P)</b> would be stopped inside the body and is <b>strongly ionising</b>, causing severe cell damage/cancer" },
-              { "code": "MP3", "text": "<b>6 hours (Q)</b> stays active long enough for the scan then decays rapidly, whereas <b>12 years (R)</b> would irradiate the patient for years" }
+              {
+                "code": "MP1",
+                "text": "<b>Gamma (Q)</b> passes easily out through body tissue to reach the external camera and is weakly ionising"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Alpha (P)</b> would be stopped inside the body and is <b>strongly ionising</b>, causing severe cell damage/cancer"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>6 hours (Q)</b> stays active long enough for the scan then decays rapidly, whereas <b>12 years (R)</b> would irradiate the patient for years"
+              }
+            ],
+            "ora": true,
+            "accept": [
+              "weakly ionising penetrating gamma with short 6 h half-life"
+            ],
+            "reject": [
+              "alpha is best because it cannot escape the patient",
+              "12-year half-life is safer because it decays more slowly"
             ]
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["P7.14"],
+          "spec": [
+            "P7.14"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -270,8 +485,21 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "<b>Beta</b> is partially absorbed by thin aluminium, so small thickness changes alter the count rate (alpha stopped completely; gamma passes straight through unchanged)" },
-              { "code": "MP2", "text": "Long 28-year half-life keeps source activity nearly constant so the gauge does not need frequent recalibration or replacement" }
+              {
+                "code": "MP1",
+                "text": "<b>Beta</b> is partially absorbed by thin aluminium, so small thickness changes alter the count rate (alpha stopped completely; gamma passes straight through unchanged)"
+              },
+              {
+                "code": "MP2",
+                "text": "Long 28-year half-life keeps source activity nearly constant so the gauge does not need frequent recalibration or replacement"
+              }
+            ],
+            "accept": [
+              "beta partially absorbed by thin aluminium; 28-year half-life gives steady count rate"
+            ],
+            "reject": [
+              "alpha or gamma suitable for thin aluminium foil thickness",
+              "short half-life is better for industrial gauges"
             ]
           }
         }
@@ -284,14 +512,19 @@
     {
       "id": "P7b-06",
       "title": "Irradiation vs contamination, radiation hazards and nuclear waste",
-      "spec": ["P7.15", "P7.16"],
+      "spec": [
+        "P7.15",
+        "P7.16"
+      ],
       "level": "higher",
       "stimulus": "Plastic surgical syringes sealed inside airtight packets are sterilised by passing them on a conveyor belt past a sealed cobalt-60 gamma source.",
       "parts": [
         {
           "label": "a",
           "command": "Explain",
-          "spec": ["P7.15"],
+          "spec": [
+            "P7.15"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -302,15 +535,30 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "<b>Irradiation</b> is exposing an object to radiation from an outside source; <b>contamination</b> is unwanted radioactive atoms getting onto or inside an object" },
-              { "code": "MP2", "text": "Irradiation <b>does not make the syringes radioactive</b> (no cobalt-60 touches them, so exposure stops as soon as they leave the beam)" }
+              {
+                "code": "MP1",
+                "text": "<b>Irradiation</b> is exposing an object to radiation from an outside source; <b>contamination</b> is unwanted radioactive atoms getting onto or inside an object"
+              },
+              {
+                "code": "MP2",
+                "text": "Irradiation <b>does not make the syringes radioactive</b> (no cobalt-60 touches them, so exposure stops as soon as they leave the beam)"
+              }
+            ],
+            "accept": [
+              "irradiation = external exposure; contamination = radioactive material on/in object"
+            ],
+            "reject": [
+              "irradiation makes the syringes radioactive",
+              "syringes stay radioactive for several hours"
             ]
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["P7.16"],
+          "spec": [
+            "P7.16"
+          ],
           "sa": true,
           "da": false,
           "course": "SA+DA",
@@ -321,9 +569,25 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "Causes <b>DNA mutations / cancer</b> AND <b>damages or kills living cells/tissue</b> (radiation burns)" },
-              { "code": "MP2", "text": "Waste problem: remains dangerously radioactive for <b>thousands of years</b> (long half-lives) / risk of groundwater leakage" },
-              { "code": "MP3", "text": "Precaution: vitrify in glass, seal inside thick stainless-steel/lead canisters, and bury deep underground in <b>geologically stable rock</b>" }
+              {
+                "code": "MP1",
+                "text": "Causes <b>DNA mutations / cancer</b> AND <b>damages or kills living cells/tissue</b> (radiation burns)"
+              },
+              {
+                "code": "MP2",
+                "text": "Waste problem: remains dangerously radioactive for <b>thousands of years</b> (long half-lives) / risk of groundwater leakage"
+              },
+              {
+                "code": "MP3",
+                "text": "Precaution: vitrify in glass, seal inside thick stainless-steel/lead canisters, and bury deep underground in <b>geologically stable rock</b>"
+              }
+            ],
+            "accept": [
+              "cell damage/death and DNA mutations/cancer",
+              "long half-life waste sealed in glass/steel/concrete deep underground"
+            ],
+            "reject": [
+              "neutralising radioactive waste chemically or burning it"
             ]
           }
         }
@@ -332,6 +596,287 @@
       "da": false,
       "course": "SA+DA",
       "marks": 5
+    },
+    {
+      "id": "P7b-07",
+      "title": "Medical tracer half-life decay, background correction and nuclear equation",
+      "spec": [
+        "P7.7",
+        "P7.8",
+        "P7.10",
+        "P7.12",
+        "P7.13",
+        "P7.14"
+      ],
+      "level": "stretch",
+      "stimulus": "A hospital nuclear-medicine department measures a gamma-emitting tracer using a Geiger–Müller detector. Without the sample present, the mean background count rate is <b>24 counts/min</b>. At <i>t</i> = 0 hours, the total measured count rate with the sample is <b>504 counts/min</b>. After <b>18 hours</b>, the total measured count rate has fallen to <b>84 counts/min</b>.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Show that",
+          "spec": [
+            "P7.10",
+            "P7.12",
+            "P7.13"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "show-that",
+          "marks": 3,
+          "text": "Correct both readings for background radiation, and show that the <b>half-life</b> of this tracer is <b>6.0 hours</b>.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "3 marks (M1, M2, A1)",
+            "points": [
+              {
+                "code": "M1",
+                "text": "Subtract background (24 counts/min): initial corrected = 504 − 24 = <b>480 counts/min</b>; final corrected = 84 − 24 = <b>60 counts/min</b>"
+              },
+              {
+                "code": "M2",
+                "text": "Count halvings: 480 → 240 → 120 → 60 = <b>3 half-lives</b> (since 480 ÷ 60 = 8 = 2³)"
+              },
+              {
+                "code": "A1",
+                "text": "3 × <i>t</i><sub>½</sub> = 18 h → rearrange algebraically: <i>t</i><sub>½</sub> = <span class=\"eb-frac\"><span>18</span><span>3</span></span> = <b>6.0 hours</b>"
+              }
+            ],
+            "reject": [
+              "using uncorrected values 504 and 84 without subtracting background",
+              "480 ÷ 60 = 8 half-lives (instead of 3 halvings)"
+            ],
+            "ecf": "Allow M2–A1 ECF for counting halvings from student's corrected counts",
+            "accept": [
+              "6 hours"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Write",
+          "spec": [
+            "P7.7",
+            "P7.8"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Another medical isotope, iodine-131 (<b>¹³¹₅₃I</b>), decays by emitting a single <b>beta (β⁻) particle</b> to form a xenon (Xe) nucleus. Write the balanced nuclear decay equation showing the mass and atomic numbers of both products.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Beta particle written as <b>⁰₋₁e</b> (or ⁰₋₁β)"
+              },
+              {
+                "code": "MP2",
+                "text": "Xenon nucleus written as <b>¹³¹₅₄Xe</b> (¹³¹₅₃I → ¹³¹₅₄Xe + ⁰₋₁e; mass number unchanged at 131, atomic number increases by 1 to 54)"
+              }
+            ],
+            "reject": [
+              "atomic number decreasing to 52",
+              "mass number changing to 130 or 127"
+            ],
+            "accept": [
+              "¹³¹₅₃I → ¹³¹₅₄Xe + ⁰₋₁β"
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Explain",
+          "spec": [
+            "P7.12",
+            "P7.14"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain why a medical tracer injected into a patient should be a <b>gamma emitter</b> with a <b>short half-life</b> (such as 6 hours) rather than an alpha emitter with a half-life of several years.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Gamma rays are <b>weakly ionising and highly penetrating</b>, so they leave the body for external detection with minimal cell damage (alpha would be absorbed inside and strongly ionise/damage living tissue)"
+              },
+              {
+                "code": "MP2",
+                "text": "A <b>short half-life</b> ensures activity falls rapidly to safe background levels soon after the scan, limiting total radiation dose"
+              }
+            ],
+            "ora": true,
+            "accept": [
+              "gamma exits body with low ionisation; short half-life limits patient dose"
+            ],
+            "reject": [
+              "alpha leaves the body easily for the camera",
+              "long half-life reduces total dose"
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "MIXED",
+      "marks": 7
+    },
+    {
+      "id": "P7b-08",
+      "title": "Evaluating GM absorption data and selecting a radioisotope for medical blood-flow tracing",
+      "spec": [
+        "P7.4",
+        "P7.5",
+        "P7.10",
+        "P7.12",
+        "P7.14",
+        "P7.15"
+      ],
+      "level": "stretch",
+      "stimulus": "With no radioactive sources in the laboratory, a Geiger–Müller (GM) counter records <b>150 counts in 5 minutes</b>. Four candidate medical radioisotopes are listed in the table.",
+      "table": {
+        "headers": [
+          "Isotope",
+          "Radiation emitted",
+          "Half-life",
+          "GM count/min through 5 mm aluminium (including background)"
+        ],
+        "rows": [
+          [
+            "Isotope P",
+            "Alpha (α)",
+            "140 days",
+            "30"
+          ],
+          [
+            "Isotope Q",
+            "Gamma (γ)",
+            "6 hours",
+            "630"
+          ],
+          [
+            "Isotope R",
+            "Beta (β⁻)",
+            "28 years",
+            "31"
+          ],
+          [
+            "Isotope S",
+            "Gamma (γ)",
+            "15 seconds",
+            "610 (at t = 0)"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": [
+            "P7.10",
+            "P7.12"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 3,
+          "text": "Calculate the <b>background count rate</b> in counts/min, state one natural source of background radiation, and calculate the <b>total GM count rate</b> recorded through 5 mm aluminium for <b>Isotope Q after 18 hours</b>.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Background = 150 ÷ 5 = <b>30 counts/min</b>; natural source: <b>radon gas / cosmic rays / rocks & soil / food & drink</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Corrected initial count rate of Q = 630 − 30 = <b>600 counts/min</b>; 18 hours = 18 ÷ 6 = <b>3 half-lives</b> → 600 ÷ 2³ = <b>75 counts/min</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "Total recorded GM count rate after 18 h (adding background back) = 75 + 30 = <b>105 counts/min</b>"
+              }
+            ],
+            "accept": [
+              "75 counts/min earns MP1+MP2 if background clearly subtracted first"
+            ],
+            "reject": [
+              "630 ÷ 8 = 78.75 counts/min (forgot to subtract and re-add background — max 1 mark for 3 half-lives)"
+            ],
+            "ecf": "Allow MP3 = candidate’s decayed corrected rate + candidate’s background"
+          }
+        },
+        {
+          "label": "b",
+          "command": "Evaluate",
+          "spec": [
+            "P7.4",
+            "P7.5",
+            "P7.14",
+            "P7.15"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 6,
+          "text": "A doctor needs to inject a radioisotope into a patient’s bloodstream and detect the radiation using a camera <b>outside the body</b> 1 hour later. Evaluate all <b>four</b> isotopes (<b>P, Q, R and S</b>) using the data in the table, justifying which one is suitable and why each of the other three must be rejected.",
+          "markScheme": {
+            "rule": "6 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Select <b>Isotope Q</b> as the only suitable medical tracer"
+              },
+              {
+                "code": "MP2",
+                "text": "Q emits <b>gamma rays</b>, which have <b>high penetrating power</b> (pass through tissue/5 mm Al to reach the external camera) and <b>low ionising power</b> inside the body"
+              },
+              {
+                "code": "MP3",
+                "text": "Q’s <b>6-hour half-life</b> is long enough to circulate and be imaged at 1 hour, yet short enough to decay to safe background levels within a couple of days"
+              },
+              {
+                "code": "MP4",
+                "text": "Reject <b>Isotope P (alpha):</b> stopped by a few mm of tissue (count = 30 = background only) so cannot be detected outside, AND is <b>strongly ionising</b> internally (+ long 140-day half-life)"
+              },
+              {
+                "code": "MP5",
+                "text": "Reject <b>Isotope R (beta, 28 yr):</b> blocked by 5 mm Al / thick tissue (31 ≈ background) AND <b>28-year half-life</b> irradiates patient dangerously for life"
+              },
+              {
+                "code": "MP6",
+                "text": "Reject <b>Isotope S (gamma, 15 s):</b> <b>15-second half-life is far too short</b> — decays completely to background long before the 1-hour scan (240 half-lives!)"
+              }
+            ],
+            "accept": [
+              "contamination vs irradiation distinction properly linked to internal tracer"
+            ],
+            "reject": [
+              "choosing alpha or beta because they stay inside the body"
+            ],
+            "ignore": [
+              "cost of isotopes"
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 9
     }
   ]
 }

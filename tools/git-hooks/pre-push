@@ -1,0 +1,123 @@
+#!/bin/sh
+# Tracked pre-push safety guard for Cakebread Science (tools/git-hooks/pre-push).
+# Activate once per clone: git config core.hooksPath tools/git-hooks
+# Runs the same fast checks as GitHub Actions (.github/workflows/check.yml) before pushing to staging
+# (including detached-worktree pushes such as `git push origin HEAD:staging`).
+
+check_staging=0
+saw_stdin=0
+while read local_ref local_oid remote_ref remote_oid; do
+  saw_stdin=1
+  if [ "$remote_ref" = "refs/heads/staging" ]; then
+    check_staging=1
+  fi
+done
+
+if [ "$saw_stdin" = "0" ]; then
+  branch=$(git rev-parse --abbrev-ref HEAD)
+  if [ "$branch" = "staging" ]; then
+    check_staging=1
+  fi
+fi
+
+if [ "$check_staging" = "1" ]; then
+  if [ -x "/c/Users/culki/AppData/Local/Python/bin/python.exe" ]; then
+    PY="/c/Users/culki/AppData/Local/Python/bin/python.exe"
+  elif command -v py >/dev/null 2>&1 && py -3 -c "import sys" >/dev/null 2>&1; then
+    PY="py"
+  elif command -v python3 >/dev/null 2>&1 && python3 -c "import sys" >/dev/null 2>&1; then
+    PY="python3"
+  else
+    PY="python"
+  fi
+
+  # 1. Lesson diff freshness
+  "$PY" tools/lessons/build_diff.py --check || {
+    echo ""
+    echo "PRE-PUSH BLOCKED: lessons/diff/data.json is out of date."
+    echo "Run: py tools/lessons/build_diff.py ; git add lessons/diff/data.json ; git commit"
+    exit 1
+  }
+
+  # 2. Question bank integrity
+  OUT=$(node tools/spec-quiz/check_bank.js quiz) || exit 1
+  echo "$OUT" | grep -q "problems 0" || {
+    echo "$OUT"
+    echo "PRE-PUSH BLOCKED: Question bank reported problems."
+    exit 1
+  }
+  if echo "$OUT" | grep -q "level problems"; then
+    echo "$OUT"
+    echo "PRE-PUSH BLOCKED: Question bank reported level problems."
+    exit 1
+  fi
+
+  # 2b. Fast whole-site static bug-catcher (syntax, JSON, Exam Bank, bio/chem assets, CBSNet & staging guards)
+  node tools/test/audit_static.js || {
+    echo ""
+    echo "PRE-PUSH BLOCKED: tools/test/audit_static.js found issues."
+    exit 1
+  }
+
+  # 3. Internal links, netlify.toml, sitemap.xml, past-paper exam code guard, AGENTS.md <= 15 KB
+  "$PY" - <<'PY' || exit 1
+import os, re, subprocess, sys, tomllib, xml.etree.ElementTree as ET
+
+out = subprocess.check_output([sys.executable, 'tools/test/links.py', '--tracked', '.'], text=True)
+EXPECTED = {
+    'BROKEN admin/templates/MATHS_TEMPLATE.html ../css/maths.css',
+    'BROKEN tools/pptx/b_template.html ../',
+}
+unexpected = [l for l in out.splitlines() if l.startswith('BROKEN ') and l.replace('\\', '/').strip() not in EXPECTED]
+errs = []
+if unexpected:
+    errs.append('Unexpected broken internal links:\n  ' + '\n  '.join(unexpected))
+
+if os.path.isfile('netlify.toml'):
+    try:
+        tomllib.load(open('netlify.toml', 'rb'))
+    except Exception as e:
+        errs.append(f'netlify.toml parse error: {e}')
+
+tree = ET.parse('sitemap.xml')
+ns = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
+locs = [el.text for el in tree.getroot().findall('s:url/s:loc', ns)]
+if len(locs) != len(set(locs)):
+    errs.append('Duplicate URLs in sitemap.xml')
+for u in locs:
+    if not u.startswith('https://cakebreadscience.com/'):
+        errs.append(f'Unexpected sitemap host: {u}')
+        continue
+    rel = u[len('https://cakebreadscience.com/'):]
+    local = rel + 'index.html' if (rel == '' or rel.endswith('/')) else rel
+    if not os.path.isfile(local):
+        errs.append(f'Sitemap target missing: {u} ({local})')
+    elif re.search(r'<meta[^>]+noindex', open(local, encoding='utf-8', errors='ignore').read(), re.I):
+        errs.append(f'Noindex page in sitemap: {u}')
+
+paper_re = re.compile(r'\b(4SD0|4BI1|4CH1|4PH1)\b')
+tracked = subprocess.check_output(['git', 'ls-tree', '-r', '--name-only', 'HEAD'], text=True).splitlines()
+dirty = set(subprocess.check_output(['git', 'diff', '--name-only', 'HEAD'], text=True).splitlines())
+for p in tracked:
+    if not p.endswith('.html') or p.startswith(('recipes/', 'family/')):
+        continue
+    if p in dirty:
+        s = subprocess.check_output(['git', 'show', f'HEAD:{p}'], text=True, errors='ignore')
+    else:
+        s = open(p, encoding='utf-8', errors='ignore').read()
+    if paper_re.search(s):
+        errs.append(f'Past-paper code found in {p}')
+
+agents_sz = os.path.getsize('AGENTS.md')
+if agents_sz > 15 * 1024:
+    errs.append(f'AGENTS.md is {agents_sz / 1024:.1f} KB (>15.0 KB limit)')
+
+if errs:
+    print('\nPRE-PUSH BLOCKED:')
+    for e in errs:
+        print(' -', e)
+    sys.exit(1)
+print('PRE-PUSH OK: links, netlify.toml, sitemap, exam-code guard, AGENTS.md size.')
+PY
+fi
+exit 0

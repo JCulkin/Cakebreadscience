@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex">
 <title>How AI Is Used | Cakebread Science</title>
 <meta name="description" content="A plain-English disclosure of how AI tools are — and are not — used on Cakebread Science, aligned with DAIU, the UK DfE Generative AI Product Safety Standards (2026), and JCQ guidance.">
+<link rel="canonical" href="https://cakebreadscience.com/ai-use/">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -207,5 +207,7 @@ footer{margin-top:38px;padding-top:14px;border-top:2px solid var(--line);font-si
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
 <script src="/js/admin-config.js"></script>
 <script src="/js/account.js"></script>
+<script>/* /research/ is blocked on the live site until approved: show plain text there */
+if(/^(www\.)?cakebreadscience\.com$/i.test(location.hostname))document.querySelectorAll('a[href="/research/"]').forEach(function(l){var n=l.nextSibling;if(l.closest('td'))l.replaceWith(l.textContent);else{if(n&&n.nodeType===3)n.nodeValue=n.nodeValue.replace(/^\s*·\s*/,'');l.remove();}});</script>
 </body>
 </html>

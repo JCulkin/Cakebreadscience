@@ -102,7 +102,6 @@ const sectionOrganisms = {
         { common: 'Anchovy', scientific: 'Engraulis encrasicolus' },
         { common: 'Lanternfish', scientific: 'Myctophum punctatum' },
         { common: 'Dung Beetle', scientific: 'Scarabaeus sacer' },
-        { common: 'Plankton', scientific: 'Skeletonema costatum' },
         { common: 'Bat', scientific: 'Pipistrellus pipistrellus' },
         { common: 'Bumblebee', scientific: 'Bombus terrestris' },
         { common: 'Hawk', scientific: 'Astur gentilis' },
@@ -134,7 +133,7 @@ const sectionOrganisms = {
     fungi: [
         { common: 'Yeast', scientific: 'Saccharomyces cerevisiae' },
         { common: 'Mucor', scientific: 'Mucor mucedo' },
-        { common: 'Rhizopus (Black bread mold)', scientific: 'Rhizopus stolonifer' },
+        { common: 'Rhizopus (Black bread mould)', scientific: 'Rhizopus stolonifer' },
         { common: 'Penicillium', scientific: 'Penicillium chrysogenum' },
         { common: 'Aspergillus', scientific: 'Aspergillus niger' },
         { common: 'Fly Agaric', scientific: 'Amanita muscaria' },
@@ -163,7 +162,8 @@ const sectionOrganisms = {
         { common: 'Volvox', scientific: 'Volvox aureus' },
         { common: 'Kelp', scientific: 'Macrocystis pyrifera' },
         { common: 'Sea Lettuce', scientific: 'Ulva lactuca' },
-        { common: 'Bladderwrack', scientific: 'Fucus vesiculosus' }
+        { common: 'Bladderwrack', scientific: 'Fucus vesiculosus' },
+        { common: 'Diatom Plankton', scientific: 'Skeletonema costatum' }
     ]
 };
 

@@ -607,7 +607,7 @@ C['membrane-lab'] = el => {
   const deck = isDeck(el);
   el.classList.add('nonav');
   el.addEventListener('click', e => e.stopPropagation());
-  el.style.cssText += `display:flex;flex-direction:column;gap:${deck?8:7}px;width:100%;height:100%;min-height:0;font-family:Barlow,Arial,sans-serif`;
+  el.style.cssText += `;display:flex;flex-direction:column;gap:${deck?8:7}px;width:100%;height:100%;min-height:0;font-family:Barlow,Arial,sans-serif`;
 
   const bSt = deck
     ? 'font:700 28px/1.05 Barlow,Arial,sans-serif;padding:6px 14px;border:3px solid #111;border-radius:8px;background:#fff;color:#111;cursor:pointer'
@@ -623,7 +623,7 @@ C['membrane-lab'] = el => {
       <button type="button" class="ml-pause" style="${bSt};margin-left:auto;background:#111;color:#fff">❚❚ Pause</button>
       <button type="button" class="ml-rst" style="${bSt};background:#005e22;border-color:#005e22;color:#fff">Reset</button>
     </div>
-    <div style="position:relative;border:${deck?3.5:2}px solid #111;border-radius:10px;overflow:hidden;background:#fbfaf6;flex:1;min-height:${deck?460:260}px;display:flex;flex-direction:column">
+    <div style="position:relative;border:${deck?3.5:2}px solid #111;border-radius:10px;overflow:hidden;background:#fbfaf6;flex:1;min-height:${deck?360:260}px;display:flex;flex-direction:column">
       <div style="position:relative;flex:1;min-height:0;display:flex">
         <canvas class="ml-cv" style="display:block;width:100%;height:100%;${deck?'':'aspect-ratio:720/340'}"></canvas>
         <div class="ml-hud" style="position:absolute;left:50%;bottom:${deck?10:8}px;transform:translateX(-50%);width:${deck?'min(450px,42%)':'min(310px,78%)'};background:rgba(255,255,255,.94);border:${deck?2.5:1.5}px solid #111;border-radius:9px;padding:${deck?'4px 12px 6px':'4px 8px 6px'};box-shadow:0 3px 10px rgba(0,0,0,.14);pointer-events:none">
@@ -659,14 +659,15 @@ C['membrane-lab'] = el => {
   const barL = $('.ml-bar-l', el), barR = $('.ml-bar-r', el);
   const atpBtn = $('.ml-atp', el), pauseBtn = $('.ml-pause', el), rstBtn = $('.ml-rst', el);
 
-  const CH = 340, PORES = [64, 122, 180, 238, 296];
+  const CH = 340;
   let CW = 720, MX = 360;
   let proc = 'osmosis', grad = 8, temp = 25, atpOn = true, paused = false, pts = [], flash = 0;
 
   const syncDims = () => {
-    const rect = cv.getBoundingClientRect();
-    if (!rect.width || !rect.height) return rect;
-    const nextW = Math.max(400, Math.round(CH * (rect.width / rect.height)));
+    const r = cv.getBoundingClientRect();
+    const width = cv.clientWidth || r.width, height = cv.clientHeight || r.height;
+    if (!width || !height) return { width: 0, height: 0 };
+    const nextW = Math.max(400, Math.round(CH * (width / height)));
     if (Math.abs(nextW - CW) > 4) {
       const oldMX = MX, oldW = CW;
       CW = nextW; MX = CW / 2;
@@ -680,13 +681,13 @@ C['membrane-lab'] = el => {
         }
       });
     }
-    return rect;
+    return { width, height };
   };
 
   const mkP = (kind, side) => {
-    const r = kind==='sugar' ? 18 : kind==='water' ? 8.5 : 10.5;
+    const r = kind==='sugar' ? 19 : kind==='water' ? 9.5 : 10.5;
     const x0 = side==='L' ? 16+r : MX+18+r, x1 = side==='L' ? MX-18-r : CW-16-r, a = Math.random()*6.28;
-    return { kind, r, x:x0+Math.random()*(x1-x0), y:32+r+Math.random()*(CH-48-2*r), vx:Math.cos(a), vy:Math.sin(a), cd:0 };
+    return { kind, r, x:x0+Math.random()*(x1-x0), y:32+r+Math.random()*(CH-48-2*r), vx:Math.cos(a), vy:Math.sin(a), ang:Math.random()*6.28, spin:(Math.random()-.5)*(kind==='sugar'?0.7:1.8), cd:0 };
   };
 
   const reset = () => {
@@ -699,8 +700,10 @@ C['membrane-lab'] = el => {
       b.style.color = on ? '#fff' : '#111';
     });
     if (proc === 'osmosis') {
-      gl.textContent = 'Right sugar'; ll.textContent = 'Water L'; rl.textContent = 'R';
-      leg.innerHTML = `<span style="display:inline-flex;align-items:center;gap:5px"><i style="width:12px;height:12px;border:1.5px solid #111;border-radius:50%;background:#42a5f5;display:inline-block"></i>Water (passes pores)</span><span style="display:inline-flex;align-items:center;gap:5px"><i style="width:16px;height:16px;border:1.5px solid #111;border-radius:50%;background:#ffb74d;display:inline-block"></i>Sugar (too big)</span>`;
+      gl.textContent = 'Right sugar'; ll.textContent = 'H₂O L'; rl.textContent = 'R';
+      const h2oSw = `<svg viewBox="0 0 24 22" style="width:${deck?28:18}px;height:${deck?26:16}px;vertical-align:middle;flex:none"><circle cx="12" cy="13" r="6.5" fill="#2196f3" stroke="#111" stroke-width="1.8"/><circle cx="6.2" cy="6.2" r="3.8" fill="#fff" stroke="#111" stroke-width="1.6"/><circle cx="17.8" cy="6.2" r="3.8" fill="#fff" stroke="#111" stroke-width="1.6"/></svg>`;
+      const sugSw = `<svg viewBox="0 0 24 24" style="width:${deck?28:18}px;height:${deck?28:18}px;vertical-align:middle;flex:none"><polygon points="12,2 21,7 21,17 12,22 3,17 3,7" fill="#ffb74d" stroke="#111" stroke-width="2"/></svg>`;
+      leg.innerHTML = `<span style="display:inline-flex;align-items:center;gap:6px">${h2oSw}H₂O water (passes membrane)</span><span style="display:inline-flex;align-items:center;gap:6px">${sugSw}Sugar hexagon (too big)</span>`;
       const rSug = Math.round(grad*1.2), rWat = Math.max(8, 28 - Math.round((rSug-2)*1.5));
       for (let i=0;i<2;i++) pts.push(mkP('sugar','L')); for (let i=0;i<rSug;i++) pts.push(mkP('sugar','R'));
       for (let i=0;i<28;i++) pts.push(mkP('water','L')); for (let i=0;i<rWat;i++) pts.push(mkP('water','R'));
@@ -755,18 +758,22 @@ C['membrane-lab'] = el => {
     if (flash > 0) flash = Math.max(0, flash - dt*2.5);
     pts.forEach(p => {
       if (p.cd > 0) p.cd -= dt;
-      const ox = p.x, s = p.kind==='sugar' ? spd*0.42 : spd;
+      const ox = p.x;
+      const inMem = proc === 'osmosis' && p.kind === 'water' && Math.abs(p.x - MX) < 13;
+      const s = p.kind==='sugar' ? spd*0.42 : inMem ? spd*0.52 : spd;
       p.x += p.vx*s*dt; p.y += p.vy*s*dt;
+      p.ang += p.spin*dt;
       if (Math.random() < 0.04) { const a = Math.atan2(p.vy,p.vx)+(Math.random()-.5)*0.9; p.vx=Math.cos(a); p.vy=Math.sin(a); }
       if (p.x<12+p.r){p.x=12+p.r;p.vx=Math.abs(p.vx);} if (p.x>CW-12-p.r){p.x=CW-12-p.r;p.vx=-Math.abs(p.vx);}
       if (p.y<28+p.r){p.y=28+p.r;p.vy=Math.abs(p.vy);} if (p.y>CH-12-p.r){p.y=CH-12-p.r;p.vy=-Math.abs(p.vy);}
-      const cross = (ox<MX && p.x>=MX-p.r-6) || (ox>MX && p.x<=MX+p.r+6);
-      if (cross) {
-        if (proc === 'osmosis') {
-          if (p.kind==='sugar' || !PORES.some(py => Math.abs(p.y-py)<12)) {
-            if (ox<MX){p.x=MX-p.r-7;p.vx=-Math.abs(p.vx);} else {p.x=MX+p.r+7;p.vx=Math.abs(p.vx);}
-          }
-        } else if (proc === 'active') {
+      if (proc === 'osmosis') {
+        if (p.kind === 'sugar') {
+          if (ox < MX && p.x >= MX - p.r - 12) { p.x = MX - p.r - 12; p.vx = -Math.abs(p.vx); }
+          else if (ox > MX && p.x <= MX + p.r + 12) { p.x = MX + p.r + 12; p.vx = Math.abs(p.vx); }
+        }
+      } else if (proc === 'active') {
+        const cross = (ox<MX && p.x>=MX-p.r-6) || (ox>MX && p.x<=MX+p.r+6);
+        if (cross) {
           if (atpOn && ox<MX && Math.abs(p.y-170)<34 && p.cd<=0) { p.x=MX+p.r+18; p.vx=Math.abs(p.vx)+0.3; p.cd=1.4; flash=1; }
           else if (ox<MX){p.x=MX-p.r-7;p.vx=-Math.abs(p.vx);} else {p.x=MX+p.r+7;p.vx=Math.abs(p.vx);}
         }
@@ -781,15 +788,58 @@ C['membrane-lab'] = el => {
     const sc = (rect.height * dpr) / CH;
     ctx.save(); ctx.scale(sc, sc);
     ctx.fillStyle='#fbfaf6'; ctx.fillRect(0,0,CW,CH);
-    ctx.fillStyle='#555'; ctx.font='800 13px Barlow,Arial'; ctx.textAlign='left';
-    ctx.fillText(proc==='osmosis'?'DILUTE (HIGH WATER POTENTIAL)':proc==='active'?'SOIL (LOW CONC.)':'SIDE A', 14, 18);
-    ctx.textAlign='right';
-    ctx.fillText(proc==='osmosis'?'SUGAR SOLUTION':proc==='active'?'ROOT CELL (HIGH CONC.)':'SIDE B', CW-14, 18);
+    ctx.fillStyle='#1f6e8c'; ctx.font='800 12.5px Barlow,Arial'; ctx.textAlign='left';
+    ctx.fillText(proc==='osmosis'?'DILUTE · HIGH WATER CONC. · HIGH Ψ':proc==='active'?'SOIL (LOW CONC.)':'SIDE A', 14, 18);
+    ctx.fillStyle=proc==='osmosis'?'#c0611b':'#555'; ctx.textAlign='right';
+    ctx.fillText(proc==='osmosis'?'CONCENTRATED · LOW WATER CONC. · LOW Ψ':proc==='active'?'ROOT CELL (HIGH CONC.)':'SIDE B', CW-14, 18);
     if (proc === 'osmosis') {
-      ctx.fillStyle='#7b4fa0';
-      [[28,50],[78,108],[136,166],[194,224],[252,282],[310,330]].forEach(([a,b])=>ctx.fillRect(MX-6,a,12,b-a));
+      // Continuous, gap-free phospholipid bilayer (partially permeable living cell membrane)
+      const my0 = 26, my1 = CH - 8;
+      ctx.fillStyle = 'rgba(237,231,246,0.82)';
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(MX - 11, my0, 22, my1 - my0, 6);
+      else ctx.rect(MX - 11, my0, 22, my1 - my0);
+      ctx.fill();
+      // Paired wavy hydrophobic tails facing inward inside the continuous bilayer
+      ctx.strokeStyle = 'rgba(149,117,205,0.75)'; ctx.lineWidth = 1.25; ctx.lineCap = 'round';
+      for (let y = my0 + 5, row = 0; y <= my1 - 5; y += 7.5, row++) {
+        const w = (row % 2 === 0 ? 1.4 : -1.4);
+        ctx.beginPath();
+        ctx.moveTo(MX - 7.5, y - 1.3); ctx.quadraticCurveTo(MX - 4, y - 1.3 + w, MX - 1.2, y - 1.0);
+        ctx.moveTo(MX - 7.5, y + 1.3); ctx.quadraticCurveTo(MX - 4, y + 1.3 - w, MX - 1.2, y + 1.0);
+        ctx.moveTo(MX + 7.5, y - 1.3); ctx.quadraticCurveTo(MX + 4, y - 1.3 - w, MX + 1.2, y - 1.0);
+        ctx.moveTo(MX + 7.5, y + 1.3); ctx.quadraticCurveTo(MX + 4, y + 1.3 + w, MX + 1.2, y + 1.0);
+        ctx.stroke();
+      }
+      // Two continuous rows of purple phospholipid heads along both outer surfaces
+      for (let y = my0 + 5; y <= my1 - 5; y += 7.5) {
+        [-10, 10].forEach(dx => {
+          ctx.beginPath(); ctx.arc(MX + dx, y, 3.4, 0, 6.28);
+          ctx.fillStyle = '#7b1fa2'; ctx.fill();
+          ctx.lineWidth = 1.1; ctx.strokeStyle = '#38006b'; ctx.stroke();
+          ctx.beginPath(); ctx.arc(MX + dx - 1, y - 1, 1.0, 0, 6.28);
+          ctx.fillStyle = 'rgba(255,255,255,0.45)'; ctx.fill();
+        });
+      }
+      // Subtle aqua shimmer when a tiny H2O molecule slips through the continuous membrane
+      pts.forEach(p => {
+        if (p.kind === 'water' && Math.abs(p.x - MX) < 16) {
+          const alpha = (1 - Math.abs(p.x - MX) / 16) * 0.35;
+          ctx.beginPath(); ctx.arc(p.x, p.y, 14, 0, 6.28);
+          ctx.fillStyle = `rgba(33,150,243,${alpha.toFixed(2)})`; ctx.fill();
+        }
+      });
+      // Top badge identifying the living cell membrane boundary
+      ctx.fillStyle = 'rgba(106,27,154,0.92)';
+      const bw = 136, bh = 18, bx = MX - bw/2, by = 3;
+      ctx.beginPath(); ctx.roundRect ? ctx.roundRect(bx, by, bw, bh, 5) : ctx.rect(bx, by, bw, bh); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = '800 10.5px Barlow,Arial'; ctx.textAlign = 'center';
+      ctx.fillText('CELL MEMBRANE', MX, 15.5);
     } else if (proc === 'active') {
-      ctx.fillStyle='#7b4fa0'; ctx.fillRect(MX-6,28,12,106); ctx.fillRect(MX-6,206,12,124);
+      // Muted grey divider so the focus stays on the ATP pump rather than a solid barrier
+      ctx.strokeStyle = 'rgba(148,163,184,0.55)'; ctx.lineWidth = 4; ctx.setLineDash([10, 8]);
+      ctx.beginPath(); ctx.moveTo(MX, 28); ctx.lineTo(MX, 134); ctx.moveTo(MX, 206); ctx.lineTo(MX, CH-10); ctx.stroke();
+      ctx.setLineDash([]);
       ctx.fillStyle = atpOn ? (flash>0?'#ff9800':'#c0611b') : '#9e9e9e'; ctx.strokeStyle='#111'; ctx.lineWidth=2.4;
       ctx.fillRect(MX-18,134,36,72); ctx.strokeRect(MX-18,134,36,72);
       if (atpOn) {
@@ -798,14 +848,55 @@ C['membrane-lab'] = el => {
         ctx.fill(); ctx.stroke();
       } else { ctx.fillStyle='#fff'; ctx.font='800 12px Barlow,Arial'; ctx.textAlign='center'; ctx.fillText('NO',MX,166); ctx.fillText('ATP',MX,182); }
     } else {
-      ctx.strokeStyle='#7b4fa0'; ctx.lineWidth=7; ctx.setLineDash([16,11]); ctx.beginPath(); ctx.moveTo(MX,28); ctx.lineTo(MX,CH-10); ctx.stroke(); ctx.setLineDash([]);
+      // Faint light-grey dashed line — clearly NOT a real physical boundary
+      ctx.strokeStyle = 'rgba(148,163,184,0.42)'; ctx.lineWidth = 3; ctx.setLineDash([8, 9]);
+      ctx.beginPath(); ctx.moveTo(MX, 28); ctx.lineTo(MX, CH-10); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#94a3b8'; ctx.font = '700 10.5px Barlow,Arial'; ctx.textAlign = 'center';
+      ctx.fillText('no barrier', MX, 16);
     }
     pts.forEach(p => {
-      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,6.28);
-      ctx.fillStyle = p.kind==='sugar'?'#ffb74d':p.kind==='water'?'#42a5f5':p.kind==='ion'?'#8e24aa':'#ef5350';
-      ctx.fill(); ctx.lineWidth=p.kind==='sugar'?2.4:1.8; ctx.strokeStyle='#111'; ctx.stroke();
-      ctx.beginPath(); ctx.arc(p.x-p.r*0.3,p.y-p.r*0.3,p.r*0.24,0,6.28);
-      ctx.fillStyle='rgba(255,255,255,.45)'; ctx.fill();
+      if (p.kind === 'sugar') {
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.ang);
+        ctx.beginPath();
+        for (let k = 0; k < 6; k++) {
+          const a = (k * Math.PI) / 3;
+          const hx = Math.cos(a) * p.r, hy = Math.sin(a) * p.r;
+          if (k === 0) ctx.moveTo(hx, hy); else ctx.lineTo(hx, hy);
+        }
+        ctx.closePath();
+        ctx.fillStyle = '#ffb74d'; ctx.fill();
+        ctx.lineWidth = 2.4; ctx.strokeStyle = '#111'; ctx.stroke();
+        ctx.beginPath();
+        for (let k = 0; k < 6; k++) {
+          const a = (k * Math.PI) / 3;
+          const hx = Math.cos(a) * (p.r * 0.62), hy = Math.sin(a) * (p.r * 0.62);
+          if (k === 0) ctx.moveTo(hx, hy); else ctx.lineTo(hx, hy);
+        }
+        ctx.closePath();
+        ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 1.8; ctx.stroke();
+        ctx.restore();
+      } else if (p.kind === 'water') {
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.ang);
+        const or = 6.6, hr = 3.8, dist = 7.4, ha = 0.91;
+        // Two white H atoms at ~104 deg
+        [-ha, ha].forEach(t => {
+          ctx.beginPath(); ctx.arc(Math.cos(t)*dist, Math.sin(t)*dist, hr, 0, 6.28);
+          ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = '#111'; ctx.stroke();
+        });
+        // Central blue O atom
+        ctx.beginPath(); ctx.arc(0, 0, or, 0, 6.28);
+        ctx.fillStyle = '#2196f3'; ctx.fill(); ctx.lineWidth = 1.7; ctx.strokeStyle = '#111'; ctx.stroke();
+        ctx.beginPath(); ctx.arc(-2.1, -2.1, 1.9, 0, 6.28);
+        ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.fill();
+        ctx.restore();
+      } else {
+        ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,6.28);
+        ctx.fillStyle = p.kind==='ion'?'#8e24aa':'#ef5350';
+        ctx.fill(); ctx.lineWidth=1.8; ctx.strokeStyle='#111'; ctx.stroke();
+        ctx.beginPath(); ctx.arc(p.x-p.r*0.3,p.y-p.r*0.3,p.r*0.24,0,6.28);
+        ctx.fillStyle='rgba(255,255,255,.45)'; ctx.fill();
+      }
     });
     ctx.restore();
   };
@@ -826,6 +917,762 @@ C['membrane-lab'] = el => {
     if (!vis || document.hidden || el.offsetParent === null) return;
     step(dt); render();
     acc += dt; if (acc >= 0.3) { acc = 0; updateUI(); }
+  })(performance.now());
+};
+
+/* ---------- 2d widget: animated cold vs hot diffusion particles (B2.16) ---------- */
+C['diff-temp'] = el => {
+  const deck = isDeck(el);
+  const inDiff = deck && window.self !== window.top && (location.href === 'about:srcdoc' || location.protocol === 'about:');
+  const showBtn = !deck || inDiff;
+
+  el.style.cssText += `;position:relative;display:flex;flex-direction:column;width:100%;${deck?'height:100%;flex:1;':''}min-height:0;font-family:Barlow,Arial,sans-serif`;
+
+  const btnSt = deck
+    ? 'position:absolute;top:10px;right:14px;z-index:4;font:800 24px/1.05 Barlow,Arial,sans-serif;padding:8px 16px;border:3px solid #111;border-radius:10px;background:#fff;color:#111;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.12)'
+    : 'align-self:flex-end;margin-bottom:6px;font:800 13.5px/1.1 Barlow,Arial,sans-serif;padding:6px 12px;border:2px solid #111;border-radius:7px;background:#fff;color:#111;cursor:pointer';
+
+  el.innerHTML = `
+    ${deck ? '<span class="dt-step" data-s="1" style="position:absolute;width:1px;height:1px;overflow:hidden;pointer-events:none"></span>' : ''}
+    ${showBtn ? `<button type="button" class="dt-tog nonav" style="${btnSt}">▶ Animate</button>` : ''}
+    <div style="position:relative;flex:1;min-height:${deck?0:240}px;display:flex;align-items:center;justify-content:center;${deck&&!inDiff?'pointer-events:none':''}">
+      <canvas class="dt-cv" style="display:block;width:100%;height:100%;${deck?'':'aspect-ratio:1100/490'};${deck?'pointer-events:none':''}"></canvas>
+    </div>`;
+
+  const cv = $('.dt-cv', el), ctx = cv.getContext('2d');
+  const stepEl = $('.dt-step', el), togBtn = $('.dt-tog', el);
+
+  const CW = 1100, CH = 490, PR = 11.5;
+  const COLD_BOX = { x0: 20, y0: 14, w: 500, h: 376, fill: '#f0f9ff', stroke: '#1f6e8c', col: '#1f6e8c' };
+  const HOT_BOX  = { x0: 580, y0: 14, w: 500, h: 376, fill: '#fff5f5', stroke: '#c62828', col: '#c62828' };
+
+  // Deterministic PRNG for organic, well-spaced initial layout with Maxwell-Boltzmann speed spread
+  function mkRng(seed) {
+    let a = seed >>> 0;
+    return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  }
+
+  const COLD_SPDS = [28, 36, 44, 52, 60, 66, 72, 78, 86, 96, 108, 122];
+  const HOT_SPDS  = [95, 118, 142, 165, 185, 205, 222, 240, 260, 285, 315, 355];
+
+  function buildBox(box, speeds, seed) {
+    const rnd = mkRng(seed), arr = [];
+    const pad = PR + 14;
+    for (let i = 0; i < speeds.length; i++) {
+      const sp = speeds[i];
+      const arrowLen = Math.max(14, Math.min(112, sp * 0.30));
+      let px = box.x0 + pad + rnd() * (box.w - pad * 2);
+      let py = box.y0 + pad + rnd() * (box.h - pad * 2);
+      for (let t = 0; t < 60; t++) {
+        const cx = box.x0 + pad + rnd() * (box.w - pad * 2);
+        const cy = box.y0 + pad + rnd() * (box.h - pad * 2);
+        if (arr.every(q => Math.hypot(cx - q.x, cy - q.y) >= 54)) { px = cx; py = cy; break; }
+      }
+      // Pick an organic direction whose frozen velocity arrow stays cleanly inside the box walls
+      let ang = rnd() * 6.283;
+      for (let t = 0; t < 40; t++) {
+        const a = rnd() * 6.283;
+        const tx = px + Math.cos(a) * (PR + arrowLen + 10);
+        const ty = py + Math.sin(a) * (PR + arrowLen + 10);
+        if (tx > box.x0 + 10 && tx < box.x0 + box.w - 10 && ty > box.y0 + 10 && ty < box.y0 + box.h - 10) { ang = a; break; }
+      }
+      arr.push({ x: px, y: py, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, ix: px, iy: py, ivx: Math.cos(ang) * sp, ivy: Math.sin(ang) * sp });
+    }
+    return arr;
+  }
+
+  const coldP = buildBox(COLD_BOX, COLD_SPDS, 20261216);
+  const hotP  = buildBox(HOT_BOX,  HOT_SPDS,  20269981);
+
+  let running = false, manualOverride = false, active = true;
+
+  function resetToArrows() {
+    coldP.forEach(p => { p.x = p.ix; p.y = p.iy; p.vx = p.ivx; p.vy = p.ivy; });
+    hotP.forEach(p  => { p.x = p.ix; p.y = p.iy; p.vx = p.ivx; p.vy = p.ivy; });
+  }
+
+  function syncBtn() {
+    if (!togBtn) return;
+    togBtn.textContent = running ? '⏸ Show arrows' : '▶ Animate';
+    togBtn.style.background = running ? '#111' : '#fff';
+    togBtn.style.color = running ? '#fff' : '#111';
+  }
+
+  if (togBtn) {
+    togBtn.onclick = e => {
+      e.stopPropagation();
+      manualOverride = true;
+      running = !running;
+      if (!running) resetToArrows();
+      syncBtn();
+      draw();
+    };
+  }
+
+  if (stepEl) {
+    const syncStep = () => {
+      if (manualOverride && inDiff) return;
+      const on = stepEl.classList.contains('on');
+      if (on !== running) {
+        running = on;
+        if (!running) resetToArrows();
+        syncBtn();
+        draw();
+      }
+    };
+    new MutationObserver(syncStep).observe(stepEl, { attributes: true, attributeFilter: ['class'] });
+    syncStep();
+  }
+
+  function stepBox(arr, box, dt) {
+    const xMin = box.x0 + PR + 4, xMax = box.x0 + box.w - PR - 4;
+    const yMin = box.y0 + PR + 4, yMax = box.y0 + box.h - PR - 4;
+    for (let i = 0; i < arr.length; i++) {
+      const p = arr[i];
+      p.x += p.vx * dt; p.y += p.vy * dt;
+      if (p.x < xMin) { p.x = xMin; p.vx = Math.abs(p.vx); }
+      else if (p.x > xMax) { p.x = xMax; p.vx = -Math.abs(p.vx); }
+      if (p.y < yMin) { p.y = yMin; p.vy = Math.abs(p.vy); }
+      else if (p.y > yMax) { p.y = yMax; p.vy = -Math.abs(p.vy); }
+    }
+    // Exact 2D equal-mass elastic particle-particle collisions (conserves kinetic energy!)
+    const minD = PR * 2;
+    for (let i = 0; i < arr.length; i++) {
+      for (let j = i + 1; j < arr.length; j++) {
+        const a = arr[i], b = arr[j];
+        const dx = b.x - a.x, dy = b.y - a.y, d2 = dx * dx + dy * dy;
+        if (d2 > 0.001 && d2 < minD * minD) {
+          const d = Math.sqrt(d2), nx = dx / d, ny = dy / d;
+          const overlap = (minD - d) * 0.5;
+          a.x -= nx * overlap; a.y -= ny * overlap;
+          b.x += nx * overlap; b.y += ny * overlap;
+          const rvx = b.vx - a.vx, rvy = b.vy - a.vy;
+          const vn = rvx * nx + rvy * ny;
+          if (vn < 0) {
+            a.vx += vn * nx; a.vy += vn * ny;
+            b.vx -= vn * nx; b.vy -= vn * ny;
+          }
+        }
+      }
+    }
+  }
+
+  function drawArrow(x, y, vx, vy, col) {
+    const sp = Math.hypot(vx, vy);
+    if (sp < 1) return;
+    const ux = vx / sp, uy = vy / sp;
+    const len = Math.max(14, Math.min(112, sp * 0.30));
+    const sx = x + ux * (PR + 2), sy = y + uy * (PR + 2);
+    const ex = sx + ux * len, ey = sy + uy * len;
+    const head = Math.min(13, 8 + len * 0.06);
+    const lx = ex - ux * head, ly = ey - uy * head;
+    const px = -uy * (head * 0.48), py = ux * (head * 0.48);
+    ctx.strokeStyle = col;
+    ctx.lineWidth = Math.min(5.2, 3.2 + len * 0.018);
+    ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(lx, ly); ctx.stroke();
+    ctx.fillStyle = col;
+    ctx.beginPath();
+    ctx.moveTo(ex, ey); ctx.lineTo(lx + px, ly + py); ctx.lineTo(lx - px, ly - py);
+    ctx.closePath(); ctx.fill();
+  }
+
+  function drawBox(box, arr, title, sub) {
+    ctx.fillStyle = box.fill; ctx.strokeStyle = box.stroke; ctx.lineWidth = 5;
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(box.x0, box.y0, box.w, box.h, 16);
+    else ctx.rect(box.x0, box.y0, box.w, box.h);
+    ctx.fill(); ctx.stroke();
+
+    // Velocity arrows ONLY when frozen (Step 0) — zero behind-lines or streaks!
+    if (!running) {
+      for (let i = 0; i < arr.length; i++) drawArrow(arr[i].x, arr[i].y, arr[i].vx, arr[i].vy, box.col);
+    }
+
+    // Particles
+    for (let i = 0; i < arr.length; i++) {
+      const p = arr[i];
+      ctx.beginPath(); ctx.arc(p.x, p.y, PR, 0, 6.283);
+      ctx.fillStyle = '#ef5350'; ctx.fill();
+      ctx.lineWidth = 2.4; ctx.strokeStyle = '#111'; ctx.stroke();
+      ctx.beginPath(); ctx.arc(p.x - 3.5, p.y - 3.5, 3.1, 0, 6.283);
+      ctx.fillStyle = 'rgba(255,255,255,0.48)'; ctx.fill();
+    }
+
+    const cx = box.x0 + box.w / 2;
+    ctx.textAlign = 'center';
+    ctx.fillStyle = box.col; ctx.font = '900 34px Barlow,Arial,sans-serif';
+    ctx.fillText(title, cx, box.y0 + box.h + 44);
+    ctx.fillStyle = '#333'; ctx.font = '700 28px Barlow,Arial,sans-serif';
+    ctx.fillText(sub, cx, box.y0 + box.h + 84);
+  }
+
+  function draw() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rw = cv.clientWidth > 20 ? cv.clientWidth : CW;
+    const rh = cv.clientHeight > 20 ? cv.clientHeight : CH;
+    const tw = Math.round(rw * dpr), th = Math.round(rh * dpr);
+    if (cv.width !== tw || cv.height !== th) { cv.width = tw; cv.height = th; }
+    ctx.save(); ctx.scale(dpr, dpr);
+    ctx.clearRect(0, 0, rw, rh);
+    const sc = Math.min(rw / CW, rh / CH);
+    ctx.translate((rw - CW * sc) / 2, (rh - CH * sc) / 2);
+    ctx.scale(sc, sc);
+    drawBox(COLD_BOX, coldP, 'slower', 'cold · less kinetic energy');
+    drawBox(HOT_BOX,  hotP,  'faster', 'hot · more kinetic energy');
+    ctx.restore();
+  }
+
+  if (window.IntersectionObserver) {
+    new IntersectionObserver(es => { active = es[0].isIntersecting; if (active) draw(); }, { threshold: 0.05 }).observe(el);
+  }
+
+  syncBtn();
+  draw();
+
+  let lastT = performance.now(), lastW = 0, lastH = 0;
+  (function tick(now) {
+    requestAnimationFrame(tick);
+    const dt = Math.min((now - lastT) / 1000, 0.05); lastT = now;
+    if (!el.isConnected || document.hidden) return;
+    const cw = cv.clientWidth, ch = cv.clientHeight;
+    if (cw < 20 || ch < 20) return;
+    if (cw !== lastW || ch !== lastH) { lastW = cw; lastH = ch; draw(); }
+    if (active && running) {
+      // Sub-step twice for crisp collision stability on fast hot particles
+      stepBox(coldP, COLD_BOX, dt * 0.5); stepBox(coldP, COLD_BOX, dt * 0.5);
+      stepBox(hotP,  HOT_BOX,  dt * 0.5); stepBox(hotP,  HOT_BOX,  dt * 0.5);
+      draw();
+    }
+  })(performance.now());
+};
+
+/* ---------- 2d widget: animated Short vs Long Diffusion Distance (B2.16) ---------- */
+C['diff-distance'] = el => {
+  const deck = isDeck(el);
+  el.classList.add('nonav');
+  el.addEventListener('click', e => e.stopPropagation());
+  el.style.cssText += `;display:flex;flex-direction:column;gap:${deck?12:10}px;width:100%;${deck?'height:100%;flex:1;':''}min-height:0;font-family:Barlow,Arial,sans-serif`;
+
+  const bSt = deck
+    ? 'font:800 28px/1.05 Barlow,Arial,sans-serif;padding:8px 18px;border:3px solid #111;border-radius:10px;background:#fff;color:#111;cursor:pointer'
+    : 'font:800 13.5px/1.1 Barlow,Arial,sans-serif;padding:6px 12px;border:2px solid #111;border-radius:7px;background:#fff;color:#111;cursor:pointer';
+
+  const rowStyle = deck
+    ? 'display:grid;grid-template-columns:1fr 244px;gap:18px;flex:1;min-height:0;align-items:stretch'
+    : 'display:flex;flex-wrap:wrap;gap:8px;align-items:stretch';
+  const cvWrapStyle = deck
+    ? 'min-width:0;min-height:0;display:flex'
+    : 'flex:999 1 320px;min-width:0;height:158px;display:flex';
+  const badgeBase = deck
+    ? 'margin-top:42px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px 14px;text-align:center'
+    : 'flex:1 1 140px;margin-top:0;border-radius:10px;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px';
+
+  el.innerHTML = `
+    <div style="display:flex;flex-wrap:wrap;gap:${deck?10:8}px;align-items:center;flex:none">
+      <button type="button" class="dd-play" style="${bSt};background:#111;color:#fff">❚❚ Pause</button>
+      <button type="button" class="dd-rst" style="${bSt}">↺ Reset</button>
+      <span class="dd-time" style="margin-left:auto;font:800 ${deck?28:14}px/1.1 Barlow,Arial,sans-serif;font-variant-numeric:tabular-nums;color:#334155;background:#f1f5f9;border:${deck?2.5:1.5}px solid #cbd5e1;border-radius:99px;padding:${deck?'7px 16px':'4px 10px'}">0.0 s</span>
+    </div>
+    <div style="${rowStyle}">
+      <div style="${cvWrapStyle}"><canvas class="dd-cv-s" style="display:block;width:100%;height:100%"></canvas></div>
+      <div style="${badgeBase};background:#e8f5e9;border:${deck?4.5:2.5}px solid #1b5e20">
+        <div style="font:900 ${deck?44:20}px/1 Barlow,Arial,sans-serif;color:#1b5e20">FAST</div>
+        <div style="display:flex;align-items:baseline;gap:${deck?8:5}px;margin-top:${deck?6:0}px">
+          <span class="dd-cnt-s" style="font:900 ${deck?52:24}px/1 Barlow,Arial,sans-serif;font-variant-numeric:tabular-nums;color:#14532d">0</span>
+          <span style="font:800 ${deck?28:13}px/1.1 Barlow,Arial,sans-serif;color:#1b5e20">arrived</span>
+        </div>
+      </div>
+    </div>
+    <div style="${rowStyle}">
+      <div style="${cvWrapStyle}"><canvas class="dd-cv-l" style="display:block;width:100%;height:100%"></canvas></div>
+      <div style="${badgeBase};background:#fde8eb;border:${deck?4.5:2.5}px solid #c62828">
+        <div style="font:900 ${deck?44:20}px/1 Barlow,Arial,sans-serif;color:#c62828">SLOW</div>
+        <div style="display:flex;align-items:baseline;gap:${deck?8:5}px;margin-top:${deck?6:0}px">
+          <span class="dd-cnt-l" style="font:900 ${deck?52:24}px/1 Barlow,Arial,sans-serif;font-variant-numeric:tabular-nums;color:#7f1d1d">0</span>
+          <span style="font:800 ${deck?28:13}px/1.1 Barlow,Arial,sans-serif;color:#c62828">arrived</span>
+        </div>
+      </div>
+    </div>`;
+
+  const cvS = $('.dd-cv-s', el), ctxS = cvS.getContext('2d');
+  const cvL = $('.dd-cv-l', el), ctxL = cvL.getContext('2d');
+  const playBtn = $('.dd-play', el), rstBtn = $('.dd-rst', el), timeEl = $('.dd-time', el);
+  const cntS = $('.dd-cnt-s', el), cntL = $('.dd-cnt-l', el);
+
+  // Logical simulation space (identical physics in both tracks; ONLY barrier thickness is 1x vs 5x!)
+  const LW = 1000, LH = 200, BAR_X0 = 360, BAR_WS = 52, BAR_WL = 260, R = 9;
+  const N = 30, SPEED = 270, SCATTER = 16;
+  let runSeed = 42, simSeed = 1337;
+  const randSim = () => { simSeed = (simSeed * 1664525 + 1013904223) >>> 0; return simSeed / 4294967296; };
+
+  let ptsS = [], ptsL = [], elapsed = 0, running = true, active = true;
+
+  function initParticles() {
+    let s = runSeed;
+    const rnd = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+    ptsS = []; ptsL = [];
+    for (let i = 0; i < N; i++) {
+      const x = 18 + rnd() * (BAR_X0 - 36);
+      const y = 18 + rnd() * (LH - 36);
+      const a = rnd() * Math.PI * 2;
+      const sp = SPEED * (0.76 + 0.48 * rnd());
+      const vx = Math.cos(a) * sp, vy = Math.sin(a) * sp;
+      ptsS.push({ x, y, vx, vy, sp });
+      ptsL.push({ x, y, vx, vy, sp });
+    }
+    simSeed = (runSeed * 2654435761) >>> 0;
+    elapsed = 0;
+  }
+
+  function stepTrack(pts, barW, dt) {
+    const barX1 = BAR_X0 + barW;
+    for (let i = 0; i < pts.length; i++) {
+      const p = pts[i];
+      if (p.x >= BAR_X0 && p.x <= barX1 && randSim() < SCATTER * dt) {
+        const a = randSim() * Math.PI * 2;
+        p.vx = Math.cos(a) * p.sp;
+        p.vy = Math.sin(a) * p.sp;
+      }
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      if (p.x < R) { p.x = R; p.vx = Math.abs(p.vx); }
+      else if (p.x > LW - R) { p.x = LW - R; p.vx = -Math.abs(p.vx); }
+      if (p.y < R) { p.y = R; p.vy = Math.abs(p.vy); }
+      else if (p.y > LH - R) { p.y = LH - R; p.vy = -Math.abs(p.vy); }
+    }
+  }
+
+  function roundRectPath(ctx, x, y, w, h, rad) {
+    ctx.beginPath();
+    ctx.moveTo(x + rad, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rad);
+    ctx.arcTo(x + w, y + h, x, y + h, rad);
+    ctx.arcTo(x, y + h, x, y, rad);
+    ctx.arcTo(x, y, x + w, y, rad);
+    ctx.closePath();
+  }
+
+  function drawTrack(cv, ctx, pts, barW, isShort) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rw = cv.clientWidth > 20 ? cv.clientWidth : (deck ? 1080 : 480);
+    const rh = cv.clientHeight > 20 ? cv.clientHeight : (deck ? 240 : 158);
+    const tw = Math.round(rw * dpr), th = Math.round(rh * dpr);
+    if (cv.width !== tw || cv.height !== th) { cv.width = tw; cv.height = th; }
+
+    ctx.save(); ctx.scale(dpr, dpr);
+    ctx.clearRect(0, 0, rw, rh);
+
+    const hdrH = deck ? 42 : 24;
+    const padX = 2, padB = 3;
+    const bx = padX, by = hdrH, bw = rw - padX * 2, bh = rh - hdrH - padB;
+    const sx = bw / LW, sy = bh / LH;
+    const x0 = bx + BAR_X0 * sx, x1 = bx + (BAR_X0 + barW) * sx;
+    const col = isShort ? '#1b5e20' : '#c62828';
+    const compact = !deck && rw < 380;
+
+    // Header label + pixel-aligned barrier dimension bracket
+    const hFs = deck ? 28 : (compact ? 12.5 : 14);
+    const bFs = deck ? 28 : (compact ? 12 : 13.5);
+    ctx.font = `900 ${hFs}px Barlow,Arial,sans-serif`;
+    ctx.fillStyle = col;
+    ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    const titleTxt = isShort
+      ? (compact ? '1. SHORT' : '1. SHORT DISTANCE')
+      : (compact ? '2. LONG' : '2. LONG DISTANCE');
+    ctx.fillText(titleTxt, bx + 2, hdrH * 0.5);
+
+    const byMid = hdrH * 0.5;
+    const tick = deck ? 9 : 5;
+    ctx.strokeStyle = col; ctx.lineWidth = deck ? 4 : 2.2; ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(x0, byMid); ctx.lineTo(x1, byMid);
+    ctx.moveTo(x0, byMid - tick); ctx.lineTo(x0, byMid + tick);
+    ctx.moveTo(x1, byMid - tick); ctx.lineTo(x1, byMid + tick);
+    ctx.stroke();
+
+    ctx.font = `900 ${bFs}px Barlow,Arial,sans-serif`;
+    const dimTxt = isShort
+      ? (compact ? 'thin (1×)' : 'thin barrier (1×)')
+      : (compact ? '5× thicker' : '5× thicker barrier');
+    ctx.fillText(dimTxt, x1 + (deck ? 14 : 7), byMid);
+
+    // Rounded chamber box (clipped so source & barrier tints stay crisp inside rounded corners)
+    const rad = deck ? 16 : 10;
+    ctx.save();
+    roundRectPath(ctx, bx, by, bw, bh, rad);
+    ctx.fillStyle = '#ffffff'; ctx.fill();
+    ctx.clip();
+
+    // Left source tint
+    const srcG = ctx.createLinearGradient(bx, 0, x0, 0);
+    srcG.addColorStop(0, '#ffebee');
+    srcG.addColorStop(1, 'rgba(255,205,210,0.58)');
+    ctx.fillStyle = srcG;
+    ctx.fillRect(bx, by, x0 - bx, bh);
+
+    // Permeable barrier tint (+ subtle diagonal hatching on 5x thick barrier)
+    const barG = ctx.createLinearGradient(x0, 0, x1, 0);
+    if (isShort) {
+      barG.addColorStop(0, 'rgba(232,245,233,0.92)');
+      barG.addColorStop(1, 'rgba(200,230,201,0.92)');
+    } else {
+      barG.addColorStop(0, '#ffebee');
+      barG.addColorStop(0.5, '#f1f5f9');
+      barG.addColorStop(1, '#e2e8f0');
+    }
+    ctx.fillStyle = barG;
+    ctx.fillRect(x0, by, x1 - x0, bh);
+
+    if (!isShort) {
+      ctx.save();
+      ctx.beginPath(); ctx.rect(x0, by, x1 - x0, bh); ctx.clip();
+      ctx.strokeStyle = 'rgba(100,116,139,0.22)';
+      ctx.lineWidth = deck ? 2 : 1.2;
+      const step = deck ? 18 : 11;
+      for (let d = -bh; d < (x1 - x0) + bh; d += step) {
+        ctx.beginPath(); ctx.moveTo(x0 + d, by); ctx.lineTo(x0 + d - bh, by + bh); ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // Dashed permeable barrier edges
+    ctx.strokeStyle = col;
+    ctx.lineWidth = deck ? 3.5 : 2;
+    ctx.setLineDash(deck ? [10, 6] : [6, 4]);
+    ctx.beginPath();
+    ctx.moveTo(x0, by); ctx.lineTo(x0, by + bh);
+    ctx.moveTo(x1, by); ctx.lineTo(x1, by + bh);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Particles (red radial spheres, crisp dark-red outline)
+    const pr = Math.max(4.8, Math.min(deck ? 10 : 7, Math.min(sx, sy) * 9.5));
+    for (let i = 0; i < pts.length; i++) {
+      const p = pts[i];
+      const px = bx + p.x * sx, py = by + p.y * sy;
+      const g = ctx.createRadialGradient(px - pr * 0.3, py - pr * 0.3, pr * 0.1, px, py, pr);
+      g.addColorStop(0, '#ffcdd2');
+      g.addColorStop(0.5, '#ef5350');
+      g.addColorStop(1, '#b71c1c');
+      ctx.beginPath(); ctx.arc(px, py, pr, 0, Math.PI * 2);
+      ctx.fillStyle = g; ctx.fill();
+      ctx.strokeStyle = '#7f0000'; ctx.lineWidth = deck ? 1.8 : 1.1; ctx.stroke();
+    }
+    ctx.restore();
+
+    // Outer chamber border
+    roundRectPath(ctx, bx, by, bw, bh, rad);
+    ctx.strokeStyle = '#111111';
+    ctx.lineWidth = deck ? 4.5 : 2.4;
+    ctx.stroke();
+
+    ctx.restore();
+  }
+
+  function syncReadout() {
+    let nS = 0, nL = 0;
+    const x1S = BAR_X0 + BAR_WS, x1L = BAR_X0 + BAR_WL;
+    for (let i = 0; i < ptsS.length; i++) if (ptsS[i].x > x1S) nS++;
+    for (let i = 0; i < ptsL.length; i++) if (ptsL[i].x > x1L) nL++;
+    cntS.textContent = String(nS);
+    cntL.textContent = String(nL);
+    timeEl.textContent = elapsed.toFixed(1) + ' s';
+  }
+
+  function syncPlayBtn() {
+    playBtn.textContent = running ? '❚❚ Pause' : '▶ Play';
+    playBtn.style.background = running ? '#111' : '#1b5e20';
+    playBtn.style.borderColor = running ? '#111' : '#1b5e20';
+    playBtn.style.color = '#fff';
+  }
+
+  function drawAll() {
+    drawTrack(cvS, ctxS, ptsS, BAR_WS, true);
+    drawTrack(cvL, ctxL, ptsL, BAR_WL, false);
+    syncReadout();
+  }
+
+  playBtn.onclick = () => { running = !running; syncPlayBtn(); };
+  rstBtn.onclick = () => { runSeed = (runSeed * 1664525 + 1013904223) >>> 0; initParticles(); drawAll(); };
+
+  if (window.IntersectionObserver) {
+    new IntersectionObserver(es => { active = es[0].isIntersecting; if (active) drawAll(); }, { threshold: 0.05 }).observe(el);
+  }
+
+  initParticles();
+  syncPlayBtn();
+  drawAll();
+
+  let lastT = null, lastW = 0, lastH = 0;
+  function tick(now) {
+    requestAnimationFrame(tick);
+    const dt = lastT === null ? 0 : Math.max(0, Math.min((now - lastT) / 1000, 0.05));
+    lastT = now;
+    if (!el.isConnected || document.hidden) return;
+    const cw = cvS.clientWidth, ch = cvS.clientHeight;
+    if (cw < 20 || ch < 20) return;
+    if (cw !== lastW || ch !== lastH) { lastW = cw; lastH = ch; drawAll(); }
+    if (active && running && dt > 0) {
+      stepTrack(ptsS, BAR_WS, dt);
+      stepTrack(ptsL, BAR_WL, dt);
+      elapsed += dt;
+      drawAll();
+    }
+  }
+  requestAnimationFrame(tick);
+};
+
+/* ---------- 2d widget: interactive 3D Surface Area : Volume Explorer (B2.16-2.17) ---------- */
+C['sav-lab'] = el => {
+  const deck = isDeck(el);
+  el.classList.add('nonav');
+  el.addEventListener('click', e => e.stopPropagation());
+  el.style.cssText += `;display:flex;flex-direction:column;gap:${deck?12:10}px;width:100%;${deck?'height:100%;flex:1;':''}min-height:0;font-family:Barlow,Arial,sans-serif`;
+
+  const SIZES = [1, 2, 3, 4, 5, 6, 8];
+  const bSt = deck
+    ? 'font:800 28px/1.05 Barlow,Arial,sans-serif;padding:8px 15px;border:3px solid #111;border-radius:10px;background:#fff;color:#111;cursor:pointer'
+    : 'font:800 13.5px/1.1 Barlow,Arial,sans-serif;padding:6px 10px;border:2px solid #111;border-radius:7px;background:#fff;color:#111;cursor:pointer';
+  const gridCols = deck ? '1.14fr 0.86fr' : 'repeat(auto-fit,minmax(270px,1fr))';
+
+  el.innerHTML = `
+    <div style="display:flex;flex-wrap:wrap;gap:${deck?9:6}px;align-items:center;flex:none">
+      ${SIZES.map(n => `<button type="button" class="sv-n" data-n="${n}" style="${bSt}">${n} cm</button>`).join('')}
+      <button type="button" class="sv-cut" style="${bSt};margin-left:auto">✂ Cut into 1 cm</button>
+    </div>
+    <div style="display:grid;grid-template-columns:${gridCols};gap:${deck?24:14}px;flex:1;min-height:0;align-items:stretch">
+      <div style="position:relative;border:${deck?3.5:2}px solid #111;border-radius:12px;overflow:hidden;background:#fff;min-height:${deck?0:280}px;display:flex">
+        <canvas class="sv-cv" style="display:block;width:100%;height:100%;${deck?'':'aspect-ratio:560/400'};touch-action:none;cursor:grab"></canvas>
+        <div class="sv-pieces" style="position:absolute;left:14px;top:12px;font:900 ${deck?28:15}px/1.1 Barlow,Arial,sans-serif;color:#111;background:rgba(255,255,255,0.92);padding:${deck?'4px 12px':'3px 8px'};border-radius:8px;border:${deck?2:1.5}px solid #cbd5e1;pointer-events:none"></div>
+        <div class="sv-hint" style="position:absolute;left:14px;bottom:10px;font:700 ${deck?28:12}px/1 Barlow,Arial,sans-serif;color:#64748b;pointer-events:none">↻ Drag to rotate</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:${deck?16:10}px;justify-content:center;min-width:0;padding-right:${deck?8:5}px;padding-bottom:${deck?8:5}px">
+        <div style="display:flex;flex-direction:column;gap:${deck?8:6}px;padding:${deck?'12px 16px':'9px 12px'};border-radius:12px;border:${deck?2:1.5}px solid #cbd5e1;background:#f8fafc">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+            <span class="sv-salbl" style="font:700 ${deck?28:13.5}px/1.1 Barlow,Arial,sans-serif;color:#64748b">Surface area</span>
+            <span class="sv-samult" style="font:900 ${deck?28:12.5}px/1 Barlow,Arial,sans-serif;padding:3px 10px;border-radius:99px;background:#c62828;color:#fff;display:none"></span>
+          </div>
+          <div class="sv-saval" style="font:800 ${deck?32:18}px/1.15 Barlow,Arial,sans-serif;color:#880e4f"></div>
+          <div style="height:1.5px;background:#e2e8f0;margin:${deck?'2px 0':'1px 0'}"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+            <span class="sv-vlbl" style="font:700 ${deck?28:13.5}px/1.1 Barlow,Arial,sans-serif;color:#64748b">Volume</span>
+            <span class="sv-vsame" style="font:900 ${deck?28:12.5}px/1 Barlow,Arial,sans-serif;padding:3px 10px;border-radius:99px;background:#0369a1;color:#fff;display:none">same</span>
+          </div>
+          <div class="sv-vval" style="font:800 ${deck?32:18}px/1.15 Barlow,Arial,sans-serif;color:#0c4a6e"></div>
+        </div>
+        <div class="sv-hero" style="padding:${deck?'22px 24px 20px':'14px 16px'};border-radius:16px;border:${deck?4:3}px solid #111;background:linear-gradient(145deg,#0f5132 0%,#14532d 100%);color:#fff;box-shadow:${deck?'8px 8px 0 #111':'5px 5px 0 #111'}">
+          <div class="sv-rlbl" style="font:900 ${deck?28:13.5}px/1.05 'Barlow Condensed',Barlow,Arial,sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:#86efac">Surface area : volume ratio</div>
+          <div class="sv-rval" style="display:flex;align-items:center;flex-wrap:wrap;gap:${deck?'14px':'9px'};margin-top:${deck?10:6}px"></div>
+          <div style="height:${deck?18:11}px;background:#052e16;border:${deck?2.5:1.5}px solid #4ade80;border-radius:99px;overflow:hidden;margin-top:${deck?16:10}px">
+            <div class="sv-rbar" style="height:100%;width:100%;background:linear-gradient(90deg,#4ade80,#facc15);border-radius:99px;transition:width .25s ease"></div>
+          </div>
+        </div>
+      </div>
+    </div>`;
+
+  const cv = $('.sv-cv', el), ctx = cv.getContext('2d');
+  const cutBtn = $('.sv-cut', el);
+  const piecesEl = $('.sv-pieces', el), saVal = $('.sv-saval', el), saMult = $('.sv-samult', el);
+  const vVal = $('.sv-vval', el), vSame = $('.sv-vsame', el);
+  const rVal = $('.sv-rval', el), rBar = $('.sv-rbar', el);
+
+  const initN = +(el.dataset.size || 2);
+  let N = SIZES.includes(initN) ? initN : 2;
+  let cut = false, cutT = 0;
+  let yaw = 0.58, pitch = -0.42, active = true;
+
+  function fmtNum(v) {
+    if (Math.abs(v - Math.round(v)) < 1e-6) return String(Math.round(v));
+    if (Math.abs(v * 10 - Math.round(v * 10)) < 1e-6) return v.toFixed(1);
+    return v.toFixed(2);
+  }
+
+  function syncUI() {
+    $$('.sv-n', el).forEach(b => {
+      const on = +b.dataset.n === N;
+      b.style.background = on ? '#ad1457' : '#fff';
+      b.style.borderColor = on ? '#ad1457' : '#111';
+      b.style.color = on ? '#fff' : '#111';
+    });
+    const canCut = N > 1;
+    cutBtn.disabled = !canCut;
+    cutBtn.style.opacity = canCut ? '1' : '0.38';
+    cutBtn.style.cursor = canCut ? 'pointer' : 'default';
+    cutBtn.textContent = cut ? '⊞ Rejoin' : '✂ Cut into 1 cm';
+    cutBtn.style.background = cut ? '#c62828' : '#fff';
+    cutBtn.style.borderColor = cut ? '#c62828' : '#111';
+    cutBtn.style.color = cut ? '#fff' : '#111';
+
+    const vol = N * N * N;
+    const saWhole = 6 * N * N;
+    const sa = cut ? vol * 6 : saWhole;
+    const ratio = sa / vol;
+    piecesEl.textContent = cut ? `${vol} × 1 cm cubes` : `1 × ${N} cm cube`;
+    saVal.innerHTML = cut ? `${vol} × 6 = <b>${sa} cm²</b>` : `6 × ${N}² = <b>${sa} cm²</b>`;
+    saMult.style.display = cut ? '' : 'none';
+    saMult.textContent = `${N}× more!`;
+    vVal.innerHTML = `${N}³ = <b>${vol} cm³</b>`;
+    vSame.style.display = cut ? '' : 'none';
+    vSame.textContent = 'same';
+    const rTxt = fmtNum(ratio);
+    rVal.innerHTML =
+      `<span style="font:900 ${deck?64:36}px/1 Barlow,Arial,sans-serif;color:#fff;letter-spacing:-0.5px">${rTxt} : 1</span>` +
+      `<span style="font:900 ${deck?32:17}px/1.1 Barlow,Arial,sans-serif;background:#facc15;color:#111;border:${deck?3:2}px solid #111;border-radius:999px;padding:${deck?'5px 16px':'3px 10px'}">or ${rTxt}</span>`;
+    rBar.style.width = ((ratio / 6) * 100).toFixed(1) + '%';
+  }
+
+  // 6 unit-cube faces: normal, 4 local corners around unit cube [-0.5..0.5], outer check
+  const FACES = [
+    { n:[ 1, 0, 0], v:[[.5,-.5,-.5],[.5, .5,-.5],[.5, .5, .5],[.5,-.5, .5]], isOuter:(x,y,z,n)=>x===n-1 },
+    { n:[-1, 0, 0], v:[[-.5,-.5, .5],[-.5, .5, .5],[-.5, .5,-.5],[-.5,-.5,-.5]], isOuter:(x,y,z,n)=>x===0 },
+    { n:[ 0, 1, 0], v:[[-.5, .5,-.5],[-.5, .5, .5],[.5, .5, .5],[.5, .5,-.5]], isOuter:(x,y,z,n)=>y===n-1 },
+    { n:[ 0,-1, 0], v:[[-.5,-.5, .5],[-.5,-.5,-.5],[.5,-.5,-.5],[.5,-.5, .5]], isOuter:(x,y,z,n)=>y===0 },
+    { n:[ 0, 0, 1], v:[[-.5,-.5, .5],[.5,-.5, .5],[.5, .5, .5],[-.5, .5, .5]], isOuter:(x,y,z,n)=>z===n-1 },
+    { n:[ 0, 0,-1], v:[[.5,-.5,-.5],[-.5,-.5,-.5],[-.5, .5,-.5],[.5, .5,-.5]], isOuter:(x,y,z,n)=>z===0 }
+  ];
+
+  function draw3D(rw, rh) {
+    // True relative scale across 1..8 cm cubes (unit size fixed so 1 cm is genuinely 1/8 of 8 cm)
+    const minSide = Math.min(rw, rh);
+    const scale = minSide * (deck ? 0.060 : 0.052);
+    const maxGap = Math.min(0.48, 1.85 / Math.max(1, N - 1));
+    const gap = cutT * maxGap;
+    const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+
+    const rot = (x, y, z) => {
+      const x1 = x * cy - z * sy;
+      const z1 = x * sy + z * cy;
+      const y2 = y * cp - z1 * sp;
+      const z2 = y * sp + z1 * cp;
+      return [x1, y2, z2];
+    };
+
+    const light = [0.35, -0.78, 0.52];
+    const half = (N - 1) / 2;
+    const quads = [];
+    const midY = rh * 0.48;
+
+    for (let ix = 0; ix < N; ix++) {
+      for (let iy = 0; iy < N; iy++) {
+        for (let iz = 0; iz < N; iz++) {
+          const cx = (ix - half) * (1 + gap);
+          const cy0 = (iy - half) * (1 + gap);
+          const cz = (iz - half) * (1 + gap);
+
+          for (let f = 0; f < 6; f++) {
+            const F = FACES[f];
+            const outer = F.isOuter(ix, iy, iz, N);
+            if (!outer && cutT < 0.015) continue; // skip hidden interior faces when joined!
+            const rn = rot(F.n[0], F.n[1], F.n[2]);
+            if (rn[2] <= 0.01) continue; // back-face cull
+
+            const pts = [];
+            let zSum = 0;
+            for (let k = 0; k < 4; k++) {
+              const p = rot(cx + F.v[k][0], cy0 + F.v[k][1], cz + F.v[k][2]);
+              zSum += p[2];
+              const persp = 1 / (1 - p[2] * 0.024);
+              pts.push([rw / 2 + p[0] * scale * persp, midY + p[1] * scale * persp]);
+            }
+            const ndl = Math.max(0, rn[0] * light[0] + rn[1] * light[1] + rn[2] * light[2]);
+            const shade = 0.68 + ndl * 0.34;
+            quads.push({ z: zSum * 0.25, pts, outer, shade });
+          }
+        }
+      }
+    }
+
+    quads.sort((a, b) => a.z - b.z);
+    const lw = N >= 6 ? Math.max(0.85, scale * 0.024) : Math.max(1.2, scale * 0.032);
+    for (let i = 0; i < quads.length; i++) {
+      const q = quads[i], s = q.shade;
+      let fill, stroke;
+      if (q.outer) {
+        fill = `rgb(${Math.round(244 * s)},${Math.round(143 * s)},${Math.round(177 * s)})`;
+        stroke = '#880e4f';
+      } else {
+        fill = `rgb(${Math.round(255 * s)},${Math.round(112 * s)},${Math.round(67 * s)})`;
+        stroke = '#b71c1c';
+      }
+      ctx.beginPath();
+      ctx.moveTo(q.pts[0][0], q.pts[0][1]);
+      ctx.lineTo(q.pts[1][0], q.pts[1][1]);
+      ctx.lineTo(q.pts[2][0], q.pts[2][1]);
+      ctx.lineTo(q.pts[3][0], q.pts[3][1]);
+      ctx.closePath();
+      ctx.fillStyle = fill; ctx.fill();
+      ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.lineJoin = 'round'; ctx.stroke();
+    }
+
+    // Legend pill when cut so outer vs newly exposed inner faces are crystal clear
+    if (cutT > 0.15) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, cutT * 1.4);
+      const fs = deck ? 26 : Math.max(12, Math.round(minSide * 0.036));
+      ctx.font = `800 ${fs}px Barlow,Arial,sans-serif`; ctx.textAlign = 'right';
+      ctx.fillStyle = '#c62828';
+      ctx.fillText('■ Exposed inner faces', rw - 14, rh - 12);
+      ctx.restore();
+    }
+  }
+
+  function draw() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rw = cv.clientWidth > 20 ? cv.clientWidth : 560;
+    const rh = cv.clientHeight > 20 ? cv.clientHeight : 400;
+    const tw = Math.round(rw * dpr), th = Math.round(rh * dpr);
+    if (cv.width !== tw || cv.height !== th) { cv.width = tw; cv.height = th; }
+    ctx.save(); ctx.scale(dpr, dpr);
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, rw, rh);
+    draw3D(rw, rh);
+    ctx.restore();
+  }
+
+  // Smooth 3D pointer-drag orbit
+  let dragging = false, lx = 0, ly = 0;
+  cv.addEventListener('pointerdown', e => {
+    dragging = true; lx = e.clientX; ly = e.clientY;
+    cv.setPointerCapture(e.pointerId);
+    cv.style.cursor = 'grabbing';
+  });
+  cv.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    yaw -= (e.clientX - lx) * 0.011;
+    pitch = Math.max(-1.15, Math.min(1.15, pitch - (e.clientY - ly) * 0.011));
+    lx = e.clientX; ly = e.clientY;
+    draw();
+  });
+  const endDrag = () => { dragging = false; cv.style.cursor = 'grab'; };
+  cv.addEventListener('pointerup', endDrag);
+  cv.addEventListener('pointercancel', endDrag);
+
+  $$('.sv-n', el).forEach(b => b.onclick = () => { N = +b.dataset.n; cut = false; cutT = 0; syncUI(); draw(); });
+  cutBtn.onclick = () => { if (N <= 1) return; cut = !cut; syncUI(); };
+
+  if (window.IntersectionObserver) {
+    new IntersectionObserver(es => { active = es[0].isIntersecting; if (active) draw(); }, { threshold: 0.05 }).observe(el);
+  }
+
+  syncUI();
+  draw();
+
+  let lastT = performance.now(), lastW = 0, lastH = 0;
+  (function tick(now) {
+    requestAnimationFrame(tick);
+    const dt = Math.min((now - lastT) / 1000, 0.05); lastT = now;
+    if (!el.isConnected || document.hidden) return;
+    const cw = cv.clientWidth, ch = cv.clientHeight;
+    if (cw < 20 || ch < 20) return;
+    let dirty = false;
+    if (cw !== lastW || ch !== lastH) { lastW = cw; lastH = ch; dirty = true; }
+    const target = cut ? 1 : 0;
+    if (Math.abs(cutT - target) > 0.002) {
+      cutT += (target - cutT) * Math.min(1, dt * 8.5);
+      if (Math.abs(cutT - target) <= 0.004) cutT = target;
+      dirty = true;
+    }
+    if (dirty && active) draw();
   })(performance.now());
 };
 })();

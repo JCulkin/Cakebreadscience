@@ -13,7 +13,7 @@ async function loadPastPapers() {
     PP_ADM.err = (e && (e.code || e.message)) || String(e);
     PP_ADM.loaded = true;
   }
-  if (typeof drawTeach === 'function' && TCH.data) drawTeach();
+  if (typeof drawTeach === 'function' && (TCH.data || TCH.y === 'pastpapers')) drawTeach();
   if (typeof renderOverviewPastPapers === 'function') renderOverviewPastPapers();
   if (typeof openUid !== 'undefined' && openUid && $('drawer') && $('drawer').classList.contains('on')) openStudent(openUid);
 }
@@ -105,8 +105,8 @@ function studentPastPapersCard(s) {
   return `<div class="card" id="dPastPapers" style="margin-top:12px;border-color:#005e22">
     <h3 style="margin-top:0">📄 Year 11 Past Papers (${ov.confirmed}/${ov.target} confirmed${ov.claimed ? ` · ${ov.claimed} waiting` : ''})</h3>
     ${barBlock(ov, '#111')}
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px">${PP.SCIS.map(sc => barBlock(st.by[sc.k], sc.col)).join('')}</div>
-    ${active.length ? `<table>${rows}</table>` : '<p class="small muted">No past papers assigned yet.</p>'}
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:8px">${PP.SCIS.map(sc => barBlock(st.by[sc.k], sc.col)).join('')}</div>
+    ${active.length ? `<div class="wrapx"><table>${rows}</table></div>` : '<p class="small muted">No past papers assigned yet.</p>'}
   </div>`;
 }
 
@@ -118,7 +118,7 @@ function wireStudentPastPapers(s) {
     try {
       await ppSetConfirmed(s.uid, b.dataset.dppConf, b.dataset.on === '1');
       renderOverviewPastPapers();
-      if (TCH.data) drawTeach();
+      if (TCH.data || TCH.y === 'pastpapers') drawTeach();
       openStudent(s.uid);
     } catch (e) { b.disabled = false; alert('Could not save: ' + (e.code || e.message)); }
   });
@@ -127,7 +127,7 @@ function wireStudentPastPapers(s) {
     try {
       await ppReturnClaim(s.uid, b.dataset.dppRet);
       renderOverviewPastPapers();
-      if (TCH.data) drawTeach();
+      if (TCH.data || TCH.y === 'pastpapers') drawTeach();
       openStudent(s.uid);
     } catch (e) { b.disabled = false; alert('Could not return: ' + (e.code || e.message)); }
   });
@@ -192,7 +192,7 @@ function drawTeachPastPapers(msg, isErr) {
             <label class="small muted" style="display:flex;align-items:center;gap:6px;margin-top:6px">
               Due date:
               <input id="ppEdDue" type="date" value="${esc(p.due || '')}" style="font:inherit;padding:3px 6px;border:1.5px solid var(--ink);color:var(--ink)">
-              ${p.due ? '<button type="button" class="btn alt sm" id="ppEdClearDue" style="padding:2px 6px">Clear</button>' : ''}
+              <button type="button" class="btn alt sm" id="ppEdClearDue" style="padding:2px 6px">Clear</button>
             </label>
             <input id="ppEdNote" value="${esc(p.note || '')}" placeholder="Optional note" style="width:100%;margin-top:6px;font:inherit;padding:4px 7px;border:1.5px solid var(--ink)">
             <div style="display:flex;gap:6px;align-items:center;margin-top:7px">
@@ -394,6 +394,7 @@ function drawTeachPastPapers(msg, isErr) {
     try {
       await RT.ref(`school/pastPapers/${id}/archived`).set(!p.archived);
       p.archived = !p.archived;
+      if (PP_ADM.editId === id) PP_ADM.editId = null;
       renderOverviewPastPapers();
       drawTeachPastPapers(p.archived ? 'Archived ' + p.title + '.' : 'Restored ' + p.title + '.');
     } catch (e) { drawTeachPastPapers('Could not update: ' + (e.code || e.message), true); }
@@ -404,6 +405,16 @@ function drawTeachPastPapers(msg, isErr) {
     try {
       await RT.ref('school/pastPapers/' + id).remove();
       delete PP_ADM.papers[id];
+      const chkUpd = {};
+      Object.keys(PP_ADM.checks || {}).forEach(uid => {
+        if (PP_ADM.checks[uid] && PP_ADM.checks[uid][id]) {
+          chkUpd[`${uid}/${id}`] = null;
+          delete PP_ADM.checks[uid][id];
+        }
+      });
+      if (Object.keys(chkUpd).length) {
+        await RT.ref('school/pastPaperChecks').update(chkUpd).catch(() => {});
+      }
       if (PP_ADM.editId === id) PP_ADM.editId = null;
       renderOverviewPastPapers();
       drawTeachPastPapers('Deleted ' + p.title + '.');

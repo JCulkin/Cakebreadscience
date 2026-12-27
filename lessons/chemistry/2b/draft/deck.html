@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Chemistry 2b · Class Slides · Cakebread Science</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/lessons/assets/lesson.css">
+<link rel="stylesheet" href="/lessons/tags.css">
+<link rel="stylesheet" href="/lessons/assets/exam-bank.css">
+<style>
+.ps .rx-pills{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin:4px 0 14px}
+.ps .rp{display:inline-flex;align-items:center;padding:12px 26px;border-radius:14px;font:900 36px/1.08 'Barlow',Arial,sans-serif;letter-spacing:0;border:4px solid #111;box-shadow:0 4px 0 rgba(17,17,17,.14)}
+.ps .rp.sm{padding:8px 18px;font-size:32px;border-radius:12px;border-width:3.5px}
+.ps .rp-op{font:900 40px/1 'Barlow',Arial,sans-serif;color:#111}
+.ps .rp-hal,.ps .rp-cl{background:#dcfce7;color:#14532d;border-color:#15803d}
+.ps .rp-br{background:#ffedd5;color:#9a3412;border-color:#c2410c}
+.ps .rp-i{background:#f3e8ff;color:#5b21b6;border-color:#6d28d9}
+.ps .rp-h{background:#dbeafe;color:#1e3a8a;border-color:#1d4ed8}
+.ps .rp-m{background:#e2e8f0;color:#0f172a;border-color:#334155}
+.ps .rp-salt{background:#fef3c7;color:#78350f;border-color:#b45309}
+.ps .hal-ex-block{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%}
+.ps .hal-ex-bar{position:relative;display:flex;align-items:flex-end;justify-content:center;width:100%}
+.ps .hal-ex-bar .rx-pills{margin:0;flex-wrap:nowrap;align-items:flex-end}
+.ps .hal-ex-bar .rp-op{margin-bottom:16px}
+.ps .rp-col{display:inline-flex;flex-direction:column;align-items:center;gap:10px}
+.ps .rp-thumb-slot{height:84px;display:flex;align-items:flex-end;justify-content:center}
+.ps .rp-thumb{width:132px;height:84px;object-fit:cover;object-position:center;border-radius:12px;box-shadow:0 5px 14px rgba(0,0,0,.18);display:block;background:#fff}
+.ps .hal-ex-formula{font:800 36px/1.25 'Barlow',Arial,sans-serif;color:#111;text-align:center;min-height:46px}
+.ps .hal-ex-formula .eq{font-weight:900;color:#0f172a;margin-right:18px;padding-right:18px;border-right:3px solid #cbd5e1}
+.ps .hal-ex-formula .note{font-weight:700;color:#475569}
+.ps .hal-ex-btn{position:absolute;right:0;bottom:10px;font:700 28px/1 'Barlow',Arial,sans-serif;padding:9px 14px;border-radius:10px;border:2px dashed #cbd5e1;background:transparent;color:#64748b;cursor:pointer;opacity:.68;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;transition:opacity .15s,border-color .15s,color .15s,background .15s}
+.ps .hal-ex-btn:hover{opacity:1;border-color:#94a3b8;color:#1e293b;background:rgba(255,255,255,.7)}
+.ps .hal-ex-btn small{font:700 28px/1 'Barlow',Arial,sans-serif;color:inherit}
+.ps table.dq-tbl{font-size:30px;margin:0}
+.ps table.dq-tbl th,.ps table.dq-tbl td{padding:9px 14px;border-width:3.5px}
+.ps table.dq-tbl thead th{font-size:32px}
+.ps .well-hi-x{background:#dcfce7;color:#14532d;font-weight:900}
+.ps .well-hi-y{background:#fef3c7;color:#78350f;font-weight:900}
+/* Full-bleed split showcase slides (cleanly below the 22px top bar + Group 7 Periodic Table cutout) */
+.ps.hal-split{padding:22px 0 0 0!important;flex-direction:row!important;align-items:stretch!important;gap:0!important}
+.ps.hal-split .hs-copy{flex:1.06;padding:44px 48px;display:flex;flex-direction:row;align-items:center;gap:34px;min-width:0}
+.ps.hal-split .hs-text{flex:1;display:flex;flex-direction:column;justify-content:center;gap:22px;min-width:0}
+.ps.hal-split .g7-strip{width:132px;height:540px;flex:none;display:block}
+.ps.hal-split .hs-photo{flex:.98;position:relative;overflow:hidden;min-width:0}
+.ps.hal-split .hs-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.ps.hal-split .hs-title{font:900 76px/1 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;margin:0}
+.ps.hal-split .hs-lead{font:700 38px/1.28 'Barlow',Arial,sans-serif}
+.ps.hal-split .hs-meta{font:700 30px/1.25 'Barlow',Arial,sans-serif;opacity:.82}
+.ps .diat-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:14px;align-items:center;flex:1;padding:12px 0}
+.ps .diat-col{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.ps .diat-word{font:900 34px/1 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;color:#111}
+.ps .diat-word b{color:#c8001e;font-size:44px}
+.ps .diat-f{font:900 32px/1 'Barlow',Arial,sans-serif;color:var(--dc,#111)}
+.ps .diat-n{font:700 28px/1.1 'Barlow',Arial,sans-serif;color:#475569}
+.ps .tile-yes{color:#005e22;font-weight:900}
+.ps .tile-no{color:#64748b;font-weight:700}
+.ps .well-dot{display:inline-block;width:24px;height:24px;border-radius:50%;border:2.5px solid #111;vertical-align:-4px;margin-right:10px}
+.ps .res-hal-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:6px}
+.ps .res-hal-chip{display:flex;align-items:center;gap:16px}
+.ps .res-hal-chip img{width:116px;height:86px;object-fit:cover;border-radius:12px;flex:none;box-shadow:0 4px 12px rgba(0,0,0,.16)}
+.ps .res-hal-chip > div > b{display:block;font:900 34px/1.05 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;color:var(--hc,#111)}
+.ps .res-hal-chip span{display:block;font:700 28px/1.18 'Barlow',Arial,sans-serif;color:#475569;margin-top:4px}
+</style>
+</head>
+<body class="subj-chemistry" data-status="draft" data-updated="2026-12-24" data-topic="chemistry/2b" data-deck-ui="v2">
+<div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
+<header class="lhead">
+  <div class="kick">IGCSE Chemistry · 2 Inorganic chemistry · Class Slides</div>
+  <h1>2b Group 7 <span>(halogens)</span></h1>
+  <div class="navrow"><a href="/lessons/">← All lessons</a><a href="index.html">📖 Revision Notes</a></div>
+</header>
+<div class="stripes"><i style="height:3px;background:var(--acc)"></i><i style="height:8px;background:var(--paper)"></i><i style="height:2px;background:#111"></i></div>
+
+<main class="launcher-wrap">
+  <div class="launcher">
+    <h2>Mark scheme: <span class="em">boiling points</span></h2><div data-comp="examq" data-id="C2b-06" data-part="a" data-view="answer" data-nohd="1"></div></section>
+
+  <section class="ps" data-auto="quiz"></section>
+</div>
+
+<script src="/js/diagrams.js"></script>
+<script src="/js/diagq.js"></script>
+<script src="/lessons/assets/chem.js"></script>
+<script src="/lessons/assets/exam-bank.js"></script>
+<script src="/lessons/assets/lesson.js"></script>
+<script>
+(function(){
+  const EX = {
+    h: [
+      { a:'hydrogen', b:'halogen',  img:'',                 alt:'',                                           c:'hydrogen halide',   f:'<span class="note">Dissolves in water to form an <b style="color:#111">acidic solution</b>.</span>', btn:'↻ Example' },
+      { a:'hydrogen', b:'chlorine', img:'img/pptx-cl2.webp',alt:'Close-up yellow-green chlorine gas cloud',   c:'hydrogen chloride', f:'<span class="eq">H<sub>2</sub> + Cl<sub>2</sub> → 2HCl</span><span class="note">dissolves → <b style="color:#111">hydrochloric acid</b></span>', btn:'↻ <small>1/4</small>' },
+      { a:'hydrogen', b:'bromine',  img:'img/pptx-br2.webp',alt:'Close-up red-brown liquid bromine ampoule',  c:'hydrogen bromide',  f:'<span class="eq">H<sub>2</sub> + Br<sub>2</sub> → 2HBr</span><span class="note">dissolves → <b style="color:#111">hydrobromic acid</b></span>', btn:'↻ <small>2/4</small>' },
+      { a:'hydrogen', b:'fluorine', img:'img/pptx-f2.webp', alt:'Close-up pale yellow fluorine ampoule',      c:'hydrogen fluoride', f:'<span class="eq">H<sub>2</sub> + F<sub>2</sub> → 2HF</span><span class="note">dissolves → <b style="color:#111">hydrofluoric acid</b></span>', btn:'↻ <small>3/4</small>' },
+      { a:'hydrogen', b:'iodine',   img:'img/pptx-i2.webp', alt:'Close-up dark grey solid iodine crystals',   c:'hydrogen iodide',   f:'<span class="eq">H<sub>2</sub> + I<sub>2</sub> → 2HI</span><span class="note">dissolves → <b style="color:#111">hydroiodic acid</b></span>', btn:'↻ <small>4/4</small>' }
+    ],
+    m: [
+      { a:'metal',     b:'halogen',  img:'',                 alt:'',                                           c:'metal halide',      f:'<span class="note">Forms an ionic salt — ending changes <b style="color:#111">-ine → -ide</b>.</span>', btn:'↻ Example' },
+      { a:'sodium',    b:'chlorine', img:'img/pptx-cl2.webp',alt:'Close-up yellow-green chlorine gas cloud',   c:'sodium chloride',   f:'<span class="eq">2Na + Cl<sub>2</sub> → 2NaCl</span><span class="note">chlor<b style="color:#111">ine</b> → chlor<b style="color:#111">ide</b></span>', btn:'↻ <small>1/4</small>' },
+      { a:'potassium', b:'bromine',  img:'img/pptx-br2.webp',alt:'Close-up red-brown liquid bromine ampoule',  c:'potassium bromide', f:'<span class="eq">2K + Br<sub>2</sub> → 2KBr</span><span class="note">brom<b style="color:#111">ine</b> → brom<b style="color:#111">ide</b></span>', btn:'↻ <small>2/4</small>' },
+      { a:'lithium',   b:'fluorine', img:'img/pptx-f2.webp', alt:'Close-up pale yellow fluorine ampoule',      c:'lithium fluoride',  f:'<span class="eq">2Li + F<sub>2</sub> → 2LiF</span><span class="note">fluor<b style="color:#111">ine</b> → fluor<b style="color:#111">ide</b></span>', btn:'↻ <small>3/4</small>' },
+      { a:'sodium',    b:'iodine',   img:'img/pptx-i2.webp', alt:'Close-up dark grey solid iodine crystals',   c:'sodium iodide',     f:'<span class="eq">2Na + I<sub>2</sub> → 2NaI</span><span class="note">iod<b style="color:#111">ine</b> → iod<b style="color:#111">ide</b></span>', btn:'↻ <small>4/4</small>' }
+    ]
+  };
+  document.addEventListener('click', e => {
+    const btn = e.target.closest && e.target.closest('[data-ex-cycle]');
+    if (!btn) return;
+    e.stopPropagation();
+    const g = btn.dataset.exCycle, blk = btn.closest('.hal-ex-block'), list = EX[g];
+    if (!blk || !list) return;
+    const next = ((+blk.dataset.exIdx || 0) + 1) % list.length;
+    const it = list[next];
+    blk.dataset.exIdx = next;
+    blk.querySelector('[data-slot="a"]').textContent = it.a;
+    blk.querySelector('[data-slot="b"]').textContent = it.b;
+    blk.querySelector('[data-slot="c"]').textContent = it.c;
+    const slot = blk.querySelector('[data-slot-img="b"]');
+    if (slot) slot.innerHTML = it.img ? `<img class="rp-thumb" src="${it.img}" alt="${it.alt || ''}">` : '';
+    blk.querySelector('.hal-ex-formula').innerHTML = it.f;
+    btn.innerHTML = it.btn;
+  });
+})();
+</script>
+</body>
+</html>

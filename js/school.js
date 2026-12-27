@@ -74,6 +74,10 @@
   }
   async function recordSpaced(fs, uid, id, a, info) {
     if ((!fs && !window.CBSNet) || !uid || !id || !a) return null;
+    const isSameUser = () => {
+      const cur = window.firebase && firebase.auth && firebase.auth().currentUser;
+      return !cur || cur.uid === uid;
+    };
     const td = todayStr(), ref = fs && fs.collection ? fs.collection('users').doc(uid) : null;
     let cur = {};
     try {
@@ -81,8 +85,8 @@
       const doc = snap && snap.exists ? (typeof snap.data === 'function' ? (snap.data() || {}) : snap) : {};
       cur = ((doc || {}).work || {})[id] || {};
     } catch (e) {
-      if (window.CBSNet && CBSNet.reportSaveFailure) {
-        CBSNet.reportSaveFailure({ area: 'Homework', detail: (e && e.message) || e, retry: () => recordSpaced(fs, uid, id, a, info) });
+      if (isSameUser() && window.CBSNet && CBSNet.reportSaveFailure) {
+        CBSNet.reportSaveFailure({ area: 'Homework', detail: (e && e.message) || e, retry: () => isSameUser() ? recordSpaced(fs, uid, id, a, info) : Promise.resolve() });
       }
       throw e;
     }
@@ -91,15 +95,15 @@
     const entry = { n: info.n || a.qPerDay || 10, right: info.right || 0, mode: info.mode || 'quest', at: Date.now() };
     if (!prev || entry.right >= (prev.right || 0)) days[td] = entry;
     const daysNeed = Math.max(1, +a.days || 2);
-    const done = Object.keys(days).length >= daysNeed;
+    const done = !!cur.done || Object.keys(days).length >= daysNeed;
     const next = { days, done, at: Date.now() };
     try {
       if (window.CBSNet) await CBSNet.fsSetMerge('users', uid, { work: { [id]: next } }, { ms: 8000, mergeMaps: ['work'] });
       else if (ref) await ref.set({ work: { [id]: next } }, { merge: true });
-      if (window.CBSNet && CBSNet.clearSaveFailure) CBSNet.clearSaveFailure('Homework');
+      if (isSameUser() && window.CBSNet && CBSNet.clearSaveFailure) CBSNet.clearSaveFailure('Homework');
     } catch (e) {
-      if (window.CBSNet && CBSNet.reportSaveFailure) {
-        CBSNet.reportSaveFailure({ area: 'Homework', detail: (e && e.message) || e, retry: () => recordSpaced(fs, uid, id, a, info) });
+      if (isSameUser() && window.CBSNet && CBSNet.reportSaveFailure) {
+        CBSNet.reportSaveFailure({ area: 'Homework', detail: (e && e.message) || e, retry: () => isSameUser() ? recordSpaced(fs, uid, id, a, info) : Promise.resolve() });
       }
       throw e;
     }
@@ -108,7 +112,7 @@
   function testOf(userDoc, a, course) {   // {state: 'todo'|'started'|'done', answered, n, score}
     const w = ((userDoc || {}).work || {})[a.id] || null;
     const sa = isSA(course);
-    const n = sa && a.nSA > 0 ? a.nSA : (a.qids || []).length;
+    const n = sa ? (a.nSA > 0 ? a.nSA : (CC() ? (a.qids || []).filter(CC().inSAid).length : (a.qids || []).length)) : (a.qids || []).length;
     if (!w) return { state: 'todo', answered: 0, n, score: 0 };
     const answered = Object.keys(w.ans || {}).length, score = Object.values(w.ans || {}).filter(Boolean).length;
     return { state: w.done ? 'done' : 'started', answered, n: w.n || n, score: w.done ? w.score : score, at: w.at, ans: w.ans || {} };

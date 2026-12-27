@@ -571,7 +571,15 @@
                 "code": "MP3",
                 "text": "A furnace lining must stay solid to hold molten metal safely"
               }
-            ]
+            ],
+            "accept": [
+              "NaCl melts below 1600 °C; MgO stays solid above 1600 °C"
+            ],
+            "reject": [
+              "NaCl evaporates at 801 °C",
+              "MgO does not conduct heat"
+            ],
+            "ora": true
           },
           "course": "SA+DA"
         }
@@ -676,6 +684,278 @@
       "sa": false,
       "course": "DA",
       "marks": 6
+    },
+    {
+      "id": "C1f-07",
+      "title": "Ionic formulae, giant lattice melting points and conductivity evaluation",
+      "spec": [
+        "C1.38",
+        "C1.39",
+        "C1.40",
+        "C1.41",
+        "C1.42",
+        "C1.43"
+      ],
+      "level": "stretch",
+      "stimulus": "Ionic compounds form giant three-dimensional lattices of oppositely charged ions. The table gives the melting points of two white crystalline ionic solids.",
+      "table": {
+        "headers": [
+          "Ionic compound",
+          "Ions present",
+          "Melting point (°C)"
+        ],
+        "rows": [
+          [
+            "Potassium bromide (KBr)",
+            "K⁺ and Br⁻",
+            "734"
+          ],
+          [
+            "Magnesium oxide (MgO)",
+            "Mg²⁺ and O²⁻",
+            "2852"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Deduce",
+          "spec": [
+            "C1.38",
+            "C1.39"
+          ],
+          "sa": true,
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Using ion charges, deduce the chemical formulae of (i) <b>magnesium nitrate</b> and (ii) <b>aluminium oxide</b>.",
+          "markScheme": {
+            "rule": "1 mark each (max 2)",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "(i) Mg²⁺ and NO₃⁻ → <b>Mg(NO₃)₂</b> (brackets essential)"
+              },
+              {
+                "code": "MP2",
+                "text": "(ii) Al³⁺ and O²⁻ → <b>Al₂O₃</b>"
+              }
+            ],
+            "reject": [
+              "MgNO32 without brackets",
+              "Al3O2"
+            ]
+          },
+          "course": "SA+DA"
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": [
+            "C1.41",
+            "C1.42"
+          ],
+          "sa": true,
+          "ao": "AO2",
+          "kind": "chain",
+          "marks": 2,
+          "text": "Explain why <b>magnesium oxide (MgO)</b> has a much higher melting point than <b>potassium bromide (KBr)</b>.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Mg²⁺ and O²⁻ ions carry <b>larger (2+ / 2−) ionic charges</b> than K⁺ and Br⁻ (1+ / 1−), producing <b>stronger electrostatic forces of attraction</b> between oppositely charged ions in the giant ionic lattice",
+                "link": "so…"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Much more thermal energy</b> is required to overcome these stronger electrostatic attractions and break down the lattice"
+              }
+            ],
+            "reject": [
+              "stronger intermolecular forces between MgO molecules (ionic lattices are not made of molecules)"
+            ]
+          },
+          "course": "SA+DA"
+        },
+        {
+          "label": "c",
+          "command": "Evaluate",
+          "spec": [
+            "C1.40",
+            "C1.43"
+          ],
+          "sa": false,
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 3,
+          "text": "A student draws a dot-and-cross diagram for <b>MgO</b> showing magnesium and oxygen <i>sharing</i> two pairs of electrons, and claims that <b>solid</b> MgO conducts electricity because it contains charged ions. Evaluate and correct <b>both</b> errors in the student’s answer.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>Bonding error:</b> ionic bonding occurs by <b>electron transfer</b>, not sharing — each Mg atom (2.8.2) <b>loses 2 outer electrons</b> to form <b>[Mg]²⁺</b> and each O atom (2.6) <b>gains 2 electrons</b> to form <b>[O]²⁻</b> (full outer shells)"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Solid conductivity error:</b> solid MgO does <b>not</b> conduct electricity because its ions are held in <b>fixed positions</b> in the giant lattice and cannot move"
+              },
+              {
+                "code": "MP3",
+                "text": "Ionic compounds only conduct electricity when <b>molten</b> (or in aqueous solution), because the <b>ions are free to move</b> and carry charge"
+              }
+            ],
+            "reject": [
+              "delocalised / free electrons move through molten MgO to carry current"
+            ]
+          },
+          "course": "DA"
+        }
+      ],
+      "sa": true,
+      "course": "MIXED",
+      "marks": 7
+    },
+    {
+      "id": "C1f-08",
+      "title": "Evaluating melting point and electrical conductivity data of Group 1 and Group 2 ionic compounds",
+      "spec": [
+        "C1.37",
+        "C1.38",
+        "C1.39",
+        "C1.41",
+        "C1.42"
+      ],
+      "level": "stretch",
+      "stimulus": "The table shows physical property data for sodium fluoride and magnesium oxide.",
+      "table": {
+        "headers": [
+          "Compound",
+          "Ions present",
+          "Melting point (°C)",
+          "Conducts when solid?",
+          "Conducts when molten?"
+        ],
+        "rows": [
+          [
+            "Sodium fluoride",
+            "Na⁺ and F⁻",
+            "993",
+            "No",
+            "Yes"
+          ],
+          [
+            "Magnesium oxide",
+            "Mg²⁺ and O²⁻",
+            "2852",
+            "No",
+            "Yes"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Write",
+          "spec": [
+            "C1.37",
+            "C1.38",
+            "C1.39"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Describe in terms of <b>electron transfer</b> how magnesium atoms and oxygen atoms form <b>Mg²⁺</b> and <b>O²⁻</b> ions, and give the chemical formula of <b>magnesium fluoride</b>.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Each magnesium atom <b>loses 2 outer electrons</b> to an oxygen atom, which <b>gains 2 electrons</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Formula of magnesium fluoride: <b>MgF₂</b>"
+              }
+            ],
+            "accept": [
+              "2 electrons transferred from Mg to O"
+            ],
+            "reject": [
+              "sharing electrons (covalent)",
+              "MgF or Mg₂F"
+            ],
+            "ignore": [
+              "shell numbers 2,8,2 → 2,8 unless incorrect"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Evaluate",
+          "spec": [
+            "C1.41",
+            "C1.42"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 6,
+          "text": "Use structure and bonding to explain:<br>• why both compounds have <b>high melting points</b>,<br>• why magnesium oxide melts at a <b>much higher temperature (2852 °C)</b> than sodium fluoride (993 °C), and<br>• why both compounds are insulators when solid yet conduct electricity when molten.",
+          "markScheme": {
+            "rule": "6 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Both form a <b>giant three-dimensional ionic lattice</b> of alternating positive and negative ions"
+              },
+              {
+                "code": "MP2",
+                "text": "There are <b>strong electrostatic forces of attraction</b> between oppositely charged ions in all directions, requiring <b>large amounts of thermal energy</b> to overcome"
+              },
+              {
+                "code": "MP3",
+                "text": "In MgO the ions have <b>higher (double) charges: Mg²⁺ and O²⁻ versus Na⁺ and F⁻</b>"
+              },
+              {
+                "code": "MP4",
+                "text": "Higher ionic charges produce <b>much stronger electrostatic attractions</b> in the MgO lattice, requiring far more energy (2852 °C) to break"
+              },
+              {
+                "code": "MP5",
+                "text": "When <b>solid</b>, the ions are held in <b>fixed positions</b> in the lattice and cannot move to carry charge"
+              },
+              {
+                "code": "MP6",
+                "text": "When <b>molten</b>, the lattice breaks down so the <b>ions are free to move</b> and carry electrical charge"
+              }
+            ],
+            "accept": [
+              "mobile ions in molten state"
+            ],
+            "reject": [
+              "delocalised / free electrons carry current through molten NaF or MgO (automatic deduction on conductivity MP)",
+              "strong intermolecular forces between MgO molecules"
+            ],
+            "ignore": [
+              "solubility in water"
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 8
     }
   ]
 }

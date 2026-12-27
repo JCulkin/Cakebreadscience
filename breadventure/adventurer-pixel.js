@@ -757,6 +757,7 @@ const PIXEL = (() => {
     o.width = 26; o.height = 26; o.getContext('2d').drawImage(c, 7 + OX, -5 + OY, 26, 26, 0, 0, 26, 26); return o.toDataURL();
   }
   function item(id) {                       // the item alone, cropped to a square with a 2-pixel margin
+    if (!D[id]) return '';
     const c = canvasFor([D[id]]), ctx = c.getContext('2d'), px = ctx.getImageData(0, 0, W, H).data;
     let x0 = W, y0 = H, x1 = 0, y1 = 0;
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (px[(y * W + x) * 4 + 3]) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }

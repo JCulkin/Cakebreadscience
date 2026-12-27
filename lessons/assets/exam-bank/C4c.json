@@ -1,0 +1,1005 @@
+{
+  "topic": "C4c",
+  "subject": "chemistry",
+  "title": "Alkanes",
+  "spec": "C4.19–C4.22",
+  "questions": [
+    {
+      "id": "C4c-01",
+      "title": "Alkane general formula, naming and saturation",
+      "spec": [
+        "C4.19",
+        "C4.20",
+        "C4.21"
+      ],
+      "level": "foundation",
+      "stimulus": "Alkanes are the main family of hydrocarbons found in natural gas and crude oil.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "State",
+          "spec": [
+            "C4.19"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 1,
+          "text": "State the <b>general formula</b> for the alkane homologous series.",
+          "markScheme": {
+            "rule": "1 mark",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>CₙH₂ₙ₊₂</b>"
+              }
+            ],
+            "accept": [
+              "CnH2n+2 (plain-text subscripts accepted)"
+            ],
+            "reject": [
+              "CnH2n (that is the alkene formula)",
+              "CnH2n−2 (wrong general formula)"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Complete",
+          "spec": [
+            "C4.19",
+            "C4.21"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "table-fill",
+          "marks": 3,
+          "text": "Complete the table for the unbranched alkanes with 3, 4 and 5 carbon atoms.",
+          "table": {
+            "headers": [
+              "Number of C atoms (n)",
+              "Name of unbranched alkane",
+              "Molecular formula"
+            ],
+            "rows": [
+              [
+                "1",
+                "methane",
+                "CH₄"
+              ],
+              [
+                "2",
+                "ethane",
+                "C₂H₆"
+              ],
+              [
+                "3",
+                "(i) ………",
+                "C₃H₈"
+              ],
+              [
+                "4",
+                "butane",
+                "(ii) ………"
+              ],
+              [
+                "5",
+                "(iii) ………",
+                "C₅H₁₂"
+              ]
+            ]
+          },
+          "markScheme": {
+            "rule": "1 mark per gap (max 3)",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "(i) <b>propane</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "(ii) <b>C₄H₁₀</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "(iii) <b>pentane</b>"
+              }
+            ],
+            "accept": [
+              "(i) propane; (ii) C₄H₁₀; (iii) pentane"
+            ],
+            "reject": [
+              "propene or pentene (wrong homologous series)",
+              "C₄H₈ (alkene formula instead of alkane)"
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Explain",
+          "spec": [
+            "C4.20"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain why alkanes are classified as <b>saturated hydrocarbons</b>.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>Hydrocarbon</b>: contain hydrogen and carbon atoms <b>only</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Saturated</b>: contain <b>only C–C single covalent bonds</b> (no C=C double bonds)"
+              }
+            ],
+            "accept": [
+              "carbon and hydrogen only; single C–C covalent bonds only"
+            ],
+            "reject": [
+              "contains carbon and hydrogen (without 'only')",
+              "contains C=C double bonds"
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 6
+    },
+    {
+      "id": "C4c-02",
+      "title": "Structures and isomers of alkanes up to C₅",
+      "spec": [
+        "C4.21"
+      ],
+      "level": "core",
+      "stimulus": "The diagram shows the displayed formula of an unbranched alkane.",
+      "diagram": {
+        "source": "dg",
+        "maker": "displayed",
+        "hard": false,
+        "seed": 12
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Identify",
+          "spec": [
+            "C4.21"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Name the alkane shown in the diagram and write its <b>structural formula</b>.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Name: <b>butane</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Structural formula: <b>CH₃CH₂CH₂CH₃</b>"
+              }
+            ],
+            "accept": [
+              "butane; CH₃CH₂CH₂CH₃"
+            ],
+            "reject": [
+              "C₄H₁₀ (molecular, not structural formula)",
+              "butene (wrong homologous series)"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Write",
+          "spec": [
+            "C4.21"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Write the structural formula of a <b>branched isomer</b> with the same molecular formula (C₄H₁₀), and state how many covalent bonds each carbon atom forms.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>CH₃CH(CH₃)CH₃</b> (accept clearly drawn displayed formula of methylpropane)"
+              },
+              {
+                "code": "MP2",
+                "text": "Every carbon atom forms <b>4 covalent bonds</b>"
+              }
+            ],
+            "accept": [
+              "displayed formula of methylpropane; 4 covalent bonds per carbon"
+            ],
+            "reject": [
+              "unbranched CH₃CH₂CH₂CH₃",
+              "carbon forming 3 or 5 bonds"
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Write",
+          "spec": [
+            "C4.21"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Write the structural formula of <b>pentane</b> and give the structural formula of <b>one</b> branched isomer of C₅H₁₂.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Pentane: <b>CH₃CH₂CH₂CH₂CH₃</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Branched isomer: <b>CH₃CH(CH₃)CH₂CH₃</b> (2-methylbutane) OR <b>C(CH₃)₄</b> (2,2-dimethylpropane)"
+              }
+            ],
+            "accept": [
+              "CH₃CH(CH₃)CH₂CH₃ or C(CH₃)₄ (or displayed equivalents)"
+            ],
+            "reject": [
+              "drawing a bent unbranched chain of 5 carbons as an isomer"
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 6
+    },
+    {
+      "id": "C4c-03",
+      "title": "Complete and incomplete combustion of alkanes",
+      "spec": [
+        "C4.12",
+        "C4.19"
+      ],
+      "level": "core",
+      "stimulus": "Portable camping stoves burn bottled propane (C₃H₈) or butane (C₄H₁₀). Safety labels warn users never to light a camping stove inside a sealed tent.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Write",
+          "spec": [
+            "C4.12"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Write the <b>balanced symbol equation</b> for the <b>complete combustion</b> of propane (C₃H₈).",
+          "markScheme": {
+            "rule": "2 marks (1 for formulae, 1 for balancing)",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Correct formulae: <b>C₃H₈ + O₂ → CO₂ + H₂O</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Correct balancing: <b>C₃H₈ + 5O₂ → 3CO₂ + 4H₂O</b>"
+              }
+            ],
+            "accept": [
+              "correct multiples e.g. 2C₃H₈ + 10O₂ → 6CO₂ + 8H₂O"
+            ],
+            "reject": [
+              "CO instead of CO₂",
+              "unbalanced oxygen (e.g. 3O₂ or 4O₂)"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Write",
+          "spec": [
+            "C4.12"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Inside a sealed tent, oxygen becomes limited and butane undergoes <b>incomplete combustion</b> to form carbon monoxide and water. Write the balanced symbol equation for this reaction.",
+          "markScheme": {
+            "rule": "2 marks (1 for formulae, 1 for balancing)",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Correct formulae: <b>C₄H₁₀ + O₂ → CO + H₂O</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Correct balancing: <b>2C₄H₁₀ + 9O₂ → 8CO + 10H₂O</b> (accept C₄H₁₀ + 4.5O₂ → 4CO + 5H₂O)"
+              }
+            ],
+            "accept": [
+              "C₄H₁₀ + 4.5O₂ → 4CO + 5H₂O"
+            ],
+            "reject": [
+              "CO₂ as product when CO is requested",
+              "unbalanced H₂O or O₂"
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Describe",
+          "spec": [
+            "C4.12"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "State <b>two</b> visible signs that a gas burner is undergoing incomplete rather than complete combustion.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "A <b>yellow / orange / smoky luminous flame</b> (instead of a clean blue flame)"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Black soot (carbon)</b> deposited on pans or nearby surfaces"
+              }
+            ],
+            "accept": [
+              "luminous yellow/orange flame; black soot deposits"
+            ],
+            "reject": [
+              "roaring blue flame",
+              "smelling carbon monoxide (CO is odourless)"
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 6
+    },
+    {
+      "id": "C4c-04",
+      "title": "UV mono-substitution of methane with bromine",
+      "spec": [
+        "C4.22"
+      ],
+      "level": "core",
+      "stimulus": "A teacher fills two sealed glass gas jars with an identical mixture of colourless methane gas and orange-brown bromine vapour. <b>Jar 1</b> is placed under a bright ultraviolet (UV) lamp; <b>Jar 2</b> is wrapped completely in black foil.",
+      "diagram": {
+        "source": "dg",
+        "maker": "alkaneuv",
+        "hard": false,
+        "seed": 1,
+        "daOnly": true
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Compare",
+          "spec": [
+            "C4.22"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Compare the appearance of <b>Jar 1</b> and <b>Jar 2</b> after 15 minutes.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>Jar 1 (UV light):</b> the orange-brown colour fades / turns <b>colourless</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Jar 2 (dark):</b> <b>no change</b> — remains orange-brown"
+              }
+            ],
+            "reject": [
+              "turns clear (without saying colourless)"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Write",
+          "spec": [
+            "C4.22"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Write the balanced symbol equation for the mono-substitution reaction in <b>Jar 1</b>, and name the organic product.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>CH₄ + Br₂ → CH₃Br + HBr</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Organic product = <b>bromomethane</b>"
+              }
+            ],
+            "accept": [
+              "displayed formula for CH₃Br; bromomethane"
+            ],
+            "reject": [
+              "CH₄ + Br₂ → CH₄Br₂ (addition, not substitution)",
+              "forgetting HBr by-product"
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Explain",
+          "spec": [
+            "C4.22"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain why this reaction is described as a <b>substitution</b> reaction.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "One <b>bromine atom replaces (swaps with) one hydrogen atom</b> in the methane molecule"
+              },
+              {
+                "code": "MP2",
+                "text": "Forming <b>two products</b> (bromomethane and hydrogen bromide), unlike addition which forms one product"
+              }
+            ],
+            "accept": [
+              "one H atom is swapped/replaced by a Br atom, giving two products"
+            ],
+            "reject": [
+              "bromine adds across a double bond",
+              "only one product forms"
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 6
+    },
+    {
+      "id": "C4c-05",
+      "title": "Boiling point trends and UV chlorination of ethane",
+      "spec": [
+        "C4.19",
+        "C4.21",
+        "C4.22"
+      ],
+      "level": "higher",
+      "stimulus": "The table gives the boiling points of the first five unbranched alkanes.",
+      "table": {
+        "headers": [
+          "Alkane",
+          "Formula",
+          "Boiling point (°C)"
+        ],
+        "rows": [
+          [
+            "Methane",
+            "CH₄",
+            "−162"
+          ],
+          [
+            "Ethane",
+            "C₂H₆",
+            "−89"
+          ],
+          [
+            "Propane",
+            "C₃H₈",
+            "−42"
+          ],
+          [
+            "Butane",
+            "C₄H₁₀",
+            "−0.5"
+          ],
+          [
+            "Pentane",
+            "C₅H₁₂",
+            "+36"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": [
+            "C4.19",
+            "C4.21"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Identify which alkane in the table is a <b>liquid at 20 °C</b>, and explain why boiling point increases down the table.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>Pentane</b> (boiling point +36 °C is above 20 °C)"
+              },
+              {
+                "code": "MP2",
+                "text": "As molecule size / Mr increases, <b>intermolecular forces get stronger</b> so more energy is needed to overcome them"
+              }
+            ],
+            "reject": [
+              "covalent bonds break when alkanes boil"
+            ],
+            "ora": true
+          }
+        },
+        {
+          "label": "b",
+          "command": "Write",
+          "spec": [
+            "C4.22"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Ethane undergoes mono-substitution with chlorine gas. State the essential condition, write the <b>balanced symbol equation</b>, and write the <b>structural formula</b> of the organic product.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Condition: <b>ultraviolet (UV) radiation / light</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Equation: <b>C₂H₆ + Cl₂ → C₂H₅Cl + HCl</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "Structural formula: <b>CH₃CH₂Cl</b> (chloroethane)"
+              }
+            ],
+            "accept": [
+              "UV light; C₂H₆ + Cl₂ → C₂H₅Cl + HCl; CH₃CH₂Cl"
+            ],
+            "reject": [
+              "no UV light / room temperature in dark",
+              "forgetting HCl by-product"
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "MIXED",
+      "marks": 5
+    },
+    {
+      "id": "C4c-06",
+      "title": "Deducing an alkane from Mr and contrasting reactivity",
+      "spec": [
+        "C4.19",
+        "C4.20",
+        "C4.22"
+      ],
+      "level": "higher",
+      "stimulus": "An unbranched saturated hydrocarbon <b>Z</b> has a relative formula mass (Mᵣ) of <b>72</b>. (Relative atomic masses: C = 12, H = 1.)",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": [
+            "C4.19",
+            "C4.21"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 3,
+          "text": "Use the alkane general formula <b>CₙH₂ₙ₊₂</b> to calculate the value of <b>n</b>, state the molecular formula of <b>Z</b>, and name <b>Z</b>.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "M1",
+                "text": "12n + 1(2n + 2) = 72 → <b>14n + 2 = 72</b>"
+              },
+              {
+                "code": "M2",
+                "text": "14n = 70 → <b>n = 5</b>, so molecular formula = <b>C₅H₁₂</b>"
+              },
+              {
+                "code": "M3",
+                "text": "Name of unbranched isomer = <b>pentane</b>"
+              }
+            ],
+            "accept": [
+              "14n + 2 = 72 → n = 5; C₅H₁₂; pentane"
+            ],
+            "reject": [
+              "using 14n = 72 (alkene formula)",
+              "pentene (saturated hydrocarbon must be an alkane)"
+            ],
+            "ecf": "Allow M3 naming ECF from an integer n found in M2 if valid alkane"
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": [
+            "C4.20",
+            "C4.22"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Explain why <b>Z</b> shows no immediate reaction when shaken with bromine water in the dark, yet slowly decolourises bromine when exposed to UV light.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "In the dark, Z is <b>saturated</b> (only C–C single bonds / no C=C double bond) so cannot undergo addition"
+              },
+              {
+                "code": "MP2",
+                "text": "In <b>UV light</b>, Z undergoes slow <b>substitution</b> with bromine (forming bromopentane and HBr)"
+              }
+            ],
+            "accept": [
+              "saturated (no C=C) so no addition in dark; UV enables slow substitution"
+            ],
+            "reject": [
+              "alkanes undergo addition in UV light",
+              "alkanes decolourise bromine water in the dark"
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "MIXED",
+      "marks": 5
+    },
+    {
+      "id": "C4c-07",
+      "title": "Alkane combustion product testing and photochemical bromination of propane",
+      "spec": [
+        "C4.12",
+        "C4.19",
+        "C4.20",
+        "C4.21",
+        "C4.22"
+      ],
+      "level": "stretch",
+      "stimulus": "A student burns liquid hexane (an unbranched alkane with 6 carbon atoms) in a spirit burner beneath an inverted glass funnel connected to an ice-cooled U-tube, followed by a boiling tube of limewater, using a suction pump to draw the exhaust gases gently through.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Describe",
+          "spec": [
+            "C4.12",
+            "C4.19"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Use the alkane general formula to state the molecular formula of <b>hexane</b>, and describe the observations and chemical tests in the cooled U-tube and limewater tube that confirm the <b>two products of complete combustion</b>.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Molecular formula of hexane (n = 6, CₙH₂ₙ₊₂): <b>C₆H₁₄</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Water (U-tube):</b> colourless liquid condenses and turns <b>white anhydrous copper(II) sulfate blue</b> (or blue cobalt chloride paper pink)"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Carbon dioxide (limewater tube):</b> turns colourless <b>limewater milky / cloudy white</b>"
+              }
+            ],
+            "accept": [
+              "C₆H₁₄; anhydrous CuSO₄ white → blue; limewater → milky"
+            ],
+            "reject": [
+              "anhydrous CuSO₄ blue → white",
+              "C₆H₁₂ for hexane"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Evaluate",
+          "spec": [
+            "C4.20",
+            "C4.21"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 2,
+          "text": "When the student turns down the suction pump, a black deposit coats the inside of the glass funnel. Explain why this black deposit forms, and explain why burning <b>propane (C₃H₈)</b> gives a cleaner flame than liquid hexane.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Restricted air/oxygen supply causes <b>incomplete combustion</b>, producing solid black <b>carbon (soot)</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Shorter-chain propane vaporises/mixes with oxygen more easily and requires less O₂ per molecule than longer-chain hexane, promoting <b>complete combustion</b>"
+              }
+            ],
+            "accept": [
+              "less O₂ gives soot (incomplete combustion); propane needs less O₂ per molecule"
+            ],
+            "reject": [
+              "soot is unburnt carbon dioxide",
+              "longer chains burn more cleanly"
+            ],
+            "ora": true
+          }
+        },
+        {
+          "label": "c",
+          "command": "Write",
+          "spec": [
+            "C4.22"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "stimulus": "Propane gas (C₃H₈) is mixed with orange-brown bromine vapour in a sealed glass flask placed under an ultraviolet (UV) lamp.",
+          "text": "Write the balanced symbol equation for the <b>mono-substitution</b> of propane with bromine, and name the acidic gaseous by-product formed.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Balanced equation: <b>C₃H₈ + Br₂ → C₃H₇Br + HBr</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Acidic gaseous by-product: <b>hydrogen bromide</b> (HBr)"
+              }
+            ],
+            "accept": [
+              "C₃H₈ + Br₂ → C₃H₇Br + HBr; hydrogen bromide"
+            ],
+            "reject": [
+              "hydrobromic acid (question asks for gaseous by-product)",
+              "bromine gas as by-product"
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "MIXED",
+      "marks": 7
+    },
+    {
+      "id": "C4c-08",
+      "title": "Evaluating alkane combustion-product apparatus and photochemical halogenation",
+      "spec": [
+        "C4.12",
+        "C4.19",
+        "C4.20",
+        "C4.21",
+        "C4.22"
+      ],
+      "level": "stretch",
+      "stimulus": "Exhaust gases from a small butane (<b>C₄H₁₀</b>) burner are drawn by a pump first through a U-tube cooled in crushed ice containing white powder A, and second through a test tube containing colourless solution B. Separately, ethane gas is mixed with bromine vapour under two lighting conditions.",
+      "table": {
+        "headers": [
+          "Apparatus stage / Tube",
+          "Reagent / Condition",
+          "Observation recorded"
+        ],
+        "rows": [
+          [
+            "Ice-cooled U-tube",
+            "White anhydrous copper(II) sulfate (Powder A)",
+            "Turns blue"
+          ],
+          [
+            "Second bubbling tube",
+            "Colourless limewater (Solution B)",
+            "Turns milky white, then clears on long bubbling"
+          ],
+          [
+            "Ethane + Br₂ (Tube 1)",
+            "Kept in dark cupboard at 25 °C",
+            "Stays red-brown"
+          ],
+          [
+            "Ethane + Br₂ (Tube 2)",
+            "Irradiated with ultraviolet (UV) lamp",
+            "Decolourises; misty acidic fumes of HBr detected"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": [
+            "C4.19",
+            "C4.20",
+            "C4.21"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Explain why butane (<b>C₄H₁₀</b>) is classified as a <b>saturated</b> hydrocarbon, and give the condensed structural formulae of the <b>two</b> alkanes with molecular formula <b>C₄H₁₀</b>.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Contains <b>only carbon–carbon single covalent bonds (C–C)</b> (no double/multiple bonds) and only C and H atoms"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>CH₃CH₂CH₂CH₃</b> (butane)"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>CH₃CH(CH₃)CH₃</b> or <b>(CH₃)₃CH</b> (methylpropane)"
+              }
+            ],
+            "accept": [
+              "displayed diagrams showing all C–H bonds for MP2/MP3"
+            ],
+            "reject": [
+              "contains maximum atoms without mentioning single bonds",
+              "C₄H₁₀ repeated twice"
+            ],
+            "ignore": [
+              "isomer terminology on SA"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Evaluate",
+          "spec": [
+            "C4.12",
+            "C4.22"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 5,
+          "text": "Evaluate why the U-tube MUST be placed <b>before</b> the limewater tube in the combustion experiment (and what the two observations prove), and write the <b>balanced equation</b> for the reaction in <b>Ethane + Br₂ (Tube 2)</b>, explaining why UV light is required and why this proves substitution rather than addition.",
+          "markScheme": {
+            "rule": "5 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Powder A turning blue proves <b>water (H₂O)</b> formed (from H in butane), and limewater turning milky proves <b>carbon dioxide (CO₂)</b> formed (from C in butane)"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Sequence evaluation:</b> limewater is an <b>aqueous solution</b>, so putting limewater first would carry water vapour from the limewater into the U-tube, invalidating the water test"
+              },
+              {
+                "code": "MP3",
+                "text": "Ethane + Br₂ balanced equation: <b>C₂H₆ + Br₂ → C₂H₅Br + HBr</b> (forming bromoethane and hydrogen bromide)"
+              },
+              {
+                "code": "MP4",
+                "text": "<b>UV radiation</b> provides the energy needed to break the Br–Br bond / overcome activation energy since saturated alkanes are unreactive in the dark"
+              },
+              {
+                "code": "MP5",
+                "text": "<b>Proof of substitution:</b> one H atom in C₂H₆ is replaced by Br, producing <b>two products including acidic HBr fumes</b> (an addition reaction would form a single product with no HBr)"
+              }
+            ],
+            "accept": [
+              "CH₃CH₂Br for C₂H₅Br"
+            ],
+            "reject": [
+              "C₂H₆ + Br₂ → C₂H₄Br₂ + H₂"
+            ],
+            "ignore": [
+              "further polysubstitution unless accurate"
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "MIXED",
+      "marks": 8
+    }
+  ]
+}

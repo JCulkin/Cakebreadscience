@@ -1,0 +1,324 @@
+{
+  "topic": "physics/2c1",
+  "source": "2c - Electric Circuits (slides).pptx",
+  "total": 45,
+  "origTotal": 129,
+  "slideRange": "20-64",
+  "slides": [
+    {
+      "num": 1,
+      "origNum": 20,
+      "img": "/lessons/diff/pptx/physics-2c1/slide-01.webp",
+      "title": "2c.2 Charge and current",
+      "text": "2c.2 Charge and current Explain the picture. Hint: you turn it on and off every day"
+    },
+    {
+      "num": 2,
+      "origNum": 21,
+      "img": "/lessons/diff/pptx/physics-2c1/slide-02.webp",
+      "title": "Charge - coulombs",
+      "text": "Charge - coulombs Charge is measured in coulombs (C) An electron has a charge of 1.6 x 10 -19 C …so 1C of charge equivalent to about 6.25 x 10 18 electrons"
+    },
+    {
+      "num": 3,
+      "origNum": 22,
+      "img": "/lessons/diff/pptx/physics-2c1/slide-03.webp",
+      "title": "Inside a wire",
+      "text": "Inside a wire"
+    },
+    {
+      "num": 4,
+      "origNum": 23,
+      "img": "/lessons/diff/pptx/physics-2c1/slide-04.webp",
+      "title": "Inside a wire connected to a battery",
+      "text": "Negative Positive Inside a wire connected to a battery"
+    },
+    {
+      "num": 5,
+      "origNum": 24,
+      "img": "/lessons/diff/pptx/physics-2c1/slide-05.webp",
+      "title": "Current : the amount of charge (electrons) that flows per second. Measured in Amps (A) or ",
+      "text": "Current : the amount of charge (electrons) that flows per second. Measured in Amps (A) or Coulumbs per second (C/s) Negative Positive"
+    },
+    {
+      "num": 6,
+      "origNum": 25,
+      "img": "/lessons/diff/pptx/physics-2c1/slide-06.webp",
+      "title": "Charge transferred",
+      "text": "Charge transferred"
+    },
+    {
+      "num": 7,
+      "origNum": 26,
+      "img": "/lessons/diff/pptx/physics-2c1/slide-07.webp",
+      "title": "PPTX Slide 26",
+      "text": ""
+    },
+    {
+      "num": 8,
+      "origNum": 27,
+      "img": "/lessons/diff/pptx/physics-2c1/slide-08.webp",
+      "title": "PPTX Slide 27",
+      "text": ""
+    },
+    {
+      "num": 9,
+      "origNum": 28,
+      "img": "/lessons/diff/pptx/physics-2c1/slide-09.webp",
+      "title": "PPTX Slide 28",
+      "text": ""
+    },
+    {
+      "num": 10,
+      "origNum": 29,
+      "img": "/lessons/diff/pptx/physics-2c1/slide-10.webp",
+      "title": "PPTX Slide 29",
+      "text": ""
+    },
+    {
+      "num": 11,
+      "origNum": 30,
+      "img": "/lessons/diff/pptx/physics-2c1/slide-11.webp",
+      "title": "PPTX Slide 30",
+      "text": ""
+    },
+    {
+      "num": 12,
+      "origNum": 31,
+      "img": "/lessons/diff/pptx/physics-2c1/slide-12.webp",
+      "title": "What do the field lines look like?",
+      "text": "What do the field lines look like?"
+    },
+    {
+      "num": 13,
+      "origNum": 32,
+      "img": "/lessons/diff/pptx/physics-2c1/slide-13.webp",
+      "title": "What do the field lines look like?",
+      "text": "What do the field lines look like?"
+    },
+    {
+      "num": 14,
+      "origNum": 33,
+      "img": "/lessons/diff/pptx/physics-2c1/slide-14.webp",
+      "title": "The direction of current",
+      "text": "The direction of current Benjamin Franklin introduced idea of current to explain electricity and lightning Got the direction wrong Conventional current : positive to negative Actual electron flow : negative to positive 1752"
+    },
+    {
+      "num": 15,
+      "origNum": 34,
+      "img": "/lessons/diff/pptx/physics-2c1/slide-15.webp",
+      "title": "Standard form practice - starter",
+      "text": "Standard form practice - starter Write 700 in standard form. Write 40,000 in standard form. Write 9,000,000 in standard form. Write 100 in standard form."
+    },
+    {
+      "num": 16,
+      "origNum": 35,
+      "img": "/lessons/diff/pptx/physics-2c1/slide-16.webp",
+      "title": "Standard form practice - starter",
+      "text": "Standard form practice - starter 700 7 × 10² 40,000 4 × 10⁴ 9,000,000 9 × 10⁶ 100 1 × 10²"
+    },
+    {
+      "num": 17,
+      "origNum": 36,
+      "img": "/lessons/diff/pptx/physics-2c1/slide-17.webp",
+      "title": "Standard form practice - medium",
+      "text": "Standard form practice - medium Write 120 in standard form. Write 5,400 in standard form. Write 430,000 in standard form. Write 7,600,000 in standard form. Convert 2.5 × 10³ into an ordinary number. Convert 6.1 × 10²² into an ordinary number."
+    },
+    {
+      "num": 18,
+      "origNum": 37,
+      "img": "/lessons/diff/pptx/physics-2c1/slide-18.webp",
+      "title": "Standard form practice - medium",
+      "text": "Standard form practice - medium 120 1.2 × 10² 5,400 5.4 × 10³ 430,000 4.3 × 10⁵ 7,600,000 7.6 × 10⁶ 2.5 × 10³ 2,500 6.1 × 10²² 61,000,000,000,000,000,000,000"
+    },
+    {
+      "num": 19,
+      "origNum": 38,
+      "img": "/lessons/diff/pptx/physics-2c1/slide-19.webp",
+      "title": "Standard form practice - challenge",
+      "text": "Standard form practice - challenge Write 0.1 in standard form Write 0.04 in standard form Write 0.008 in standard form Write 0.00032 in standard form Convert 9 × 10⁻² into an ordinary number Convert 5.6 × 10⁻⁵ into an ordinary number."
+    },
+    {
+      "num": 20,
+      "origNum": 39,
+      "img": "/lessons/diff/pptx/physics-2c1/slide-20.webp",
+      "title": "Standard form practice - challenge",
+      "text": "Standard form practice - challenge 0.1 1 × 10⁻¹ 0.04 4 × 10⁻² 0.008 8 × 10⁻³ 0.00032 3.2 × 10⁻⁴ 9 × 10⁻² 0.09 5.6 × 10⁻⁵ 0.000056"
+    },
+    {
+      "num": 21,
+      "origNum": 40,
+      "img": "/lessons/diff/pptx/physics-2c1/slide-21.webp",
+      "title": "PPTX Slide 40",
+      "text": ""
+    },
+    {
+      "num": 22,
+      "origNum": 41,
+      "img": "/lessons/diff/pptx/physics-2c1/slide-22.webp",
+      "title": "2c.3 Potential difference & resistance",
+      "text": "2c.3 Potential difference & resistance What causes the blue light?"
+    },
+    {
+      "num": 23,
+      "origNum": 42,
+      "img": "/lessons/diff/pptx/physics-2c1/slide-23.webp",
+      "title": "Lovely animation",
+      "text": "Lovely animation"
+    },
+    {
+      "num": 24,
+      "origNum": 43,
+      "img": "/lessons/diff/pptx/physics-2c1/slide-24.webp",
+      "title": "Voltage",
+      "text": "Voltage The ‘electric pressure’ on electrons in a circuit."
+    },
+    {
+      "num": 25,
+      "origNum": 44,
+      "img": "/lessons/diff/pptx/physics-2c1/slide-25.webp",
+      "title": "PPTX Slide 44",
+      "text": ""
+    },
+    {
+      "num": 26,
+      "origNum": 45,
+      "img": "/lessons/diff/pptx/physics-2c1/slide-26.webp",
+      "title": "PPTX Slide 45",
+      "text": ""
+    },
+    {
+      "num": 27,
+      "origNum": 46,
+      "img": "/lessons/diff/pptx/physics-2c1/slide-27.webp",
+      "title": "Potential difference (voltage)",
+      "text": "Potential difference (voltage) Potential difference : Joules per Coulomb (amount of energy given by battery to each coulomb of charge) The energy transferred to a component when 1C of charge passes through it The difference in electrical potential energy between two points in a circuit for 1C of charge"
+    },
+    {
+      "num": 28,
+      "origNum": 47,
+      "img": "/lessons/diff/pptx/physics-2c1/slide-28.webp",
+      "title": "Energy transfer",
+      "text": "Energy transfer A 1V battery transfers 1J to every 1C of charge. So the total energy E transferred by a battery of voltage V to an amount Q of charge is… Charge, voltage"
+    },
+    {
+      "num": 29,
+      "origNum": 48,
+      "img": "/lessons/diff/pptx/physics-2c1/slide-29.webp",
+      "title": "Energy transferred",
+      "text": "Energy transferred"
+    },
+    {
+      "num": 30,
+      "origNum": 49,
+      "img": "/lessons/diff/pptx/physics-2c1/slide-30.webp",
+      "title": "Number of electrons Q",
+      "text": "Number of electrons Q An electron has a charge of 1.6 x 10 -19 C How many electrons flowed through the lamp in this example? How many flowed through the battery? Number of electrons = 2.5 x 10 21"
+    },
+    {
+      "num": 31,
+      "origNum": 50,
+      "img": "/lessons/diff/pptx/physics-2c1/slide-31.webp",
+      "title": "Potential difference (voltage)",
+      "text": "Potential difference (voltage) What values are on the voltmeters?"
+    },
+    {
+      "num": 32,
+      "origNum": 51,
+      "img": "/lessons/diff/pptx/physics-2c1/slide-32.webp",
+      "title": "Resistance",
+      "text": "Resistance How difficult it is to pass an electric current through a part of a circuit The higher the resistance, the less current flows. The higher the resistance, the more electrical energy is transferred wastefully by heat and light. 1 3 4 2"
+    },
+    {
+      "num": 33,
+      "origNum": 52,
+      "img": "/lessons/diff/pptx/physics-2c1/slide-33.webp",
+      "title": "Components’ resistances",
+      "text": "Components’ resistances Wires have almost no resistance Bulbs have a resistance that increases with temperature Resistors are special components with a fixed resistance Varia ble r esi sto rs are resistors with a dial/slider that can change the resistance"
+    },
+    {
+      "num": 34,
+      "origNum": 53,
+      "img": "/lessons/diff/pptx/physics-2c1/slide-34.webp",
+      "title": "How resistance adds",
+      "text": "How resistance adds The total resistance of a series circuit is the sum of the resistance of each component. Total resistance = 2 + 3 + 4 = 9 Ω 1 2 What is R? Total resistance = ? V = 8-3 = 5v I = V/R = 5/10 = 0.5 A I is same R = V/I = 3/0.5 = 6 Ω"
+    },
+    {
+      "num": 35,
+      "origNum": 54,
+      "img": "/lessons/diff/pptx/physics-2c1/slide-35.webp",
+      "title": "Rope model",
+      "text": "Rope model"
+    },
+    {
+      "num": 36,
+      "origNum": 55,
+      "img": "/lessons/diff/pptx/physics-2c1/slide-36.webp",
+      "title": "PPTX Slide 55",
+      "text": ""
+    },
+    {
+      "num": 37,
+      "origNum": 56,
+      "img": "/lessons/diff/pptx/physics-2c1/slide-37.webp",
+      "title": "PPTX Slide 56",
+      "text": ""
+    },
+    {
+      "num": 38,
+      "origNum": 57,
+      "img": "/lessons/diff/pptx/physics-2c1/slide-38.webp",
+      "title": "PPTX Slide 57",
+      "text": ""
+    },
+    {
+      "num": 39,
+      "origNum": 58,
+      "img": "/lessons/diff/pptx/physics-2c1/slide-39.webp",
+      "title": "PPTX Slide 58",
+      "text": ""
+    },
+    {
+      "num": 40,
+      "origNum": 59,
+      "img": "/lessons/diff/pptx/physics-2c1/slide-40.webp",
+      "title": "The KEY equation of electricity",
+      "text": "The KEY equation of electricity 1789-1854"
+    },
+    {
+      "num": 41,
+      "origNum": 60,
+      "img": "/lessons/diff/pptx/physics-2c1/slide-41.webp",
+      "title": "The KEY equation of electricity",
+      "text": "The KEY equation of electricity For a given resistance, current is proportional to potential difference. (more push, more electron flow… makes sense) For a given current, resistance is proportional to voltage. This means in a series circuit the components with more resistance will take a greater share of the potential difference"
+    },
+    {
+      "num": 42,
+      "origNum": 61,
+      "img": "/lessons/diff/pptx/physics-2c1/slide-42.webp",
+      "title": "Voltmeters and ammeters",
+      "text": "Voltmeters and ammeters Ammeters measure the current flowing through them so must be placed on a wire in series Voltmeters measure the difference in potential between two points. It should be connected in parallel across a component (or components)"
+    },
+    {
+      "num": 43,
+      "origNum": 62,
+      "img": "/lessons/diff/pptx/physics-2c1/slide-43.webp",
+      "title": "PPTX Slide 62",
+      "text": ""
+    },
+    {
+      "num": 44,
+      "origNum": 63,
+      "img": "/lessons/diff/pptx/physics-2c1/slide-44.webp",
+      "title": "True or false",
+      "text": "True or false Current is the rate of flow of charge/electrons Resistance is caused by the electrons running out of energy. If the area (thickness of the wire) increases the resistance increases If the length of the wire increases the resistance increases. Resistance is caused by the lattice atoms in the metal"
+    },
+    {
+      "num": 45,
+      "origNum": 64,
+      "img": "/lessons/diff/pptx/physics-2c1/slide-45.webp",
+      "title": "PPTX Slide 64",
+      "text": ""
+    }
+  ]
+}

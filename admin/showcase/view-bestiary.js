@@ -69,7 +69,7 @@ window.SC_VIEWS.bestiary = function() {
       const poi = BL_EXP.POIS.find(p => p.boss === id);
       const vers = typeof BV_STUDIO !== 'undefined' && BOSS_STUDIO[id] ? BV_STUDIO.resolve('boss', BOSS_STUDIO[id]) : [];
       const spr = vers[0] ? vers[0].src : '';
-      const art = MAINLAND_BOSS_ART[id] || '';
+      const art = (b && b.empathyArt) || MAINLAND_BOSS_ART[id] || '';
       unifiedBossCards.push(`<div class="boss-card" data-bgrp="mainland" style="--bc:${SCOL[b.sci] || '#7c3aed'}">
         <div class="boss-hd">
           <div><h3>${esc(b.name)}</h3><div style="margin-top:3px"><span class="tag" style="color:${SCOL[b.sci]}">${SNAME[b.sci]}</span><span class="tag">Ch. 3–11 Mainland</span><span class="tag" style="color:#b45309">+85c · +45 Rep</span></div></div>
@@ -90,7 +90,7 @@ window.SC_VIEWS.bestiary = function() {
   const totalBosses = unifiedBossCards.length;
   sec('gal-bosses', `Unified Bosses Compendium (${totalBosses} Bosses)`, 'All Chapters 1–2, Underworld, Mainland & World Bosses in one consistent style — showing Live Sprite, Calmed/_down Status & Empathy Art', `
     <div style="padding:8px 11px;background:#fefce8;border:1.5px solid #ca8a04;font-size:13px;margin-bottom:10px">
-      <b>✓ Dead / Calmed Sprite Audit:</b> All <b>9/9 live Cakeland &amp; Underworld bosses</b> have full <code>_hurt</code> + <code>_down</code> calmed sprites AND 1344×756 Boss Empathy art (plus Crumbmaw Asleep/Awake). The <b>10 Mainland Zone Bosses</b> have live sprites (and 3/10 have Empathy art: Mitochondrion, Pentahydrate &amp; Late Mayor), and still need <code>_down</code> calmed map sprites built before Chapters 3–11 go live!
+      <b>✓ Dead / Calmed Sprite Audit:</b> All <b>9/9 live Cakeland &amp; Underworld bosses</b> have full <code>_hurt</code> + <code>_down</code> calmed sprites AND 1344×756 Boss Empathy art (plus Crumbmaw Asleep/Awake). All <b>10/10 Mainland Zone Bosses</b> now have both live sprites and 1344×756 16-bit Empathy art!
     </div>
     <div class="boss-filter" id="bossFilterBar">
       <button type="button" data-bf="all" class="on">All Bosses (${totalBosses})</button>
@@ -210,7 +210,7 @@ window.SC_VIEWS.bestiary = function() {
       ${faces.map(f => `<figure><img loading="lazy" src="${ADV.face(f)}" alt=""><figcaption>Face: ${f}</figcaption></figure>`).join('')}
     </div>
     <h3>Approved Expansion NPCs &amp; Both Deterministic Roaming NPCs (${APPROVED_NPCS.length})</h3>
-    <p class="small muted" style="margin-bottom:10px">ALL NPC character picks are now locked in — including newly approved <b>The Librarian (V1b)</b>, <b>Lord Rote (V2f)</b>, <b>Sergeant Safety</b> &amp; <b>Pixel V.E.N.D.-0</b>! (Only chunkier Pixel Dodgy Dave remains in <a href="#dec-popups"><b>Part 1A</b></a> above.)</p>
+    <p class="small muted" style="margin-bottom:10px">ALL NPC character picks are now locked in — including <b>The Librarian (V1b)</b>, <b>Lord Rote (V2f)</b>, <b>Sergeant Safety</b>, <b>Pixel V.E.N.D.-0</b> &amp; <b>Chunky Pixel Dodgy Dave</b>!</p>
     <div class="grid" style="--w:260px">${APPROVED_NPCS.map(n => {
       const src = n.img ? n.img : n.liveIcon ? ic(n.liveIcon) : studioSrc('npc', n.studio);
       const w = n.img ? 120 : n.liveIcon ? 88 : 84, h = n.img ? 120 : n.liveIcon ? 88 : 108;

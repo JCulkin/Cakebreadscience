@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Physics 2b · Mains electricity · Class Slides · Cakebread Science</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/lessons/assets/lesson.css">
+<link rel="stylesheet" href="/lessons/tags.css">
+<link rel="stylesheet" href="/lessons/assets/exam-bank.css">
+<style>
+.photo-bare{width:100%;object-fit:cover;border-radius:16px;box-shadow:0 8px 22px rgba(0,0,0,.15);display:block}
+.photo-cut{display:block;max-width:100%;object-fit:contain;mix-blend-mode:multiply;background:transparent;box-shadow:none;border-radius:0}
+.ps .cap-txt{font:700 28px/1.2 'Barlow',sans-serif;color:#475569;text-align:center}
+.plug-key{display:flex;flex-direction:column;gap:14px;justify-content:center}
+.prow{border-left:6px solid var(--pc,#0284c7);padding:4px 0 4px 16px;font:600 30px/1.26 'Barlow',Arial,sans-serif;color:#222}
+.prow b{color:var(--pc,#0284c7)}
+.ps .fx-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.ps .fx-b{font:800 28px/1 'Barlow',Arial,sans-serif;padding:12px 20px;border-radius:12px;border:3px solid #cbd5e1;background:#fff;color:#1e293b;cursor:pointer}
+.ps .fx-b.on{background:#111;color:#fff;border-color:#111}
+.ps .fx-panel{background:#fff;border:4px solid #0284c7;border-radius:18px;padding:24px 34px;width:100%;max-width:1160px;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.07)}
+.ps .ep-ex{background:#fff;border:4px solid #0284c7;border-radius:18px;padding:22px 28px;display:flex;flex-direction:column;gap:14px}
+.ps .ep-ex .ep-h{font:900 34px/1.1 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;color:#0284c7}
+.ps .ep-ex .ep-step{font:600 32px/1.28 'Barlow',Arial,sans-serif;color:#1e293b}
+.ps .ep-ex .ep-ans{font:900 36px/1.15 'Barlow',Arial,sans-serif;color:#15803d;padding-top:8px;border-top:3px solid #e2e8f0}
+</style>
+</head>
+<body class="subj-physics" data-status="draft" data-updated="2026-12-24" data-topic="physics/2b" data-deck-ui="v2">
+<div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
+<header class="lhead">
+  <div class="kick">IGCSE Physics · 2 Electricity · Class Slides</div>
+  <h1>2b <span>Mains electricity</span></h1>
+  <div class="navrow"><a href="/lessons/">← All lessons</a><a href="index.html">📖 Revision Notes</a></div>
+</header>
+<div class="stripes"><i style="height:3px;background:var(--acc)"></i><i style="height:8px;background:var(--paper)"></i><i style="height:2px;background:#111"></i></div>
+
+<main class="launcher-wrap">
+  <div class="launcher">
+    <h2>Class Slides</h2>
+    <p>Alternating vs direct current (a.c. vs d.c.), UK plug wiring and electrical safety (fuses, earthing, double insulation, circuit breakers), electrical heating in resistors, P = IV and E = IVt. Click <b>Start presentation</b> below, or press <b>F</b> once presenting for full screen.</p>
+    <div class="l-acts">
+      <button type="button" class="l-btn main" id="launchPresent">▶ Start presentation</button>
+      <button type="button" class="l-btn" id="launchOverview">▦ All slides</button>
+      <a class="l-btn" href="index.html">📖 Open Revision Notes</a>
+    </div>
+    <div class="l-meta">Shortcuts while presenting: <b>→ / Space / Click</b> next reveal · <b>Shift+→</b> next slide (all revealed) · <b>G</b> slide overview · <b>B</b> blank screen · <b>F</b> full screen · <b>Esc</b> exit.</div>
+  </div>
+</main>
+
+<div id="qsrc">
+<div class="q" data-type="mc" data-a="1" data-why="a.c. continuously reverses direction (mains); d.c. flows in one direction only (cells/batteries)."><p>What is the difference between alternating current (a.c.) and direct current (d.c.)?</p><ol><li>d.c. continuously reverses direction; a.c. flows in one direction</li><li>a.c. continuously reverses direction (mains); d.c. flows in one direction only (cells/batteries)</li><li>a.c. is only supplied by dry cells</li><li>d.c. has a frequency of 50 Hz</li></ol></div>
+<div class="q" data-type="mc" data-a="1" data-da="1" data-why="Both switches and fuses must sit on the brown live wire so breaking the circuit isolates the appliance from 230 V."><p>Which wire in a UK mains plug is connected to the fuse?</p><ol><li>The blue neutral wire</li><li>The brown live wire</li><li>The green-and-yellow earth wire</li><li>The outer plastic cable grip</li></ol></div>
+<div class="q" data-type="mc" data-a="2" data-da="1" data-why="Plastic is an electrical insulator — there is no exposed metal casing that could become live if a wire comes loose."><p>Why does a double-insulated appliance (plastic casing) NOT need an earth wire?</p><ol><li>Plastic conducts excess current directly to the ground</li><li>Double-insulated appliances only use direct current</li><li>There is no exposed metal casing that could become live if a wire comes loose</li><li>The fuse melts before the appliance turns on</li></ol></div>
+<div class="q" data-type="mc" data-a="2" data-why="P = I × V = 5.0 × 230 = 1150 W."><p>A toaster uses a current of 5.0 A from a 230 V mains supply. What is its electrical power?</p><ol><li>46 W</li><li>235 W</li><li>1150 W</li><li>0.022 W</li></ol></div>
+<div class="q" data-type="mc" data-a="0" data-da="1" data-why="Choose the standard UK fuse (3 A, 5 A, 13 A) just above normal operating current: 5 A for 4.2 A."><p>An appliance draws 4.2 A normally. Which standard UK fuse should be fitted?</p><ol><li>5 A — just above the normal operating current</li><li>3 A — melts immediately on switch-on</li><li>13 A — always use the biggest fuse available</li><li>No fuse is needed below 5 A</li></ol></div>
+<div class="q" data-type="mc" data-a="1" data-da="1" data-why="Convert 5 min = 300 s, then E = I × V × t = 2.0 × 12 × 300 = 7200 J."><p>How much energy is transferred by a 2.0 A lamp at 12 V running for 5 minutes?</p><ol><li>120 J</li><li>7200 J</li><li>24 J</li><li>720 J</li></ol></div>
+</div>
+
+<div id="deck-src">
+  <!-- S1: TITLE (REAL 2026 GD NATIONAL GRID PYLONS AT DUSK!) -->
+  <section class="ps tslide" style="background:#0a0b0e" data-nomatch>
+    <img class="tbg" src="img/pptx-pylons-hero.webp" alt="High-voltage electricity pylons carrying mains power across the horizon at dusk" style="object-position:center;object-fit:cover">
+    <div class="tbox" style="max-width:740px">
+      <div class="tkick">IGCSE Physics · Topic 2b</div>
+      <h1>Mains<br><span class="em">Electricity</span></h1>
+    </div>
+  </section>
+
+  <!-- S2: A.C. VS D.C. (2026 GD TESLA VS EDISON + OSCILLOSCOPE TRACES!) -->
+  <section class="ps" data-nomatch>
+    <h2><span class="em">a.c.</span> vs d.c.</h2>
+    <div style="display:flex;gap:32px;align-items:center;flex:1;min-height:0">
+      <div style="flex:0.85;text-align:center">
+        <img class="photo-bare" src="img/pptx-tesla-edison.webp" alt="Nikola Tesla (AC) and Thomas Edison (DC) — the War of the Currents" style="max-height:330px">
+        <div class="cap-txt" style="margin-top:8px">Tesla (a.c.) vs Edison (d.c.)</div>
+      </div>
+      <div style="flex:1.15;display:flex;flex-direction:column;gap:20px">
+        <div style="display:flex;align-items:center;gap:20px">
+          <svg viewBox="0 0 280 110" width="240" height="96" role="img" aria-label="Direct current flat trace" font-family="Barlow,Arial,sans-serif" style="flex-shrink:0">
+            <line x1="16" y1="60" x2="268" y2="60" stroke="#94a3b8" stroke-width="3"/><line x1="20" y1="8" x2="20" y2="104" stroke="#94a3b8" stroke-width="3"/>
+            <line x1="20" y1="26" x2="262" y2="26" stroke="#0284c7" stroke-width="6"/>
+          </svg>
+          <div class="pt-item" style="--pc:#0284c7"><div class="pt-b"><b>d.c.:</b> flows in <b>ONE direction</b> (cells &amp; batteries).</div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:20px" data-s="1">
+          <svg viewBox="0 0 280 110" width="240" height="96" role="img" aria-label="Alternating current wave trace" font-family="Barlow,Arial,sans-serif" style="flex-shrink:0">
+            <line x1="16" y1="55" x2="268" y2="55" stroke="#94a3b8" stroke-width="3"/><line x1="20" y1="8" x2="20" y2="104" stroke="#94a3b8" stroke-width="3"/>
+            <path d="M20,55 Q50,10 80,55 T140,55 T200,55 T260,55" fill="none" stroke="#dc2626" stroke-width="6"/>
+          </svg>
+          <div class="pt-item" style="--pc:#dc2626"><div class="pt-b"><b>a.c.:</b> continuously <b>reverses direction</b> (<b>230 V · 50 Hz</b> mains).</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S3: WHY ARE UK PLUGS SO SAFE? (2026 GD WORLD PLUGS + UK PLUG!) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2>Why are <span class="em">UK plugs</span> so safe?</h2>
+    <div style="display:flex;gap:32px;align-items:center;flex:1;min-height:0">
+      <div style="flex:0.65;text-align:center">
+        <img class="photo-bare" src="img/pptx-world-plugs.webp" alt="Electrical plugs from countries around the world" style="max-height:380px;width:auto;margin:0 auto">
+      </div>
+      <div style="flex:0.5;text-align:center">
+        <img class="photo-cut" src="img/pptx-uk-plug.webp" alt="UK 3-pin plug showing long brass earth pin and insulated pin sleeves" style="max-height:350px;margin:0 auto">
+      </div>
+      <div class="pt-stack" style="flex:0.95;gap:18px">
+        <div class="pt-item" style="--pc:#15803d"><div class="pt-b"><b>Longer earth pin</b> opens socket shutters &amp; connects earth first!</div></div>
+        <div class="pt-item" style="--pc:#0284c7" data-s="1"><div class="pt-b"><b>Insulated pin sleeves</b> stop fingers touching live brass!</div></div>
+        <div class="pt-item" style="--pc:#dc2626" data-s="2"><div class="pt-b"><b>Built-in fuse</b> protects every individual appliance!</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S4: INSIDE A UK 3-PIN PLUG (DA) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2>Wiring a <span class="em">3-pin plug</span></h2>
+    <div class="row" style="flex:1;align-items:center;gap:28px">
+      <div style="flex:.92;text-align:center">
+        <img class="photo-cut" src="img/p2b-plug.webp" alt="Cutaway diagram of an opened UK 3-pin plug showing brown live wire to fuse, blue neutral wire left, green-yellow earth wire top, and cable grip" style="max-height:500px;margin:0 auto">
+      </div>
+      <div class="plug-key" style="flex:1.12">
+        <div class="prow" style="--pc:#92400e"><b>Live (Brown · Right):</b> 230 V a.c. — wired through the <b>fuse</b>!</div>
+        <div class="prow" style="--pc:#0284c7" data-s="1"><b>Neutral (Blue · Left):</b> ~0 V — completes the circuit.</div>
+        <div class="prow" style="--pc:#15803d" data-s="2"><b>Earth (Green &amp; Yellow · Top):</b> 0 V safety wire to metal casing.</div>
+        <div class="prow" style="--pc:#475569" data-s="3"><b>Cable grip:</b> stops wires pulling loose inside the plug!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S5: LIVE WIRE ISOLATION (DA) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2>Why <span class="em">fuses</span> sit on live</h2>
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px">
+      <svg viewBox="0 0 1440 270" style="width:100%;height:auto;display:block" role="img" aria-label="Mains circuit diagram showing switch and fuse on the brown 230 V live wire before the appliance" font-family="Barlow,Arial,sans-serif">
+        <rect x="35" y="55" width="175" height="160" rx="16" fill="#f8fafc" stroke="#334155" stroke-width="5"/>
+        <text x="122" y="124" text-anchor="middle" font-size="30" font-weight="900" fill="#1e293b">230 V a.c.</text>
+        <text x="122" y="162" text-anchor="middle" font-size="25" font-weight="700" fill="#64748b">MAINS</text>
+        <line x1="210" y1="88" x2="380" y2="88" stroke="#92400e" stroke-width="9"/>
+        <circle cx="386" cy="88" r="9" fill="#92400e"/>
+        <line x1="392" y1="84" x2="474" y2="48" stroke="#dc2626" stroke-width="8"/>
+        <circle cx="484" cy="88" r="9" fill="#92400e"/>
+        <text x="435" y="34" text-anchor="middle" font-size="26" font-weight="900" fill="#dc2626">SWITCH</text>
+        <line x1="493" y1="88" x2="620" y2="88" stroke="#92400e" stroke-width="9"/>
+        <rect x="620" y="64" width="150" height="48" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="5"/>
+        <line x1="620" y1="88" x2="770" y2="88" stroke="#dc2626" stroke-width="5"/>
+        <text x="695" y="46" text-anchor="middle" font-size="26" font-weight="900" fill="#b45309">FUSE</text>
+        <line x1="770" y1="88" x2="1040" y2="88" stroke="#92400e" stroke-width="9"/>
+        <text x="905" y="66" text-anchor="middle" font-size="24" font-weight="800" fill="#92400e">LIVE (230 V)</text>
+        <rect x="1040" y="45" width="350" height="180" rx="18" fill="#eff6ff" stroke="#0284c7" stroke-width="5"/>
+        <text x="1215" y="124" text-anchor="middle" font-size="34" font-weight="900" fill="#0369a1">APPLIANCE</text>
+        <text x="1215" y="168" text-anchor="middle" font-size="25" font-weight="800" fill="#15803d">Isolated at 0 V when open ✓</text>
+        <line x1="210" y1="184" x2="1040" y2="184" stroke="#0284c7" stroke-width="9"/>
+        <text x="625" y="226" text-anchor="middle" font-size="26" font-weight="800" fill="#0284c7">NEUTRAL (~0 V)</text>
+      </svg>
+      <div class="trap-box" data-s="1"><div><b>⚠ TRAP:</b> On the <b>neutral wire</b>, an open switch leaves the appliance connected to <b>230 V live</b>!</div></div>
+    </div>
+  </section>
+
+  <!-- S6: HOW EARTHING + FUSE SAVE LIVES (2026 GD MELTING FUSE WIRE!) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2>How <span class="em">earthing &amp; fuses</span> save lives</h2>
+    <div style="display:flex;gap:34px;align-items:center;flex:1;min-height:0">
+      <div style="flex:0.88;display:flex;flex-direction:column;gap:14px;align-items:center">
+        <img class="photo-bare" src="img/pptx-melting-fuse.webp" alt="Thin fuse wire glowing red-hot and melting under a large fault current" style="max-height:245px">
+        <img class="photo-cut" src="img/pptx-glass-fuse.webp" alt="Glass cartridge fuse showing thin internal wire" style="max-height:155px;margin:0 auto">
+      </div>
+      <div class="pt-stack" style="flex:1.12;gap:16px">
+        <div class="pt-item" style="--pc:#dc2626"><div class="pt-b"><b>1. Fault:</b> loose live wire touches the <b>metal casing</b>.</div></div>
+        <div class="pt-item" style="--pc:#15803d" data-s="1"><div class="pt-b"><b>2. Earth path:</b> low-resistance earth wire carries a <b>large current surge</b>.</div></div>
+        <div class="pt-item" style="--pc:#d97706" data-s="2"><div class="pt-b"><b>3. Fuse melts:</b> thin wire overheats &amp; breaks circuit → <b>safe!</b></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S7: DOUBLE INSULATION & CIRCUIT BREAKERS (2026 GD REAL BREAKERS!) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2><span class="em">Double insulation</span> &amp; breakers</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:36px;flex:1;align-items:center">
+      <div style="display:flex;flex-direction:column;gap:18px;align-items:flex-start">
+        <div style="display:flex;align-items:center;gap:18px">
+          <svg viewBox="0 0 80 80" width="84" height="84" aria-label="Double insulation concentric squares symbol">
+            <rect x="6" y="6" width="68" height="68" fill="none" stroke="#0284c7" stroke-width="6"/>
+            <rect x="22" y="22" width="36" height="36" fill="none" stroke="#0284c7" stroke-width="6"/>
+          </svg>
+          <div style="font:900 36px/1.08 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#0284c7">Double insulation</div>
+        </div>
+        <div class="pt-item" style="--pc:#0284c7"><div class="pt-b"><b>Plastic outer casing</b> cannot become live → <b>NO earth wire needed!</b></div></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px" data-s="1">
+        <img class="photo-bare" src="img/pptx-breakers.webp" alt="Row of domestic circuit breaker switches in a fuse box" style="max-height:225px">
+        <div class="pt-item" style="--pc:#7c3aed"><div class="pt-b"><b>Circuit breakers:</b> trip open <b>faster</b> than fuses &amp; <b>reset with a switch</b>!</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S8: INTERACTIVE FUSE PICKER (DA) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2>Try it: <span class="em">pick the right fuse</span></h2>
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:20px">
+      <div class="fx-row nonav" id="fxApp">
+        <button type="button" class="fx-b on" data-i="0.4" data-name="Desk lamp (92 W · 0.4 A)">Lamp (0.4 A)</button>
+        <button type="button" class="fx-b" data-i="2.0" data-name="Television (460 W · 2.0 A)">TV (2.0 A)</button>
+        <button type="button" class="fx-b" data-i="4.0" data-name="Hairdryer (920 W · 4.0 A)">Hairdryer (4.0 A)</button>
+        <button type="button" class="fx-b" data-i="10.0" data-name="Kettle (2.3 kW · 10 A)">Kettle (10 A)</button>
+      </div>
+      <div class="fx-row nonav" id="fxFuse">
+        <button type="button" class="fx-b on" data-f="3">Fit 3 A fuse</button>
+        <button type="button" class="fx-b" data-f="5">Fit 5 A fuse</button>
+        <button type="button" class="fx-b" data-f="13">Fit 13 A fuse</button>
+      </div>
+      <div class="fx-panel" id="fxPanel">
+        <div id="fxHead" style="font:900 40px/1.1 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;color:#15803d">✓ PERFECT MATCH — 3 A fuse</div>
+        <div id="fxMsg" style="font:700 31px/1.3 'Barlow',sans-serif;color:#334155;margin-top:12px">Desk lamp draws <b>0.4 A</b> — 3 A is the smallest standard fuse just above 0.4 A!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S9: ELECTRICAL HEATING IN RESISTORS (2026 GD HEATER COIL + FILAMENT!) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2>Electrical <span class="em">heating</span> in resistors</h2>
+    <div style="display:flex;gap:34px;align-items:center;flex:1;min-height:0">
+      <div style="flex:0.95;display:flex;flex-direction:column;gap:14px">
+        <img class="photo-bare" src="img/pptx-heater-coil.webp" alt="Glowing red-hot nichrome heating element" style="max-height:220px">
+        <img class="photo-bare" src="img/pptx-filament.webp" alt="White-hot coiled tungsten lamp filament" style="max-height:220px">
+      </div>
+      <div class="pt-stack" style="flex:1.05;gap:20px">
+        <div class="pt-item" style="--pc:#dc2626"><div class="pt-b"><b>Electrons collide with metal ions</b> → ions vibrate faster → temperature rises!</div></div>
+        <div class="pt-item" style="--pc:#d97706" data-s="1"><div class="pt-b">Transfers energy electrically into the <b>thermal store</b>.</div></div>
+        <div class="pt-item" style="--pc:#0284c7" data-s="2"><div class="pt-b"><b>Uses:</b> kettles, toasters, ovens, heaters &amp; filament lamps!</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S10: POWER = CURRENT × VOLTAGE (+ 2026 GD JAMES WATT!) -->
+  <section class="ps" data-nomatch>
+    <h2>Power: <span class="em"><span class="nt"><i>P</i> = <i>I</i> × <i>V</i></span></span></h2>
+    <div style="display:flex;gap:32px;align-items:center;flex:1;min-height:0">
+      <div style="flex:1.35;display:flex;flex-direction:column;gap:18px">
+        <div class="eq-card learn">
+          <div class="eq-words"><span>power (W) = current (A) × voltage (V)</span></div>
+          <div class="eq-sym"><i>P</i> = <i>I</i> × <i>V</i></div>
+        </div>
+        <div class="pt-stack" data-s="1" style="gap:14px">
+          <div class="pt-item" style="--pc:#005e22"><div class="pt-b"><b>1 W = 1 J/s</b> · <b><i>I</i> = <i>P</i> ÷ <i>V</i></b> · <b>kW → × 1000 W</b></div></div>
+          <div class="pt-item" style="--pc:#c62828"><div class="pt-b"><b>Fuse (DA):</b> fit <b>3 A, 5 A or 13 A</b> just <b>ABOVE</b> <i>I</i>!</div></div>
+        </div>
+      </div>
+      <div style="flex:0.5;text-align:center">
+        <img class="photo-bare" src="img/pptx-james-watt.webp" alt="Portrait of Scottish engineer James Watt" style="max-height:360px">
+        <div class="cap-txt" style="margin-top:8px">James Watt (W)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S11: WORKED EXAMPLE — P = IV & FUSES (+ 2026 GD BOILING KETTLE!) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2>Worked model: <span class="em">power &amp; fuse</span></h2>
+    <div style="display:flex;gap:34px;align-items:center;flex:1;min-height:0">
+      <div style="flex:0.88">
+        <img class="photo-bare" src="img/pptx-kettle-boil.webp" alt="Boiling electric kettle plugged into a 230 V UK mains socket" style="max-height:420px">
+      </div>
+      <div class="ep-ex" style="flex:1.12">
+        <div class="ep-h">Worked example (kettle)</div>
+        <div class="ep-step">A <b>2.3 kW</b> kettle runs on <b>230 V</b> mains. Find <b><i>I</i></b> and fuse.</div>
+        <div class="ep-step" data-s="1">Convert: <i>P</i> = 2.3 × 1000 = <b>2300 W</b></div>
+        <div class="ep-step" data-s="2"><i>I</i> = <i>P</i> ÷ <i>V</i> = 2300 ÷ 230 = <b>10 A</b></div>
+        <div class="ep-ans" data-s="2">Current = 10 A → fit 13 A fuse!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S12: WHITEBOARDS — P = IV DRILL (+ 2026 GD KETTLE ELEMENT!) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i><i class="sico wb"></i>
+    <h2>Whiteboards: <span class="em"><span class="nt"><i>P</i> = <i>I</i> × <i>V</i></span></span></h2>
+    <div style="display:flex;gap:30px;align-items:center;flex:1;min-height:0">
+      <div class="calc-drill" style="flex:1.3">
+        <div class="calc-drill-row" style="--pc:#1565c0">
+          <div class="calc-drill-q"><b>1.</b> 460 W TV, 230 V → <b><i>I</i></b> &amp; fuse?</div>
+          <div class="calc-drill-a" data-s="1"><b>2.0 A</b> → <b>3 A fuse</b></div>
+        </div>
+        <div class="calc-drill-row" style="--pc:#a85d00">
+          <div class="calc-drill-q"><b>2.</b> 920 W dryer, 230 V → <b><i>I</i></b> &amp; fuse?</div>
+          <div class="calc-drill-a" data-s="2"><b>4.0 A</b> → <b>5 A fuse</b></div>
+        </div>
+        <div class="calc-drill-row" style="--pc:#dc2626">
+          <div class="calc-drill-q"><b>3.</b> 1.15 kW toaster, 230 V → <b><i>I</i></b> &amp; fuse?</div>
+          <div class="calc-drill-a" data-s="3"><b>5.0 A</b> → <b>13 A</b> (above 5 A!)</div>
+        </div>
+      </div>
+      <div style="flex:0.62;text-align:center">
+        <img class="photo-bare" src="img/pptx-kettle-element.webp" alt="Heating element coil inside an electric kettle" style="max-height:330px">
+      </div>
+    </div>
+  </section>
+
+  <!-- S13: GIVEN EQUATION E = I × V × t (+ 2026 GD SUBSTATION!) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2>Given equation: <span class="em"><span class="nt"><i>E</i> = <i>I</i> × <i>V</i> × <i>t</i></span></span></h2>
+    <div style="display:flex;gap:32px;align-items:center;flex:1;min-height:0">
+      <div style="flex:1.3;display:flex;flex-direction:column;gap:18px">
+        <div class="eq-card given">
+          <div class="eq-words"><span>energy (J) = current (A) × voltage (V) × time (s)</span></div>
+          <div class="eq-sym"><i>E</i> = <i>I</i> × <i>V</i> × <i>t</i></div>
+        </div>
+        <div class="pt-stack" data-s="1" style="gap:14px">
+          <div class="pt-item" style="--pc:#1565c0"><div class="pt-b"><b>Rearranged:</b> <i>I</i> = <i>E</i> ÷ (<i>V</i> × <i>t</i>) &nbsp;|&nbsp; <i>t</i> = <i>E</i> ÷ (<i>I</i> × <i>V</i>)</div></div>
+          <div class="pt-item" style="--pc:#c62828"><div class="pt-b"><b>Time trap:</b> convert <b>minutes → × 60 s</b> first!</div></div>
+        </div>
+      </div>
+      <div style="flex:0.65;text-align:center">
+        <img class="photo-bare" src="img/pptx-substation.webp" alt="High-voltage electrical substation transformers" style="max-height:330px">
+        <div class="cap-txt" style="margin-top:8px">Energy in joules (J)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S14: WHITEBOARDS — E = IVt DRILL (DA) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i><i class="sico wb"></i>
+    <h2>Whiteboards: <span class="em"><span class="nt"><i>E</i> = <i>I</i> × <i>V</i> × <i>t</i></span></span></h2>
+    <div class="calc-drill">
+      <div class="calc-drill-row" style="--pc:#1565c0">
+        <div class="calc-drill-q"><b>1.</b> 12 V, 4.0 A, 50 s → <b><i>E</i></b>?</div>
+        <div class="calc-drill-a" data-s="1">4.0 × 12 × 50 = <b>2400 J</b></div>
+      </div>
+      <div class="calc-drill-row" style="--pc:#a85d00">
+        <div class="calc-drill-q"><b>2.</b> 230 V, 5.0 A, <b>3.0 min</b> → <b><i>E</i></b>?</div>
+        <div class="calc-drill-a" data-s="2">180 s → <b>207,000 J</b></div>
+      </div>
+      <div class="calc-drill-row" style="--pc:#6a1b9a">
+        <div class="calc-drill-q"><b>3.</b> 230 V, 6900 J in 60 s → <b><i>I</i></b>?</div>
+        <div class="calc-drill-a" data-s="3">6900 ÷ 13,800 = <b>0.50 A</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S15: TRUE OR FALSE -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2>True or false: <span class="em">mains safety</span></h2>
+    <div class="tfmid">
+      <div data-comp="tf">
+        <div class="tfi" data-a="f" data-why="Cells and batteries supply DIRECT current (d.c.); mains supplies alternating current (a.c.).">A dry cell supplies alternating current (a.c.) that reverses 50 times per second.</div>
+        <div class="tfi" data-a="t" data-why="The brown live wire is always connected to the fuse and switch so the appliance is isolated at 0 V when broken.">In a UK 3-pin plug, the fuse must be connected to the brown live wire.</div>
+        <div class="tfi" data-a="f" data-why="Double-insulated appliances have a non-conducting plastic casing that cannot become live, so no earth wire is needed.">Double-insulated appliances with plastic casings still require an earth wire.</div>
+        <div class="tfi" data-a="t" data-why="Circuit breakers trip electromagnetically much faster than a fuse melts and can be reset with a switch.">A circuit breaker trips faster than a fuse and can be reset without replacement.</div>
+        <div class="tfi" data-a="t" data-why="Collisions between moving electrons and metal lattice ions make the ions vibrate faster, increasing temperature.">Current heating a toaster wire is caused by electrons colliding with metal lattice ions.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S16: HINGE CHECK -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i><i class="sico qc"></i>
+    <h2>Check: <span class="em">choosing a fuse</span></h2>
+    <div class="mid" style="font-size:32px;margin-bottom:8px">A <b>920 W</b> hairdryer operates on <b>230 V</b> mains (normal current = 4.0 A). Which fuse should be fitted?</div>
+    <div class="opts hinge" style="grid-template-columns:1fr;gap:12px;font-size:31px">
+      <div class="opt"><b>A</b> <span>3 A fuse — smaller fuses are always safer</span></div>
+      <div class="opt correct" data-s="1"><b>B</b> <span>5 A fuse — just above 4.0 A so it works normally but melts on a surge</span></div>
+      <div class="opt"><b>C</b> <span>13 A fuse — prevents the fuse from ever melting</span></div>
+      <div class="opt"><b>D</b> <span>1 A fuse — melts fastest before any current can reach the motor</span></div>
+    </div>
+    <div class="rule-strip" data-s="1">✓ 3 A melts on switch-on · 13 A allows dangerous heating · <b>5 A</b> is just above 4.0 A!</div>
+  </section>
+
+  <!-- S17–S25: LIVE EXAM BANK (P2b-01, P2b-02, P2b-04) -->
+  <section class="ps" data-nomatch><h2>Exam Q1: <span class="em">a.c. vs d.c.</span></h2><div data-comp="examq" data-id="P2b-01" data-view="question" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: <span class="em">a.c. vs d.c. (a)</span></h2><div data-comp="examq" data-id="P2b-01" data-part="a" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: <span class="em">a.c. vs d.c. (b)</span></h2><div data-comp="examq" data-id="P2b-01" data-part="b" data-view="answer" data-nohd="1"></div></section>
+
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Exam Q2: <span class="em">earthing &amp; fuses</span></h2><div data-comp="examq" data-id="P2b-02" data-view="question" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: <span class="em">earthing (a)</span></h2><div data-comp="examq" data-id="P2b-02" data-part="a" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: <span class="em">earthing (b)</span></h2><div data-comp="examq" data-id="P2b-02" data-part="b" data-view="answer" data-nohd="1"></div></section>
+
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Exam Q3: <span class="em">heating &amp; E = IVt</span></h2><div data-comp="examq" data-id="P2b-04" data-view="question" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: <span class="em">heating (a)</span></h2><div data-comp="examq" data-id="P2b-04" data-part="a" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: <span class="em">heating (b)</span></h2><div data-comp="examq" data-id="P2b-04" data-part="b" data-view="answer" data-nohd="1"></div></section>
+</div>
+
+<script src="/js/diagrams.js"></script>
+<script src="/js/diagq.js"></script>
+<script src="/lessons/assets/phys.js"></script>
+<script src="/lessons/assets/exam-bank.js"></script>
+<script src="/lessons/assets/lesson.js"></script>
+<script>
+(function(){
+  function update(sec){
+    const ab = sec.querySelector('#fxApp .fx-b.on');
+    const fb = sec.querySelector('#fxFuse .fx-b.on');
+    if (!ab || !fb) return;
+    const I = parseFloat(ab.dataset.i), F = parseFloat(fb.dataset.f), name = ab.dataset.name;
+    const ideal = I < 3 ? 3 : (I < 5 ? 5 : 13);
+    const hd = sec.querySelector('#fxHead'), msg = sec.querySelector('#fxMsg'), pan = sec.querySelector('#fxPanel');
+    if (F <= I){
+      hd.textContent = '✗ BLOWS IMMEDIATELY — ' + F + ' A fuse is too small!';
+      hd.style.color = '#dc2626'; pan.style.borderColor = '#dc2626';
+      msg.innerHTML = name + ' exceeds ' + F + ' A in normal use — the fuse melts at switch-on! Fit <b>' + ideal + ' A</b>.';
+    } else if (F === ideal){
+      hd.textContent = '✓ PERFECT MATCH — ' + F + ' A fuse';
+      hd.style.color = '#15803d'; pan.style.borderColor = '#15803d';
+      msg.innerHTML = name + ' runs normally below ' + F + ' A, and melts rapidly on any fault surge!';
+    } else {
+      hd.textContent = '⚠ UNSAFE — ' + F + ' A fuse is too large!';
+      hd.style.color = '#d97706'; pan.style.borderColor = '#d97706';
+      msg.innerHTML = name + ' could carry a dangerous ' + (F - 1) + ' A fault current before melting! Fit <b>' + ideal + ' A</b>.';
+    }
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('#fxApp .fx-b, #fxFuse .fx-b');
+    if (!b) return;
+    e.stopPropagation();
+    const row = b.closest('.fx-row');
+    row.querySelectorAll('.fx-b').forEach(x => x.classList.toggle('on', x === b));
+    update(b.closest('.ps'));
+  });
+})();
+</script>
+</body>
+</html>

@@ -22,7 +22,7 @@ const PHOTOS=[
  {src:'img/bacillus_subtilis.webp',group:'bacteria',cap:'Rod-shaped bacteria (stained). The scale bar is 10 µm.',clue:'Very small rod-shaped cells with no visible nucleus: bacteria.'},
  {src:'img/staphylococcus_aureus.webp',group:'bacteria',cap:'Spherical bacteria in clusters (stained).',clue:'Masses of tiny round cells: spherical bacteria.'}
 ];
-/* Openly licensed Wikimedia photos (img/wiki/photos.js), with a GCSE clue per type */
+/* Openly licensed Wikimedia photos (img/wiki/photos.js), with an IGCSE clue per type */
 const WIKI_CLUE={
  'onion-epidermis':'Box-shaped cells fitted together like bricks, each with a cell wall and a nucleus. No chloroplasts, because onion bulbs grow underground, but it\u2019s still a plant.',
  'elodea-leaf':'Box-shaped cells with cell walls, full of green chloroplasts: plant leaf cells.',
@@ -91,7 +91,7 @@ const SORT=[
  {q:'a cell wall',a:['plant','fungus','bacteria'],why:'Only animal cells have no wall. Plant walls are cellulose, fungal walls are chitin, and bacterial walls are neither.',tag:'Cell wall'},
  {q:'mitochondria',a:['animal','plant','fungus'],why:'Bacteria have no mitochondria. Plant cells have them as well as chloroplasts.',tag:'Mitochondria'},
  {q:'chloroplasts',a:['plant'],why:'Only plant cells have chloroplasts, and not all of them (root cells don’t).',tag:'Chloroplasts'},
- {q:'plasmids',a:['bacteria'],why:'Plasmids are small extra rings of DNA. At GCSE they are a bacterial feature.',tag:'Plasmid'},
+ {q:'plasmids',a:['bacteria'],why:'Plasmids are small extra rings of DNA. At IGCSE they are a bacterial feature.',tag:'Plasmid'},
  {q:'a circular chromosome instead of a nucleus',a:['bacteria'],why:'Bacteria are prokaryotes: no nucleus, just one loop of DNA.',tag:'Circular chromosome'},
  {q:'a cell wall made of cellulose',a:['plant'],why:'Cellulose walls are a plant feature. Fungi use chitin.',tag:'Cell wall (cellulose)'},
  {q:'a cell wall made of chitin',a:['fungus'],why:'Chitin walls are a fungal feature.',tag:'Cell wall (chitin)'},
@@ -99,7 +99,7 @@ const SORT=[
  {q:'thread-like hyphae',a:['fungus'],why:'Moulds like Mucor are made of hyphae, which form a mycelium.',tag:'Hyphae'},
  {q:'can store carbohydrate as glycogen',a:['animal','fungus'],why:'Animals store glycogen, and fungi may too. Plants store starch or sucrose.',tag:'Glycogen and starch'},
  {q:'can store carbohydrate as starch',a:['plant'],why:'Plants store carbohydrate as starch (or sucrose).',tag:'Glycogen and starch'},
- {q:'can be single-celled',a:['fungus','bacteria'],why:'Bacteria are always single-celled, and some fungi (yeast) are too. At GCSE, plants and animals are multicellular.',tag:'Single-celled organisms'},
+ {q:'can be single-celled',a:['fungus','bacteria'],why:'Bacteria are always single-celled, and some fungi (yeast) are too. At IGCSE, plants and animals are multicellular.',tag:'Single-celled organisms'},
  {q:'can photosynthesise',a:['plant','bacteria'],why:'Plants photosynthesise, and the spec says some bacteria can too. Fungi and animals can’t.',tag:'Photosynthesis'}
 ];
 const TF=[
@@ -343,7 +343,7 @@ const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 function teamSetup(){const s=store.get('teamcfg')||{};s.n=s.n||4;s.names=s.names||TEAM_NAMES.slice();s.per=s.per||3;
   if(s.timer===undefined)s.timer=true;if(s.steal===undefined)s.steal=true;s.rounds=(s.rounds||ROUNDS.map(r=>r.id)).filter(id=>ROUNDS.some(r=>r.id===id));if(!s.rounds.length)s.rounds=ROUNDS.map(r=>r.id);
   const box=$('teamsetup');
-  const draw=()=>{box.innerHTML=`<a class="back" href="#" id="tsBack">← Menu</a><h1>Team game ${dtag()}</h1><p class="lede">For the board: split the class into teams. Teams take turns, one question each. Tap the answer the team chooses.</p>
+  const draw=()=>{box.innerHTML=`<a class="back" href="#" id="tsBack">← Menu</a><h1>Team game ${dtag()}</h1><p class="lede">For the board: split everyone into teams. Teams take turns, one question each. Tap the answer the team chooses.</p>
     <div class="card" style="margin-top:14px"><div class="setup">
      <h3>1. How many teams?</h3><div class="chips">${[2,3,4,5,6].map(n=>`<button class="chip ${s.n===n?'on':''}" data-n="${n}">${n}</button>`).join('')}</div>
      <div class="teamnames">${Array.from({length:s.n},(_,i)=>`<label style="--c:${TEAM_COLS[i]}"><i></i><input value="${esc(s.names[i]||TEAM_NAMES[i])}" data-i="${i}" maxlength="18" aria-label="Team ${i+1} name"></label>`).join('')}</div>

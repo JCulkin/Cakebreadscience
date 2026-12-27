@@ -64,7 +64,7 @@ h1{font-size:34px;margin-bottom:6px}h2{font-size:22px;margin-bottom:8px}
 <script src="/js/diagq.js"></script>
 <script src="/js/course.js"></script>
 <script src="/quiz/cards.js"></script>
-<script src="/breadventure/questing-engine.js"></script>
+<script src="/breadventure/questing-engine.js?v=20261224"></script>
 <script src="/js/year.js"></script>
 <script src="/js/account.js"></script>
 <script src="/js/school.js"></script>
@@ -82,41 +82,53 @@ const QBY = {}; QUESTIONS.forEach(q => QBY[q.id] = q);
 let A = null, W = null, RUN = null, booted = false;
 const fmt = d => d ? new Date(d + 'T12:00:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }) : '';
 let saveChain = Promise.resolve(), finishing = false;
-const ref = uid => (window.CBSNet ? CBSNet.fsDb() : (window.firebase && firebase.firestore ? firebase.firestore() : null)).collection('users').doc(uid);
+const ref = uid => {
+  const db = window.CBSNet ? CBSNet.fsDb() : (window.firebase && firebase.firestore ? firebase.firestore() : null);
+  return db ? db.collection('users').doc(uid) : null;
+};
 const saveW = () => {
   const uid = QE.user && QE.user.uid;
   if (!uid || !ID || !W) return Promise.resolve();
   const snapW = JSON.parse(JSON.stringify(W));
-  const doSave = () => (window.CBSNet ? CBSNet.fsSetMerge('users', uid, { work: { [ID]: snapW } }, { ms: 8000, mergeMaps: ['work'] }) : ref(uid).set({ work: { [ID]: snapW } }, { merge: true }))
-    .then(() => { if (window.CBSNet && CBSNet.clearSaveFailure) CBSNet.clearSaveFailure('Set Work'); })
-    .catch(e => {
-      console.warn('work save', e);
-      if (window.CBSNet && CBSNet.reportSaveFailure) CBSNet.reportSaveFailure({ area: 'Set Work', detail: (e && e.message) || e, retry: doSave });
-    });
+  const doSave = () => {
+    if (!QE.user || QE.user.uid !== uid) return Promise.resolve();
+    const r = ref(uid);
+    const p = (window.CBSNet && CBSNet.fsSetMerge)
+      ? CBSNet.fsSetMerge('users', uid, { work: { [ID]: snapW } }, { ms: 8000, mergeMaps: ['work'] })
+      : (r ? within(r.set({ work: { [ID]: snapW } }, { merge: true }), 8000) : Promise.reject(new Error('Firestore unavailable')));
+    return p
+      .then(() => { if (QE.user && QE.user.uid === uid && window.CBSNet && CBSNet.clearSaveFailure) CBSNet.clearSaveFailure('Set Work'); })
+      .catch(e => {
+        console.warn('work save', e);
+        if (QE.user && QE.user.uid === uid && window.CBSNet && CBSNet.reportSaveFailure) CBSNet.reportSaveFailure({ area: 'Set Work', detail: (e && e.message) || e, retry: doSave });
+      });
+  };
   saveChain = saveChain.then(doSave, doSave);
   return saveChain;
 };
 
-let waited = false, bootedKey = null; setTimeout(() => { waited = true; boot(); }, 5000);
+let waited = false, bootedKey = null, bootSeq = 0; setTimeout(() => { waited = true; boot(); }, 5000);
 async function boot() {
   if ((!QE.known || QE.status === 'loading') && !waited) return;
-  if (!QE.user) { booted = false; bootedKey = null; A = null; W = null; RUN = null; QE.busy = false; $('main').innerHTML = `<div class="card"><h2>Sign in</h2><p>Sign in to do the work your teacher set.</p><p style="margin-top:12px"><button class="btn" id="si">Sign in with Google</button></p></div>`; $('si').onclick = () => QE.signIn().catch(() => {}); return; }
+  if (!QE.user) { bootSeq++; booted = false; bootedKey = null; A = null; W = null; RUN = null; QE.busy = false; $('main').innerHTML = `<div class="card"><h2>Sign in</h2><p>Sign in to do the work your teacher set.</p><p style="margin-top:12px"><button class="btn" id="si">Sign in with Google</button></p></div>`; $('si').onclick = () => QE.signIn().catch(() => {}); return; }
   if (!ID) { $('main').innerHTML = `<div class="card"><h2>No work selected</h2><p>Open set work from your <a href="/today/">To do list</a>.</p></div>`; return; }
   const bKey = QE.user.uid + ':' + (QE.status === 'loading' ? 'loading' : 'ready');
   if (booted && (bootedKey === bKey || RUN)) return;
   booted = true; bootedKey = bKey;
-  const meUid = QE.user.uid;
+  const meUid = QE.user.uid, seq = ++bootSeq;
   let failed = false;
   const rt = (window.firebase && firebase.database) ? firebase.database() : null;
   try { A = await CBSSchool.rtGet(rt, 'school/assign/' + ID, 16000); } catch (e) { A = ((CBSSchool.cached() || {}).assign || {})[ID] || null; failed = !A; }
-  if (!QE.user || QE.user.uid !== meUid) return;
+  if (seq !== bootSeq || RUN || !QE.user || QE.user.uid !== meUid) return;
   if (failed) { booted = false; bootedKey = null; $('main').innerHTML = `<div class="card"><h2>Couldn't load the work</h2><p>The work your teacher set couldn't be reached just now (the school network may be blocking part of Firebase). Try reloading; if it keeps happening, tell your teacher.</p><p style="margin-top:12px"><button class="btn" onclick="location.reload()">Try again</button></p></div>`; return; }
   if (!A) { $('main').innerHTML = `<div class="card"><h2>Not found</h2><p>This piece of work doesn't exist any more. <a href="/today/">Back to your To do list</a></p></div>`; return; }
   try {
-    const snap = window.CBSNet ? await CBSNet.fsGet('users', meUid, 8000) : await within(ref(meUid).get(), 8000);
-    if (!QE.user || QE.user.uid !== meUid) return;
+    const r = ref(meUid);
+    const snap = window.CBSNet ? await CBSNet.fsGet('users', meUid, 8000) : (r ? await within(r.get(), 8000) : Promise.reject(new Error('Firestore unavailable')));
+    if (seq !== bootSeq || RUN || !QE.user || QE.user.uid !== meUid) return;
     W = (((snap && snap.exists && snap.data()) || {}).work || {})[ID] || null;
   } catch (e) {
+    if (seq !== bootSeq || RUN) return;
     booted = false; bootedKey = null;
     $('main').innerHTML = `<div class="card"><h2>Couldn't load your saved progress</h2><p>Your account couldn't be reached just now, so we paused this work to make sure none of your previous answers get overwritten. Tap <b>Try again</b> or tell your teacher.</p><p style="margin-top:12px"><button class="btn" onclick="location.reload()">Try again</button> <a class="btn alt" href="/today/">← To do</a></p></div>`;
     return;
@@ -188,6 +200,7 @@ function show() {
   if (q.seed && raw.dg) W.seeds[raw.id] = q.seed;
   let opts = q.tf !== undefined ? [['True', q.tf === true], ['False', q.tf === false]] : QE.shuffle(q.o.map((o, j) => [o, j === 0])), keys = 'ABCD';
   if (q.svg && typeof DQ !== 'undefined') ({ opts, keys } = DQ.order(opts, o => o[0]));
+  RUN.keys = keys;
   $('main').innerHTML = `<div class="card"><div class="small muted">${esc(A.title || 'Test')} · question ${RUN.i + 1} of ${RUN.qids.length}</div>
     <div class="prog">${RUN.qids.map((id, j) => `<i class="${id in W.ans ? (W.ans[id] ? 'ok' : 'no') : j === RUN.i ? 'now' : ''}"></i>`).join('')}</div>
     ${typeof DQ !== 'undefined' ? DQ.fig(q) : ''}<div class="q">${nuc(q.tf !== undefined ? 'True or false? ' + q.q : q.q)}</div>
@@ -205,7 +218,20 @@ function show() {
     $('nx').onclick = () => { const nx = $('nx'); if (nx) nx.disabled = true; RUN.i = RUN.qids.findIndex(id => !(id in W.ans)); if (RUN.i < 0) finish(); else show(); };
   };
 }
-document.addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey) return; const o = $('opts'); if (!o) return; const k = e.key.toLowerCase(); let i = 'abcd'.indexOf(k); if (i < 0) i = '1234'.indexOf(k); const bs = [...o.children]; if (i >= 0 && bs[i] && !bs[i].disabled) bs[i].click(); });
+document.addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey || /TEXTAREA|INPUT|SELECT/.test(e.target && e.target.tagName)) return;
+  const o = $('opts'); if (!o) return;
+  const bs = [...o.children], k = e.key.toLowerCase();
+  let i = -1;
+  if (RUN && RUN.keys === '1234' && 'abcd'.includes(k)) {
+    i = bs.findIndex(el => { const sp = el.querySelector('span:last-child'); return sp && sp.textContent.trim().toLowerCase() === k; });
+  } else {
+    i = 'abcd'.indexOf(k);
+    if (i < 0 && bs.length === 2) i = 'tf'.indexOf(k);
+  }
+  if (i < 0) i = '1234'.indexOf(k);
+  if (i >= 0 && bs[i] && !bs[i].disabled) bs[i].click();
+});
 async function finish() {
   if (finishing) return;
   finishing = true;

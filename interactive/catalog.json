@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-16",
+  "updated": "2026-12-25",
   "owner": "Interactives chat (/interactive/*)",
   "hub": "/interactive/",
-  "course": "Pearson Edexcel International GCSE Science (Double Award, 4SD0 / 4SS0) + Maths",
+  "course": "Pearson Edexcel International GCSE Science (Double Award / Single Award) + Maths",
   "schemaNote": "Single machine-readable database with a strict split between INTERACTIVES (standalone /interactive/* pages linked from the /interactive/ hub and across the site), WIDGETS (smaller data-comp applets in lessons/assets/{bio,chem}.js inside Class Slides and Revision Notes — e.g. enzyme-denat, membrane-lab, diff-temp, sav-lab, carbon-trio, conduct-test), and INLINE DECK INTERACTIVES (bespoke interactive slides authored directly inside specific draft/deck.html files). Other chats query this file to link, embed, or check spec coverage without duplicating work. Never embed third-party iframes (school filter allowlist).",
   "standalone": [
     {
@@ -38,13 +38,13 @@
       "title": "Food Webs — IGCSE Ecology",
       "subject": "biology",
       "url": "/interactive/food-webs/",
-      "spec": ["B4b", "B4.5", "B4.10"],
+      "spec": ["B4b", "B4.6", "B4.7", "B4.8", "B4.9"],
       "status": "live",
       "gate": "none",
       "leaderboard": false,
       "mobileReady": true,
       "touchReady": true,
-      "issues": ["Uses Bricolage Grotesque/Inter instead of Barlow"],
+      "issues": [],
       "summary": "Multi-ecosystem food-web perturbation and feeding-relationship interactive."
     },
     {
@@ -57,37 +57,37 @@
       "gate": "none",
       "leaderboard": false,
       "mobileReady": true,
-      "touchReady": false,
-      "issues": ["Non-Barlow styling", "No touch handlers"],
+      "touchReady": true,
+      "issues": [],
       "summary": "Interactive pyramids of numbers, biomass, and energy transfer (~10%)."
     },
     {
       "id": "genetics-game",
-      "title": "Genetics Adventure!",
+      "title": "Genetics Adventure",
       "subject": "biology",
       "url": "/interactive/genetics-game/",
-      "spec": ["B3b", "B3.22", "B3.23", "B3.24", "B3.25", "B3.26", "B3.27"],
+      "spec": ["B3b", "B3.19", "B3.20", "B3.23", "B3.24", "B3.25", "B3.26", "B3.27"],
       "status": "live",
       "gate": "log",
       "leaderboard": false,
-      "mobileReady": false,
-      "touchReady": false,
-      "issues": ["Zero @media mobile CSS (broken at 390px)", "Mouse-only canvas (no touch)", "Off-brand dark purple Segoe UI"],
-      "summary": "Breeding & Punnett-square inheritance game. Candidate for mobile rescue or clean Edexcel B3b Punnett & Pedigree Lab rebuild."
+      "mobileReady": true,
+      "touchReady": true,
+      "issues": [],
+      "summary": "Rebuilt bright Cakebread Biology genetics studio (B3.19–3.27): HiDPI animated creature habitat mirroring all 20 autosomal + 2 Y-linked Mendelian traits, touch/pointer selection, interactive 2x2 Punnett predictor with Quiz mode & Breed Litter (4), SVG multi-generation Family Pedigree chart with carrier shading (hidden for Single Award), Wild/Board modes, breeding challenges, and ?embed=1 projector fit."
     },
     {
       "id": "organisms",
-      "title": "Organism Identification Game (Legacy)",
+      "title": "Five Kingdoms & Organisms",
       "subject": "biology",
-      "url": "/interactive/organisms/game.html",
-      "spec": ["B1.2", "B1.3", "B1.4"],
-      "status": "retire-candidate",
+      "url": "/interactive/organisms/",
+      "spec": ["B1.2", "B1.3"],
+      "status": "live",
       "gate": "log",
       "leaderboard": false,
-      "mobileReady": false,
-      "touchReady": false,
-      "issues": ["Unknown image licences on public repo", "No index.html", "Zero mobile CSS", "Superseded by What The Cell & bio.js kingdom-quiz"],
-      "summary": "Legacy classification card game; flagged for retirement pending teacher confirmation."
+      "mobileReady": true,
+      "touchReady": true,
+      "issues": [],
+      "summary": "Real-photo-only Cakebread Biology classification game (156 local field photos & micrographs across Animals, Plants, Fungi, Bacteria & Protoctists) with Classroom Team Reveal (2-8 teams, balanced unseen pool, live scoreboard), Solo Kingdom Quiz (keyboard 1-5 + diagnostic Edexcel clues), and searchable Lightbox Photo Gallery."
     },
     {
       "id": "elements-game",
@@ -108,14 +108,14 @@
       "title": "The Mystery Solution (Chemical Tests)",
       "subject": "chemistry",
       "url": "/interactive/chemical-tests/",
-      "spec": ["C2g", "C2.44", "C2.45", "C2.46", "C2.47", "C2.48", "C2.49", "C2.50"],
+      "spec": ["C2g", "C2.45", "C2.46", "C2.47", "C2.48"],
       "status": "live",
       "gate": "none",
       "leaderboard": false,
       "mobileReady": true,
-      "touchReady": false,
-      "issues": ["Inter font instead of Barlow", "No explicit touch handlers"],
-      "summary": "Deductive virtual lab testing unknown ions with flame tests, NaOH, AgNO3, BaCl2, and HCl/limewater."
+      "touchReady": true,
+      "issues": [],
+      "summary": "Sleek dark-slate Cakebread Chemistry studio for Edexcel IGCSE ion tests (C2.45–2.48): instant bench launch with Career / Cation / Anion / Double modes, animated Canvas apparatus (glowing Bunsen flame tests, droplet + settling NaOH/AgNO3/BaCl2 precipitates, warming NH3 damp red-to-blue litmus, and HCl effervescence bubbling into cloudy limewater), replayable observations log with optional Tips toggle, and tactile clickable cation/anion pills."
     },
     {
       "id": "halogen-lab",
@@ -128,8 +128,8 @@
       "leaderboard": false,
       "mobileReady": true,
       "touchReady": true,
-      "issues": ["Versioned filename halogen_lab_10.html", "Inter font instead of Barlow"],
-      "summary": "Group 7 trends and halogen displacement virtual practical."
+      "issues": ["Versioned filename halogen_lab_10.html (kept in place for live links & Chem 2b embed)"],
+      "summary": "Sleek dark-slate Cakebread Chemistry studio for Edexcel IGCSE Group 7 (C2.5–2.7): Mode 1 (Identify) features an animated sealed glass ampoule (faceted crystals, rippling liquids, swirling bromine fumes & purple iodine sublimation vapour) with a draggable −240 to +200 °C thermometer and At2 prediction; Mode 2 (Displacement) pairs click/drag reagent bottles with an animated swirling conical flask, Word/Symbol/Ionic equation reveal, and a clickable 3×3 ceramic spotting tile proving Cl2 > Br2 > I2."
     },
     {
       "id": "carbon-allotropes",
@@ -240,7 +240,7 @@
       "leaderboard": false,
       "mobileReady": true,
       "touchReady": true,
-      "issues": ["Non-Barlow font"],
+      "issues": [],
       "summary": "Fully draggable SVG parallel-line and polygon angle rules playground."
     },
     {
@@ -253,8 +253,8 @@
       "gate": "none",
       "leaderboard": false,
       "mobileReady": true,
-      "touchReady": false,
-      "issues": ["Non-Barlow font", "No touch handlers"],
+      "touchReady": true,
+      "issues": [],
       "summary": "Interactive quadrilateral property explorer and classifier."
     },
     {
@@ -267,23 +267,9 @@
       "gate": "none",
       "leaderboard": false,
       "mobileReady": true,
-      "touchReady": false,
-      "issues": ["Versioned filename triangle-solver_3.html", "No touch handlers"],
-      "summary": "Interactive Pythagoras, trigonometry, sine and cosine rule solver."
-    },
-    {
-      "id": "stock-market-challenge",
-      "title": "Stock Market Challenge",
-      "subject": "maths",
-      "url": "/interactive/stock-market-challenge/",
-      "spec": ["M-graphs"],
-      "status": "staging",
-      "gate": "full",
-      "leaderboard": false,
-      "mobileReady": true,
       "touchReady": true,
-      "issues": ["Uses system-ui instead of Barlow"],
-      "summary": "20-day turn-based graph reading, % change, gradient, and profit/loss challenge."
+      "issues": ["Versioned filename triangle-solver_3.html"],
+      "summary": "Interactive Pythagoras, trigonometry, sine and cosine rule solver."
     },
     {
       "id": "respiration-lab",
@@ -298,28 +284,154 @@
       "touchReady": true,
       "issues": [],
       "summary": "Minimal-text, atom-conserving visualiser comparing Aerobic respiration in the mitochondrion (C6H12O6 + 6O2 -> 6CO2 + 6H2O, 32 ATP) vs Anaerobic respiration in the cytoplasm for Animals (2 lactic acid, 2 ATP) and Yeast (2 ethanol + 2 CO2, 2 ATP), with Atoms/Simple toggle and visual ATP yield bar."
+    },
+    {
+      "id": "presentation-roulette",
+      "title": "Presentation Roulette",
+      "subject": "science",
+      "url": "/interactive/presentation-roulette/",
+      "spec": [],
+      "status": "live",
+      "gate": "none",
+      "leaderboard": false,
+      "mobileReady": true,
+      "touchReady": true,
+      "issues": [],
+      "summary": "Simple classroom Presentation Roulette improv game: optional random topic generator (General / Science / Room slips), auto-advancing full-bleed slides (10/15/20 s or Manual) with persistent no-repeat pool & category spread, 20 fake chart/TED wildcards, 279 local CC0/Public Domain WebP photos, and a photo approval gallery."
+    },
+    {
+      "id": "dc-circuits",
+      "title": "DC Circuits & I–V Characteristics Lab",
+      "subject": "physics",
+      "url": "/interactive/dc-circuits/",
+      "spec": ["P2.7", "P2.8", "P2.9", "P2.10", "P2.12", "P2.13", "P2.16", "P2.17", "P2.18", "P2.19"],
+      "status": "live",
+      "gate": "none",
+      "leaderboard": false,
+      "mobileReady": true,
+      "touchReady": true,
+      "issues": [],
+      "summary": "Series vs parallel DC circuits with animated current/electron flow, glowing brightness-scaled lamps, live ammeters/voltmeters, plus live I-V characteristic plotter for fixed resistor, filament lamp and diode (?embed=1 & Single Award ready)."
+    },
+    {
+      "id": "motion-forces",
+      "title": "Motion Graphs & Terminal Velocity Lab",
+      "subject": "physics",
+      "url": "/interactive/motion-forces/",
+      "spec": ["P1.3", "P1.6", "P1.7", "P1.8", "P1.9", "P1.15", "P1.17", "P1.18", "P1.21"],
+      "status": "live",
+      "gate": "none",
+      "leaderboard": false,
+      "mobileReady": true,
+      "touchReady": true,
+      "issues": [],
+      "summary": "Skydiver terminal velocity simulator with scaled live Weight vs Drag force arrows & Parachute drop synced to v-t curve, plus car sandbox with synced d-t and v-t graphs showing area = distance (?embed=1 ready)."
+    },
+    {
+      "id": "rates-lab",
+      "title": "Rates of Reaction & Collision Theory Lab",
+      "subject": "chemistry",
+      "url": "/interactive/rates-lab/",
+      "spec": ["C3.9", "C3.10", "C3.11", "C3.12", "C3.13", "C3.15"],
+      "status": "live",
+      "gate": "none",
+      "leaderboard": false,
+      "mobileReady": true,
+      "touchReady": true,
+      "issues": [],
+      "summary": "Live marble-chip + acid collision particle vessel synced to multi-curve overlaid gas-syringe CO2 volume-time graphs across Temperature, Concentration, Surface Area (lumps/chips/powder), and Catalyst (?embed=1 & Single Award ready)."
+    },
+    {
+      "id": "photosynthesis-lab",
+      "title": "Photosynthesis Limiting-Factors Pondweed Lab",
+      "subject": "biology",
+      "url": "/interactive/photosynthesis-lab/",
+      "spec": ["B2.18", "B2.19", "B2.20", "B2.23"],
+      "status": "live",
+      "gate": "none",
+      "leaderboard": false,
+      "mobileReady": true,
+      "touchReady": true,
+      "issues": [],
+      "summary": "Virtual Elodea pondweed O2 bubble counter with moveable 10-50 cm desk lamp (1/d^2 light intensity), CO2 concentration, and temperature (enzyme denaturation) sliders plotting live limiting-factor plateau curves (?embed=1 ready)."
+    },
+    {
+      "id": "optics-lab",
+      "title": "Optics Ray Box: Reflection, Refraction & TIR",
+      "subject": "physics",
+      "url": "/interactive/optics-lab/",
+      "spec": ["P3.14", "P3.15", "P3.16", "P3.17", "P3.18", "P3.19", "P3.21", "P3.22"],
+      "status": "live",
+      "gate": "none",
+      "leaderboard": false,
+      "mobileReady": true,
+      "touchReady": true,
+      "issues": [],
+      "summary": "Draggable laser ray box with Semicircular TIR and Rectangular Glass Block modes, Water/Glass/Diamond refractive index presets, protractor overlay, live Snell's law readout, and critical-angle TIR sweep (?embed=1 & Single Award ready)."
+    },
+    {
+      "id": "radioactivity-lab",
+      "title": "Radioactivity, Half-Life & Penetration Lab",
+      "subject": "physics",
+      "url": "/interactive/radioactivity-lab/",
+      "spec": ["P7.4", "P7.5", "P7.6", "P7.9", "P7.11", "P7.12", "P7.13"],
+      "status": "live",
+      "gate": "none",
+      "leaderboard": false,
+      "mobileReady": true,
+      "touchReady": true,
+      "issues": [],
+      "summary": "200 unstable nuclei decaying randomly into a live Activity-vs-Time half-life curve with theoretical exponential comparison plus an alpha/beta/gamma Paper, Aluminium and Lead penetration bench (?embed=1 ready)."
+    },
+    {
+      "id": "balancing-equations",
+      "title": "Balancing Equations Visualiser",
+      "subject": "chemistry",
+      "url": "/interactive/balancing-equations/",
+      "spec": ["C1.25"],
+      "status": "live",
+      "gate": "none",
+      "leaderboard": false,
+      "mobileReady": true,
+      "touchReady": true,
+      "issues": [],
+      "summary": "16 core Edexcel IGCSE chemical reactions with interactive coefficient steppers, visual atom-count tiles, and live tilting per-element atom-count balance scales (?embed=1 ready)."
+    },
+    {
+      "id": "breathing-heart",
+      "title": "Breathing Mechanics & Double Circulation Lab",
+      "subject": "biology",
+      "url": "/interactive/breathing-heart/",
+      "spec": ["B2.46", "B2.47", "B2.65", "B2.66", "B2.69"],
+      "status": "live",
+      "gate": "none",
+      "leaderboard": false,
+      "mobileReady": true,
+      "touchReady": true,
+      "issues": [],
+      "summary": "Animated thorax ventilation model (diaphragm, ribcage, lung volume vs pressure gauge) paired with a 4-chamber heart double circulation model showing thicker left ventricle wall, oxygenated/deoxygenated flow, and Rest vs Exercise rates (?embed=1 ready)."
     }
   ],
   "lessonWidgets": [
     { "comp": "conduct-test", "file": "lessons/assets/chem.js", "subject": "chemistry", "spec": ["C1f", "C1g"], "type": "sim", "status": "live", "notes": "Signed off 2 Dec 2026 — single unified conductivity tester (solid/molten/aq NaCl, CuSO4, covalent liquids with floating neutral molecules, graphite exception) — replaces retired ion-conduction across Chem 1f & 1g." },
     { "comp": "heat-state", "file": "lessons/assets/chem.js", "subject": "chemistry", "spec": ["C1a", "C1.1", "C1.2"], "type": "widget", "status": "live", "notes": "Signed off 2 Dec 2026 — misconception-proof States of Matter lab (replaces retired state-change & interactive particles across Chem 1a Notes & Slides): 32 identical constant-colour/constant-size particles in a sealed empty-space vessel, fixed-shape centred solid block -> close-packed flowing liquid -> gas filling whole container, PhET-style Flame/Ice bucket underneath, live heating & cooling curve, compact slide mode, optional weak-attractions overlay, Water vs Dry Ice CO2." },
-    { "comp": "diffusion-tube", "file": "lessons/assets/chem.js", "subject": "chemistry", "spec": ["C1a"], "type": "sim", "status": "strong", "notes": "NH3 vs HCl white-ring tube (v proportional to 1/sqrt(Mr)) with Cold/Room/Warm toggle and IntersectionObserver." },
-    { "comp": "bromine-jar", "file": "lessons/assets/chem.js", "subject": "chemistry", "spec": ["C1a"], "type": "sim", "status": "strong", "notes": "Gas diffusion jar with realistic slower Br2 vs faster air speed, Cold/Room/Warm toggle, and IntersectionObserver." },
-    { "comp": "crystal-infinite", "file": "lessons/assets/chem.js", "subject": "chemistry", "spec": ["C1f"], "type": "sim", "status": "strong", "notes": "3D rotatable ionic crystal lattices with Infinite context background toggle (supports data-only=\"nacl\" for IGCSE NaCl and full NaCl/CsCl/CaF2 trio; replaces retired nacl-lattice & crystal-trio)." },
-    { "comp": "carbon-trio", "file": "lessons/assets/chem.js", "subject": "chemistry", "spec": ["C1g"], "type": "sim", "status": "strong", "notes": "Interactive 3D rotatable Diamond (4 bonds/C), Graphite (3 bonds/C + Slide layers + delocalised e-), and 60-atom C60 fullerene with Infinite context toggle." },
-    { "comp": "formula-builder", "file": "lessons/assets/chem.js", "subject": "chemistry", "spec": ["C1f"], "type": "explorer", "status": "strong", "notes": "Interactive cation/anion charge balancer with built-in test-me quiz." },
-    { "comp": "ionic-explorer", "file": "lessons/assets/chem.js", "subject": "chemistry", "spec": ["C1f"], "type": "explorer", "status": "strong", "notes": "Step-by-step electron transfer (Atoms -> Ions) across 11 ionic compounds." },
-    { "comp": "dc-explorer", "file": "lessons/assets/chem.js", "subject": "chemistry", "spec": ["C1g"], "type": "explorer", "status": "strong", "notes": "Covalent dot-and-cross explorer with hide-electrons self-test." },
+    { "comp": "diffusion-tube", "file": "lessons/assets/chem.js", "subject": "chemistry", "spec": ["C1a"], "type": "sim", "status": "live", "notes": "NH3 vs HCl white-ring tube (v proportional to 1/sqrt(Mr)) with Cold/Room/Warm toggle and IntersectionObserver." },
+    { "comp": "bromine-jar", "file": "lessons/assets/chem.js", "subject": "chemistry", "spec": ["C1a"], "type": "sim", "status": "live", "notes": "Gas diffusion jar with realistic slower Br2 vs faster air speed, Cold/Room/Warm toggle, and IntersectionObserver." },
+    { "comp": "crystal-infinite", "file": "lessons/assets/chem.js", "subject": "chemistry", "spec": ["C1f"], "type": "sim", "status": "live", "notes": "3D rotatable ionic crystal lattices with Infinite context background toggle (supports data-only=\"nacl\" for IGCSE NaCl and full NaCl/CsCl/CaF2 trio; replaces retired nacl-lattice & crystal-trio)." },
+    { "comp": "carbon-trio", "file": "lessons/assets/chem.js", "subject": "chemistry", "spec": ["C1g"], "type": "sim", "status": "live", "notes": "Interactive 3D rotatable Diamond (4 bonds/C), Graphite (3 bonds/C + Slide layers + delocalised e-), and 60-atom C60 fullerene with Infinite context toggle." },
+    { "comp": "formula-builder", "file": "lessons/assets/chem.js", "subject": "chemistry", "spec": ["C1f"], "type": "explorer", "status": "live", "notes": "Interactive cation/anion charge balancer with built-in test-me quiz." },
+    { "comp": "ionic-explorer", "file": "lessons/assets/chem.js", "subject": "chemistry", "spec": ["C1f"], "type": "explorer", "status": "live", "notes": "Step-by-step electron transfer (Atoms -> Ions) across 11 ionic compounds." },
+    { "comp": "dc-explorer", "file": "lessons/assets/chem.js", "subject": "chemistry", "spec": ["C1g"], "type": "explorer", "status": "live", "notes": "Covalent dot-and-cross explorer with hide-electrons self-test." },
     { "comp": "state-predictor", "file": "lessons/assets/chem.js", "subject": "chemistry", "spec": ["C1a"], "type": "explorer", "status": "live", "notes": "Signed off 2 Dec 2026 — draggable vertical glass thermometer on a shared non-linear scale (linear below 100 °C, log above 100 °C so MP/BP visibly shift up/down across Hydrogen -> Iron while 25 °C stays anchored near the middle), paired with a live animated S/L/G particle vessel." },
-    { "comp": "chromatography", "file": "lessons/assets/chem.js", "subject": "chemistry", "spec": ["C1b", "C1.10", "C1.11", "C1.12", "C1.13"], "type": "widget", "status": "live", "notes": "Signed off 8 Dec 2026 — paper chromatography lab (Chem 1b Slide 31): randomised unknown X + 4 reference dyes A-D (mixtures, pure, insoluble Rf=0, unknown extra dye), realistic capillary rise + multiply-blended vertical ink smearing/tailing, 0-10 cm ruler, Run/Pause/Reset/New sample (no solvent scrubber), toggleable Guides & Rf and Reveal X." },
-    { "comp": "cell", "file": "lessons/assets/bio.js", "subject": "biology", "spec": ["B1b", "B2b"], "type": "explorer", "status": "strong", "notes": "Labelled cell SVG + interactive multi-kingdom Rolodex switcher." },
-    { "comp": "spec-rolo", "file": "lessons/assets/bio.js", "subject": "biology", "spec": ["B2b"], "type": "explorer", "status": "strong", "notes": "Specialised cells Diagram vs Real Micrograph Rolodex." },
-    { "comp": "kingdom-quiz", "file": "lessons/assets/bio.js", "subject": "biology", "spec": ["B1b"], "type": "quiz", "status": "strong", "notes": "16-organism photo classification quiz." },
+    { "comp": "chromatography", "file": "lessons/assets/chem.js", "subject": "chemistry", "spec": ["C1b", "C1.10", "C1.11", "C1.12", "C1.13"], "type": "widget", "status": "live", "notes": "Signed off 8 Dec 2026 — paper chromatography lab (Chem 1b Slide 32): randomised unknown X + 4 reference dyes A-D (mixtures, pure, insoluble Rf=0, unknown extra dye), realistic capillary rise + multiply-blended vertical ink smearing/tailing, 0-10 cm ruler, Run/Pause/Reset/New sample (no solvent scrubber), toggleable Guides & Rf and Reveal X." },
+    { "comp": "cell", "file": "lessons/assets/bio.js", "subject": "biology", "spec": ["B1b", "B2b"], "type": "explorer", "status": "live", "notes": "Labelled cell SVG + interactive multi-kingdom Rolodex switcher." },
+    { "comp": "spec-rolo", "file": "lessons/assets/bio.js", "subject": "biology", "spec": ["B2b"], "type": "explorer", "status": "live", "notes": "Specialised cells Diagram vs Real Micrograph Rolodex." },
+    { "comp": "kingdom-quiz", "file": "lessons/assets/bio.js", "subject": "biology", "spec": ["B1b"], "type": "quiz", "status": "live", "notes": "16-organism photo classification quiz." },
     { "comp": "enzyme-denat", "file": "lessons/assets/bio.js", "subject": "biology", "spec": ["B2c", "B2.10", "B2.11", "B2.13"], "type": "widget", "status": "live", "notes": "Signed off 2 Dec 2026 — compact lesson widget (Bio 2c Slides & Notes): distinct active-site/substrate shapes for Amylase (square/rect), Pepsin (V-notch/diamond), Lipase (round/globule), permanent heat denaturation + cool-to-37 test, and live Temp/pH rate graphs." },
     { "comp": "membrane-lab", "file": "lessons/assets/bio.js", "subject": "biology", "spec": ["B2d", "B2.15", "B2.16"], "type": "widget", "status": "live", "notes": "Signed off 2 Dec 2026 & refined Dec 2026 — full-width membrane lab (Bio 2d Slide 4 & Notes) with continuous gap-free phospholipid bilayer, H2O + golden sugar hexagons, muted dividers for Diffusion / Active transport (+ATP toggle), centred animated two-tone balance bar, and crisp clientWidth/clientHeight scaling across projector mode and /lessons/diff/." },
-    { "comp": "diff-temp", "file": "lessons/assets/bio.js", "subject": "biology", "spec": ["B2d", "B2.16"], "type": "widget", "status": "staging", "notes": "Animated Cold vs Hot diffusion particles (Bio 2d Slide 10 & Notes): 12 red particles per side with organic non-grid placement and Maxwell-Boltzmann speed spread; Step 0 shows frozen particles with varied-length velocity arrows, Step 1 (click slide / arrow key) hides arrows and animates elastic wall & particle-particle collisions (~3x faster in Hot); Play/Arrows toggle button in Revision Notes and /lessons/diff/." },
-    { "comp": "diff-distance", "file": "lessons/assets/bio.js", "subject": "biology", "spec": ["B2d", "B2.16"], "type": "widget", "status": "staging", "notes": "Animated Short vs Long Diffusion Distance race (Bio 2d Slide 11 & Notes): two side-by-side tracks with identical starting red particles on the left crossing a thin (1x) vs 5x thicker permeable barrier starting at the exact same x-position via identical random-walk scattering physics, with live FAST/SLOW arrival counters, elapsed timer, and Play/Pause + Reset controls." },
-    { "comp": "sav-lab", "file": "lessons/assets/bio.js", "subject": "biology", "spec": ["B2d", "B2.16", "B2.17"], "type": "widget", "status": "staging", "notes": "3D Surface Area : Volume Explorer (Bio 2d Slide 18 & Notes): rotatable true-scale 3D cubes across 1, 2, 3, 4, 5, 6, and 8 cm (showing SA:V drop from 6:1 through 1:1 down to 0.75:1), smooth Cut-into-1-cm animation lighting up newly exposed coral-red inner faces while volume stays identical, and a high-contrast hero SA : Volume ratio callout box showing both Edexcel IGCSE formats (e.g. 3 : 1 and or 3)." }
+    { "comp": "diff-temp", "file": "lessons/assets/bio.js", "subject": "biology", "spec": ["B2d", "B2.16"], "type": "widget", "status": "live", "notes": "Frozen live in Bio 2d v2026-12-16 (Slide 10 & Notes): 12 red particles per side with organic non-grid placement and Maxwell-Boltzmann speed spread; Step 0 shows frozen particles with varied-length velocity arrows, Step 1 (click slide / arrow key) hides arrows and animates elastic wall & particle-particle collisions (~3x faster in Hot); Play/Arrows toggle button in Revision Notes and /lessons/diff/." },
+    { "comp": "diff-distance", "file": "lessons/assets/bio.js", "subject": "biology", "spec": ["B2d", "B2.16"], "type": "widget", "status": "live", "notes": "Frozen live in Bio 2d v2026-12-16 (Slide 11 & Notes): two side-by-side tracks with identical starting red particles on the left crossing a thin (1x) vs 5x thicker permeable barrier starting at the exact same x-position via identical random-walk scattering physics, with live FAST/SLOW arrival counters, elapsed timer, and Play/Pause + Reset controls." },
+    { "comp": "sav-lab", "file": "lessons/assets/bio.js", "subject": "biology", "spec": ["B2d", "B2.16", "B2.17"], "type": "widget", "status": "live", "notes": "Frozen live in Bio 2d v2026-12-16 (Slide 18 & Notes): rotatable true-scale 3D cubes across 1, 2, 3, 4, 5, 6, and 8 cm (showing SA:V drop from 6:1 through 1:1 down to 0.75:1), smooth Cut-into-1-cm animation lighting up newly exposed coral-red inner faces while volume stays identical, and a high-contrast hero SA : Volume ratio callout box showing both Edexcel IGCSE formats (e.g. 3 : 1 and or 3)." }
   ],
   "inlineDeckInteractives": [
     {
@@ -331,7 +443,7 @@
       "url": "/lessons/biology/2e2/draft/deck.html?slide=15#present",
       "spec": ["B2.27"],
       "status": "live",
-      "summary": "Interactive circular & longitudinal muscle wave simulator pushing a food bolus down the oesophagus (inline in Bio 2e2 Slide 15)."
+      "summary": "Interactive circular & longitudinal muscle wave simulator pushing a food bolus down the oesophagus (inline in Bio 2e2 Slide 15, frozen live v2026-12-15)."
     },
     {
       "id": "deck-chem-1b-classifier",
@@ -342,7 +454,7 @@
       "url": "/lessons/chemistry/1b/draft/deck.html?slide=10#present",
       "spec": ["C1.8", "C1.9"],
       "status": "live",
-      "summary": "Interactive particle-box classifier sorting elements, compounds, and mixtures (inline in Chem 1b Slide 10)."
+      "summary": "6-card particle-box classifier sorting elements (atoms vs molecules), compounds, and mixtures (inline in Chem 1b Slide 10, frozen live v2026-12-09)."
     },
     {
       "id": "deck-chem-1d-ptable",
@@ -353,133 +465,54 @@
       "url": "/lessons/chemistry/1d/draft/deck.html?slide=6#present",
       "spec": ["C1.18", "C1.19", "C1.20", "C1.21"],
       "status": "live",
-      "summary": "Interactive clickable periodic table highlighting metals, non-metals, groups, periods, and families (inline in Chem 1d Slide 6)."
+      "summary": "Hover/tap Periodic Table highlighting alkali metals, halogens, noble gases, and transition metals (inline in Chem 1d Slide 6, frozen live v2026-12-08)."
+    },
+    {
+      "id": "deck-chem-2b-equations",
+      "title": "Halogen + Hydrogen / Metal Equations Cycler",
+      "subject": "chemistry",
+      "topic": "Chemistry 2b",
+      "slide": 13,
+      "url": "/lessons/chemistry/2b/draft/deck.html?slide=13#present",
+      "spec": ["C2.5", "C2.6"],
+      "status": "live",
+      "summary": "Inline example cycler stepping through 4 hydrogen halide (H2 + X2 -> 2HX, acidic solutions) and 4 metal halide (2M + X2 -> 2MX, -ine to -ide) equations in Chem 2b Slide 13."
+    },
+    {
+      "id": "deck-chem-2d-syringe",
+      "title": "Metals + Dilute Acid Gas Syringe Practical",
+      "subject": "chemistry",
+      "topic": "Chemistry 2d",
+      "slide": 7,
+      "url": "/lessons/chemistry/2d/draft/deck.html?slide=7#present",
+      "spec": ["C2.15"],
+      "status": "live",
+      "summary": "Animated gas syringe practical comparing Mg, Zn, Fe, and Cu reacting with dilute acid (rising bubbles + plunger curve, inline in Chem 2d Slide 7, frozen live v2026-12-11b)."
     },
     {
       "id": "deck-chem-2d-displacement",
-      "title": "Displacement Reactions Lab",
+      "title": "Displacement Reactions Switcher (A + BC -> AC + B)",
       "subject": "chemistry",
       "topic": "Chemistry 2d",
       "slide": 12,
       "url": "/lessons/chemistry/2d/draft/deck.html?slide=12#present",
       "spec": ["C2.15", "C2.16"],
       "status": "live",
-      "summary": "Interactive metal + salt solution displacement tester built inline inside Chem 2d Slide 12."
+      "summary": "Animated partner-swap widget with real specimen photos for Thermite (Al + Fe2O3), Zn + CuSO4, and no-reaction Cu + MgSO4 (inline in Chem 2d Slide 12, frozen live v2026-12-11b)."
+    },
+    {
+      "id": "deck-chem-2d-redox",
+      "title": "OIL RIG / Redox Electron Transfer Switcher",
+      "subject": "chemistry",
+      "topic": "Chemistry 2d",
+      "slide": 24,
+      "url": "/lessons/chemistry/2d/draft/deck.html?slide=24#present",
+      "spec": ["C2.17", "C2.20"],
+      "status": "live",
+      "summary": "Interactive electron-transfer & half-equation switcher (A+B, Na+Cl, Mg+Cu2+, Zn+Fe2+) built inline in Chem 2d Slide 24 (frozen live v2026-12-11b)."
     }
   ],
   "planned": [
-    {
-      "id": "upgrade-conductivity",
-      "phase": 1,
-      "priority": "high",
-      "subject": "chemistry",
-      "title": "Animated Conductivity & Graphite Fix (chem.js)",
-      "spec": ["C1f", "C1g"],
-      "status": "live",
-      "inspiredBy": ["PhET Sugar & Salt Solutions", "JavaLab Ion Migration"],
-      "mechanic": "Fixed backwards graphite e- flow in conduct-test, aligned ion-conduction polarity (+ left, - right), recycled ions to prevent wall pile-up, added wire current flow and IntersectionObserver."
-    },
-    {
-      "id": "fix-site-hygiene",
-      "phase": 1,
-      "priority": "high",
-      "subject": "all",
-      "title": "Quick Interactive Hygiene Fixes",
-      "spec": ["P1-P8"],
-      "status": "planned",
-      "inspiredBy": [],
-      "mechanic": "Add /js/home-link.js to physics-long-answer; retire interactive/organisms/ only if approved later."
-    },
-    {
-      "id": "upgrade-genetics",
-      "phase": 1,
-      "priority": "medium",
-      "subject": "biology",
-      "title": "Mobile Rescue / Rebuild: Punnett & Pedigree Lab",
-      "spec": ["B3b", "B3.22", "B3.23", "B3.24", "B3.25", "B3.26", "B3.27"],
-      "status": "planned",
-      "inspiredBy": ["JavaLab Mendel Genetics", "Learn.Genetics"],
-      "mechanic": "Replace/rescue mouse-only 103KB genetics-game with responsive 390px-safe Edexcel B3b monohybrid Punnett, ratio probability & family pedigree interactive."
-    },
-    {
-      "id": "enzyme-lab",
-      "phase": 2,
-      "priority": "high",
-      "subject": "biology",
-      "title": "Enzyme Denaturation Widget (bio.js: enzyme-denat)",
-      "spec": ["B2c", "B2.10", "B2.11", "B2.13"],
-      "status": "live",
-      "comp": "enzyme-denat",
-      "inspiredBy": ["Concord Molecular Workbench", "Footprints-Science"],
-      "mechanic": "Embedded Bio 2c widget (not standalone): distinct shapes for Amylase/Pepsin/Lipase, Temp & pH sliders, irreversible heat denaturation test, and live Rate graphs."
-    },
-    {
-      "id": "osmosis-transport-lab",
-      "phase": 2,
-      "priority": "high",
-      "subject": "biology",
-      "title": "Membrane Transport Widget (bio.js: membrane-lab)",
-      "spec": ["B2d", "B2.15", "B2.16"],
-      "status": "live",
-      "comp": "membrane-lab",
-      "inspiredBy": ["PhET Membrane Transport", "JavaLab Osmosis"],
-      "mechanic": "Embedded Bio 2d widget (not standalone): animated semi-permeable membrane for Osmosis, Diffusion, and Active Transport (+ATP toggle) with Gradient & Temp sliders."
-    },
-    {
-      "id": "photosynthesis-lab",
-      "phase": 2,
-      "priority": "high",
-      "subject": "biology",
-      "title": "Photosynthesis Limiting-Factors Pondweed Lab",
-      "spec": ["B2e", "B2.18", "B2.19", "B2.20", "B2.23"],
-      "status": "planned",
-      "inspiredBy": ["JavaLab Photosynthesis", "Footprints-Science"],
-      "mechanic": "Virtual Elodea bubble counter with lamp distance (inverse-square), CO2, and temperature sliders plotting live limiting-factor plateau curves."
-    },
-    {
-      "id": "rates-collision-lab",
-      "phase": 2,
-      "priority": "high",
-      "subject": "chemistry",
-      "title": "Rates of Reaction & Collision Theory Lab",
-      "spec": ["C3b", "C3.9", "C3.10", "C3.11", "C3.12", "C3.13", "C3.15"],
-      "status": "planned",
-      "inspiredBy": ["PhET Reactions & Rates", "JavaLab Reaction Rates"],
-      "mechanic": "Live colliding acid + marble-chip particles synced to overlaid gas-syringe volume-time graphs with Temperature, Concentration, Surface Area (lumps vs powder), and Catalyst sliders."
-    },
-    {
-      "id": "dc-circuits-iv-lab",
-      "phase": 2,
-      "priority": "high",
-      "subject": "physics",
-      "title": "DC Circuits & I-V Characteristics Lab",
-      "spec": ["P2c", "P2.7", "P2.8", "P2.9", "P2.10", "P2.11", "P2.12", "P2.13"],
-      "status": "planned",
-      "inspiredBy": ["PhET Circuit Construction Kit DC", "oPhysics DC Circuits"],
-      "mechanic": "Series vs parallel builder with live ammeter/voltmeter readings + 1-click I-V graph plotter for fixed resistor, filament lamp, and diode."
-    },
-    {
-      "id": "motion-forces-lab",
-      "phase": 2,
-      "priority": "high",
-      "subject": "physics",
-      "title": "Motion Graphs & Terminal Velocity Sandbox",
-      "spec": ["P1b", "P1c", "P1.3", "P1.7", "P1.14", "P1.21"],
-      "status": "planned",
-      "inspiredBy": ["oPhysics Kinematics"],
-      "mechanic": "Car / skydiver with live Resultant Force arrows (weight vs drag) synced to live Distance-Time and Velocity-Time graphs showing gradient = acceleration and area = distance."
-    },
-    {
-      "id": "balancing-equations",
-      "phase": 2,
-      "priority": "medium",
-      "subject": "chemistry",
-      "title": "Balancing Equations Visualiser",
-      "spec": ["C1e", "C1.25"],
-      "status": "planned",
-      "inspiredBy": ["PhET Balancing Chemical Equations"],
-      "mechanic": "Visual atom-count scales & molecule models across 25 core Edexcel reactions."
-    },
     {
       "id": "acids-neutralisation-lab",
       "phase": 2,
@@ -492,28 +525,6 @@
       "mechanic": "Interactive pH scale & indicator colour switcher (litmus, phenolphthalein, methyl orange, universal) plus H+ + OH- -> H2O neutralisation and CuO -> CuSO4 soluble salt preparation walkthrough."
     },
     {
-      "id": "optics-ray-bench",
-      "phase": 2,
-      "priority": "medium",
-      "subject": "physics",
-      "title": "Ray Box: Reflection, Refraction & TIR",
-      "spec": ["P3d", "P3.14", "P3.15", "P3.17", "P3.19", "P3.20"],
-      "status": "planned",
-      "inspiredBy": ["PhET Bending Light", "oPhysics Optics"],
-      "mechanic": "Draggable laser ray hitting glass/semicircular block with protractor, live n = sin(i)/sin(r), and sweep past critical angle into Total Internal Reflection."
-    },
-    {
-      "id": "half-life-decay-lab",
-      "phase": 2,
-      "priority": "medium",
-      "subject": "physics",
-      "title": "Radioactive Decay & Half-Life Lab",
-      "spec": ["P7b", "P7.4", "P7.5", "P7.10", "P7.11"],
-      "status": "planned",
-      "inspiredBy": ["PhET Radioactive Dating", "JavaLab"],
-      "mechanic": "200 unstable nuclei decaying randomly into a live Activity-vs-Time half-life curve + alpha/beta/gamma penetration bench (paper, aluminium, lead)."
-    },
-    {
       "id": "reversible-reactions-lab",
       "phase": 2,
       "priority": "medium",
@@ -523,17 +534,6 @@
       "status": "planned",
       "inspiredBy": ["PhET Reactions & Rates", "JavaLab"],
       "mechanic": "Interactive heating/cooling visualiser for hydrated vs anhydrous copper(II) sulfate (blue <-> white + water) and thermal decomposition/recombination of ammonium chloride."
-    },
-    {
-      "id": "breathing-heart-model",
-      "phase": 2,
-      "priority": "medium",
-      "subject": "biology",
-      "title": "Breathing Mechanics & Double Circulation Model",
-      "spec": ["B2g", "B2h", "B2.46", "B2.48", "B2.65", "B2.66"],
-      "status": "planned",
-      "inspiredBy": ["Footprints-Science"],
-      "mechanic": "Diaphragm/ribcage volume-pressure inhalation model + 4-chamber heart valves & exercise rate slider."
     }
   ],
   "referenceSites": [

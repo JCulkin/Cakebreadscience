@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" width="800" height="300" role="img" aria-label="Greyscale Physics energy motif: Sankey energy flow diagram and gravitational height drop">
+  <g fill="none" stroke="#1a1a1a" stroke-linecap="round" stroke-linejoin="round" opacity="0.28">
+    <!-- Sankey diagram (P4.4) -->
+    <g transform="translate(468,78)">
+      <path d="M 0 18 L 112 18 L 112 4 L 154 44 L 112 84 L 112 70 L 76 70 C 76 106, 90 124, 108 136 L 82 146 C 58 128, 48 104, 48 70 L 0 70 Z" stroke-width="4.4"/>
+    </g>
+    <!-- Pendulum / GPE-KE arc (P4.12) -->
+    <g transform="translate(662,64)">
+      <line x1="10" y1="10" x2="96" y2="10" stroke-width="4.4"/>
+      <line x1="53" y1="10" x2="53" y2="128" stroke-width="3.8"/>
+      <line x1="53" y1="10" x2="18" y2="114" stroke-width="3" stroke-dasharray="6 5"/>
+      <line x1="53" y1="10" x2="88" y2="114" stroke-width="3" stroke-dasharray="6 5"/>
+      <circle cx="53" cy="144" r="16" stroke-width="4.4"/>
+      <circle cx="14" cy="128" r="13" stroke-width="3" stroke-dasharray="4 4"/>
+      <circle cx="92" cy="128" r="13" stroke-width="3" stroke-dasharray="4 4"/>
+    </g>
+  </g>
+</svg>

@@ -7,15 +7,25 @@
     {
       "id": "P1b-01",
       "title": "Interpreting a distance–time graph",
-      "spec": ["P1.3", "P1.4"],
+      "spec": [
+        "P1.3",
+        "P1.4"
+      ],
       "level": "foundation",
       "stimulus": "The graph shows how a cyclist's distance from home varies during a short training ride.",
-      "diagram": { "source": "dg", "maker": "dt", "hard": false, "seed": 2 },
+      "diagram": {
+        "source": "dg",
+        "maker": "dt",
+        "hard": false,
+        "seed": 2
+      },
       "parts": [
         {
           "label": "a",
           "command": "Explain",
-          "spec": ["P1.3"],
+          "spec": [
+            "P1.3"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO1",
@@ -25,16 +35,33 @@
           "markScheme": {
             "rule": "1 mark each (max 2)",
             "points": [
-              { "code": "MP1", "text": "(i) <b>Speed</b> of the object" },
-              { "code": "MP2", "text": "(ii) The object is <b>stationary</b> (not moving / speed = 0)" }
+              {
+                "code": "MP1",
+                "text": "(i) <b>Speed</b> of the object"
+              },
+              {
+                "code": "MP2",
+                "text": "(ii) The object is <b>stationary</b> (not moving / speed = 0)"
+              }
             ],
-            "reject": ["(ii) constant speed"]
+            "reject": [
+              "(ii) constant speed"
+            ],
+            "accept": [
+              "(i) velocity of the cyclist",
+              "(ii) at rest / zero speed"
+            ],
+            "ignore": [
+              "vague references to \"steady\" without saying distance or speed"
+            ]
           }
         },
         {
           "label": "b",
           "command": "Calculate",
-          "spec": ["P1.4"],
+          "spec": [
+            "P1.4"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO2",
@@ -44,11 +71,27 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "Conversions: d = 1800 m and t = 5.0 × 60 = 300 s" },
-              { "code": "MP2", "text": "Average speed = d ÷ t = 1800 ÷ 300" },
-              { "code": "MP3", "text": "<b>6.0 m/s</b>" }
+              {
+                "code": "MP1",
+                "text": "Conversions: d = 1800 m and t = 5.0 × 60 = 300 s"
+              },
+              {
+                "code": "MP2",
+                "text": "Average speed = d ÷ t = 1800 ÷ 300"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>6.0 m/s</b>"
+              }
             ],
-            "reject": ["0.36 m/s (forgot unit conversions)"]
+            "reject": [
+              "0.36 m/s (forgot unit conversions)",
+              "missing unit or giving speed in km/min"
+            ],
+            "ecf": "Allow M2–M3 ECF for one unit conversion error (e.g. d or t)",
+            "accept": [
+              "6 m/s"
+            ]
           }
         }
       ],
@@ -59,14 +102,19 @@
     {
       "id": "P1b-02",
       "title": "Investigating toy car motion down a ramp",
-      "spec": ["P1.4", "P1.5"],
+      "spec": [
+        "P1.4",
+        "P1.5"
+      ],
       "level": "core",
       "stimulus": "A student investigates how ramp angle affects the average speed of a toy car rolling 1.20 m down a wooden ramp.",
       "parts": [
         {
           "label": "a",
           "command": "Describe",
-          "spec": ["P1.5"],
+          "spec": [
+            "P1.5"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO3",
@@ -76,17 +124,42 @@
           "markScheme": {
             "rule": "4 marks",
             "points": [
-              { "code": "MP1", "text": "Measure distance between start and finish marks along the ramp with a <b>metre rule</b>" },
-              { "code": "MP2", "text": "Measure time taken using <b>light gates</b> (or stopwatch, repeating and calculating a mean)" },
-              { "code": "MP3", "text": "Calculate speed = distance ÷ time" },
-              { "code": "MP4", "text": "Two controls: release from <b>rest (no push)</b> at the <b>same start line</b>, using the <b>same car / ramp surface</b>" }
+              {
+                "code": "MP1",
+                "text": "Measure distance between start and finish marks along the ramp with a <b>metre rule</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Measure time taken using <b>light gates</b> (or stopwatch, repeating and calculating a mean)"
+              },
+              {
+                "code": "MP3",
+                "text": "Calculate speed = distance ÷ time"
+              },
+              {
+                "code": "MP4",
+                "text": "Two controls: release from <b>rest (no push)</b> at the <b>same start line</b>, using the <b>same car / ramp surface</b>"
+              }
+            ],
+            "accept": [
+              "use a ruler or tape measure for distance",
+              "same release height / starting point"
+            ],
+            "ignore": [
+              "references to \"fair test\" without naming a specific variable"
+            ],
+            "reject": [
+              "pushing the car instead of releasing from rest",
+              "measuring time once without repeats when using a stopwatch"
             ]
           }
         },
         {
           "label": "b",
           "command": "Explain",
-          "spec": ["P1.5"],
+          "spec": [
+            "P1.5"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO3",
@@ -96,8 +169,22 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Eliminates <b>human reaction-time error</b> when starting and stopping" },
-              { "code": "MP2", "text": "Fall/roll time is very short, so human reaction time (~0.2–0.3 s) would be a large percentage error" }
+              {
+                "code": "MP1",
+                "text": "Eliminates <b>human reaction-time error</b> when starting and stopping"
+              },
+              {
+                "code": "MP2",
+                "text": "Fall/roll time is very short, so human reaction time (~0.2–0.3 s) would be a large percentage error"
+              }
+            ],
+            "accept": [
+              "removes human reaction time",
+              "higher resolution / measures to 0.001 s"
+            ],
+            "reject": [
+              "light gates are \"more accurate\" without mentioning reaction time",
+              "human error unqualified"
             ]
           }
         }
@@ -109,14 +196,18 @@
     {
       "id": "P1b-03",
       "title": "Acceleration and deceleration of a train",
-      "spec": ["P1.6"],
+      "spec": [
+        "P1.6"
+      ],
       "level": "core",
       "stimulus": "A commuter train pulls away from a station from rest and reaches a velocity of 24 m/s in 30 s. Later, approaching the next station, it slows from 24 m/s to 6.0 m/s in 12 s.",
       "parts": [
         {
           "label": "a",
           "command": "Calculate",
-          "spec": ["P1.6"],
+          "spec": [
+            "P1.6"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO2",
@@ -126,15 +217,31 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "a = (v − u) ÷ t = (24 − 0) ÷ 30" },
-              { "code": "MP2", "text": "<b>0.80 m/s²</b>" }
+              {
+                "code": "MP1",
+                "text": "a = (v − u) ÷ t = (24 − 0) ÷ 30"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>0.80 m/s²</b>"
+              }
+            ],
+            "accept": [
+              "0.8 m/s²",
+              "0.80 m s⁻²"
+            ],
+            "reject": [
+              "0.80 m/s (wrong unit for acceleration)",
+              "30 ÷ 24 = 1.25 m/s² (inverted formula)"
             ]
           }
         },
         {
           "label": "b",
           "command": "Calculate",
-          "spec": ["P1.6"],
+          "spec": [
+            "P1.6"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO2",
@@ -144,11 +251,27 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "a = (6.0 − 24) ÷ 12 = −18 ÷ 12" },
-              { "code": "MP2", "text": "<b>−1.5</b>" },
-              { "code": "MP3", "text": "Unit: <b>m/s²</b> (negative sign shows deceleration)" }
+              {
+                "code": "MP1",
+                "text": "a = (6.0 − 24) ÷ 12 = −18 ÷ 12"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>−1.5</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "Unit: <b>m/s²</b> (negative sign shows deceleration)"
+              }
             ],
-            "reject": ["+1.5 m/s² if asked for acceleration with sign"]
+            "reject": [
+              "+1.5 m/s² if asked for acceleration with sign"
+            ],
+            "ecf": "Allow M2–M3 ECF for correct division using misread u or v",
+            "accept": [
+              "−1.5 m s⁻²",
+              "deceleration of 1.5 m/s² only if sign also shown"
+            ]
           }
         }
       ],
@@ -159,15 +282,26 @@
     {
       "id": "P1b-04",
       "title": "Velocity–time graph gradient and area",
-      "spec": ["P1.7", "P1.8", "P1.9"],
+      "spec": [
+        "P1.7",
+        "P1.8",
+        "P1.9"
+      ],
       "level": "core",
       "stimulus": "The velocity–time graph shows the motion of a delivery van between two traffic lights.",
-      "diagram": { "source": "dg", "maker": "vt", "hard": false, "seed": 4 },
+      "diagram": {
+        "source": "dg",
+        "maker": "vt",
+        "hard": false,
+        "seed": 4
+      },
       "parts": [
         {
           "label": "a",
           "command": "Explain",
-          "spec": ["P1.7"],
+          "spec": [
+            "P1.7"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO2",
@@ -177,15 +311,32 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "Velocity is above zero and unchanging, so the van is moving at <b>constant velocity</b> (zero acceleration)" },
-              { "code": "MP2", "text": "A stationary van would lie along the horizontal axis at <b>v = 0 m/s</b>" }
+              {
+                "code": "MP1",
+                "text": "Velocity is above zero and unchanging, so the van is moving at <b>constant velocity</b> (zero acceleration)"
+              },
+              {
+                "code": "MP2",
+                "text": "A stationary van would lie along the horizontal axis at <b>v = 0 m/s</b>"
+              }
+            ],
+            "accept": [
+              "speed stays constant above zero",
+              "stationary is a flat line on the x-axis (v = 0)"
+            ],
+            "reject": [
+              "flat line on a velocity–time graph means stationary",
+              "van is moving at constant acceleration"
             ]
           }
         },
         {
           "label": "b",
           "command": "Calculate",
-          "spec": ["P1.8", "P1.9"],
+          "spec": [
+            "P1.8",
+            "P1.9"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO2",
@@ -195,12 +346,31 @@
           "markScheme": {
             "rule": "4 marks",
             "points": [
-              { "code": "MP1", "text": "(i) Acceleration = gradient = 10 ÷ 4.0 = <b>2.5 m/s²</b>" },
-              { "code": "MP2", "text": "(ii) Distance = area under v–t graph" },
-              { "code": "MP3", "text": "Triangle (½ × 4.0 × 10 = 20 m) + rectangle (6.0 × 10 = 60 m)" },
-              { "code": "MP4", "text": "Total distance = <b>80 m</b>" }
+              {
+                "code": "MP1",
+                "text": "(i) Acceleration = gradient = 10 ÷ 4.0 = <b>2.5 m/s²</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "(ii) Distance = area under v–t graph"
+              },
+              {
+                "code": "MP3",
+                "text": "Triangle (½ × 4.0 × 10 = 20 m) + rectangle (6.0 × 10 = 60 m)"
+              },
+              {
+                "code": "MP4",
+                "text": "Total distance = <b>80 m</b>"
+              }
             ],
-            "reject": ["100 m (10 × 10 without triangle half)"]
+            "reject": [
+              "100 m (10 × 10 without triangle half)",
+              "using gradient of v–t graph to calculate distance"
+            ],
+            "ecf": "Allow MP4 ECF for correct addition of two calculated areas",
+            "accept": [
+              "trapezium area method: ½(6 + 10) × 10 = 80 m"
+            ]
           }
         }
       ],
@@ -211,14 +381,19 @@
     {
       "id": "P1b-05",
       "title": "Runway kinematics using v² = u² + 2as",
-      "spec": ["P1.6", "P1.10"],
+      "spec": [
+        "P1.6",
+        "P1.10"
+      ],
       "level": "stretch",
       "stimulus": "A passenger aircraft starts from rest at one end of a straight runway and accelerates uniformly at 2.5 m/s². It needs a minimum speed of 75 m/s to take off safely.",
       "parts": [
         {
           "label": "a",
           "command": "Calculate",
-          "spec": ["P1.10"],
+          "spec": [
+            "P1.10"
+          ],
           "sa": false,
           "course": "DA",
           "ao": "AO2",
@@ -228,16 +403,35 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "v² = u² + 2as → 75² = 0² + (2 × 2.5 × s)" },
-              { "code": "MP2", "text": "s = 5625 ÷ 5.0" },
-              { "code": "MP3", "text": "s = <b>1125 m</b>" }
+              {
+                "code": "MP1",
+                "text": "v² = u² + 2as → 75² = 0² + (2 × 2.5 × s)"
+              },
+              {
+                "code": "MP2",
+                "text": "s = 5625 ÷ 5.0"
+              },
+              {
+                "code": "MP3",
+                "text": "s = <b>1125 m</b>"
+              }
+            ],
+            "ecf": "Allow MP2–MP3 ECF for arithmetic slip after correct substitution",
+            "accept": [
+              "rearranged form: s = (v² − u²) ÷ 2a"
+            ],
+            "reject": [
+              "forgetting to square 75 (getting 15 m)",
+              "working backwards from 1125 m without showing full substitution"
             ]
           }
         },
         {
           "label": "b",
           "command": "Calculate",
-          "spec": ["P1.6"],
+          "spec": [
+            "P1.6"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO2",
@@ -247,8 +441,21 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "t = (v − u) ÷ a = 75 ÷ 2.5" },
-              { "code": "MP2", "text": "<b>30 s</b>" }
+              {
+                "code": "MP1",
+                "text": "t = (v − u) ÷ a = 75 ÷ 2.5"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>30 s</b>"
+              }
+            ],
+            "accept": [
+              "using s = ½(u + v)t to give 30 s"
+            ],
+            "reject": [
+              "75 × 2.5 = 187.5 s (multiplying instead of dividing)",
+              "missing unit s"
             ]
           }
         }
@@ -260,14 +467,21 @@
     {
       "id": "P1b-06",
       "title": "Non-uniform motion and emergency braking",
-      "spec": ["P1.7", "P1.9", "P1.10"],
+      "spec": [
+        "P1.7",
+        "P1.9",
+        "P1.10"
+      ],
       "level": "stretch",
       "stimulus": "A car travelling at 20 m/s spots an obstacle ahead. The driver takes 0.70 s to react before applying the brakes, which produce a uniform deceleration of 5.0 m/s² until the car stops.",
       "parts": [
         {
           "label": "a",
           "command": "Calculate",
-          "spec": ["P1.4", "P1.9"],
+          "spec": [
+            "P1.4",
+            "P1.9"
+          ],
           "sa": true,
           "course": "SA+DA",
           "ao": "AO2",
@@ -277,15 +491,30 @@
           "markScheme": {
             "rule": "2 marks",
             "points": [
-              { "code": "MP1", "text": "d = v × t = 20 × 0.70" },
-              { "code": "MP2", "text": "<b>14 m</b>" }
+              {
+                "code": "MP1",
+                "text": "d = v × t = 20 × 0.70"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>14 m</b>"
+              }
+            ],
+            "accept": [
+              "thinking distance = 14 m"
+            ],
+            "reject": [
+              "20 ÷ 0.70 = 28.6 m (dividing instead of multiplying)",
+              "missing unit m"
             ]
           }
         },
         {
           "label": "b",
           "command": "Calculate",
-          "spec": ["P1.10"],
+          "spec": [
+            "P1.10"
+          ],
           "sa": false,
           "course": "DA",
           "ao": "AO2",
@@ -295,9 +524,26 @@
           "markScheme": {
             "rule": "3 marks",
             "points": [
-              { "code": "MP1", "text": "0² = 20² + 2 × (−5.0) × s → 10s = 400" },
-              { "code": "MP2", "text": "Braking distance s = <b>40 m</b>" },
-              { "code": "MP3", "text": "Total stopping distance = 14 + 40 = <b>54 m</b>" }
+              {
+                "code": "MP1",
+                "text": "0² = 20² + 2 × (−5.0) × s → 10s = 400"
+              },
+              {
+                "code": "MP2",
+                "text": "Braking distance s = <b>40 m</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "Total stopping distance = 14 + 40 = <b>54 m</b>"
+              }
+            ],
+            "ecf": "Allow MP3 ECF for adding student's thinking distance from part (a)",
+            "accept": [
+              "deceleration written as a = 5.0 m/s² with u² = 2as"
+            ],
+            "reject": [
+              "forgetting to square 20 m/s",
+              "stopping at 40 m without adding thinking distance"
             ]
           }
         }
@@ -305,6 +551,293 @@
       "sa": true,
       "course": "MIXED",
       "marks": 5
+    },
+    {
+      "id": "P1b-07",
+      "title": "Multi-stage metro velocity–time data, trapezium distance and v² = u² + 2as",
+      "spec": [
+        "P1.6",
+        "P1.7",
+        "P1.8",
+        "P1.9",
+        "P1.10"
+      ],
+      "level": "stretch",
+      "stimulus": "An electric metro train starts from rest at Station A and travels along a straight horizontal track to Station B. Its velocity–time graph consists of three straight-line stages summarised in the table.",
+      "table": {
+        "headers": [
+          "Stage",
+          "Time interval (s)",
+          "Initial velocity (m/s)",
+          "Final velocity (m/s)",
+          "Motion"
+        ],
+        "rows": [
+          [
+            "1",
+            "0 to 15",
+            "0",
+            "18",
+            "Uniform acceleration"
+          ],
+          [
+            "2",
+            "15 to 55",
+            "18",
+            "18",
+            "Constant velocity"
+          ],
+          [
+            "3",
+            "55 to 67",
+            "18",
+            "0",
+            "Uniform deceleration"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Show that",
+          "spec": [
+            "P1.6",
+            "P1.8"
+          ],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "show-that",
+          "marks": 3,
+          "text": "Show that the uniform acceleration of the train during <b>Stage 1</b> is <b>1.2 m/s²</b>.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "3 marks (M1, M2, A1)",
+            "points": [
+              {
+                "code": "M1",
+                "text": "State equation: <i>a</i> = <span class=\"eb-frac\"><span><i>v</i> − <i>u</i></span><span><i>t</i></span></span>"
+              },
+              {
+                "code": "M2",
+                "text": "Substitute values from Stage 1: <i>a</i> = <span class=\"eb-frac\"><span>18 − 0</span><span>15</span></span>"
+              },
+              {
+                "code": "A1",
+                "text": "<i>a</i> = <b>1.2 m/s²</b>"
+              }
+            ],
+            "accept": [
+              "gradient of Stage 1 line = 18 ÷ 15 = 1.2 m/s²"
+            ],
+            "reject": [
+              "15 ÷ 18 (inverted gradient)",
+              "using total journey time 67 s instead of 15 s"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Calculate",
+          "spec": [
+            "P1.7",
+            "P1.9"
+          ],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 3,
+          "text": "Calculate the <b>total distance</b> between Station A and Station B by finding the <b>area under the velocity–time graph</b>.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "3 marks (M1, M2, A1)",
+            "points": [
+              {
+                "code": "M1",
+                "text": "Stage 1 triangle = ½ × 15 × 18 = <b>135 m</b>; Stage 2 rectangle = (55 − 15) × 18 = 40 × 18 = <b>720 m</b>"
+              },
+              {
+                "code": "M2",
+                "text": "Stage 3 triangle = ½ × (67 − 55) × 18 = ½ × 12 × 18 = <b>108 m</b> (OR trapezium: ½ × (67 + 40) × 18)"
+              },
+              {
+                "code": "A1",
+                "text": "Total distance = 135 + 720 + 108 = <b>963 m</b>"
+              }
+            ],
+            "accept": [
+              "trapezium area method: ½ × (a + b) × h = ½ × (40 + 67) × 18 = 963 m"
+            ],
+            "ecf": "Allow A1 ECF for summing three correctly attempted stage areas",
+            "reject": [
+              "using 55 s instead of 40 s for Stage 2 width",
+              "forgetting the ½ factor on triangular sections"
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "Calculate",
+          "spec": [
+            "P1.10"
+          ],
+          "sa": false,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 2,
+          "text": "On a later express run, the train accelerates uniformly from <b>10 m/s</b> to <b>26 m/s</b> over a distance of <b>288 m</b>. Use the equation <b><i>v</i>² = <i>u</i>² + 2<i>as</i></b> to calculate its acceleration.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "2 marks (M1, A1)",
+            "points": [
+              {
+                "code": "M1",
+                "text": "Substitute and rearrange algebraically: 26² = 10² + 2 × <i>a</i> × 288 → 676 − 100 = 576<i>a</i> → <i>a</i> = <span class=\"eb-frac\"><span>576</span><span>576</span></span>"
+              },
+              {
+                "code": "A1",
+                "text": "<i>a</i> = <b>1.0 m/s²</b>"
+              }
+            ],
+            "accept": [
+              "1 m/s²",
+              "1.0 m s⁻²"
+            ],
+            "reject": [
+              "(26 − 10)² instead of 26² − 10²",
+              "forgetting the factor of 2 in 2as (getting 2.0 m/s²)"
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "course": "MIXED",
+      "marks": 8
+    },
+    {
+      "id": "P1b-08",
+      "title": "Evaluating light-gate versus stopwatch measurements of trolley acceleration on a ramp",
+      "spec": [
+        "P1.3",
+        "P1.4",
+        "P1.6",
+        "P1.7"
+      ],
+      "level": "stretch",
+      "stimulus": "Two students measure the acceleration of a 0.10 m interrupt card mounted on a trolley rolling down a ramp. Student A uses a handheld stopwatch; Student B uses two electronic light gates connected to a data-logger spaced 1.20 m apart.",
+      "table": {
+        "headers": [
+          "Measurement at Gate 1 & Gate 2",
+          "Gate 1 time for 0.10 m card (s)",
+          "Gate 2 time for 0.10 m card (s)",
+          "Travel time between gates (s)"
+        ],
+        "rows": [
+          [
+            "Light-gate data-logger",
+            "0.20",
+            "0.050",
+            "1.20"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": [
+            "P1.3",
+            "P1.6"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 3,
+          "text": "Using Student B’s table, calculate the trolley’s instantaneous speed at <b>Gate 1</b>, its instantaneous speed at <b>Gate 2</b>, and its <b>acceleration</b> between the two gates.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "u = 0.10 ÷ 0.20 = <b>0.50 m/s</b> and v = 0.10 ÷ 0.050 = <b>2.0 m/s</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "a = (v − u) ÷ t = (2.0 − 0.50) ÷ 1.20"
+              },
+              {
+                "code": "MP3",
+                "text": "a = <b>1.25 m/s²</b> (accept 1.3 m/s²)"
+              }
+            ],
+            "accept": [
+              "using v² = u² + 2as: (4.0 − 0.25) ÷ (2 × 1.20) = 1.56 m/s² ONLY if ramp spacing 1.20 m used with justification, otherwise 1.25 m/s² from given t = 1.20 s"
+            ],
+            "reject": [
+              "using 1.20 m ÷ 0.20 s for Gate 1 speed (must use 0.10 m card length)"
+            ],
+            "ecf": "Allow MP2/MP3 using candidate’s u and v values if substituted cleanly into (v − u) ÷ 1.20"
+          }
+        },
+        {
+          "label": "b",
+          "command": "Evaluate",
+          "spec": [
+            "P1.3",
+            "P1.4",
+            "P1.7"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 5,
+          "text": "Evaluate why Student B’s light-gate method gives far more accurate and repeatable acceleration values than Student A’s stopwatch method, and describe <b>three</b> practical precautions needed to ensure valid results.",
+          "markScheme": {
+            "rule": "5 marks (2 for light-gate evaluation + 3 precautions)",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Light gates eliminate <b>human reaction-time error</b> (~0.2–0.3 s), which is a large percentage error over a 1.20 s run"
+              },
+              {
+                "code": "MP2",
+                "text": "Short 0.10 m interrupt card measures near-<b>instantaneous speed</b> at each gate, whereas a stopwatch only gives overall average speed"
+              },
+              {
+                "code": "MP3",
+                "text": "Release the trolley from <b>rest at the exact same starting mark</b> without pushing it"
+              },
+              {
+                "code": "MP4",
+                "text": "Align the interrupt card <b>perpendicular to the light beam</b> so the full 0.10 m length breaks both beams cleanly"
+              },
+              {
+                "code": "MP5",
+                "text": "<b>Repeat readings</b> at the same ramp angle, check for anomalies, and calculate a <b>mean</b>"
+              }
+            ],
+            "accept": [
+              "keep ramp angle and trolley mass constant across repeats"
+            ],
+            "reject": [
+              "light gates eliminate friction on the ramp"
+            ],
+            "ignore": [
+              "vague statements like \"more accurate equipment\" without mentioning reaction time or resolution"
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 8
     }
   ]
 }

@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Physics – Long Answer Practice | IGCSE</title>
+<link rel="icon" type="image/png" href="/favicon.png">
 <style>
   :root {
     --text: #1d1d1f;
@@ -367,7 +368,7 @@ function specPts(specStr) {
 }
 const SA_MODE = !!(window.CBSCourse && CBSCourse.sa && CBSCourse.SA);
 const ACTIVE_TOPICS = SA_MODE
-  ? TOPICS.map(t => ({ ...t, questions: t.questions.filter(q => { const pts = specPts(q.spec); return !pts.length || pts.some(p => CBSCourse.SA.has(p)); }) })).filter(t => t.questions.length)
+  ? TOPICS.map(t => ({ ...t, questions: t.questions.filter(q => { const pts = specPts(q.spec); return !pts.length || pts.every(p => CBSCourse.SA.has(p)); }) })).filter(t => t.questions.length)
   : TOPICS;
 if (SA_MODE) {
   const hp = document.querySelector("header p");
@@ -423,10 +424,10 @@ function renderQuestion(q, i, t) {
 
     <div class="answers">
       <label class="alabel">Your first answer <span class="lock">· locked when you revealed the mark scheme</span></label>
-      <textarea class="first" placeholder="Write your answer here…"></textarea>
+      <textarea class="first" maxlength="2500" placeholder="Write your answer here…"></textarea>
       <div class="addwrap">
         <label class="alabel add">What I've learned <span>· additional answer, added after seeing the mark scheme</span></label>
-        <textarea class="add" placeholder="Add the points you missed, in your own words…"></textarea>
+        <textarea class="add" maxlength="2500" placeholder="Add the points you missed, in your own words…"></textarea>
       </div>
     </div>
     <button class="reveal" type="button">Reveal mark scheme</button>
@@ -661,5 +662,6 @@ document.getElementById("printMS").addEventListener("click", () => {
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(go); else window.addEventListener("load", go);
 })();
 </script>
+<script src="/js/home-link.js" data-back="/interactive/" data-back-label="Interactives" data-section="Physics 6-Markers"></script>
 </body>
 </html>

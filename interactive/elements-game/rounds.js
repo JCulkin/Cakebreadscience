@@ -172,13 +172,23 @@ const EXTRA={
  mystery:[]};
 ROUNDS.forEach(R=>{const ex=EXTRA[R.id];if(!ex||!ex.length)return;const base=R.gen,k=ex.length,share=k/(k+3);R.gen=function(){return Math.random()<share?pick(ex)():base.call(R);};});
 
-/* ---------- no-repeat memory: avoid questions seen recently (kept in this browser) ---------- */
-const MEM_KEY='el20:recent';let MEM={};try{MEM=JSON.parse(localStorage.getItem(MEM_KEY))||{};}catch(e){MEM={};}
+/* ---------- no-repeat memory: avoid questions seen recently (kept per student in this browser) ---------- */
+function memKey(){
+  let uid=(window.CBS && CBS.uid) || '';
+  if(!uid){ try{ uid=JSON.parse(localStorage.getItem('cbs.questing.uid')||'null')||''; }catch(e){} }
+  return 'el20:'+(uid||'anon')+':recent';
+}
+let MEM_CUR='', MEM={};
+function getMem(){
+  const k=memKey();
+  if(k!==MEM_CUR){ MEM_CUR=k; try{ MEM=JSON.parse(localStorage.getItem(k))||{}; }catch(e){ MEM={}; } }
+  return MEM;
+}
 const strip=x=>String(x||'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
 const qkey=q=>strip(q.prompt)+'|'+(q.kind==='mcq'?strip(q.options[q.correct]):[].concat(q.target||'').join(',')+(q.el?q.el.sym:''))+'|'+(q.visual&&q.visual.includes('nuclide')?strip(q.visual):'');
-function remember(id,k){const a=MEM[id]=(MEM[id]||[]).filter(x=>x!==k);a.push(k);if(a.length>60)a.splice(0,a.length-60);try{localStorage.setItem(MEM_KEY,JSON.stringify(MEM));}catch(e){}}
+function remember(id,k){const m=getMem(), a=m[id]=(m[id]||[]).filter(x=>x!==k);a.push(k);if(a.length>60)a.splice(0,a.length-60);try{localStorage.setItem(MEM_CUR,JSON.stringify(m));}catch(e){}}
 // one fresh question from a round: tries hard to avoid anything in the recent memory or this game
-function fresh(id,game){const R=ROUNDS.find(r=>r.id===id),recent=new Set(MEM[id]||[]);let best=null;
+function fresh(id,game){const R=ROUNDS.find(r=>r.id===id),recent=new Set(getMem()[id]||[]);let best=null;
   for(let t=0;t<80;t++){const q=R.gen(),k=qkey(q);if(game&&game.has(k))continue;if(!best)best={q,k};if(!recent.has(k)){best={q,k};break;}}
   if(!best){const q=R.gen();best={q,k:qkey(q)};}
   if(game)game.add(best.k);remember(id,best.k);best.q.round=id;return best.q;}

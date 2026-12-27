@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Physics 2c1 · Current, voltage &amp; resistance · Class Slides · Cakebread Science</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/lessons/assets/lesson.css">
+<link rel="stylesheet" href="/lessons/tags.css">
+<link rel="stylesheet" href="/lessons/assets/exam-bank.css">
+<style>
+.photo-bare{width:100%;object-fit:cover;border-radius:16px;box-shadow:0 8px 22px rgba(0,0,0,.15);display:block}
+.photo-cut{display:block;max-width:100%;object-fit:contain;mix-blend-mode:multiply;background:transparent;box-shadow:none;border-radius:0}
+.comp-labels{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;text-align:center}
+.comp-labels div{font:800 30px/1.12 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;color:#1e293b}
+.comp-labels span{display:block;font:600 28px/1.15 'Barlow',sans-serif;text-transform:none;color:#475569;margin-top:2px}
+.ps .sn-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.ps .sn-b{font:800 28px/1 'Barlow',Arial,sans-serif;padding:12px 22px;border-radius:12px;border:3px solid #cbd5e1;background:#fff;color:#1e293b;cursor:pointer}
+.ps .sn-b.on{background:#111;color:#fff;border-color:#111}
+.ps .sn-wrap{display:flex;gap:30px;align-items:center;width:100%;max-width:1280px}
+.ps .sn-panel{flex:1.15;background:#fff;border:4px solid #dc2626;border-radius:18px;padding:24px 32px;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.07)}
+.ps .sn-bar{height:34px;background:#e2e8f0;border-radius:10px;overflow:hidden;margin:14px 0}
+.ps .sn-fill{height:100%;transition:width .45s ease,background .45s ease;border-radius:10px}
+.ps .eq-split{display:flex;gap:34px;align-items:center;flex:1;min-height:0}
+.ps .eq-col{flex:1.2;display:flex;flex-direction:column;gap:16px;justify-content:center}
+.ps .eq-vis{flex:0.72;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.ps .cap-txt{font:700 28px/1.2 'Barlow',sans-serif;color:#475569;text-align:center}
+.ps .ep-ex{background:#fff;border-top:7px solid #15803d;border-radius:16px;padding:22px 28px;box-shadow:0 5px 16px rgba(0,0,0,.07);display:flex;flex-direction:column;gap:14px}
+.ps .ep-ex .ep-h{font:900 34px/1.1 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;color:#15803d}
+.ps .ep-ex .ep-step{font:600 32px/1.28 'Barlow',Arial,sans-serif;color:#1e293b}
+.ps .ep-ex .ep-ans{font:900 36px/1.15 'Barlow',Arial,sans-serif;color:#15803d;background:#f0fdf4;padding:10px 18px;border-radius:12px;align-self:flex-start}
+</style>
+</head>
+<body class="subj-physics" data-status="draft" data-updated="2026-12-24" data-topic="physics/2c1" data-deck-ui="v2">
+<div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
+<header class="lhead">
+  <div class="kick">IGCSE Physics · 2 Electricity · Class Slides</div>
+  <h1>2c1 <span>Current, voltage &amp; resistance</span></h1>
+  <div class="navrow"><a href="/lessons/">← All lessons</a><a href="index.html">📖 Revision Notes</a></div>
+</header>
+<div class="stripes"><i style="height:3px;background:var(--acc)"></i><i style="height:8px;background:var(--paper)"></i><i style="height:2px;background:#111"></i></div>
+
+<main class="launcher-wrap">
+  <div class="launcher">
+    <h2>Class Slides</h2>
+    <p>Charge &amp; electric current (Q = It), voltage as energy per coulomb (E = QV), Ohm's law (V = IR), I–V characteristic graphs (resistor, filament lamp, diode), LEDs, LDRs and thermistors. Click <b>Start presentation</b> below, or press <b>F</b> once presenting for full screen.</p>
+    <div class="l-acts">
+      <button type="button" class="l-btn main" id="launchPresent">▶ Start presentation</button>
+      <button type="button" class="l-btn" id="launchOverview">▦ All slides</button>
+      <a class="l-btn" href="index.html">📖 Open Revision Notes</a>
+    </div>
+    <div class="l-meta">Shortcuts while presenting: <b>→ / Space / Click</b> next reveal · <b>Shift+→</b> next slide (all revealed) · <b>G</b> slide overview · <b>B</b> blank screen · <b>F</b> full screen · <b>Esc</b> exit.</div>
+  </div>
+</main>
+
+<div id="qsrc">
+<div class="q" data-type="mc" data-a="3" data-why="Current is the rate of flow of charge — in solid metallic wires, negatively charged electrons flow."><p>What is electric current in a solid metallic wire?</p><ol><li>A flow of positively charged protons</li><li>A flow of neutral atoms</li><li>The voltage stored inside the battery</li><li>The rate of flow of charge — a flow of negatively charged electrons</li></ol></div>
+<div class="q" data-type="mc" data-a="3" data-da="1" data-why="Q = I × t = 3.0 × 20 = 60 C."><p>A current of 3.0 A flows for 20 seconds. How much electric charge passes a point?</p><ol><li>0.15 C</li><li>23 C</li><li>6.7 C</li><li>60 C</li></ol></div>
+<div class="q" data-type="mc" data-a="3" data-why="R = V ÷ I = 12 ÷ 2.0 = 6.0 Ω."><p>A 12 V battery drives a current of 2.0 A through a resistor. What is the resistance?</p><ol><li>24 Ω</li><li>0.17 Ω</li><li>10 Ω</li><li>6.0 Ω</li></ol></div>
+<div class="q" data-type="mc" data-a="3" data-why="Higher current heats the filament — metal ions vibrate faster, causing more electron collisions so resistance rises."><p>Why does the I–V graph of a filament lamp curve flatter at higher voltages?</p><ol><li>The filament gets colder so its resistance drops</li><li>The battery runs out of charge</li><li>A filament lamp only conducts in one direction</li><li>The filament gets hotter so its resistance increases</li></ol></div>
+<div class="q" data-type="mc" data-a="2" data-da="1" data-why="For an LDR, brighter light causes resistance to DECREASE sharply."><p>What happens to the resistance of an LDR when light intensity INCREASES?</p><ol><li>Its resistance increases</li><li>Its resistance stays exactly constant</li><li>Its resistance decreases</li><li>It melts like a fuse</li></ol></div>
+<div class="q" data-type="mc" data-a="1" data-da="1" data-why="E = Q × V = 5.0 × 12 = 60 J."><p>How much energy is transferred when 5.0 C of charge passes through a 12 V lamp?</p><ol><li>2.4 J</li><li>60 J</li><li>17 J</li><li>0.42 J</li></ol></div>
+</div>
+
+<div id="deck-src">
+  <!-- S1: TITLE -->
+  <section class="ps tslide" data-nomatch>
+    <img class="tbg" src="img/p2c-hero.webp" alt="Glowing warm tungsten filament bulbs and copper circuit coils on a dark physics bench">
+    <div class="tbox" style="max-width:780px">
+      <div class="tkick">IGCSE Physics · Topic 2c1</div>
+      <h1>Current, Voltage<br><span class="em">&amp; Resistance</span></h1>
+    </div>
+  </section>
+
+  <!-- S2: WHAT MAKES A CIRCUIT WORK? (2026 GD PHOTO) -->
+  <section class="ps" data-nomatch>
+    <h2>What makes a <span class="em">circuit</span> work?</h2>
+    <div style="display:flex;gap:36px;align-items:center;flex:1;min-height:0">
+      <div style="flex:1.05">
+        <img class="photo-bare" src="img/pptx-bulb-battery.webp" alt="A real glowing filament bulb connected by two crocodile-clip wires to a 9 V battery" style="max-height:500px">
+      </div>
+      <div class="pt-stack" style="flex:0.95;gap:22px">
+        <div class="pt-item" style="--pc:#0284c7"><div class="pt-b">A <b>complete closed loop</b> of metal conductors.</div></div>
+        <div class="pt-item" style="--pc:#15803d" data-s="1"><div class="pt-b">A <b>cell or battery</b> supplies energy to push charge round.</div></div>
+        <div class="pt-item" style="--pc:#d97706" data-s="2"><div class="pt-b">Current transfers energy electrically to the <b>lamp</b>!</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S3: MEET THE COMPONENTS (PHOTO-LED) -->
+  <section class="ps" data-nomatch>
+    <h2>Meet the <span class="em">circuit components</span></h2>
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px">
+      <img class="photo-bare" src="img/p2c1-components.webp" alt="Five real electrical components arranged in a row: fixed carbon resistor, glowing filament lamp, red LED, light-dependent resistor, and black bead thermistor" style="max-height:430px">
+      <div class="comp-labels" data-s="1">
+        <div style="color:#0284c7">Fixed resistor<span>constant R</span></div>
+        <div style="color:#d97706">Filament lamp<span>R rises hot</span></div>
+        <div style="color:#dc2626">LED<span>1-way + glows</span></div>
+        <div style="color:#15803d">LDR<span>light sensor</span></div>
+        <div style="color:#7c3aed">Thermistor<span>temp sensor</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S4: CIRCUIT SYMBOLS -->
+  <section class="ps" data-nomatch>
+    <h2>Standard <span class="em">circuit symbols</span></h2>
+    <div style="flex:1;display:flex;align-items:center">
+      <svg viewBox="0 0 1460 470" style="width:100%;height:auto;display:block" role="img" aria-label="Nine standard IGCSE circuit symbols: cell, ammeter, voltmeter, fixed resistor, variable resistor, filament lamp, LED with outgoing light arrows, LDR with incoming light arrows, and thermistor" font-family="Barlow,Arial,sans-serif">
+        <defs>
+          <marker id="ledA" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker>
+          <marker id="ldrA" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0284c7"/></marker>
+        </defs>
+        <g stroke="#1e293b" stroke-width="6" fill="none" stroke-linecap="round">
+          <line x1="50" y1="85" x2="135" y2="85"/><line x1="135" y1="45" x2="135" y2="125" stroke-width="6"/>
+          <line x1="165" y1="64" x2="165" y2="106" stroke-width="11"/><line x1="165" y1="85" x2="250" y2="85"/>
+          <text x="150" y="170" text-anchor="middle" font-size="28" font-weight="800" fill="#1e293b" stroke="none">Cell (+ long)</text>
+          <line x1="415" y1="85" x2="475" y2="85"/><circle cx="520" cy="85" r="45" fill="#eff6ff" stroke="#0284c7"/>
+          <line x1="565" y1="85" x2="625" y2="85"/>
+          <text x="520" y="87" text-anchor="middle" dominant-baseline="central" font-size="40" font-weight="900" fill="#0284c7" stroke="none">A</text>
+          <text x="520" y="170" text-anchor="middle" font-size="28" font-weight="800" fill="#0284c7" stroke="none">Ammeter (series)</text>
+          <line x1="785" y1="85" x2="845" y2="85"/><circle cx="890" cy="85" r="45" fill="#f0fdf4" stroke="#15803d"/>
+          <line x1="935" y1="85" x2="995" y2="85"/>
+          <text x="890" y="87" text-anchor="middle" dominant-baseline="central" font-size="40" font-weight="900" fill="#15803d" stroke="none">V</text>
+          <text x="890" y="170" text-anchor="middle" font-size="28" font-weight="800" fill="#15803d" stroke="none">Voltmeter (parallel)</text>
+          <line x1="1145" y1="85" x2="1200" y2="85"/><rect x="1200" y="58" width="130" height="54" fill="#fff"/>
+          <line x1="1330" y1="85" x2="1385" y2="85"/>
+          <text x="1265" y="170" text-anchor="middle" font-size="28" font-weight="800" fill="#1e293b" stroke="none">Fixed resistor</text>
+
+          <line x1="35" y1="320" x2="78" y2="320"/><rect x="78" y="295" width="110" height="50" fill="#fff"/>
+          <line x1="188" y1="320" x2="230" y2="320"/>
+          <line x1="88" y1="366" x2="188" y2="270" stroke="#d97706" stroke-width="6"/>
+          <polygon points="198,261 170,270 188,287" fill="#d97706" stroke="none"/>
+          <text x="133" y="420" text-anchor="middle" font-size="27" font-weight="800" fill="#1e293b" stroke="none">Variable resistor</text>
+
+          <line x1="315" y1="320" x2="365" y2="320"/><circle cx="408" cy="320" r="43" fill="#fffbeb" stroke="#d97706"/>
+          <line x1="378" y1="290" x2="438" y2="350" stroke="#d97706"/><line x1="438" y1="290" x2="378" y2="350" stroke="#d97706"/>
+          <line x1="451" y1="320" x2="501" y2="320"/>
+          <text x="408" y="420" text-anchor="middle" font-size="27" font-weight="800" fill="#b45309" stroke="none">Filament lamp</text>
+
+          <line x1="585" y1="320" x2="645" y2="320"/>
+          <polygon points="645,284 645,356 705,320" fill="#fee2e2" stroke="#dc2626"/>
+          <line x1="705" y1="284" x2="705" y2="356" stroke="#dc2626"/>
+          <line x1="705" y1="320" x2="765" y2="320"/>
+          <line x1="686" y1="272" x2="718" y2="240" stroke="#dc2626" stroke-width="5" marker-end="url(#ledA)"/>
+          <line x1="712" y1="284" x2="744" y2="252" stroke="#dc2626" stroke-width="5" marker-end="url(#ledA)"/>
+          <text x="675" y="420" text-anchor="middle" font-size="27" font-weight="800" fill="#dc2626" stroke="none">LED (light out ↗)</text>
+
+          <line x1="855" y1="320" x2="905" y2="320"/>
+          <circle cx="965" cy="320" r="54" fill="#f0f9ff" stroke="#0284c7" stroke-width="4.5"/>
+          <rect x="920" y="298" width="90" height="44" fill="#fff" stroke="#0284c7" stroke-width="5"/>
+          <line x1="1025" y1="320" x2="1075" y2="320"/>
+          <line x1="890" y1="234" x2="922" y2="266" stroke="#0284c7" stroke-width="5" marker-end="url(#ldrA)"/>
+          <line x1="918" y1="224" x2="950" y2="256" stroke="#0284c7" stroke-width="5" marker-end="url(#ldrA)"/>
+          <text x="965" y="420" text-anchor="middle" font-size="27" font-weight="800" fill="#0284c7" stroke="none">LDR (light in ↘)</text>
+
+          <line x1="1165" y1="320" x2="1215" y2="320"/><rect x="1215" y="295" width="120" height="50" fill="#faf5ff" stroke="#7c3aed"/>
+          <line x1="1335" y1="320" x2="1385" y2="320"/>
+          <polyline points="1202,366 1234,366 1318,270" stroke="#7c3aed" stroke-width="6"/>
+          <text x="1275" y="420" text-anchor="middle" font-size="27" font-weight="800" fill="#7c3aed" stroke="none">Thermistor</text>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- S5: WHAT IS ELECTRIC CURRENT? (2026 GD PHOTO) -->
+  <section class="ps" data-nomatch>
+    <h2>What is <span class="em">electric current</span>?</h2>
+    <div style="display:flex;gap:36px;align-items:center;flex:1;min-height:0">
+      <div style="flex:1.1">
+        <img class="photo-bare" src="img/pptx-electric-spark.webp" alt="Bright blue electric spark arcing between two insulated copper wires" style="max-height:470px">
+      </div>
+      <div class="pt-stack" style="flex:0.9;gap:22px">
+        <div class="pt-item" style="--pc:#0284c7"><div class="pt-b">Current (<b><i>I</i></b>) is the <b>rate of flow of electric charge</b>.</div></div>
+        <div class="pt-item" style="--pc:#15803d" data-s="1"><div class="pt-b">Measured in <b>amperes (A)</b> using an ammeter in <b>series</b>.</div></div>
+        <div class="pt-item" style="--pc:#dc2626" data-s="2"><div class="pt-b"><b>1 A</b> = <b>1 coulomb (C)</b> of charge passing every second!</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S6: INSIDE A COPPER WIRE (PARTICLE SVG) -->
+  <section class="ps" data-nomatch>
+    <h2>Inside a <span class="em">metal wire</span></h2>
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px">
+      <svg viewBox="0 0 1440 282" style="width:100%;height:auto;display:block" role="img" aria-label="Close-up inside a copper wire showing fixed positive metal ions and negatively charged electrons drifting from negative to positive terminal" font-family="Barlow,Arial,sans-serif">
+        <defs>
+          <marker id="eAr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0284c7"/></marker>
+          <marker id="cAr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker>
+        </defs>
+        <rect x="130" y="64" width="1180" height="140" rx="22" fill="#fff7ed" stroke="#c2410c" stroke-width="6"/>
+        <text x="70" y="144" text-anchor="middle" font-size="48" font-weight="900" fill="#0284c7">−</text>
+        <text x="1370" y="144" text-anchor="middle" font-size="48" font-weight="900" fill="#dc2626">+</text>
+        <g fill="#fed7aa" stroke="#c2410c" stroke-width="4">
+          <circle cx="260" cy="134" r="32"/><circle cx="460" cy="134" r="32"/><circle cx="660" cy="134" r="32"/>
+          <circle cx="860" cy="134" r="32"/><circle cx="1060" cy="134" r="32"/><circle cx="1220" cy="134" r="32"/>
+        </g>
+        <g font-size="34" font-weight="900" fill="#9a3412" text-anchor="middle" dominant-baseline="central">
+          <text x="260" y="134">+</text><text x="460" y="134">+</text><text x="660" y="134">+</text>
+          <text x="860" y="134">+</text><text x="1060" y="134">+</text><text x="1220" y="134">+</text>
+        </g>
+        <g fill="#0284c7">
+          <circle cx="355" cy="96" r="16"/><circle cx="560" cy="170" r="16"/><circle cx="760" cy="98" r="16"/>
+          <circle cx="965" cy="170" r="16"/><circle cx="1145" cy="98" r="16"/>
+        </g>
+        <g font-size="24" font-weight="900" fill="#fff" text-anchor="middle" dominant-baseline="central">
+          <text x="355" y="96">e⁻</text><text x="560" y="170">e⁻</text><text x="760" y="98">e⁻</text>
+          <text x="965" y="170">e⁻</text><text x="1145" y="98">e⁻</text>
+        </g>
+        <line x1="280" y1="36" x2="640" y2="36" stroke="#0284c7" stroke-width="7" marker-end="url(#eAr)"/>
+        <text x="460" y="22" text-anchor="middle" font-size="25" font-weight="900" fill="#0284c7">Electron flow (− → +)</text>
+        <line x1="1160" y1="230" x2="800" y2="230" stroke="#dc2626" stroke-width="7" marker-end="url(#cAr)"/>
+        <text x="980" y="272" text-anchor="middle" font-size="25" font-weight="900" fill="#dc2626">Conventional current (+ → −)</text>
+      </svg>
+      <div class="rule-strip" data-s="1">In solid metallic wires, current is a flow of <b>negatively charged electrons</b> — protons never move!</div>
+    </div>
+  </section>
+
+  <!-- S7: CHARGE = CURRENT × TIME (DA + 2026 GD PHOTO) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2>Charge: <span class="em"><span class="nt"><i>Q</i> = <i>I</i> × <i>t</i></span></span></h2>
+    <div class="eq-split">
+      <div class="eq-col">
+        <div class="eq-card learn">
+          <div class="eq-words"><span>charge (C) = current (A) × time (s)</span></div>
+          <div class="eq-sym"><i>Q</i> = <i>I</i> × <i>t</i></div>
+        </div>
+        <div class="eq-vars" data-s="1" style="grid-template-columns:1fr">
+          <div style="--vc:#1565c0"><b>Rearranged:</b> <b><i>I</i> = <i>Q</i> ÷ <i>t</i></b> &nbsp;|&nbsp; <b><i>t</i> = <i>Q</i> ÷ <i>I</i></b></div>
+          <div style="--vc:#a85d00"><b>Unit traps:</b> <b>minutes</b> → × 60 s &nbsp;|&nbsp; <b>mA</b> → ÷ 1000 A</div>
+        </div>
+      </div>
+      <div class="eq-vis">
+        <img class="photo-cut" src="img/pptx-power-supply.webp" alt="School laboratory low-voltage AC and DC power supply unit" style="max-height:380px">
+        <div class="cap-txt">Lab d.c. power supply</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S8: WHAT IS VOLTAGE? (2026 GD DAM ANALOGY + BATTERIES) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2>What is <span class="em">voltage</span>?</h2>
+    <div style="display:flex;gap:34px;align-items:center;flex:1;min-height:0">
+      <div style="flex:1.05">
+        <img class="photo-bare" src="img/pptx-hydro-dam.webp" alt="Water plunging down a tall hydroelectric dam spillway, representing electrical potential difference" style="max-height:480px">
+      </div>
+      <div class="pt-stack" style="flex:0.95;gap:20px">
+        <div class="pt-item" style="--pc:#15803d"><div class="pt-b"><b>Voltage (<i>V</i>)</b> is the <b>energy transferred per unit charge</b> passed.</div></div>
+        <div class="pt-item" style="--pc:#0284c7" data-s="1"><div class="pt-b"><b>1 volt = 1 joule per coulomb</b> (1 V = 1 J/C).</div></div>
+        <div class="pt-item" style="--pc:#d97706" data-s="2"><div class="pt-b">Measured with a <b>voltmeter in parallel</b> across a component.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S9: ENERGY E = Q × V (DA + 2026 GD BATTERIES) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2>Energy: <span class="em"><span class="nt"><i>E</i> = <i>Q</i> × <i>V</i></span></span></h2>
+    <div class="eq-split">
+      <div class="eq-col">
+        <div class="eq-card learn">
+          <div class="eq-words"><span>energy (J) = charge (C) × voltage (V)</span></div>
+          <div class="eq-sym"><i>E</i> = <i>Q</i> × <i>V</i></div>
+        </div>
+        <div class="eq-vars" data-s="1" style="grid-template-columns:1fr">
+          <div style="--vc:#1565c0"><b>Rearranged:</b> <b><i>V</i> = <i>E</i> ÷ <i>Q</i></b> &nbsp;|&nbsp; <b><i>Q</i> = <i>E</i> ÷ <i>V</i></b></div>
+          <div style="--vc:#005e22"><b>9 V battery:</b> every <b>1 C</b> of charge transfers <b>9 J</b>!</div>
+        </div>
+      </div>
+      <div class="eq-vis">
+        <img class="photo-cut" src="img/pptx-batteries.webp" alt="Row of everyday 1.5 V AAA, AA, C, D cells and a 9 V rectangular battery" style="max-height:300px">
+        <div class="cap-txt">1.5 V cells vs 9 V battery</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S10: WHAT IS RESISTANCE? (2026 GD RESISTORS + RHEOSTAT) -->
+  <section class="ps" data-nomatch>
+    <h2>What is <span class="em">resistance</span>?</h2>
+    <div style="display:flex;gap:34px;align-items:center;flex:1;min-height:0">
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:14px">
+        <img class="photo-cut" src="img/pptx-resistors.webp" alt="Colour-coded fixed carbon resistors" style="max-height:210px">
+        <img class="photo-cut" src="img/pptx-rheostat.webp" alt="Sliding laboratory variable resistor rheostat" style="max-height:220px">
+      </div>
+      <div class="pt-stack" style="flex:1;gap:22px">
+        <div class="pt-item" style="--pc:#dc2626"><div class="pt-b"><b>Resistance (<i>R</i>)</b> opposes current flow — measured in <b>ohms (Ω)</b>.</div></div>
+        <div class="pt-item" style="--pc:#0284c7" data-s="1"><div class="pt-b">For a fixed voltage, <b>higher resistance → smaller current</b>.</div></div>
+        <div class="pt-item" style="--pc:#d97706" data-s="2"><div class="pt-b">A <b>variable resistor</b> slides to change <i>R</i> and control current smoothly!</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S11: OHM'S LAW V = I × R (2026 GD GEORG OHM) -->
+  <section class="ps" data-nomatch>
+    <h2>Ohm’s law: <span class="em"><span class="nt"><i>V</i> = <i>I</i> × <i>R</i></span></span></h2>
+    <div class="eq-split">
+      <div class="eq-col">
+        <div class="eq-card learn">
+          <div class="eq-words"><span>voltage (V) = current (A) × resistance (Ω)</span></div>
+          <div class="eq-sym"><i>V</i> = <i>I</i> × <i>R</i></div>
+        </div>
+        <div class="eq-vars" data-s="1" style="grid-template-columns:1fr">
+          <div style="--vc:#1565c0"><b>Rearranged:</b> <b><i>I</i> = <i>V</i> ÷ <i>R</i></b> &nbsp;|&nbsp; <b><i>R</i> = <i>V</i> ÷ <i>I</i></b></div>
+          <div style="--vc:#a85d00"><b>Unit traps:</b> <b>kΩ</b> → × 1000 Ω &nbsp;|&nbsp; <b>mA</b> → ÷ 1000 A</div>
+        </div>
+      </div>
+      <div class="eq-vis" style="flex:0.55">
+        <img class="photo-bare" src="img/pptx-georg-ohm.webp" alt="Historical portrait of physicist Georg Simon Ohm" style="max-height:380px;width:auto">
+        <div class="cap-txt">Georg Ohm (1789–1854)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S12: WORKED EXAMPLE — OHM'S LAW (SPLIT FROM OLD S8) -->
+  <section class="ps" data-nomatch>
+    <h2>Worked example: <span class="em">Ohm’s law</span></h2>
+    <div style="display:flex;gap:34px;align-items:center;flex:1;min-height:0">
+      <div class="ep-ex" style="flex:1.25">
+        <div class="ep-h">Worked example <span class="nt">(mA trap)</span></div>
+        <div class="ep-step">A <b>200 Ω</b> resistor carries <b>50 mA</b>. Find the voltage <b><i>V</i></b>.</div>
+        <div class="ep-step" data-s="1">Convert mA → A: <i>I</i> = 50 ÷ 1000 = <b>0.050 A</b></div>
+        <div class="ep-step" data-s="2"><i>V</i> = <i>I</i> × <i>R</i> = 0.050 × 200</div>
+        <div class="ep-ans" data-s="3"><i>V</i> = 10 V</div>
+      </div>
+      <div style="flex:0.75;display:flex;flex-direction:column;align-items:center;gap:12px">
+        <img class="photo-cut" src="img/pptx-resistors.webp" alt="Fixed resistors showing colour bands" style="max-height:300px">
+        <div class="cap-txt">Always convert mA → A first!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S13: YOUR TURN — OHM'S LAW (CLEAN WHITEBOARD DRILL) -->
+  <section class="ps" data-nomatch>
+    <i class="sico wb"></i>
+    <h2>Your turn: <span class="em"><i>V</i> = <i>I</i> × <i>R</i></span></h2>
+    <div class="calc-drill" style="flex:1;justify-content:center">
+      <div class="calc-drill-row" style="--pc:#0284c7">
+        <div class="calc-drill-q"><b>1.</b> <b>2.0 A</b> through <b>6.0 Ω</b>. Find <b><i>V</i></b>.</div>
+        <div class="calc-drill-a" data-s="1"><i>V</i> = 2.0 × 6.0 = <b>12 V</b></div>
+      </div>
+      <div class="calc-drill-row" style="--pc:#15803d">
+        <div class="calc-drill-q"><b>2.</b> <b>12 V</b> across <b>4.0 Ω</b>. Find <b><i>I</i></b>.</div>
+        <div class="calc-drill-a" data-s="2"><i>I</i> = 12 ÷ 4.0 = <b>3.0 A</b></div>
+      </div>
+      <div class="calc-drill-row" style="--pc:#a85d00">
+        <div class="calc-drill-q"><b>3.</b> <b>9.0 V</b> drives <b>300 mA</b>. Find <b><i>R</i></b>.</div>
+        <div class="calc-drill-a" data-s="3">9.0 ÷ 0.30 = <b>30 Ω</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ps" data-nomatch>
+    <h2>In the lab: <span class="em">I–V test bench</span></h2>
+    <div class="row" style="gap:34px;align-items:center;flex:1;min-height:0">
+      <div style="flex:1.14">
+        <img class="photo-bare" src="img/ai-iv-circuit.webp" alt="School physics bench setup showing variable power pack, sliding rheostat, glowing filament lamp, ammeter in series and voltmeter in parallel" style="width:100%;max-height:485px;object-fit:cover;border-radius:16px;box-shadow:0 8px 22px rgba(0,0,0,.16)">
+      </div>
+      <div class="col pt-stack" style="flex:.86;gap:18px">
+        <div class="pt-item" style="--pc:#0284c7"><div class="pt-b"><b>Independent:</b> p.d. <i>V</i> adjusted via <b>rheostat</b> (or variable power pack).</div></div>
+        <div class="pt-item" data-s="1" style="--pc:#15803d"><div class="pt-b"><b>Dependent:</b> current <i>I</i> · Swap component to test <b>resistor, lamp &amp; diode</b>!</div></div>
+      </div>
+    </div>
+    <aside class="t-note"><h4>🧪 Teacher / Technician Prep — Investigating I–V Characteristics (P2.9)</h4><ul><li><b>Bench kit per pair:</b> 0–12 V d.c. power pack (capped at 6 V for 6 V MES bulbs!), 10–15 Ω sliding rheostat, digital ammeter (0–2 A, series) + digital voltmeter (0–20 V, parallel), 10 Ω 5 W wirewound fixed resistor, 6 V 0.06 A or 0.3 A MES filament lamp, and 1N4001 silicon diode with a 22 Ω protective series resistor.</li><li><b>Why digital multimeters beat analogue on diode runs:</b> Students instantly see 0.00 A in reverse bias and the sharp turn-on knee around +0.6 to +0.7 V in forward bias without pegging needles backwards when reversing leads!</li><li><b>Preventing overheating drift on the fixed resistor:</b> Open the switch between readings so the resistor stays at constant temperature and gives a dead-straight Ohmic line through (0, 0).</li></ul></aside>
+  </section>
+
+  <!-- S14: PRACTICAL — INVESTIGATING I-V GRAPHS -->
+  <section class="ps" data-nomatch>
+    <h2>Practical: <span class="em">investigating I–V</span></h2>
+    <div style="display:flex;gap:32px;align-items:center;flex:1">
+      <div style="flex:1.05">
+        <svg viewBox="0 0 640 420" style="width:100%;height:auto;display:block" role="img" aria-label="Test circuit with battery, variable resistor, ammeter in series, component under test, and voltmeter in parallel" font-family="Barlow,Arial,sans-serif">
+          <g stroke="#1e293b" stroke-width="6" fill="none">
+            <polyline points="230,65 80,65 80,335 230,335"/>
+            <polyline points="410,65 560,65 560,335 410,335"/>
+            <line x1="230" y1="65" x2="295" y2="65"/><line x1="295" y1="30" x2="295" y2="100"/>
+            <line x1="322" y1="48" x2="322" y2="82" stroke-width="11"/><line x1="322" y1="65" x2="410" y2="65"/>
+            <circle cx="80" cy="200" r="36" fill="#eff6ff" stroke="#0284c7"/>
+            <rect x="536" y="145" width="48" height="110" fill="#fff"/>
+            <line x1="510" y1="240" x2="608" y2="155" stroke="#d97706"/>
+            <rect x="230" y="308" width="180" height="54" fill="#fffbeb" stroke="#d97706"/>
+            <polyline points="175,335 175,205 282,205" stroke="#15803d"/>
+            <polyline points="465,335 465,205 358,205" stroke="#15803d"/>
+            <circle cx="320" cy="205" r="36" fill="#f0fdf4" stroke="#15803d"/>
+          </g>
+          <text x="80" y="202" text-anchor="middle" dominant-baseline="central" font-size="34" font-weight="900" fill="#0284c7">A</text>
+          <text x="320" y="207" text-anchor="middle" dominant-baseline="central" font-size="34" font-weight="900" fill="#15803d">V</text>
+          <text x="320" y="337" text-anchor="middle" dominant-baseline="central" font-size="25" font-weight="900" fill="#b45309">Component</text>
+          <text x="320" y="24" text-anchor="middle" font-size="24" font-weight="800" fill="#334155">d.c. supply</text>
+          <text x="560" y="122" text-anchor="middle" font-size="22" font-weight="800" fill="#d97706">Var. R</text>
+        </svg>
+      </div>
+      <div class="pt-stack" style="flex:0.95;gap:20px">
+        <div class="pt-item" style="--pc:#0284c7"><div class="pt-b"><b>Ammeter</b> in series measures <i>I</i>; <b>voltmeter</b> in parallel measures <i>V</i>.</div></div>
+        <div class="pt-item" style="--pc:#d97706" data-s="1"><div class="pt-b">Adjust the <b>variable resistor</b> to record pairs of <i>I</i> and <i>V</i>.</div></div>
+        <div class="pt-item" style="--pc:#dc2626" data-s="2"><div class="pt-b"><b>Reverse the battery</b> leads to measure negative <i>V</i> and <i>I</i>!</div></div>
+      </div>
+    </div>
+    <aside class="t-note"><h4>🧪 Teacher / Technician Prep — Circuit Wiring Check</h4><ul><li><b>30-second bench check before power-on:</b> Trace ONE single series loop from (+) → rheostat → ammeter → component → (−), THEN clip the two voltmeter leads piggy-back directly across the component terminals.</li><li><b>Top exam mark:</b> Students must include the <b>variable resistor</b> (or variable d.c. supply) AND state that battery leads are <b>reversed</b> to plot negative <i>V</i> and <i>I</i> quadrants!</li></ul></aside>
+  </section>
+
+  <!-- S15: I-V GRAPH — FIXED RESISTOR -->
+  <section class="ps" data-nomatch>
+    <h2>I–V graph: <span class="em">fixed resistor</span></h2>
+    <div style="display:flex;gap:34px;align-items:center;flex:1">
+      <div style="flex:1">
+        <svg viewBox="0 0 460 360" style="width:100%;height:auto;display:block" role="img" aria-label="Ohmic fixed resistor I-V graph: straight line through origin, steeper line means lower resistance" font-family="Barlow,Arial,sans-serif">
+          <line x1="25" y1="180" x2="435" y2="180" stroke="#64748b" stroke-width="4"/>
+          <line x1="230" y1="20" x2="230" y2="340" stroke="#64748b" stroke-width="4"/>
+          <line x1="65" y1="315" x2="395" y2="45" stroke="#0284c7" stroke-width="7"/>
+          <line x1="120" y1="335" x2="340" y2="25" stroke="#15803d" stroke-width="5" stroke-dasharray="10 8"/>
+          <text x="432" y="168" text-anchor="end" font-size="28" font-weight="900" fill="#334155">V</text>
+          <text x="244" y="38" font-size="28" font-weight="900" fill="#334155">I</text>
+          <text x="348" y="36" text-anchor="middle" font-size="22" font-weight="800" fill="#15803d">Lower R</text>
+          <text x="424" y="96" text-anchor="end" font-size="22" font-weight="800" fill="#0284c7">Higher R</text>
+        </svg>
+      </div>
+      <div class="pt-stack" style="flex:1;gap:22px">
+        <div class="pt-item" style="--pc:#0284c7"><div class="pt-b"><b>Straight line through (0, 0):</b> <i>I</i> is <b>directly proportional</b> to <i>V</i> (constant temp).</div></div>
+        <div class="pt-item" style="--pc:#15803d" data-s="1"><div class="pt-b">Resistance stays <b>constant</b> — an <b>ohmic conductor</b>.</div></div>
+        <div class="pt-item" style="--pc:#7c3aed" data-s="2"><div class="pt-b"><b>Steeper gradient</b> = more current per volt → <b>LOWER resistance</b>!</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S16: HEATING EFFECT IN WIRES (2026 GD REAL PHOTOS) -->
+  <section class="ps" data-nomatch>
+    <h2>Why hot wires <span class="em">resist more</span></h2>
+    <div style="display:flex;gap:30px;align-items:center;flex:1;min-height:0">
+      <div style="flex:1.1;display:flex;flex-direction:column;gap:16px">
+        <img class="photo-bare" src="img/pptx-filament-glow.webp" alt="Close-up of a glowing white-hot tungsten filament inside a light bulb" style="max-height:230px">
+        <img class="photo-bare" src="img/pptx-hot-nichrome.webp" alt="Real glowing orange-hot nichrome resistance wire carrying electric current" style="max-height:230px">
+      </div>
+      <div class="pt-stack" style="flex:0.9;gap:22px">
+        <div class="pt-item" style="--pc:#d97706"><div class="pt-b">Current transfers energy to the wire — the filament gets <b>red hot</b>!</div></div>
+        <div class="pt-item" style="--pc:#dc2626" data-s="1"><div class="pt-b">Hotter metal ions <b>vibrate faster</b> and wider.</div></div>
+        <div class="pt-item" style="--pc:#7c3aed" data-s="2"><div class="pt-b">More collisions with electrons → <b>resistance increases</b>!</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S17: I-V GRAPH — FILAMENT LAMP -->
+  <section class="ps" data-nomatch>
+    <h2>I–V graph: <span class="em">filament lamp</span></h2>
+    <div style="display:flex;gap:34px;align-items:center;flex:1">
+      <div style="flex:1">
+        <svg viewBox="0 0 460 360" style="width:100%;height:auto;display:block" role="img" aria-label="Filament lamp I-V graph: S-shaped curve flattening as voltage increases" font-family="Barlow,Arial,sans-serif">
+          <line x1="25" y1="180" x2="435" y2="180" stroke="#64748b" stroke-width="4"/>
+          <line x1="230" y1="20" x2="230" y2="340" stroke="#64748b" stroke-width="4"/>
+          <path d="M40,280 Q175,274 230,180 Q285,86 420,80" fill="none" stroke="#d97706" stroke-width="8"/>
+          <text x="432" y="168" text-anchor="end" font-size="28" font-weight="900" fill="#334155">V</text>
+          <text x="244" y="38" font-size="28" font-weight="900" fill="#334155">I</text>
+          <text x="360" y="64" text-anchor="middle" font-size="22" font-weight="800" fill="#dc2626">Flatter → R rises!</text>
+        </svg>
+      </div>
+      <div class="pt-stack" style="flex:1;gap:22px">
+        <div class="pt-item" style="--pc:#d97706"><div class="pt-b">S-shaped curve gets <b>flatter</b> at higher <i>V</i> — <b>NOT ohmic</b>!</div></div>
+        <div class="pt-item" style="--pc:#dc2626" data-s="1"><div class="pt-b">Higher current → hotter filament → <b>resistance increases</b>.</div></div>
+        <div class="pt-item" style="--pc:#7c3aed" data-s="2"><div class="pt-b">Symmetrical: reversing the battery gives the <b>same curve</b>!</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S18: DIODES & LEDS (2026 GD REAL PHOTOS, DA) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2>Diodes &amp; <span class="em">LEDs</span></h2>
+    <div style="display:flex;gap:34px;align-items:center;flex:1;min-height:0">
+      <div style="flex:0.95;display:flex;gap:20px;align-items:center;justify-content:center">
+        <div style="flex:1;text-align:center">
+          <img class="photo-cut" src="img/pptx-diode.webp" alt="Real cylindrical black silicon diode with silver cathode band" style="max-height:300px;margin:0 auto">
+          <div class="cap-txt" style="margin-top:8px">Diode</div>
+        </div>
+        <div style="flex:1;text-align:center">
+          <img class="photo-cut" src="img/pptx-leds.webp" alt="Real coloured red, yellow, green and blue light-emitting diodes" style="max-height:300px;margin:0 auto">
+          <div class="cap-txt" style="margin-top:8px">LEDs</div>
+        </div>
+      </div>
+      <div class="pt-stack" style="flex:1.05;gap:22px">
+        <div class="pt-item" style="--pc:#dc2626"><div class="pt-b"><b>Diode:</b> one-way valve — conducts in <b>one direction only</b>!</div></div>
+        <div class="pt-item" style="--pc:#15803d" data-s="1"><div class="pt-b"><b>LED:</b> glows when forward current flows — great indicator lamp.</div></div>
+        <div class="pt-item" style="--pc:#0284c7" data-s="2"><div class="pt-b">Used to convert <b>a.c. → d.c.</b> and protect circuits!</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S19: I-V GRAPH — DIODE & LED (DA) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2>I–V graph: <span class="em">diode &amp; LED</span></h2>
+    <div style="display:flex;gap:34px;align-items:center;flex:1">
+      <div style="flex:1">
+        <svg viewBox="0 0 460 360" style="width:100%;height:auto;display:block" role="img" aria-label="Diode I-V graph: zero current in reverse direction, steep rise above threshold voltage in forward direction" font-family="Barlow,Arial,sans-serif">
+          <line x1="25" y1="265" x2="435" y2="265" stroke="#64748b" stroke-width="4"/>
+          <line x1="230" y1="20" x2="230" y2="340" stroke="#64748b" stroke-width="4"/>
+          <path d="M40,265 L278,265 Q306,262 332,38" fill="none" stroke="#dc2626" stroke-width="8"/>
+          <text x="432" y="252" text-anchor="end" font-size="28" font-weight="900" fill="#334155">V</text>
+          <text x="244" y="38" font-size="28" font-weight="900" fill="#334155">I</text>
+          <text x="125" y="245" text-anchor="middle" font-size="22" font-weight="800" fill="#64748b">Huge R (I = 0)</text>
+          <text x="368" y="88" text-anchor="middle" font-size="22" font-weight="800" fill="#15803d">Low R</text>
+        </svg>
+      </div>
+      <div class="pt-stack" style="flex:1;gap:22px">
+        <div class="pt-item" style="--pc:#64748b"><div class="pt-b"><b>Reverse direction:</b> huge resistance → <b>zero current</b>!</div></div>
+        <div class="pt-item" style="--pc:#15803d" data-s="1"><div class="pt-b"><b>Forward direction:</b> resistance drops sharply above threshold (~0.7 V).</div></div>
+        <div class="pt-item" style="--pc:#dc2626" data-s="2"><div class="pt-b"><b>NOT ohmic:</b> graph is not a straight line through (0, 0).</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ps" data-nomatch><h2>Interactive: DC Circuits &amp; I–V Characteristics Lab</h2><div data-comp="lab-embed" data-src="/interactive/dc-circuits/?embed=1" data-zoom="1.12" data-title="DC Circuits &amp; I–V Characteristics Lab"></div></section>
+
+  <!-- S20: LDR — LIGHT SENSOR (2026 GD REAL PHOTOS, DA) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2>Light sensor: <span class="em">LDR</span></h2>
+    <div style="display:flex;gap:34px;align-items:center;flex:1;min-height:0">
+      <div style="flex:0.95;display:flex;flex-direction:column;gap:14px;align-items:center">
+        <img class="photo-bare" src="img/pptx-street-lights.webp" alt="City street lights glowing automatically at dusk" style="max-height:270px">
+        <div style="display:flex;align-items:center;gap:16px">
+          <img class="photo-cut" src="img/pptx-ldr.webp" alt="Close-up of a real light-dependent resistor photoresistor" style="max-height:145px">
+          <div class="cap-txt" style="text-align:left"><b>LDR</b> switches<br>street lamps ON at dusk!</div>
+        </div>
+      </div>
+      <div style="flex:1.05;display:flex;flex-direction:column;gap:16px">
+        <svg viewBox="0 0 420 220" style="width:100%;height:auto;display:block" role="img" aria-label="LDR graph showing resistance dropping steeply as light intensity increases" font-family="Barlow,Arial,sans-serif">
+          <line x1="56" y1="175" x2="395" y2="175" stroke="#64748b" stroke-width="4"/>
+          <line x1="56" y1="16" x2="56" y2="175" stroke="#64748b" stroke-width="4"/>
+          <path d="M72,28 Q132,146 385,162" fill="none" stroke="#d97706" stroke-width="7"/>
+          <text x="225" y="210" font-size="25" font-weight="800" fill="#334155" text-anchor="middle">Light intensity →</text>
+          <text x="30" y="100" font-size="26" font-weight="900" fill="#334155" text-anchor="middle">R</text>
+        </svg>
+        <div class="rule-strip" data-s="1"><b>Brighter light → resistance DECREASES!</b><br>Darkness → huge resistance.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S21: THERMISTOR — TEMPERATURE SENSOR (2026 GD REAL PHOTOS, DA) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2><span class="em">Thermistors</span> (heat sensors)</h2>
+    <div style="display:flex;gap:34px;align-items:center;flex:1;min-height:0">
+      <div style="flex:0.95;display:flex;flex-direction:column;gap:14px;align-items:center">
+        <img class="photo-bare" src="img/pptx-incubator.webp" alt="Hospital baby incubator using a thermistor to control exact temperature" style="max-height:270px">
+        <div style="display:flex;align-items:center;gap:16px">
+          <img class="photo-cut" src="img/pptx-thermistor.webp" alt="Close-up of a real black bead thermistor" style="max-height:145px">
+          <div class="cap-txt" style="text-align:left"><b>Thermistor</b> monitors<br>incubators, ovens &amp; alarms!</div>
+        </div>
+      </div>
+      <div style="flex:1.05;display:flex;flex-direction:column;gap:16px">
+        <svg viewBox="0 0 420 220" style="width:100%;height:auto;display:block" role="img" aria-label="Thermistor graph showing resistance dropping steeply as temperature increases" font-family="Barlow,Arial,sans-serif">
+          <line x1="56" y1="175" x2="395" y2="175" stroke="#64748b" stroke-width="4"/>
+          <line x1="56" y1="16" x2="56" y2="175" stroke="#64748b" stroke-width="4"/>
+          <path d="M72,28 Q132,146 385,162" fill="none" stroke="#dc2626" stroke-width="7"/>
+          <text x="225" y="210" font-size="25" font-weight="800" fill="#334155" text-anchor="middle">Temperature →</text>
+          <text x="30" y="100" font-size="26" font-weight="900" fill="#334155" text-anchor="middle">R</text>
+        </svg>
+        <div class="rule-strip" data-s="1"><b>Higher temperature → resistance DECREASES!</b><br>(Opposite to a metal filament!)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S22: INTERACTIVE SENSOR LAB (DA + PHOTO) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2>Try it: <span class="em">test a sensor</span></h2>
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:22px">
+      <div class="sn-row nonav" id="snBtns">
+        <button type="button" class="sn-b on" data-k="ldrd">LDR: Dark night</button>
+        <button type="button" class="sn-b" data-k="ldrb">LDR: Bright sun</button>
+        <button type="button" class="sn-b" data-k="thc">Thermistor: Cold</button>
+        <button type="button" class="sn-b" data-k="thh">Thermistor: Hot</button>
+      </div>
+      <div class="sn-wrap">
+        <img class="photo-bare" id="snImg" src="img/pptx-street-lights.webp" alt="Real sensor application photo" style="width:360px;height:260px;flex-shrink:0">
+        <div class="sn-panel" id="snPanel">
+          <div id="snHead" style="font:900 38px/1.1 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;color:#dc2626">RESISTANCE: VERY HIGH (100 kΩ)</div>
+          <div class="sn-bar"><div class="sn-fill" id="snFill" style="width:92%;background:#dc2626"></div></div>
+          <div id="snMsg" style="font:700 29px/1.3 'Barlow',sans-serif;color:#334155">Darkness gives huge LDR resistance — switches <b>street lamps ON</b>!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S23: WHITEBOARDS DRILL — CHARGE & ENERGY (DA, SPLIT & CLEAN) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i><i class="sico wb"></i>
+    <h2>Your turn: <span class="em"><i>Q</i> = <i>It</i> &amp; <i>E</i> = <i>QV</i></span></h2>
+    <div class="calc-drill" style="flex:1;justify-content:center;gap:24px">
+      <div class="calc-drill-row" style="--pc:#a85d00">
+        <div class="calc-drill-q"><b>1.</b> <b>0.50 A</b> flows for <b>4.0 min</b>. Find <b><i>Q</i></b>.</div>
+        <div class="calc-drill-a" data-s="1">0.50 × 240 s = <b>120 C</b></div>
+      </div>
+      <div class="calc-drill-row" style="--pc:#6a1b9a">
+        <div class="calc-drill-q"><b>2.</b> <b>25 C</b> transfers <b>300 J</b>. Find <b><i>V</i></b>.</div>
+        <div class="calc-drill-a" data-s="2">300 ÷ 25 = <b>12 V</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S24: TRUE OR FALSE -->
+  <section class="ps" data-nomatch>
+    <h2>True or false: <span class="em">resistance</span></h2>
+    <div class="tfmid">
+      <div data-comp="tf">
+        <div class="tfi" data-a="f" data-why="In solid metals, negatively charged ELECTRONS flow — protons are fixed inside the nuclei!">Electric current in a copper wire is a flow of positively charged protons.</div>
+        <div class="tfi" data-a="t" data-why="1 volt = 1 joule per coulomb (V = E ÷ Q).">A 12 V battery transfers 12 joules of energy to every 1 coulomb of charge.</div>
+        <div class="tfi" data-a="t" data-why="At constant temperature, I is directly proportional to V so the I–V graph is a straight line through (0, 0).">An ohmic resistor produces a straight-line I–V graph through the origin.</div>
+        <div class="tfi" data-a="f" data-why="As temperature rises, a thermistor's resistance DECREASES (opposite to a metal filament!).">Heating up a thermistor causes its resistance to increase.</div>
+        <div class="tfi" data-a="t" data-why="A diode has very low resistance in the forward direction and huge resistance in reverse.">A diode allows electric current to flow easily in one direction only.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S25: HINGE CHECK -->
+  <section class="ps" data-nomatch>
+    <i class="sico qc"></i>
+    <h2>Check: <span class="em">filament lamp I–V graph</span></h2>
+    <div class="mid" style="font-size:32px;margin-bottom:8px">As voltage across a metal filament lamp increases, its I–V graph bends flatter. Why?</div>
+    <div class="opts hinge" style="grid-template-columns:1fr;gap:12px;font-size:31px">
+      <div class="opt"><b>A</b> <span>The filament cools down so its resistance increases</span></div>
+      <div class="opt correct" data-s="1"><b>B</b> <span>The filament gets hotter, metal ions vibrate more, and resistance increases</span></div>
+      <div class="opt"><b>C</b> <span>Electrons stop carrying negative charge at high voltage</span></div>
+      <div class="opt"><b>D</b> <span>The resistance of a filament lamp drops to zero when bright</span></div>
+    </div>
+    <div class="rule-strip" data-s="1">✓ Hotter wire = lattice ions vibrate more vigorously → more electron collisions → <b>resistance increases</b>!</div>
+  </section>
+
+  <!-- S26–S34: LIVE EXAM BANK (P2c-02, P2c-04, P2c-05) -->
+  <section class="ps" data-nomatch><h2>Exam Q1: <span class="em">I–V characteristics</span></h2><div data-comp="examq" data-id="P2c-02" data-view="question" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: <span class="em">I–V graphs (a)</span></h2><div data-comp="examq" data-id="P2c-02" data-part="a" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><h2>Mark scheme: <span class="em">I–V graphs (b)</span></h2><div data-comp="examq" data-id="P2c-02" data-part="b" data-view="answer" data-nohd="1"></div></section>
+
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Exam Q2: <span class="em">charge &amp; energy</span></h2><div data-comp="examq" data-id="P2c-04" data-view="question" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: <span class="em">charge (a)</span></h2><div data-comp="examq" data-id="P2c-04" data-part="a" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: <span class="em">charge (b)</span></h2><div data-comp="examq" data-id="P2c-04" data-part="b" data-view="answer" data-nohd="1"></div></section>
+
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Exam Q3: <span class="em">sensors &amp; LEDs</span></h2><div data-comp="examq" data-id="P2c-05" data-view="question" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: <span class="em">sensors (a)</span></h2><div data-comp="examq" data-id="P2c-05" data-part="a" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: <span class="em">sensors (b)</span></h2><div data-comp="examq" data-id="P2c-05" data-part="b" data-view="answer" data-nohd="1"></div></section>
+</div>
+
+<script src="/js/diagrams.js"></script>
+<script src="/js/diagq.js"></script>
+<script src="/lessons/assets/phys.js"></script>
+<script src="/lessons/assets/exam-bank.js"></script>
+<script src="/lessons/assets/lesson.js"></script>
+<script>
+(function(){
+  const S = {
+    ldrd: { h:'RESISTANCE: VERY HIGH (100 kΩ)', c:'#dc2626', w:'92%', img:'img/pptx-street-lights.webp', m:'Darkness gives huge LDR resistance — switches <b>street lamps ON</b>!' },
+    ldrb: { h:'RESISTANCE: VERY LOW (200 Ω)',   c:'#15803d', w:'12%', img:'img/pptx-street-lights.webp', m:'Bright daylight drops LDR resistance sharply — switches <b>street lamps OFF</b>!' },
+    thc:  { h:'RESISTANCE: VERY HIGH (50 kΩ)',  c:'#0284c7', w:'88%', img:'img/pptx-incubator.webp',     m:'Cold air gives high thermistor resistance — turns <b>incubator heater ON</b>!' },
+    thh:  { h:'RESISTANCE: VERY LOW (150 Ω)',   c:'#ea580c', w:'14%', img:'img/pptx-incubator.webp',     m:'High temperature drops thermistor resistance — triggers <b>cooling or fire alarm</b>!' }
+  };
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('#snBtns .sn-b');
+    if (!b) return;
+    e.stopPropagation();
+    const sec = b.closest('.ps');
+    sec.querySelectorAll('.sn-b').forEach(x => x.classList.toggle('on', x === b));
+    const it = S[b.dataset.k];
+    const hd = sec.querySelector('#snHead'), fl = sec.querySelector('#snFill'), pan = sec.querySelector('#snPanel');
+    hd.textContent = it.h; hd.style.color = it.c;
+    fl.style.width = it.w; fl.style.background = it.c;
+    pan.style.borderColor = it.c;
+    sec.querySelector('#snImg').src = it.img;
+    sec.querySelector('#snMsg').innerHTML = it.m;
+  });
+})();
+</script>
+</body>
+</html>

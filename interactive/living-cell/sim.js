@@ -1053,7 +1053,9 @@
       if (barUm * pxPerUm >= 62) break;
     }
     var barPx = Math.max(36, Math.min(160, barUm * pxPerUm));
-    var bx = W - barPx - 26, by = W > 980 ? H - 28 : H - 126;
+    var hudBot = document.querySelector('.hud-bottom');
+    var dockTop = hudBot ? hudBot.getBoundingClientRect().top : (H - 110);
+    var bx = W - barPx - 26, by = W > 980 ? H - 28 : Math.max(72, Math.min(H - 126, dockTop - 16));
     ctx.fillStyle = 'rgba(7,18,27,0.72)';
     ctx.beginPath(); ctx.roundRect(bx - 8, by - 22, barPx + 16, 32, 6); ctx.fill();
     ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 2.2;

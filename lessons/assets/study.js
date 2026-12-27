@@ -24,6 +24,13 @@ L.initComps = function(root){
       try{ f(el); }catch(e){ console.error(e); el.textContent = 'Component error: ' + e.message; }
     }
   });
+  $$('[data-dg]', root).forEach(el => {
+    if(el._dgInited || el.querySelector('svg')) return;
+    const D = typeof DG !== 'undefined' ? DG : window.DG;
+    if(!D || typeof D.make !== 'function') return;
+    el._dgInited = true;
+    try{ const d = D.make(el.dataset.dg, el.dataset.hard === '1', el.dataset.seed ? +el.dataset.seed : undefined); if(d && d.svg) el.innerHTML = d.svg; }catch(e){ console.error(e); }
+  });
 };
 
 /* ---------- generic true/false & lightbox gallery (shared across B/C/P so Physics/Chemistry never need bio.js) ---------- */
@@ -49,6 +56,12 @@ if (!L.comps.gallery) L.comps.gallery = el => {
     box.onclick = () => box.remove(); document.body.appendChild(box);
   }));
 };
+addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    const lb = $('.lightbox');
+    if (lb) { e.preventDefault(); lb.remove(); }
+  }
+});
 
 /* ---------- diagram questions (diagq.js) ---------- */
 L.comps.dq = el => {
@@ -399,7 +412,12 @@ function initEndTest(){
       ms: $$('ul li', q).map(li => li.innerHTML),
       tip: ($('.tip', q) || {}).innerHTML
     }));
-  if(!qList.length) return;
+  if(!qList.length){
+    if(hideDa && $$('.q', src).length){
+      out.innerHTML = `<div class="da-step-banner"><span class="tag-pill da">Double Award only</span><span>All end-of-topic test questions in this lesson are Double Award only.</span></div>`;
+    }
+    return;
+  }
   const mcTotal = qList.filter(x => x.type === 'mc').length;
   let got = 0, tried = 0;
 
@@ -729,10 +747,10 @@ function initNotesRead(){
 /* ---------- boot ---------- */
 initSpecLinks();
 buildNav();
+initPractiseLinks();
 initCourse();
 initMicroChecks();
 initEndTest();
-initPractiseLinks();
 initKeyWords();
 initSiteResources();
 initNotesRead();

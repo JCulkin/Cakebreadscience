@@ -240,7 +240,7 @@
         "B2.48"
       ],
       "level": "core",
-      "stimulus": "Gas exchange occurs by diffusion between air in the alveoli and blood flowing through surrounding pulmonary capillaries. At rest, an adult breathes in 8.0 dm³ of air per minute.",
+      "stimulus": "The diagram shows gas exchange between an alveolus and a pulmonary capillary, and the table compares the composition of inspired and expired air. At rest, an adult breathes in 8.0 dm³ of air per minute.",
       "table": {
         "headers": [
           "Gas",
@@ -297,7 +297,8 @@
             "reject": [
               "0.4 without converting dm³ to cm³ (max 1 mark)",
               "1680 cm³ (21% of 8000 cm³)"
-            ]
+            ],
+            "ecf": "Allow ECF for cm³ conversion (×1000) from an incorrect dm³ volume"
           }
         },
         {
@@ -365,13 +366,30 @@
                 "code": "MP2",
                 "text": "Less oxygen reaches blood / muscles for <b>aerobic respiration</b>, releasing less ATP / energy"
               }
+            ],
+            "accept": [
+              "fluid lengthens diffusion path for O2",
+              "less aerobic respiration → less ATP released"
+            ],
+            "ignore": [
+              "harder to breathe without mentioning diffusion"
+            ],
+            "reject": [
+              "respiration means breathing",
+              "less energy is produced / created by cells"
             ]
           }
         }
       ],
       "sa": true,
       "course": "SA+DA",
-      "marks": 7
+      "marks": 7,
+      "diagram": {
+        "source": "dg",
+        "maker": "alveolus",
+        "hard": false,
+        "seed": 1
+      }
     },
     {
       "id": "B2g-04",
@@ -550,6 +568,17 @@
                 "code": "MP2",
                 "text": "<b>Safety:</b> sterilise / disinfect the mouthpiece between users OR breathe gently so indicator is not sucked into the mouth"
               }
+            ],
+            "accept": [
+              "compares inhaled vs exhaled CO2",
+              "sterilise mouthpiece / do not suck in indicator"
+            ],
+            "ignore": [
+              "wear goggles alone without breathing-apparatus precaution"
+            ],
+            "reject": [
+              "inhaled air contains zero carbon dioxide",
+              "Tube J removes all CO2 from the air"
             ]
           }
         },
@@ -576,7 +605,19 @@
                 "code": "MP2",
                 "text": "Higher rate of <b>aerobic respiration</b> in muscle cells produces <b>more CO₂</b> per minute in exhaled air"
               }
-            ]
+            ],
+            "accept": [
+              "changes colour faster / in fewer seconds",
+              "muscles respire faster releasing more CO2"
+            ],
+            "ignore": [
+              "breathing faster alone without linking to respiration/CO2"
+            ],
+            "reject": [
+              "exhaled air becomes 100% carbon dioxide",
+              "heart pumps CO2 straight from lungs to tube"
+            ],
+            "ora": true
           }
         }
       ],
@@ -620,7 +661,8 @@
             ],
             "reject": [
               "(21 ÷ 35) × 100 = 60% (divided by post-exercise rate)"
-            ]
+            ],
+            "ecf": "Allow 1 mark for (21 ÷ 14) × 100 shown clearly"
           }
         },
         {
@@ -676,6 +718,174 @@
       "sa": false,
       "course": "DA",
       "marks": 7
+    },
+    {
+      "id": "B2g-07",
+      "title": "Ventilation pressure–volume data, alveolar exchange and smoking damage",
+      "spec": [
+        "B2.47",
+        "B2.48",
+        "B2.49"
+      ],
+      "level": "stretch",
+      "stimulus": "Sensors recorded the volume of air inside a resting adult’s lungs and the air pressure inside the lungs during one quiet breathing cycle. Atmospheric air pressure outside the body was <b>101.3 kPa</b>.",
+      "table": {
+        "headers": [
+          "Time (s)",
+          "Lung volume (dm³)",
+          "Air pressure inside lungs (kPa)"
+        ],
+        "rows": [
+          [
+            "0.0 (start of breath in)",
+            "2.40",
+            "101.3"
+          ],
+          [
+            "1.0 (mid-inhalation)",
+            "2.72",
+            "101.0"
+          ],
+          [
+            "2.0 (peak inhalation)",
+            "2.95",
+            "101.3"
+          ],
+          [
+            "3.0 (mid-exhalation)",
+            "2.65",
+            "101.6"
+          ],
+          [
+            "4.0 (end of breath out)",
+            "2.40",
+            "101.3"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": [
+            "B2.47"
+          ],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "chain",
+          "marks": 3,
+          "text": "Using the measurements between <b>0.0 s and 1.0 s</b>, explain how muscles of the thorax cause air to flow into the lungs.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>External intercostal muscles contract</b> (pulling the ribcage upwards and outwards) and the <b>diaphragm contracts and flattens</b>",
+                "link": "causing…"
+              },
+              {
+                "code": "MP2",
+                "text": "The <b>volume of the thorax increases</b> (from 2.40 to 2.72 dm³)",
+                "link": "so…"
+              },
+              {
+                "code": "MP3",
+                "text": "Air pressure inside the lungs <b>falls below atmospheric pressure</b> (101.0 kPa vs 101.3 kPa), forcing air down a pressure gradient into the lungs"
+              }
+            ],
+            "reject": [
+              "lungs actively suck air in by contracting"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Calculate",
+          "spec": [
+            "B2.48"
+          ],
+          "sa": true,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 2,
+          "text": "Calculate the <b>volume of air inhaled</b> in this single breath (in <b>dm³</b>), and explain <b>one</b> way alveoli maintain a steep concentration gradient for oxygen diffusion into the blood.",
+          "markScheme": {
+            "rule": "1 mark calculation + 1 mark adaptation (max 2)",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Volume inhaled = 2.95 − 2.40 = <b>0.55 dm³</b> (accept 550 cm³ if unit stated)"
+              },
+              {
+                "code": "MP2",
+                "text": "A <b>rich network of capillaries</b> continually carries oxygenated blood away and brings deoxygenated blood (OR continuous <b>ventilation</b> refreshes oxygen-rich air in alveoli)"
+              }
+            ],
+            "accept": [
+              "550 cm³ (if unit stated)",
+              "continuous ventilation / blood flow keeps O2 gradient steep"
+            ],
+            "ignore": [
+              "alveoli have a large surface area (does not explain gradient)"
+            ],
+            "reject": [
+              "air rushes in first and forces ribs up",
+              "blood stays still inside alveolar capillaries"
+            ],
+            "ecf": "Allow 1 mark for correct subtraction of two valid readings from graph"
+          }
+        },
+        {
+          "label": "c",
+          "command": "Explain",
+          "spec": [
+            "B2.49"
+          ],
+          "sa": false,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "chain",
+          "marks": 3,
+          "text": "Long-term cigarette smoking damages the <b>cilia</b> lining the airways and breaks down the walls between <b>alveoli</b> (emphysema). Explain how both forms of damage reduce a smoker’s stamina during exercise.",
+          "markScheme": {
+            "style": "chain",
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Damaged <b>cilia</b> can no longer sweep mucus and trapped bacteria out of the trachea/bronchi, causing <b>mucus accumulation, narrowed airways and lung infections</b> (chronic bronchitis)",
+                "link": "while…"
+              },
+              {
+                "code": "MP2",
+                "text": "Broken-down alveolar walls fuse into fewer, larger air spaces, greatly <b>reducing the total surface area for gas exchange</b>",
+                "link": "resulting in…"
+              },
+              {
+                "code": "MP3",
+                "text": "Less <b>oxygen diffuses into the blood</b>, limiting <b>aerobic respiration</b> (and ATP release) in working muscles"
+              }
+            ],
+            "accept": [
+              "mucus builds up blocking airways (bronchitis)",
+              "smaller alveolar surface area → less O2 diffused"
+            ],
+            "ignore": [
+              "smoking causes lung cancer (not asked here)"
+            ],
+            "reject": [
+              "tar causes emphysema directly",
+              "cilia absorb oxygen from the alveoli"
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "course": "MIXED",
+      "marks": 8
     }
   ]
 }

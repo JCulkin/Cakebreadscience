@@ -10,7 +10,7 @@
   const emit = () => { W.known = true; subs.forEach(f => { try { f(W); } catch (e) {} }); };
   const within = (p, ms) => window.CBSNet ? CBSNet.within(p, ms) : new Promise((ok, no) => { const t = setTimeout(() => no(new Error('timeout')), ms); Promise.resolve(p).then(v => { clearTimeout(t); ok(v); }, e => { clearTimeout(t); no(e); }); });
   const load = src => new Promise(ok => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = ok; document.head.appendChild(s); });
-  const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  const today = () => { if (window.CBSNet && typeof CBSNet.today === 'function') return CBSNet.today(); const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
   let uid = null;
   const rtGet = path => window.CBSNet ? CBSNet.rtGet(path, 12000) : (window.CBSSchool && CBSSchool.rtGet ? CBSSchool.rtGet(firebase.database(), path, 12000) : within(firebase.database().ref(path).once('value').then(x => x.val()), 12000));
   const FRESH = /^\/(today|work)\b|practice\.html|adventurer-mission\.html/.test(location.pathname);   // pages where work gets done: never trust the cache
@@ -41,10 +41,13 @@
     if (!uid) return;
     const me = uid;
     if (!force) { try { const c = JSON.parse(sessionStorage.getItem(KEY + me) || 'null'); if (c && Date.now() - c.t < 60000) { W.n = c.n; W.late = c.late; emit(); return; } } catch (e) {} }
-    const v = firebase.SDK_VERSION || '9.22.2';
-    if (!firebase.firestore) await load(`https://www.gstatic.com/firebasejs/${v}/firebase-firestore-compat.js`);
-    if (!firebase.database) await load(`https://www.gstatic.com/firebasejs/${v}/firebase-database-compat.js`);
-    if (!firebase.firestore || !firebase.database) return;
+    const hasRest = !!(window.CBSNet && CBSNet.fsGet && CBSNet.rtGet);
+    if (!hasRest) {
+      const v = firebase.SDK_VERSION || '9.22.2';
+      if (!firebase.firestore) await load(`https://www.gstatic.com/firebasejs/${v}/firebase-firestore-compat.js`);
+      if (!firebase.database) await load(`https://www.gstatic.com/firebasejs/${v}/firebase-database-compat.js`);
+      if (!firebase.firestore || !firebase.database) return;
+    }
     try {
       const [ud, as] = await Promise.all([window.CBSNet ? CBSNet.fsGet('users', me, 6000) : within(firebase.firestore().collection('users').doc(me).get(), 6000), rtGet('school/assign')]);
       if (me !== uid) return;

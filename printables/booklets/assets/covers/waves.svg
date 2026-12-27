@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" width="800" height="300" role="img" aria-label="Physics waves motif: transverse wave and glass prism refraction">
+  <g fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round" opacity="0.35">
+    <!-- Transverse wave (P3.2) -->
+    <g transform="translate(458,92)">
+      <line x1="0" y1="56" x2="156" y2="56" stroke-width="2.6" stroke-dasharray="6 6"/>
+      <path d="M 4 56 C 22 2, 40 2, 58 56 C 76 110, 94 110, 112 56 C 130 2, 148 2, 156 56" stroke-width="5"/>
+    </g>
+    <!-- Glass prism refraction (P3.17) -->
+    <g transform="translate(632,74)">
+      <polygon points="64,12 12,138 116,138" stroke-width="4.6"/>
+      <line x1="-18" y1="92" x2="36" y2="80" stroke-width="4.2"/>
+      <line x1="36" y1="80" x2="92" y2="86" stroke-width="3.6"/>
+      <line x1="92" y1="86" x2="142" y2="108" stroke-width="4.2"/>
+      <line x1="92" y1="86" x2="140" y2="126" stroke-width="3" stroke-dasharray="5 5"/>
+    </g>
+  </g>
+</svg>

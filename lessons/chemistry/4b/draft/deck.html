@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Chemistry 4b · Crude oil · Class Slides · Cakebread Science</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/lessons/assets/lesson.css">
+<link rel="stylesheet" href="/lessons/tags.css">
+<link rel="stylesheet" href="/lessons/assets/exam-bank.css">
+<style>
+.photo-bare{width:100%;object-fit:cover;border-radius:16px;box-shadow:0 8px 22px rgba(0,0,0,.15);display:block}
+.photo-cut{display:block;max-width:100%;object-fit:contain;mix-blend-mode:multiply;background:transparent;box-shadow:none;border-radius:0}
+.ps .cap-txt{font:700 28px/1.2 'Barlow',sans-serif;color:#475569;text-align:center}
+.ps .frac-list{display:flex;flex-direction:column;gap:10px;justify-content:center}
+.ps .fstrip{display:flex;align-items:center;gap:14px;background:#fff;border-left:8px solid var(--fc,#c8001e);border-radius:12px;padding:10px 18px;box-shadow:0 3px 10px rgba(0,0,0,.05);font:600 30px/1.2 'Barlow',Arial,sans-serif;color:#222}
+.ps .fstrip b{color:var(--fc,#c8001e);min-width:225px;font-weight:800}
+.ps .step-pills{display:flex;flex-direction:column;gap:16px;justify-content:center}
+.ps .sp{display:flex;align-items:center;gap:16px;font:600 31px/1.25 'Barlow',Arial,sans-serif;color:#222}
+.ps .sp i{flex:0 0 46px;height:46px;border-radius:50%;background:var(--sc,#c8001e);color:#fff;font:900 31px/46px 'Barlow',Arial,sans-serif;text-align:center;font-style:normal}
+.ps .sd-bar{display:grid;grid-template-columns:220px 1fr;align-items:center;gap:18px;font:700 30px/1.2 'Barlow',Arial,sans-serif}
+.ps .bar-track{background:#f1efe8;border-radius:10px;height:40px;overflow:hidden}
+.ps .bar-fill{height:100%;border-radius:10px;display:flex;align-items:center;padding-left:16px;color:#fff;font:800 28px/40px 'Barlow Condensed',Arial Narrow,sans-serif;letter-spacing:.02em}
+.ps .rx-pills{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:nowrap}
+.ps .rp{display:inline-flex;align-items:center;padding:10px 18px;border-radius:14px;font:900 32px/1.08 'Barlow',Arial,sans-serif;border:4px solid #111;box-shadow:0 4px 0 rgba(17,17,17,.14)}
+.ps .rp-op{font:900 38px/1 'Barlow',Arial,sans-serif;color:#111}
+.ps .rp-long{background:#e2e8f0;color:#0f172a;border-color:#334155}
+.ps .rp-short{background:#dbeafe;color:#1e3a8a;border-color:#1d4ed8}
+.ps .rp-ene{background:#dcfce7;color:#14532d;border-color:#15803d}
+.ps .rp-o2{background:#fee2e2;color:#991b1b;border-color:#dc2626}
+.ps .rp-co2{background:#ffedd5;color:#9a3412;border-color:#ea580c}
+.ps .rp-h2o{background:#e0f2fe;color:#075985;border-color:#0284c7}
+.ps .ex-block{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%}
+.ps .ex-bar{position:relative;display:flex;align-items:center;justify-content:center;width:100%}
+.ps .ex-formula{font:800 36px/1.25 'Barlow',Arial,sans-serif;color:#111;text-align:center;min-height:46px}
+.ps .ex-formula .eq{font-weight:900;color:#0f172a;margin-right:16px;padding-right:16px;border-right:3px solid #cbd5e1}
+.ps .ex-formula .note{font-weight:700;color:#475569}
+.ps .ex-btn{position:absolute;right:0;top:50%;transform:translateY(-50%);font:700 28px/1 'Barlow',Arial,sans-serif;padding:9px 14px;border-radius:10px;border:2px dashed #cbd5e1;background:transparent;color:#64748b;cursor:pointer;opacity:.68;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.ps .ex-btn:hover{opacity:1;border-color:#94a3b8;color:#1e293b;background:rgba(255,255,255,.7)}
+.ps .f6-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;flex:1;align-items:center}
+.ps .f6-col{display:flex;flex-direction:column;gap:6px;text-align:center}
+.ps .f6-col img{width:100%;height:170px;object-fit:cover;border-radius:14px;box-shadow:0 5px 14px rgba(0,0,0,.14)}
+.ps .f6-col b{font:900 28px/1.05 'Barlow Condensed',Arial Narrow,sans-serif;text-transform:uppercase;color:var(--fc,#111)}
+</style>
+</head>
+<body class="subj-chemistry" data-status="draft" data-updated="2026-12-24" data-topic="chemistry/4b" data-deck-ui="v2">
+<div class="stripes"><i style="height:4px;background:var(--acc)"></i><i style="height:2px;background:#111"></i><i style="height:16px;background:var(--acc)"></i><i style="height:3px;background:#111"></i><i style="height:2px;background:var(--acc)"></i></div>
+<header class="lhead">
+  <div class="kick">IGCSE Chemistry · 4 Organic chemistry · Class Slides</div>
+  <h1>4b <span>Crude oil</span></h1>
+  <div class="navrow"><a href="/lessons/">← All lessons</a><a href="index.html">📖 Revision Notes</a></div>
+</header>
+<div class="stripes"><i style="height:3px;background:var(--acc)"></i><i style="height:8px;background:var(--paper)"></i><i style="height:2px;background:#111"></i></div>
+
+<main class="launcher-wrap">
+  <div class="launcher">
+    <h2>Class Slides</h2>
+    <p>Crude oil as a mixture of hydrocarbons, industrial fractional distillation, the six fractions and trends in colour, viscosity and boiling point, complete and incomplete combustion, carbon monoxide, oxides of nitrogen, sulfur dioxide, acid rain, and catalytic cracking. Click <b>Start presentation</b> below, or press <b>F</b> once presenting for full screen.</p>
+    <div class="l-acts">
+      <button type="button" class="l-btn main" id="launchPresent">▶ Start presentation</button>
+      <button type="button" class="l-btn" id="launchOverview">▦ All slides</button>
+      <a class="l-btn" href="index.html">📖 Open Revision Notes</a>
+    </div>
+    <div class="l-meta">Shortcuts while presenting: <b>→ / Space / Click</b> next reveal · <b>Shift+→</b> next slide (all revealed) · <b>G</b> slide overview · <b>B</b> blank screen · <b>F</b> full screen · <b>Esc</b> exit.</div>
+  </div>
+</main>
+
+<div id="qsrc">
+<div class="q" data-type="mc" data-a="1" data-why="Crude oil is a physical mixture of many different hydrocarbons (compounds of H and C only)."><p>What is crude oil?</p><ol><li>A single pure hydrocarbon compound</li><li>A mixture of many different hydrocarbons</li><li>A mixture of water and coal</li><li>An ionic compound of carbon and oxygen</li></ol></div>
+<div class="q" data-type="mc" data-a="3" data-da="1" data-why="Shortest-chain hydrocarbons have the lowest boiling points, so they rise and condense near the cool top of the column."><p>Where in a fractionating column do the shortest-chain hydrocarbons condense and leave?</p><ol><li>Near the hot bottom — they have the highest boiling points</li><li>In the furnace before entering the column</li><li>They do not condense anywhere in the column</li><li>Near the cool top — they have the lowest boiling points</li></ol></div>
+<div class="q" data-type="mc" data-a="3" data-why="Kerosene is used as aircraft (jet) fuel."><p>Which fraction from crude oil is used as aircraft fuel?</p><ol><li>Bitumen</li><li>Fuel oil</li><li>Refinery gases</li><li>Kerosene</li></ol></div>
+<div class="q" data-type="mc" data-a="3" data-why="Longer chains down the column have stronger intermolecular forces: higher boiling point, darker colour, and higher viscosity."><p>Going DOWN the fractionating column (longer chains), how do boiling point, colour and viscosity change?</p><ol><li>Lower boiling point, paler colour, less viscous</li><li>Higher boiling point, paler colour, less viscous</li><li>Lower boiling point, darker colour, more viscous</li><li>Higher boiling point, darker colour, more viscous</li></ol></div>
+<div class="q" data-type="mc" data-a="3" data-why="CO binds strongly to haemoglobin in red blood cells, reducing the blood's capacity to transport oxygen."><p>Why is carbon monoxide (CO) poisonous to humans?</p><ol><li>It dissolves in rainwater to form acid rain</li><li>It freezes water inside the lungs</li><li>It turns blood into solid carbon soot</li><li>It binds to haemoglobin in red blood cells, reducing oxygen transport</li></ol></div>
+<div class="q" data-type="mc" data-a="2" data-why="High temperatures inside car engines allow nitrogen and oxygen from the air to react together."><p>How are oxides of nitrogen formed inside a car engine?</p><ol><li>Nitrogen impurities inside petrol burn with carbon</li><li>Catalytic converters inject nitrogen dioxide into exhausts</li><li>High engine temperatures cause nitrogen and oxygen from the air to react</li><li>Crude oil contains nitric acid</li></ol></div>
+<div class="q" data-type="mc" data-a="0" data-why="Sulfur dioxide (SO₂) and oxides of nitrogen (NOₓ) dissolve in rainwater to form acid rain."><p>Which two pollutants dissolve in rainwater to cause acid rain?</p><ol><li>Sulfur dioxide and oxides of nitrogen</li><li>Carbon monoxide and methane</li><li>Oxygen and nitrogen</li><li>Steam and hydrogen</li></ol></div>
+<div class="q" data-type="mc" data-a="0" data-da="1" data-why="Catalytic cracking uses a silica or alumina catalyst at 600–700 °C."><p>What are the industrial conditions for catalytic cracking?</p><ol><li>Silica or alumina catalyst at 600–700 °C</li><li>Iron catalyst at 100 °C</li><li>Water and UV light at room temperature</li><li>Copper catalyst at 20 °C</li></ol></div>
+</div>
+
+<div id="deck-src">
+  <!-- S1: TITLE -->
+  <section class="ps tslide" data-nomatch>
+    <img class="tbg" src="img/c4b-hero.webp" alt="Industrial oil refinery and tall fractionating columns illuminated at twilight">
+    <div class="tbox" style="left:56px;right:auto;max-width:600px">
+      <div class="tkick">IGCSE Chemistry · Topic 4b</div>
+      <h1>Crude<br><span class="em">Oil</span></h1>
+    </div>
+  </section>
+
+  <!-- S2: WHAT IS CRUDE OIL? (2026 GD REAL PHOTOS!) -->
+  <section class="ps" data-nomatch>
+    <h2>What is <span class="em">crude oil</span>?</h2>
+    <div style="display:flex;gap:34px;align-items:center;flex:1;min-height:0">
+      <div style="flex:1.1;display:flex;flex-direction:column;gap:14px">
+        <img class="photo-bare" src="img/pptx-crude-hands.webp" alt="Thick black raw crude oil scooped in hands" style="max-height:235px">
+        <img class="photo-bare" src="img/pptx-pumpjack.webp" alt="Oil well pumpjack extracting crude oil from underground rock" style="max-height:235px">
+      </div>
+      <div class="pt-stack" style="flex:0.9;gap:22px">
+        <div class="pt-item" style="--pc:#c8001e"><div class="pt-b"><b>Crude oil</b> is a <b>mixture</b> of many different <b>hydrocarbons</b>.</div></div>
+        <div class="pt-item" style="--pc:#0284c7" data-s="1"><div class="pt-b">Formed over millions of years from buried marine organisms.</div></div>
+        <div class="pt-item" style="--pc:#d97706" data-s="2"><div class="pt-b"><b>Fuel:</b> a substance that, when burned, <b>releases heat energy</b>!</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S3: FRACTIONAL DISTILLATION PROCESS (DA ONLY) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2><span class="em">Fractional</span> distillation</h2>
+    <div class="row" style="flex:1;align-items:center;gap:28px">
+      <div style="flex:.62;text-align:center">
+        <img class="photo-cut" src="img/c4b-column.webp" alt="Industrial fractional distillation column with furnace at bottom left and six outlets on right" style="max-height:530px;margin:0 auto">
+      </div>
+      <div class="step-pills" style="flex:1.15">
+        <div class="sp" style="--sc:#dc2626"><i>1</i><span><b>Heated in a furnace</b> so most hydrocarbons evaporate.</span></div>
+        <div class="sp" style="--sc:#ea580c" data-s="1"><i>2</i><span>Hot at the <b>bottom</b>, getting <b>cooler going up</b>.</span></div>
+        <div class="sp" style="--sc:#0284c7" data-s="2"><i>3</i><span><b>Short chains</b> (low BP) rise &amp; condense near the <b>TOP</b>.</span></div>
+        <div class="sp" style="--sc:#475569" data-s="3"><i>4</i><span><b>Long chains</b> (high BP) condense near the <b>BOTTOM</b>.</span></div>
+      </div>
+    </div>
+    <aside class="t-note">Fixes the reversed bullet from PPTX S8: short chains condense at the COOL TOP; long chains condense at the HOT BOTTOM.</aside>
+  </section>
+
+  <!-- S4: THE SIX MAIN FRACTIONS (REAL 2026 GD PHOTO GRID!) -->
+  <section class="ps" data-nomatch>
+    <h2>The six <span class="em">crude oil fractions</span></h2>
+    <div class="f6-grid">
+      <div class="f6-col" style="--fc:#0284c7"><img src="img/pptx-gas-ring.webp" alt="Blue gas cooking stove"><b>1. Refinery gases · Cooking</b></div>
+      <div class="f6-col" style="--fc:#0d9488"><img src="img/pptx-city-traffic.webp" alt="Cars in city traffic"><b>2. Gasoline · Cars</b></div>
+      <div class="f6-col" style="--fc:#ca8a04"><img src="img/pptx-jet-plane.webp" alt="Passenger jet aircraft"><b>3. Kerosene · Jets</b></div>
+      <div class="f6-col" style="--fc:#ea580c" data-s="1"><img src="img/pptx-diesel-jar.webp" alt="Amber diesel fuel sample"><b>4. Diesel · Lorries &amp; buses</b></div>
+      <div class="f6-col" style="--fc:#991b1b" data-s="1"><img src="img/pptx-container-ship.webp" alt="Giant ocean container ship"><b>5. Fuel oil · Ships</b></div>
+      <div class="f6-col" style="--fc:#1f2937" data-s="1"><img src="img/pptx-bitumen-road.webp" alt="Black bitumen asphalt road surfacing"><b>6. Bitumen · Roads &amp; roofs</b></div>
+    </div>
+    <aside class="t-note">Memory hook top-to-bottom: "Really Good Kids Don't Fail Biology" (Refinery gases, Gasoline, Kerosene, Diesel, Fuel oil, Bitumen).</aside>
+  </section>
+
+  <!-- S5: REAL FRACTIONS — COLOUR & VISCOSITY PHOTO -->
+  <section class="ps" data-nomatch>
+    <h2>Trends down the <span class="em">column</span></h2>
+    <div style="flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:14px">
+      <img class="photo-cut" src="img/c4b-vials.webp" alt="Five glass vials showing crude oil fractions from water-clear petrol through amber diesel to black bitumen" style="max-height:375px;margin:0 auto">
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:12px;text-align:center;font:800 28px/1.15 'Barlow',sans-serif">
+        <div style="color:#0284c7">Gasoline<br><span style="font-weight:600;color:#475569">clear, runny</span></div>
+        <div style="color:#ca8a04">Kerosene<br><span style="font-weight:600;color:#475569">pale yellow</span></div>
+        <div style="color:#ea580c">Diesel<br><span style="font-weight:600;color:#475569">amber</span></div>
+        <div style="color:#78350f">Fuel oil<br><span style="font-weight:600;color:#475569">dark, thick</span></div>
+        <div style="color:#111">Bitumen<br><span style="font-weight:600;color:#475569">black tar</span></div>
+      </div>
+      <div class="rule-strip" data-s="1">Longer chains = stronger <b>intermolecular forces</b> → <b>higher BP, darker, more viscous</b>!</div>
+    </div>
+  </section>
+
+  <!-- S6: QUICK CHECK 1 — FRACTIONAL DISTILLATION -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <i class="sico qc"></i>
+    <h2>Check: <span class="em">fractionating column</span></h2>
+    <div class="mid" style="font-size:32px;margin-bottom:8px">Where does <b>gasoline (petrol)</b> condense compared with <b>fuel oil</b>, and why?</div>
+    <div class="opts hinge" style="grid-template-columns:1fr;gap:10px;font-size:31px">
+      <div class="opt"><b>A</b> <span>Lower down — because short chains have higher boiling points</span></div>
+      <div class="opt correct" data-s="1"><b>B</b> <span>Higher up — because short chains have lower boiling points</span></div>
+      <div class="opt"><b>C</b> <span>Lower down — because short chains are darker and more viscous</span></div>
+      <div class="opt"><b>D</b> <span>At the exact same level — all hydrocarbons boil at 100 °C</span></div>
+    </div>
+    <div class="rule-strip" data-s="1">✓ Hot bottom, cool top: short chains rise higher before reaching their <b>lower boiling point</b>!</div>
+  </section>
+
+  <!-- S7: COMPLETE VS INCOMPLETE FLAMES (2026 GD 4-FLAME PHOTO!) -->
+  <section class="ps" style="background:#0a0b0e;color:#fff" data-nomatch>
+    <h2 style="color:#fff">Two ways to <span class="em" style="color:#38bdf8">burn</span> a fuel</h2>
+    <div style="flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:16px">
+      <img src="img/pptx-four-flames.webp" alt="Four Bunsen flames ranging from smoky yellow incomplete combustion to clean blue complete combustion" style="width:100%;max-height:460px;object-fit:contain">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px;text-align:center;font:800 32px/1.2 'Barlow',sans-serif" data-s="1">
+        <div style="color:#fbbf24">Limited O<sub>2</sub> → Incomplete (soot &amp; CO)</div>
+        <div style="color:#38bdf8">Plenty of O<sub>2</sub> → Complete (CO<sub>2</sub> + H<sub>2</sub>O)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S8: COMPLETE COMBUSTION (PILL-SWAP STANDARD) -->
+  <section class="ps" data-nomatch>
+    <h2><span class="em">Complete</span> combustion</h2>
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:28px">
+      <div class="ex-block" data-ex-idx="0">
+        <div class="ex-bar">
+          <div class="rx-pills">
+            <span class="rp rp-short" data-slot="a">hydrocarbon</span>
+            <span class="rp-op">+</span>
+            <span class="rp rp-o2" data-slot="b">oxygen (plenty)</span>
+            <span class="rp-op">→</span>
+            <span class="rp rp-co2" data-slot="c">carbon dioxide</span>
+            <span class="rp-op">+</span>
+            <span class="rp rp-h2o" data-slot="d">water</span>
+          </div>
+          <button type="button" class="ex-btn nonav" data-ex-cycle="comb" title="Cycle example">↻ Example</button>
+        </div>
+        <div class="ex-formula"><span class="note">Clean blue flame · highly exothermic (releases maximum energy).</span></div>
+      </div>
+      <div class="pt-item" style="--pc:#0284c7" data-s="1"><div class="pt-b">Only <b>two products:</b> <b>CO<sub>2</sub></b> and <b>H<sub>2</sub>O</b> (no CO or soot).</div></div>
+    </div>
+  </section>
+
+  <!-- S9: INCOMPLETE COMBUSTION (2026 GD REAL SOOT & SMOKE PHOTOS!) -->
+  <section class="ps" data-nomatch>
+    <h2><span class="em">Incomplete</span> combustion</h2>
+    <div style="display:flex;gap:34px;align-items:center;flex:1;min-height:0">
+      <div style="flex:0.82;display:flex;flex-direction:column;gap:14px;align-items:center">
+        <img class="photo-bare" src="img/pptx-truck-smoke.webp" alt="Diesel lorry emitting thick black carbon soot smoke" style="max-height:230px">
+        <img class="photo-cut" src="img/pptx-soot-hands.webp" alt="Hands stained black with solid carbon soot" style="max-height:200px">
+      </div>
+      <div class="pt-stack" style="flex:1.18;gap:20px">
+        <div class="pt-item" style="--pc:#d97706"><div class="pt-b">Occurs when <b>oxygen is limited</b> (faulty boilers / engines).</div></div>
+        <div class="pt-item" style="--pc:#dc2626" data-s="1"><div class="pt-b">Toxic <b>CO</b>: <b>2CH<sub>4</sub> + 3O<sub>2</sub> → 2CO + 4H<sub>2</sub>O</b></div></div>
+        <div class="pt-item" style="--pc:#334155" data-s="2"><div class="pt-b">Black <b>soot (C)</b>: <b>CH<sub>4</sub> + O<sub>2</sub> → C + 2H<sub>2</sub>O</b></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S10: CARBON MONOXIDE & HAEMOGLOBIN (3D PDB VISUAL!) -->
+  <section class="ps" data-nomatch>
+    <h2>Why <span class="em">carbon monoxide</span> kills</h2>
+    <div style="display:flex;gap:36px;align-items:center;flex:1;min-height:0">
+      <div style="flex:0.85;text-align:center">
+        <img class="photo-cut" src="/lessons/assets/molecules/pdb/haemoglobin.webp" alt="3D molecular structure of haemoglobin protein" style="max-height:430px;margin:0 auto">
+        <div class="cap-txt" style="color:#991b1b;margin-top:6px">Haemoglobin (red blood cells)</div>
+      </div>
+      <div class="pt-stack" style="flex:1.15;gap:22px">
+        <div class="pt-item" style="--pc:#dc2626"><div class="pt-b"><b>CO</b> is <b>colourless and odourless</b> — invisible killer!</div></div>
+        <div class="pt-item" style="--pc:#7c3aed" data-s="1"><div class="pt-b">Binds tightly to <b>haemoglobin</b>, blocking oxygen.</div></div>
+        <div class="pt-item" style="--pc:#0284c7" data-s="2"><div class="pt-b"><b>Reduces the blood’s capacity to transport oxygen</b>!</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S11: OXIDES OF NITROGEN (2026 GD REAL TRAFFIC EXHAUST!) -->
+  <section class="ps" data-nomatch>
+    <h2>Hot engines: <span class="em">nitrogen oxides</span></h2>
+    <div style="display:flex;gap:34px;align-items:center;flex:1;min-height:0">
+      <div style="flex:0.95">
+        <img class="photo-bare" src="img/pptx-exhaust-traffic.webp" alt="Cars stuck in traffic emitting exhaust fumes containing oxides of nitrogen" style="max-height:420px">
+      </div>
+      <div class="pt-stack" style="flex:1.05;gap:18px">
+        <div class="pt-item" style="--pc:#7c3aed"><div class="pt-b">High engine temperatures force <b>N<sub>2</sub> + O<sub>2</sub> from AIR</b> to react!</div></div>
+        <div class="pt-item" style="--pc:#c8001e" data-s="1"><div class="pt-b">Forms <b>NO</b> &amp; <b>NO<sub>2</sub></b> (oxides of nitrogen): <b>N<sub>2</sub> + O<sub>2</sub> → 2NO</b></div></div>
+        <div class="trap-box" data-s="2"><div><b>⚠ TRAP:</b> Comes from <b>AIR</b> in the engine — NOT from petrol!</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S12: SULFUR DIOXIDE & ACID RAIN (2026 GD REAL DEAD FOREST + STATUE!) -->
+  <section class="ps" data-nomatch>
+    <h2>Sulfur dioxide &amp; <span class="em">acid rain</span></h2>
+    <div style="display:flex;gap:34px;align-items:center;flex:1;min-height:0">
+      <div style="flex:1.05;display:flex;flex-direction:column;gap:14px">
+        <img class="photo-bare" src="img/pptx-acid-forest.webp" alt="Dead pine trees killed by acid rain" style="max-height:225px">
+        <img class="photo-bare" src="img/c4b-acid-rain.webp" alt="Weathered limestone statue damaged by acid rain" style="max-height:225px">
+      </div>
+      <div class="pt-stack" style="flex:0.95;gap:18px">
+        <div class="pt-item" style="--pc:#ca8a04"><div class="pt-b"><b>Sulfur impurities</b> in fossil fuels burn: <b>S + O<sub>2</sub> → SO<sub>2</sub></b></div></div>
+        <div class="pt-item" style="--pc:#7c3aed" data-s="1"><div class="pt-b"><b>SO<sub>2</sub></b> &amp; <b>NO<sub>x</sub></b> dissolve in rainwater → <b>acid rain</b>!</div></div>
+        <div class="pt-item" style="--pc:#c8001e" data-s="2"><div class="pt-b">Kills trees &amp; fish · erodes limestone &amp; corrodes metal!</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S13: QUICK CHECK 2 — POLLUTANTS HINGE -->
+  <section class="ps" data-nomatch>
+    <i class="sico qc"></i>
+    <h2>Check: <span class="em">fuel pollutants</span></h2>
+    <div class="mid" style="font-size:32px;margin-bottom:8px">Where do the oxides of nitrogen in a petrol car’s exhaust come from?</div>
+    <div class="opts hinge" style="grid-template-columns:1fr;gap:10px;font-size:31px">
+      <div class="opt"><b>A</b> <span>Nitrogen atoms inside the hydrocarbon fuel molecules burning</span></div>
+      <div class="opt correct" data-s="1"><b>B</b> <span>Nitrogen and oxygen from the air reacting at high engine temperatures</span></div>
+      <div class="opt"><b>C</b> <span>Sulfur impurities reacting with rainwater inside the exhaust pipe</span></div>
+      <div class="opt"><b>D</b> <span>Incomplete combustion of petrol when oxygen is limited</span></div>
+    </div>
+    <div class="rule-strip" data-s="1">✓ High engine temperatures force <b>N<sub>2</sub> + O<sub>2</sub> from air</b> to react!</div>
+  </section>
+
+  <!-- S14: WHY DO WE NEED CRACKING? (DA) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2>Why do we need <span class="em">cracking</span>?</h2>
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:26px">
+      <div style="display:flex;flex-direction:column;gap:20px">
+        <div class="sd-bar">
+          <span>Short (petrol)</span>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div class="bar-track"><div class="bar-fill" style="width:32%;background:#64748b">SUPPLY: LOW</div></div>
+            <div class="bar-track"><div class="bar-fill" style="width:92%;background:#15803d">DEMAND: HUGE!</div></div>
+          </div>
+        </div>
+        <div class="sd-bar" data-s="1">
+          <span>Long (fuel oil)</span>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div class="bar-track"><div class="bar-fill" style="width:86%;background:#64748b">SUPPLY: HIGH</div></div>
+            <div class="bar-track"><div class="bar-fill" style="width:28%;background:#dc2626">DEMAND: LOW</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="pt-item" style="--pc:#c8001e" data-s="2">
+        <div class="pt-b"><b>Cracking</b> snaps surplus <b>long alkanes</b> into useful <b>petrol</b> + <b>alkenes</b> (for plastics)!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S15: CATALYTIC CRACKING (DA — PILL-SWAP + 2026 GD ZEOLITE/ALUMINA PHOTOS!) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <h2><span class="em">Catalytic</span> cracking</h2>
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:20px">
+      <div class="ex-block" data-ex-idx="0">
+        <div class="ex-bar">
+          <div class="rx-pills">
+            <span class="rp rp-long" data-slot="a">long-chain alkane</span>
+            <span class="rp-op">→</span>
+            <span class="rp rp-short" data-slot="b">shorter alkane</span>
+            <span class="rp-op">+</span>
+            <span class="rp rp-ene" data-slot="c">alkene</span>
+          </div>
+          <button type="button" class="ex-btn nonav" data-ex-cycle="crack" title="Cycle example">↻ Example</button>
+        </div>
+        <div class="ex-formula"><span class="note">Total C and H atoms MUST balance on both sides!</span></div>
+      </div>
+      <div style="display:flex;gap:28px;align-items:center" data-s="1">
+        <img class="photo-cut" src="img/pptx-zeolite.webp" alt="Real porous silica-alumina zeolite catalyst rock" style="height:175px;flex-shrink:0">
+        <div class="pt-stack" style="flex:1;gap:14px">
+          <div class="pt-item" style="--pc:#0284c7"><div class="pt-b"><b>Conditions:</b> <b>Silica</b> or <b>alumina</b> catalyst at <b>600–700 °C</b>!</div></div>
+          <div class="pt-item" style="--pc:#15803d"><div class="pt-b">Thermal decomposition: makes <b>shorter fuels</b> + reactive <b>alkenes</b>!</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S16: WHITEBOARD — BALANCE CRACKING (DA + 2026 GD REFINERY PHOTO) -->
+  <section class="ps" data-nomatch>
+    <i class="stag da"></i>
+    <i class="sico wb"></i>
+    <h2><span class="em">Balance</span> cracking</h2>
+    <div style="display:flex;gap:32px;align-items:center;flex:1;min-height:0">
+      <div class="pt-stack" style="flex:1.28;gap:22px">
+        <div class="pt-item" style="--pc:#1d4ed8"><div class="pt-b"><b>1.</b> C<sub>12</sub>H<sub>26</sub> → C<sub>8</sub>H<sub>18</sub> + ___ <span data-s="1" style="color:#15803d;font-weight:900">→ C<sub>4</sub>H<sub>8</sub></span></div></div>
+        <div class="pt-item" style="--pc:#0284c7"><div class="pt-b"><b>2.</b> C<sub>14</sub>H<sub>30</sub> → ___ + C<sub>3</sub>H<sub>6</sub> <span data-s="2" style="color:#15803d;font-weight:900">→ C<sub>11</sub>H<sub>24</sub></span></div></div>
+        <div class="pt-item" style="--pc:#c8001e"><div class="pt-b"><b>3.</b> C<sub>10</sub>H<sub>22</sub> → C<sub>6</sub>H<sub>14</sub> + 2 × ___ <span data-s="3" style="color:#15803d;font-weight:900">→ 2C<sub>2</sub>H<sub>4</sub></span></div></div>
+      </div>
+      <div style="flex:0.65">
+        <img class="photo-bare" src="img/pptx-refinery-flares.webp" alt="Industrial cracking towers and gas flares at an oil refinery" style="max-height:340px">
+      </div>
+    </div>
+  </section>
+
+  <!-- S17: TRUE OR FALSE -->
+  <section class="ps" data-nomatch>
+    <h2>True or false: <span class="em">crude oil</span></h2>
+    <div class="tfmid">
+      <div data-comp="tf">
+        <div class="tfi" data-a="t" data-why="Crude oil is a physical mixture of hydrocarbons of different chain lengths.">Crude oil is a mixture of hydrocarbons, not a single compound.</div>
+        <div class="tfi" data-a="f" data-why="Longer chains have HIGHER boiling points and condense near the HOT BOTTOM.">Long-chain hydrocarbons condense near the cool top of a fractionating column.</div>
+        <div class="tfi" data-a="t" data-why="Going down the column: longer chains = darker, thicker (more viscous), higher boiling point.">Bitumen is darker and more viscous than gasoline.</div>
+        <div class="tfi" data-a="f" data-why="Carbon monoxide binds to haemoglobin and cuts oxygen transport — it does NOT cause acid rain.">Carbon monoxide dissolves in rainwater to cause acid rain.</div>
+        <div class="tfi" data-a="t" data-why="S + O₂ → SO₂ from sulfur impurities; N₂ + O₂ → NOₓ from air in hot engines.">Both sulfur dioxide and oxides of nitrogen cause acid rain.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S18–S24: LIVE EXAM BANK (C4b-06 + C4b-01) -->
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Exam Q1: <span class="em">cracking</span></h2><div data-comp="examq" data-id="C4b-06" data-view="question" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: <span class="em">cracking (a)</span></h2><div data-comp="examq" data-id="C4b-06" data-part="a" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: <span class="em">conditions (b)</span></h2><div data-comp="examq" data-id="C4b-06" data-part="b" data-view="answer" data-nohd="1"></div></section>
+
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Exam Q2: <span class="em">distillation</span></h2><div data-comp="examq" data-id="C4b-01" data-view="question" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: <span class="em">fractions (a)</span></h2><div data-comp="examq" data-id="C4b-01" data-part="a" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: <span class="em">trends (b)</span></h2><div data-comp="examq" data-id="C4b-01" data-part="b" data-view="answer" data-nohd="1"></div></section>
+  <section class="ps" data-nomatch><i class="stag da"></i><h2>Mark scheme: <span class="em">column (c)</span></h2><div data-comp="examq" data-id="C4b-01" data-part="c" data-view="answer" data-nohd="1"></div></section>
+</div>
+
+<script src="/js/diagrams.js"></script>
+<script src="/js/diagq.js"></script>
+<script src="/lessons/assets/chem.js"></script>
+<script src="/lessons/assets/exam-bank.js"></script>
+<script src="/lessons/assets/lesson.js"></script>
+<script>
+(function(){
+  const COMB = [
+    { a:'hydrocarbon', b:'oxygen (plenty)', c:'carbon dioxide', d:'water', f:'<span class="note">Clean blue flame · highly exothermic (releases maximum energy).</span>', btn:'↻ Example' },
+    { a:'methane', b:'oxygen', c:'carbon dioxide', d:'water', f:'<span class="eq">CH<sub>4</sub> + 2O<sub>2</sub> → CO<sub>2</sub> + 2H<sub>2</sub>O</span><span class="note">Natural gas hob</span>', btn:'↻ 1/3' },
+    { a:'propane', b:'oxygen', c:'carbon dioxide', d:'water', f:'<span class="eq">C<sub>3</sub>H<sub>8</sub> + 5O<sub>2</sub> → 3CO<sub>2</sub> + 4H<sub>2</sub>O</span><span class="note">Camping gas cylinder</span>', btn:'↻ 2/3' },
+    { a:'pentane', b:'oxygen', c:'carbon dioxide', d:'water', f:'<span class="eq">C<sub>5</sub>H<sub>12</sub> + 8O<sub>2</sub> → 5CO<sub>2</sub> + 6H<sub>2</sub>O</span><span class="note">Petrol component</span>', btn:'↻ 3/3' }
+  ];
+  const CRACK = [
+    { a:'long-chain alkane', b:'shorter alkane', c:'alkene', f:'<span class="note">Total C and H atoms MUST balance on both sides!</span>', btn:'↻ Example' },
+    { a:'decane',   b:'octane',  c:'ethene',  f:'<span class="eq">C<sub>10</sub>H<sub>22</sub> → C<sub>8</sub>H<sub>18</sub> + C<sub>2</sub>H<sub>4</sub></span><span class="note">10 = 8 + 2 C · 22 = 18 + 4 H</span>', btn:'↻ 1/3' },
+    { a:'dodecane', b:'octane',  c:'butene',  f:'<span class="eq">C<sub>12</sub>H<sub>26</sub> → C<sub>8</sub>H<sub>18</sub> + C<sub>4</sub>H<sub>8</sub></span><span class="note">12 = 8 + 4 C · 26 = 18 + 8 H</span>', btn:'↻ 2/3' },
+    { a:'hexane',   b:'butane',  c:'ethene',  f:'<span class="eq">C<sub>6</sub>H<sub>14</sub> → C<sub>4</sub>H<sub>10</sub> + C<sub>2</sub>H<sub>4</sub></span><span class="note">6 = 4 + 2 C · 14 = 10 + 4 H</span>', btn:'↻ 3/3' }
+  ];
+  document.addEventListener('click', e => {
+    const btn = e.target.closest && e.target.closest('[data-ex-cycle]');
+    if (!btn) return;
+    e.stopPropagation();
+    const list = btn.dataset.exCycle === 'comb' ? COMB : CRACK;
+    const blk = btn.closest('.ex-block');
+    const next = ((+blk.dataset.exIdx || 0) + 1) % list.length;
+    const it = list[next];
+    blk.dataset.exIdx = next;
+    ['a','b','c','d'].forEach(k => { const el = blk.querySelector('[data-slot="'+k+'"]'); if (el && it[k]) el.textContent = it[k]; });
+    blk.querySelector('.ex-formula').innerHTML = it.f;
+    btn.textContent = it.btn;
+  });
+})();
+</script>
+</body>
+</html>

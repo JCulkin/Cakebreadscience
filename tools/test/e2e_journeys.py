@@ -6,6 +6,7 @@
 import asyncio
 import os
 import sys
+from pathlib import Path
 from playwright.async_api import async_playwright
 
 BASE = 'http://127.0.0.1:8765'
@@ -61,10 +62,12 @@ async def make_context(browser, viewport, user=USER):
             localStorage.clear();
             localStorage.setItem('__fake_db', JSON.stringify({
                 fs: { users: { u1: { displayName: 'Tess Ten', email: 't@x.com', year: 10 } } },
-                rt: {}
+                rt: { gameAccess: { u1: { status: 'approved', games: 'approved' }, adm: { status: 'approved', games: 'approved' } } }
             }));
-            if (u) localStorage.setItem('__fake_user', JSON.stringify(u));
-            localStorage.setItem('cbs.games.ok', JSON.stringify({ uid: 'adm' }));
+            if (u) {
+                localStorage.setItem('__fake_user', JSON.stringify(u));
+                localStorage.setItem('cbs.games.ok2', JSON.stringify({ uid: u.uid, games: 'approved' }));
+            }
         }""",
         user,
     )
@@ -101,7 +104,7 @@ async def main():
 
         # 1a. Flashcards Family Quiz modal opens and populates
         errs.clear()
-        await pg.goto(BASE + '/Flashcards/', wait_until='domcontentloaded', timeout=20000)
+        await pg.goto(BASE + '/Flashcards/?notour=1', wait_until='domcontentloaded', timeout=20000)
         await pg.wait_for_timeout(1200)
         await pg.click('button:has-text("Family Quiz")')
         await pg.wait_for_timeout(400)
@@ -145,7 +148,8 @@ async def main():
 
         # 1e. Frozen Bio 1b kingdom-quiz loads all images cleanly
         errs.clear()
-        await pg.goto(BASE + '/lessons/biology/1b/v2026-12-02b/deck.html', wait_until='load', timeout=20000)
+        bio1b = sorted(d.name for d in (Path(__file__).resolve().parents[2] / "lessons/biology/1b").glob('v*') if d.is_dir())[-1]
+        await pg.goto(BASE + f'/lessons/biology/1b/{bio1b}/deck.html', wait_until='load', timeout=20000)
         await pg.wait_for_timeout(1200)
         kq_imgs = await pg.evaluate("""() => {
             const imgs = [...document.querySelectorAll('[data-comp="kingdom-quiz"] img')];

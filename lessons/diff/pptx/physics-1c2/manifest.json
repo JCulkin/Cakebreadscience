@@ -1,0 +1,290 @@
+{
+  "topic": "physics/1c",
+  "source": "1c - Forces (slides).pptx",
+  "total": 131,
+  "origTotal": 131,
+  "slideRange": "1-131",
+  "slides": [
+    {
+      "num": 1,
+      "origNum": 92,
+      "img": "/lessons/diff/pptx/physics-1c2/slide-01.webp",
+      "title": "1c.6 Weight & terminal velocity",
+      "text": "1c.6 Weight & terminal velocity How fast do skydivers fall?"
+    },
+    {
+      "num": 2,
+      "origNum": 93,
+      "img": "/lessons/diff/pptx/physics-1c2/slide-02.webp",
+      "title": "Explain what’s happening. Can you change your speed? How?",
+      "text": "Explain what’s happening. Can you change your speed? How?"
+    },
+    {
+      "num": 3,
+      "origNum": 94,
+      "img": "/lessons/diff/pptx/physics-1c2/slide-03.webp",
+      "title": "Air resistance (or drag)",
+      "text": "Air resistance (or drag) Acts in the opposite direction to movement Due to collisions with air particles Increases with speed Depends on shape, but not mass."
+    },
+    {
+      "num": 4,
+      "origNum": 95,
+      "img": "/lessons/diff/pptx/physics-1c2/slide-04.webp",
+      "title": "PPTX Slide 95",
+      "text": ""
+    },
+    {
+      "num": 5,
+      "origNum": 96,
+      "img": "/lessons/diff/pptx/physics-1c2/slide-05.webp",
+      "title": "Sketch free body diagrams for the skydiver:",
+      "text": "Sketch free body diagrams for the skydiver: The moment the skydiver jumps A few seconds later Once terminal velocity is reached"
+    },
+    {
+      "num": 6,
+      "origNum": 97,
+      "img": "/lessons/diff/pptx/physics-1c2/slide-06.webp",
+      "title": "Resultant force – falling objects",
+      "text": "Resultant force – falling objects Weight and air resistance act on falling objects Objects accelerate if there is a resultant force – if weight is greater than air resistance The faster an object falls, the greater the air resistance Terminal velocity : the speed at which air resistance and weight are equal, forces are balanced and speed no longer changes."
+    },
+    {
+      "num": 7,
+      "origNum": 98,
+      "img": "/lessons/diff/pptx/physics-1c2/slide-07.webp",
+      "title": "What´s happening in these graphs ?",
+      "text": "What´s happening in these graphs ?"
+    },
+    {
+      "num": 8,
+      "origNum": 99,
+      "img": "/lessons/diff/pptx/physics-1c2/slide-08.webp",
+      "title": "PPTX Slide 99",
+      "text": ""
+    },
+    {
+      "num": 9,
+      "origNum": 100,
+      "img": "/lessons/diff/pptx/physics-1c2/slide-09.webp",
+      "title": "Sketch and annotate the graph to briefly describe what is happening at every point. Highli",
+      "text": "Sketch and annotate the graph to briefly describe what is happening at every point. Highlight the line: Highlight green if weight > air resistance Highlight blue if air resistance > weight Draw free-body diagrams for two different points on the graph – choose which."
+    },
+    {
+      "num": 10,
+      "origNum": 101,
+      "img": "/lessons/diff/pptx/physics-1c2/slide-10.webp",
+      "title": "Pulling the parachute",
+      "text": "Pulling the parachute The parachute has a much greater surface area, so the air resistance on it is massive . If air resistance > weight , then the resultant force is upwards and the skydiver decelerates Terminal velocity : as the skydiver slows down, air resistance decreases until terminal velocity is reached once more."
+    },
+    {
+      "num": 11,
+      "origNum": 102,
+      "img": "/lessons/diff/pptx/physics-1c2/slide-11.webp",
+      "title": "PPTX Slide 102",
+      "text": ""
+    },
+    {
+      "num": 12,
+      "origNum": 103,
+      "img": "/lessons/diff/pptx/physics-1c2/slide-12.webp",
+      "title": "1c.7 Stopping distance",
+      "text": "1c.7 Stopping distance Why do we say ‘Deer caught in the headlights?’"
+    },
+    {
+      "num": 13,
+      "origNum": 104,
+      "img": "/lessons/diff/pptx/physics-1c2/slide-13.webp",
+      "title": "What’s the difference?",
+      "text": "What’s the difference?"
+    },
+    {
+      "num": 14,
+      "origNum": 105,
+      "img": "/lessons/diff/pptx/physics-1c2/slide-14.webp",
+      "title": "Stopping distance",
+      "text": "Stopping distance Stopping distance is the total distance travelled after seeing stimulus (deer, person etc.) Thinking distance is distance travelled between seeing the stimulus and pressing the brakes Braking distance is distance travelled between pressing brakes and stopping"
+    },
+    {
+      "num": 15,
+      "origNum": 106,
+      "img": "/lessons/diff/pptx/physics-1c2/slide-15.webp",
+      "title": "Stopping distance",
+      "text": "Stopping distance As speed increases Thinking distance increases a little Braking distance increases massively (exponentially) Factors affecting distances Road condition, car condition, weather, car mass, car speed, reaction time (tiredness, illness, drugs)"
+    },
+    {
+      "num": 16,
+      "origNum": 107,
+      "img": "/lessons/diff/pptx/physics-1c2/slide-16.webp",
+      "title": "Which factors affect what?",
+      "text": "Which factors affect what? Does each factor affect thinking distance , braking distance , or both ? Vehicle speed Mass of vehicle Reaction time Alcohol Tiredness Road condition Conditions of brakes BOTH Braking Thinking Thinking Thinking Braking Braking"
+    },
+    {
+      "num": 17,
+      "origNum": 108,
+      "img": "/lessons/diff/pptx/physics-1c2/slide-17.webp",
+      "title": "Practical - Measuring reaction time",
+      "text": "Practical - Measuring reaction time A rough way to measure reaction time is by catching a falling ruler. Use the markings on the ruler to find how far it travels (X), and use this formula to find the time: Your reaction time is the average time"
+    },
+    {
+      "num": 18,
+      "origNum": 109,
+      "img": "/lessons/diff/pptx/physics-1c2/slide-18.webp",
+      "title": "Measuring reaction time",
+      "text": "Measuring reaction time We need to be precise to measure reaction time – obviously we can’t use manual timers, as that relies on reaction time itself. We can use computers, circuits & light gates for more accuracy"
+    },
+    {
+      "num": 19,
+      "origNum": 110,
+      "img": "/lessons/diff/pptx/physics-1c2/slide-19.webp",
+      "title": "Measuring reaction time",
+      "text": "Measuring reaction time We can also catch a falling ruler, and use the distance travelled to find the time taken."
+    },
+    {
+      "num": 20,
+      "origNum": 111,
+      "img": "/lessons/diff/pptx/physics-1c2/slide-20.webp",
+      "title": "PPTX Slide 111",
+      "text": ""
+    },
+    {
+      "num": 21,
+      "origNum": 112,
+      "img": "/lessons/diff/pptx/physics-1c2/slide-21.webp",
+      "title": "PPTX Slide 112",
+      "text": ""
+    },
+    {
+      "num": 22,
+      "origNum": 113,
+      "img": "/lessons/diff/pptx/physics-1c2/slide-22.webp",
+      "title": "1c.8 Forces & Elasticity",
+      "text": "1c.8 Forces & Elasticity"
+    },
+    {
+      "num": 23,
+      "origNum": 114,
+      "img": "/lessons/diff/pptx/physics-1c2/slide-23.webp",
+      "title": "Robert Hooke",
+      "text": "Robert Hooke First to visualise and draw microorganisms with microscopes Built advanced telescopes Created a ‘wave theory’ of light Described heat properly Discovered formula for strength of gravity Theory of age of Earth (against biblical accounts – dangerous at the time) Theory of evolution Modern mapmaping"
+    },
+    {
+      "num": 24,
+      "origNum": 115,
+      "img": "/lessons/diff/pptx/physics-1c2/slide-24.webp",
+      "title": "Elastic vs inelastic deformation",
+      "text": "Elastic vs inelastic deformation Inelastic – stays in new shape Elastic – returns to its original shape"
+    },
+    {
+      "num": 25,
+      "origNum": 116,
+      "img": "/lessons/diff/pptx/physics-1c2/slide-25.webp",
+      "title": "Elastics - Hooke’s Law",
+      "text": "Elastics - Hooke’s Law Extension is the change in length from the resting length The spring constant measures stiffness: it tells you what force (N) is needed for each metre of extension. 1635-1703 Stiffer, greater spring constant x"
+    },
+    {
+      "num": 26,
+      "origNum": 117,
+      "img": "/lessons/diff/pptx/physics-1c2/slide-26.webp",
+      "title": "PPTX Slide 117",
+      "text": ""
+    },
+    {
+      "num": 27,
+      "origNum": 118,
+      "img": "/lessons/diff/pptx/physics-1c2/slide-27.webp",
+      "title": "Linear & non-linear extension",
+      "text": "Linear & non-linear extension Linear extension follows Hooke’s Law If a spring is stretched too much, it permanently deforms and no longer follows Hooke’s law"
+    },
+    {
+      "num": 28,
+      "origNum": 119,
+      "img": "/lessons/diff/pptx/physics-1c2/slide-28.webp",
+      "title": "Types of graph",
+      "text": "Types of graph"
+    },
+    {
+      "num": 29,
+      "origNum": 120,
+      "img": "/lessons/diff/pptx/physics-1c2/slide-29.webp",
+      "title": "Which is linear?",
+      "text": "Which is linear?"
+    },
+    {
+      "num": 30,
+      "origNum": 121,
+      "img": "/lessons/diff/pptx/physics-1c2/slide-30.webp",
+      "title": "A special kind of linear graph: directly proportional",
+      "text": "A special kind of linear graph: directly proportional Directly proportional graphs are linear graphs that go through 0,0 y = x"
+    },
+    {
+      "num": 31,
+      "origNum": 122,
+      "img": "/lessons/diff/pptx/physics-1c2/slide-31.webp",
+      "title": "PPTX Slide 122",
+      "text": ""
+    },
+    {
+      "num": 32,
+      "origNum": 123,
+      "img": "/lessons/diff/pptx/physics-1c2/slide-32.webp",
+      "title": "PPTX Slide 123",
+      "text": ""
+    },
+    {
+      "num": 33,
+      "origNum": 124,
+      "img": "/lessons/diff/pptx/physics-1c2/slide-33.webp",
+      "title": "E",
+      "text": "E E I I E E"
+    },
+    {
+      "num": 34,
+      "origNum": 125,
+      "img": "/lessons/diff/pptx/physics-1c2/slide-34.webp",
+      "title": "B & C",
+      "text": "B & C A C A C 0 0.5 2.0 4.0 6.0 7.0 7.5"
+    },
+    {
+      "num": 35,
+      "origNum": 126,
+      "img": "/lessons/diff/pptx/physics-1c2/slide-35.webp",
+      "title": "PPTX Slide 126",
+      "text": ""
+    },
+    {
+      "num": 36,
+      "origNum": 127,
+      "img": "/lessons/diff/pptx/physics-1c2/slide-36.webp",
+      "title": "PPTX Slide 127",
+      "text": ""
+    },
+    {
+      "num": 37,
+      "origNum": 128,
+      "img": "/lessons/diff/pptx/physics-1c2/slide-37.webp",
+      "title": "PPTX Slide 128",
+      "text": ""
+    },
+    {
+      "num": 38,
+      "origNum": 129,
+      "img": "/lessons/diff/pptx/physics-1c2/slide-38.webp",
+      "title": "Hooke’s law practical",
+      "text": "Aim: Draw graphs of force against extension for both a spring and a rubber band. Add weights 1N at a time. Record extension . Do this for the rubber band too. Plot scatter graphs of both. For the spring only: k (spring constant) = gradient. Calculate this. = = 1N Hooke’s law practical Extension : repeat for a different spring. Is it stiffer? Do you expect the gradient to be steeper or more shallow?"
+    },
+    {
+      "num": 39,
+      "origNum": 130,
+      "img": "/lessons/diff/pptx/physics-1c2/slide-39.webp",
+      "title": "PPTX Slide 130",
+      "text": ""
+    },
+    {
+      "num": 40,
+      "origNum": 131,
+      "img": "/lessons/diff/pptx/physics-1c2/slide-40.webp",
+      "title": "Hooke’s law practical",
+      "text": "Hooke’s law practical"
+    }
+  ],
+  "lesson": "physics/1c2"
+}

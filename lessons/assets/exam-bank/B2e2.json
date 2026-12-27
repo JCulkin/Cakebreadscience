@@ -1,6 +1,8 @@
 {
   "topic": "B2e2",
+  "subject": "biology",
   "title": "Nutrition in humans",
+  "spec": "B2.24–B2.32",
   "questions": [
     {
       "id": "B2e2-01",
@@ -27,6 +29,7 @@
             "B2.29"
           ],
           "sa": true,
+          "da": false,
           "course": "SA+DA",
           "ao": "AO1",
           "kind": "standard",
@@ -61,6 +64,7 @@
             "B2.28"
           ],
           "sa": false,
+          "da": true,
           "course": "DA",
           "ao": "AO1",
           "kind": "chain",
@@ -96,6 +100,7 @@
             "B2.27"
           ],
           "sa": true,
+          "da": false,
           "course": "SA+DA",
           "ao": "AO1",
           "kind": "standard",
@@ -117,6 +122,7 @@
         }
       ],
       "sa": true,
+      "da": false,
       "course": "MIXED",
       "marks": 6
     },
@@ -161,6 +167,7 @@
             "B2.30"
           ],
           "sa": false,
+          "da": true,
           "course": "DA",
           "ao": "AO1",
           "kind": "standard",
@@ -187,6 +194,7 @@
             "B2.31"
           ],
           "sa": false,
+          "da": true,
           "course": "DA",
           "ao": "AO2",
           "kind": "chain",
@@ -228,6 +236,7 @@
             "B2.32"
           ],
           "sa": false,
+          "da": true,
           "course": "DA",
           "ao": "AO2",
           "kind": "chain",
@@ -264,8 +273,842 @@
         }
       ],
       "sa": false,
+      "da": true,
       "course": "DA",
       "marks": 7
+    },
+    {
+      "id": "B2e2-03",
+      "title": "Balanced diet, micronutrients and varying daily energy needs",
+      "spec": [
+        "B2.24",
+        "B2.25",
+        "B2.26"
+      ],
+      "level": "foundation",
+      "stimulus": "The table compares the recommended daily energy intake for four individuals.",
+      "table": {
+        "headers": [
+          "Individual",
+          "Recommended daily energy intake (kJ)"
+        ],
+        "rows": [
+          [
+            "6-year-old child",
+            "6 500"
+          ],
+          [
+            "Adult office worker (sedentary)",
+            "9 200"
+          ],
+          [
+            "Pregnant woman (third trimester)",
+            "10 500"
+          ],
+          [
+            "Adult construction labourer",
+            "14 000"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Complete",
+          "spec": [
+            "B2.24",
+            "B2.25"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO1",
+          "kind": "table-fill",
+          "marks": 3,
+          "text": "Complete the table naming <b>one</b> dietary source and the main biological function of each micronutrient.",
+          "table": {
+            "headers": [
+              "Nutrient",
+              "Good dietary source",
+              "Function in the body"
+            ],
+            "rows": [
+              [
+                "Vitamin C",
+                "Citrus fruit / peppers",
+                "(i) ………"
+              ],
+              [
+                "Vitamin D",
+                "(ii) ………",
+                "Helps absorb calcium for strong bones and teeth (prevents rickets)"
+              ],
+              [
+                "Iron",
+                "Red meat / spinach",
+                "(iii) ………"
+              ]
+            ]
+          },
+          "markScheme": {
+            "rule": "1 mark per gap (max 3)",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "(i) Keeps skin / gums / connective tissue healthy / helps wound healing (<b>prevents scurvy</b>)"
+              },
+              {
+                "code": "MP2",
+                "text": "(ii) <b>Oily fish / eggs / liver / fortified dairy</b> (also made in skin in sunlight)"
+              },
+              {
+                "code": "MP3",
+                "text": "(iii) Needed to make <b>haemoglobin</b> in red blood cells to transport oxygen (<b>prevents anaemia</b>)"
+              }
+            ],
+            "accept": [
+              "(i) prevents bleeding gums / scurvy",
+              "(ii) sunlight on skin / margarine; (iii) makes haemoglobin"
+            ],
+            "ignore": [
+              "keeps you healthy without specific role"
+            ],
+            "reject": [
+              "iron strengthens bones and teeth",
+              "vitamin D prevents scurvy / vitamin C prevents rickets"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": [
+            "B2.26"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Use the data table to explain why (i) the <b>construction labourer</b> needs more energy per day than the office worker, and (ii) the <b>pregnant woman</b> needs both extra energy and extra protein/calcium.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "(i) Construction work involves much more <b>muscle contraction / physical activity</b>, requiring a higher rate of <b>respiration</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "(ii) Pregnant woman needs extra energy to support <b>growth/respiration of the developing fetus</b> and carrying extra body mass"
+              },
+              {
+                "code": "MP3",
+                "text": "Extra <b>protein</b> is needed to build new fetal cells/tissues AND extra <b>calcium</b> is needed for fetal bones and teeth"
+              }
+            ],
+            "accept": [
+              "more muscle contraction → more respiration",
+              "calcium for fetal bones/teeth; protein for fetal growth"
+            ],
+            "ignore": [
+              "pregnant woman is eating for two without biology"
+            ],
+            "reject": [
+              "respiration creates or produces energy",
+              "calcium provides energy for growth"
+            ],
+            "ora": true
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 6
+    },
+    {
+      "id": "B2e2-04",
+      "title": "Bile production, neutralisation, emulsification and pancreatic enzymes",
+      "spec": [
+        "B2.27",
+        "B2.29",
+        "B2.30",
+        "B2.31"
+      ],
+      "level": "core",
+      "stimulus": "The diagram shows organs of the human digestive system involved in digesting fats and proteins.",
+      "diagram": {
+        "source": "dg",
+        "maker": "gut",
+        "hard": false,
+        "seed": 4
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Identify",
+          "spec": [
+            "B2.27",
+            "B2.30"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Identify organs <b>A</b> and <b>B</b>, and state the role of each in supplying <b>bile</b> to the small intestine (<b>C</b>).",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>A = liver</b>: <b>produces / makes</b> bile"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>B = gall bladder</b>: <b>stores</b> bile (and releases it via the bile duct into the duodenum)"
+              }
+            ],
+            "reject": [
+              "gall bladder produces bile"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": [
+            "B2.31"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Explain the <b>two</b> functions of bile when it mixes with acidic food entering the small intestine (<b>C</b>).",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Bile is alkaline and <b>neutralises hydrochloric acid</b> from the stomach, providing the <b>optimum pH</b> for intestinal/pancreatic enzymes"
+              },
+              {
+                "code": "MP2",
+                "text": "Bile <b>emulsifies</b> large lipid globules into tiny droplets"
+              },
+              {
+                "code": "MP3",
+                "text": "Increasing the <b>surface area</b> of lipids so <b>lipase</b> digests them much faster"
+              }
+            ],
+            "reject": [
+              "bile contains lipase / bile chemically digests fat"
+            ]
+          }
+        },
+        {
+          "label": "c",
+          "command": "State",
+          "spec": [
+            "B2.29"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Organ <b>D</b> (pancreas) secretes <b>protease</b> and <b>lipase</b> into the small intestine. State the soluble end-products formed by (i) protease and (ii) lipase.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "(i) Protease digests proteins into <b>amino acids</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "(ii) Lipase digests lipids into <b>fatty acids and glycerol</b>"
+              }
+            ],
+            "accept": [
+              "protease → amino acids",
+              "lipase → fatty acids and glycerol (both needed)"
+            ],
+            "ignore": [
+              "peptides as an intermediate"
+            ],
+            "reject": [
+              "lipase produces glucose or amino acids",
+              "protease produces fatty acids / glycerol"
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "MIXED",
+      "marks": 7
+    },
+    {
+      "id": "B2e2-05",
+      "title": "Adaptations of the small intestine and villi for absorption",
+      "spec": [
+        "B2.32"
+      ],
+      "level": "core",
+      "stimulus": "The inner lining of the human ileum is folded into millions of microscopic finger-like projections called <b>villi</b>. Each villus contains a dense network of blood capillaries surrounding a central lacteal.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": [
+            "B2.32"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 4,
+          "text": "Explain <b>four</b> structural adaptations of a villus (and the small intestine) that allow rapid absorption of digested food molecules.",
+          "markScheme": {
+            "rule": "4 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Millions of villi (plus microvilli on epithelial cells) provide a <b>very large surface area</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Epithelium is only <b>one cell thick</b>, giving a <b>short diffusion distance</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "Rich <b>blood capillary network</b> continuously carries absorbed glucose and amino acids away, maintaining a <b>steep concentration gradient</b>"
+              },
+              {
+                "code": "MP4",
+                "text": "Central <b>lacteal</b> absorbs and transports digested lipids (<b>fatty acids and glycerol</b>)"
+              }
+            ],
+            "accept": [
+              "thin wall (one cell thick) for short diffusion path",
+              "good blood supply maintains steep concentration gradient"
+            ],
+            "ignore": [
+              "villi have a thin cell wall"
+            ],
+            "reject": [
+              "villi are one cell thin / cell wall is one cell thick",
+              "blood capillaries absorb fatty acids directly (instead of lacteal)"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": [
+            "B2.32"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Epithelial cells on the surface of a villus contain unusually large numbers of <b>mitochondria</b>. Explain why this is important when glucose concentration in the gut falls below that in the blood.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Mitochondria carry out <b>aerobic respiration</b> to release <b>energy (ATP)</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Energy is needed for <b>active transport</b> to absorb glucose <b>against a concentration gradient</b> (from lower to higher concentration)"
+              }
+            ],
+            "accept": [
+              "releases ATP by aerobic respiration",
+              "moves glucose from low to high concentration"
+            ],
+            "ignore": [
+              "mitochondria are the powerhouse of the cell"
+            ],
+            "reject": [
+              "mitochondria make / create energy",
+              "active transport moves glucose down a gradient"
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 6
+    },
+    {
+      "id": "B2e2-06",
+      "title": "Food calorimetry investigation: comparing energy content of foods",
+      "spec": [
+        "B2.25",
+        "B2.26"
+      ],
+      "level": "higher",
+      "stimulus": "A student compares the energy stored in a high-fat potato crisp and a plain low-fat biscuit by burning a <b>0.80 g</b> sample of each underneath a boiling tube containing <b>20 g (20 cm³)</b> of water. Specific heat capacity of water = 4.2 J/g °C.",
+      "table": {
+        "headers": [
+          "Food sample",
+          "Mass burned (g)",
+          "Initial water temp (°C)",
+          "Final water temp (°C)",
+          "Temperature rise ΔT (°C)"
+        ],
+        "rows": [
+          [
+            "Potato crisp (high lipid)",
+            "0.80",
+            "20.0",
+            "44.0",
+            "24.0"
+          ],
+          [
+            "Plain biscuit (high carb)",
+            "0.80",
+            "20.0",
+            "33.5",
+            "13.5"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Calculate",
+          "spec": [
+            "B2.25",
+            "B2.26"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "calc",
+          "marks": 3,
+          "text": "Calculate the energy transferred to the water <b>per gram</b> of potato crisp burned, using <code>energy (J) = mass of water × 4.2 × ΔT</code>, and explain why the crisp released more energy per gram than the biscuit.",
+          "markScheme": {
+            "style": "calc",
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "M1",
+                "text": "Energy transferred to water = 20 × 4.2 × 24.0 = <b>2016 J</b>"
+              },
+              {
+                "code": "M2",
+                "text": "Energy per gram = 2016 ÷ 0.80 = <b>2520 J/g</b> (accept 2.52 kJ/g)"
+              },
+              {
+                "code": "M3",
+                "text": "The crisp has a much higher <b>lipid (fat)</b> content, and lipids store roughly <b>twice as much energy per gram</b> as carbohydrates"
+              }
+            ],
+            "accept": [
+              "2.52 kJ/g (with correct unit)",
+              "fats/lipids contain more energy per gram than carbs"
+            ],
+            "ignore": [
+              "crisps burn for longer"
+            ],
+            "reject": [
+              "using 0.80 g food mass as m in mcΔT",
+              "carbohydrates store more energy per gram than lipids"
+            ],
+            "ecf": "Allow ECF for M2 (M1 ÷ 0.80) from an incorrect M1 energy value"
+          }
+        },
+        {
+          "label": "b",
+          "command": "Evaluate",
+          "spec": [
+            "B2.25",
+            "B2.26"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "evaluate",
+          "marks": 3,
+          "text": "The nutrition label on the crisp packet states an energy value of <b>21 500 J/g</b>. Give <b>one</b> reason why the student's experimental value is much lower, and suggest <b>two</b> practical improvements to increase accuracy.",
+          "markScheme": {
+            "rule": "3 marks (1 reason + 2 distinct improvements)",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Reason: large <b>heat loss to the surrounding air</b> (and glass tube / mounted needle) OR <b>incomplete combustion</b> of the food sample"
+              },
+              {
+                "code": "MP2",
+                "text": "Improvement 1: surround apparatus with a <b>draught shield / insulating jacket</b> (or add a lid to the tube) to reduce heat loss"
+              },
+              {
+                "code": "MP3",
+                "text": "Improvement 2: hold the burning food <b>close directly beneath</b> the tube / use a <b>metal calorimeter</b> / <b>stir the water</b> gently to ensure even temperature"
+              }
+            ],
+            "accept": [
+              "heat lost to air / glass / needle",
+              "draught shield, lid, or oxygen-rich calorimeter"
+            ],
+            "ignore": [
+              "human error / misreading the thermometer"
+            ],
+            "reject": [
+              "energy was destroyed during burning",
+              "use less water to prevent heat loss"
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 6
+    },
+    {
+      "id": "B2e2-07",
+      "title": "Villus absorption and CORMS investigation: effect of bile on lipid digestion",
+      "spec": [
+        "B2.31",
+        "B2.32"
+      ],
+      "level": "stretch",
+      "stimulus": "In the small intestine, lipids are broken down into fatty acids and glycerol by lipase, aided by bile, before digested food molecules are absorbed across the villi shown in the diagram.",
+      "diagram": {
+        "source": "dg",
+        "maker": "villus",
+        "hard": false,
+        "seed": 1
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Explain",
+          "spec": [
+            "B2.32"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 2,
+          "text": "Using structures <b>P</b>, <b>Q</b> and <b>R</b> in the diagram, explain how a villus maximises the rate of absorption of <b>glucose</b> and <b>fatty acids</b> into the body.",
+          "markScheme": {
+            "rule": "Any 2 from 3",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>R (one-cell-thick epithelium with microvilli):</b> provides a <b>very short diffusion distance</b> and huge surface area for rapid diffusion"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>P (blood capillary network):</b> continuous blood flow carries absorbed <b>glucose</b> away rapidly, maintaining a <b>steep concentration gradient</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Q (central lacteal):</b> absorbs and transports <b>fatty acids and glycerol</b> away from the villus"
+              }
+            ],
+            "reject": [
+              "villi have thin cell walls (animal cells have no cell walls)"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Design",
+          "spec": [
+            "B2.31"
+          ],
+          "sa": false,
+          "da": true,
+          "course": "DA",
+          "ao": "AO3",
+          "kind": "corms",
+          "marks": 6,
+          "text": "Bile emulsifies lipids into tiny droplets to speed up lipase action. Design a laboratory investigation to find how the <b>concentration of bile salts</b> affects the rate of <b>lipid digestion by lipase</b>.",
+          "markScheme": {
+            "style": "corms",
+            "rule": "Any 6 from 7 (CORMS)",
+            "points": [
+              {
+                "code": "C",
+                "text": "<b>Change:</b> test at least <b>5 different bile salt concentrations</b> (e.g. 0%, 1%, 2%, 3%, 4%, including a 0% distilled water control)"
+              },
+              {
+                "code": "O",
+                "text": "<b>Organism / biological material:</b> use the <b>same source and batch of lipase enzyme</b> and the <b>same full-fat milk (lipid emulsion)</b> in every tube"
+              },
+              {
+                "code": "R",
+                "text": "<b>Repeat:</b> carry out <b>3+ repeats</b> at each bile salt concentration and calculate a mean"
+              },
+              {
+                "code": "M1",
+                "text": "<b>Measure:</b> add phenolphthalein indicator (or use a pH meter) and record the <b>time taken for the pink alkaline mixture to turn colourless</b> (or record the <b>drop in pH</b> as fatty acids are released)"
+              },
+              {
+                "code": "M2",
+                "text": "<b>Time:</b> use a <b>stopwatch</b> to measure time to end-point (or measure pH fall over a fixed time, e.g. 10 minutes) and calculate rate (1 ÷ time)"
+              },
+              {
+                "code": "S1",
+                "text": "<b>Same 1:</b> keep <b>temperature constant</b> using a thermostatically controlled water bath (e.g. 37 °C) and equilibrate tubes before mixing"
+              },
+              {
+                "code": "S2",
+                "text": "<b>Same 2:</b> keep <b>volume and concentration of lipase</b>, <b>volume of milk</b>, and <b>starting alkaline pH</b> (same volume of sodium carbonate solution) constant"
+              }
+            ],
+            "ignore": [
+              "make it a fair test"
+            ],
+            "reject": [
+              "bile is an enzyme that digests lipids directly"
+            ]
+          }
+        }
+      ],
+      "sa": false,
+      "da": true,
+      "course": "DA",
+      "marks": 8
+    },
+    {
+      "id": "B2e2-08",
+      "title": "Sites of digestive enzyme secretion and pH effects along the alimentary canal",
+      "spec": [
+        "B2.27",
+        "B2.29"
+      ],
+      "level": "core",
+      "stimulus": "A student chews a piece of plain bread for 30 seconds before swallowing it. The bread passes down the oesophagus into the stomach and then into the small intestine.",
+      "parts": [
+        {
+          "label": "a",
+          "command": "Describe",
+          "spec": [
+            "B2.29"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Describe how <b>starch</b> in the bread is completely digested into small, soluble molecules as it passes through the alimentary canal, naming the enzymes and products involved.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "<b>Amylase</b> (from salivary glands / pancreas) breaks down starch into <b>maltose</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "<b>Maltase</b> (in the small intestine) breaks down maltose into <b>glucose</b>"
+              },
+              {
+                "code": "MP3",
+                "text": "<b>Glucose</b> is small and <b>soluble</b> so it can be absorbed into the bloodstream"
+              }
+            ],
+            "accept": [
+              "carbohydrase breaks down starch into maltose/glucose (max 1 if neither amylase nor maltase named)"
+            ],
+            "reject": [
+              "amylase turns starch into amino acids or fatty acids",
+              "stomach produces amylase"
+            ],
+            "ignore": [
+              "mechanical chewing alone unless linked to enzyme action"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "Explain",
+          "spec": [
+            "B2.27",
+            "B2.29"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO2",
+          "kind": "standard",
+          "marks": 3,
+          "text": "Explain why digestion of starch by salivary amylase <b>stops in the stomach</b>, yet starch digestion <b>continues in the small intestine</b>.",
+          "markScheme": {
+            "rule": "3 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "The stomach contains <b>hydrochloric acid</b> (very low pH / acidic pH ~2)"
+              },
+              {
+                "code": "MP2",
+                "text": "This low pH <b>denatures salivary amylase</b> (changes the shape of its active site so starch no longer fits)"
+              },
+              {
+                "code": "MP3",
+                "text": "In the small intestine, the <b>pancreas</b> secretes fresh <b>amylase</b> which works at neutral / slightly alkaline pH"
+              }
+            ],
+            "accept": [
+              "active site altered/destroyed so enzyme-substrate complexes cannot form"
+            ],
+            "reject": [
+              "acid kills the enzyme (enzymes are not alive)",
+              "salivary amylase recovers once it reaches the small intestine"
+            ],
+            "ignore": [
+              "reference to protease working in the stomach unless contrasting pH"
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 6
+    },
+    {
+      "id": "B2e2-09",
+      "title": "Digestion of proteins and lipids and roles of alimentary canal organs",
+      "spec": [
+        "B2.27",
+        "B2.29"
+      ],
+      "level": "higher",
+      "stimulus": "A meal contains grilled chicken (rich in protein), olive oil (rich in lipids) and boiled potatoes (rich in starch).",
+      "table": {
+        "headers": [
+          "Nutrient in meal",
+          "Digestive enzyme",
+          "Final soluble product(s)"
+        ],
+        "rows": [
+          [
+            "Protein",
+            "Protease",
+            ""
+          ],
+          [
+            "Lipid (fat / oil)",
+            "",
+            "Fatty acids and glycerol"
+          ]
+        ]
+      },
+      "parts": [
+        {
+          "label": "a",
+          "command": "Complete",
+          "spec": [
+            "B2.29"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 2,
+          "text": "State the missing entries in the table for the <b>final product of protein digestion</b> and the <b>enzyme that digests lipids</b>.",
+          "markScheme": {
+            "rule": "2 marks",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Protein final product: <b>amino acids</b>"
+              },
+              {
+                "code": "MP2",
+                "text": "Lipid enzyme: <b>lipase</b>"
+              }
+            ],
+            "accept": [
+              "named protease products only if amino acids stated"
+            ],
+            "reject": [
+              "glucose or glycerol for protein",
+              "bile as an enzyme (bile is NOT an enzyme)"
+            ],
+            "ignore": [
+              "peptides if amino acids also stated"
+            ]
+          }
+        },
+        {
+          "label": "b",
+          "command": "State",
+          "spec": [
+            "B2.27"
+          ],
+          "sa": true,
+          "da": false,
+          "course": "SA+DA",
+          "ao": "AO1",
+          "kind": "standard",
+          "marks": 4,
+          "text": "State <b>one</b> main function in digestion or absorption for each of the following organs:<br>(i) <b>Stomach</b> [1]<br>(ii) <b>Pancreas</b> [1]<br>(iii) <b>Small intestine</b> [1]<br>(iv) <b>Large intestine</b> [1]",
+          "markScheme": {
+            "rule": "4 marks (1 per organ)",
+            "points": [
+              {
+                "code": "MP1",
+                "text": "Stomach: produces <b>protease</b> to digest protein / produces <b>hydrochloric acid</b> to kill bacteria and provide optimum acidic pH / churns food"
+              },
+              {
+                "code": "MP2",
+                "text": "Pancreas: produces and secretes <b>digestive enzymes</b> (amylase, protease and lipase) into the small intestine"
+              },
+              {
+                "code": "MP3",
+                "text": "Small intestine: completes <b>digestion</b> of food AND <b>absorbs</b> small soluble digested food molecules into the blood"
+              },
+              {
+                "code": "MP4",
+                "text": "Large intestine: <b>absorbs water</b> from undigested food (forming faeces)"
+              }
+            ],
+            "accept": [
+              "stores/moves faeces to rectum for large intestine only if water absorption is stated"
+            ],
+            "reject": [
+              "food passes through the pancreas",
+              "large intestine absorbs glucose/amino acids",
+              "stomach absorbs digested food into blood"
+            ],
+            "ignore": [
+              "egestion via anus unless linked to large intestine"
+            ]
+          }
+        }
+      ],
+      "sa": true,
+      "da": false,
+      "course": "SA+DA",
+      "marks": 6
     }
   ]
 }

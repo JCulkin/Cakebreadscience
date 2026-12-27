@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=820">
+<meta name="robots" content="noindex, nofollow">
+<meta name="author" content="Cakebread Science">
+<link rel="icon" type="image/png" href="/favicon.png">
+<title>2bc · Electricity and Circuits</title>
+<link rel="stylesheet" href="../../../../css/physics.css">
+<link rel="stylesheet" href="../../../../css/print-sheet.css">
+<style>
+  .ps .grid td.ka { color: var(--ps-answer); font-weight: bold; background: var(--ps-answer-bg); }
+  .ps .grid td.ex, .ps .ex { color: var(--ps-example); font-style: italic; }
+  .ps .grid td.l, .ps .grid th.l { text-align: left; }
+  .ps .rule { font-size: 9.4pt; line-height: 1.32; }
+  .ps .rule b { color: var(--primary-color); }
+  .ps .bank { display: inline-block; border: 1px solid var(--accent-border); background: var(--accent-lighter); padding: .35mm 2mm; margin: .4mm .5mm; font-weight: bold; font-size: 8.9pt; }
+  .ps .gap { display: inline-block; border-bottom: 1px solid #111; width: 24mm; }
+  .ps .gap.s { width: 14mm; } .ps .gap.l { width: 38mm; }
+  .ps .fill { line-height: 2.0; font-size: 9.8pt; }
+  .ps .fig { text-align: center; margin: 1mm 0; }
+  .ps .q2 { margin-top: 1.5mm; font-size: 9.7pt; }
+  .ps .qn { font-weight: bold; color: var(--primary-color); }
+  .ps .example { border: 1.5px solid var(--ps-example); border-radius: 1.8mm; padding: 1.3mm 2.8mm; color: #111; font-size: 9.2pt; margin: 1.2mm 0; }
+  .ps .example .t { font-weight: bold; font-size: 8.6pt; text-transform: uppercase; letter-spacing: .5px; color: var(--ps-example); }
+  .ps .mk { float: right; font-size: 8.5pt; color: #333; font-weight: bold; }
+  .ps .grid.h7 td { height: 7mm; } .ps .grid.h8 td { height: 8mm; } .ps .grid.h9 td { height: 9mm; } .ps .grid.h10 td { height: 10mm; } .ps .grid.h12 td { height: 12mm; }
+  .ps .lines-b i { display: block; height: 6.6mm; border-bottom: 1px dotted #555; }
+  .ps .lines-b.grow { flex: 1 1 0; min-height: 13mm; overflow: hidden; }
+  .ps .mistake.grow { flex: 1 1 auto; display: flex; flex-direction: column; }
+  .ps .mistake.grow .lines-b { flex: 1 1 0; min-height: 13mm; overflow: hidden; }
+  .ps .work.grow { flex: 1 1 auto; min-height: 22mm; }
+  .ps .pill-choice { border: 1px solid #777; padding: 0 2mm; border-radius: 3mm; display: inline-block; margin: 0 .5mm; }
+</style>
+</head>
+<body class="ps">
+<div class="screen-links"><a href="../../ks3.html">← KS3 worksheets</a><a href="2bc_electricity_circuits_ms.html">Mark scheme →</a><span class="review-chip"></span></div>
+
+<!-- ================= SIDE 1 ================= -->
+<div class="page">
+  <div class="header">
+    <div class="titles">
+      <h1>2bc · Electricity and Circuits</h1>
+      <div class="ps-sub">IGCSE Edexcel Physics · KS3</div>
+      <div class="ps-spec">2.2–2.4, 2.6, 2.8–2.14, 2.16 · mains safety, circuit symbols, current, voltage, resistance & series/parallel</div>
+    </div>
+    <div class="name">Name: <span></span></div>
+  </div>
+
+  <div class="reminder">
+    <div class="title">Electricity basics</div>
+    <div class="rule"><b>Current (I, amps A):</b> flow of electrons · <b>Voltage (V, volts V):</b> energy push per unit charge · <b>Resistance (R, ohms Ω):</b> opposes current · <b>V = I × R</b></div>
+  </div>
+  <h2>A &nbsp;Match the quantity, unit and meter <small>worked first row</small></h2>
+  <table class="grid h8">
+    <tr><th class="l">Quantity</th><th class="l">Symbol &amp; unit</th><th class="l">Measured with</th><th class="l">Connected in…</th></tr>
+    <tr><td class="l ex">Current</td><td class="l ex">I · amp (A)</td><td class="l ex">Ammeter</td><td class="l ex">Series</td></tr>
+    <tr><td class="l">Voltage</td><td></td><td></td><td></td></tr>
+    <tr><td class="l">Resistance</td><td></td><td class="l">Calculate: V ÷ I</td><td class="l">—</td></tr>
+  </table>
+
+  <h2>B &nbsp;Simple V = I × R calculations</h2>
+  <div class="two">
+    <div><span class="qn">1.</span> A resistor has R = 10 Ω and current I = 0.5 A. Find voltage V.<div class="work" style="height:12mm"></div><div class="final">V = <span></span> V</div></div>
+    <div><span class="qn">2.</span> A 12 V lamp carries a current of 2 A. Find resistance R.<div class="work" style="height:12mm"></div><div class="final">R = <span></span> Ω</div></div>
+  </div>
+
+  <h2>C &nbsp;Plug safety <small>label the 3 wires using the word bank</small></h2>
+  <div style="margin:1mm 0"><span class="bank">Live (brown)</span><span class="bank">Neutral (blue)</span><span class="bank">Earth (green &amp; yellow)</span></div>
+  <div class="fig"><svg viewBox="0 0 470 228" xmlns="http://www.w3.org/2000/svg" style="width:74mm;height:auto;max-height:38mm;display:block;margin:0 auto"><text x="235" y="18" font-size="12" text-anchor="middle" font-weight="700" style="font-family:Barlow,Arial,sans-serif">Inside a UK 3-pin mains plug (wires labelled P, Q and R)</text><path d="M170 38H300L342 96V184H128V96Z" fill="#f8fafc" stroke="#111" stroke-width="2.2"/><rect x="225" y="50" width="20" height="24" rx="2" fill="#cbd5e1" stroke="#111" stroke-width="1.6"/><rect x="150" y="106" width="24" height="18" rx="2" fill="#cbd5e1" stroke="#111" stroke-width="1.6"/><rect x="296" y="106" width="24" height="18" rx="2" fill="#cbd5e1" stroke="#111" stroke-width="1.6"/><rect x="288" y="132" width="38" height="16" rx="3" fill="#fef08a" stroke="#111" stroke-width="1.6"/><text x="307" y="144" font-size="9.5" text-anchor="middle" font-weight="700" style="font-family:Barlow,Arial,sans-serif">Fuse</text><line x1="308" y1="124" x2="308" y2="132" stroke="#111" stroke-width="2.2"/><path d="M235 74V166" fill="none" stroke="#16a34a" stroke-width="3.2" stroke-dasharray="6 3"/><path d="M162 124V156Q162 168 228 168" fill="none" stroke="#2563eb" stroke-width="3.2"/><path d="M307 148V158Q307 168 242 168" fill="none" stroke="#92400e" stroke-width="3.2"/><rect x="210" y="164" width="50" height="14" rx="2" fill="#94a3b8" stroke="#111" stroke-width="1.4"/><text x="235" y="198" font-size="10" text-anchor="middle" fill="#444" style="font-family:Barlow,Arial,sans-serif">Cable grip</text><line x1="245" y1="62" x2="346" y2="62" stroke="#555" stroke-width="1.2" stroke-dasharray="3 2"/><text x="352" y="66" font-size="10.5" text-anchor="start" font-weight="700" style="font-family:Barlow,Arial,sans-serif">R (green/yellow)</text><text x="118" y="118" font-size="10.5" text-anchor="end" font-weight="700" style="font-family:Barlow,Arial,sans-serif">P (blue)</text><text x="352" y="118" font-size="10.5" text-anchor="start" font-weight="700" style="font-family:Barlow,Arial,sans-serif">Q (brown)</text></svg></div>
+  <div class="foot">Side 1 of 2 · Turn over →</div>
+</div>
+
+<!-- ================= SIDE 2 ================= -->
+<div class="page">
+
+  <h2>D &nbsp;Series vs parallel circuits <small>circle the right answer</small></h2>
+  <div class="fill">
+    1. In a <b>series</b> circuit, if one lamp breaks, the other lamps <span class="pill-choice">stay lit</span> / <span class="pill-choice">all go out</span>.<br>
+    2. In a <b>series</b> circuit, current is <span class="pill-choice">the same everywhere</span> / <span class="pill-choice">used up by each lamp</span>.<br>
+    3. In a <b>parallel</b> circuit, total battery current equals the <span class="pill-choice">sum</span> / <span class="pill-choice">difference</span> of the branch currents.<br>
+    4. Adding more resistors in <b>series</b> makes total resistance <span class="pill-choice">bigger</span> / <span class="pill-choice">smaller</span>, so current <span class="pill-choice">increases</span> / <span class="pill-choice">decreases</span>.
+  </div>
+
+  <h2>E &nbsp;Smart components: LDR &amp; thermistor</h2>
+  <table class="grid h8">
+    <tr><th class="l">Component</th><th class="l">Responds to…</th><th class="l">Resistance goes DOWN when…</th></tr>
+    <tr><td class="l">LDR</td><td></td><td></td></tr>
+    <tr><td class="l">Thermistor</td><td></td><td></td></tr>
+  </table>
+
+  <h2>F &nbsp;Spot the mistake</h2>
+  <div class="mistake">Sam says: <i>“Electricity is a liquid that gets used up inside a lamp, so less current returns to the battery.”</i>
+    <div style="margin-top:1mm">Explain what really flows in a copper wire and compare the current entering and leaving the lamp.</div>
+    <div class="lines-b"><i></i><i></i><i></i></div>
+  </div>
+  <div class="foot">Side 2 of 2</div>
+</div>
+<script src="/js/home-link.js" data-back="/printables/worksheets/science.html#ks3" data-back-label="Science worksheets"></script>
+<script src="/printables/worksheets/sheet-links.js" defer></script>
+</body>
+</html>

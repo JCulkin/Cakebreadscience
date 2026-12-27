@@ -5,20 +5,17 @@ const $ = id => document.getElementById(id);
 const { esc, strip, ago } = window.CBSUI;
 const SCI = { B: 'Biology', C: 'Chemistry', P: 'Physics' };
 const DAY = 864e5, TODAY = QE.TODAY, WEEK = QE.WEEK;
+function estimateDocBytes(u) {
+  try {
+    const json = JSON.stringify(u || {});
+    const utf8 = typeof TextEncoder !== 'undefined' ? new TextEncoder().encode(json).length : json.length;
+    return utf8 + Object.keys(u || {}).length * 32 + 64;
+  } catch (e) { return 0; }
+}
+window.estimateDocBytes = estimateDocBytes;
 const dstr = t => { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 const lastDays = n => { const t = new Date(TODAY + 'T12:00:00').getTime(); return [...Array(n)].map((_, i) => dstr(t - (n - 1 - i) * DAY)); };
-const xpFor = l => 100 * l * (l - 1) / 2;
-const capForPts = (l, course) => {
-  if (l <= 5) return 0;
-  const sa = course === 'SA', early = sa ? [2, 5] : [3, 7], step = sa ? 4 : 5;
-  const k = l - 5;
-  return k <= early.length ? early[k - 1] : early[early.length - 1] + (k - early.length) * step;
-};
-const levelOf = (xp, pts, course) => {
-  let l = 1; while (xpFor(l + 1) <= xp) l++;
-  let cap = 5; while (pts >= capForPts(cap + 1, course)) cap++;
-  return Math.min(l, cap);
-};
+const { xpFor, capForPts, levelOf } = QE;
 const QBYID = {}; QUESTIONS.forEach(q => QBYID[q.id] = q);
 const ON_LIVE = window.CBSNet ? CBSNet.IS_LIVE : /^(www\.)?cakebreadscience\.com$/i.test(location.hostname);
 const TOPICS = []; SPEC.forEach(s => s.topics.forEach(t => { const keys = []; t.subs.forEach(sb => { if (sb.name === 'Units') return; sb.points.forEach(p => { if (QE.POINT_QS[p.key]) keys.push(p.key); }); }); if (keys.length) TOPICS.push({ key: s.name[0] + t.n, sci: s.name, name: t.name, keys }); }));
@@ -30,18 +27,20 @@ let auth = null;
 function bootAdmin() {
   if (ON_LIVE) { const sh = $('p-bland-show'); if (sh) sh.remove(); }
   /* ---------- sign in (admins only) ---------- */
-  firebase.initializeApp(window.firebaseConfig);
+  if (!firebase.apps.length) firebase.initializeApp(window.firebaseConfig);
   auth = firebase.auth();
   auth.onAuthStateChanged(u => {
     ME = u;
     $('who').innerHTML = u ? `${esc(u.email)} <button id="so">Sign out</button>` : '';
     if (u) $('so').onclick = () => auth.signOut();
-    const isAdmin = u && (window.ADMIN_EMAILS || []).includes(u.email);
+    const isAdmin = !!(u && isAdminEmail(u.email));
     $('tabs').hidden = !isAdmin; $('gate').style.display = isAdmin ? 'none' : '';
     document.querySelectorAll('.panel').forEach(p => p.style.visibility = isAdmin ? '' : 'hidden');
     if (!u) { $('gateMsg').textContent = 'Sign in with your admin Google account.'; $('gateBtn').innerHTML = '<button class="btn" id="si">Sign in with Google</button>'; $('si').onclick = () => auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()); return; }
     if (!isAdmin) { $('gateMsg').textContent = 'This account is not an admin.'; $('gateBtn').innerHTML = ''; return; }
-    DB = firebase.firestore(); RT = firebase.database(); load();
+    DB = window.CBSNet ? CBSNet.fsDb() : firebase.firestore();
+    RT = window.CBSNet ? CBSNet.rtDb() : firebase.database();
+    load();
   });
 
 }
@@ -61,13 +60,19 @@ document.addEventListener('click', e => {
 
 /* ---------- load everything ---------- */
 async function load() {
-  BUILD = null;
+  BUILD = null; BUILD_PROM = null;
   $('p-overview').innerHTML = '<div class="empty">Loading everyone\'s data…</div>';
   const safe = p => p.catch(e => { console.warn(e); return null; });
-  const [us, sp, board, reps, games] = await Promise.all([
-    safe(DB.collection('users').get()), safe(DB.collection('specProgress').get()),
-    safe(RT.ref('specQuizBoard').once('value')), safe(RT.ref('specQuizReports').once('value')), safe(RT.ref('gameScores').once('value'))]);
-  if (!us) { $('p-overview').innerHTML = '<div class="empty">Could not read the users. Check the Firestore rules allow admins to read <code>users</code>.</div>'; return; }
+  const fsAll = col => window.CBSNet && CBSNet.fsList ? CBSNet.fsList(col, 20000) : CBSUI.within(DB.collection(col).get(), 20000, col + ' timeout');
+  const rtAll = path => (window.CBSNet && CBSNet.rtGet
+    ? CBSNet.rtGet(path, 15000).then(v => ({ ok: true, v: v || {} }))
+    : CBSUI.within(RT.ref(path).once('value'), 15000, path + ' timeout').then(s => ({ ok: true, v: s.val() || {} })));
+  const [us, sp, board, reps, games, accSnap] = await Promise.all([
+    safe(fsAll('users')), safe(fsAll('specProgress')),
+    safe(rtAll('specQuizBoard')), safe(rtAll('specQuizReports')), safe(rtAll('gameScores')),
+    safe(rtAll('gameAccess'))]);
+  if (accSnap && typeof GM !== 'undefined') GM.access = accSnap.v || {};
+  if (!us) { $('p-overview').innerHTML = '<div class="empty">Could not read the users. Check your connection or Firestore rules for <code>users</code>.</div>'; return; }
   const specMap = {}; if (sp) sp.forEach(d => specMap[d.id] = d.data());
   const days7 = lastDays(7), days14 = lastDays(14);
   const students = [];
@@ -93,32 +98,70 @@ async function load() {
       name: u.displayName || u.email || doc.id, email: u.email || '', year: [8, 9, 10, 11].includes(yr) ? yr : 0, course: u.course === 'SA' ? 'SA' : '',
       nick: game.nick && !QE.checkName(game.nick) ? game.nick : '', badNick: game.nick && game.nick !== '-' && QE.checkName(game.nick) ? game.nick : '',
       last: times.length ? Math.max(...times) : 0,
-      xp: prog ? prog.xp || 0 : 0, pts: st.securedP, secQ: st.securedQ, per: st.per,
-      level: prog ? levelOf(prog.xp || 0, st.securedP, u.course) : 0,
-      answered: prog ? Object.values(prog.q || {}).reduce((n, x) => n + (x.n || 0), 0) : 0,
-      att: prog ? Object.values(prog.q || {}).filter(x => x && x.n).length : 0,   // different questions attempted (18 Nov)
-      right: prog ? prog.correct || 0 : 0, missions: prog ? prog.missions || 0 : 0,
-      l7: QE.last7(prog || {}), get wk() { return this.l7.t; },
-      m7: days7.reduce((n, d) => n + day(d).m, 0), c7: days7.reduce((n, d) => n + day(d).c, 0),
+      xp: Number(prog && prog.xp) || 0, pts: Number(st.securedP) || 0, secQ: Number(st.securedQ) || 0, per: st.per,
+      level: prog ? levelOf(Number(prog.xp) || 0, Number(st.securedP) || 0, u.course) : 0,
+      answered: prog ? Object.values(prog.q || {}).reduce((n, x) => n + (Number(x && x.n) || 0), 0) : 0,
+      att: prog ? Object.values(prog.q || {}).filter(x => x && Number(x.n) > 0).length : 0,   // different questions attempted (18 Nov)
+      right: Number(prog && prog.correct) || 0, missions: Number(prog && prog.missions) || 0,
+      l7: QE.last7(prog || {}), get wk() { return Number(this.l7 && this.l7.t) || 0; },
+      m7: days7.reduce((n, d) => n + (Number(day(d).m) || 0), 0), c7: days7.reduce((n, d) => n + (Number(day(d).c) || 0), 0),
       d14: days14.map(d => Object.assign({ d }, day(d))), fc, trk, hide: !!(prog && prog.hide),
       used: !!(prog && Object.keys(prog.q || {}).length) || fc > 0 || trk.some(x => x != null) || !!(u.longAnswers) || notesRead.length > 0 || hasPP || hasWork,
-      weak: prog ? Object.keys(prog.weak || {}) : [], coins: game.coins || 0, bag: (game.bag || []).length,
+      weak: prog ? Object.keys(prog.weak || {}) : [], coins: Number(game.coins) || 0, bag: Array.isArray(game.bag) ? game.bag.length : Object.keys(game.bag || {}).length,
       pending: game.nickPending && !QE.checkName(game.nickPending) ? game.nickPending : '', pendingAt: game.nickAt || 0,
+      docBytes: estimateDocBytes(u),
       hwAssigned: 0, hwOpen: [], hwCount: 0, hwOverdue: 0, hw: 0,
     });
   });
   students.sort((a, b) => b.last - a.last);
-  D = { students, board: (board && board.val()) || {}, reps: (reps && reps.val()) || {}, games: (games && games.val()) || {}, at: Date.now(), rtOk: !!board };
+  D = { allStudents: students, students: [], blockedAccounts: [], blockedUids: new Set(), hiddenUids: new Set(), board: (board && board.v) || {}, reps: (reps && reps.v) || {}, games: (games && games.v) || {}, at: Date.now(), rtOk: !!board };
+  refreshStudentLists();
   drawOverview(); drawStudents(); drawMap(); drawQuestions(); drawBoards(); loadBland(); loadGames(); loadTeach(); if (typeof loadPastPapers === 'function') loadPastPapers();
   const h = location.hash.slice(1); if (h && $('p-' + h)) show(h);
 }
+function refreshStudentLists() {
+  if (!D) return;
+  const acc = (typeof GM !== 'undefined' && GM.access) ? GM.access : {};
+  const byUid = new Map(D.allStudents.map(s => [s.uid, s]));
+  const blocked = [];
+  const blockedUids = new Set();
+  const pendingUnapprovedUids = new Set();
+  Object.entries(acc).forEach(([uid, v]) => {
+    if (!v || typeof v !== 'object') return;
+    const stu = byUid.get(uid);
+    const email = (stu && stu.email) || v.email || '';
+    if (isAdminEmail(email)) return;
+    if (v.status === 'blocked') {
+      blockedUids.add(uid);
+      blocked.push({
+        uid,
+        name: (stu && stu.name) || v.name || v.email || uid,
+        email,
+        at: v.at || v.t || (stu && stu.last) || 0,
+        hasDoc: !!stu,
+        stu: stu || null
+      });
+    } else if (v.status === 'pending') {
+      pendingUnapprovedUids.add(uid);
+    }
+  });
+  blocked.sort((a, b) => (b.at || 0) - (a.at || 0) || a.name.localeCompare(b.name));
+  D.blockedAccounts = blocked;
+  D.blockedUids = blockedUids;
+  D.hiddenUids = new Set([...blockedUids, ...pendingUnapprovedUids]);
+  D.students = D.allStudents.filter(s => !D.hiddenUids.has(s.uid));
+}
 
 /* ---------- Overview ---------- */
-function openReports() { return Object.values(D.reps).filter(r => r && !r.resolved).length; }
+function openReports() {
+  const hid = (D && D.hiddenUids) || new Set();
+  return Object.values(D.reps).filter(r => r && !r.resolved && !(r.uid && hid.has(r.uid))).length;
+}
 function questionStats() {
   const o = {};
-  D.students.forEach(s => { if (!s.prog) return; for (const [id, x] of Object.entries(s.prog.q || {})) { if (!x.n) continue; const q = o[id] = o[id] || { id, n: 0, r: 0, who: 0 }; q.n += x.n; q.r += x.r || 0; q.who++; } });
-  const rep = {}; Object.values(D.reps).forEach(r => { if (r && !r.resolved) rep[r.qid] = (rep[r.qid] || 0) + 1; });
+  const hid = (D && D.hiddenUids) || new Set();
+  D.students.forEach(s => { if (!s.prog) return; for (const [id, x] of Object.entries(s.prog.q || {})) { if (!x.n) continue; const q = o[id] = o[id] || { id, n: 0, r: 0, who: 0 }; q.n += Number(x.n) || 0; q.r += Number(x.r) || 0; q.who++; } });
+  const rep = {}; Object.values(D.reps).forEach(r => { if (r && !r.resolved && !(r.uid && hid.has(r.uid))) rep[r.qid] = (rep[r.qid] || 0) + 1; });
   return Object.values(o).map(q => Object.assign(q, { pct: q.n ? q.r / q.n : 0, rep: rep[q.id] || 0 }));
 }
 function drawOverview() {
@@ -142,7 +185,7 @@ function drawOverview() {
       <div class="card"><h2>Most correct · last 7 days</h2>${top.length ? `<table>${top.map((s, i) => `<tr class="click" data-uid="${s.uid}"><td>${i + 1}</td><td>${esc(s.name)}${s.nick ? `<span class="nick">${esc(s.nick)}</span>` : ''}</td><td class="n">${s.wk}</td></tr>`).join('')}</table>` : '<p class="muted">Nobody has answered anything in the last 7 days.</p>'}</div>
       <div class="card"><h2>Hardest questions</h2>${hard.length ? `<table>${hard.map(q => qRow(q, true)).join('')}</table><p style="margin-top:8px;display:flex;gap:14px;flex-wrap:wrap"><a href="#questions" data-go="questions">All questions →</a><a href="#teach" id="ovRadar">🎯 Open Misconception Radar →</a></p>` : '<p class="muted">Not enough answers yet (needs 3+ on a question).</p>'}</div>
       <div class="card links"><h2>Quick links</h2>
-        <a href="/test.html">Test page</a><a href="https://github.com/JCulkin/Cakebreadscience/pulls">Next release (open pull request → its preview)</a>
+        <a href="/test.html">Test page</a><a href="https://github.com/JCulkin/Cakebreadscience/compare/main...staging?expand=1">Next release (compare main…staging)</a>
         <a href="/quiz/reports.html">Question reports</a><a href="/leaderboards/">Leaderboards (student view)</a>
         <a href="/breadventure/">Breadventure Land</a><a href="/mascot/">Mascot sheet</a>
         <p class="small muted" style="margin-top:8px">Data loaded ${new Date(D.at).toLocaleTimeString('en-GB')} · <a href="#" data-reload>reload</a>${D.rtOk ? '' : ' · <b style="color:var(--bad)">Realtime Database unreadable</b>'}</p></div>
@@ -159,7 +202,7 @@ function drawOverview() {
    lessons = /lessons/lessons.json (checked / under review), worksheets = the links on /printables/worksheets/science.html
    and /printables/worksheets/maths.html (what students can see; mark schemes not counted), spec coverage = /js/spec-index.js,
    maths sections = the headings on /specifications/maths.html. ---------- */
-let BUILD = null;
+let BUILD = null, BUILD_PROM = null;
 async function loadBuild() {
   const get = (u, how) => fetch(u, { cache: 'no-store' }).then(r => r.ok ? r[how]() : null).catch(() => null);
   const [lj, sci, ma, mt] = await Promise.all([get('/lessons/lessons.json', 'json'), get('/printables/worksheets/science.html', 'text'),
@@ -169,7 +212,10 @@ async function loadBuild() {
 }
 function drawBuild() {
   const box = $('buildCard'); if (!box) return;
-  if (!BUILD) { loadBuild().then(b => { BUILD = b; drawBuild(); }); return; }
+  if (!BUILD) {
+    if (!BUILD_PROM) BUILD_PROM = loadBuild().then(b => { BUILD = b; BUILD_PROM = null; drawBuild(); }).catch(() => { BUILD_PROM = null; });
+    return;
+  }
   const IX = (typeof SPEC_INDEX !== 'undefined' && SPEC_INDEX) || { pts: {}, res: [] };
   const SUB = { biology: 'Biology', chemistry: 'Chemistry', physics: 'Physics' }, LETTER = { biology: 'B', chemistry: 'C', physics: 'P' };
   const subsOf = id => { const sp = SPEC.find(x => x.name === SUB[id]); return sp ? sp.topics.flatMap(t => t.subs.filter(sb => sb.name !== 'Units').map(sb => LETTER[id] + t.n + sb.l)) : []; };
@@ -227,5 +273,5 @@ function drawBuild() {
 
 /* Students table columns (user, 18 Nov: "change which columns display, to switch them, and a column for questions attempted").
    Shown + order saved in this browser (localStorage cbs.admin.cols). Student name is always first. */
-const isAdminEmail = email => !!(email && (window.ADMIN_EMAILS || []).includes(email));
+const isAdminEmail = email => !!(email && (window.ADMIN_EMAILS || []).some(a => String(a).toLowerCase() === String(email).toLowerCase()));
 const fmtDue = x => x ? new Date(x + 'T12:00:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }) : '';

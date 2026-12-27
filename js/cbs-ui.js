@@ -1,5 +1,5 @@
 /* Cakebread Science — Shared UI & formatting helpers (zero dependencies).
-   Exposes window.CBSUI = { esc, strip, fmtDate, ago, within, toast }. */
+   Exposes window.CBSUI = { esc, strip, fmtDate, ago, within, toast, shuffle, nuc }. */
 (function () {
   if (window.CBSUI) return;
   const DAY = 864e5;
@@ -11,6 +11,19 @@
 
   function strip(s) {
     return String(s || '').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ');
+  }
+
+  function shuffle(a) {
+    const out = Array.isArray(a) ? a.slice() : [];
+    for (let i = out.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [out[i], out[j]] = [out[j], out[i]];
+    }
+    return out;
+  }
+
+  function nuc(h) {
+    return String(h || '').replace(/<span class="nuc"><sup>(.*?)<\/sup><sub>(.*?)<\/sub>/g, '<span class="nuc"><span class="ns"><i>$1</i><i>$2</i></span>');
   }
 
   function fmtDate(t) {
@@ -38,7 +51,7 @@
     });
   }
 
-  let toastTimer = null;
+  let toastTimer = null, hideTimer = null;
   function toast(msg, opts) {
     if (typeof document === 'undefined') return;
     let el = document.getElementById('cbs-toast');
@@ -53,9 +66,10 @@
     el.style.opacity = '1';
     el.style.display = 'block';
     clearTimeout(toastTimer);
+    clearTimeout(hideTimer);
     const dur = (opts && opts.ms) || 3200;
-    toastTimer = setTimeout(() => { el.style.opacity = '0'; setTimeout(() => { el.style.display = 'none'; }, 220); }, dur);
+    toastTimer = setTimeout(() => { el.style.opacity = '0'; hideTimer = setTimeout(() => { el.style.display = 'none'; }, 220); }, dur);
   }
 
-  window.CBSUI = { esc, strip, fmtDate, ago, within, toast };
+  window.CBSUI = { esc, strip, fmtDate, ago, within, toast, shuffle, nuc };
 })();

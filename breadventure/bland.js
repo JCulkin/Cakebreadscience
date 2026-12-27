@@ -199,15 +199,21 @@ const BREWS = {
   fizz: { name: 'Fizzy Courage', px: 'fizz', ic: '', cost: 40, when: 'night', what: 'Your hits do half as much again tonight.' },
   calm: { name: 'Decaf Panic', px: 'calm', ic: '', cost: 25, when: 'night', what: 'You can\'t be knocked out tonight (you stop at 1 Health).' },
   elixir: { name: 'Gold-Leaf Elixir', px: 'elixir', ic: '', cost: 95, when: 'now', rare: true, days: [1, 3, 5], what: 'Luxury brew (Mon/Wed/Fri): refills BOTH Health & Mana to 100% right now!' },
-  rocket: { name: 'Rocket-Fuel Espresso', px: 'rocket', ic: '', cost: 120, when: 'now', rare: true, days: [2, 4, 6], what: 'Rotating stock (Tue/Thu/Sat): grants +3 Bonus Moves immediately!' },
+  rocket: { name: 'Rocket-Fuel Espresso', px: 'rocket', ic: '', cost: 120, when: 'now', rare: true, days: [2, 4, 6], what: 'Rotating stock (Tue/Thu/Sat): +3 moves right now (up to 10 normal moves)!' },
   titan: { name: 'Titanium Boss Tonic', px: 'titan', ic: '', cost: 160, when: 'night', rare: true, days: [0, 5, 6], what: 'Weekend Special (Fri–Sun): +10 Strength AND 1.5× damage tonight!' }
 };
 function tuckStockToday(dateObj) {
-  const d = dateObj || new Date();
-  const dow = d.getDay(); // 0=Sun..6=Sat
+  const d = dateObj || new Date(todayNow() + 'T12:00:00Z');
+  const dow = dateObj ? d.getDay() : d.getUTCDay(); // 0=Sun..6=Sat
   const core = ['slushie', 'calm', 'aura', 'fizz'];
   const rotating = Object.keys(BREWS).filter(k => BREWS[k].rare && Array.isArray(BREWS[k].days) && BREWS[k].days.includes(dow));
   return [...core, ...rotating];
+}
+function pickBrew(rareChance = 0, rnd = Math.random) {
+  const core = Object.keys(BREWS).filter(k => !BREWS[k].rare);
+  const rare = Object.keys(BREWS).filter(k => BREWS[k].rare);
+  const pool = (rareChance > 0 && rare.length && rnd() < rareChance) ? rare : core;
+  return pool[Math.floor(rnd() * pool.length)] || 'slushie';
 }
 /* spells (mana) and dungeon floor coins: the numbers live here so the map and the admin showcase read the same list (17 Nov) */
 const SPELL_INFO = [
@@ -329,9 +335,10 @@ function bossView(w, st, today) {
   return out;
 }
 const viewOf = (w, st, today) => ({ chapter: chapterOf(st, today), boss: bossView(w, st, today) });
+const toArr = v => Array.isArray(v) ? v : (v && typeof v === 'object' ? Object.values(v) : []);
 const sealedIn = (w, P) => P && (['locked', 'worldboss'].includes(P.type) || (P.type === 'cage' && w.chapter < 2 && keysOf(w) < 3) || (P.ch || 1) > w.chapter);
 const walkableIn = (w, c, r) => inMap(c, r) && !isWater(c, r) && !(LAND[T_AT(c, r)] || {}).sealed && !sealedIn(w, PLACES[key(c, r)]);
-const visibleOf = (st, sight = SIGHT) => { const v = new Set(), seen = (st.visited || [HOME]).map(unkey), lifted = (st.lifted || []).map(unkey);
+const visibleOf = (st, sight = SIGHT) => { const v = new Set(), rawVis = toArr(st && st.visited), seen = (rawVis.length ? rawVis : [HOME]).map(unkey), lifted = toArr(st && st.lifted).map(unkey);
   for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) if (seen.some(p => dist(p, [c, r]) <= sight) || lifted.some(p => dist(p, [c, r]) <= 4)) v.add(key(c, r));
   return v; };
 
@@ -353,7 +360,7 @@ function safeReportLine(s) {
     .replace(/&lt;br&gt;/g, '<br>');
 }
 function safeReport(rep) {
-  const list = Array.isArray(rep) ? rep : (rep ? [String(rep)] : []);
+  const list = Array.isArray(rep) ? rep : (rep && typeof rep === 'object' ? Object.values(rep) : (rep ? [String(rep)] : []));
   return list.map(safeReportLine);
 }
 const BOSS_MAX = {}; Object.entries(PLACES).forEach(([k, P]) => { if (P.type === 'boss') BOSS_MAX[k] = P.max; });
@@ -453,17 +460,18 @@ function spawnChests(w, states, today, rnd, n, kind) {
    attack at midnight, and everyone camped at the same boss fights together, round by round (rally = the others in that round).
    resolve(world, pubs, states, today) → { world, states, rescued } (new objects). Deterministic for a given day.
    Also: refills moves, wears off tonight's brews and shield, writes each player's short morning report. */
-function resolve(w0, pubs, st0, today) {
+function resolve(w0, pubs, st0, today, opts = {}) {
   const w = JSON.parse(JSON.stringify(w0)), S = JSON.parse(JSON.stringify(st0 || {}));
   let seed = 7; for (const ch of today) seed = (seed * 31 + ch.charCodeAt(0)) % 2147483647;
   const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const elapsed = Math.max(1, Math.min(7, dayNum(today) - dayNum(w.day || today)));
-  const EV = eventOf(w0.day || today).id;   // the event of the day the camps were made
+  const campDay = (opts && opts.campDay) || w0.day || today;
+  const EV = eventOf(campDay).id;   // the event of the day the camps were made
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const P_ = uid => pubs[uid] || {};
   const nameOf = u => esc((P_(u).name || 'Someone').split(' ')[0]);
   const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
-  w.boss = bossNow(w); w.bal = 1; w.hit = w.hit || {};
+  w.boss = bossNow(w); w.bal = 1; w.hit = w.hit || {}; w.log = toArr(w.log);
   /* personal progression: the shared fight never stays dead. Anything at 0 (an old shared kill, or the starter's old
      world-wide respawn timer) is back at full health for whoever hasn't beaten it yet. */
   Object.keys(BOSS_MAX).forEach(k => { if (!(w.boss[k] > 0)) { w.boss[k] = BOSS_MAX[k]; w.hit[k] = {}; } });
@@ -479,16 +487,17 @@ function resolve(w0, pubs, st0, today) {
   const strOf = (u, sci) => {
     const p = P_(u), l = p.lvl || 1, str = p.str || 10;
     const eff = sci === 'b' ? Math.max(str, (p.hp || 15) - 7 - l) : sci === 'c' ? Math.max(str, 8 + l + (p.mag || 0)) : str;
-    return (eff + (S[u].titan ? 10 : S[u].aura ? 5 : 0)) * (S[u].fizz ? 1.5 : 1);
+    return (eff + (S[u].titan ? 10 : S[u].aura ? 5 : 0)) * (S[u].titan || S[u].fizz ? 1.5 : 1);
   };
-  const hurt = (u, h) => { S[u].health = Math.max(S[u].calm ? 1 : 0, S[u].health - h); };
+  const hurt = (u, h) => { const curH = (S[u].health != null && isFinite(S[u].health)) ? S[u].health : (P_(u).hp || 15); S[u].health = Math.max(S[u].calm ? 1 : 0, curH - h); };
   const give = (u, coins, item) => { const r = rewards[u] = rewards[u] || { coins: 0, items: [] }; r.coins += coins || 0; if (item) r.items.push(item); };
   ids.forEach(u => { lines[u] = []; S[u].dens = S[u].dens || {}; S[u].brews = S[u].brews || {};
+    const defHp = P_(u).hp || 15; S[u].health = (S[u].health != null && isFinite(S[u].health)) ? S[u].health : defHp;
     S[u].beat = Object.assign({}, beatOf(S[u])); S[u].chapter = chapterOf(S[u], today); chBefore[u] = S[u].chapter; });
   /* the camps: by boss, each player with the number of attacks they queued (only bosses still alive in THEIR world) */
   const camps = {};
   ids.forEach(u => { const c = S[u].camp, P = c && PLACES[c.k];
-    if (c && c.day === w0.day && S[u].at === c.k && P && P.type === 'boss' && (P.ch || 1) <= S[u].chapter && !hasBeat(S[u], c.k, today) && c.n > 0) { const ck = P_(u).admin ? c.k + '|admin|' + u : c.k; (camps[ck] = camps[ck] || []).push([u, c.n]); } });
+    if (c && (c.day === w0.day || c.day === campDay) && S[u].at === c.k && P && P.type === 'boss' && (P.ch || 1) <= S[u].chapter && !hasBeat(S[u], c.k, today) && c.n > 0) { const ck = P_(u).admin ? c.k + '|admin|' + u : c.k; (camps[ck] = camps[ck] || []).push([u, c.n]); } });
   Object.entries(camps).forEach(([ck, team]) => {
     /* an admin testing fights a private copy of the boss (fresh each night) that never touches the students' shared fight */
     const k = ck.split('|')[0], priv = ck !== k, B = priv ? { [k]: BOSS_MAX[k] } : w.boss;
@@ -514,23 +523,26 @@ function resolve(w0, pubs, st0, today) {
     if (B[k] === 0) {
       /* only the players still standing on the square when it falls get the kill (knocked-out players were sent home) */
       const coins = P.coins || ((P.ch || 1) > 1 ? 50 : 40), there = team.map(([u]) => u).filter(u => !out[u]), missed = team.map(([u]) => u).filter(u => out[u]);
-      there.forEach(u => { S[u].beat[k] = tNum; S[u].bBeat = Object.assign({}, S[u].bBeat, { [k]: true }); give(u, coins, P.item); if (P.brew) { S[u].brews[P.brew] = (S[u].brews[P.brew] || 0) + 1; }
+      there.forEach(u => { S[u].beat[k] = tNum; S[u].bBeat = Object.assign({}, S[u].bBeat, { [k]: true }); give(u, coins, P.item); if (P.brew) { S[u].brews[P.brew] = Math.min(99, (S[u].brews[P.brew] || 0) + 1); }
         if (ST2.fall) say(u, `<p class="new">${ST2.fall}</p>`);
         say(u, `<p class="lt">★ ${P.name} is defeated! You were standing there when it fell, so it's yours: ${P.loot.join(', ')}.${P.respawn ? ` It will be back in your world in ${P.respawn} days.` : ' In your world it stays down for good.'}</p>`);
         if (CH1.includes(k)) say(u, `<p class="new">You now have <b>${keysFor(S[u], today)}/3</b> key pieces.</p>`); });
       missed.forEach(u => say(u, `<p class="bad">${P.name} fell after you were knocked out. Only the players still standing there get the kill, so in your world it is back at full health tomorrow.</p>`));
       if (!priv) { w.boss[k] = BOSS_MAX[k]; w.hit[k] = {}; }   // back at full health for everyone who didn't get the kill
-      if (!priv) (w.log = w.log || []).push(`${P.name} fell for ${there.length} player${there.length === 1 ? '' : 's'}.`);
+      if (!priv) {
+        w.log.push(`${P.name} fell for ${there.length} player${there.length === 1 ? '' : 's'}.`);
+      }
     }
   });
   /* treasure chests: who found what yesterday, then tonight's new ones */
-  const finds = (w0.finds || []).filter(f => f && f.day === w0.day);
+  const rawFinds = toArr(w0.finds);
+  const finds = rawFinds.filter(f => f && (f.day === w0.day || f.day === campDay));
   const newChests = spawnChests(w, S, today, rnd);
   /* chapters move on per player: the cage opens for YOU the night you hold all three key pieces */
   let rescued = false;
   const freed = {}, ch3 = {};
   ids.forEach(u => { const now = chapterOf(S[u], today); S[u].chapter = now;
-    if (now >= 2 && chBefore[u] < 2) { freed[u] = rescued = true; if (!P_(u).admin) (w.log = w.log || []).push(`${(P_(u).name || 'Someone').split(' ')[0]} freed the Professor: Chapter 2 begins for them.`); }
+    if (now >= 2 && chBefore[u] < 2) { freed[u] = rescued = true; if (!P_(u).admin) w.log.push(`${(P_(u).name || 'Someone').split(' ')[0]} freed the Professor: Chapter 2 begins for them.`); }
     if (now >= 3 && chBefore[u] < 3) ch3[u] = true; });
   ids.forEach(u => {
     const st = S[u];
@@ -542,7 +554,7 @@ function resolve(w0, pubs, st0, today) {
     if (st.calm) lines[u].push(`<p class="lt">Your ${BREWS.calm.name} has worn off.</p>`);
     st.calm = false;
     st.shield = false; st.camp = null;
-    Object.keys(st.brews).forEach(n => { if (BREW_OLD[n]) { st.brews[BREW_OLD[n]] = (st.brews[BREW_OLD[n]] || 0) + st.brews[n]; delete st.brews[n]; } });
+    Object.keys(st.brews).forEach(n => { if (BREW_OLD[n]) { st.brews[BREW_OLD[n]] = Math.min(99, (st.brews[BREW_OLD[n]] || 0) + st.brews[n]); delete st.brews[n]; } else if (st.brews[n] > 99) { st.brews[n] = 99; } });
     /* new moves & passive overnight mana regen (+1 + floor(mag/10) a night). Someone who joined today keeps their 6 first-day moves. */
     const before = st.moves || 0, curM = st.mana || 0;
     const xm = Math.min(1, FX_(u).move || 0);   // gear: +1 move a night (and room to bank it)
@@ -552,7 +564,13 @@ function resolve(w0, pubs, st0, today) {
       const mag = P_(u).mag || 0, maxM = 10 + mag;
       if (curM < maxM) { st.mana = Math.min(maxM, curM + (1 + Math.floor(mag / 10)) * elapsed); manaUp = st.mana - curM; }
     }
-    if (rewards[u]) { const p = st.pending || { coins: 0, items: [] }; p.coins = (p.coins || 0) + rewards[u].coins; p.items = [...(p.items || []), ...rewards[u].items]; st.pending = p; }
+    if (rewards[u]) {
+      const p = st.pending || { coins: 0, items: [] };
+      const curItems = Array.isArray(p.items) ? p.items : Object.values(p.items || {});
+      p.coins = (p.coins || 0) + rewards[u].coins;
+      p.items = [...curItems, ...rewards[u].items];
+      st.pending = p;
+    }
     const others = ids.filter(x => x !== u && fought[x] && fought[x] !== fought[u]).map(x => `<b>${nameOf(x)}</b> fought ${fought[x]}${out[x] ? ' and was knocked out' : ''}`);
     if (others.length) lines[u].push(`<p>Elsewhere last night: ${others.join('; ')}.</p>`);
     if (finds.length) lines[u].push(`<p>Treasure found yesterday: ${finds.map(f => `<b>${esc(f.n)}</b> opened ${f.t === 'gold' ? 'a golden' : f.t === 'silver' ? 'a silver' : f.t === 'cursed' ? 'a cursed' : 'a wooden'} chest${f.it ? ` (${esc(f.it)})` : ''}`).join('; ')}.</p>`);
@@ -562,6 +580,7 @@ function resolve(w0, pubs, st0, today) {
     st.report = lines[u]; st.reportDay = today; st.big = !!(fought[u] || privFought[u] || freed[u] || ch3[u] || lines[u].some(l => /defeated!/.test(l)));   // big = worth a pop-up
     st.rev = (st.rev || 0) + 1;
   });
+  if (w.log.length > 60) w.log = w.log.slice(-60);
   w.day = today; w.dayNum = dayNum(today); delete w.lock;
   w.lastNight = { day: today, players: ids.length, moved: Object.keys(fought).length };
   return { world: w, states: S, rescued };
@@ -661,10 +680,13 @@ async function publish(profile, plan) {
 const savePlan = steps => publish({}, steps);
 /* teamwork (16 Nov): give a brew to, or patch up, another player (their state is writable by any signed-in player) */
 async function aid(to, what, from) {
-  if (what.brew) await rtTx(`bland/state/${to}/brews/${what.brew}`, n => (n || 0) + 1, 10000).catch(e => { throw stepErr('Send brew (bland/state)', e); });
+  if (what.brew) {
+    const r = await rtTx(`bland/state/${to}/brews/${what.brew}`, n => (n || 0) >= 99 ? undefined : (n || 0) + 1, 10000).catch(e => { throw stepErr('Send brew (bland/state)', e); });
+    if (!r.committed) throw new Error('That adventurer cannot carry any more of that brew (max 99).');
+  }
   if (what.heal) await rtTx(`bland/state/${to}/health`, h => Math.max(h || 0, Math.min((pubs[to] || {}).hp || 15, (h || 0) + what.heal)), 10000).catch(e => { throw stepErr('Patch up player (bland/state)', e); });
-  await rtTx(`bland/state/${to}/inbox`, a => (Array.isArray(a) ? a : []).concat(what.brew ? `${from} gave you ${BREWS[what.brew].name}.` : `${from} patched you up: +${what.heal} Health.`).slice(-5), 10000).catch(() => {});
-  if (states[to]) { if (what.brew) { states[to].brews = states[to].brews || {}; states[to].brews[what.brew] = (states[to].brews[what.brew] || 0) + 1; } }
+  await rtTx(`bland/state/${to}/inbox`, a => toArr(a).concat(what.brew ? `${from} gave you ${BREWS[what.brew].name}.` : `${from} patched you up: +${what.heal} Health.`).slice(-5), 10000).catch(() => {});
+  if (states[to]) { if (what.brew) { states[to].brews = states[to].brews || {}; states[to].brews[what.brew] = Math.min(99, (states[to].brews[what.brew] || 0) + 1); } }
 }
 /* treasure: the first to step on a chest gets it. Returns the chest if you got it, null if someone else already had. */
 async function claimChest(k) {
@@ -673,7 +695,7 @@ async function claimChest(k) {
   if (r.committed && took && world && world.chests) delete world.chests[k];
   return r.committed && took ? took : null;
 }
-const logFind = f => rtTx('bland/world/finds', a => (Array.isArray(a) ? a : []).concat(f).slice(-10), 10000);
+const logFind = f => rtTx('bland/world/finds', a => toArr(a).concat(f).slice(-10), 10000);
 /* admin: drop chests on the surface now (or one cursed chest in the Underworld) */
 async function dropChests(n, kind) {
   await load(); if (!world) return [];
@@ -685,11 +707,86 @@ async function dropChests(n, kind) {
 }
 /* Atomic claim-and-clear of overnight boss rewards so multiple tabs/devices can never double-collect.
    Callers always flush Firestore rewards BEFORE calling takePending(), so pending is never lost on network failure. */
-async function takePending() {
+async function takePending(forUid) {
+  const u = forUid || uid;
+  if (!u) return null;
   let took = null;
-  const r = await rtTx(`bland/state/${uid}/pending`, cur => { took = cur; return cur ? null : undefined; }, 10000).catch(e => { throw stepErr('Claim overnight rewards (bland/state/pending)', e); });
-  if (r.committed && took) { if (states[uid]) states[uid].pending = null; return took; }
+  const r = await rtTx(`bland/state/${u}/pending`, cur => { took = cur; return cur ? null : undefined; }, 10000).catch(e => { throw stepErr('Claim overnight rewards (bland/state/pending)', e); });
+  if (r.committed && took) { if (states[u]) states[u].pending = null; return took; }
   return null;
+}
+/* Shared race-safe boss reward claimer + boss-drop self-heal: works from World Map, My Adventurer (Home) & Wardrobe! */
+async function claimPendingRewards({ user, state, onToast, onLog } = {}) {
+  const u = (user && user.uid) || uid || (typeof QE !== 'undefined' && QE.user && QE.user.uid);
+  if (!u || typeof QE === 'undefined') return { claimed: false, coins: 0, items: [], recovered: [] };
+  const st = state || (states && states[u]) || await rtGet('bland/state/' + u, 10000).catch(() => null);
+  if (!st) return { claimed: false, coins: 0, items: [], recovered: [] };
+  const prevBusy = QE.busy;
+  QE.busy = true;
+  let claimed = false, totalCoins = 0;
+  const got = [], recovered = [];
+  try {
+    if (st.pending) {
+      const p = st.pending;
+      const rawItems = Array.isArray(p.items) ? p.items : Object.values(p.items || {});
+      const claimId = `${st.reportDay || todayNow()}:${p.coins || 0}:${rawItems.join(',')}`;
+      if (QE.reloadRemote) await QE.reloadRemote().catch(() => {});
+      const items = rawItems.filter(id => typeof ADV_ITEMS === 'undefined' || ADV_ITEMS.some(i => i.id === id));
+      totalCoins = p.coins || 0;
+      if (QE.game.lastPendingClaim !== claimId) {
+        QE.game.coins = (QE.game.coins || 0) + totalCoins;
+        QE.game.bag = QE.game.bag || [];
+        items.forEach(id => {
+          if (!QE.game.bag.includes(id)) {
+            QE.game.bag.push(id); QE.game.lastLoot = id;
+            const it = typeof ADV_ITEMS !== 'undefined' && ADV_ITEMS.find(i => i.id === id);
+            got.push(it ? it.name : id);
+          } else { QE.game.coins += 20; totalCoins += 20; }
+        });
+        QE.game.lastPendingClaim = claimId;
+        QE.game.updatedAt = Date.now();
+        await QE.save(true);
+        if (QE.online && QE.status !== 'saved') return { claimed: false, coins: 0, items: [], recovered: [] };
+      }
+      const taken = await takePending(u);
+      if (taken) {
+        claimed = true;
+        if (st) st.pending = null;
+        if (onToast) onToast(`🎁 Boss loot collected: +${totalCoins} coins${got.length ? ' · ' + got.join(', ') : ''}`);
+        if (onLog) onLog(`Collected rewards from the night: +${totalCoins} coins${got.length ? ', ' + got.join(', ') : ''}`);
+      }
+    }
+    if (typeof ADV_ITEMS !== 'undefined') {
+      const missing = [];
+      Object.entries(PLACES).forEach(([k, P]) => {
+        if (P.type !== 'boss' || !P.item || P.respawn) return;
+        if (hasBeat(st, k) && !(QE.game.bag || []).includes(P.item) && ADV_ITEMS.some(i => i.id === P.item)) {
+          missing.push(P.item);
+        }
+      });
+      if (missing.length) {
+        if (QE.reloadRemote) await QE.reloadRemote().catch(() => {});
+        QE.game.bag = QE.game.bag || [];
+        missing.forEach(id => {
+          if (!QE.game.bag.includes(id)) {
+            QE.game.bag.push(id); QE.game.lastLoot = id;
+            const it = ADV_ITEMS.find(i => i.id === id);
+            recovered.push(it ? it.name : id);
+          }
+        });
+        if (recovered.length) {
+          QE.game.updatedAt = Date.now();
+          await QE.save(true);
+          if (QE.online && QE.status !== 'saved') return { claimed, coins: totalCoins, items: got, recovered: [] };
+          if (onToast) onToast(`🎁 Recovered boss loot: <b>${recovered.join(', ')}</b> (check your Wardrobe!)`);
+          if (onLog) onLog(`Recovered missing boss loot: ${recovered.join(', ')}`);
+        }
+      }
+    }
+    return { claimed, coins: totalCoins, items: got, recovered };
+  } finally {
+    QE.busy = prevBusy;
+  }
 }
 /* Atomic application of revision Health/mana/+1 move into RTDB so two tabs/devices never credit the daily move twice */
 async function applyRevision({ hp = 0, mana = 0, move = 0, day, cap = 5, maxHp = 15, maxMana = 10 } = {}) {
@@ -753,7 +850,7 @@ function saveMine(fields, opts = {}) {
         for (const [b, d] of Object.entries(opts.brewDelta)) {
           const after = (nb[b] || 0) + d;
           if (d < 0 && after < 0) { insufficient = true; return undefined; }
-          if (after > 0) nb[b] = after; else delete nb[b];
+          if (after > 0) nb[b] = Math.min(99, after); else delete nb[b];
         }
         if (Object.keys(nb).length) next.brews = nb; else delete next.brews;
       }
@@ -809,8 +906,9 @@ async function runNightIfDue(force) {
   await load();
   const tNow2 = todayNow();
   if (!force && world.day >= tNow2) return null;
-  if (force && world.day >= tNow2) world.day = dstr(new Date(Date.parse(tNow2 + 'T12:00:00') - 864e5));   // admin: replay tonight
-  const res = resolve(world, pubs, states, tNow2);
+  const campDay = world.day;
+  if (force && world.day >= tNow2) world.day = dstr(new Date(+tNow2.slice(0, 4), +tNow2.slice(5, 7) - 1, +tNow2.slice(8, 10) - 1));   // admin: replay tonight without losing today's camps/finds
+  const res = resolve(world, pubs, states, tNow2, { campDay });
   const upd = {}, c0 = world.chests || {}, c1 = res.world.chests || {};
   Object.keys(res.world).forEach(f => { if (f !== 'chests' && f !== 'finds') upd['world/' + f] = res.world[f]; });
   Object.keys(world).forEach(f => { if (!(f in res.world)) upd['world/' + f] = null; });   // e.g. the lock
@@ -837,11 +935,13 @@ async function whiskPlayer(targetUid, toKey, meta = {}) {
     oldAt = cur.at;
     const next = Object.assign({}, cur);
     if (cur.camp && world && cur.camp.day === world.day && (cur.camp.n || 0) > 0) {
-      next.moves = Math.min(10, (next.moves || 0) + (cur.camp.n || 0));
+      const n = cur.camp.n, bn = Math.min(n, cur.camp.bn || 0), norm = n - bn;
+      if (bn > 0) next.bonus = (cur.bonus || 0) + bn;
+      next.moves = Math.min(10, (next.moves || 0) + norm);
     }
     delete next.camp;
     next.at = toKey;
-    const vis = Array.isArray(cur.visited) ? cur.visited.slice() : [HOME];
+    const rawVis = toArr(cur.visited), vis = rawVis.length ? rawVis.slice() : [HOME];
     if (!vis.includes(toKey)) vis.push(toKey);
     next.visited = vis;
     if (r >= UNDER0) next.under = true;
@@ -864,9 +964,9 @@ async function whiskPlayer(targetUid, toKey, meta = {}) {
 }
 
 return { SURF_ROWS, UNDER0, MINE, LIFT, ROWS_TXT, COLS, ROWS, T_AT, WATER, LAND, WATER_NAME, PLACES, DENS, WILD, HEAL, CRUMBS, CH1, HOME, SIGHT, MOVE_BANK,
-  FIRST_MOVES, DAILY_MOVES, movesOf, CHESTS, CHEST_TARGET, CHEST_UNDER, CHEST_DAYS, MIMIC, isUnder, spawnChests, claimChest, logFind, dropChests, BREWS, tuckStockToday, SPELL_INFO, FLOOR_COINS, dungeonSVG, bossNow, key, unkey, nb, inMap, neighbours, isWater, cube, dist, hash, keysOf, sealedIn, walkableIn, visibleOf,
+  FIRST_MOVES, DAILY_MOVES, movesOf, CHESTS, CHEST_TARGET, CHEST_UNDER, CHEST_DAYS, MIMIC, isUnder, spawnChests, claimChest, logFind, dropChests, BREWS, tuckStockToday, pickBrew, SPELL_INFO, FLOOR_COINS, dungeonSVG, bossNow, key, unkey, nb, inMap, neighbours, isWater, cube, dist, hash, keysOf, sealedIn, walkableIn, visibleOf,
   CH2, MAX_CHAPTER, beatOf, hasBeat, keysFor, chapterOf, bossView, viewOf, ROAMER, roamerAt,
-  get TODAY() { return todayNow(); }, dayNum, dstr, safeReport, safeReportLine, BOSS_MAX,
-  newWorld, newState, resolve, init, load, join, publish, savePlan, saveMine, takePending, applyRevision, aid, whiskPlayer, runNightIfDue, me, BOSS_STORY, EVENTS, eventOf, RALLY,
+  get TODAY() { return todayNow(); }, dayNum, dstr, toArr, safeReport, safeReportLine, BOSS_MAX,
+  newWorld, newState, resolve, init, load, join, publish, savePlan, saveMine, takePending, claimPendingRewards, applyRevision, aid, whiskPlayer, runNightIfDue, me, BOSS_STORY, EVENTS, eventOf, RALLY,
   get world() { return world; }, get pubs() { return pubs; }, get states() { return states; }, get uid() { return uid; }, get myRev() { return myRev; } };
 })();
