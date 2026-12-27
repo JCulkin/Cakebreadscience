@@ -25,7 +25,7 @@
    - In Windows PowerShell 5.1, chain commands with `;` (not `&&`).
 4. **Git Authorship & Shared Working-Tree Safety:**
    - **NEVER add `Co-Authored-By:` trailers** to commit messages and **NEVER** alter `git config user.name` / `user.email` (commits must stay authored solely by `JCulkin`).
-   - Always check `git status --short` first. Never touch, revert, or stage `recipes/`, `family/`, unstaged `/family/*` blocks in `netlify.toml`, or uncommitted files belonging to another active session (`git add -- <explicit-paths>` only; **never** `git add -A`, `git checkout -- .`, `git reset --hard`, or `git clean`).
+   - Always check `git status --short` first. Never touch, revert, or stage `family/`, unstaged `/family/*` blocks in `netlify.toml`, or uncommitted files belonging to another active session (`git add -- <explicit-paths>` only; **never** `git add -A`, `git checkout -- .`, `git reset --hard`, or `git clean`).
    - Always commit and push finished work to **`origin/staging`** (`git fetch origin`, `git pull --rebase --autostash origin staging`, then `git push origin staging`), and verify GitHub Actions `Site checks` passes via `https://api.github.com/repos/JCulkin/Cakebreadscience/actions/runs?branch=staging&per_page=3`.
 5. **Single-Agent vs Parallel-Session Mode:**
    - If you are the only active AI session working with the teacher, you may work across any area the teacher asks for (and act as `MAIN` for releases when asked) — just read each area's `.agents/rules/*.md` file before editing.

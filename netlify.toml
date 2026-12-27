@@ -17,6 +17,43 @@
   status = 200
   force = true
 
+# Music and recipes moved to their own private site (28 Dec 2026): moved.html hands over saved data, then forwards
+[[redirects]]
+  from = "/music"
+  to = "/moved.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/music.html"
+  to = "/moved.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/music-wishlist"
+  to = "/moved.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/music-wishlist.html"
+  to = "/moved.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/recipes"
+  to = "/moved.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/recipes.html"
+  to = "/moved.html"
+  status = 200
+  force = true
+
 # Block public access to internal repo docs, build tools, agent rules, and templates
 [[redirects]]
   from = "/tools/*"
@@ -255,19 +292,6 @@
 
 [[redirects]]
   from = "https://www.cakebreadscience.com/how-to-use/science-of-learning.html"
-  to = "/404.html"
-  status = 404
-  force = true
-
-# Sheet music PDFs stay off the live site (user, 27 Dec 2026); they still open on localhost
-[[redirects]]
-  from = "https://cakebreadscience.com/img/music/scores/*"
-  to = "/404.html"
-  status = 404
-  force = true
-
-[[redirects]]
-  from = "https://www.cakebreadscience.com/img/music/scores/*"
   to = "/404.html"
   status = 404
   force = true

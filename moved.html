@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>This page has moved</title><link rel="icon" type="image/png" href="/favicon.png">
+<style>body{margin:0;min-height:100vh;display:grid;place-content:center;text-align:center;padding:20px;background:#eeeae0;color:#111;font:700 24px/1.4 Barlow,system-ui,sans-serif}a{color:inherit}p{margin:8px 0}small{font-weight:400;font-size:16px}</style>
+</head><body><p>This page has moved.</p><p><a id="go" href="https://whatevercake.netlify.app/">Go there now</a></p><p><small><a href="/">Cakebread Science home</a></small></p>
+<script>
+/* Old /music, /music-wishlist and /recipes addresses land here (netlify.toml). Anything this browser saved for them is
+   handed to the new site once, after the # so no server sees it. Nothing here is deleted; add ?again=1 to send it again. */
+(function () {
+  var SITE = 'https://whatevercake.netlify.app/', KEYS = { music: 'cakebread-music-v1', recipes: 'cakebread-recipes-v1', wishlist: 'cbs_music_wishlist_v1', review: 'bigbook_review_v1' }, SENT = 'cbs.moved.v1';
+  var m = location.pathname.match(/^\/(music-wishlist|music|recipes)(\.html)?\/?$/), url = SITE + (m ? m[1] + '.html' : '') + location.hash;
+  try {
+    var d = {}, any = false;
+    Object.keys(KEYS).forEach(function (k) { var v = null; try { v = JSON.parse(localStorage.getItem(KEYS[k])); } catch (e) {} if (v && typeof v === 'object' && Object.keys(v).length) { d[k] = v; any = true; } });
+    if (any && (!localStorage.getItem(SENT) || /[?&]again=1/.test(location.search))) {
+      var bytes = new TextEncoder().encode(JSON.stringify(d)), s = '';
+      for (var i = 0; i < bytes.length; i += 8192) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192));
+      url = SITE + 'import.html#d=' + btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      localStorage.setItem(SENT, new Date().toISOString());
+    }
+  } catch (e) {}
+  document.getElementById('go').href = url;
+  location.replace(url);
+})();
+</script></body></html>

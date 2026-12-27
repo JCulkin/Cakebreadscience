@@ -7,7 +7,7 @@ Canonical root instructions for **every coding AI** (Claude Code via `@AGENTS.md
 - Course: **Pearson Edexcel International GCSE Science (Double Award)**, B / C / P, **no tiers**. **Single Award** = subset with identical point numbers (`/js/course.js`). KS3 (Years 8–9) = simpler version of the same spec. **Never mention or teach Separate Science.**
 - **"The user"** = the teacher (not a developer). Blunt, direct, plain British English — no flattery, no hedging, no unexplained dev/git jargon; lead with the answer and explain technical choices in 1 plain sentence. Fix mistakes in his material and tell him.
 - Student copy: plain British English, short sentences, zero jargon. Always write **IGCSE** (never bare `GCSE`).
-- **Ignore `recipes/` and untracked local `family/` completely** — separate personal folders; never touch, stage, audit, or mention them (nor unstaged `/family/*` lines in `netlify.toml`).
+- **Ignore untracked local `family/` completely** (music and recipes now live in a separate private repo) — personal; never touch, stage, audit, or mention them (nor unstaged `/family/*` lines in `netlify.toml`).
 
 ## 5-Layer Learning Architecture (Never Duplicate Across Layers)
 Edexcel IGCSE Science (4SD0 / 4SS0) tests **AO1 (~40%)**, **AO2 (~40%)**, **AO3 (~20%)** (full pedagogy in `research-and-design.md`):

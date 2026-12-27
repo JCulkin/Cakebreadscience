@@ -6,6 +6,13 @@
 
 ---
 
+## [6.6.1] - 2026-12-28 — Music and recipes moved to their own private site
+
+#### Removed
+- **Personal music and recipe pages moved out to a separate private site (`music.html`, `music-wishlist.html`, `recipes.html`, `img/{music,recipes}/`, `moved.html`, `netlify.toml`, `js/auth-gate.js`, `test.html`):** the old addresses hand over any saved data in that browser, then forward.
+
+---
+
 ## [6.6.0] - 2026-12-27 — Full Double Award Worksheets & Booklets, 3,358-Q Bank, 8 New Science Labs & Breadventure Fixes
 
 #### Added

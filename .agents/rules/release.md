@@ -8,7 +8,7 @@ description: Release checklist for merging staging into main (publishing the sit
 `staging` → `main` or trigger a production deploy, and only when the user says **"release" / "publish to main"**. Any non-MAIN parallel chat
 must stop at `staging` and direct the user to the **MAIN** chat to publish. Each production deploy costs 15 Netlify credits (300 a month,
 renewing on the 29th); Netlify Deploy Previews are turned **OFF** and all reviewing happens locally at `http://localhost:8765` (`tools/preview.bat`). Versions: major = platform change, minor = new feature, patch = fixes/content.
-Last release: **v6.6.0 "Full Double Award Worksheets & Booklets, 3,358-Q Bank, 8 New Science Labs & Breadventure Fixes"** (27 Dec 2026).
+Last release: **v6.6.1 "Music and recipes moved to their own private site"** (28 Dec 2026).
 
 1. **Backup reminder:** remind the user to download a full JSON backup at `/admin/#backup` before merging. Run `git fetch origin` and list commits since the last release (`git log origin/main..origin/staging --oneline`).
 2. **Database paths & rules:** inspect `git diff origin/main..origin/staging` for new Firestore/RTDB paths or rule changes, and review `firebase/RELEASE_TO_MAIN_NOTES.md`. Never tell the user to publish stricter rules *before* merging if live clients would hit `PERMISSION_DENIED` — publish immediately *after* live deploys (unless a brand-new path needs a read/write rule first).
