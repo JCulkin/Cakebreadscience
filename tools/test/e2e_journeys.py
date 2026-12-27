@@ -6,6 +6,7 @@
 import asyncio
 import os
 import sys
+from pathlib import Path
 from playwright.async_api import async_playwright
 
 BASE = 'http://127.0.0.1:8765'
@@ -147,7 +148,8 @@ async def main():
 
         # 1e. Frozen Bio 1b kingdom-quiz loads all images cleanly
         errs.clear()
-        await pg.goto(BASE + '/lessons/biology/1b/v2026-12-02b/deck.html', wait_until='load', timeout=20000)
+        bio1b = sorted(d.name for d in (Path(__file__).resolve().parents[2] / "lessons/biology/1b").glob('v*') if d.is_dir())[-1]
+        await pg.goto(BASE + f'/lessons/biology/1b/{bio1b}/deck.html', wait_until='load', timeout=20000)
         await pg.wait_for_timeout(1200)
         kq_imgs = await pg.evaluate("""() => {
             const imgs = [...document.querySelectorAll('[data-comp="kingdom-quiz"] img')];

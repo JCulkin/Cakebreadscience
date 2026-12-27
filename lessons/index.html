@@ -106,7 +106,7 @@ body.cbs-approved .lock-chip{display:none}
             + (t.status === 'draft' ? `<a class="dr" href="${draftPresent}">▶ Draft slides</a>` : '')
           : '';
         const livePresent = t.split ? `${url}v${latest}/deck.html#present` : `${url}v${latest}/#present`;
-        const liveNotes = isLive && t.split && t.studentStatus === 'draft' ? '' : `<a class="main" href="${url}v${latest}/">📖 Revision Notes</a>`;
+        const liveNotes = isLive && t.split && t.studentStatus === 'draft' && !t.notesLive ? '' : `<a class="main" href="${url}v${latest}/">📖 Revision Notes</a>`;
         const links = (latest ? `${liveNotes}<a href="${livePresent}">▶ Class Slides</a>` : `<a class="main dr" href="${url}draft/" style="color:#111">📖 Revision Notes</a><a href="${draftPresent}">▶ Class Slides</a>`)
           + draftLinks;
         const isFree = window.CBSAuth ? CBSAuth.isFreeHref(url + 'draft/') : false;

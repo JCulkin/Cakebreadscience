@@ -91,7 +91,8 @@ def find(m, topic):
 
 def write_root(topic, t):
     vers = sorted(t.get('versions', []))
-    if vers and t.get('split') and t.get('studentStatus') == 'draft':
+    # notesLive: newer notes are in draft, but this version still holds earlier teacher-approved notes, so keep them live
+    if vers and t.get('split') and t.get('studentStatus') == 'draft' and not t.get('notesLive'):
         live_target = f'v{vers[-1]}/deck.html'
         stg_target = f'v{vers[-1]}/'
         html = f'''<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="robots" content="noindex, nofollow">
@@ -157,6 +158,8 @@ def freeze(topic, date, deck_only=False, notes_only=False):
         if not is_prev:
             for f in used:
                 s = s.replace(ASSET_URL + f, '_assets/' + f)
+            # this widget builds its own picture URLs, so point it at the shared img/ folder
+            s = re.sub(r'data-comp="kingdom-quiz"(?![^>]*data-img)', 'data-comp="kingdom-quiz" data-img="../img/"', s)
             bn = os.path.basename(p)
             mark_checked = (bn == 'deck.html' and not notes_only) or (bn == 'index.html' and (not deck_only or not t.get('split')))
             if mark_checked:
@@ -172,6 +175,8 @@ def freeze(topic, date, deck_only=False, notes_only=False):
         t.pop('reviewRound', None)
         if t.get('split'):
             t['studentStatus'] = 'checked'
+    if t.get('studentStatus') == 'checked':
+        t.pop('notesLive', None)
     t.setdefault('versions', [])
     if date not in t['versions']: t['versions'].append(date)
     t['versions'].sort()

@@ -32,7 +32,8 @@
                 "2026-12-27"
               ],
               "split": true,
-              "studentStatus": "draft"
+              "studentStatus": "draft",
+              "notesLive": true
             }
           ]
         },
@@ -50,7 +51,8 @@
                 "2026-12-03"
               ],
               "split": true,
-              "studentStatus": "draft"
+              "studentStatus": "draft",
+              "notesLive": true
             },
             {
               "code": "2b",
@@ -62,7 +64,8 @@
                 "2026-12-20"
               ],
               "split": true,
-              "studentStatus": "draft"
+              "studentStatus": "draft",
+              "notesLive": true
             },
             {
               "code": "2c",
@@ -74,7 +77,8 @@
               "versions": [
                 "2026-12-03"
               ],
-              "studentStatus": "draft"
+              "studentStatus": "draft",
+              "notesLive": true
             },
             {
               "code": "2d",
@@ -122,7 +126,8 @@
                 "2026-12-20"
               ],
               "split": true,
-              "studentStatus": "draft"
+              "studentStatus": "draft",
+              "notesLive": true
             },
             {
               "code": "2g",
@@ -405,7 +410,8 @@
               "versions": [
                 "2026-12-03"
               ],
-              "studentStatus": "draft"
+              "studentStatus": "draft",
+              "notesLive": true
             }
           ]
         },

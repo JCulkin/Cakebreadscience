@@ -353,7 +353,7 @@ fetch('/lessons/lessons.json', { cache: 'no-store' }).then(r => r.ok ? r.json() 
   const saCourse = !!(window.CBSCourse && CBSCourse.sa);
   let n = 0;
   d.subjects.forEach(s => (s.sections || []).forEach(sec => (sec.topics || []).forEach(t => {
-    const liveOk = t.versions && t.versions.length && (!t.split || t.studentStatus !== 'draft');
+    const liveOk = t.versions && t.versions.length && (!t.split || t.studentStatus !== 'draft' || t.notesLive);
     if (onLive ? !liveOk : !(t.status || (t.versions && t.versions.length))) return;
     if (saCourse && t.daOnly) return;
     n++;
