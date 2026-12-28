@@ -29,7 +29,8 @@ Edexcel IGCSE Science (4SD0 / 4SS0) tests **AO1 (~40%)**, **AO2 (~40%)**, **AO3 
 9. **No extra repo docs/READMEs** — only `AGENTS.md`, `CLAUDE.md`, `README.md`, `firebase/RELEASE_TO_MAIN_NOTES.md`, and `.agents/rules/*.md`.
 10. **Keep rules lean:** `AGENTS.md` **≤ 15 KB** (hard CI cap); prune retired rules and point rather than duplicate.
 11. **Don't read full `admin/VERSION_HISTORY.md`:** read only top ~40 lines (`## [Unreleased]`).
-12. **Git authorship:** keep git author `JCulkin` — **NEVER** change `git config user.name`/`user.email` or append `Co-Authored-By:` trailers.
+12. **Git authorship:** commit as `JCulkin <247826776+JCulkin@users.noreply.github.com>` (user, 28 Dec 2026) — never his real address, and no `Co-Authored-By:` trailers.
+13. **PC folder first (user, 28 Dec 2026):** edit `Documents\Websites\Cakebreadscience` directly so he sees it on `localhost:8765`, then send the same change to `staging`. Git on the PC lags: compare against GitHub, don't trust its `git status`. Never delete there; move files to `Websites\_to delete`.
 
 ## Lanes (Parallel Sessions vs Single Agent) & Environment Limits
 When **multiple parallel AI sessions** share the workspace, stay strictly in your assigned lane. When the user works in **one single AI session** (or asks you to work across lanes / release), act as the requested owner(s) (including `MAIN`) after reading each touched area's `.agents/rules/*.md` file and checking `git status` for any uncommitted sibling-session files:
