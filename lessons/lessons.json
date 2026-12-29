@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27",
+  "updated": "2026-12-30",
   "subjects": [
     {
       "id": "biology",
@@ -26,8 +26,8 @@
               "code": "1b",
               "title": "Variety of living organisms",
               "spec": "1.2–1.4",
-              "status": "checked",
-              "draftUpdated": "2026-12-25",
+              "status": "draft",
+              "draftUpdated": "2026-12-30",
               "versions": [
                 "2026-12-27"
               ],
@@ -392,9 +392,9 @@
               "code": "1f",
               "title": "Ionic bonding",
               "spec": "1.37–1.43",
-              "status": "checked",
+              "status": "draft",
               "split": true,
-              "draftUpdated": "2026-12-02",
+              "draftUpdated": "2026-12-30",
               "versions": [
                 "2026-12-09"
               ],
@@ -472,7 +472,7 @@
               "status": "draft",
               "studentStatus": "draft",
               "split": true,
-              "draftUpdated": "2026-12-25",
+              "draftUpdated": "2026-12-30",
               "reviewRound": 1
             },
             {
@@ -607,7 +607,7 @@
               "status": "draft",
               "studentStatus": "draft",
               "split": true,
-              "draftUpdated": "2026-12-25",
+              "draftUpdated": "2026-12-30",
               "reviewRound": 1
             },
             {
@@ -721,7 +721,7 @@
               "status": "draft",
               "studentStatus": "draft",
               "split": true,
-              "draftUpdated": "2026-12-25",
+              "draftUpdated": "2026-12-30",
               "versions": []
             },
             {

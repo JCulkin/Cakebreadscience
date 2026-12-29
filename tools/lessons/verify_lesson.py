@@ -44,7 +44,7 @@ const vm = require('vm');
 const root = process.argv[1];
 const loc = { pathname: '/admin/', search: '' };
 const ctx = {
-  window: { location: loc, QE_PASSIVE: true },
+  window: { location: loc, QE_PASSIVE: true, addEventListener: () => {} },
   location: loc,
   localStorage: { getItem: () => null, setItem: () => {} },
   sessionStorage: { getItem: () => null, setItem: () => {} },

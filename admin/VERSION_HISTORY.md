@@ -4,6 +4,9 @@
 
 ## [Unreleased]
 
+#### Added
+- **Class Slides additions (`lessons/{biology/1b,physics/1b,physics/4b1,chemistry/1f,chemistry/2e}/draft/deck.html`):** Prototaxites (Beyond IGCSE), McMurtry Spéirling acceleration question, five picture-led energy starter slides, and what a salt is in ionic bonding and neutralisation. Biology 1b and Chemistry 1f slides go back to review.
+
 ---
 
 ## [6.6.1] - 2026-12-28 — Music and recipes moved to their own private site
